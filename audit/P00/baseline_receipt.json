@@ -1,0 +1,636 @@
+{
+  "schema": "p00.baseline_receipt.v1",
+  "date": "2026-12-14",
+  "baseline": {
+    "repo": "ThomasValbret/nimGen_pyGen",
+    "commit": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29",
+    "tree": "bddc84fcaa8809e6c60ca6a33408b52606d9ab38",
+    "archive_sha256": "cbdbf17d5c4c0291825ab79d686dd91e12af8851fc6b905e2b7b573ccd811bc9",
+    "matched_execution_files": 118
+  },
+  "gate": "PARTIAL",
+  "proof_bundle": {
+    "filename": "Lost_Humanity_P00_preuves_2026-12-14.zip",
+    "bytes": 46274951,
+    "sha256": "1110523d9b72a83ba91c2c81574f866e5d41d4832b852c375e11da3fae7013a6",
+    "manifest_sha256": "5d47d5d70ed00ed2a5c86e5f8c85e81b4bcb25fb78c367fcc9ff0ada401ce841",
+    "entries_excluding_manifest": 355,
+    "zip_crc_check": "PASS",
+    "delivery": "Chat downloadable archive, not uploaded to GitHub; exact local evidence receipts and scripts enclosed."
+  },
+  "environment": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "openpyxl": "3.1.5",
+    "architecture": "x86_64",
+    "cpu": "Intel Xeon Platinum 8573C",
+    "visible_cpu_count": 5,
+    "cgroup_cpu_quota": 4,
+    "ram_GiB": 5.8,
+    "details": "evidence/head/environment.txt"
+  },
+  "documentary": {
+    "status": "PASS",
+    "checks_passed": 27,
+    "checks_total": 27,
+    "receipt_sha256": "3216de30e1e0e013e4b5c47199d649769b1946ad487a90adfbcd0326d7f10761",
+    "git_match_sha256": "3c9d01af34c7818bcfc0568fb9b067abc107c233a5b7e79e4fb090425c322106",
+    "first_harness_error_sha256": "69dddb1cd7e54027308645c05a7e21152bc7bbf4ad85b67b66d8ce044c33ed4e",
+    "correction": "Empty lists erroneously compared to integer zero; first receipt preserved; audit script corrected, no input modified."
+  },
+  "historical_workshop_archive_replay": {
+    "status": "PASS",
+    "unit_tests": 47,
+    "fixtures": 80,
+    "regenerated_json": 8,
+    "scope": "13 Dec archive, not HEAD"
+  },
+  "current_tests": {
+    "status": "PASS",
+    "tests": 135,
+    "log_sha256": "4f9675a7230ef1fbc337ef792122a4df6585e1223d088824bd0cdf69e18588ab",
+    "command": "python -B -m unittest discover -s tests -v"
+  },
+  "current_regeneration": {
+    "status": "PASS",
+    "fixtures": 80,
+    "generated_json": 8,
+    "byte_equal_to_versioned": true,
+    "receipt_sha256": "5edf4f97ab4edd2544f447da087bdd8060a8c0b55a4c2d7466c9b3190f68957a",
+    "commands": [
+      "python -B data/catalogue/compile_catalogue.py --registry data/catalogue/registre_individu_arbitre.json --out out/compiled",
+      "python -B data/catalogue/verify_regeneration.py --registry data/catalogue/registre_individu_arbitre.json --report out/regeneration.json",
+      "python -B data/catalogue/kernels_reference.py --fixtures data/catalogue/fixtures_synthetiques.json --catalogue data/catalogue/individual_compilation.json"
+    ]
+  },
+  "fit": {
+    "status": "PASS",
+    "command": "python -B verify_delivery.py (isolated copy; results rewritten only in copy)",
+    "models": 26,
+    "fitted_outputs": 16,
+    "tests": 135,
+    "fixtures": 80,
+    "source_hashes_unchanged": true,
+    "receipt_sha256": "dbf84bf1d34d7c2902a74753589ea69f2190f46fd05411f3e33c22780c3b6d6b",
+    "manifest_sha256": "770eb6fcd9c1ce3a071b12f0d32c5e65b9a791a5ffe1aba05db4f21989376a96",
+    "audit_sha256": "9e19415f6162cfbe502e49c644cfd45aa0fd39468d5760fdd25df69225d6f2d7",
+    "historic_game_receipt_status": "RECHECK_REQUIRED",
+    "scope": "Software rebuild, not empirical causality; no cross-platform optimizer equivalence claim."
+  },
+  "social": {
+    "status": "PASS",
+    "command": "python -B audit_social.py --full --output out/social",
+    "tests_passed": 135,
+    "tests_total": 135,
+    "checks_passed": 20,
+    "checks_total": 20,
+    "seeds": [
+      "foyer-a",
+      "foyer-b",
+      "foyer-c"
+    ],
+    "days": 30,
+    "population": 6,
+    "source_stable": true,
+    "receipt_sha256": "be259e61c07d6cdca04cfacc98854c99ac9e6b7b57c84f92a9e98070e379f62c",
+    "scope": "Focused social prototype."
+  },
+  "individual": {
+    "status": "PASS_SHARDED_RECHECK",
+    "original_audit_exit": 124,
+    "original_completed_cases": 7,
+    "resume_exit": 0,
+    "resume_completed_cases": 23,
+    "independent_recheck_exit": 0,
+    "tests_passed": 42,
+    "tests_total": 42,
+    "checks_passed": 28,
+    "checks_total": 28,
+    "checks": [
+      {
+        "name": "projection_read_is_pure",
+        "passed": true
+      },
+      {
+        "name": "observation_does_not_change_future",
+        "passed": true
+      },
+      {
+        "name": "all_original_individual_items_exposed",
+        "passed": true
+      },
+      {
+        "name": "checkpoint_replay_byte_exact",
+        "passed": true
+      },
+      {
+        "name": "replay:village-a",
+        "passed": true
+      },
+      {
+        "name": "replay:village-b",
+        "passed": true
+      },
+      {
+        "name": "replay:village-c",
+        "passed": true
+      },
+      {
+        "name": "intervention_has_effect:water_channel",
+        "passed": true
+      },
+      {
+        "name": "intended_family_has_effect:water_channel",
+        "passed": true
+      },
+      {
+        "name": "intervention_has_effect:water_delivery",
+        "passed": true
+      },
+      {
+        "name": "intended_family_has_effect:water_delivery",
+        "passed": true
+      },
+      {
+        "name": "intervention_has_effect:care",
+        "passed": true
+      },
+      {
+        "name": "intended_family_has_effect:care",
+        "passed": true
+      },
+      {
+        "name": "intervention_has_effect:learning",
+        "passed": true
+      },
+      {
+        "name": "intended_family_has_effect:learning",
+        "passed": true
+      },
+      {
+        "name": "intervention_has_effect:information",
+        "passed": true
+      },
+      {
+        "name": "intended_family_has_effect:information",
+        "passed": true
+      },
+      {
+        "name": "intervention_has_effect:promise",
+        "passed": true
+      },
+      {
+        "name": "intended_family_has_effect:promise",
+        "passed": true
+      },
+      {
+        "name": "intervention_has_effect:credit",
+        "passed": true
+      },
+      {
+        "name": "intended_family_has_effect:credit",
+        "passed": true
+      },
+      {
+        "name": "intervention_has_effect:hazardous_workshop",
+        "passed": true
+      },
+      {
+        "name": "intended_family_has_effect:hazardous_workshop",
+        "passed": true
+      },
+      {
+        "name": "intervention_has_effect:calendar",
+        "passed": true
+      },
+      {
+        "name": "intended_family_has_effect:calendar",
+        "passed": true
+      },
+      {
+        "name": "intervention_has_effect:secrecy",
+        "passed": true
+      },
+      {
+        "name": "intended_family_has_effect:secrecy",
+        "passed": true
+      },
+      {
+        "name": "source_files_stable_during_campaign",
+        "passed": true
+      }
+    ],
+    "cases_completed": 30,
+    "case_mechanical_divergence": 30,
+    "case_specific_effect": 30,
+    "case_choice_divergence": 21,
+    "seeds": [
+      "village-a",
+      "village-b",
+      "village-c"
+    ],
+    "population": 40,
+    "baseline_steps_hours": 168,
+    "baseline_replay_hashes": {
+      "village-a": "db03391ccc0beb535b0effbd4ac83702e3ddfd7fc1386fa95c49ce9c13b4b993",
+      "village-b": "6cc88fe0568ff841034b023823b7f9a7803029d9dd642b37ce8d7995969ef04d",
+      "village-c": "b58fa80b1cce257a89b6ba1cb3eb2be7223f4a129d379df2b619d566359d82d3"
+    },
+    "raw_change_witnesses": 107,
+    "simulation_variable_change_witnesses": 106,
+    "person_action_simulation_witnesses": 101,
+    "instrument_witnesses": 1,
+    "items_without_change_witness": 51,
+    "items_without_change_witness_ids": [
+      "individu.absorption_toxique[agent]",
+      "individu.actions_connues",
+      "individu.appartenances",
+      "individu.aversion_incertitude",
+      "individu.charge_toxique[agent]",
+      "individu.compteur_contre_factuels_valides",
+      "individu.consentement[partenaire,acte]",
+      "individu.cout_changement_intention",
+      "individu.date_naissance_historique",
+      "individu.deuil_en_cours[objet]",
+      "individu.duree_confirmation[transition]",
+      "individu.etat_gestation",
+      "individu.genotype_initial[marqueur]",
+      "individu.identifiant_personne",
+      "individu.identites_declarees",
+      "individu.inertie_revision",
+      "individu.latence_message[canal]",
+      "individu.legitimite_procedure[institution]",
+      "individu.liens_dependance",
+      "individu.mandats",
+      "individu.nom_civil",
+      "individu.normes_interiorisees[norme]",
+      "individu.objets_en_garde",
+      "individu.obligations",
+      "individu.plasticite_confiance[relation]",
+      "individu.poids_attachement",
+      "individu.poids_autonomie",
+      "individu.poids_confort",
+      "individu.poids_curiosite",
+      "individu.poids_devoir",
+      "individu.poids_equite",
+      "individu.poids_identite",
+      "individu.poids_reciprocite",
+      "individu.poids_statut",
+      "individu.poids_survie",
+      "individu.preference_sensorielle[modalite]",
+      "individu.pression_locale",
+      "individu.promesses_tenues[relation,contexte]",
+      "individu.protections_effectives[exposition]",
+      "individu.reactivite_stress",
+      "individu.restrictions_mouvement",
+      "individu.secrets_connus[proposition]",
+      "individu.sensibilite_iniquite",
+      "individu.seuil_besoin_entree[besoin]",
+      "individu.seuil_besoin_sortie[besoin]",
+      "individu.seuil_confiance_action[acte]",
+      "individu.seuil_danger_entree[fonction]",
+      "individu.seuil_danger_sortie[fonction]",
+      "individu.seuil_refus[acte]",
+      "individu.statut_juridique",
+      "individu.temperature_locale"
+    ],
+    "simulation_bindings_without_change_witness": 47,
+    "receipt_sha256": "125c15800a43a2eff58850e96b9d50a651d4d980685f98a92d4ce4abdba47d15",
+    "scope": "28 predicates independently recomposed after completing all 30 cases using unmodified original counterfactual function; not uninterrupted audit_individu PASS.",
+    "cases": [
+      {
+        "experiment": "water_channel",
+        "seed": "village-a",
+        "phase": "first",
+        "sha256": "65dd55eb8b7324982da98c282e6cd7d484a55ce6995f48f374917a054b3ba20f",
+        "actual_choice_divergence": true,
+        "mechanical_divergence": true,
+        "specific_effect_observed": true,
+        "proof_file": "evidence/head/individu/counterfactuals/water_channel/village-a/comparison.json"
+      },
+      {
+        "experiment": "water_channel",
+        "seed": "village-b",
+        "phase": "first",
+        "sha256": "10b3ba5e95e63f3891ff445671f6ded400874fc6d5e59bcbc0a3e9ca4ba23cb9",
+        "actual_choice_divergence": true,
+        "mechanical_divergence": true,
+        "specific_effect_observed": true,
+        "proof_file": "evidence/head/individu/counterfactuals/water_channel/village-b/comparison.json"
+      },
+      {
+        "experiment": "water_channel",
+        "seed": "village-c",
+        "phase": "first",
+        "sha256": "76437b39ece7c9030f042a84dfb21ad388b3ebb347de455bdd5d1a50b38f5b51",
+        "actual_choice_divergence": true,
+        "mechanical_divergence": true,
+        "specific_effect_observed": true,
+        "proof_file": "evidence/head/individu/counterfactuals/water_channel/village-c/comparison.json"
+      },
+      {
+        "experiment": "water_delivery",
+        "seed": "village-a",
+        "phase": "first",
+        "sha256": "774bf6741a86a1792c21e3490297e5cbccce5f47e6f8bde5e568ebebb868ddf5",
+        "actual_choice_divergence": true,
+        "mechanical_divergence": true,
+        "specific_effect_observed": true,
+        "proof_file": "evidence/head/individu/counterfactuals/water_delivery/village-a/comparison.json"
+      },
+      {
+        "experiment": "water_delivery",
+        "seed": "village-b",
+        "phase": "first",
+        "sha256": "7e9780c16e059142fc9e64fd98f8cc2a1fca567d42d5f0caf1f722d3a0697380",
+        "actual_choice_divergence": true,
+        "mechanical_divergence": true,
+        "specific_effect_observed": true,
+        "proof_file": "evidence/head/individu/counterfactuals/water_delivery/village-b/comparison.json"
+      },
+      {
+        "experiment": "water_delivery",
+        "seed": "village-c",
+        "phase": "first",
+        "sha256": "846fd71907acfbfa20d6d27e96624ed50d708927d6b380e764d51b8ae2857259",
+        "actual_choice_divergence": true,
+        "mechanical_divergence": true,
+        "specific_effect_observed": true,
+        "proof_file": "evidence/head/individu/counterfactuals/water_delivery/village-c/comparison.json"
+      },
+      {
+        "experiment": "care",
+        "seed": "village-a",
+        "phase": "first",
+        "sha256": "f9afd2ab2938ee37ba0b1c2c5f6cd980467e0a40069af42d40f8c4233c0b8ec5",
+        "actual_choice_divergence": true,
+        "mechanical_divergence": true,
+        "specific_effect_observed": true,
+        "proof_file": "evidence/head/individu/counterfactuals/care/village-a/comparison.json"
+      },
+      {
+        "experiment": "care",
+        "seed": "village-b",
+        "phase": "resume",
+        "sha256": "0e0e0db9083c5a0f2072791c26cd01526b10833b894c32bbe0dfd5bdc5bcfbe0",
+        "actual_choice_divergence": true,
+        "mechanical_divergence": true,
+        "specific_effect_observed": true,
+        "proof_file": "evidence/head/individu_resume/counterfactuals/care/village-b/comparison.json"
+      },
+      {
+        "experiment": "care",
+        "seed": "village-c",
+        "phase": "resume",
+        "sha256": "4fadba29382a5e3bc5e4cbc53aaf154be345418225c25c6c912924271e80d6d6",
+        "actual_choice_divergence": true,
+        "mechanical_divergence": true,
+        "specific_effect_observed": true,
+        "proof_file": "evidence/head/individu_resume/counterfactuals/care/village-c/comparison.json"
+      },
+      {
+        "experiment": "learning",
+        "seed": "village-a",
+        "phase": "resume",
+        "sha256": "0f275bf9eec06f0bda3b1f8244424ce39902829b66490fce468b54e128cb6976",
+        "actual_choice_divergence": true,
+        "mechanical_divergence": true,
+        "specific_effect_observed": true,
+        "proof_file": "evidence/head/individu_resume/counterfactuals/learning/village-a/comparison.json"
+      },
+      {
+        "experiment": "learning",
+        "seed": "village-b",
+        "phase": "resume",
+        "sha256": "dc79837a18bc2fd1f6bc3b02c8d028d41c5166a5cd1b6e7bb04d0c76cd08bb5e",
+        "actual_choice_divergence": true,
+        "mechanical_divergence": true,
+        "specific_effect_observed": true,
+        "proof_file": "evidence/head/individu_resume/counterfactuals/learning/village-b/comparison.json"
+      },
+      {
+        "experiment": "learning",
+        "seed": "village-c",
+        "phase": "resume",
+        "sha256": "37f57f4dc130a64b9f4e3b44cb809170d3e24d089fdc14d9b1062b1866fb3f25",
+        "actual_choice_divergence": true,
+        "mechanical_divergence": true,
+        "specific_effect_observed": true,
+        "proof_file": "evidence/head/individu_resume/counterfactuals/learning/village-c/comparison.json"
+      },
+      {
+        "experiment": "information",
+        "seed": "village-a",
+        "phase": "resume",
+        "sha256": "9de15fc2623c7d93ed8fd56f0f808609f017d6215745c0641ee11e691c9ce4c8",
+        "actual_choice_divergence": false,
+        "mechanical_divergence": true,
+        "specific_effect_observed": true,
+        "proof_file": "evidence/head/individu_resume/counterfactuals/information/village-a/comparison.json"
+      },
+      {
+        "experiment": "information",
+        "seed": "village-b",
+        "phase": "resume",
+        "sha256": "2b84e10d1a305003663455306fb0508c2a7a70d45f10dbd8c2daa4ed4746ed06",
+        "actual_choice_divergence": false,
+        "mechanical_divergence": true,
+        "specific_effect_observed": true,
+        "proof_file": "evidence/head/individu_resume/counterfactuals/information/village-b/comparison.json"
+      },
+      {
+        "experiment": "information",
+        "seed": "village-c",
+        "phase": "resume",
+        "sha256": "cd4bc9dda07cd7b77f1f7b42bf488d3fd678bbe7d1ca62de59fc6b33d3797ecc",
+        "actual_choice_divergence": false,
+        "mechanical_divergence": true,
+        "specific_effect_observed": true,
+        "proof_file": "evidence/head/individu_resume/counterfactuals/information/village-c/comparison.json"
+      },
+      {
+        "experiment": "promise",
+        "seed": "village-a",
+        "phase": "resume",
+        "sha256": "a3555de51150b17955ea88445168f16d274c7bff37f11e5b1cb40fcc78918e92",
+        "actual_choice_divergence": false,
+        "mechanical_divergence": true,
+        "specific_effect_observed": true,
+        "proof_file": "evidence/head/individu_resume/counterfactuals/promise/village-a/comparison.json"
+      },
+      {
+        "experiment": "promise",
+        "seed": "village-b",
+        "phase": "resume",
+        "sha256": "c72e50b95afbbd0e39d1f5a285903cce2bc7185eac8728002cc349718082bf2d",
+        "actual_choice_divergence": false,
+        "mechanical_divergence": true,
+        "specific_effect_observed": true,
+        "proof_file": "evidence/head/individu_resume/counterfactuals/promise/village-b/comparison.json"
+      },
+      {
+        "experiment": "promise",
+        "seed": "village-c",
+        "phase": "resume",
+        "sha256": "ee8fb3e037c11b8bf554b0a7f8e62a4e8fd206eba63226fc4b705b1e2acbbed9",
+        "actual_choice_divergence": false,
+        "mechanical_divergence": true,
+        "specific_effect_observed": true,
+        "proof_file": "evidence/head/individu_resume/counterfactuals/promise/village-c/comparison.json"
+      },
+      {
+        "experiment": "credit",
+        "seed": "village-a",
+        "phase": "resume",
+        "sha256": "5adb61042b958ddfda772a909b9e0ba537f094ba75e9321a36ed1386d09f32f9",
+        "actual_choice_divergence": true,
+        "mechanical_divergence": true,
+        "specific_effect_observed": true,
+        "proof_file": "evidence/head/individu_resume/counterfactuals/credit/village-a/comparison.json"
+      },
+      {
+        "experiment": "credit",
+        "seed": "village-b",
+        "phase": "resume",
+        "sha256": "187f8d666e8b9344e8051d3516176181ab35ed60a15aa67ba180e4937d813151",
+        "actual_choice_divergence": true,
+        "mechanical_divergence": true,
+        "specific_effect_observed": true,
+        "proof_file": "evidence/head/individu_resume/counterfactuals/credit/village-b/comparison.json"
+      },
+      {
+        "experiment": "credit",
+        "seed": "village-c",
+        "phase": "resume",
+        "sha256": "02b0a356e312b77ba35bc1fd81b2c3ed275dd06619147d13691bc870087d77ef",
+        "actual_choice_divergence": true,
+        "mechanical_divergence": true,
+        "specific_effect_observed": true,
+        "proof_file": "evidence/head/individu_resume/counterfactuals/credit/village-c/comparison.json"
+      },
+      {
+        "experiment": "hazardous_workshop",
+        "seed": "village-a",
+        "phase": "resume",
+        "sha256": "960398c4bb4f374ffcefa17c9aa91f69b333215cf52c820c5adcc1f6b4daf768",
+        "actual_choice_divergence": true,
+        "mechanical_divergence": true,
+        "specific_effect_observed": true,
+        "proof_file": "evidence/head/individu_resume/counterfactuals/hazardous_workshop/village-a/comparison.json"
+      },
+      {
+        "experiment": "hazardous_workshop",
+        "seed": "village-b",
+        "phase": "resume",
+        "sha256": "444e29a7be53cca4c02d10002999f794af860cf6e77a5ee31d4e61286e9777b4",
+        "actual_choice_divergence": true,
+        "mechanical_divergence": true,
+        "specific_effect_observed": true,
+        "proof_file": "evidence/head/individu_resume/counterfactuals/hazardous_workshop/village-b/comparison.json"
+      },
+      {
+        "experiment": "hazardous_workshop",
+        "seed": "village-c",
+        "phase": "resume",
+        "sha256": "6f45fca067574e07d7528a840adee9e91bc311c313a39dfeecf9ab3eb84435ac",
+        "actual_choice_divergence": true,
+        "mechanical_divergence": true,
+        "specific_effect_observed": true,
+        "proof_file": "evidence/head/individu_resume/counterfactuals/hazardous_workshop/village-c/comparison.json"
+      },
+      {
+        "experiment": "calendar",
+        "seed": "village-a",
+        "phase": "resume",
+        "sha256": "c0bb7dbfe4baad93a39501ec3a2f4f1652a26d883e0f315def7c7f71673db3e4",
+        "actual_choice_divergence": true,
+        "mechanical_divergence": true,
+        "specific_effect_observed": true,
+        "proof_file": "evidence/head/individu_resume/counterfactuals/calendar/village-a/comparison.json"
+      },
+      {
+        "experiment": "calendar",
+        "seed": "village-b",
+        "phase": "resume",
+        "sha256": "ce839457208e4edd19aae9836deaab81be207512a41a6b2634a82ec367aba654",
+        "actual_choice_divergence": true,
+        "mechanical_divergence": true,
+        "specific_effect_observed": true,
+        "proof_file": "evidence/head/individu_resume/counterfactuals/calendar/village-b/comparison.json"
+      },
+      {
+        "experiment": "calendar",
+        "seed": "village-c",
+        "phase": "resume",
+        "sha256": "e256af0d250fa1f1660962e0f043ae6692863185f70726e68fa3fcd23e6dd12c",
+        "actual_choice_divergence": true,
+        "mechanical_divergence": true,
+        "specific_effect_observed": true,
+        "proof_file": "evidence/head/individu_resume/counterfactuals/calendar/village-c/comparison.json"
+      },
+      {
+        "experiment": "secrecy",
+        "seed": "village-a",
+        "phase": "resume",
+        "sha256": "e97644acbd0abd7f139ea70a11830f04dabe9f75f47257d3b002e8441edc6052",
+        "actual_choice_divergence": false,
+        "mechanical_divergence": true,
+        "specific_effect_observed": true,
+        "proof_file": "evidence/head/individu_resume/counterfactuals/secrecy/village-a/comparison.json"
+      },
+      {
+        "experiment": "secrecy",
+        "seed": "village-b",
+        "phase": "resume",
+        "sha256": "4fe583aebaffc8b8e7b3f142e12cf72c5c29d88b3f7d1d3e5196d019e9071057",
+        "actual_choice_divergence": false,
+        "mechanical_divergence": true,
+        "specific_effect_observed": true,
+        "proof_file": "evidence/head/individu_resume/counterfactuals/secrecy/village-b/comparison.json"
+      },
+      {
+        "experiment": "secrecy",
+        "seed": "village-c",
+        "phase": "resume",
+        "sha256": "5d9e23020c0f65c8dde64f5bc32f65bb3726b380032a3ccb173a6697e45d6b34",
+        "actual_choice_divergence": false,
+        "mechanical_divergence": true,
+        "specific_effect_observed": true,
+        "proof_file": "evidence/head/individu_resume/counterfactuals/secrecy/village-c/comparison.json"
+      }
+    ]
+  },
+  "historic_individual_receipt": {
+    "scope": "13 Dec historical only",
+    "tests": 35,
+    "checks": 28,
+    "counterfactuals": 30,
+    "raw_witnesses": 106,
+    "changed_source_paths": [
+      "data/game/default_parameters.json",
+      "tests/test_game_contracts.py",
+      "worldfit/game_core.py",
+      "worldfit/game_links.py"
+    ],
+    "source_count": 12
+  },
+  "ci": {
+    "run_id": 49345164856,
+    "status": "failure",
+    "artifact_count": 0,
+    "logs": "404 BlobNotFound",
+    "url": "https://github.com/ThomasValbret/nimGen_pyGen/actions/runs/49345164856"
+  },
+  "not_certified": [
+    "scientific causal validation",
+    "all-layer world",
+    "semantic deduplication",
+    "every variable's downstream mediation",
+    "playability measured with humans",
+    "cross-platform deterministic runtime",
+    "Nim port",
+    "full historical prototype reexecution"
+  ],
+  "source_of_receipt": "Compact transcription of local actual executions and SHA-256 proofs; raw original receipts and logs in proof bundle. All counts independently derived."
+}

@@ -1,0 +1,21 @@
+name: Town prototype checks
+on:
+  push:
+    branches:
+      - prototype/ville-procedurale-166
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile
+        run: python3 -m compileall -q worldfit/town_rules.py worldfit/town_life.py worldfit/cli.py
+      - name: Tests
+        run: python3 -m unittest discover -s tests -p test_town_life.py -v
+      - name: Autonomous town
+        run: python3 -m worldfit town --population 166 --days 14 --seed town-a --output /tmp/town-test
+      - name: Report
+        run: cat /tmp/town-test/summary.json

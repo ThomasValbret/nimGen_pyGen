@@ -1,0 +1,60 @@
+{
+  "schema": "p01.baseline_probes.v1",
+  "baseline": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29",
+  "proof_archive_sha256": "1110523d9b72a83ba91c2c81574f866e5d41d4832b852c375e11da3fae7013a6",
+  "proof_manifest_sha256": "5d47d5d70ed00ed2a5c86e5f8c85e81b4bcb25fb78c367fcc9ff0ada401ce841",
+  "verified_manifest_entries": 355,
+  "zip_crc": "PASS",
+  "baseline_source_blobs": {
+    "worldfit/game_core.py": "e5d44dcb5551dcf7624e3c04e16d014da232c376",
+    "worldfit/game_links.py": "16bb28e42e0e081d1ef12f2d4fadd1f1559060a3",
+    "worldfit/social_life.py": "6da1e2e6207a3628618c1cd3654e0fe4aea61574"
+  },
+  "sources_unchanged": true,
+  "execution_files": 75,
+  "command": "python -B probe_baseline.py <P00 archive>",
+  "subprocess_exit": 0,
+  "stderr": "",
+  "observations": [
+    {
+      "probe": "projection_purity",
+      "equal": true,
+      "snapshot_sha256": "43c5b104152145bbeaf6f93888e57153b7994fbbd5e9a73edf3c400070a62841"
+    },
+    {
+      "probe": "hash_input_rename",
+      "stable_uid_draw": true,
+      "mutable_name_draw_differs": true
+    },
+    {
+      "probe": "two_paths_not_semantic_arity",
+      "accepted": true,
+      "parents": [
+        {
+          "path": "body.water",
+          "value": 2
+        },
+        {
+          "path": "alias_of_body.water",
+          "value": 2
+        }
+      ],
+      "note": "artificial input to public extension port; not a normal simulated event"
+    },
+    {
+      "probe": "global_action_without_actor",
+      "accepted": true,
+      "validated": {
+        "kind": "deliver_water",
+        "amount": 1,
+        "tick": 0
+      },
+      "note": "validation of author/test port, not proof UI player access"
+    },
+    {
+      "python": "3.13.5",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+    }
+  ],
+  "scope": "One artificial extension input and validation of a test/author input, plus two narrow projection/RNG probes. Not an engine-wide acceptance campaign. No proof of semantic arity across actual events."
+}

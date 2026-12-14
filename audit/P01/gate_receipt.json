@@ -1,0 +1,73 @@
+{
+  "schema": "p01.gate_receipt.v1",
+  "date": "2026-12-14",
+  "baseline": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29",
+  "p00_delivery": "29e4256a43a9b78732efafb7d8b8f53d6d5627bd",
+  "gate": "G1",
+  "verdict": "PARTIAL",
+  "requirements": {
+    "contract_families": 14,
+    "alternatives": 52,
+    "invariants": 29,
+    "candidate_arbitrations": 20,
+    "prior_limited_acquisitions": 2,
+    "new_ratifications": 0
+  },
+  "checks": [
+    {
+      "id": "P00-proof-integrity",
+      "status": "PASS",
+      "scope": "355 SHA256 and archive CRC"
+    },
+    {
+      "id": "contract-comparison",
+      "status": "PASS",
+      "scope": "documentary completeness of required deliverables; candidates not adopted"
+    },
+    {
+      "id": "reference-oracle",
+      "status": "PASS",
+      "scope": "129 synthetic fixture verdicts matched; 40 positive,86 negative,3 OPEN; V8 code-mode evaluator, not engine",
+      "initial_failure": "I26 and I29 rejected examples yielded ERROR rather than explicit boolean; corrected in published version; first draft code not retained; failure receipt retained"
+    },
+    {
+      "id": "schema-structural-examples",
+      "status": "PASS",
+      "scope": "8/8 on custom JS subset interpreter; Draft202012Validator wrapper supplied, not executed; no full standard conformance claim"
+    },
+    {
+      "id": "baseline-probes",
+      "status": "PASS",
+      "scope": "4 narrow probes executed in Python; two limitations detected, not full runtime proof"
+    },
+    {
+      "id": "ratification",
+      "status": "BLOCKED",
+      "scope": "No new decision D; A01–A20 remain R/A"
+    },
+    {
+      "id": "six-layer-production-conformance",
+      "status": "BLOCKED",
+      "scope": "No adapter or engine-wide acceptance campaign"
+    },
+    {
+      "id": "resolution-equivalence-and-thresholds",
+      "status": "BLOCKED",
+      "scope": "No quantitative tolerances or R2 empirical results"
+    }
+  ],
+  "proofs": {
+    "reference": "reference_oracle_receipt.json",
+    "baseline": "baseline_probes.json",
+    "schemas": "schema_examples.json",
+    "sources": "source_manifest.json"
+  },
+  "replay_commands": [
+    "node audit/P01/run_invariants.mjs",
+    "python -m pip install jsonschema",
+    "python audit/P01/validate_schemas.py",
+    "python -B audit/P01/probe_baseline.py /path/to/P00-proof.zip"
+  ],
+  "command_status": "Node and Draft202012Validator CLI not run in P01; equivalent reference predicate and schema subset examples run via V8. Baseline probe CLI actually run in Python 3.13.5 on Linux x86_64.",
+  "preservation": "All additions audit/P01 only; main and P00 historical artifacts not changed. Branch publication and diff verification recorded externally in Notion after commit."
+}

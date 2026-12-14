@@ -11,7 +11,8 @@ from copy import deepcopy
 import json
 from pathlib import Path
 
-from .game_core import SCALE, canonical_bytes, clamp, _parent
+from .game_core import GameWorld, COURSES, SCALE, canonical_bytes, clamp, _parent, weighted_course_score
+from . import game_links
 from .social_life import SocialWorld
 from .town_rules import (CATALOG, LEISURE, PARAMETERS, TOPICS, assign_job, ascii_map,
                          draw, generate, point_at, route, travel_hours, utility)
@@ -54,6 +55,13 @@ class TownWorld(SocialWorld):
         for uid, p in self.persons.items():
             pr = self.profile(uid)
             p["social"]["job"] = pr["profession"]
+            # The root was constructed before the first tick. Do not count
+            # town placement and initial wealth as events of a life.
+            ext = p["extension"]
+            ext["last_position"] = p["position"]
+            ext["route"] = {"nodes": [p["position"]], "departure_tick": None,
+                            "arrival_tick": None, "reservations": []}
+            ext["last_account"] = self.accounts[uid]
             self.objects["tool:"+uid]["location"] = p["home"]
             p["mind"]["skill"] = pr["education"]
             if pr["profession"] == "doctor":
@@ -197,6 +205,8 @@ class TownWorld(SocialWorld):
         if origin == destination:
             return True
         if origin not in places or destination not in places:
+            return False
+        if self._modifiers(uid)["mobility"] <= 0:
             return False
         path = route(places[origin]["door"], places[destination]["door"])
         hours = travel_hours(path)
@@ -587,11 +597,73 @@ class TownWorld(SocialWorld):
         home,place = p["home"],p["position"]
         recent = self.town["recent"][uid]
         options = []
+        core = {o["action"]: o for o in GameWorld.decision_options(self, uid)}
+        weights = core["wait"]["weights"]
+        # Explicit approximate consequences for the new offers, expressed in
+        # the SAME ten courses as the individual engine. These are design
+        # hypotheses, not a second set of personal weights.
         def offer(action,dest,score,target=None,item=None,terms=None):
             distance = self._distance(place,dest)
-            adjusted = score - distance*2 - recent.get(action,0)
+            if distance and self._modifiers(uid)["mobility"] == 0:
+                return
+            base = ("rest" if action=="rest" else "care" if action in {"care","clinic"}
+                    else "eat" if action=="eat_object" else "learn" if action=="read"
+                    else "work" if action=="repair" else "explore" if action=="browse"
+                    else "socialize" if action in {"talk","play","intimate_time","home_time","message","invite"}
+                    or action.startswith("visit:") else "wait")
+            if base not in core:
+                return
+            if action=="rest":
+                undiscounted=deepcopy(core["rest"]["undiscounted_courses"])
+            else:
+                undiscounted={c:0 for c in COURSES}
+                if action=="clinic":
+                    undiscounted["survival"]=score
+                elif action=="care":
+                    undiscounted["attachment"]=score
+                    undiscounted["duty"]=score//2
+                elif action=="eat_object":
+                    undiscounted["survival"]=score
+                elif action=="repair":
+                    undiscounted["duty"]=score
+                    undiscounted["comfort"]=score//3
+                elif action in {"read","browse"}:
+                    undiscounted["curiosity"]=score
+                    undiscounted["autonomy"]=score//4
+                elif action in {"talk","intimate_time","home_time","message","invite"}:
+                    undiscounted["attachment"]=score
+                    undiscounted["comfort"]=score//3
+                    if target in p["relations"]:
+                        undiscounted["reciprocity"]=p["relations"][target]["trust"]//3
+                else:
+                    undiscounted["comfort"]=score
+                    undiscounted["curiosity"]=p["mind"]["curiosity"]//3
+                undiscounted["survival"]-=max(self._need_severity(p,"water"),self._need_severity(p,"energy"))//5 if action not in {"clinic","eat_object"} else 0
+            self_discount=game_links.consequence_discount(self,uid,base)
+            other_discount=game_links.consequence_discount(self,uid,base,target) if target else self_discount
+            discounts={c:other_discount if c in {"attachment","equity","reciprocity"} else self_discount for c in COURSES}
+            courses={c:undiscounted[c]*discounts[c]//SCALE for c in COURSES}
+            extension_bonus=core[base]["extension_bonus"]
+            adjusted=weighted_course_score(weights,courses,p["mind"]["habits"].get(base,0)//5,
+                         extension_bonus,core[base]["risk"],
+                         self.parameters["decision"]["switch_cost"] if base!=p["activity"]["previous"] else 0)
+            adjusted-=distance*2+recent.get(action,0)
             options.append({"action":action,"place":dest,"target":target,"item":item,
-                            "score":adjusted,"terms":{**(terms or {"value":score}),"distance":-distance*2,"recent":-recent.get(action,0)}})
+                            "score":adjusted,"base_action":base,"courses":courses,
+                            "weights":deepcopy(weights),"undiscounted_courses":undiscounted,"discounts":discounts,
+                            "terms":{**(terms or {"raw_offer_value":score}),"extension_bonus":extension_bonus,
+                                     "distance":-distance*2,"recent":-recent.get(action,0)}})
+        # Immediate bodily needs remain original choices, with original
+        # scoring and execution; do not make residents wait for meal hours.
+        for act in ("drink","eat"):
+            o=core.get(act)
+            resource="water_ml" if act=="drink" else "food_kj"
+            if o and o["feasible"] and p["inventory"][resource]>0:
+                options.append({**deepcopy(o),"place":place,"item":None,"base_action":act,
+                                "terms":{"original_individual_score":o["score"]}})
+        o=core["wait"]
+        options.append({**deepcopy(o),"place":place,"item":None,"base_action":"wait",
+                        "terms":{"original_individual_score":o["score"]}})
         offer("rest",home,p["body"]["fatigue"]-180+max(0,p["body"]["sleep_debt"]-100))
         offer("home_time",home,180+self._values(uid)["home_comfort"]//4)
         family = self._household_members(uid)
@@ -751,6 +823,12 @@ class TownWorld(SocialWorld):
             ev=self._event("choice",uid,choice["target"],{"decision":{"chosen":choice["action"],"alternatives":alternatives}},
                             [("actual_options",len(alternatives)),("needs_and_context",{"fatigue":p["body"]["fatigue"],"position":p["position"],"funds":self.accounts[uid]})])
             choice["cause"]=ev["id"]
+            p["counters"]["decisions"]+=1
+            base=choice["base_action"]
+            p["activity"]["scores"]={o["action"]:o["score"] for o in alternatives}
+            p["activity"]["intended"]=base
+            p["activity"]["counts"][base]+=1
+            p["activity"]["target"]=choice["target"]
             if choice["place"]!=p["position"]:
                 if self._travel(uid,choice["place"],"leisure",causal_event_ids=[ev["id"]]):
                     self.town["intentions"][uid]=choice
@@ -762,6 +840,14 @@ class TownWorld(SocialWorld):
         action,target,item=choice["action"],choice["target"],choice["item"]
         place=p["position"]
         self.town["busy_participants"].append(uid)
+        if action in {"drink","eat"}:
+            resource="water_ml" if action=="drink" else "food_kj"
+            if p["inventory"][resource]>0:
+                p["activity"]["current"]=action
+                self._finish_action(uid,action,None)
+            return
+        if action=="wait":
+            return
         if action=="rest":
             p["activity"]["current"]="rest"
             return
@@ -1111,6 +1197,21 @@ class TownWorld(SocialWorld):
                     prop["owner"]=uid
                     self._event("property_purchase",uid,old,{"property":b,"price":price,"pool":self.town["buildings"][b]["pool"]},
                                 [("liquidity_before",funds),("property_offer_and_preference",{"price":price,"preference":preference})])
+
+    def _after_social_hour(self):
+        # Restore the original contracts and the time-qualified individual
+        # transition at the same tick boundary, not a second physiology pass.
+        self._contracts_and_succession()
+        game_links.advance_links(self)
+
+    def validate_input(self, action):
+        # The parent social adapter rejected these original mechanisms.
+        # Keep the original validator, identities and append-only input book.
+        if isinstance(action, dict):
+            kind = action.get("kind", action.get("type"))
+            if kind == "promise" or (isinstance(kind, str) and kind.startswith("extension.")):
+                return GameWorld.validate_input(self, action)
+        return super().validate_input(action)
 
     def step(self,actions=None):
         self._reindex()

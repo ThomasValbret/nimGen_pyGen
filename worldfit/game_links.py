@@ -930,13 +930,25 @@ def advance_links(world: Any) -> None:
         for event in world.events[x["last_event_index"]:]:
             actor = event.get("actor")
             target = event.get("target", event.get("payload", {}).get("target"))
+            # Social/urban events explicitly declare their audience. A target
+            # named in a private decision is not thereby an informed witness.
+            audience = event.get("audience")
+            if audience is not None and uid not in audience:
+                continue
             if event.get("facts", {}).get("origin") == "individual_links":
                 continue
             internal_intention = event.get("kind") in {"decision", "deliberation_started", "intention_changed", "action_planned"}
-            if actor == uid or (target == uid and not internal_intention):
+            if actor == uid or (target == uid and not internal_intention) or (audience is not None and uid in audience):
+                observed = deepcopy(event)
+                if audience is not None and actor != uid:
+                    observed.pop("parents", None)
+                    for key in ("facts", "payload"):
+                        for private in ("decision", "trust_before", "trust_after", "evidence_strength",
+                                        "doubt", "causal_event_ids", "observers"):
+                            observed.get(key, {}).pop(private, None)
                 x["observations"].append({"id": str(event.get("id", f"core:{world.tick}:{len(x['observations'])}")),
                     "proposition": event.get("kind", "event"), "source": actor or "environment", "received_tick": world.tick,
-                    "precision": SCALE, "value": deepcopy(event), "unit": "event_record", "secret": False})
+                    "precision": SCALE, "value": observed, "unit": "event_record", "secret": False})
                 if target == uid and event.get("kind") == "action_completed" and event.get("facts", {}).get("action") == "care":
                     x["received_care_intervals"].append({"start": max(0, int(event["tick"]) - world.parameters["action_duration"]["care"]),
                         "end": int(event["tick"]), "carer": actor, "event": event["id"]})

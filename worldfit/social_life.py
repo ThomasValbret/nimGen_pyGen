@@ -1045,9 +1045,14 @@ class SocialWorld(GameWorld):
         self._household_observation()
         self._children()
         self._repair_commitments()
+        self._after_social_hour()
         self.tick += 1
         self.assert_invariants()
         return self
+
+    def _after_social_hour(self):
+        """Extension phase; the historical six-person fixture is unchanged."""
+        return None
 
     def snapshot(self):
         state = super().snapshot()

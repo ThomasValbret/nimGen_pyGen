@@ -1,0 +1,12 @@
+{
+  "version": "game-scenarios-1",
+  "status": "SYNTHETIC_GAME_FIXTURES_NOT_REAL_2030_DATA",
+  "scenarios": {
+    "village": {"description": "Village synthétique de quarante adultes, eau partagée, travail rémunéré, soins et liens domestiques.", "environment": {"contamination": 8, "danger": 80}},
+    "shortage": {"description": "Canal interrompu, réserves basses : accès, contention, fatigue et arbitrages sociaux deviennent visibles.", "environment": {"contamination": 35, "danger": 200, "pool_water_ml": 9000, "channel_open": false, "channel_capacity_ml": 2200}, "person": {"water_ml": 34800, "inventory_water_ml": 100, "energy_kj": 12000}},
+    "outbreak": {"description": "Infection initiale fictive et contacts : isolement, protection et soins peuvent modifier la chaîne.", "environment": {"contamination": 150, "danger": 160}, "infected": {"person-0000": 720, "person-0001": 400}},
+    "attachment": {"description": "Un proche dépendant souffre. La même règle oppose le soin, la survie propre et la prise de ressource.", "environment": {"danger": 250, "pool_water_ml": 4000, "channel_capacity_ml": 1000}, "person": {"water_ml": 35000, "inventory_water_ml": 0, "energy_kj": 10000}, "special": "attachment"},
+    "conflict": {"description": "Accès matériel contraint, menace perçue et faible confiance : coopération et trahison restent des sorties possibles.", "environment": {"danger": 650, "pool_water_ml": 2000, "channel_capacity_ml": 800}, "person": {"water_ml": 34000, "inventory_water_ml": 0, "energy_kj": 9000}, "special": "conflict"}
+  },
+  "aliases": {"baseline": "village", "drought": "shortage", "scarcity": "shortage", "epidemic": "outbreak", "sacrifice": "attachment", "betrayal": "conflict"}
+}

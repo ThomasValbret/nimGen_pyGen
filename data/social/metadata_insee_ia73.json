@@ -1,0 +1,95 @@
+{
+  "source": {
+    "source_url": "https://www.insee.fr/fr/statistiques/6441712",
+    "xlsx_url": "https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx",
+    "pdf_url": "https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.pdf",
+    "source_ref": "turn714805687view0",
+    "publication_date": "2022-05-18",
+    "authors": [
+      "Hicham Abbas",
+      "Michaël Sicsic"
+    ],
+    "source_series": "Insee Analyses 73",
+    "source_dataset": "Insee-DGFiP-Cnaf-Cnav-CCMSA, échantillon démographique permanent 2019",
+    "extraction_method": "Exact numerical table rows extracted from the primary publisher's HTML page returned by the web retrieval tool; no OCR; workbook retrieval by web tool failed."
+  },
+  "scope": {
+    "geography": "France métropolitaine",
+    "fiscal_attachment": "Children fiscally attached to a parent in 2010, 2011 or 2012",
+    "income_restriction": "Individual income nonnegative in 2018",
+    "figures_1_2_birth_cohort": [
+      1990
+    ],
+    "figures_3_4_birth_cohorts": [
+      1989,
+      1990,
+      1991,
+      1992
+    ],
+    "child_income_year": 2018,
+    "parent_income_year": 2010,
+    "region_year_figures_3_4": 2010,
+    "income_definition": "Net taxable individual employment and self-employment income plus unemployment benefits and pensions; not household disposable income; capital income is not included in this ranking measure.",
+    "parent_measure": "Mean of the two parents' individual incomes for jointly taxed married/PACS parents, otherwise the individual income of the parent of fiscal attachment.",
+    "ranks": "Children ranked within their same-age generation; parents ranked among parents of the corresponding child generation.",
+    "parent_covariates_fig3": "Migration background, education and occupational class of the highest-income parent, observed 1999–2012. Family situation and capital-income grouping observed in 2010; geographical mobility between birth and adulthood."
+  },
+  "tables": {
+    "figure_1": {
+      "rows": 20,
+      "unit": "percentile rank on published 0–100 scale",
+      "fit_use": "Conditional mean and three conditional quantiles by parent income ventile. These summaries do not identify a full conditional distribution.",
+      "sampling_uncertainty": "No confidence intervals, standard errors or cell sample sizes supplied in this table."
+    },
+    "figure_2": {
+      "rows": 25,
+      "unit": "percent; probability obtained only by division by 100",
+      "fit_use": "Conditional categorical income-rank mobility matrix. Parent context Q4 is flagged and excluded from direct sampling until an explicit coherence policy is applied.",
+      "sampling_uncertainty": "No confidence intervals, standard errors or cell sample sizes supplied in this table.",
+      "structural_marker": "The published /// entries represent impossible movement/parent combinations; they are not observed zero probabilities or missing cells of the complete 5×5 parent/child matrix."
+    },
+    "figure_3": {
+      "rows": 35,
+      "unit": "relative risk, dimensionless",
+      "fit_use": "Adjusted relative-risk targets with 95% confidence intervals; not absolute event probabilities and not odds ratios.",
+      "outcome": "Expanded upward mobility: parent bottom 40%, child top 40%",
+      "method": "Modified Poisson regression robust to variance misspecification, according to the source methods section.",
+      "unavailable": [
+        "Intercept or reference-group absolute risk",
+        "Coefficient covariance",
+        "Individual microdata",
+        "A causal identification strategy"
+      ],
+      "reference_rows": "1.00 and [1.00,1.00] are normalisation of reference categories, not empirical certainty."
+    },
+    "figure_4": {
+      "rows": 13,
+      "numeric_rows": 12,
+      "missing_rows": 1,
+      "unit": "percent; probability obtained only by division by 100",
+      "fit_use": "Conditional Bernoulli event probability by 2010 region, among children whose parents were in the first income quintile.",
+      "sampling_uncertainty": "No confidence intervals, standard errors or cell sample sizes supplied in this table.",
+      "missing": "Corse: données insuffisantes; keep null, never convert to zero."
+    }
+  },
+  "integrity": {
+    "source_extraction_sha256": "bf9cb341a14fd523d140522037703b0e5d5856efc9785d26c88ae5cc9de2f905",
+    "csv_sha256": {
+      "insee_ia73_fig1_income_rank_by_parent_ventile.csv": "960ad324ac6cdb366ddc7a02449592d73d4d4e470013a6e15deadef222ad95f2",
+      "insee_ia73_fig2_income_mobility_quintiles.csv": "995c49f1a68409d8de4c01ec4630e438ea69c8d9eb6974be91eef1427afccef5",
+      "insee_ia73_fig3_adjusted_relative_risks.csv": "29532b0de7e2573b2d1ac2b2dbf1471d8f10e82d01a0f0ea425128347cc83d15",
+      "insee_ia73_fig4_upward_mobility_by_region.csv": "1b20e3f81da364957aed739a9e7d5396dd6538cceb47f9df7014b8d505c026d8"
+    },
+    "source_row_identity": "Figure number and original row label are publisher-facing identifiers; extraction_line is a retrieval-tool line locator, not a row number in the workbook."
+  },
+  "restrictions": [
+    "These are descriptive or adjusted observational associations, never identified causal laws.",
+    "No portability to another country, cohort, 2030, or later simulated centuries is established by these tables.",
+    "Do not combine figures 1/2 and 3/4 as if they were the same birth-cohort sample.",
+    "Do not combine the standard upward-mobility outcome with the expanded outcome of figure 3.",
+    "Do not turn parent-ventile indices into measured parent-income amounts or within-bin empirical means.",
+    "Do not treat the overall study sample size as the sample size or effective sample size of every cell.",
+    "Do not average regional probabilities without the relevant conditional population weights.",
+    "Neither uncertainty from rounding nor missing sampling uncertainty should be replaced by invented confidence intervals."
+  ]
+}

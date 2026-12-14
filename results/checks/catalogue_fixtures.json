@@ -1,0 +1,1258 @@
+{
+  "count": 80,
+  "item_bindings_used": true,
+  "results": [
+    {
+      "actual": {
+        "name": "synthetic-person"
+      },
+      "expected": {
+        "name": "synthetic-person"
+      },
+      "id": "archive_identity",
+      "item_id": null,
+      "status": "PASS"
+    },
+    {
+      "actual": [
+        {
+          "id": "a"
+        }
+      ],
+      "expected": [
+        {
+          "id": "a"
+        }
+      ],
+      "id": "record_projection",
+      "item_id": null,
+      "status": "PASS"
+    },
+    {
+      "actual": 1,
+      "expected": 1,
+      "id": "count_projection",
+      "item_id": null,
+      "status": "PASS"
+    },
+    {
+      "actual": "3",
+      "expected": "3",
+      "id": "sum_projection",
+      "item_id": null,
+      "status": "PASS"
+    },
+    {
+      "actual_error": "MISSING_INPUT",
+      "detail": "records",
+      "id": "sum_missing_records_rejected",
+      "item_id": null,
+      "status": "PASS"
+    },
+    {
+      "actual_error": "UNIT_MISMATCH",
+      "detail": "explicit conversion required",
+      "id": "unit_mismatch_rejected",
+      "item_id": null,
+      "status": "PASS"
+    },
+    {
+      "actual": "5",
+      "expected": "5",
+      "id": "latest_received",
+      "item_id": null,
+      "status": "PASS"
+    },
+    {
+      "actual_error": "EMPTY_UNDEFINED",
+      "detail": "no event has a latest time",
+      "id": "no_event_not_zero",
+      "item_id": null,
+      "status": "PASS"
+    },
+    {
+      "actual": "4",
+      "expected": "4",
+      "id": "elapsed_time",
+      "item_id": null,
+      "status": "PASS"
+    },
+    {
+      "actual_error": "CAUSAL_TIME",
+      "detail": "future event used as past",
+      "id": "backward_time_rejected",
+      "item_id": null,
+      "status": "PASS"
+    },
+    {
+      "actual": "6",
+      "expected": "6",
+      "id": "sequential_latency",
+      "item_id": null,
+      "status": "PASS"
+    },
+    {
+      "actual_error": "CAUSAL_TIME",
+      "detail": "remote propagation must be positive",
+      "id": "zero_remote_latency_rejected",
+      "item_id": null,
+      "status": "PASS"
+    },
+    {
+      "actual": "1/2",
+      "expected": "1/2",
+      "id": "overlap_not_double_counted",
+      "item_id": null,
+      "status": "PASS"
+    },
+    {
+      "actual": "5",
+      "expected": "5",
+      "id": "available_complement",
+      "item_id": null,
+      "status": "PASS"
+    },
+    {
+      "actual": "4",
+      "expected": "4",
+      "id": "balanced_stock",
+      "item_id": null,
+      "status": "PASS"
+    },
+    {
+      "actual_error": "CONSERVATION",
+      "detail": "overdraw cannot be hidden by clipping",
+      "id": "overdraw_not_clipped",
+      "item_id": null,
+      "status": "PASS"
+    },
+    {
+      "actual": "14",
+      "expected": "14",
+      "id": "constant_flux_integral",
+      "item_id": null,
+      "status": "PASS"
+    },
+    {
+      "actual_error": "UNDEFINED_INTEGRATION",
+      "detail": "split interval or provide an integration rule",
+      "id": "unknown_integrator_rejected",
+      "item_id": null,
+      "status": "PASS"
+    },
+    {
+      "actual": "5",
+      "expected": "5",
+      "id": "ledger_balance",
+      "item_id": null,
+      "status": "PASS"
+    },
+    {
+      "actual_error": "UNBALANCED_LEDGER",
+      "detail": "complete double-entry transactions required",
+      "id": "unbalanced_ledger_rejected",
+      "item_id": null,
+      "status": "PASS"
+    },
+    {
+      "actual": "1/2",
+      "expected": "1/2",
+      "id": "bounded_relaxation",
+      "item_id": null,
+      "status": "PASS"
+    },
+    {
+      "actual_error": "MISSING_INPUT",
+      "detail": "target",
+      "id": "bound_does_not_supply_target",
+      "item_id": null,
+      "status": "PASS"
+    },
+    {
+      "actual": "3",
+      "expected": "3",
+      "id": "positive_importance_relaxation",
+      "item_id": null,
+      "status": "PASS"
+    },
+    {
+      "actual": "active",
+      "expected": "active",
+      "id": "hysteresis_hold",
+      "item_id": null,
+      "status": "PASS"
+    },
+    {
+      "actual": "inactive",
+      "expected": "inactive",
+      "id": "hysteresis_release",
+      "item_id": null,
+      "status": "PASS"
+    },
+    {
+      "actual_error": "SHAPE",
+      "detail": "this kernel has exactly two declared states",
+      "id": "four_state_not_faked",
+      "item_id": null,
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "attachment": "3/4",
+        "survival": "1/4"
+      },
+      "expected": {
+        "attachment": "3/4",
+        "survival": "1/4"
+      },
+      "id": "normalize_preferences",
+      "item_id": null,
+      "status": "PASS"
+    },
+    {
+      "actual_error": "DOMAIN",
+      "detail": "zero preference vector has no normalization",
+      "id": "zero_preferences_rejected",
+      "item_id": null,
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "scores": {
+          "betray": "1/4",
+          "sacrifice": "3/4"
+        },
+        "selected": "sacrifice",
+        "ties": []
+      },
+      "expected": {
+        "scores": {
+          "betray": "1/4",
+          "sacrifice": "3/4"
+        },
+        "selected": "sacrifice",
+        "ties": []
+      },
+      "id": "same_formula_sacrifice",
+      "item_id": null,
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "scores": {
+          "betray": "1/4",
+          "sacrifice": "3/40"
+        },
+        "selected": "betray",
+        "ties": []
+      },
+      "expected": {
+        "scores": {
+          "betray": "1/4",
+          "sacrifice": "3/40"
+        },
+        "selected": "betray",
+        "ties": []
+      },
+      "id": "same_formula_betrayal",
+      "item_id": null,
+      "status": "PASS"
+    },
+    {
+      "actual": [
+        {
+          "id": "a",
+          "time": "1"
+        },
+        {
+          "id": "b",
+          "time": "2"
+        }
+      ],
+      "expected": [
+        {
+          "id": "a",
+          "time": "1"
+        },
+        {
+          "id": "b",
+          "time": "2"
+        }
+      ],
+      "id": "append_preserves_prefix",
+      "item_id": null,
+      "status": "PASS"
+    },
+    {
+      "actual_error": "DUPLICATE_ID",
+      "detail": "a",
+      "id": "duplicate_event_rejected",
+      "item_id": null,
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "r": {
+          "value": "new",
+          "version": 1
+        }
+      },
+      "expected": {
+        "r": {
+          "value": "new",
+          "version": 1
+        }
+      },
+      "id": "transaction_version",
+      "item_id": null,
+      "status": "PASS"
+    },
+    {
+      "actual_error": "CONFLICT",
+      "detail": "stale write",
+      "id": "stale_transaction_rejected",
+      "item_id": null,
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "a": "3/4",
+        "b": "1/4"
+      },
+      "expected": {
+        "a": "3/4",
+        "b": "1/4"
+      },
+      "id": "conditional_bayes",
+      "item_id": null,
+      "status": "PASS"
+    },
+    {
+      "actual_error": "INEXACT_NUMBER",
+      "detail": "supply an exact rational/decimal string",
+      "id": "float_rejected",
+      "item_id": null,
+      "status": "PASS"
+    },
+    {
+      "actual_error": "MISSING_CRITERION",
+      "detail": "every criterion must be supplied, not filled with zero",
+      "id": "missing_criterion_not_zero",
+      "item_id": null,
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "scores": {
+          "a": "1",
+          "b": "1"
+        },
+        "selected": null,
+        "ties": [
+          "a",
+          "b"
+        ]
+      },
+      "expected": {
+        "scores": {
+          "a": "1",
+          "b": "1"
+        },
+        "selected": null,
+        "ties": [
+          "a",
+          "b"
+        ]
+      },
+      "id": "ties_not_arbitrary_choice",
+      "item_id": null,
+      "status": "PASS"
+    },
+    {
+      "actual": [
+        {
+          "condition": {
+            "const": true
+          },
+          "data": {
+            "action": "test_action",
+            "model_version": "v_test",
+            "preconditions": []
+          },
+          "end": "10",
+          "id": "match",
+          "kind": "known_action_model",
+          "object": "target",
+          "start": "0",
+          "subject": "p"
+        }
+      ],
+      "expected": [
+        {
+          "condition": {
+            "const": true
+          },
+          "data": {
+            "action": "test_action",
+            "model_version": "v_test",
+            "preconditions": []
+          },
+          "end": "10",
+          "id": "match",
+          "kind": "known_action_model",
+          "object": "target",
+          "start": "0",
+          "subject": "p"
+        }
+      ],
+      "id": "item_actions_connues",
+      "item_id": "individu.actions_connues",
+      "status": "PASS"
+    },
+    {
+      "actual": [
+        {
+          "condition": {
+            "const": true
+          },
+          "data": {},
+          "duration": {
+            "contact_id": "match",
+            "duration": "2",
+            "id": "d",
+            "unit": "test_time"
+          },
+          "end": "10",
+          "id": "match",
+          "intensity": {
+            "contact_id": "match",
+            "id": "e",
+            "intensity": "3",
+            "unit": "test_exposure_per_time"
+          },
+          "kind": "physical_contact",
+          "object": "target",
+          "start": "0",
+          "subject": "p"
+        }
+      ],
+      "expected": [
+        {
+          "condition": {
+            "const": true
+          },
+          "data": {},
+          "duration": {
+            "contact_id": "match",
+            "duration": "2",
+            "id": "d",
+            "unit": "test_time"
+          },
+          "end": "10",
+          "id": "match",
+          "intensity": {
+            "contact_id": "match",
+            "id": "e",
+            "intensity": "3",
+            "unit": "test_exposure_per_time"
+          },
+          "kind": "physical_contact",
+          "object": "target",
+          "start": "0",
+          "subject": "p"
+        }
+      ],
+      "id": "item_contacts_physiques",
+      "item_id": "individu.contacts_physiques",
+      "status": "PASS"
+    },
+    {
+      "actual": [
+        {
+          "channel": {
+            "capacity": "2",
+            "id": "ch",
+            "unit": "test_messages_per_time"
+          },
+          "condition": {
+            "const": true
+          },
+          "data": {
+            "channel": "ch"
+          },
+          "end": "10",
+          "id": "match",
+          "kind": "information_contact",
+          "messages": [
+            {
+              "channel_id": "ch",
+              "id": "m",
+              "payload_ref": "opaque"
+            }
+          ],
+          "object": "target",
+          "start": "0",
+          "subject": "p"
+        }
+      ],
+      "expected": [
+        {
+          "channel": {
+            "capacity": "2",
+            "id": "ch",
+            "unit": "test_messages_per_time"
+          },
+          "condition": {
+            "const": true
+          },
+          "data": {
+            "channel": "ch"
+          },
+          "end": "10",
+          "id": "match",
+          "kind": "information_contact",
+          "messages": [
+            {
+              "channel_id": "ch",
+              "id": "m",
+              "payload_ref": "opaque"
+            }
+          ],
+          "object": "target",
+          "start": "0",
+          "subject": "p"
+        }
+      ],
+      "id": "item_contacts_informationnels",
+      "item_id": "individu.contacts_informationnels",
+      "status": "PASS"
+    },
+    {
+      "actual": [
+        {
+          "condition": {
+            "args": [
+              {
+                "ref": "context.eligible"
+              },
+              {
+                "const": true
+              }
+            ],
+            "op": "eq"
+          },
+          "data": {},
+          "end": "10",
+          "id": "match",
+          "kind": "access_right",
+          "object": "target",
+          "start": "0",
+          "subject": "p"
+        }
+      ],
+      "expected": [
+        {
+          "condition": {
+            "args": [
+              {
+                "ref": "context.eligible"
+              },
+              {
+                "const": true
+              }
+            ],
+            "op": "eq"
+          },
+          "data": {},
+          "end": "10",
+          "id": "match",
+          "kind": "access_right",
+          "object": "target",
+          "start": "0",
+          "subject": "p"
+        }
+      ],
+      "id": "item_droits_acces[objet]",
+      "item_id": "individu.droits_acces[objet]",
+      "status": "PASS"
+    },
+    {
+      "actual_error": "MISSING_INPUT",
+      "detail": "eligible",
+      "id": "missing_case_fact_droits_acces[objet]",
+      "item_id": "individu.droits_acces[objet]",
+      "status": "PASS"
+    },
+    {
+      "actual": [
+        {
+          "condition": {
+            "args": [
+              {
+                "ref": "context.eligible"
+              },
+              {
+                "const": true
+              }
+            ],
+            "op": "eq"
+          },
+          "data": {},
+          "end": "10",
+          "id": "match",
+          "kind": "obligation",
+          "object": "target",
+          "start": "0",
+          "subject": "p"
+        }
+      ],
+      "expected": [
+        {
+          "condition": {
+            "args": [
+              {
+                "ref": "context.eligible"
+              },
+              {
+                "const": true
+              }
+            ],
+            "op": "eq"
+          },
+          "data": {},
+          "end": "10",
+          "id": "match",
+          "kind": "obligation",
+          "object": "target",
+          "start": "0",
+          "subject": "p"
+        }
+      ],
+      "id": "item_obligations",
+      "item_id": "individu.obligations",
+      "status": "PASS"
+    },
+    {
+      "actual_error": "MISSING_INPUT",
+      "detail": "eligible",
+      "id": "missing_case_fact_obligations",
+      "item_id": "individu.obligations",
+      "status": "PASS"
+    },
+    {
+      "actual": [
+        {
+          "condition": {
+            "const": true
+          },
+          "data": {},
+          "end": "10",
+          "id": "match",
+          "kind": "care_dependency",
+          "object": "target",
+          "start": "0",
+          "subject": "p"
+        }
+      ],
+      "expected": [
+        {
+          "condition": {
+            "const": true
+          },
+          "data": {},
+          "end": "10",
+          "id": "match",
+          "kind": "care_dependency",
+          "object": "target",
+          "start": "0",
+          "subject": "p"
+        }
+      ],
+      "id": "item_liens_dependance",
+      "item_id": "individu.liens_dependance",
+      "status": "PASS"
+    },
+    {
+      "actual": [
+        "contract"
+      ],
+      "expected": [
+        "contract"
+      ],
+      "id": "item_creances_detenues",
+      "item_id": "individu.creances_detenues",
+      "status": "PASS"
+    },
+    {
+      "actual": [
+        "contract"
+      ],
+      "expected": [
+        "contract"
+      ],
+      "id": "item_dettes_contractees",
+      "item_id": "individu.dettes_contractees",
+      "status": "PASS"
+    },
+    {
+      "actual": [
+        {
+          "condition": {
+            "const": true
+          },
+          "data": {
+            "available": true,
+            "provenance": [
+              "source"
+            ]
+          },
+          "end": "10",
+          "id": "match",
+          "kind": "evidence_artifact",
+          "object": "target",
+          "start": "0",
+          "subject": "p"
+        }
+      ],
+      "expected": [
+        {
+          "condition": {
+            "const": true
+          },
+          "data": {
+            "available": true,
+            "provenance": [
+              "source"
+            ]
+          },
+          "end": "10",
+          "id": "match",
+          "kind": "evidence_artifact",
+          "object": "target",
+          "start": "0",
+          "subject": "p"
+        }
+      ],
+      "id": "item_preuves_disponibles",
+      "item_id": "individu.preuves_disponibles",
+      "status": "PASS"
+    },
+    {
+      "actual": [
+        {
+          "condition": {
+            "const": true
+          },
+          "data": {
+            "attributed_sender": "q",
+            "condition": "explicit_test_condition",
+            "provenance": [
+              "report"
+            ]
+          },
+          "end": "10",
+          "id": "match",
+          "kind": "interpreted_threat",
+          "object": "target",
+          "start": "0",
+          "subject": "p"
+        }
+      ],
+      "expected": [
+        {
+          "condition": {
+            "const": true
+          },
+          "data": {
+            "attributed_sender": "q",
+            "condition": "explicit_test_condition",
+            "provenance": [
+              "report"
+            ]
+          },
+          "end": "10",
+          "id": "match",
+          "kind": "interpreted_threat",
+          "object": "target",
+          "start": "0",
+          "subject": "p"
+        }
+      ],
+      "id": "item_menaces_recues",
+      "item_id": "individu.menaces_recues",
+      "status": "PASS"
+    },
+    {
+      "actual": [
+        {
+          "condition": {
+            "const": true
+          },
+          "data": {},
+          "disclosure_claims": [
+            {
+              "condition": {
+                "const": true
+              },
+              "data": {},
+              "end": "10",
+              "id": "secret_rule",
+              "kind": "notified_disclosure_restriction",
+              "object": "target",
+              "start": "0",
+              "subject": "p"
+            }
+          ],
+          "end": "10",
+          "id": "match",
+          "kind": "known_proposition",
+          "object": "target",
+          "start": "0",
+          "subject": "p"
+        }
+      ],
+      "expected": [
+        {
+          "condition": {
+            "const": true
+          },
+          "data": {},
+          "disclosure_claims": [
+            {
+              "condition": {
+                "const": true
+              },
+              "data": {},
+              "end": "10",
+              "id": "secret_rule",
+              "kind": "notified_disclosure_restriction",
+              "object": "target",
+              "start": "0",
+              "subject": "p"
+            }
+          ],
+          "end": "10",
+          "id": "match",
+          "kind": "known_proposition",
+          "object": "target",
+          "start": "0",
+          "subject": "p"
+        }
+      ],
+      "id": "item_secrets_connus[proposition]",
+      "item_id": "individu.secrets_connus[proposition]",
+      "status": "PASS"
+    },
+    {
+      "actual": [
+        {
+          "condition": {
+            "const": true
+          },
+          "data": {},
+          "end": "10",
+          "executions": [
+            {
+              "id": "event",
+              "kind": "executed_closure",
+              "restriction_id": "match"
+            }
+          ],
+          "id": "match",
+          "kind": "movement_restriction",
+          "means": [
+            {
+              "id": "means",
+              "operational": true,
+              "restriction_id": "match"
+            }
+          ],
+          "object": "target",
+          "start": "0",
+          "subject": "p"
+        }
+      ],
+      "expected": [
+        {
+          "condition": {
+            "const": true
+          },
+          "data": {},
+          "end": "10",
+          "executions": [
+            {
+              "id": "event",
+              "kind": "executed_closure",
+              "restriction_id": "match"
+            }
+          ],
+          "id": "match",
+          "kind": "movement_restriction",
+          "means": [
+            {
+              "id": "means",
+              "operational": true,
+              "restriction_id": "match"
+            }
+          ],
+          "object": "target",
+          "start": "0",
+          "subject": "p"
+        }
+      ],
+      "id": "item_restrictions_mouvement",
+      "item_id": "individu.restrictions_mouvement",
+      "status": "PASS"
+    },
+    {
+      "actual": [
+        {
+          "condition": {
+            "const": true
+          },
+          "data": {
+            "certainty": "unknown",
+            "from": "claim",
+            "to": "hypothesized_source"
+          },
+          "end": "10",
+          "id": "match",
+          "kind": "source_hypothesis",
+          "object": "target",
+          "start": "0",
+          "subject": "p"
+        }
+      ],
+      "expected": [
+        {
+          "condition": {
+            "const": true
+          },
+          "data": {
+            "certainty": "unknown",
+            "from": "claim",
+            "to": "hypothesized_source"
+          },
+          "end": "10",
+          "id": "match",
+          "kind": "source_hypothesis",
+          "object": "target",
+          "start": "0",
+          "subject": "p"
+        }
+      ],
+      "id": "item_provenance_croyance[proposition]",
+      "item_id": "individu.provenance_croyance[proposition]",
+      "status": "PASS"
+    },
+    {
+      "actual": "3",
+      "expected": "3",
+      "id": "item_stock_personnel[ressource]",
+      "item_id": "individu.stock_personnel[ressource]",
+      "status": "PASS"
+    },
+    {
+      "actual": "3",
+      "expected": "3",
+      "id": "item_charge_portee",
+      "item_id": "individu.charge_portee",
+      "status": "PASS"
+    },
+    {
+      "actual": "3/10",
+      "expected": "3/10",
+      "id": "item_debit_depenses[devise]",
+      "item_id": "individu.debit_depenses[devise]",
+      "status": "PASS"
+    },
+    {
+      "actual": "1/5",
+      "expected": "1/5",
+      "id": "item_debit_gains[devise]",
+      "item_id": "individu.debit_gains[devise]",
+      "status": "PASS"
+    },
+    {
+      "actual": "1/2",
+      "expected": "1/2",
+      "id": "item_debit_messages[canal]",
+      "item_id": "individu.debit_messages[canal]",
+      "status": "PASS"
+    },
+    {
+      "actual": "3",
+      "expected": "3",
+      "id": "item_ingestion[ressource]",
+      "item_id": "individu.ingestion[ressource]",
+      "status": "PASS"
+    },
+    {
+      "actual": "3",
+      "expected": "3",
+      "id": "item_temps_disponible",
+      "item_id": "individu.temps_disponible",
+      "status": "PASS"
+    },
+    {
+      "actual": "3",
+      "expected": "3",
+      "id": "item_temps_deliberation",
+      "item_id": "individu.temps_deliberation",
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "record": {
+          "value": {
+            "act": "synthetic_act",
+            "decision": "agree",
+            "expires_at": null,
+            "issued_at": "1",
+            "partner": "q",
+            "revocable": true,
+            "scope": "synthetic_scope"
+          },
+          "version": 1
+        }
+      },
+      "expected": {
+        "record": {
+          "value": {
+            "act": "synthetic_act",
+            "decision": "agree",
+            "expires_at": null,
+            "issued_at": "1",
+            "partner": "q",
+            "revocable": true,
+            "scope": "synthetic_scope"
+          },
+          "version": 1
+        }
+      },
+      "id": "item_consentement[partenaire,acte]",
+      "item_id": "individu.consentement[partenaire,acte]",
+      "status": "PASS"
+    },
+    {
+      "actual_error": "UNAUTHORIZED_EVENT",
+      "detail": "explicit guard rejected the event",
+      "id": "unauthorized_consentement[partenaire,acte]",
+      "item_id": "individu.consentement[partenaire,acte]",
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "record": {
+          "value": [
+            {
+              "id": "synthetic_identity",
+              "label": "Synthetic label",
+              "scope": "self_declaration"
+            }
+          ],
+          "version": 1
+        }
+      },
+      "expected": {
+        "record": {
+          "value": [
+            {
+              "id": "synthetic_identity",
+              "label": "Synthetic label",
+              "scope": "self_declaration"
+            }
+          ],
+          "version": 1
+        }
+      },
+      "id": "item_identites_declarees",
+      "item_id": "individu.identites_declarees",
+      "status": "PASS"
+    },
+    {
+      "actual_error": "UNAUTHORIZED_EVENT",
+      "detail": "explicit guard rejected the event",
+      "id": "unauthorized_identites_declarees",
+      "item_id": "individu.identites_declarees",
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "record": {
+          "value": "Synthetic new name",
+          "version": 1
+        }
+      },
+      "expected": {
+        "record": {
+          "value": "Synthetic new name",
+          "version": 1
+        }
+      },
+      "id": "item_nom_civil",
+      "item_id": "individu.nom_civil",
+      "status": "PASS"
+    },
+    {
+      "actual_error": "UNAUTHORIZED_EVENT",
+      "detail": "explicit guard rejected the event",
+      "id": "unauthorized_nom_civil",
+      "item_id": "individu.nom_civil",
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "record": {
+          "value": {
+            "jurisdiction": "j",
+            "qualities": [
+              "synthetic_quality"
+            ],
+            "restrictions": []
+          },
+          "version": 1
+        }
+      },
+      "expected": {
+        "record": {
+          "value": {
+            "jurisdiction": "j",
+            "qualities": [
+              "synthetic_quality"
+            ],
+            "restrictions": []
+          },
+          "version": 1
+        }
+      },
+      "id": "item_statut_juridique",
+      "item_id": "individu.statut_juridique",
+      "status": "PASS"
+    },
+    {
+      "actual_error": "UNAUTHORIZED_EVENT",
+      "detail": "explicit guard rejected the event",
+      "id": "unauthorized_statut_juridique",
+      "item_id": "individu.statut_juridique",
+      "status": "PASS"
+    },
+    {
+      "actual": [
+        "object"
+      ],
+      "expected": [
+        "object"
+      ],
+      "id": "project_identifier_set",
+      "item_id": null,
+      "status": "PASS"
+    },
+    {
+      "actual_error": "JOIN_CARDINALITY",
+      "detail": "durations must have exactly one matching row",
+      "id": "query_missing_join_rejected",
+      "item_id": null,
+      "status": "PASS"
+    },
+    {
+      "actual_error": "PAYLOAD_TYPE",
+      "detail": "object required",
+      "id": "invalid_payload_consentement[partenaire,acte]",
+      "item_id": "individu.consentement[partenaire,acte]",
+      "status": "PASS"
+    },
+    {
+      "actual_error": "PAYLOAD_TYPE",
+      "detail": "array required",
+      "id": "invalid_payload_identites_declarees",
+      "item_id": "individu.identites_declarees",
+      "status": "PASS"
+    },
+    {
+      "actual_error": "PAYLOAD_TYPE",
+      "detail": "nonempty string required",
+      "id": "invalid_payload_nom_civil",
+      "item_id": "individu.nom_civil",
+      "status": "PASS"
+    },
+    {
+      "actual_error": "PAYLOAD_TYPE",
+      "detail": "object required",
+      "id": "invalid_payload_statut_juridique",
+      "item_id": "individu.statut_juridique",
+      "status": "PASS"
+    },
+    {
+      "actual": [],
+      "expected": [],
+      "id": "rights_other_object_does_not_leak",
+      "item_id": "individu.droits_acces[objet]",
+      "status": "PASS"
+    },
+    {
+      "actual": [
+        {
+          "condition": {
+            "const": true
+          },
+          "data": {
+            "scope_objects": [
+              "target"
+            ]
+          },
+          "end": "10",
+          "id": "match",
+          "kind": "access_right_template",
+          "object": "scope_marker",
+          "start": "0",
+          "subject": "p"
+        }
+      ],
+      "expected": [
+        {
+          "condition": {
+            "const": true
+          },
+          "data": {
+            "scope_objects": [
+              "target"
+            ]
+          },
+          "end": "10",
+          "id": "match",
+          "kind": "access_right_template",
+          "object": "scope_marker",
+          "start": "0",
+          "subject": "p"
+        }
+      ],
+      "id": "rights_explicit_template_scope_matches",
+      "item_id": "individu.droits_acces[objet]",
+      "status": "PASS"
+    },
+    {
+      "actual": [],
+      "expected": [],
+      "id": "rights_explicit_template_scope_does_not_leak",
+      "item_id": "individu.droits_acces[objet]",
+      "status": "PASS"
+    },
+    {
+      "actual_error": "UNIT_MISMATCH",
+      "detail": "normalized quantities must use the declared output unit",
+      "id": "carried_volume_is_not_mass",
+      "item_id": "individu.charge_portee",
+      "status": "PASS"
+    },
+    {
+      "actual_error": "INTRINSIC_OVERRIDE",
+      "detail": "unit changes the item's compiled meaning; use run_kernel for an explicit experiment",
+      "id": "item_intrinsic_unit_override_rejected",
+      "item_id": "individu.charge_portee",
+      "status": "PASS"
+    }
+  ],
+  "scope": "Synthetic kernel and supplied item-binding contract fixtures only; no empirical fit, world-engine execution or causal validation.",
+  "status": "PASS"
+}

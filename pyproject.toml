@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "atelier-relations"
+version = "0.3.0"
+description = "Atelier de relations et simulation individuelle de jeu, déterministe et auditable"
+requires-python = ">=3.11"
+dependencies = ["numpy==2.3.5", "scipy==1.17.0"]
+
+[project.scripts]
+worldfit = "worldfit.cli:main"
+
+[tool.setuptools]
+packages = ["worldfit"]
+

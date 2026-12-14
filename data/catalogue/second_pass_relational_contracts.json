@@ -1,0 +1,3979 @@
+{
+  "items": [
+    {
+      "actual_empirical_values_supplied": false,
+      "authority": "vue",
+      "blockers": [],
+      "bound_params": {
+        "active_at_now": false,
+        "distinct_on": [
+          "id"
+        ],
+        "evaluate_record_condition": false,
+        "joins": [],
+        "select": "record",
+        "sources": [
+          "procedures",
+          "memories",
+          "beliefs"
+        ],
+        "where": {
+          "args": [
+            {
+              "args": [
+                {
+                  "ref": "row.subject"
+                },
+                {
+                  "ref": "context.person"
+                }
+              ],
+              "op": "eq"
+            },
+            {
+              "args": [
+                {
+                  "ref": "row.kind"
+                },
+                {
+                  "const": "known_action_model"
+                }
+              ],
+              "op": "eq"
+            }
+          ],
+          "op": "and"
+        }
+      },
+      "choice_provenance": {
+        "causal_inference": false,
+        "kind": "explicit_design_arbitrage",
+        "source_registry_item": "individu.actions_connues"
+      },
+      "compile_status": "EXECUTABLE_CONTRACT",
+      "compiler_added_dependency_ids": [],
+      "domain": "SET[actions et modèles de réalisation]",
+      "families_preserved": true,
+      "family": "monnaies_de_decision",
+      "id": "individu.actions_connues",
+      "initialization_context_ids": [],
+      "initialization_parent_ids": [],
+      "initialization_status": "external_data_or_initializer_required",
+      "input_ports": {
+        "context": {
+          "binding": "person/object/time bindings supplied by caller, never an invented item formula.",
+          "shape": "context object specified by input_schema",
+          "source_ids": []
+        },
+        "tables": {
+          "binding": "Fields and intrinsic query selected by this compiler; supplying their values is ordinary library input.",
+          "shape": "named normalized tables specified by input_schema",
+          "source_ids": [
+            "individu.repertoire_gestes[competence]",
+            "individu.memoire_episodique",
+            "individu.croyance[proposition]"
+          ]
+        }
+      },
+      "input_schema": {
+        "context": {
+          "now": "exact physical time",
+          "person": "individual ID"
+        },
+        "tables": {
+          "beliefs": {
+            "normalized_row_schema": {
+              "condition": "explicit predicate AST when applicability is conditional; absence never assumed true",
+              "data": "typed payload preserving original conditions, provenance, uncertainty and units",
+              "end": "exact physical time or null for open validity",
+              "id": "globally stable record identity or explicit source+version identity",
+              "kind": "explicit typed relation, no implicit text classifier",
+              "object": "target/resource/contract ID according to the source mapping",
+              "start": "exact physical time",
+              "subject": "actor/holder/recipient ID according to the source mapping"
+            },
+            "source_ids": [
+              "individu.croyance[proposition]"
+            ]
+          },
+          "memories": {
+            "normalized_row_schema": {
+              "condition": "explicit predicate AST when applicability is conditional; absence never assumed true",
+              "data": "typed payload preserving original conditions, provenance, uncertainty and units",
+              "end": "exact physical time or null for open validity",
+              "id": "globally stable record identity or explicit source+version identity",
+              "kind": "explicit typed relation, no implicit text classifier",
+              "object": "target/resource/contract ID according to the source mapping",
+              "start": "exact physical time",
+              "subject": "actor/holder/recipient ID according to the source mapping"
+            },
+            "source_ids": [
+              "individu.memoire_episodique"
+            ]
+          },
+          "procedures": {
+            "normalized_row_schema": {
+              "condition": "explicit predicate AST when applicability is conditional; absence never assumed true",
+              "data": "typed payload preserving original conditions, provenance, uncertainty and units",
+              "end": "exact physical time or null for open validity",
+              "id": "globally stable record identity or explicit source+version identity",
+              "kind": "explicit typed relation, no implicit text classifier",
+              "object": "target/resource/contract ID according to the source mapping",
+              "start": "exact physical time",
+              "subject": "actor/holder/recipient ID according to the source mapping"
+            },
+            "source_ids": [
+              "individu.repertoire_gestes[competence]"
+            ]
+          }
+        }
+      },
+      "item_causal_validation": "not_executed",
+      "item_executable_from_supplied_ports": true,
+      "kernel_id": "relational_query",
+      "knowledge_kind": "chosen_register_operator_not_empirical_law",
+      "layer": "individu",
+      "operations": [
+        "bind the declared typed source tables",
+        "execute the intrinsic query/reducer",
+        "preserve conditions/provenance and reject missing fields instead of inventing values"
+      ],
+      "parameter_requirements": [
+        "Intrinsic meaning is fixed in bound_params; no client query design required."
+      ],
+      "previous_self": false,
+      "representation_constraints_are_empirical": false,
+      "second_pass_decision": {
+        "previous_status": "BLOCKED_SEMANTICS",
+        "reason": "The operator and normalized input schema are now explicitly chosen; lack of a world-engine adapter is not a missing mathematical operator."
+      },
+      "semantic_contract": "Union of explicit known action-model records. Model identity includes version; memories/beliefs may carry mistaken models. Arbitrary graph nodes are not actions.",
+      "source_form": "VUE",
+      "source_parent_ids": [
+        "individu.croyance[proposition]",
+        "individu.memoire_episodique",
+        "individu.repertoire_gestes[competence]"
+      ]
+    },
+    {
+      "actual_empirical_values_supplied": false,
+      "authority": "vue",
+      "blockers": [],
+      "bound_params": {
+        "query": {
+          "active_at_now": false,
+          "base_where": {
+            "const": true
+          },
+          "distinct_on": [
+            "id"
+          ],
+          "evaluate_record_condition": false,
+          "joins": [
+            {
+              "as": "custody",
+              "cardinality": "zero_or_one",
+              "left_key": {
+                "ref": "row.object"
+              },
+              "right_key": "object",
+              "table": "custody",
+              "where": {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "ref": "row.subject"
+                      },
+                      {
+                        "ref": "context.person"
+                      }
+                    ],
+                    "op": "eq"
+                  },
+                  {
+                    "args": [
+                      {
+                        "ref": "row.start"
+                      },
+                      {
+                        "ref": "row.end"
+                      },
+                      {
+                        "ref": "context.now"
+                      }
+                    ],
+                    "op": "valid_at"
+                  },
+                  {
+                    "args": [
+                      {
+                        "ref": "row.data.carried"
+                      },
+                      {
+                        "const": true
+                      }
+                    ],
+                    "op": "eq"
+                  }
+                ],
+                "op": "and"
+              }
+            }
+          ],
+          "select": "record",
+          "sources": [
+            "quantities"
+          ],
+          "where": {
+            "args": [
+              {
+                "ref": "row.custody"
+              },
+              {
+                "const": null
+              }
+            ],
+            "op": "ne"
+          }
+        },
+        "signed": false,
+        "unit": "kg",
+        "unit_field": "unit",
+        "value_field": "quantity"
+      },
+      "choice_provenance": {
+        "causal_inference": false,
+        "kind": "explicit_design_arbitrage",
+        "source_registry_item": "individu.charge_portee"
+      },
+      "compilation_arbitrages": [
+        {
+          "reason": "Choose kg as a canonical mass unit; a caller-supplied arbitrary unit would allow volumes to masquerade as carried mass. Values remain supplied data.",
+          "status": "chosen_contract_not_empirical_validation",
+          "version": "semantic-choices-v2"
+        }
+      ],
+      "compile_status": "EXECUTABLE_CONTRACT",
+      "compiler_added_dependency_ids": [],
+      "domain": "Q>=0[masse]",
+      "families_preserved": true,
+      "family": "graphes_contact_contention_circulation",
+      "id": "individu.charge_portee",
+      "initialization_context_ids": [],
+      "initialization_parent_ids": [],
+      "initialization_status": "external_data_or_initializer_required",
+      "input_ports": {
+        "context": {
+          "binding": "person/object/time bindings supplied by caller, never an invented item formula.",
+          "shape": "context object specified by input_schema",
+          "source_ids": []
+        },
+        "tables": {
+          "binding": "Fields and intrinsic query selected by this compiler; supplying their values is ordinary library input.",
+          "shape": "named normalized tables specified by input_schema",
+          "source_ids": [
+            "commun.composition_lot[lot,substance]",
+            "extension.registre_localisation_garde[objet]"
+          ]
+        }
+      },
+      "input_schema": {
+        "context": {
+          "now": "exact time",
+          "person": "custodian ID"
+        },
+        "tables": {
+          "custody": {
+            "normalized_row_schema": {
+              "condition": "explicit predicate AST when applicability is conditional; absence never assumed true",
+              "data": "typed payload preserving original conditions, provenance, uncertainty and units",
+              "end": "exact physical time or null for open validity",
+              "id": "globally stable record identity or explicit source+version identity",
+              "kind": "explicit typed relation, no implicit text classifier",
+              "object": "target/resource/contract ID according to the source mapping",
+              "start": "exact physical time",
+              "subject": "actor/holder/recipient ID according to the source mapping"
+            },
+            "source_ids": [
+              "extension.registre_localisation_garde[objet]"
+            ]
+          },
+          "quantities": {
+            "normalized_row_schema": {
+              "condition": "explicit predicate AST when applicability is conditional; absence never assumed true",
+              "data": "typed payload preserving original conditions, provenance, uncertainty and units",
+              "end": "exact physical time or null for open validity",
+              "id": "globally stable record identity or explicit source+version identity",
+              "kind": "explicit typed relation, no implicit text classifier",
+              "object": "target/resource/contract ID according to the source mapping",
+              "quantity": "nonnegative mass of a disjoint carried constituent; normalized before the query",
+              "start": "exact physical time",
+              "subject": "actor/holder/recipient ID according to the source mapping",
+              "unit": "exact literal kg; a unit convention, not a measured value"
+            },
+            "source_ids": [
+              "commun.composition_lot[lot,substance]"
+            ]
+          }
+        }
+      },
+      "item_causal_validation": "not_executed",
+      "item_executable_from_supplied_ports": true,
+      "kernel_id": "relational_sum",
+      "knowledge_kind": "chosen_register_operator_not_empirical_law",
+      "layer": "individu",
+      "operations": [
+        "bind the declared typed source tables",
+        "execute the intrinsic query/reducer",
+        "preserve conditions/provenance and reject missing fields instead of inventing values"
+      ],
+      "parameter_requirements": [
+        "Intrinsic meaning is fixed in bound_params; no client query design required."
+      ],
+      "previous_self": false,
+      "representation_constraints_are_empirical": false,
+      "second_pass_decision": {
+        "previous_status": "BLOCKED_SEMANTICS",
+        "reason": "The operator and normalized input schema are now explicitly chosen; lack of a world-engine adapter is not a missing mathematical operator."
+      },
+      "semantic_contract": "Arbitrage: stock_personnel is physical quantity currently under this person’s custody, independently of legal ownership and permitted use. charge_portee sums only actually carried objects. Rights remain separate metadata/constraints, not a way to create/delete physical quantity. Output is mass in kg. Constituent rows must partition carried mass, not mix total-object rows with their parts; quantities in litres or another unit are rejected, not silently converted.",
+      "source_form": "VUE",
+      "source_parent_ids": [
+        "commun.composition_lot[lot,substance]",
+        "extension.registre_localisation_garde[objet]",
+        "individu.objets_en_garde"
+      ]
+    },
+    {
+      "actual_empirical_values_supplied": false,
+      "authority": "canonique",
+      "blockers": [],
+      "bound_params": {
+        "allowed_operations": [
+          "add",
+          "replace"
+        ],
+        "event_decisions": {
+          "consent_granted": "agree",
+          "consent_refused": "refuse",
+          "consent_revoked": "revoked"
+        },
+        "event_kinds": [
+          "consent_granted",
+          "consent_refused",
+          "consent_revoked"
+        ],
+        "guard": {
+          "args": [
+            {
+              "ref": "row.issuer"
+            },
+            {
+              "ref": "context.person"
+            }
+          ],
+          "op": "eq"
+        },
+        "property": "individu.consentement[partenaire,acte]",
+        "value_schema": {
+          "properties": {
+            "act": {
+              "nonempty": true,
+              "type": "string"
+            },
+            "decision": {
+              "enum": [
+                "agree",
+                "refuse",
+                "revoked"
+              ],
+              "type": "string"
+            },
+            "expires_at": {
+              "type": "nullable_exact_number"
+            },
+            "issued_at": {
+              "type": "exact_number"
+            },
+            "partner": {
+              "nonempty": true,
+              "type": "string"
+            },
+            "revocable": {
+              "type": "boolean"
+            },
+            "scope": {
+              "nonempty": true,
+              "type": "string"
+            }
+          },
+          "required": [
+            "partner",
+            "act",
+            "decision",
+            "scope",
+            "issued_at",
+            "expires_at",
+            "revocable"
+          ],
+          "type": "object"
+        },
+        "value_semantics": "consent"
+      },
+      "choice_provenance": {
+        "causal_inference": false,
+        "kind": "explicit_design_arbitrage",
+        "source_registry_item": "individu.consentement[partenaire,acte]"
+      },
+      "compilation_arbitrages": [
+        {
+          "reason": "Replace obsolete unresolved adapter placeholders with exact event/state/context ports and a typed payload. A reducer is executable on supplied events without claiming that their generation has been inferred.",
+          "status": "chosen_contract_not_empirical_validation",
+          "version": "semantic-choices-v2"
+        }
+      ],
+      "compile_status": "EXECUTABLE_CONTRACT",
+      "compiler_added_dependency_ids": [],
+      "declared_dependencies_not_direct_kernel_ports": [
+        "individu.intention_engagee",
+        "individu.croyance[proposition]",
+        "individu.temps_disponible"
+      ],
+      "dependency_handling": "The event reducer executes storage/registration. Listed causal parents of event generation remain upstream; their biological/social mapping is not claimed solved by this reducer.",
+      "domain": "RECORD[accord/refus, périmètre, date, révocabilité, expiration]",
+      "families_preserved": true,
+      "family": "institutions_identite_legitimite",
+      "id": "individu.consentement[partenaire,acte]",
+      "initialization_context_ids": [],
+      "initialization_parent_ids": [
+        "extension.evenements_monde",
+        "commun.observations_disponibles[agent]"
+      ],
+      "initialization_status": "external_data_or_initializer_required",
+      "input_ports": {
+        "context": {
+          "binding": "person/index/time; institution issuer set comes from applicable rules, not an unexplained valid flag",
+          "shape": {
+            "act": "act ID",
+            "now": "exact physical time",
+            "partner": "partner ID",
+            "person": "subject ID",
+            "record_id": "unique scoped record ID"
+          },
+          "source_ids": [
+            "individu.intention_engagee",
+            "individu.croyance[proposition]",
+            "individu.temps_disponible",
+            "extension.evenements_monde"
+          ],
+          "stage": "context"
+        },
+        "events": {
+          "binding": "events presented in strict (time, sequence) order; filtered by person/property, checked by guard and record scope",
+          "shape": "typed events declared in input_schema",
+          "source_ids": [
+            "extension.evenements_monde"
+          ],
+          "stage": "transition"
+        },
+        "state": {
+          "binding": "previous value of this same person and indexed record",
+          "shape": "versioned map of the previous scoped value; explicit empty map for creation",
+          "source_ids": [
+            "individu.consentement[partenaire,acte]"
+          ],
+          "stage": "previous_state"
+        }
+      },
+      "input_schema": {
+        "context": {
+          "act": "act ID",
+          "now": "exact physical time",
+          "partner": "partner ID",
+          "person": "subject ID",
+          "record_id": "unique scoped record ID"
+        },
+        "events": {
+          "fields": [
+            "id",
+            "subject",
+            "property",
+            "kind",
+            "issuer",
+            "time",
+            "sequence",
+            "operation"
+          ],
+          "operation": "add or version-checked replace of the single scoped record; typed value declared above",
+          "type": "array"
+        },
+        "state": {
+          "keys": "only context.record_id, or empty before add",
+          "record": {
+            "value": {
+              "properties": {
+                "act": {
+                  "nonempty": true,
+                  "type": "string"
+                },
+                "decision": {
+                  "enum": [
+                    "agree",
+                    "refuse",
+                    "revoked"
+                  ],
+                  "type": "string"
+                },
+                "expires_at": {
+                  "type": "nullable_exact_number"
+                },
+                "issued_at": {
+                  "type": "exact_number"
+                },
+                "partner": {
+                  "nonempty": true,
+                  "type": "string"
+                },
+                "revocable": {
+                  "type": "boolean"
+                },
+                "scope": {
+                  "nonempty": true,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "partner",
+                "act",
+                "decision",
+                "scope",
+                "issued_at",
+                "expires_at",
+                "revocable"
+              ],
+              "type": "object"
+            },
+            "version": "nonnegative integer version"
+          },
+          "type": "map"
+        }
+      },
+      "item_causal_validation": "not_executed",
+      "item_executable_from_supplied_ports": true,
+      "kernel_id": "scoped_event_transaction",
+      "knowledge_kind": "explicit_event_reducer_not_empirical_law",
+      "layer": "individu",
+      "operations": [
+        "validate scoped previous payload",
+        "filter event subject and property",
+        "validate event kind, strict time order and explicit issuer predicate",
+        "validate payload type and indexed scope",
+        "apply add or expected-version replacement; never infer a private preference or institutional decision"
+      ],
+      "parameter_requirements": [
+        "Intrinsic property/event kinds/issuer guard/payload type fixed in bound_params. Caller supplies typed state/events/context only; event generation remains a separate process."
+      ],
+      "previous_self": true,
+      "representation_constraints_are_empirical": false,
+      "semantic_contract": "Event-sourced reducer: apply only explicit scoped events, ordered in time, passing the executable issuer guard and expected-version checks. Generating the event/payload remains the actor/institution process, never an inference from attachment, mere intent or a pending judgment.",
+      "source_form": "RECORD",
+      "source_parent_ids": [
+        "extension.evenements_monde",
+        "individu.croyance[proposition]",
+        "individu.intention_engagee",
+        "individu.temps_disponible"
+      ],
+      "upstream_event_generation_status": "separate process retained, not claimed solved by this reducer"
+    },
+    {
+      "actual_empirical_values_supplied": false,
+      "authority": "vue",
+      "blockers": [],
+      "bound_params": {
+        "active_at_now": true,
+        "base_where": {
+          "args": [
+            {
+              "args": [
+                {
+                  "args": [
+                    {
+                      "ref": "row.subject"
+                    },
+                    {
+                      "ref": "context.person"
+                    }
+                  ],
+                  "op": "eq"
+                },
+                {
+                  "args": [
+                    {
+                      "ref": "row.object"
+                    },
+                    {
+                      "ref": "context.person"
+                    }
+                  ],
+                  "op": "eq"
+                }
+              ],
+              "op": "or"
+            },
+            {
+              "args": [
+                {
+                  "ref": "row.kind"
+                },
+                {
+                  "const": "information_contact"
+                }
+              ],
+              "op": "eq"
+            }
+          ],
+          "op": "and"
+        },
+        "distinct_on": [
+          "id"
+        ],
+        "evaluate_record_condition": false,
+        "joins": [
+          {
+            "as": "channel",
+            "cardinality": "one",
+            "left_key": {
+              "ref": "row.data.channel"
+            },
+            "right_key": "id",
+            "table": "channels"
+          },
+          {
+            "as": "messages",
+            "cardinality": "many",
+            "left_key": {
+              "ref": "row.data.channel"
+            },
+            "right_key": "channel_id",
+            "table": "messages"
+          }
+        ],
+        "select": "record",
+        "sources": [
+          "contacts"
+        ],
+        "where": {
+          "const": true
+        }
+      },
+      "choice_provenance": {
+        "causal_inference": false,
+        "kind": "explicit_design_arbitrage",
+        "source_registry_item": "individu.contacts_informationnels"
+      },
+      "compile_status": "EXECUTABLE_CONTRACT",
+      "compiler_added_dependency_ids": [],
+      "domain": "GRAPH[émetteurs, récepteurs, canaux, droits]",
+      "families_preserved": true,
+      "family": "graphes_contact_contention_circulation",
+      "id": "individu.contacts_informationnels",
+      "initialization_context_ids": [],
+      "initialization_parent_ids": [],
+      "initialization_status": "external_data_or_initializer_required",
+      "input_ports": {
+        "context": {
+          "binding": "person/object/time bindings supplied by caller, never an invented item formula.",
+          "shape": "context object specified by input_schema",
+          "source_ids": []
+        },
+        "tables": {
+          "binding": "Fields and intrinsic query selected by this compiler; supplying their values is ordinary library input.",
+          "shape": "named normalized tables specified by input_schema",
+          "source_ids": [
+            "commun.graphe_de_contact",
+            "commun.graphe_de_circulation",
+            "commun.messages_en_transit"
+          ]
+        }
+      },
+      "input_schema": {
+        "context": {
+          "now": "exact physical time",
+          "person": "individual ID"
+        },
+        "tables": {
+          "channels": {
+            "normalized_row_schema": {
+              "condition": "explicit predicate AST when applicability is conditional; absence never assumed true",
+              "data": "typed payload preserving original conditions, provenance, uncertainty and units",
+              "end": "exact physical time or null for open validity",
+              "id": "globally stable record identity or explicit source+version identity",
+              "kind": "explicit typed relation, no implicit text classifier",
+              "object": "target/resource/contract ID according to the source mapping",
+              "start": "exact physical time",
+              "subject": "actor/holder/recipient ID according to the source mapping"
+            },
+            "source_ids": [
+              "commun.graphe_de_circulation"
+            ]
+          },
+          "contacts": {
+            "normalized_row_schema": {
+              "condition": "explicit predicate AST when applicability is conditional; absence never assumed true",
+              "data": "typed payload preserving original conditions, provenance, uncertainty and units",
+              "end": "exact physical time or null for open validity",
+              "id": "globally stable record identity or explicit source+version identity",
+              "kind": "explicit typed relation, no implicit text classifier",
+              "object": "target/resource/contract ID according to the source mapping",
+              "start": "exact physical time",
+              "subject": "actor/holder/recipient ID according to the source mapping"
+            },
+            "source_ids": [
+              "commun.graphe_de_contact"
+            ]
+          },
+          "messages": {
+            "normalized_row_schema": {
+              "condition": "explicit predicate AST when applicability is conditional; absence never assumed true",
+              "data": "typed payload preserving original conditions, provenance, uncertainty and units",
+              "end": "exact physical time or null for open validity",
+              "id": "globally stable record identity or explicit source+version identity",
+              "kind": "explicit typed relation, no implicit text classifier",
+              "object": "target/resource/contract ID according to the source mapping",
+              "start": "exact physical time",
+              "subject": "actor/holder/recipient ID according to the source mapping"
+            },
+            "source_ids": [
+              "commun.messages_en_transit"
+            ]
+          }
+        }
+      },
+      "item_causal_validation": "not_executed",
+      "item_executable_from_supplied_ports": true,
+      "kernel_id": "relational_query",
+      "knowledge_kind": "chosen_register_operator_not_empirical_law",
+      "layer": "individu",
+      "operations": [
+        "bind the declared typed source tables",
+        "execute the intrinsic query/reducer",
+        "preserve conditions/provenance and reject missing fields instead of inventing values"
+      ],
+      "parameter_requirements": [
+        "Intrinsic meaning is fixed in bound_params; no client query design required."
+      ],
+      "previous_self": false,
+      "representation_constraints_are_empirical": false,
+      "second_pass_decision": {
+        "previous_status": "BLOCKED_SEMANTICS",
+        "reason": "The operator and normalized input schema are now explicitly chosen; lack of a world-engine adapter is not a missing mathematical operator."
+      },
+      "semantic_contract": "Information-contact edges, channel record and messages associated with that channel. Right clauses are preserved; presence of a channel is not proof every message is readable.",
+      "source_form": "VUE",
+      "source_parent_ids": [
+        "commun.graphe_de_circulation",
+        "commun.graphe_de_contact",
+        "commun.messages_en_transit"
+      ]
+    },
+    {
+      "actual_empirical_values_supplied": false,
+      "authority": "vue",
+      "blockers": [],
+      "bound_params": {
+        "active_at_now": true,
+        "base_where": {
+          "args": [
+            {
+              "args": [
+                {
+                  "args": [
+                    {
+                      "ref": "row.subject"
+                    },
+                    {
+                      "ref": "context.person"
+                    }
+                  ],
+                  "op": "eq"
+                },
+                {
+                  "args": [
+                    {
+                      "ref": "row.object"
+                    },
+                    {
+                      "ref": "context.person"
+                    }
+                  ],
+                  "op": "eq"
+                }
+              ],
+              "op": "or"
+            },
+            {
+              "args": [
+                {
+                  "ref": "row.kind"
+                },
+                {
+                  "const": "physical_contact"
+                }
+              ],
+              "op": "eq"
+            }
+          ],
+          "op": "and"
+        },
+        "distinct_on": [
+          "id"
+        ],
+        "evaluate_record_condition": false,
+        "joins": [
+          {
+            "as": "duration",
+            "cardinality": "one",
+            "left_key": {
+              "ref": "row.id"
+            },
+            "right_key": "contact_id",
+            "table": "durations"
+          },
+          {
+            "as": "intensity",
+            "cardinality": "one",
+            "left_key": {
+              "ref": "row.id"
+            },
+            "right_key": "contact_id",
+            "table": "intensities"
+          }
+        ],
+        "select": "record",
+        "sources": [
+          "contacts"
+        ],
+        "where": {
+          "const": true
+        }
+      },
+      "choice_provenance": {
+        "causal_inference": false,
+        "kind": "explicit_design_arbitrage",
+        "source_registry_item": "individu.contacts_physiques"
+      },
+      "compile_status": "EXECUTABLE_CONTRACT",
+      "compiler_added_dependency_ids": [],
+      "domain": "GRAPH[personnes, lieux, modes de contact datés]",
+      "families_preserved": true,
+      "family": "graphes_contact_contention_circulation",
+      "id": "individu.contacts_physiques",
+      "initialization_context_ids": [],
+      "initialization_parent_ids": [],
+      "initialization_status": "external_data_or_initializer_required",
+      "input_ports": {
+        "context": {
+          "binding": "person/object/time bindings supplied by caller, never an invented item formula.",
+          "shape": "context object specified by input_schema",
+          "source_ids": []
+        },
+        "tables": {
+          "binding": "Fields and intrinsic query selected by this compiler; supplying their values is ordinary library input.",
+          "shape": "named normalized tables specified by input_schema",
+          "source_ids": [
+            "commun.graphe_de_contact",
+            "commun.duree_de_contact[contact]",
+            "commun.intensite_de_contact[contact]"
+          ]
+        }
+      },
+      "input_schema": {
+        "context": {
+          "now": "exact physical time",
+          "person": "individual ID"
+        },
+        "tables": {
+          "contacts": {
+            "normalized_row_schema": {
+              "condition": "explicit predicate AST when applicability is conditional; absence never assumed true",
+              "data": "typed payload preserving original conditions, provenance, uncertainty and units",
+              "end": "exact physical time or null for open validity",
+              "id": "globally stable record identity or explicit source+version identity",
+              "kind": "explicit typed relation, no implicit text classifier",
+              "object": "target/resource/contract ID according to the source mapping",
+              "start": "exact physical time",
+              "subject": "actor/holder/recipient ID according to the source mapping"
+            },
+            "source_ids": [
+              "commun.graphe_de_contact"
+            ]
+          },
+          "durations": {
+            "normalized_row_schema": {
+              "condition": "explicit predicate AST when applicability is conditional; absence never assumed true",
+              "data": "typed payload preserving original conditions, provenance, uncertainty and units",
+              "end": "exact physical time or null for open validity",
+              "id": "globally stable record identity or explicit source+version identity",
+              "kind": "explicit typed relation, no implicit text classifier",
+              "object": "target/resource/contract ID according to the source mapping",
+              "start": "exact physical time",
+              "subject": "actor/holder/recipient ID according to the source mapping"
+            },
+            "source_ids": [
+              "commun.duree_de_contact[contact]"
+            ]
+          },
+          "intensities": {
+            "normalized_row_schema": {
+              "condition": "explicit predicate AST when applicability is conditional; absence never assumed true",
+              "data": "typed payload preserving original conditions, provenance, uncertainty and units",
+              "end": "exact physical time or null for open validity",
+              "id": "globally stable record identity or explicit source+version identity",
+              "kind": "explicit typed relation, no implicit text classifier",
+              "object": "target/resource/contract ID according to the source mapping",
+              "start": "exact physical time",
+              "subject": "actor/holder/recipient ID according to the source mapping"
+            },
+            "source_ids": [
+              "commun.intensite_de_contact[contact]"
+            ]
+          }
+        }
+      },
+      "item_causal_validation": "not_executed",
+      "item_executable_from_supplied_ports": true,
+      "kernel_id": "relational_query",
+      "knowledge_kind": "chosen_register_operator_not_empirical_law",
+      "layer": "individu",
+      "operations": [
+        "bind the declared typed source tables",
+        "execute the intrinsic query/reducer",
+        "preserve conditions/provenance and reject missing fields instead of inventing values"
+      ],
+      "parameter_requirements": [
+        "Intrinsic meaning is fixed in bound_params; no client query design required."
+      ],
+      "previous_self": false,
+      "representation_constraints_are_empirical": false,
+      "second_pass_decision": {
+        "previous_status": "BLOCKED_SEMANTICS",
+        "reason": "The operator and normalized input schema are now explicitly chosen; lack of a world-engine adapter is not a missing mathematical operator."
+      },
+      "semantic_contract": "Incident actual physical-contact edges at the requested time, joined to declared duration and intensity. Position influences construction of the authoritative graph, not an extra invented contact in this projection.",
+      "source_form": "VUE",
+      "source_parent_ids": [
+        "commun.duree_de_contact[contact]",
+        "commun.graphe_de_contact",
+        "commun.intensite_de_contact[contact]",
+        "individu.position"
+      ]
+    },
+    {
+      "actual_empirical_values_supplied": false,
+      "authority": "vue",
+      "blockers": [],
+      "bound_params": {
+        "active_at_now": true,
+        "base_where": {
+          "args": [
+            {
+              "args": [
+                {
+                  "ref": "row.subject"
+                },
+                {
+                  "ref": "context.person"
+                }
+              ],
+              "op": "eq"
+            },
+            {
+              "args": [
+                {
+                  "ref": "row.kind"
+                },
+                {
+                  "const": "credit_position"
+                }
+              ],
+              "op": "eq"
+            }
+          ],
+          "op": "and"
+        },
+        "distinct_on": [
+          "@value"
+        ],
+        "evaluate_record_condition": false,
+        "joins": [
+          {
+            "as": "contract",
+            "cardinality": "one",
+            "left_key": {
+              "ref": "row.object"
+            },
+            "right_key": "id",
+            "table": "contracts"
+          }
+        ],
+        "select": {
+          "$value": {
+            "ref": "row.object"
+          }
+        },
+        "sources": [
+          "positions"
+        ],
+        "where": {
+          "const": true
+        }
+      },
+      "choice_provenance": {
+        "causal_inference": false,
+        "kind": "explicit_design_arbitrage",
+        "source_registry_item": "individu.creances_detenues"
+      },
+      "compile_status": "EXECUTABLE_CONTRACT",
+      "compiler_added_dependency_ids": [],
+      "domain": "SET[identifiants de contrats financiers]",
+      "families_preserved": true,
+      "family": "stocks_materiels_et_engagements",
+      "id": "individu.creances_detenues",
+      "initialization_context_ids": [],
+      "initialization_parent_ids": [],
+      "initialization_status": "external_data_or_initializer_required",
+      "input_ports": {
+        "context": {
+          "binding": "person/object/time bindings supplied by caller, never an invented item formula.",
+          "shape": "context object specified by input_schema",
+          "source_ids": []
+        },
+        "tables": {
+          "binding": "Fields and intrinsic query selected by this compiler; supplying their values is ordinary library input.",
+          "shape": "named normalized tables specified by input_schema",
+          "source_ids": [
+            "commun.positions_creditrices[contrat]",
+            "commun.engagements"
+          ]
+        }
+      },
+      "input_schema": {
+        "context": {
+          "now": "exact physical time",
+          "person": "individual ID"
+        },
+        "tables": {
+          "contracts": {
+            "normalized_row_schema": {
+              "condition": "explicit predicate AST when applicability is conditional; absence never assumed true",
+              "data": "typed payload preserving original conditions, provenance, uncertainty and units",
+              "end": "exact physical time or null for open validity",
+              "id": "globally stable record identity or explicit source+version identity",
+              "kind": "explicit typed relation, no implicit text classifier",
+              "object": "target/resource/contract ID according to the source mapping",
+              "start": "exact physical time",
+              "subject": "actor/holder/recipient ID according to the source mapping"
+            },
+            "source_ids": [
+              "commun.engagements"
+            ]
+          },
+          "positions": {
+            "normalized_row_schema": {
+              "condition": "explicit predicate AST when applicability is conditional; absence never assumed true",
+              "data": "typed payload preserving original conditions, provenance, uncertainty and units",
+              "end": "exact physical time or null for open validity",
+              "id": "globally stable record identity or explicit source+version identity",
+              "kind": "explicit typed relation, no implicit text classifier",
+              "object": "target/resource/contract ID according to the source mapping",
+              "start": "exact physical time",
+              "subject": "actor/holder/recipient ID according to the source mapping"
+            },
+            "source_ids": [
+              "commun.positions_creditrices[contrat]"
+            ]
+          }
+        }
+      },
+      "item_causal_validation": "not_executed",
+      "item_executable_from_supplied_ports": true,
+      "kernel_id": "relational_query",
+      "knowledge_kind": "chosen_register_operator_not_empirical_law",
+      "layer": "individu",
+      "operations": [
+        "bind the declared typed source tables",
+        "execute the intrinsic query/reducer",
+        "preserve conditions/provenance and reject missing fields instead of inventing values"
+      ],
+      "parameter_requirements": [
+        "Intrinsic meaning is fixed in bound_params; no client query design required."
+      ],
+      "previous_self": false,
+      "representation_constraints_are_empirical": false,
+      "second_pass_decision": {
+        "previous_status": "BLOCKED_SEMANTICS",
+        "reason": "The operator and normalized input schema are now explicitly chosen; lack of a world-engine adapter is not a missing mathematical operator."
+      },
+      "semantic_contract": "Set of contract identities with active registered positions of this person. Contract details and amounts remain in their authorities; amounts are not created by this projection.",
+      "source_form": "VUE",
+      "source_parent_ids": [
+        "commun.engagements",
+        "commun.positions_creditrices[contrat]"
+      ]
+    },
+    {
+      "actual_empirical_values_supplied": false,
+      "authority": "vue",
+      "blockers": [],
+      "bound_params": {
+        "direction": "outflow"
+      },
+      "choice_provenance": {
+        "causal_inference": false,
+        "kind": "explicit_design_arbitrage",
+        "source_registry_item": "individu.debit_depenses[devise]"
+      },
+      "compile_status": "EXECUTABLE_CONTRACT",
+      "compiler_added_dependency_ids": [
+        "commun.titres_exclusifs[objet,droit]"
+      ],
+      "domain": "Q>=0[monnaie/temps]",
+      "families_preserved": true,
+      "family": "flux",
+      "id": "individu.debit_depenses[devise]",
+      "initialization_context_ids": [],
+      "initialization_parent_ids": [],
+      "initialization_status": "external_data_or_initializer_required",
+      "input_ports": {
+        "context": {
+          "binding": "explicit owned account IDs, currency and half-open time window; no implicit ownership inference",
+          "shape": {
+            "accounts": "list of account IDs",
+            "currency": "currency ID",
+            "window_end": "time",
+            "window_start": "time"
+          },
+          "source_ids": [
+            "commun.titres_exclusifs[objet,droit]",
+            "extension.temps_physique"
+          ]
+        },
+        "postings": {
+          "binding": "retain counterpart postings for conservation and net selected-account transfers",
+          "shape": "complete double-entry posting transactions; fields in input_schema",
+          "source_ids": [
+            "commun.ecritures_comptables"
+          ]
+        }
+      },
+      "input_schema": {
+        "context": {
+          "accounts": "list of account IDs",
+          "currency": "currency ID",
+          "window_end": "time",
+          "window_start": "time"
+        },
+        "postings": {
+          "fields": [
+            "id",
+            "transaction",
+            "currency",
+            "account",
+            "amount",
+            "time"
+          ]
+        }
+      },
+      "item_causal_validation": "not_executed",
+      "item_executable_from_supplied_ports": true,
+      "kernel_id": "ledger_flow",
+      "knowledge_kind": "chosen_register_operator_not_empirical_law",
+      "layer": "individu",
+      "operations": [
+        "validate complete balanced transactions by currency",
+        "net all selected accounts per transaction",
+        "sum positive inflow or outflow magnitudes",
+        "divide by explicit positive observation duration"
+      ],
+      "parameter_requirements": [
+        "Intrinsic meaning is fixed in bound_params; no client query design required."
+      ],
+      "previous_self": false,
+      "representation_constraints_are_empirical": false,
+      "second_pass_decision": {
+        "previous_status": "BLOCKED_SEMANTICS",
+        "reason": "The operator and normalized input schema are now explicitly chosen; lack of a world-engine adapter is not a missing mathematical operator."
+      },
+      "semantic_contract": "Net external cash movements per transaction and unit time; transfers between the same person’s accounts cancel. Inflows are not asserted economic profit: loan/sale/wage counterparties remain recorded.",
+      "source_form": "VUE",
+      "source_parent_ids": [
+        "commun.ecritures_comptables",
+        "commun.engagements",
+        "extension.temps_physique"
+      ]
+    },
+    {
+      "actual_empirical_values_supplied": false,
+      "authority": "vue",
+      "blockers": [],
+      "bound_params": {
+        "direction": "inflow"
+      },
+      "choice_provenance": {
+        "causal_inference": false,
+        "kind": "explicit_design_arbitrage",
+        "source_registry_item": "individu.debit_gains[devise]"
+      },
+      "compile_status": "EXECUTABLE_CONTRACT",
+      "compiler_added_dependency_ids": [
+        "commun.titres_exclusifs[objet,droit]"
+      ],
+      "domain": "Q>=0[monnaie/temps]",
+      "families_preserved": true,
+      "family": "flux",
+      "id": "individu.debit_gains[devise]",
+      "initialization_context_ids": [],
+      "initialization_parent_ids": [],
+      "initialization_status": "external_data_or_initializer_required",
+      "input_ports": {
+        "context": {
+          "binding": "explicit owned account IDs, currency and half-open time window; no implicit ownership inference",
+          "shape": {
+            "accounts": "list of account IDs",
+            "currency": "currency ID",
+            "window_end": "time",
+            "window_start": "time"
+          },
+          "source_ids": [
+            "commun.titres_exclusifs[objet,droit]",
+            "extension.temps_physique"
+          ]
+        },
+        "postings": {
+          "binding": "retain counterpart postings for conservation and net selected-account transfers",
+          "shape": "complete double-entry posting transactions; fields in input_schema",
+          "source_ids": [
+            "commun.ecritures_comptables"
+          ]
+        }
+      },
+      "input_schema": {
+        "context": {
+          "accounts": "list of account IDs",
+          "currency": "currency ID",
+          "window_end": "time",
+          "window_start": "time"
+        },
+        "postings": {
+          "fields": [
+            "id",
+            "transaction",
+            "currency",
+            "account",
+            "amount",
+            "time"
+          ]
+        }
+      },
+      "item_causal_validation": "not_executed",
+      "item_executable_from_supplied_ports": true,
+      "kernel_id": "ledger_flow",
+      "knowledge_kind": "chosen_register_operator_not_empirical_law",
+      "layer": "individu",
+      "operations": [
+        "validate complete balanced transactions by currency",
+        "net all selected accounts per transaction",
+        "sum positive inflow or outflow magnitudes",
+        "divide by explicit positive observation duration"
+      ],
+      "parameter_requirements": [
+        "Intrinsic meaning is fixed in bound_params; no client query design required."
+      ],
+      "previous_self": false,
+      "representation_constraints_are_empirical": false,
+      "second_pass_decision": {
+        "previous_status": "BLOCKED_SEMANTICS",
+        "reason": "The operator and normalized input schema are now explicitly chosen; lack of a world-engine adapter is not a missing mathematical operator."
+      },
+      "semantic_contract": "Net external cash movements per transaction and unit time; transfers between the same person’s accounts cancel. Inflows are not asserted economic profit: loan/sale/wage counterparties remain recorded.",
+      "source_form": "VUE",
+      "source_parent_ids": [
+        "commun.ecritures_comptables",
+        "commun.engagements",
+        "extension.temps_physique"
+      ]
+    },
+    {
+      "actual_empirical_values_supplied": false,
+      "authority": "vue",
+      "blockers": [],
+      "bound_params": {
+        "mode": "count",
+        "query": {
+          "active_at_now": false,
+          "distinct_on": [
+            "id"
+          ],
+          "evaluate_record_condition": false,
+          "joins": [],
+          "select": "record",
+          "sources": [
+            "episodes"
+          ],
+          "where": {
+            "args": [
+              {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "ref": "row.subject"
+                      },
+                      {
+                        "ref": "context.person"
+                      }
+                    ],
+                    "op": "eq"
+                  },
+                  {
+                    "args": [
+                      {
+                        "ref": "row.kind"
+                      },
+                      {
+                        "const": "message_emitted"
+                      }
+                    ],
+                    "op": "eq"
+                  },
+                  {
+                    "args": [
+                      {
+                        "ref": "row.time"
+                      },
+                      {
+                        "ref": "context.window_start"
+                      }
+                    ],
+                    "op": "ge"
+                  },
+                  {
+                    "args": [
+                      {
+                        "ref": "row.time"
+                      },
+                      {
+                        "ref": "context.window_end"
+                      }
+                    ],
+                    "op": "lt"
+                  }
+                ],
+                "op": "and"
+              },
+              {
+                "args": [
+                  {
+                    "ref": "row.data.channel"
+                  },
+                  {
+                    "ref": "context.channel"
+                  }
+                ],
+                "op": "eq"
+              }
+            ],
+            "op": "and"
+          }
+        }
+      },
+      "choice_provenance": {
+        "causal_inference": false,
+        "kind": "explicit_design_arbitrage",
+        "source_registry_item": "individu.debit_messages[canal]"
+      },
+      "compile_status": "EXECUTABLE_CONTRACT",
+      "compiler_added_dependency_ids": [],
+      "domain": "Q>=0[messages/temps]",
+      "families_preserved": true,
+      "family": "flux",
+      "id": "individu.debit_messages[canal]",
+      "initialization_context_ids": [],
+      "initialization_parent_ids": [],
+      "initialization_status": "external_data_or_initializer_required",
+      "input_ports": {
+        "context": {
+          "binding": "person/object/time bindings supplied by caller, never an invented item formula.",
+          "shape": "context object specified by input_schema",
+          "source_ids": []
+        },
+        "tables": {
+          "binding": "Fields and intrinsic query selected by this compiler; supplying their values is ordinary library input.",
+          "shape": "named normalized tables specified by input_schema",
+          "source_ids": [
+            "extension.evenements_monde",
+            "commun.messages_en_transit"
+          ]
+        }
+      },
+      "input_schema": {
+        "context": {
+          "channel": "channel ID if applicable",
+          "person": "actor ID",
+          "resource": "resource ID if applicable",
+          "unit": "resource unit if applicable",
+          "window_end": "time",
+          "window_start": "time"
+        },
+        "tables": {
+          "episodes": {
+            "normalized_row_schema": {
+              "condition": "explicit predicate AST when applicability is conditional; absence never assumed true",
+              "data": "typed payload preserving original conditions, provenance, uncertainty and units",
+              "end": "exact physical time or null for open validity",
+              "id": "globally stable record identity or explicit source+version identity",
+              "kind": "explicit typed relation, no implicit text classifier",
+              "object": "target/resource/contract ID according to the source mapping",
+              "start": "exact physical time",
+              "subject": "actor/holder/recipient ID according to the source mapping"
+            },
+            "source_ids": [
+              "extension.evenements_monde",
+              "commun.messages_en_transit"
+            ]
+          }
+        }
+      },
+      "item_causal_validation": "not_executed",
+      "item_executable_from_supplied_ports": true,
+      "kernel_id": "relational_rate",
+      "knowledge_kind": "chosen_register_operator_not_empirical_law",
+      "layer": "individu",
+      "operations": [
+        "bind the declared typed source tables",
+        "execute the intrinsic query/reducer",
+        "preserve conditions/provenance and reject missing fields instead of inventing values"
+      ],
+      "parameter_requirements": [
+        "Intrinsic meaning is fixed in bound_params; no client query design required."
+      ],
+      "previous_self": false,
+      "representation_constraints_are_empirical": false,
+      "second_pass_decision": {
+        "previous_status": "BLOCKED_SEMANTICS",
+        "reason": "The operator and normalized input schema are now explicitly chosen; lack of a world-engine adapter is not a missing mathematical operator."
+      },
+      "semantic_contract": "Rate of actual emitted messages, or ingested resource quantity, in an explicit half-open window. Episode identity deduplicates transit/log copies. Food constituent quantity uses the composition snapshot at consumption, never its later state.",
+      "source_form": "VUE",
+      "source_parent_ids": [
+        "commun.messages_en_transit",
+        "extension.evenements_monde",
+        "extension.temps_physique"
+      ]
+    },
+    {
+      "actual_empirical_values_supplied": false,
+      "authority": "vue",
+      "blockers": [],
+      "bound_params": {
+        "active_at_now": true,
+        "base_where": {
+          "args": [
+            {
+              "args": [
+                {
+                  "ref": "row.subject"
+                },
+                {
+                  "ref": "context.person"
+                }
+              ],
+              "op": "eq"
+            },
+            {
+              "args": [
+                {
+                  "ref": "row.kind"
+                },
+                {
+                  "const": "debt_position"
+                }
+              ],
+              "op": "eq"
+            }
+          ],
+          "op": "and"
+        },
+        "distinct_on": [
+          "@value"
+        ],
+        "evaluate_record_condition": false,
+        "joins": [
+          {
+            "as": "contract",
+            "cardinality": "one",
+            "left_key": {
+              "ref": "row.object"
+            },
+            "right_key": "id",
+            "table": "contracts"
+          }
+        ],
+        "select": {
+          "$value": {
+            "ref": "row.object"
+          }
+        },
+        "sources": [
+          "positions"
+        ],
+        "where": {
+          "const": true
+        }
+      },
+      "choice_provenance": {
+        "causal_inference": false,
+        "kind": "explicit_design_arbitrage",
+        "source_registry_item": "individu.dettes_contractees"
+      },
+      "compile_status": "EXECUTABLE_CONTRACT",
+      "compiler_added_dependency_ids": [],
+      "domain": "SET[identifiants de contrats financiers]",
+      "families_preserved": true,
+      "family": "stocks_materiels_et_engagements",
+      "id": "individu.dettes_contractees",
+      "initialization_context_ids": [],
+      "initialization_parent_ids": [],
+      "initialization_status": "external_data_or_initializer_required",
+      "input_ports": {
+        "context": {
+          "binding": "person/object/time bindings supplied by caller, never an invented item formula.",
+          "shape": "context object specified by input_schema",
+          "source_ids": []
+        },
+        "tables": {
+          "binding": "Fields and intrinsic query selected by this compiler; supplying their values is ordinary library input.",
+          "shape": "named normalized tables specified by input_schema",
+          "source_ids": [
+            "commun.positions_debitrices[contrat]",
+            "commun.engagements"
+          ]
+        }
+      },
+      "input_schema": {
+        "context": {
+          "now": "exact physical time",
+          "person": "individual ID"
+        },
+        "tables": {
+          "contracts": {
+            "normalized_row_schema": {
+              "condition": "explicit predicate AST when applicability is conditional; absence never assumed true",
+              "data": "typed payload preserving original conditions, provenance, uncertainty and units",
+              "end": "exact physical time or null for open validity",
+              "id": "globally stable record identity or explicit source+version identity",
+              "kind": "explicit typed relation, no implicit text classifier",
+              "object": "target/resource/contract ID according to the source mapping",
+              "start": "exact physical time",
+              "subject": "actor/holder/recipient ID according to the source mapping"
+            },
+            "source_ids": [
+              "commun.engagements"
+            ]
+          },
+          "positions": {
+            "normalized_row_schema": {
+              "condition": "explicit predicate AST when applicability is conditional; absence never assumed true",
+              "data": "typed payload preserving original conditions, provenance, uncertainty and units",
+              "end": "exact physical time or null for open validity",
+              "id": "globally stable record identity or explicit source+version identity",
+              "kind": "explicit typed relation, no implicit text classifier",
+              "object": "target/resource/contract ID according to the source mapping",
+              "start": "exact physical time",
+              "subject": "actor/holder/recipient ID according to the source mapping"
+            },
+            "source_ids": [
+              "commun.positions_debitrices[contrat]"
+            ]
+          }
+        }
+      },
+      "item_causal_validation": "not_executed",
+      "item_executable_from_supplied_ports": true,
+      "kernel_id": "relational_query",
+      "knowledge_kind": "chosen_register_operator_not_empirical_law",
+      "layer": "individu",
+      "operations": [
+        "bind the declared typed source tables",
+        "execute the intrinsic query/reducer",
+        "preserve conditions/provenance and reject missing fields instead of inventing values"
+      ],
+      "parameter_requirements": [
+        "Intrinsic meaning is fixed in bound_params; no client query design required."
+      ],
+      "previous_self": false,
+      "representation_constraints_are_empirical": false,
+      "second_pass_decision": {
+        "previous_status": "BLOCKED_SEMANTICS",
+        "reason": "The operator and normalized input schema are now explicitly chosen; lack of a world-engine adapter is not a missing mathematical operator."
+      },
+      "semantic_contract": "Set of contract identities with active registered positions of this person. Contract details and amounts remain in their authorities; amounts are not created by this projection.",
+      "source_form": "VUE",
+      "source_parent_ids": [
+        "commun.engagements",
+        "commun.positions_debitrices[contrat]"
+      ]
+    },
+    {
+      "actual_empirical_values_supplied": false,
+      "authority": "vue",
+      "blockers": [],
+      "bound_params": {
+        "active_at_now": true,
+        "distinct_on": [
+          "id"
+        ],
+        "evaluate_record_condition": true,
+        "joins": [],
+        "select": "record",
+        "sources": [
+          "rights",
+          "titles",
+          "rules"
+        ],
+        "where": {
+          "args": [
+            {
+              "args": [
+                {
+                  "args": [
+                    {
+                      "ref": "row.subject"
+                    },
+                    {
+                      "ref": "context.person"
+                    }
+                  ],
+                  "op": "eq"
+                },
+                {
+                  "args": [
+                    {
+                      "ref": "row.subject"
+                    },
+                    {
+                      "const": "*"
+                    }
+                  ],
+                  "op": "eq"
+                }
+              ],
+              "op": "or"
+            },
+            {
+              "args": [
+                {
+                  "ref": "row.kind"
+                },
+                {
+                  "const": [
+                    "access_right",
+                    "access_right_template"
+                  ]
+                }
+              ],
+              "op": "in"
+            },
+            {
+              "args": [
+                {
+                  "args": [
+                    {
+                      "ref": "row.object"
+                    },
+                    {
+                      "ref": "context.object"
+                    }
+                  ],
+                  "op": "eq"
+                },
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "ref": "row.kind"
+                        },
+                        {
+                          "const": "access_right_template"
+                        }
+                      ],
+                      "op": "eq"
+                    },
+                    {
+                      "args": [
+                        {
+                          "ref": "context.object"
+                        },
+                        {
+                          "ref": "row.data.scope_objects"
+                        }
+                      ],
+                      "op": "in"
+                    }
+                  ],
+                  "op": "and"
+                }
+              ],
+              "op": "or"
+            }
+          ],
+          "op": "and"
+        }
+      },
+      "choice_provenance": {
+        "causal_inference": false,
+        "kind": "explicit_design_arbitrage",
+        "source_registry_item": "individu.droits_acces[objet]"
+      },
+      "compilation_arbitrages": [
+        {
+          "reason": "Object-indexed rights must not leak rights over another object. Direct target or explicit template scope membership is required in addition to holder/time/condition.",
+          "status": "chosen_contract_not_empirical_validation",
+          "version": "semantic-choices-v2"
+        }
+      ],
+      "compile_status": "EXECUTABLE_CONTRACT",
+      "compiler_added_dependency_ids": [],
+      "domain": "SET[droits typés, titulaires, périmètres, échéances]",
+      "families_preserved": true,
+      "family": "graphes_contact_contention_circulation",
+      "id": "individu.droits_acces[objet]",
+      "initialization_context_ids": [],
+      "initialization_parent_ids": [],
+      "initialization_status": "external_data_or_initializer_required",
+      "input_ports": {
+        "context": {
+          "binding": "person/object/time bindings supplied by caller, never an invented item formula.",
+          "shape": "context object specified by input_schema",
+          "source_ids": []
+        },
+        "tables": {
+          "binding": "Fields and intrinsic query selected by this compiler; supplying their values is ordinary library input.",
+          "shape": "named normalized tables specified by input_schema",
+          "source_ids": [
+            "commun.droits_reconnus",
+            "commun.titres_exclusifs[objet,droit]",
+            "commun.regles_en_vigueur"
+          ]
+        }
+      },
+      "input_schema": {
+        "context": {
+          "eligibility": "case facts referenced by the explicit rule AST",
+          "now": "exact time",
+          "object": "queried object ID; required even when a rule condition is true",
+          "person": "individual ID"
+        },
+        "tables": {
+          "rights": {
+            "normalized_row_schema": {
+              "condition": "explicit predicate AST when applicability is conditional; absence never assumed true",
+              "data": "Typed payload; access_right_template must declare data.scope_objects as the explicit finite object-ID extent when not addressed directly to context.object.",
+              "end": "exact physical time or null for open validity",
+              "id": "globally stable record identity or explicit source+version identity",
+              "kind": "explicit typed relation, no implicit text classifier",
+              "object": "target/resource/contract ID according to the source mapping",
+              "start": "exact physical time",
+              "subject": "actor/holder/recipient ID according to the source mapping"
+            },
+            "source_ids": [
+              "commun.droits_reconnus"
+            ]
+          },
+          "rules": {
+            "normalized_row_schema": {
+              "condition": "explicit predicate AST when applicability is conditional; absence never assumed true",
+              "data": "Typed payload; access_right_template must declare data.scope_objects as the explicit finite object-ID extent when not addressed directly to context.object.",
+              "end": "exact physical time or null for open validity",
+              "id": "globally stable record identity or explicit source+version identity",
+              "kind": "explicit typed relation, no implicit text classifier",
+              "object": "target/resource/contract ID according to the source mapping",
+              "start": "exact physical time",
+              "subject": "actor/holder/recipient ID according to the source mapping"
+            },
+            "source_ids": [
+              "commun.regles_en_vigueur"
+            ]
+          },
+          "titles": {
+            "normalized_row_schema": {
+              "condition": "explicit predicate AST when applicability is conditional; absence never assumed true",
+              "data": "Typed payload; access_right_template must declare data.scope_objects as the explicit finite object-ID extent when not addressed directly to context.object.",
+              "end": "exact physical time or null for open validity",
+              "id": "globally stable record identity or explicit source+version identity",
+              "kind": "explicit typed relation, no implicit text classifier",
+              "object": "target/resource/contract ID according to the source mapping",
+              "start": "exact physical time",
+              "subject": "actor/holder/recipient ID according to the source mapping"
+            },
+            "source_ids": [
+              "commun.titres_exclusifs[objet,droit]"
+            ]
+          }
+        }
+      },
+      "item_causal_validation": "not_executed",
+      "item_executable_from_supplied_ports": true,
+      "kernel_id": "relational_query",
+      "knowledge_kind": "chosen_register_operator_not_empirical_law",
+      "layer": "individu",
+      "operations": [
+        "bind the declared typed source tables",
+        "execute the intrinsic query/reducer",
+        "preserve conditions/provenance and reject missing fields instead of inventing values"
+      ],
+      "parameter_requirements": [
+        "Intrinsic meaning is fixed in bound_params; no client query design required."
+      ],
+      "previous_self": false,
+      "representation_constraints_are_empirical": false,
+      "second_pass_decision": {
+        "previous_status": "BLOCKED_SEMANTICS",
+        "reason": "The operator and normalized input schema are now explicitly chosen; lack of a world-engine adapter is not a missing mathematical operator."
+      },
+      "semantic_contract": "Return currently applicable registered rights/obligations and their conditions. Rule templates remain marked as templates; no authority conflict is silently resolved and no coercive capacity is fabricated. Only this context.object is queried. A template with another object tag must explicitly include it in data.scope_objects; no implicit wildcard/perimeter expansion. Any jurisdiction-wide expansion is an upstream typed set operation, not a presumed membership.",
+      "source_form": "VUE",
+      "source_parent_ids": [
+        "commun.droits_reconnus",
+        "commun.regles_en_vigueur",
+        "commun.titres_exclusifs[objet,droit]"
+      ]
+    },
+    {
+      "actual_empirical_values_supplied": false,
+      "authority": "canonique",
+      "blockers": [],
+      "bound_params": {
+        "allowed_operations": [
+          "add",
+          "replace"
+        ],
+        "event_kinds": [
+          "self_identification_declared",
+          "self_identification_withdrawn"
+        ],
+        "guard": {
+          "args": [
+            {
+              "ref": "row.issuer"
+            },
+            {
+              "ref": "context.person"
+            }
+          ],
+          "op": "eq"
+        },
+        "property": "individu.identites_declarees",
+        "value_schema": {
+          "items": {
+            "properties": {
+              "id": {
+                "nonempty": true,
+                "type": "string"
+              },
+              "label": {
+                "nonempty": true,
+                "type": "string"
+              },
+              "scope": {
+                "nonempty": true,
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "label",
+              "scope"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "value_semantics": "self_identification"
+      },
+      "choice_provenance": {
+        "causal_inference": false,
+        "kind": "explicit_design_arbitrage",
+        "source_registry_item": "individu.identites_declarees"
+      },
+      "compilation_arbitrages": [
+        {
+          "reason": "Replace obsolete unresolved adapter placeholders with exact event/state/context ports and a typed payload. A reducer is executable on supplied events without claiming that their generation has been inferred.",
+          "status": "chosen_contract_not_empirical_validation",
+          "version": "semantic-choices-v2"
+        }
+      ],
+      "compile_status": "EXECUTABLE_CONTRACT",
+      "compiler_added_dependency_ids": [],
+      "declared_dependencies_not_direct_kernel_ports": [
+        "individu.intention_engagee",
+        "individu.normes_interiorisees[norme]",
+        "individu.attachement[objet]"
+      ],
+      "dependency_handling": "The event reducer executes storage/registration. Listed causal parents of event generation remain upstream; their biological/social mapping is not claimed solved by this reducer.",
+      "domain": "SET[identifications formulées par la personne]",
+      "families_preserved": true,
+      "family": "institutions_identite_legitimite",
+      "id": "individu.identites_declarees",
+      "initialization_context_ids": [],
+      "initialization_parent_ids": [
+        "extension.evenements_monde",
+        "commun.observations_disponibles[agent]"
+      ],
+      "initialization_status": "external_data_or_initializer_required",
+      "input_ports": {
+        "context": {
+          "binding": "person/index/time; institution issuer set comes from applicable rules, not an unexplained valid flag",
+          "shape": {
+            "now": "exact physical time",
+            "person": "subject ID",
+            "record_id": "unique scoped record ID"
+          },
+          "source_ids": [
+            "individu.intention_engagee",
+            "individu.normes_interiorisees[norme]",
+            "individu.attachement[objet]",
+            "extension.evenements_monde"
+          ],
+          "stage": "context"
+        },
+        "events": {
+          "binding": "events presented in strict (time, sequence) order; filtered by person/property, checked by guard and record scope",
+          "shape": "typed events declared in input_schema",
+          "source_ids": [
+            "extension.evenements_monde"
+          ],
+          "stage": "transition"
+        },
+        "state": {
+          "binding": "previous value of this same person and indexed record",
+          "shape": "versioned map of the previous scoped value; explicit empty map for creation",
+          "source_ids": [
+            "individu.identites_declarees"
+          ],
+          "stage": "previous_state"
+        }
+      },
+      "input_schema": {
+        "context": {
+          "now": "exact physical time",
+          "person": "subject ID",
+          "record_id": "unique scoped record ID"
+        },
+        "events": {
+          "fields": [
+            "id",
+            "subject",
+            "property",
+            "kind",
+            "issuer",
+            "time",
+            "sequence",
+            "operation"
+          ],
+          "operation": "add or version-checked replace of the single scoped record; typed value declared above",
+          "type": "array"
+        },
+        "state": {
+          "keys": "only context.record_id, or empty before add",
+          "record": {
+            "value": {
+              "items": {
+                "properties": {
+                  "id": {
+                    "nonempty": true,
+                    "type": "string"
+                  },
+                  "label": {
+                    "nonempty": true,
+                    "type": "string"
+                  },
+                  "scope": {
+                    "nonempty": true,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "label",
+                  "scope"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "version": "nonnegative integer version"
+          },
+          "type": "map"
+        }
+      },
+      "item_causal_validation": "not_executed",
+      "item_executable_from_supplied_ports": true,
+      "kernel_id": "scoped_event_transaction",
+      "knowledge_kind": "explicit_event_reducer_not_empirical_law",
+      "layer": "individu",
+      "operations": [
+        "validate scoped previous payload",
+        "filter event subject and property",
+        "validate event kind, strict time order and explicit issuer predicate",
+        "validate payload type and indexed scope",
+        "apply add or expected-version replacement; never infer a private preference or institutional decision"
+      ],
+      "parameter_requirements": [
+        "Intrinsic property/event kinds/issuer guard/payload type fixed in bound_params. Caller supplies typed state/events/context only; event generation remains a separate process."
+      ],
+      "previous_self": true,
+      "representation_constraints_are_empirical": false,
+      "semantic_contract": "Event-sourced reducer: apply only explicit scoped events, ordered in time, passing the executable issuer guard and expected-version checks. Generating the event/payload remains the actor/institution process, never an inference from attachment, mere intent or a pending judgment.",
+      "source_form": "RECORD",
+      "source_parent_ids": [
+        "extension.evenements_monde",
+        "individu.attachement[objet]",
+        "individu.intention_engagee",
+        "individu.normes_interiorisees[norme]"
+      ],
+      "upstream_event_generation_status": "separate process retained, not claimed solved by this reducer"
+    },
+    {
+      "actual_empirical_values_supplied": false,
+      "authority": "vue",
+      "blockers": [],
+      "bound_params": {
+        "mode": "sum",
+        "query": {
+          "active_at_now": false,
+          "distinct_on": [
+            "id"
+          ],
+          "evaluate_record_condition": false,
+          "joins": [],
+          "select": "record",
+          "sources": [
+            "episodes"
+          ],
+          "where": {
+            "args": [
+              {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "ref": "row.subject"
+                      },
+                      {
+                        "ref": "context.person"
+                      }
+                    ],
+                    "op": "eq"
+                  },
+                  {
+                    "args": [
+                      {
+                        "ref": "row.kind"
+                      },
+                      {
+                        "const": "ingestion_executed"
+                      }
+                    ],
+                    "op": "eq"
+                  },
+                  {
+                    "args": [
+                      {
+                        "ref": "row.time"
+                      },
+                      {
+                        "ref": "context.window_start"
+                      }
+                    ],
+                    "op": "ge"
+                  },
+                  {
+                    "args": [
+                      {
+                        "ref": "row.time"
+                      },
+                      {
+                        "ref": "context.window_end"
+                      }
+                    ],
+                    "op": "lt"
+                  }
+                ],
+                "op": "and"
+              },
+              {
+                "args": [
+                  {
+                    "ref": "row.data.resource"
+                  },
+                  {
+                    "ref": "context.resource"
+                  }
+                ],
+                "op": "eq"
+              }
+            ],
+            "op": "and"
+          }
+        },
+        "signed": false,
+        "unit": {
+          "$context": "unit"
+        },
+        "unit_field": "unit",
+        "value_field": "quantity"
+      },
+      "choice_provenance": {
+        "causal_inference": false,
+        "kind": "explicit_design_arbitrage",
+        "source_registry_item": "individu.ingestion[ressource]"
+      },
+      "compile_status": "EXECUTABLE_CONTRACT",
+      "compiler_added_dependency_ids": [],
+      "domain": "Q>=0[masse/temps]",
+      "families_preserved": true,
+      "family": "flux",
+      "id": "individu.ingestion[ressource]",
+      "initialization_context_ids": [],
+      "initialization_parent_ids": [],
+      "initialization_status": "external_data_or_initializer_required",
+      "input_ports": {
+        "context": {
+          "binding": "person/object/time bindings supplied by caller, never an invented item formula.",
+          "shape": "context object specified by input_schema",
+          "source_ids": []
+        },
+        "tables": {
+          "binding": "Fields and intrinsic query selected by this compiler; supplying their values is ordinary library input.",
+          "shape": "named normalized tables specified by input_schema",
+          "source_ids": [
+            "extension.activites_executees[personne]",
+            "commun.composition_lot[lot,substance]"
+          ]
+        }
+      },
+      "input_schema": {
+        "context": {
+          "channel": "channel ID if applicable",
+          "person": "actor ID",
+          "resource": "resource ID if applicable",
+          "unit": "resource unit if applicable",
+          "window_end": "time",
+          "window_start": "time"
+        },
+        "tables": {
+          "episodes": {
+            "normalized_row_schema": {
+              "condition": "explicit predicate AST when applicability is conditional; absence never assumed true",
+              "data": "typed payload preserving original conditions, provenance, uncertainty and units",
+              "end": "exact physical time or null for open validity",
+              "id": "globally stable record identity or explicit source+version identity",
+              "kind": "explicit typed relation, no implicit text classifier",
+              "object": "target/resource/contract ID according to the source mapping",
+              "start": "exact physical time",
+              "subject": "actor/holder/recipient ID according to the source mapping"
+            },
+            "source_ids": [
+              "extension.activites_executees[personne]",
+              "commun.composition_lot[lot,substance]"
+            ]
+          }
+        }
+      },
+      "item_causal_validation": "not_executed",
+      "item_executable_from_supplied_ports": true,
+      "kernel_id": "relational_rate",
+      "knowledge_kind": "chosen_register_operator_not_empirical_law",
+      "layer": "individu",
+      "operations": [
+        "bind the declared typed source tables",
+        "execute the intrinsic query/reducer",
+        "preserve conditions/provenance and reject missing fields instead of inventing values"
+      ],
+      "parameter_requirements": [
+        "Intrinsic meaning is fixed in bound_params; no client query design required."
+      ],
+      "previous_self": false,
+      "representation_constraints_are_empirical": false,
+      "second_pass_decision": {
+        "previous_status": "BLOCKED_SEMANTICS",
+        "reason": "The operator and normalized input schema are now explicitly chosen; lack of a world-engine adapter is not a missing mathematical operator."
+      },
+      "semantic_contract": "Rate of actual emitted messages, or ingested resource quantity, in an explicit half-open window. Episode identity deduplicates transit/log copies. Food constituent quantity uses the composition snapshot at consumption, never its later state.",
+      "source_form": "VUE",
+      "source_parent_ids": [
+        "commun.composition_lot[lot,substance]",
+        "extension.activites_executees[personne]"
+      ]
+    },
+    {
+      "actual_empirical_values_supplied": false,
+      "authority": "vue",
+      "blockers": [],
+      "bound_params": {
+        "active_at_now": true,
+        "distinct_on": [
+          "id"
+        ],
+        "evaluate_record_condition": false,
+        "joins": [],
+        "select": "record",
+        "sources": [
+          "care_edges",
+          "care_duties",
+          "contracts",
+          "parental_responsibilities"
+        ],
+        "where": {
+          "args": [
+            {
+              "args": [
+                {
+                  "args": [
+                    {
+                      "ref": "row.subject"
+                    },
+                    {
+                      "ref": "context.person"
+                    }
+                  ],
+                  "op": "eq"
+                },
+                {
+                  "args": [
+                    {
+                      "ref": "row.object"
+                    },
+                    {
+                      "ref": "context.person"
+                    }
+                  ],
+                  "op": "eq"
+                }
+              ],
+              "op": "or"
+            },
+            {
+              "args": [
+                {
+                  "ref": "row.kind"
+                },
+                {
+                  "const": [
+                    "care_dependency",
+                    "material_dependency",
+                    "legal_dependency"
+                  ]
+                }
+              ],
+              "op": "in"
+            }
+          ],
+          "op": "and"
+        }
+      },
+      "choice_provenance": {
+        "causal_inference": false,
+        "kind": "explicit_design_arbitrage",
+        "source_registry_item": "individu.liens_dependance"
+      },
+      "compile_status": "EXECUTABLE_CONTRACT",
+      "compiler_added_dependency_ids": [],
+      "domain": "GRAPH[aidant, dépendant, fonction, échéance]",
+      "families_preserved": true,
+      "family": "graphes_contact_contention_circulation",
+      "id": "individu.liens_dependance",
+      "initialization_context_ids": [],
+      "initialization_parent_ids": [],
+      "initialization_status": "external_data_or_initializer_required",
+      "input_ports": {
+        "context": {
+          "binding": "person/object/time bindings supplied by caller, never an invented item formula.",
+          "shape": "context object specified by input_schema",
+          "source_ids": []
+        },
+        "tables": {
+          "binding": "Fields and intrinsic query selected by this compiler; supplying their values is ordinary library input.",
+          "shape": "named normalized tables specified by input_schema",
+          "source_ids": [
+            "commun.reseau_de_dependance_de_soin",
+            "commun.obligations_de_soin",
+            "commun.engagements",
+            "foyer_equipage.graphe_parentalite"
+          ]
+        }
+      },
+      "input_schema": {
+        "context": {
+          "now": "exact physical time",
+          "person": "individual ID"
+        },
+        "tables": {
+          "care_duties": {
+            "normalized_row_schema": {
+              "condition": "explicit predicate AST when applicability is conditional; absence never assumed true",
+              "data": "typed payload preserving original conditions, provenance, uncertainty and units",
+              "end": "exact physical time or null for open validity",
+              "id": "globally stable record identity or explicit source+version identity",
+              "kind": "explicit typed relation, no implicit text classifier",
+              "object": "target/resource/contract ID according to the source mapping",
+              "start": "exact physical time",
+              "subject": "actor/holder/recipient ID according to the source mapping"
+            },
+            "source_ids": [
+              "commun.obligations_de_soin"
+            ]
+          },
+          "care_edges": {
+            "normalized_row_schema": {
+              "condition": "explicit predicate AST when applicability is conditional; absence never assumed true",
+              "data": "typed payload preserving original conditions, provenance, uncertainty and units",
+              "end": "exact physical time or null for open validity",
+              "id": "globally stable record identity or explicit source+version identity",
+              "kind": "explicit typed relation, no implicit text classifier",
+              "object": "target/resource/contract ID according to the source mapping",
+              "start": "exact physical time",
+              "subject": "actor/holder/recipient ID according to the source mapping"
+            },
+            "source_ids": [
+              "commun.reseau_de_dependance_de_soin"
+            ]
+          },
+          "contracts": {
+            "normalized_row_schema": {
+              "condition": "explicit predicate AST when applicability is conditional; absence never assumed true",
+              "data": "typed payload preserving original conditions, provenance, uncertainty and units",
+              "end": "exact physical time or null for open validity",
+              "id": "globally stable record identity or explicit source+version identity",
+              "kind": "explicit typed relation, no implicit text classifier",
+              "object": "target/resource/contract ID according to the source mapping",
+              "start": "exact physical time",
+              "subject": "actor/holder/recipient ID according to the source mapping"
+            },
+            "source_ids": [
+              "commun.engagements"
+            ]
+          },
+          "parental_responsibilities": {
+            "normalized_row_schema": {
+              "condition": "explicit predicate AST when applicability is conditional; absence never assumed true",
+              "data": "typed payload preserving original conditions, provenance, uncertainty and units",
+              "end": "exact physical time or null for open validity",
+              "id": "globally stable record identity or explicit source+version identity",
+              "kind": "explicit typed relation, no implicit text classifier",
+              "object": "target/resource/contract ID according to the source mapping",
+              "start": "exact physical time",
+              "subject": "actor/holder/recipient ID according to the source mapping"
+            },
+            "source_ids": [
+              "foyer_equipage.graphe_parentalite"
+            ]
+          }
+        }
+      },
+      "item_causal_validation": "not_executed",
+      "item_executable_from_supplied_ports": true,
+      "kernel_id": "relational_query",
+      "knowledge_kind": "chosen_register_operator_not_empirical_law",
+      "layer": "individu",
+      "operations": [
+        "bind the declared typed source tables",
+        "execute the intrinsic query/reducer",
+        "preserve conditions/provenance and reject missing fields instead of inventing values"
+      ],
+      "parameter_requirements": [
+        "Intrinsic meaning is fixed in bound_params; no client query design required."
+      ],
+      "previous_self": false,
+      "representation_constraints_are_empirical": false,
+      "second_pass_decision": {
+        "previous_status": "BLOCKED_SEMANTICS",
+        "reason": "The operator and normalized input schema are now explicitly chosen; lack of a world-engine adapter is not a missing mathematical operator."
+      },
+      "semantic_contract": "Union of recognized responsibility/dependency edges. A bare biological-parent link does not create a care obligation unless its source records that responsibility.",
+      "source_form": "VUE",
+      "source_parent_ids": [
+        "commun.engagements",
+        "commun.obligations_de_soin",
+        "commun.reseau_de_dependance_de_soin",
+        "foyer_equipage.graphe_parentalite"
+      ]
+    },
+    {
+      "actual_empirical_values_supplied": false,
+      "authority": "vue",
+      "blockers": [],
+      "bound_params": {
+        "active_at_now": false,
+        "distinct_on": [
+          "id"
+        ],
+        "evaluate_record_condition": false,
+        "joins": [],
+        "select": "record",
+        "sources": [
+          "observations"
+        ],
+        "where": {
+          "args": [
+            {
+              "args": [
+                {
+                  "ref": "row.subject"
+                },
+                {
+                  "ref": "context.person"
+                }
+              ],
+              "op": "eq"
+            },
+            {
+              "args": [
+                {
+                  "ref": "row.kind"
+                },
+                {
+                  "const": "interpreted_threat"
+                }
+              ],
+              "op": "eq"
+            }
+          ],
+          "op": "and"
+        }
+      },
+      "choice_provenance": {
+        "causal_inference": false,
+        "kind": "explicit_design_arbitrage",
+        "source_registry_item": "individu.menaces_recues"
+      },
+      "compile_status": "EXECUTABLE_CONTRACT",
+      "compiler_added_dependency_ids": [],
+      "domain": "SET[émetteur, objet, conditions, message, réception, preuves]",
+      "families_preserved": true,
+      "family": "protection_et_contrainte",
+      "id": "individu.menaces_recues",
+      "initialization_context_ids": [],
+      "initialization_parent_ids": [],
+      "initialization_status": "external_data_or_initializer_required",
+      "input_ports": {
+        "context": {
+          "binding": "person/object/time bindings supplied by caller, never an invented item formula.",
+          "shape": "context object specified by input_schema",
+          "source_ids": []
+        },
+        "tables": {
+          "binding": "Fields and intrinsic query selected by this compiler; supplying their values is ordinary library input.",
+          "shape": "named normalized tables specified by input_schema",
+          "source_ids": [
+            "individu.observations_disponibles",
+            "individu.provenance_croyance[proposition]"
+          ]
+        }
+      },
+      "input_schema": {
+        "context": {
+          "now": "exact physical time",
+          "person": "individual ID"
+        },
+        "tables": {
+          "observations": {
+            "normalized_row_schema": {
+              "condition": "explicit predicate AST when applicability is conditional; absence never assumed true",
+              "data": "typed payload preserving original conditions, provenance, uncertainty and units",
+              "end": "exact physical time or null for open validity",
+              "id": "globally stable record identity or explicit source+version identity",
+              "kind": "explicit typed relation, no implicit text classifier",
+              "object": "target/resource/contract ID according to the source mapping",
+              "start": "exact physical time",
+              "subject": "actor/holder/recipient ID according to the source mapping"
+            },
+            "source_ids": [
+              "individu.observations_disponibles",
+              "individu.provenance_croyance[proposition]"
+            ]
+          }
+        }
+      },
+      "item_causal_validation": "not_executed",
+      "item_executable_from_supplied_ports": true,
+      "kernel_id": "relational_query",
+      "knowledge_kind": "chosen_register_operator_not_empirical_law",
+      "layer": "individu",
+      "operations": [
+        "bind the declared typed source tables",
+        "execute the intrinsic query/reducer",
+        "preserve conditions/provenance and reject missing fields instead of inventing values"
+      ],
+      "parameter_requirements": [
+        "Intrinsic meaning is fixed in bound_params; no client query design required."
+      ],
+      "previous_self": false,
+      "representation_constraints_are_empirical": false,
+      "second_pass_decision": {
+        "previous_status": "BLOCKED_SEMANTICS",
+        "reason": "The operator and normalized input schema are now explicitly chosen; lack of a world-engine adapter is not a missing mathematical operator."
+      },
+      "semantic_contract": "Received acts/messages explicitly interpreted as threats by this actor, with attributed sender, condition and provenance. No automatic free-text classifier or access to hidden intent is claimed.",
+      "source_form": "VUE",
+      "source_parent_ids": [
+        "individu.observations_disponibles",
+        "individu.provenance_croyance[proposition]"
+      ]
+    },
+    {
+      "actual_empirical_values_supplied": false,
+      "authority": "canonique",
+      "blockers": [],
+      "bound_params": {
+        "allowed_operations": [
+          "add",
+          "replace"
+        ],
+        "event_kinds": [
+          "civil_name_change_registered"
+        ],
+        "guard": {
+          "args": [
+            {
+              "ref": "row.issuer"
+            },
+            {
+              "ref": "context.authorized_issuers"
+            }
+          ],
+          "op": "in"
+        },
+        "property": "individu.nom_civil",
+        "value_schema": {
+          "nonempty": true,
+          "type": "string"
+        },
+        "value_semantics": "civil_name"
+      },
+      "choice_provenance": {
+        "causal_inference": false,
+        "kind": "explicit_design_arbitrage",
+        "source_registry_item": "individu.nom_civil"
+      },
+      "compilation_arbitrages": [
+        {
+          "reason": "Replace obsolete unresolved adapter placeholders with exact event/state/context ports and a typed payload. A reducer is executable on supplied events without claiming that their generation has been inferred.",
+          "status": "chosen_contract_not_empirical_validation",
+          "version": "semantic-choices-v2"
+        }
+      ],
+      "compile_status": "EXECUTABLE_CONTRACT",
+      "compiler_added_dependency_ids": [],
+      "declared_dependencies_not_direct_kernel_ports": [
+        "individu.identifiant_personne",
+        "commun.regles_en_vigueur"
+      ],
+      "dependency_handling": "The event reducer executes storage/registration. Listed causal parents of event generation remain upstream; their biological/social mapping is not claimed solved by this reducer.",
+      "domain": "STRING[forme reconnue dans un registre]",
+      "families_preserved": true,
+      "family": "institutions_identite_legitimite",
+      "id": "individu.nom_civil",
+      "initialization_context_ids": [],
+      "initialization_parent_ids": [
+        "extension.evenements_monde",
+        "commun.observations_disponibles[agent]"
+      ],
+      "initialization_status": "external_data_or_initializer_required",
+      "input_ports": {
+        "context": {
+          "binding": "person/index/time; institution issuer set comes from applicable rules, not an unexplained valid flag",
+          "shape": {
+            "authorized_issuers": "issuer IDs explicitly granted registration authority in this jurisdiction/time",
+            "now": "exact physical time",
+            "person": "subject ID",
+            "record_id": "unique scoped record ID"
+          },
+          "source_ids": [
+            "individu.identifiant_personne",
+            "commun.regles_en_vigueur",
+            "extension.evenements_monde"
+          ],
+          "stage": "context"
+        },
+        "events": {
+          "binding": "events presented in strict (time, sequence) order; filtered by person/property, checked by guard and record scope",
+          "shape": "typed events declared in input_schema",
+          "source_ids": [
+            "extension.evenements_monde"
+          ],
+          "stage": "transition"
+        },
+        "state": {
+          "binding": "previous value of this same person and indexed record",
+          "shape": "versioned map of the previous scoped value; explicit empty map for creation",
+          "source_ids": [
+            "individu.nom_civil"
+          ],
+          "stage": "previous_state"
+        }
+      },
+      "input_schema": {
+        "context": {
+          "authorized_issuers": "issuer IDs explicitly granted registration authority in this jurisdiction/time",
+          "now": "exact physical time",
+          "person": "subject ID",
+          "record_id": "unique scoped record ID"
+        },
+        "events": {
+          "fields": [
+            "id",
+            "subject",
+            "property",
+            "kind",
+            "issuer",
+            "time",
+            "sequence",
+            "operation"
+          ],
+          "operation": "add or version-checked replace of the single scoped record; typed value declared above",
+          "type": "array"
+        },
+        "state": {
+          "keys": "only context.record_id, or empty before add",
+          "record": {
+            "value": {
+              "nonempty": true,
+              "type": "string"
+            },
+            "version": "nonnegative integer version"
+          },
+          "type": "map"
+        }
+      },
+      "item_causal_validation": "not_executed",
+      "item_executable_from_supplied_ports": true,
+      "kernel_id": "scoped_event_transaction",
+      "knowledge_kind": "explicit_event_reducer_not_empirical_law",
+      "layer": "individu",
+      "operations": [
+        "validate scoped previous payload",
+        "filter event subject and property",
+        "validate event kind, strict time order and explicit issuer predicate",
+        "validate payload type and indexed scope",
+        "apply add or expected-version replacement; never infer a private preference or institutional decision"
+      ],
+      "parameter_requirements": [
+        "Intrinsic property/event kinds/issuer guard/payload type fixed in bound_params. Caller supplies typed state/events/context only; event generation remains a separate process."
+      ],
+      "previous_self": true,
+      "representation_constraints_are_empirical": false,
+      "semantic_contract": "Event-sourced reducer: apply only explicit scoped events, ordered in time, passing the executable issuer guard and expected-version checks. Generating the event/payload remains the actor/institution process, never an inference from attachment, mere intent or a pending judgment.",
+      "source_form": "RECORD",
+      "source_parent_ids": [
+        "commun.regles_en_vigueur",
+        "extension.evenements_monde",
+        "individu.identifiant_personne"
+      ],
+      "upstream_event_generation_status": "separate process retained, not claimed solved by this reducer"
+    },
+    {
+      "actual_empirical_values_supplied": false,
+      "authority": "vue",
+      "blockers": [],
+      "bound_params": {
+        "active_at_now": true,
+        "distinct_on": [
+          "id"
+        ],
+        "evaluate_record_condition": true,
+        "joins": [],
+        "select": "record",
+        "sources": [
+          "contracts",
+          "care",
+          "rules"
+        ],
+        "where": {
+          "args": [
+            {
+              "args": [
+                {
+                  "args": [
+                    {
+                      "ref": "row.subject"
+                    },
+                    {
+                      "ref": "context.person"
+                    }
+                  ],
+                  "op": "eq"
+                },
+                {
+                  "args": [
+                    {
+                      "ref": "row.subject"
+                    },
+                    {
+                      "const": "*"
+                    }
+                  ],
+                  "op": "eq"
+                }
+              ],
+              "op": "or"
+            },
+            {
+              "args": [
+                {
+                  "ref": "row.kind"
+                },
+                {
+                  "const": [
+                    "obligation",
+                    "obligation_template"
+                  ]
+                }
+              ],
+              "op": "in"
+            }
+          ],
+          "op": "and"
+        }
+      },
+      "choice_provenance": {
+        "causal_inference": false,
+        "kind": "explicit_design_arbitrage",
+        "source_registry_item": "individu.obligations"
+      },
+      "compile_status": "EXECUTABLE_CONTRACT",
+      "compiler_added_dependency_ids": [],
+      "domain": "SET[contrats et règles avec débiteur, bénéficiaire, portée]",
+      "families_preserved": true,
+      "family": "institutions_identite_legitimite",
+      "id": "individu.obligations",
+      "initialization_context_ids": [],
+      "initialization_parent_ids": [],
+      "initialization_status": "external_data_or_initializer_required",
+      "input_ports": {
+        "context": {
+          "binding": "person/object/time bindings supplied by caller, never an invented item formula.",
+          "shape": "context object specified by input_schema",
+          "source_ids": []
+        },
+        "tables": {
+          "binding": "Fields and intrinsic query selected by this compiler; supplying their values is ordinary library input.",
+          "shape": "named normalized tables specified by input_schema",
+          "source_ids": [
+            "commun.engagements",
+            "commun.obligations_de_soin",
+            "commun.regles_en_vigueur"
+          ]
+        }
+      },
+      "input_schema": {
+        "context": {
+          "eligibility": "case facts referenced by the explicit rule AST",
+          "now": "exact time",
+          "person": "individual ID"
+        },
+        "tables": {
+          "care": {
+            "normalized_row_schema": {
+              "condition": "explicit predicate AST when applicability is conditional; absence never assumed true",
+              "data": "typed payload preserving original conditions, provenance, uncertainty and units",
+              "end": "exact physical time or null for open validity",
+              "id": "globally stable record identity or explicit source+version identity",
+              "kind": "explicit typed relation, no implicit text classifier",
+              "object": "target/resource/contract ID according to the source mapping",
+              "start": "exact physical time",
+              "subject": "actor/holder/recipient ID according to the source mapping"
+            },
+            "source_ids": [
+              "commun.obligations_de_soin"
+            ]
+          },
+          "contracts": {
+            "normalized_row_schema": {
+              "condition": "explicit predicate AST when applicability is conditional; absence never assumed true",
+              "data": "typed payload preserving original conditions, provenance, uncertainty and units",
+              "end": "exact physical time or null for open validity",
+              "id": "globally stable record identity or explicit source+version identity",
+              "kind": "explicit typed relation, no implicit text classifier",
+              "object": "target/resource/contract ID according to the source mapping",
+              "start": "exact physical time",
+              "subject": "actor/holder/recipient ID according to the source mapping"
+            },
+            "source_ids": [
+              "commun.engagements"
+            ]
+          },
+          "rules": {
+            "normalized_row_schema": {
+              "condition": "explicit predicate AST when applicability is conditional; absence never assumed true",
+              "data": "typed payload preserving original conditions, provenance, uncertainty and units",
+              "end": "exact physical time or null for open validity",
+              "id": "globally stable record identity or explicit source+version identity",
+              "kind": "explicit typed relation, no implicit text classifier",
+              "object": "target/resource/contract ID according to the source mapping",
+              "start": "exact physical time",
+              "subject": "actor/holder/recipient ID according to the source mapping"
+            },
+            "source_ids": [
+              "commun.regles_en_vigueur"
+            ]
+          }
+        }
+      },
+      "item_causal_validation": "not_executed",
+      "item_executable_from_supplied_ports": true,
+      "kernel_id": "relational_query",
+      "knowledge_kind": "chosen_register_operator_not_empirical_law",
+      "layer": "individu",
+      "operations": [
+        "bind the declared typed source tables",
+        "execute the intrinsic query/reducer",
+        "preserve conditions/provenance and reject missing fields instead of inventing values"
+      ],
+      "parameter_requirements": [
+        "Intrinsic meaning is fixed in bound_params; no client query design required."
+      ],
+      "previous_self": false,
+      "representation_constraints_are_empirical": false,
+      "second_pass_decision": {
+        "previous_status": "BLOCKED_SEMANTICS",
+        "reason": "The operator and normalized input schema are now explicitly chosen; lack of a world-engine adapter is not a missing mathematical operator."
+      },
+      "semantic_contract": "Return currently applicable registered rights/obligations and their conditions. Rule templates remain marked as templates; no authority conflict is silently resolved and no coercive capacity is fabricated.",
+      "source_form": "VUE",
+      "source_parent_ids": [
+        "commun.engagements",
+        "commun.obligations_de_soin",
+        "commun.regles_en_vigueur"
+      ]
+    },
+    {
+      "actual_empirical_values_supplied": false,
+      "authority": "vue",
+      "blockers": [],
+      "bound_params": {
+        "active_at_now": false,
+        "distinct_on": [
+          "id"
+        ],
+        "evaluate_record_condition": false,
+        "joins": [],
+        "select": "record",
+        "sources": [
+          "observations",
+          "artifacts",
+          "backups"
+        ],
+        "where": {
+          "args": [
+            {
+              "args": [
+                {
+                  "ref": "row.subject"
+                },
+                {
+                  "ref": "context.person"
+                }
+              ],
+              "op": "eq"
+            },
+            {
+              "args": [
+                {
+                  "ref": "row.kind"
+                },
+                {
+                  "const": [
+                    "observation",
+                    "evidence_artifact",
+                    "verified_backup"
+                  ]
+                }
+              ],
+              "op": "in"
+            },
+            {
+              "args": [
+                {
+                  "ref": "row.data.available"
+                },
+                {
+                  "const": true
+                }
+              ],
+              "op": "eq"
+            }
+          ],
+          "op": "and"
+        }
+      },
+      "choice_provenance": {
+        "causal_inference": false,
+        "kind": "explicit_design_arbitrage",
+        "source_registry_item": "individu.preuves_disponibles"
+      },
+      "compile_status": "EXECUTABLE_CONTRACT",
+      "compiler_added_dependency_ids": [],
+      "domain": "SET[observations et artefacts avec provenance]",
+      "families_preserved": true,
+      "family": "observables_memoire_et_compteurs_causaux",
+      "id": "individu.preuves_disponibles",
+      "initialization_context_ids": [],
+      "initialization_parent_ids": [],
+      "initialization_status": "external_data_or_initializer_required",
+      "input_ports": {
+        "context": {
+          "binding": "person/object/time bindings supplied by caller, never an invented item formula.",
+          "shape": "context object specified by input_schema",
+          "source_ids": []
+        },
+        "tables": {
+          "binding": "Fields and intrinsic query selected by this compiler; supplying their values is ordinary library input.",
+          "shape": "named normalized tables specified by input_schema",
+          "source_ids": [
+            "individu.observations_disponibles",
+            "individu.objets_en_garde",
+            "commun.sauvegardes_verifiables"
+          ]
+        }
+      },
+      "input_schema": {
+        "context": {
+          "now": "exact physical time",
+          "person": "individual ID"
+        },
+        "tables": {
+          "artifacts": {
+            "normalized_row_schema": {
+              "condition": "explicit predicate AST when applicability is conditional; absence never assumed true",
+              "data": "typed payload preserving original conditions, provenance, uncertainty and units",
+              "end": "exact physical time or null for open validity",
+              "id": "globally stable record identity or explicit source+version identity",
+              "kind": "explicit typed relation, no implicit text classifier",
+              "object": "target/resource/contract ID according to the source mapping",
+              "start": "exact physical time",
+              "subject": "actor/holder/recipient ID according to the source mapping"
+            },
+            "source_ids": [
+              "individu.objets_en_garde"
+            ]
+          },
+          "backups": {
+            "normalized_row_schema": {
+              "condition": "explicit predicate AST when applicability is conditional; absence never assumed true",
+              "data": "typed payload preserving original conditions, provenance, uncertainty and units",
+              "end": "exact physical time or null for open validity",
+              "id": "globally stable record identity or explicit source+version identity",
+              "kind": "explicit typed relation, no implicit text classifier",
+              "object": "target/resource/contract ID according to the source mapping",
+              "start": "exact physical time",
+              "subject": "actor/holder/recipient ID according to the source mapping"
+            },
+            "source_ids": [
+              "commun.sauvegardes_verifiables"
+            ]
+          },
+          "observations": {
+            "normalized_row_schema": {
+              "condition": "explicit predicate AST when applicability is conditional; absence never assumed true",
+              "data": "typed payload preserving original conditions, provenance, uncertainty and units",
+              "end": "exact physical time or null for open validity",
+              "id": "globally stable record identity or explicit source+version identity",
+              "kind": "explicit typed relation, no implicit text classifier",
+              "object": "target/resource/contract ID according to the source mapping",
+              "start": "exact physical time",
+              "subject": "actor/holder/recipient ID according to the source mapping"
+            },
+            "source_ids": [
+              "individu.observations_disponibles"
+            ]
+          }
+        }
+      },
+      "item_causal_validation": "not_executed",
+      "item_executable_from_supplied_ports": true,
+      "kernel_id": "relational_query",
+      "knowledge_kind": "chosen_register_operator_not_empirical_law",
+      "layer": "individu",
+      "operations": [
+        "bind the declared typed source tables",
+        "execute the intrinsic query/reducer",
+        "preserve conditions/provenance and reject missing fields instead of inventing values"
+      ],
+      "parameter_requirements": [
+        "Intrinsic meaning is fixed in bound_params; no client query design required."
+      ],
+      "previous_self": false,
+      "representation_constraints_are_empirical": false,
+      "second_pass_decision": {
+        "previous_status": "BLOCKED_SEMANTICS",
+        "reason": "The operator and normalized input schema are now explicitly chosen; lack of a world-engine adapter is not a missing mathematical operator."
+      },
+      "semantic_contract": "Accessible observations/artifacts with provenance. Source availability means actual access has been checked; mere ownership does not imply readability, and evidence is not asserted true.",
+      "source_form": "VUE",
+      "source_parent_ids": [
+        "commun.sauvegardes_verifiables",
+        "individu.objets_en_garde",
+        "individu.observations_disponibles"
+      ]
+    },
+    {
+      "actual_empirical_values_supplied": false,
+      "authority": "canonique",
+      "blockers": [],
+      "bound_params": {
+        "active_at_now": false,
+        "distinct_on": [
+          "id"
+        ],
+        "evaluate_record_condition": false,
+        "joins": [],
+        "select": "record",
+        "sources": [
+          "observed_edges",
+          "perceived_sources",
+          "received_message_edges"
+        ],
+        "where": {
+          "args": [
+            {
+              "args": [
+                {
+                  "ref": "row.subject"
+                },
+                {
+                  "ref": "context.person"
+                }
+              ],
+              "op": "eq"
+            },
+            {
+              "args": [
+                {
+                  "ref": "row.kind"
+                },
+                {
+                  "const": [
+                    "observed_derivation",
+                    "source_hypothesis",
+                    "received_copy"
+                  ]
+                }
+              ],
+              "op": "in"
+            }
+          ],
+          "op": "and"
+        }
+      },
+      "canonical_update_contract": "Append/merge received edge records by their stable IDs; current output is the projection of all edges committed so far, not an invented actual-source graph.",
+      "choice_provenance": {
+        "causal_inference": false,
+        "kind": "explicit_design_arbitrage",
+        "source_registry_item": "individu.provenance_croyance[proposition]"
+      },
+      "compile_status": "EXECUTABLE_CONTRACT",
+      "compiler_added_dependency_ids": [],
+      "declared_dependencies_not_direct_kernel_ports": [],
+      "dependency_handling": "Every declared parent is retained. Non-port parents remain upstream contracts or unresolved selectors; they are not proved irrelevant or deleted.",
+      "domain": "GRAPH[sources, observations, dépendances]",
+      "families_preserved": true,
+      "family": "stocks_materiels_et_engagements",
+      "id": "individu.provenance_croyance[proposition]",
+      "initialization_context_ids": [
+        "foyer_equipage.graphe_parentalite",
+        "commun.membres[collectif]",
+        "commun.pratiques_effectives[groupe]",
+        "espece.lignees_de_transmission"
+      ],
+      "initialization_parent_ids": [
+        "extension.evenements_monde",
+        "commun.observations_disponibles[agent]"
+      ],
+      "initialization_status": "external_data_or_initializer_required",
+      "input_ports": {
+        "context": {
+          "binding": "person/object/time bindings supplied by caller, never an invented item formula.",
+          "shape": "context object specified by input_schema",
+          "source_ids": []
+        },
+        "tables": {
+          "binding": "Fields and intrinsic query selected by this compiler; supplying their values is ordinary library input.",
+          "shape": "named normalized tables specified by input_schema",
+          "source_ids": [
+            "commun.observations_disponibles[agent]",
+            "commun.provenance_percue[agent,message]",
+            "commun.messages_en_transit",
+            "extension.evenements_monde"
+          ]
+        }
+      },
+      "input_schema": {
+        "context": {
+          "now": "exact physical time",
+          "person": "individual ID"
+        },
+        "tables": {
+          "observed_edges": {
+            "normalized_row_schema": {
+              "condition": "explicit predicate AST when applicability is conditional; absence never assumed true",
+              "data": "typed payload preserving original conditions, provenance, uncertainty and units",
+              "end": "exact physical time or null for open validity",
+              "id": "globally stable record identity or explicit source+version identity",
+              "kind": "explicit typed relation, no implicit text classifier",
+              "object": "target/resource/contract ID according to the source mapping",
+              "start": "exact physical time",
+              "subject": "actor/holder/recipient ID according to the source mapping"
+            },
+            "source_ids": [
+              "commun.observations_disponibles[agent]"
+            ]
+          },
+          "perceived_sources": {
+            "normalized_row_schema": {
+              "condition": "explicit predicate AST when applicability is conditional; absence never assumed true",
+              "data": "typed payload preserving original conditions, provenance, uncertainty and units",
+              "end": "exact physical time or null for open validity",
+              "id": "globally stable record identity or explicit source+version identity",
+              "kind": "explicit typed relation, no implicit text classifier",
+              "object": "target/resource/contract ID according to the source mapping",
+              "start": "exact physical time",
+              "subject": "actor/holder/recipient ID according to the source mapping"
+            },
+            "source_ids": [
+              "commun.provenance_percue[agent,message]"
+            ]
+          },
+          "received_message_edges": {
+            "delivery_contract": "Only received-copy records accessible to this actor; historical deliveries read from the append-only event record, not assumed still in transit.",
+            "normalized_row_schema": {
+              "condition": "explicit predicate AST when applicability is conditional; absence never assumed true",
+              "data": "typed payload preserving original conditions, provenance, uncertainty and units",
+              "end": "exact physical time or null for open validity",
+              "id": "globally stable record identity or explicit source+version identity",
+              "kind": "explicit typed relation, no implicit text classifier",
+              "object": "target/resource/contract ID according to the source mapping",
+              "start": "exact physical time",
+              "subject": "actor/holder/recipient ID according to the source mapping"
+            },
+            "source_ids": [
+              "extension.evenements_monde",
+              "commun.messages_en_transit"
+            ]
+          }
+        }
+      },
+      "item_causal_validation": "not_executed",
+      "item_executable_from_supplied_ports": true,
+      "kernel_id": "relational_query",
+      "knowledge_kind": "chosen_register_operator_not_empirical_law",
+      "layer": "individu",
+      "operations": [
+        "bind the declared typed source tables",
+        "execute the intrinsic query/reducer",
+        "preserve conditions/provenance and reject missing fields instead of inventing values"
+      ],
+      "parameter_requirements": [
+        "Intrinsic meaning is fixed in bound_params; no client query design required."
+      ],
+      "previous_self": true,
+      "representation_constraints_are_empirical": false,
+      "second_pass_decision": {
+        "previous_status": "PARTIAL_OPERATOR_BLOCKED",
+        "reason": "The operator and normalized input schema are now explicitly chosen; lack of a world-engine adapter is not a missing mathematical operator."
+      },
+      "semantic_contract": "Event-sourced graph update/representation as typed received provenance edges. Source hypotheses remain marked; received_message_edges excludes messages not delivered. Missing source content is not reconstructed as a known fact.",
+      "source_form": "RECORD",
+      "source_parent_ids": [
+        "commun.messages_en_transit",
+        "commun.observations_disponibles[agent]",
+        "commun.provenance_percue[agent,message]"
+      ]
+    },
+    {
+      "actual_empirical_values_supplied": false,
+      "authority": "vue",
+      "blockers": [],
+      "bound_params": {
+        "active_at_now": true,
+        "base_where": {
+          "args": [
+            {
+              "args": [
+                {
+                  "ref": "row.subject"
+                },
+                {
+                  "ref": "context.person"
+                }
+              ],
+              "op": "eq"
+            },
+            {
+              "args": [
+                {
+                  "ref": "row.subject"
+                },
+                {
+                  "const": "*"
+                }
+              ],
+              "op": "eq"
+            }
+          ],
+          "op": "or"
+        },
+        "distinct_on": [
+          "id"
+        ],
+        "evaluate_record_condition": false,
+        "joins": [
+          {
+            "as": "means",
+            "cardinality": "many",
+            "left_key": {
+              "ref": "row.id"
+            },
+            "right_key": "restriction_id",
+            "table": "means",
+            "where": {
+              "args": [
+                {
+                  "ref": "row.operational"
+                },
+                {
+                  "const": true
+                }
+              ],
+              "op": "eq"
+            }
+          },
+          {
+            "as": "executions",
+            "cardinality": "many",
+            "left_key": {
+              "ref": "row.id"
+            },
+            "right_key": "restriction_id",
+            "table": "executions"
+          }
+        ],
+        "select": "record",
+        "sources": [
+          "restrictions"
+        ],
+        "where": {
+          "args": [
+            {
+              "args": [
+                {
+                  "ref": "row.means"
+                }
+              ],
+              "op": "nonempty"
+            },
+            {
+              "args": [
+                {
+                  "ref": "row.executions"
+                }
+              ],
+              "op": "nonempty"
+            }
+          ],
+          "op": "and"
+        }
+      },
+      "choice_provenance": {
+        "causal_inference": false,
+        "kind": "explicit_design_arbitrage",
+        "source_registry_item": "individu.restrictions_mouvement"
+      },
+      "compile_status": "EXECUTABLE_CONTRACT",
+      "compiler_added_dependency_ids": [],
+      "domain": "SET[autorité ou agent imposant, périmètre, moyen effectif, recours]",
+      "families_preserved": true,
+      "family": "protection_et_contrainte",
+      "id": "individu.restrictions_mouvement",
+      "initialization_context_ids": [],
+      "initialization_parent_ids": [],
+      "initialization_status": "external_data_or_initializer_required",
+      "input_ports": {
+        "context": {
+          "binding": "person/object/time bindings supplied by caller, never an invented item formula.",
+          "shape": "context object specified by input_schema",
+          "source_ids": []
+        },
+        "tables": {
+          "binding": "Fields and intrinsic query selected by this compiler; supplying their values is ordinary library input.",
+          "shape": "named normalized tables specified by input_schema",
+          "source_ids": [
+            "polity_colonie.restrictions_de_circulation",
+            "commun.moyens_de_coercition",
+            "extension.evenements_monde",
+            "commun.graphe_de_circulation"
+          ]
+        }
+      },
+      "input_schema": {
+        "context": {
+          "now": "exact physical time",
+          "person": "individual ID"
+        },
+        "tables": {
+          "executions": {
+            "normalized_row_schema": {
+              "condition": "explicit predicate AST when applicability is conditional; absence never assumed true",
+              "data": "typed payload preserving original conditions, provenance, uncertainty and units",
+              "end": "exact physical time or null for open validity",
+              "id": "globally stable record identity or explicit source+version identity",
+              "kind": "explicit typed relation, no implicit text classifier",
+              "object": "target/resource/contract ID according to the source mapping",
+              "start": "exact physical time",
+              "subject": "actor/holder/recipient ID according to the source mapping"
+            },
+            "source_ids": [
+              "extension.evenements_monde",
+              "commun.graphe_de_circulation"
+            ]
+          },
+          "means": {
+            "normalized_row_schema": {
+              "condition": "explicit predicate AST when applicability is conditional; absence never assumed true",
+              "data": "typed payload preserving original conditions, provenance, uncertainty and units",
+              "end": "exact physical time or null for open validity",
+              "id": "globally stable record identity or explicit source+version identity",
+              "kind": "explicit typed relation, no implicit text classifier",
+              "object": "target/resource/contract ID according to the source mapping",
+              "start": "exact physical time",
+              "subject": "actor/holder/recipient ID according to the source mapping"
+            },
+            "source_ids": [
+              "commun.moyens_de_coercition"
+            ]
+          },
+          "restrictions": {
+            "normalized_row_schema": {
+              "condition": "explicit predicate AST when applicability is conditional; absence never assumed true",
+              "data": "typed payload preserving original conditions, provenance, uncertainty and units",
+              "end": "exact physical time or null for open validity",
+              "id": "globally stable record identity or explicit source+version identity",
+              "kind": "explicit typed relation, no implicit text classifier",
+              "object": "target/resource/contract ID according to the source mapping",
+              "start": "exact physical time",
+              "subject": "actor/holder/recipient ID according to the source mapping"
+            },
+            "source_ids": [
+              "polity_colonie.restrictions_de_circulation"
+            ]
+          }
+        }
+      },
+      "item_causal_validation": "not_executed",
+      "item_executable_from_supplied_ports": true,
+      "kernel_id": "relational_query",
+      "knowledge_kind": "chosen_register_operator_not_empirical_law",
+      "layer": "individu",
+      "operations": [
+        "bind the declared typed source tables",
+        "execute the intrinsic query/reducer",
+        "preserve conditions/provenance and reject missing fields instead of inventing values"
+      ],
+      "parameter_requirements": [
+        "Intrinsic meaning is fixed in bound_params; no client query design required."
+      ],
+      "previous_self": false,
+      "representation_constraints_are_empirical": false,
+      "second_pass_decision": {
+        "previous_status": "BLOCKED_SEMANTICS",
+        "reason": "The operator and normalized input schema are now explicitly chosen; lack of a world-engine adapter is not a missing mathematical operator."
+      },
+      "semantic_contract": "Effective movement constraints: registered restriction plus operational material means and an execution/closure record. A bare prohibition is not a physical wall.",
+      "source_form": "VUE",
+      "source_parent_ids": [
+        "commun.graphe_de_circulation",
+        "commun.moyens_de_coercition",
+        "extension.evenements_monde",
+        "polity_colonie.restrictions_de_circulation"
+      ]
+    },
+    {
+      "actual_empirical_values_supplied": false,
+      "authority": "vue",
+      "blockers": [],
+      "bound_params": {
+        "active_at_now": false,
+        "base_where": {
+          "args": [
+            {
+              "ref": "row.subject"
+            },
+            {
+              "ref": "context.person"
+            }
+          ],
+          "op": "eq"
+        },
+        "distinct_on": [
+          "id"
+        ],
+        "evaluate_record_condition": false,
+        "joins": [
+          {
+            "as": "disclosure_claims",
+            "cardinality": "many",
+            "left_key": {
+              "ref": "row.object"
+            },
+            "right_key": "object",
+            "table": "disclosure_claims",
+            "where": {
+              "args": [
+                {
+                  "args": [
+                    {
+                      "ref": "row.subject"
+                    },
+                    {
+                      "ref": "context.person"
+                    }
+                  ],
+                  "op": "eq"
+                },
+                {
+                  "args": [
+                    {
+                      "ref": "row.kind"
+                    },
+                    {
+                      "const": "notified_disclosure_restriction"
+                    }
+                  ],
+                  "op": "eq"
+                }
+              ],
+              "op": "and"
+            }
+          }
+        ],
+        "select": "record",
+        "sources": [
+          "known_content"
+        ],
+        "where": {
+          "args": [
+            {
+              "ref": "row.disclosure_claims"
+            }
+          ],
+          "op": "nonempty"
+        }
+      },
+      "choice_provenance": {
+        "causal_inference": false,
+        "kind": "explicit_design_arbitrage",
+        "source_registry_item": "individu.secrets_connus[proposition]"
+      },
+      "compile_status": "EXECUTABLE_CONTRACT",
+      "compiler_added_dependency_ids": [],
+      "domain": "Relation personne-contenu-source-périmètre de divulgation perçu",
+      "families_preserved": true,
+      "family": "information_et_planification",
+      "id": "individu.secrets_connus[proposition]",
+      "initialization_context_ids": [],
+      "initialization_parent_ids": [],
+      "initialization_status": "external_data_or_initializer_required",
+      "input_ports": {
+        "context": {
+          "binding": "person/object/time bindings supplied by caller, never an invented item formula.",
+          "shape": "context object specified by input_schema",
+          "source_ids": []
+        },
+        "tables": {
+          "binding": "Fields and intrinsic query selected by this compiler; supplying their values is ordinary library input.",
+          "shape": "named normalized tables specified by input_schema",
+          "source_ids": [
+            "individu.croyance[proposition]",
+            "individu.provenance_croyance[proposition]",
+            "individu.observations_disponibles",
+            "commun.droits_reconnus"
+          ]
+        }
+      },
+      "input_schema": {
+        "context": {
+          "now": "exact physical time",
+          "person": "individual ID"
+        },
+        "tables": {
+          "disclosure_claims": {
+            "normalized_row_schema": {
+              "condition": "explicit predicate AST when applicability is conditional; absence never assumed true",
+              "data": "typed payload preserving original conditions, provenance, uncertainty and units",
+              "end": "exact physical time or null for open validity",
+              "id": "globally stable record identity or explicit source+version identity",
+              "kind": "explicit typed relation, no implicit text classifier",
+              "object": "target/resource/contract ID according to the source mapping",
+              "start": "exact physical time",
+              "subject": "actor/holder/recipient ID according to the source mapping"
+            },
+            "source_ids": [
+              "commun.droits_reconnus",
+              "individu.observations_disponibles"
+            ]
+          },
+          "known_content": {
+            "normalized_row_schema": {
+              "condition": "explicit predicate AST when applicability is conditional; absence never assumed true",
+              "data": "typed payload preserving original conditions, provenance, uncertainty and units",
+              "end": "exact physical time or null for open validity",
+              "id": "globally stable record identity or explicit source+version identity",
+              "kind": "explicit typed relation, no implicit text classifier",
+              "object": "target/resource/contract ID according to the source mapping",
+              "start": "exact physical time",
+              "subject": "actor/holder/recipient ID according to the source mapping"
+            },
+            "source_ids": [
+              "individu.croyance[proposition]",
+              "individu.provenance_croyance[proposition]",
+              "individu.observations_disponibles"
+            ]
+          }
+        }
+      },
+      "item_causal_validation": "not_executed",
+      "item_executable_from_supplied_ports": true,
+      "kernel_id": "relational_query",
+      "knowledge_kind": "chosen_register_operator_not_empirical_law",
+      "layer": "individu",
+      "operations": [
+        "bind the declared typed source tables",
+        "execute the intrinsic query/reducer",
+        "preserve conditions/provenance and reject missing fields instead of inventing values"
+      ],
+      "parameter_requirements": [
+        "Intrinsic meaning is fixed in bound_params; no client query design required."
+      ],
+      "previous_self": false,
+      "representation_constraints_are_empirical": false,
+      "second_pass_decision": {
+        "previous_status": "BLOCKED_SEMANTICS",
+        "reason": "The operator and normalized input schema are now explicitly chosen; lack of a world-engine adapter is not a missing mathematical operator."
+      },
+      "semantic_contract": "Known content with disclosure restrictions actually notified/perceived by the person. A private rule unknown to this actor cannot silently become known.",
+      "source_form": "VUE",
+      "source_parent_ids": [
+        "commun.droits_reconnus",
+        "individu.croyance[proposition]",
+        "individu.observations_disponibles",
+        "individu.provenance_croyance[proposition]"
+      ]
+    },
+    {
+      "actual_empirical_values_supplied": false,
+      "authority": "canonique",
+      "blockers": [],
+      "bound_params": {
+        "allowed_operations": [
+          "add",
+          "replace"
+        ],
+        "event_kinds": [
+          "legal_status_decision_effective"
+        ],
+        "guard": {
+          "args": [
+            {
+              "ref": "row.issuer"
+            },
+            {
+              "ref": "context.authorized_issuers"
+            }
+          ],
+          "op": "in"
+        },
+        "property": "individu.statut_juridique",
+        "value_schema": {
+          "properties": {
+            "jurisdiction": {
+              "nonempty": true,
+              "type": "string"
+            },
+            "qualities": {
+              "items": {
+                "nonempty": true,
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "restrictions": {
+              "items": {
+                "nonempty": true,
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "jurisdiction",
+            "qualities",
+            "restrictions"
+          ],
+          "type": "object"
+        },
+        "value_semantics": "legal_status"
+      },
+      "choice_provenance": {
+        "causal_inference": false,
+        "kind": "explicit_design_arbitrage",
+        "source_registry_item": "individu.statut_juridique"
+      },
+      "compilation_arbitrages": [
+        {
+          "reason": "Replace obsolete unresolved adapter placeholders with exact event/state/context ports and a typed payload. A reducer is executable on supplied events without claiming that their generation has been inferred.",
+          "status": "chosen_contract_not_empirical_validation",
+          "version": "semantic-choices-v2"
+        }
+      ],
+      "compile_status": "EXECUTABLE_CONTRACT",
+      "compiler_added_dependency_ids": [],
+      "declared_dependencies_not_direct_kernel_ports": [
+        "commun.regles_en_vigueur",
+        "commun.perimetre_juridique[institution]",
+        "commun.decisions_non_executees",
+        "individu.position"
+      ],
+      "dependency_handling": "The event reducer executes storage/registration. Listed causal parents of event generation remain upstream; their biological/social mapping is not claimed solved by this reducer.",
+      "domain": "RECORD[juridiction, qualités, capacités, restrictions]",
+      "families_preserved": true,
+      "family": "institutions_identite_legitimite",
+      "id": "individu.statut_juridique",
+      "initialization_context_ids": [],
+      "initialization_parent_ids": [
+        "extension.evenements_monde",
+        "commun.observations_disponibles[agent]"
+      ],
+      "initialization_status": "external_data_or_initializer_required",
+      "input_ports": {
+        "context": {
+          "binding": "person/index/time; institution issuer set comes from applicable rules, not an unexplained valid flag",
+          "shape": {
+            "authorized_issuers": "issuer IDs explicitly granted registration authority in this jurisdiction/time",
+            "jurisdiction": "jurisdiction ID",
+            "now": "exact physical time",
+            "person": "subject ID",
+            "record_id": "unique scoped record ID"
+          },
+          "source_ids": [
+            "commun.regles_en_vigueur",
+            "commun.perimetre_juridique[institution]",
+            "commun.decisions_non_executees",
+            "individu.position",
+            "extension.evenements_monde"
+          ],
+          "stage": "context"
+        },
+        "events": {
+          "binding": "events presented in strict (time, sequence) order; filtered by person/property, checked by guard and record scope",
+          "shape": "typed events declared in input_schema",
+          "source_ids": [
+            "extension.evenements_monde"
+          ],
+          "stage": "transition"
+        },
+        "state": {
+          "binding": "previous value of this same person and indexed record",
+          "shape": "versioned map of the previous scoped value; explicit empty map for creation",
+          "source_ids": [
+            "individu.statut_juridique"
+          ],
+          "stage": "previous_state"
+        }
+      },
+      "input_schema": {
+        "context": {
+          "authorized_issuers": "issuer IDs explicitly granted registration authority in this jurisdiction/time",
+          "jurisdiction": "jurisdiction ID",
+          "now": "exact physical time",
+          "person": "subject ID",
+          "record_id": "unique scoped record ID"
+        },
+        "events": {
+          "fields": [
+            "id",
+            "subject",
+            "property",
+            "kind",
+            "issuer",
+            "time",
+            "sequence",
+            "operation"
+          ],
+          "operation": "add or version-checked replace of the single scoped record; typed value declared above",
+          "type": "array"
+        },
+        "state": {
+          "keys": "only context.record_id, or empty before add",
+          "record": {
+            "value": {
+              "properties": {
+                "jurisdiction": {
+                  "nonempty": true,
+                  "type": "string"
+                },
+                "qualities": {
+                  "items": {
+                    "nonempty": true,
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "restrictions": {
+                  "items": {
+                    "nonempty": true,
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "jurisdiction",
+                "qualities",
+                "restrictions"
+              ],
+              "type": "object"
+            },
+            "version": "nonnegative integer version"
+          },
+          "type": "map"
+        }
+      },
+      "item_causal_validation": "not_executed",
+      "item_executable_from_supplied_ports": true,
+      "kernel_id": "scoped_event_transaction",
+      "knowledge_kind": "explicit_event_reducer_not_empirical_law",
+      "layer": "individu",
+      "operations": [
+        "validate scoped previous payload",
+        "filter event subject and property",
+        "validate event kind, strict time order and explicit issuer predicate",
+        "validate payload type and indexed scope",
+        "apply add or expected-version replacement; never infer a private preference or institutional decision"
+      ],
+      "parameter_requirements": [
+        "Intrinsic property/event kinds/issuer guard/payload type fixed in bound_params. Caller supplies typed state/events/context only; event generation remains a separate process."
+      ],
+      "previous_self": true,
+      "representation_constraints_are_empirical": false,
+      "semantic_contract": "Event-sourced reducer: apply only explicit scoped events, ordered in time, passing the executable issuer guard and expected-version checks. Generating the event/payload remains the actor/institution process, never an inference from attachment, mere intent or a pending judgment.",
+      "source_form": "RECORD",
+      "source_parent_ids": [
+        "commun.decisions_non_executees",
+        "commun.perimetre_juridique[institution]",
+        "commun.regles_en_vigueur",
+        "extension.evenements_monde",
+        "individu.position"
+      ],
+      "upstream_event_generation_status": "separate process retained, not claimed solved by this reducer"
+    },
+    {
+      "actual_empirical_values_supplied": false,
+      "authority": "vue",
+      "blockers": [],
+      "bound_params": {
+        "query": {
+          "active_at_now": false,
+          "base_where": {
+            "args": [
+              {
+                "ref": "row.data.resource"
+              },
+              {
+                "ref": "context.resource"
+              }
+            ],
+            "op": "eq"
+          },
+          "distinct_on": [
+            "id"
+          ],
+          "evaluate_record_condition": false,
+          "joins": [
+            {
+              "as": "custody",
+              "cardinality": "zero_or_one",
+              "left_key": {
+                "ref": "row.object"
+              },
+              "right_key": "object",
+              "table": "custody",
+              "where": {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "ref": "row.subject"
+                      },
+                      {
+                        "ref": "context.person"
+                      }
+                    ],
+                    "op": "eq"
+                  },
+                  {
+                    "args": [
+                      {
+                        "ref": "row.start"
+                      },
+                      {
+                        "ref": "row.end"
+                      },
+                      {
+                        "ref": "context.now"
+                      }
+                    ],
+                    "op": "valid_at"
+                  }
+                ],
+                "op": "and"
+              }
+            }
+          ],
+          "select": "record",
+          "sources": [
+            "quantities"
+          ],
+          "where": {
+            "args": [
+              {
+                "ref": "row.custody"
+              },
+              {
+                "const": null
+              }
+            ],
+            "op": "ne"
+          }
+        },
+        "signed": false,
+        "unit": {
+          "$context": "unit"
+        },
+        "unit_field": "unit",
+        "value_field": "quantity"
+      },
+      "choice_provenance": {
+        "causal_inference": false,
+        "kind": "explicit_design_arbitrage",
+        "source_registry_item": "individu.stock_personnel[ressource]"
+      },
+      "compile_status": "EXECUTABLE_CONTRACT",
+      "compiler_added_dependency_ids": [],
+      "domain": "Q>=0[unité canonique de la ressource]",
+      "families_preserved": true,
+      "family": "stocks_materiels_et_engagements",
+      "id": "individu.stock_personnel[ressource]",
+      "initialization_context_ids": [],
+      "initialization_parent_ids": [],
+      "initialization_status": "external_data_or_initializer_required",
+      "input_ports": {
+        "context": {
+          "binding": "person/object/time bindings supplied by caller, never an invented item formula.",
+          "shape": "context object specified by input_schema",
+          "source_ids": []
+        },
+        "tables": {
+          "binding": "Fields and intrinsic query selected by this compiler; supplying their values is ordinary library input.",
+          "shape": "named normalized tables specified by input_schema",
+          "source_ids": [
+            "commun.inventaire_physique[bien,lieu]",
+            "extension.registre_localisation_garde[objet]"
+          ]
+        }
+      },
+      "input_schema": {
+        "context": {
+          "now": "exact time",
+          "person": "custodian ID",
+          "resource": "resource ID for stock_personnel",
+          "unit": "canonical output unit; quantities must already be normalized to it"
+        },
+        "tables": {
+          "custody": {
+            "normalized_row_schema": {
+              "condition": "explicit predicate AST when applicability is conditional; absence never assumed true",
+              "data": "typed payload preserving original conditions, provenance, uncertainty and units",
+              "end": "exact physical time or null for open validity",
+              "id": "globally stable record identity or explicit source+version identity",
+              "kind": "explicit typed relation, no implicit text classifier",
+              "object": "target/resource/contract ID according to the source mapping",
+              "start": "exact physical time",
+              "subject": "actor/holder/recipient ID according to the source mapping"
+            },
+            "source_ids": [
+              "extension.registre_localisation_garde[objet]"
+            ]
+          },
+          "quantities": {
+            "normalized_row_schema": {
+              "condition": "explicit predicate AST when applicability is conditional; absence never assumed true",
+              "data": "typed payload preserving original conditions, provenance, uncertainty and units",
+              "end": "exact physical time or null for open validity",
+              "id": "globally stable record identity or explicit source+version identity",
+              "kind": "explicit typed relation, no implicit text classifier",
+              "object": "target/resource/contract ID according to the source mapping",
+              "start": "exact physical time",
+              "subject": "actor/holder/recipient ID according to the source mapping"
+            },
+            "source_ids": [
+              "commun.inventaire_physique[bien,lieu]"
+            ]
+          }
+        }
+      },
+      "item_causal_validation": "not_executed",
+      "item_executable_from_supplied_ports": true,
+      "kernel_id": "relational_sum",
+      "knowledge_kind": "chosen_register_operator_not_empirical_law",
+      "layer": "individu",
+      "operations": [
+        "bind the declared typed source tables",
+        "execute the intrinsic query/reducer",
+        "preserve conditions/provenance and reject missing fields instead of inventing values"
+      ],
+      "parameter_requirements": [
+        "Intrinsic meaning is fixed in bound_params; no client query design required."
+      ],
+      "previous_self": false,
+      "representation_constraints_are_empirical": false,
+      "second_pass_decision": {
+        "previous_status": "BLOCKED_SEMANTICS",
+        "reason": "The operator and normalized input schema are now explicitly chosen; lack of a world-engine adapter is not a missing mathematical operator."
+      },
+      "semantic_contract": "Arbitrage: stock_personnel is physical quantity currently under this person’s custody, independently of legal ownership and permitted use. charge_portee sums only actually carried objects. Rights remain separate metadata/constraints, not a way to create/delete physical quantity.",
+      "source_form": "VUE",
+      "source_parent_ids": [
+        "commun.droits_reconnus",
+        "commun.inventaire_physique[bien,lieu]",
+        "commun.titres_exclusifs[objet,droit]",
+        "extension.registre_localisation_garde[objet]"
+      ]
+    }
+  ],
+  "source": "semantic_choices.json",
+  "status": "generated_reading_view_not_a_second_semantic_source",
+  "version": "second-pass-contracts-v2"
+}

@@ -1,0 +1,228 @@
+{
+  "campaign_checks_passed": 28,
+  "campaign_checks_total": 28,
+  "campaign_executed": true,
+  "campaign_file": "campaign.json",
+  "catalogue_items_exposed": 158,
+  "change_witness_does_not_certify_every_downstream_mediation": true,
+  "counterfactual_count": 30,
+  "individual_adapter": "CONNECTED_AND_EXECUTED",
+  "items_with_change_witness": 106,
+  "items_without_change_witness": [
+    "individu.absorption_toxique[agent]",
+    "individu.actions_connues",
+    "individu.appartenances",
+    "individu.aversion_incertitude",
+    "individu.charge_toxique[agent]",
+    "individu.compteur_contre_factuels_valides",
+    "individu.consentement[partenaire,acte]",
+    "individu.cout_changement_intention",
+    "individu.date_naissance_historique",
+    "individu.deuil_en_cours[objet]",
+    "individu.duree_confirmation[transition]",
+    "individu.etat_gestation",
+    "individu.genotype_initial[marqueur]",
+    "individu.identifiant_personne",
+    "individu.identites_declarees",
+    "individu.inertie_revision",
+    "individu.latence_message[canal]",
+    "individu.legitimite_procedure[institution]",
+    "individu.liens_dependance",
+    "individu.mandats",
+    "individu.nom_civil",
+    "individu.normes_interiorisees[norme]",
+    "individu.objets_en_garde",
+    "individu.obligations",
+    "individu.plasticite_confiance[relation]",
+    "individu.poids_attachement",
+    "individu.poids_autonomie",
+    "individu.poids_confort",
+    "individu.poids_curiosite",
+    "individu.poids_devoir",
+    "individu.poids_equite",
+    "individu.poids_identite",
+    "individu.poids_reciprocite",
+    "individu.poids_statut",
+    "individu.poids_survie",
+    "individu.preference_sensorielle[modalite]",
+    "individu.pression_locale",
+    "individu.promesses_tenues[relation,contexte]",
+    "individu.protections_effectives[exposition]",
+    "individu.reactivite_stress",
+    "individu.refractarite_restante[transition]",
+    "individu.restrictions_mouvement",
+    "individu.secrets_connus[proposition]",
+    "individu.sensibilite_iniquite",
+    "individu.seuil_besoin_entree[besoin]",
+    "individu.seuil_besoin_sortie[besoin]",
+    "individu.seuil_confiance_action[acte]",
+    "individu.seuil_danger_entree[fonction]",
+    "individu.seuil_danger_sortie[fonction]",
+    "individu.seuil_refus[acte]",
+    "individu.statut_juridique",
+    "individu.temperature_locale"
+  ],
+  "player_interest_measured": false,
+  "scientific_validation": false,
+  "scope": "individual approximate game simulation; the other five layers are not certified",
+  "source_files": {
+    "audit_individu.py": "8e896add0873d3679a584ce12e527be424b34be7ce86642d7de295b5e49e3b01",
+    "data/game/default_parameters.json": "f2f99788da9739eccb78be26854dd70b109d1023d375ac10301ec85671a5e973",
+    "data/game/individual_links.json": "121c232668ff0e04275d53a90b3144435dc670ba05e79c6a7126ca7a8e7b9d44",
+    "data/game/scenarios.json": "243a532939ba6e339f2862f1d9cd32d47da05b6b0923bea0317f3552e6210bcd",
+    "data/game/schema_game.json": "066b71ab940afb80b007ff787a3a3df7af080cbf6efb60baea8992e16edcbd65",
+    "tests/test_game_admission.py": "f3334b02b3055fcf49f6381e1a15bb225a8115b15f554756aef52a762e081450",
+    "tests/test_game_contracts.py": "ec61d800a4c364571f13b0a4c12d90a8da044a36652c4f7cc76eaad5b746ea7a",
+    "tests/test_game_plasticity.py": "d9993c904ad7147df9a1d88c2c4f5082d99d704489083d49021ed24a00a6c4f4",
+    "worldfit/game_campaign.py": "a68c1ccca717a6dd82970319d1881e686feeb478f41e4f15ab2c58a87dd6d9aa",
+    "worldfit/game_core.py": "f29512dea3dd8fcd7d18b01f5ad8e55022d19dbd2944d9f9c7dee109aa7cd3b5",
+    "worldfit/game_links.py": "91cf92557ab4ebcb7c7cfd45d313e9d753dabba3c73791cedec643c8fe79b01c",
+    "worldfit/game_report.py": "c65b9704fff29a88789b5d07645ae1d4dc400dad8281ea0cbf08a6403ea07132"
+  },
+  "status": "PASS",
+  "test_log": "test_execution.txt",
+  "tests": [
+    {
+      "id": "test_game_admission.MovementAdmissionContracts.test_invariant_detects_two_distinct_occupying_instances",
+      "status": "PASS"
+    },
+    {
+      "id": "test_game_admission.MovementAdmissionContracts.test_move_at_begin_action_boundary_waits_and_eventually_arrives",
+      "status": "PASS"
+    },
+    {
+      "id": "test_game_admission.MovementAdmissionContracts.test_queued_busy_move_survives_snapshot_and_request_is_not_lost",
+      "status": "PASS"
+    },
+    {
+      "id": "test_game_contracts.GameAtomicInputContracts.test_invalid_batch_cannot_partially_commit_valid_prefix",
+      "status": "PASS"
+    },
+    {
+      "id": "test_game_contracts.GameAtomicInputContracts.test_invalid_extension_is_rejected_before_journalling",
+      "status": "PASS"
+    },
+    {
+      "id": "test_game_contracts.GameAtomicInputContracts.test_past_action_is_rejected_without_state_change",
+      "status": "PASS"
+    },
+    {
+      "id": "test_game_contracts.GameAtomicInputContracts.test_unknown_actor_is_rejected_without_state_change",
+      "status": "PASS"
+    },
+    {
+      "id": "test_game_contracts.GameConservationContracts.test_contending_requests_cannot_spend_the_same_water_twice",
+      "status": "PASS"
+    },
+    {
+      "id": "test_game_contracts.GameConservationContracts.test_duplicate_active_object_instance_is_detected",
+      "status": "PASS"
+    },
+    {
+      "id": "test_game_contracts.GameConservationContracts.test_fabricated_resource_is_detected",
+      "status": "PASS"
+    },
+    {
+      "id": "test_game_contracts.GameConservationContracts.test_rewritten_book_entry_is_detected",
+      "status": "PASS"
+    },
+    {
+      "id": "test_game_contracts.GameConservationContracts.test_supply_transit_consumption_lending_and_repayment_balance_each_tick",
+      "status": "PASS"
+    },
+    {
+      "id": "test_game_contracts.GameInformationContracts.test_broken_information_channel_prevents_reception",
+      "status": "PASS"
+    },
+    {
+      "id": "test_game_contracts.GameInformationContracts.test_message_updates_a_belief_only_after_its_delay",
+      "status": "PASS"
+    },
+    {
+      "id": "test_game_contracts.GameInformationContracts.test_promise_trust_changes_after_receipt_of_the_result",
+      "status": "PASS"
+    },
+    {
+      "id": "test_game_contracts.GameInformationContracts.test_remote_unobserved_death_does_not_create_grief",
+      "status": "PASS"
+    },
+    {
+      "id": "test_game_contracts.GameInformationContracts.test_transfer_emits_no_arrival_before_transport_delay",
+      "status": "PASS"
+    },
+    {
+      "id": "test_game_contracts.GameInformationContracts.test_unobserved_remote_state_cannot_change_local_target_scores",
+      "status": "PASS"
+    },
+    {
+      "id": "test_game_contracts.GameInputContracts.test_negative_resource_transfer_is_rejected_without_state_change",
+      "status": "PASS"
+    },
+    {
+      "id": "test_game_contracts.GameLinkContracts.test_all_catalogue_identifiers_are_projected_without_mutating_the_world",
+      "status": "PASS"
+    },
+    {
+      "id": "test_game_contracts.GameLinkContracts.test_indexed_variables_preserve_an_indexed_structure",
+      "status": "PASS"
+    },
+    {
+      "id": "test_game_contracts.GameLinkContracts.test_normalised_affect_views_obey_their_original_domains",
+      "status": "PASS"
+    },
+    {
+      "id": "test_game_contracts.GameMeaningContracts.test_attachment_action_can_address_an_object_instead_of_a_person",
+      "status": "PASS"
+    },
+    {
+      "id": "test_game_contracts.GameMeaningContracts.test_display_name_does_not_change_mechanical_decisions",
+      "status": "PASS"
+    },
+    {
+      "id": "test_game_contracts.GameMeaningContracts.test_drinking_has_two_independently_effective_state_factors",
+      "status": "PASS"
+    },
+    {
+      "id": "test_game_contracts.GameMeaningContracts.test_one_seed_parent_or_duplicate_parent_paths_cannot_emit",
+      "status": "PASS"
+    },
+    {
+      "id": "test_game_contracts.GameMeaningContracts.test_player_action_changes_later_body_and_production",
+      "status": "PASS"
+    },
+    {
+      "id": "test_game_contracts.GameMeaningContracts.test_recovery_has_two_independently_effective_state_factors",
+      "status": "PASS"
+    },
+    {
+      "id": "test_game_contracts.GameMeaningContracts.test_same_rule_reaches_costly_help_and_betrayal_by_persistent_weights",
+      "status": "PASS"
+    },
+    {
+      "id": "test_game_contracts.GameReplayContracts.test_input_book_retains_its_existing_prefix",
+      "status": "PASS"
+    },
+    {
+      "id": "test_game_contracts.GameReplayContracts.test_resume_preserves_future_inputs_and_event_queue",
+      "status": "PASS"
+    },
+    {
+      "id": "test_game_contracts.GameReplayContracts.test_seed_and_no_input_replay_byte_exactly",
+      "status": "PASS"
+    },
+    {
+      "id": "test_game_contracts.GameReplayContracts.test_snapshot_is_a_detached_json_value",
+      "status": "PASS"
+    },
+    {
+      "id": "test_game_contracts.GameReplayContracts.test_state_contains_no_binary_floats",
+      "status": "PASS"
+    },
+    {
+      "id": "test_game_plasticity.AttachmentRateContract.test_attachment_plasticity_changes_social_learning",
+      "status": "PASS"
+    }
+  ],
+  "tests_run": 35,
+  "world_status": "INCOMPLETE_OTHER_LAYERS"
+}

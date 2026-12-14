@@ -1,0 +1,98 @@
+{
+  "basis": [
+    {
+      "kind": "constant"
+    },
+    {
+      "feature": "x",
+      "kind": "linear"
+    },
+    {
+      "feature": "y",
+      "kind": "linear"
+    }
+  ],
+  "causal_incidence_validated": false,
+  "coefficient_rounding": "17 significant decimal digits; exact rational evaluation afterwards",
+  "coefficients": [
+    "4.9999999879999963",
+    "2.0000000020000024",
+    "3.000000002333334"
+  ],
+  "dependencies": {},
+  "evidence_kind": "synthetic_known_test_law",
+  "family": {
+    "basis": [
+      {
+        "kind": "constant"
+      },
+      {
+        "feature": "x",
+        "kind": "linear"
+      },
+      {
+        "feature": "y",
+        "kind": "linear"
+      }
+    ],
+    "kind": "explicit"
+  },
+  "fitting_code_sha256": {
+    "fitter.py": "1ae8224d742d39c808e145b956ea7c46c23f0d22de88b8f2d3623188337a1373",
+    "pipeline.py": "8496e71b6ab17a56d1c8b6b37c22e16b4578c3415f0b61511e337d47e6583670",
+    "runtime.py": "6e19f8311b85a8041ef33dde78fad6d70481034d6e0a95593c00a0423863b277"
+  },
+  "fitting_environment": {
+    "numpy": "2.3.5",
+    "python": "3.12.16",
+    "scipy": "1.17.0"
+  },
+  "forbidden_claims": [
+    "empirical_validation",
+    "social_or_biological_law",
+    "causal_intervention_effect"
+  ],
+  "id": "synthetic_two_inputs",
+  "inputs": {
+    "x": {
+      "maximum": "4",
+      "minimum": "0",
+      "unit": "1"
+    },
+    "y": {
+      "maximum": "4",
+      "minimum": "0",
+      "unit": "1"
+    }
+  },
+  "job_digest": "9b84265b31b5c610d8107afe231511852590e9a1b695188c933384bdf0024662",
+  "kind": "rational_regression",
+  "local_witness_contract": [],
+  "output_bounds": [
+    "0",
+    "100"
+  ],
+  "output_unit": "synthetic_test_score",
+  "partition_contract": {
+    "assignments": {
+      "x_0": "train",
+      "x_1": "validation",
+      "x_2": "train",
+      "x_3": "test",
+      "x_4": "train"
+    },
+    "group_field": "group",
+    "schema_version": "1",
+    "scope": "same-source evidence-group partition; not independent-population validation",
+    "source_sha256": "790a244c5e91bf25905c1663074e21e7bc7e3a42c96c30a4033f38e8a473bd21",
+    "split_field": "split"
+  },
+  "prediction_is_event_emission": false,
+  "regularization": "0.00000001",
+  "schema_version": "1",
+  "source_sha256": "790a244c5e91bf25905c1663074e21e7bc7e3a42c96c30a4033f38e8a473bd21",
+  "source_sheet": null,
+  "source_url": null,
+  "target": "value",
+  "usage": "software verification only"
+}

@@ -1,0 +1,2055 @@
+{
+  "count": 95,
+  "items": [
+    {
+      "blockers": [
+        {
+          "code": "MISSING_OPERATIONAL_DEFINITION",
+          "detail": "Need caloric constitutive relation, heat capacity and energy-reference convention; T=E/C is not universal."
+        }
+      ],
+      "downstream_item_count": 103,
+      "family": "stocks_biologiques",
+      "id": "individu.temperature_centrale",
+      "kernel_candidate": null,
+      "parents": [
+        "commun.lois_physiques_retenues",
+        "extension.composition_compartiment[compartiment,substance]",
+        "extension.energie_thermique[compartiment]"
+      ],
+      "status": "BLOCKED_SEMANTICS",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_CONSTITUTIVE_RELATION",
+          "detail": "individu.accessibilite_signal[modalite]: Il manque la relation constitutive propre au canal/processus : capacités, expositions et bornes ne donnent pas son débit."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "observables_memoire_et_compteurs_causaux",
+      "id": "individu.accessibilite_signal[modalite]",
+      "kernel_candidate": null,
+      "parents": [
+        "commun.modele_mesure[capteur]",
+        "individu.capacite_fonctionnelle[organe]",
+        "individu.illuminance_recue",
+        "individu.intensite_sonore_recue",
+        "individu.protections_effectives[exposition]"
+      ],
+      "status": "BLOCKED_SEMANTICS",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_MENTAL_MODEL",
+          "detail": "individu.actualisation_percue[delai,beneficiaire]: Il manque le modèle perçu des conséquences, son support et ses limites ; ne pas substituer le vrai futur du moteur."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "monnaies_de_decision",
+      "id": "individu.actualisation_percue[delai,beneficiaire]",
+      "kernel_candidate": null,
+      "parents": [
+        "individu.attachement[objet]",
+        "individu.croyance[proposition]",
+        "individu.normes_interiorisees[norme]",
+        "individu.projets_personnels"
+      ],
+      "status": "BLOCKED_SEMANTICS",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_LEARNING_UPDATE",
+          "detail": "individu.attachement[objet]: Il manque la règle d’encodage du feedback/pratique et de changement de cet état ; aucun score parent librement additionné."
+        },
+        {
+          "code": "MISSING_APPRAISAL_PORT",
+          "detail": "No target is generated from bounds or from sharing a mechanism family."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "stocks_materiels_et_engagements",
+      "id": "individu.attachement[objet]",
+      "kernel_candidate": "bounded_relaxation",
+      "parents": [
+        "individu.confiance[personne,domaine]",
+        "individu.memoire_episodique",
+        "individu.normes_interiorisees[norme]",
+        "individu.plasticite_attachement[objet]",
+        "individu.projets_personnels",
+        "individu.satisfaction_activite[acte]"
+      ],
+      "status": "MODEL_TEMPLATE_BLOCKED",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_VIEW_OPERATOR",
+          "detail": "individu.attention_disponible: La source décrit une vue mais pas encore la jointure, sélection, éligibilité et transformation exactes qui préservent son sens."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "capacites_derivees",
+      "id": "individu.attention_disponible",
+      "kernel_candidate": null,
+      "parents": [
+        "commun.budget_attention[decideur]",
+        "individu.charge_stress",
+        "individu.etat_conscience",
+        "individu.fatigue",
+        "individu.sommeil_manquant",
+        "individu.temps_disponible"
+      ],
+      "status": "BLOCKED_SEMANTICS",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_LEARNING_UPDATE",
+          "detail": "individu.aversion[objet]: Il manque la règle d’encodage du feedback/pratique et de changement de cet état ; aucun score parent librement additionné."
+        },
+        {
+          "code": "MISSING_APPRAISAL_PORT",
+          "detail": "No target is generated from bounds or from sharing a mechanism family."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "stocks_materiels_et_engagements",
+      "id": "individu.aversion[objet]",
+      "kernel_candidate": "bounded_relaxation",
+      "parents": [
+        "individu.douleur",
+        "individu.memoire_episodique",
+        "individu.normes_interiorisees[norme]",
+        "individu.peur"
+      ],
+      "status": "MODEL_TEMPLATE_BLOCKED",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_LEARNING_UPDATE",
+          "detail": "individu.aversion_incertitude: Il manque la règle d’encodage du feedback/pratique et de changement de cet état ; aucun score parent librement additionné."
+        },
+        {
+          "code": "MISSING_APPRAISAL_PORT",
+          "detail": "No target is generated from bounds or from sharing a mechanism family."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "dispositions_effectives",
+      "id": "individu.aversion_incertitude",
+      "kernel_candidate": "bounded_relaxation",
+      "parents": [
+        "individu.charge_stress",
+        "individu.croyance[proposition]",
+        "individu.memoire_episodique",
+        "individu.projets_personnels"
+      ],
+      "status": "MODEL_TEMPLATE_BLOCKED",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_PROCESS_SPECIFIC_LAW",
+          "detail": "individu.capacite_fonctionnelle[organe]: Il faut nommer fonction biologique, compartiments, unité/mesure, loi constitutive et paramètres propres au processus."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "capacites_derivees",
+      "id": "individu.capacite_fonctionnelle[organe]",
+      "kernel_candidate": null,
+      "parents": [
+        "extension.composition_compartiment[compartiment,substance]",
+        "individu.charge_pathogene[agent_variant]",
+        "individu.developpement_effectif[fonction]",
+        "individu.integrite_organe[organe]",
+        "individu.temperature_centrale"
+      ],
+      "status": "BLOCKED_SEMANTICS",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_ITEM_SEMANTICS",
+          "detail": "individu.charge_pathogene[agent_variant]: Dose received must be converted to established viable burden; growth/clearance quantities and variant/compartment accounting are not specified."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "stocks_biologiques",
+      "id": "individu.charge_pathogene[agent_variant]",
+      "kernel_candidate": "stock_balance",
+      "parents": [
+        "individu.clairance_pathogene[agent_variant]",
+        "individu.exposition_infectieuse_cumulee[agent]",
+        "individu.memoire_immunitaire[cible]",
+        "individu.production_pathogene[agent_variant]"
+      ],
+      "status": "PARTIAL_OPERATOR_BLOCKED",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_APPRAISAL_FUNCTION",
+          "detail": "individu.charge_stress: La cible affective doit être une fonction opérationnelle des expériences/perceptions propres à cet item ; sa borne ne la définit pas."
+        },
+        {
+          "code": "MISSING_APPRAISAL_PORT",
+          "detail": "No target is generated from bounds or from sharing a mechanism family."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "stocks_biologiques",
+      "id": "individu.charge_stress",
+      "kernel_candidate": "bounded_relaxation",
+      "parents": [
+        "extension.adaptation_pharmacologique[agent]",
+        "individu.charge_toxique[agent]",
+        "individu.colere",
+        "individu.douleur",
+        "individu.part_temps_repos",
+        "individu.peur",
+        "individu.reactivite_stress",
+        "individu.sentiment_autonomie",
+        "individu.sentiment_securite"
+      ],
+      "status": "MODEL_TEMPLATE_BLOCKED",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_CONSTITUTIVE_RELATION",
+          "detail": "individu.clairance_pathogene[agent_variant]: Il manque la relation constitutive propre au canal/processus : capacités, expositions et bornes ne donnent pas son débit."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "flux",
+      "id": "individu.clairance_pathogene[agent_variant]",
+      "kernel_candidate": null,
+      "parents": [
+        "foyer_equipage.registre_soins",
+        "individu.capacite_fonctionnelle[organe]",
+        "individu.charge_pathogene[agent_variant]",
+        "individu.memoire_immunitaire[cible]"
+      ],
+      "status": "BLOCKED_SEMANTICS",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_APPRAISAL_FUNCTION",
+          "detail": "individu.colere: La cible affective doit être une fonction opérationnelle des expériences/perceptions propres à cet item ; sa borne ne la définit pas."
+        },
+        {
+          "code": "MISSING_APPRAISAL_PORT",
+          "detail": "No target is generated from bounds or from sharing a mechanism family."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "affects_et_adaptation",
+      "id": "individu.colere",
+      "kernel_candidate": "bounded_relaxation",
+      "parents": [
+        "individu.aversion[objet]",
+        "individu.charge_stress",
+        "individu.croyance[proposition]",
+        "individu.memoire_episodique",
+        "individu.normes_interiorisees[norme]"
+      ],
+      "status": "MODEL_TEMPLATE_BLOCKED",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_ITEM_SEMANTICS",
+          "detail": "individu.confiance[personne,domaine]: Need trust hypotheses, evidence likelihoods, adaptation semantics and dependence/provenance treatment; counts of promises alone do not supply them."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "stocks_materiels_et_engagements",
+      "id": "individu.confiance[personne,domaine]",
+      "kernel_candidate": "bayes_update",
+      "parents": [
+        "individu.observations_disponibles",
+        "individu.plasticite_confiance[relation]",
+        "individu.promesses_rompues[relation,contexte]",
+        "individu.promesses_tenues[relation,contexte]",
+        "individu.provenance_croyance[proposition]"
+      ],
+      "status": "PARTIAL_OPERATOR_BLOCKED",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_OPERATIONAL_DEFINITION",
+          "detail": "Need cancellation penalties, sunk/recoverable resources and perceived opportunity costs in a common declared utility convention."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "monnaies_de_decision",
+      "id": "individu.cout_changement_intention",
+      "kernel_candidate": null,
+      "parents": [
+        "individu.croyance[proposition]",
+        "individu.intention_engagee",
+        "individu.obligations",
+        "individu.reservations[objet]",
+        "individu.temps_disponible"
+      ],
+      "status": "BLOCKED_SEMANTICS",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_APPRAISAL_FUNCTION",
+          "detail": "individu.culpabilite: La cible affective doit être une fonction opérationnelle des expériences/perceptions propres à cet item ; sa borne ne la définit pas."
+        },
+        {
+          "code": "MISSING_APPRAISAL_PORT",
+          "detail": "No target is generated from bounds or from sharing a mechanism family."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "affects_et_adaptation",
+      "id": "individu.culpabilite",
+      "kernel_candidate": "bounded_relaxation",
+      "parents": [
+        "individu.attachement[objet]",
+        "individu.croyance[proposition]",
+        "individu.memoire_episodique",
+        "individu.normes_interiorisees[norme]"
+      ],
+      "status": "MODEL_TEMPLATE_BLOCKED",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_APPRAISAL_FUNCTION",
+          "detail": "individu.curiosite: La cible affective doit être une fonction opérationnelle des expériences/perceptions propres à cet item ; sa borne ne la définit pas."
+        },
+        {
+          "code": "MISSING_APPRAISAL_PORT",
+          "detail": "No target is generated from bounds or from sharing a mechanism family."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "affects_et_adaptation",
+      "id": "individu.curiosite",
+      "kernel_candidate": "bounded_relaxation",
+      "parents": [
+        "individu.croyance[proposition]",
+        "individu.ennui",
+        "individu.fatigue",
+        "individu.projets_personnels",
+        "individu.satisfaction_activite[acte]"
+      ],
+      "status": "MODEL_TEMPLATE_BLOCKED",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_LEARNING_UPDATE",
+          "detail": "individu.deuil_en_cours[objet]: Il manque la règle d’encodage du feedback/pratique et de changement de cet état ; aucun score parent librement additionné."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "stocks_materiels_et_engagements",
+      "id": "individu.deuil_en_cours[objet]",
+      "kernel_candidate": null,
+      "parents": [
+        "commun.pratiques_effectives[groupe]",
+        "individu.attachement[objet]",
+        "individu.contacts_informationnels",
+        "individu.croyance[proposition]",
+        "individu.memoire_episodique"
+      ],
+      "status": "BLOCKED_SEMANTICS",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_PROCESS_SPECIFIC_LAW",
+          "detail": "individu.developpement_effectif[fonction]: Il faut nommer fonction biologique, compartiments, unité/mesure, loi constitutive et paramètres propres au processus."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "biologie_et_heredite",
+      "id": "individu.developpement_effectif[fonction]",
+      "kernel_candidate": null,
+      "parents": [
+        "extension.composition_compartiment[compartiment,substance]",
+        "extension.temps_physique",
+        "foyer_equipage.registre_soins",
+        "individu.date_naissance_historique",
+        "individu.exposition_toxique_cumulee[agent]",
+        "individu.genotype_initial[marqueur]",
+        "individu.integrite_organe[organe]",
+        "individu.variantes_somatiques[tissu,marqueur]"
+      ],
+      "status": "BLOCKED_SEMANTICS",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_PROCESS_SPECIFIC_LAW",
+          "detail": "individu.douleur: Il faut nommer fonction biologique, compartiments, unité/mesure, loi constitutive et paramètres propres au processus."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "stocks_biologiques",
+      "id": "individu.douleur",
+      "kernel_candidate": null,
+      "parents": [
+        "extension.composition_compartiment[compartiment,substance]",
+        "foyer_equipage.registre_soins",
+        "individu.charge_pathogene[agent_variant]",
+        "individu.charge_stress",
+        "individu.integrite_organe[organe]"
+      ],
+      "status": "BLOCKED_SEMANTICS",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_APPRAISAL_FUNCTION",
+          "detail": "individu.ennui: La cible affective doit être une fonction opérationnelle des expériences/perceptions propres à cet item ; sa borne ne la définit pas."
+        },
+        {
+          "code": "MISSING_APPRAISAL_PORT",
+          "detail": "No target is generated from bounds or from sharing a mechanism family."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "experience_et_culture",
+      "id": "individu.ennui",
+      "kernel_candidate": "bounded_relaxation",
+      "parents": [
+        "individu.attention_disponible",
+        "individu.force_habitude[contexte,action]",
+        "individu.memoire_episodique",
+        "individu.projets_personnels",
+        "individu.satisfaction_activite[acte]"
+      ],
+      "status": "MODEL_TEMPLATE_BLOCKED",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_ITEM_SEMANTICS",
+          "detail": "individu.etat_conscience: Consciousness states and process-specific guards cannot be replaced by a generic binary threshold."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "stocks_biologiques",
+      "id": "individu.etat_conscience",
+      "kernel_candidate": "hysteresis_binary",
+      "parents": [
+        "extension.phase_circadienne",
+        "foyer_equipage.registre_soins",
+        "individu.capacite_fonctionnelle[organe]",
+        "individu.charge_toxique[agent]",
+        "individu.reserve_oxygene_disponible",
+        "individu.sommeil_manquant"
+      ],
+      "status": "PARTIAL_OPERATOR_BLOCKED",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_DOSE_MAPPING",
+          "detail": "individu.exposition_infectieuse_cumulee[agent]: Un champ ou contact n’est pas encore un débit de dose reçue : route, captation, spectre et unité sont à relier."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "environnement_et_expositions",
+      "id": "individu.exposition_infectieuse_cumulee[agent]",
+      "kernel_candidate": null,
+      "parents": [
+        "commun.concentration[cellule,substance]",
+        "commun.duree_de_contact[contact]",
+        "commun.intensite_de_contact[contact]",
+        "extension.temps_physique",
+        "individu.contacts_physiques",
+        "individu.protections_effectives[exposition]"
+      ],
+      "status": "BLOCKED_SEMANTICS",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_DOSE_MAPPING",
+          "detail": "individu.exposition_radiative_cumulee: Un champ ou contact n’est pas encore un débit de dose reçue : route, captation, spectre et unité sont à relier."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "environnement_et_expositions",
+      "id": "individu.exposition_radiative_cumulee",
+      "kernel_candidate": null,
+      "parents": [
+        "extension.champ_radiatif[cellule,spectre]",
+        "extension.temps_physique",
+        "individu.position",
+        "individu.protections_effectives[exposition]"
+      ],
+      "status": "BLOCKED_SEMANTICS",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_PROCESS_SPECIFIC_LAW",
+          "detail": "individu.fatigue: Il faut nommer fonction biologique, compartiments, unité/mesure, loi constitutive et paramètres propres au processus."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "stocks_biologiques",
+      "id": "individu.fatigue",
+      "kernel_candidate": null,
+      "parents": [
+        "individu.charge_pathogene[agent_variant]",
+        "individu.charge_stress",
+        "individu.part_temps_repos",
+        "individu.puissance_effort",
+        "individu.puissance_metabolique",
+        "individu.sommeil_manquant"
+      ],
+      "status": "BLOCKED_SEMANTICS",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_LEARNING_UPDATE",
+          "detail": "individu.force_habitude[contexte,action]: Il manque la règle d’encodage du feedback/pratique et de changement de cet état ; aucun score parent librement additionné."
+        },
+        {
+          "code": "MISSING_APPRAISAL_PORT",
+          "detail": "No target is generated from bounds or from sharing a mechanism family."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "information_et_planification",
+      "id": "individu.force_habitude[contexte,action]",
+      "kernel_candidate": "bounded_relaxation",
+      "parents": [
+        "extension.activites_executees[personne]",
+        "individu.memoire_episodique",
+        "individu.preference_activite[acte]",
+        "individu.satisfaction_activite[acte]"
+      ],
+      "status": "MODEL_TEMPLATE_BLOCKED",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_APPRAISAL_FUNCTION",
+          "detail": "individu.honte: La cible affective doit être une fonction opérationnelle des expériences/perceptions propres à cet item ; sa borne ne la définit pas."
+        },
+        {
+          "code": "MISSING_APPRAISAL_PORT",
+          "detail": "No target is generated from bounds or from sharing a mechanism family."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "affects_et_adaptation",
+      "id": "individu.honte",
+      "kernel_candidate": "bounded_relaxation",
+      "parents": [
+        "individu.croyance[proposition]",
+        "individu.identites_declarees",
+        "individu.memoire_episodique",
+        "individu.normes_interiorisees[norme]"
+      ],
+      "status": "MODEL_TEMPLATE_BLOCKED",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_PLANNING_POLICY",
+          "detail": "individu.horizon_projection: Il manque le langage des plans/trajectoires, leurs préconditions et la politique de recherche ou budget effectif."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "dispositions_effectives",
+      "id": "individu.horizon_projection",
+      "kernel_candidate": null,
+      "parents": [
+        "individu.attention_disponible",
+        "individu.croyance[proposition]",
+        "individu.fatigue",
+        "individu.projets_personnels",
+        "individu.repertoire_gestes[competence]"
+      ],
+      "status": "BLOCKED_SEMANTICS",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_CONSTITUTIVE_RELATION",
+          "detail": "individu.illuminance_recue: Il manque la relation constitutive propre au canal/processus : capacités, expositions et bornes ne donnent pas son débit."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "environnement_percu_ou_local",
+      "id": "individu.illuminance_recue",
+      "kernel_candidate": null,
+      "parents": [
+        "extension.champ_radiatif[cellule,spectre]",
+        "individu.position",
+        "individu.protections_effectives[exposition]"
+      ],
+      "status": "BLOCKED_SEMANTICS",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_OPERATIONAL_DEFINITION",
+          "detail": "The selected domain includes a generic time-fraction phrase inappropriate to organ integrity. Define numerator/denominator or lesion state and observation model; do not compile as a fraction of occupied time."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "stocks_biologiques",
+      "id": "individu.integrite_organe[organe]",
+      "kernel_candidate": null,
+      "parents": [
+        "extension.composition_compartiment[compartiment,substance]",
+        "extension.evenements_monde",
+        "foyer_equipage.registre_soins",
+        "individu.charge_pathogene[agent_variant]",
+        "individu.charge_toxique[agent]",
+        "individu.exposition_radiative_cumulee"
+      ],
+      "status": "BLOCKED_SEMANTICS",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_CONSTITUTIVE_RELATION",
+          "detail": "individu.intensite_sonore_recue: Il manque la relation constitutive propre au canal/processus : capacités, expositions et bornes ne donnent pas son débit."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "environnement_percu_ou_local",
+      "id": "individu.intensite_sonore_recue",
+      "kernel_candidate": null,
+      "parents": [
+        "extension.champ_acoustique[cellule,frequence]",
+        "individu.position",
+        "individu.protections_effectives[exposition]"
+      ],
+      "status": "BLOCKED_SEMANTICS",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_ITEM_SEMANTICS",
+          "detail": "individu.intention_engagee: Need action/criterion matrix from the person’s perceived model, aggregation over beneficiaries/delays, uncertainty/habit/affect bindings and explicit switch costs."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "monnaies_de_decision",
+      "id": "individu.intention_engagee",
+      "kernel_candidate": "weighted_choice",
+      "parents": [
+        "individu.actualisation_percue[delai,beneficiaire]",
+        "individu.aversion_incertitude",
+        "individu.cout_changement_intention",
+        "individu.culpabilite",
+        "individu.force_habitude[contexte,action]",
+        "individu.honte",
+        "individu.joie",
+        "individu.modele_consequences[action]",
+        "individu.plans_percus_faisables",
+        "individu.poids_attachement",
+        "individu.poids_autonomie",
+        "individu.poids_confort",
+        "individu.poids_curiosite",
+        "individu.poids_devoir",
+        "individu.poids_equite",
+        "individu.poids_identite",
+        "individu.poids_reciprocite",
+        "individu.poids_statut",
+        "individu.poids_survie"
+      ],
+      "status": "PARTIAL_OPERATOR_BLOCKED",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_PLANNING_POLICY",
+          "detail": "individu.itineraire_engage: Il manque le langage des plans/trajectoires, leurs préconditions et la politique de recherche ou budget effectif."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "graphes_contact_contention_circulation",
+      "id": "individu.itineraire_engage",
+      "kernel_candidate": null,
+      "parents": [
+        "commun.graphe_de_circulation",
+        "individu.intention_engagee",
+        "individu.plans_percus_faisables",
+        "individu.reservations[objet]"
+      ],
+      "status": "BLOCKED_SEMANTICS",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_APPRAISAL_FUNCTION",
+          "detail": "individu.joie: La cible affective doit être une fonction opérationnelle des expériences/perceptions propres à cet item ; sa borne ne la définit pas."
+        },
+        {
+          "code": "MISSING_APPRAISAL_PORT",
+          "detail": "No target is generated from bounds or from sharing a mechanism family."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "affects_et_adaptation",
+      "id": "individu.joie",
+      "kernel_candidate": "bounded_relaxation",
+      "parents": [
+        "individu.attachement[objet]",
+        "individu.memoire_episodique",
+        "individu.projets_personnels",
+        "individu.satisfaction_activite[acte]"
+      ],
+      "status": "MODEL_TEMPLATE_BLOCKED",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_LEARNING_UPDATE",
+          "detail": "individu.memoire_episodique: Il manque la règle d’encodage du feedback/pratique et de changement de cet état ; aucun score parent librement additionné."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "information_et_planification",
+      "id": "individu.memoire_episodique",
+      "kernel_candidate": null,
+      "parents": [
+        "individu.attention_disponible",
+        "individu.etat_conscience",
+        "individu.observations_disponibles",
+        "individu.provenance_croyance[proposition]"
+      ],
+      "status": "BLOCKED_SEMANTICS",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_PROCESS_SPECIFIC_LAW",
+          "detail": "individu.memoire_immunitaire[cible]: Il faut nommer fonction biologique, compartiments, unité/mesure, loi constitutive et paramètres propres au processus."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "stocks_biologiques",
+      "id": "individu.memoire_immunitaire[cible]",
+      "kernel_candidate": null,
+      "parents": [
+        "extension.temps_physique",
+        "foyer_equipage.registre_soins",
+        "individu.charge_pathogene[agent_variant]",
+        "individu.developpement_effectif[fonction]",
+        "individu.exposition_infectieuse_cumulee[agent]"
+      ],
+      "status": "BLOCKED_SEMANTICS",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_VIEW_OPERATOR",
+          "detail": "individu.mobilite_effective: La source décrit une vue mais pas encore la jointure, sélection, éligibilité et transformation exactes qui préservent son sens."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "capacites_derivees",
+      "id": "individu.mobilite_effective",
+      "kernel_candidate": null,
+      "parents": [
+        "commun.graphe_de_circulation",
+        "individu.capacite_fonctionnelle[organe]",
+        "individu.charge_portee",
+        "individu.douleur",
+        "individu.fatigue",
+        "individu.protections_effectives[exposition]",
+        "individu.restrictions_mouvement"
+      ],
+      "status": "BLOCKED_SEMANTICS",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_MENTAL_MODEL",
+          "detail": "individu.modele_consequences[action]: Il manque le modèle perçu des conséquences, son support et ses limites ; ne pas substituer le vrai futur du moteur."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "monnaies_de_decision_derivees",
+      "id": "individu.modele_consequences[action]",
+      "kernel_candidate": null,
+      "parents": [
+        "individu.attention_disponible",
+        "individu.croyance[proposition]",
+        "individu.force_habitude[contexte,action]",
+        "individu.horizon_projection",
+        "individu.memoire_episodique",
+        "individu.provenance_croyance[proposition]",
+        "individu.repertoire_gestes[competence]"
+      ],
+      "status": "BLOCKED_SEMANTICS",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_LEARNING_UPDATE",
+          "detail": "individu.normes_interiorisees[norme]: Il manque la règle d’encodage du feedback/pratique et de changement de cet état ; aucun score parent librement additionné."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "institutions_identite_legitimite",
+      "id": "individu.normes_interiorisees[norme]",
+      "kernel_candidate": null,
+      "parents": [
+        "commun.pratiques_effectives[groupe]",
+        "individu.confiance[personne,domaine]",
+        "individu.memoire_episodique",
+        "individu.observations_disponibles"
+      ],
+      "status": "BLOCKED_SEMANTICS",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_APPRAISAL_FUNCTION",
+          "detail": "individu.peur: La cible affective doit être une fonction opérationnelle des expériences/perceptions propres à cet item ; sa borne ne la définit pas."
+        },
+        {
+          "code": "MISSING_APPRAISAL_PORT",
+          "detail": "No target is generated from bounds or from sharing a mechanism family."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "affects_et_adaptation",
+      "id": "individu.peur",
+      "kernel_candidate": "bounded_relaxation",
+      "parents": [
+        "individu.charge_stress",
+        "individu.croyance[proposition]",
+        "individu.menaces_recues",
+        "individu.modele_consequences[action]"
+      ],
+      "status": "MODEL_TEMPLATE_BLOCKED",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_OPERATIONAL_DEFINITION",
+          "detail": "Need perceived preconditions/resources from belief models; must not read the true feasibility set as an oracle."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "information_et_planification",
+      "id": "individu.plans_percus_faisables",
+      "kernel_candidate": null,
+      "parents": [
+        "individu.actions_connues",
+        "individu.croyance[proposition]",
+        "individu.projets_personnels",
+        "individu.repertoire_gestes[competence]"
+      ],
+      "status": "BLOCKED_SEMANTICS",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_CONSTITUTIVE_RELATION",
+          "detail": "individu.plasticite_attachement[objet]: Il manque la relation constitutive propre au canal/processus : capacités, expositions et bornes ne donnent pas son débit."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "dispositions_effectives",
+      "id": "individu.plasticite_attachement[objet]",
+      "kernel_candidate": null,
+      "parents": [
+        "individu.attachement[objet]",
+        "individu.charge_stress",
+        "individu.deuil_en_cours[objet]",
+        "individu.memoire_episodique"
+      ],
+      "status": "BLOCKED_SEMANTICS",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_CONSTITUTIVE_RELATION",
+          "detail": "individu.plasticite_confiance[relation]: Il manque la relation constitutive propre au canal/processus : capacités, expositions et bornes ne donnent pas son débit."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "dispositions_effectives",
+      "id": "individu.plasticite_confiance[relation]",
+      "kernel_candidate": null,
+      "parents": [
+        "individu.confiance[personne,domaine]",
+        "individu.memoire_episodique",
+        "individu.provenance_croyance[proposition]"
+      ],
+      "status": "BLOCKED_SEMANTICS",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_LEARNING_UPDATE",
+          "detail": "individu.poids_attachement: Il manque la règle d’encodage du feedback/pratique et de changement de cet état ; aucun score parent librement additionné."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "monnaies_de_decision",
+      "id": "individu.poids_attachement",
+      "kernel_candidate": "positive_relaxation",
+      "parents": [
+        "individu.attachement[objet]",
+        "individu.deuil_en_cours[objet]",
+        "individu.memoire_episodique"
+      ],
+      "status": "MODEL_TEMPLATE_BLOCKED",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_LEARNING_UPDATE",
+          "detail": "individu.poids_autonomie: Il manque la règle d’encodage du feedback/pratique et de changement de cet état ; aucun score parent librement additionné."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "monnaies_de_decision",
+      "id": "individu.poids_autonomie",
+      "kernel_candidate": "positive_relaxation",
+      "parents": [
+        "individu.memoire_episodique",
+        "individu.projets_personnels",
+        "individu.sentiment_autonomie"
+      ],
+      "status": "MODEL_TEMPLATE_BLOCKED",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_LEARNING_UPDATE",
+          "detail": "individu.poids_confort: Il manque la règle d’encodage du feedback/pratique et de changement de cet état ; aucun score parent librement additionné."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "monnaies_de_decision",
+      "id": "individu.poids_confort",
+      "kernel_candidate": "positive_relaxation",
+      "parents": [
+        "individu.douleur",
+        "individu.fatigue",
+        "individu.memoire_episodique",
+        "individu.preference_sensorielle[modalite]"
+      ],
+      "status": "MODEL_TEMPLATE_BLOCKED",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_LEARNING_UPDATE",
+          "detail": "individu.poids_curiosite: Il manque la règle d’encodage du feedback/pratique et de changement de cet état ; aucun score parent librement additionné."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "monnaies_de_decision",
+      "id": "individu.poids_curiosite",
+      "kernel_candidate": "positive_relaxation",
+      "parents": [
+        "individu.curiosite",
+        "individu.memoire_episodique",
+        "individu.projets_personnels"
+      ],
+      "status": "MODEL_TEMPLATE_BLOCKED",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_LEARNING_UPDATE",
+          "detail": "individu.poids_devoir: Il manque la règle d’encodage du feedback/pratique et de changement de cet état ; aucun score parent librement additionné."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "monnaies_de_decision",
+      "id": "individu.poids_devoir",
+      "kernel_candidate": "positive_relaxation",
+      "parents": [
+        "individu.memoire_episodique",
+        "individu.normes_interiorisees[norme]",
+        "individu.obligations"
+      ],
+      "status": "MODEL_TEMPLATE_BLOCKED",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_LEARNING_UPDATE",
+          "detail": "individu.poids_equite: Il manque la règle d’encodage du feedback/pratique et de changement de cet état ; aucun score parent librement additionné."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "monnaies_de_decision",
+      "id": "individu.poids_equite",
+      "kernel_candidate": "positive_relaxation",
+      "parents": [
+        "individu.memoire_episodique",
+        "individu.normes_interiorisees[norme]",
+        "individu.sensibilite_iniquite"
+      ],
+      "status": "MODEL_TEMPLATE_BLOCKED",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_LEARNING_UPDATE",
+          "detail": "individu.poids_identite: Il manque la règle d’encodage du feedback/pratique et de changement de cet état ; aucun score parent librement additionné."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "monnaies_de_decision",
+      "id": "individu.poids_identite",
+      "kernel_candidate": "positive_relaxation",
+      "parents": [
+        "individu.identites_declarees",
+        "individu.memoire_episodique",
+        "individu.normes_interiorisees[norme]"
+      ],
+      "status": "MODEL_TEMPLATE_BLOCKED",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_LEARNING_UPDATE",
+          "detail": "individu.poids_reciprocite: Il manque la règle d’encodage du feedback/pratique et de changement de cet état ; aucun score parent librement additionné."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "monnaies_de_decision",
+      "id": "individu.poids_reciprocite",
+      "kernel_candidate": "positive_relaxation",
+      "parents": [
+        "individu.confiance[personne,domaine]",
+        "individu.memoire_episodique",
+        "individu.promesses_rompues[relation,contexte]",
+        "individu.promesses_tenues[relation,contexte]"
+      ],
+      "status": "MODEL_TEMPLATE_BLOCKED",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_LEARNING_UPDATE",
+          "detail": "individu.poids_statut: Il manque la règle d’encodage du feedback/pratique et de changement de cet état ; aucun score parent librement additionné."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "monnaies_de_decision",
+      "id": "individu.poids_statut",
+      "kernel_candidate": "positive_relaxation",
+      "parents": [
+        "individu.croyance[proposition]",
+        "individu.identites_declarees",
+        "individu.memoire_episodique",
+        "individu.normes_interiorisees[norme]"
+      ],
+      "status": "MODEL_TEMPLATE_BLOCKED",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_LEARNING_UPDATE",
+          "detail": "individu.poids_survie: Il manque la règle d’encodage du feedback/pratique et de changement de cet état ; aucun score parent librement additionné."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "monnaies_de_decision",
+      "id": "individu.poids_survie",
+      "kernel_candidate": "positive_relaxation",
+      "parents": [
+        "individu.charge_stress",
+        "individu.memoire_episodique",
+        "individu.peur",
+        "individu.projets_personnels"
+      ],
+      "status": "MODEL_TEMPLATE_BLOCKED",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_SPATIAL_EXECUTION",
+          "detail": "individu.position: Trajectoire, coordonnées, géométrie, vitesse/régime et événements de déplacement doivent être spécifiés."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "environnement_et_expositions",
+      "id": "individu.position",
+      "kernel_candidate": null,
+      "parents": [
+        "commun.graphe_de_circulation",
+        "commun.occupation_de_liaison[type]",
+        "extension.calendrier_operations",
+        "individu.itineraire_engage",
+        "individu.mobilite_effective"
+      ],
+      "status": "BLOCKED_SEMANTICS",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_LEARNING_UPDATE",
+          "detail": "individu.preference_activite[acte]: Il manque la règle d’encodage du feedback/pratique et de changement de cet état ; aucun score parent librement additionné."
+        },
+        {
+          "code": "MISSING_APPRAISAL_PORT",
+          "detail": "No target is generated from bounds or from sharing a mechanism family."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "dispositions_effectives",
+      "id": "individu.preference_activite[acte]",
+      "kernel_candidate": "bounded_relaxation",
+      "parents": [
+        "individu.attachement[objet]",
+        "individu.force_habitude[contexte,action]",
+        "individu.memoire_episodique",
+        "individu.satisfaction_activite[acte]"
+      ],
+      "status": "MODEL_TEMPLATE_BLOCKED",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_LEARNING_UPDATE",
+          "detail": "individu.preference_sensorielle[modalite]: Il manque la règle d’encodage du feedback/pratique et de changement de cet état ; aucun score parent librement additionné."
+        },
+        {
+          "code": "MISSING_APPRAISAL_PORT",
+          "detail": "No target is generated from bounds or from sharing a mechanism family."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "dispositions_effectives",
+      "id": "individu.preference_sensorielle[modalite]",
+      "kernel_candidate": "bounded_relaxation",
+      "parents": [
+        "individu.accessibilite_signal[modalite]",
+        "individu.douleur",
+        "individu.memoire_episodique"
+      ],
+      "status": "MODEL_TEMPLATE_BLOCKED",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_CONSTITUTIVE_RELATION",
+          "detail": "individu.production_pathogene[agent_variant]: Il manque la relation constitutive propre au canal/processus : capacités, expositions et bornes ne donnent pas son débit."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "flux",
+      "id": "individu.production_pathogene[agent_variant]",
+      "kernel_candidate": null,
+      "parents": [
+        "extension.composition_compartiment[compartiment,substance]",
+        "individu.capacite_fonctionnelle[organe]",
+        "individu.charge_pathogene[agent_variant]",
+        "individu.memoire_immunitaire[cible]"
+      ],
+      "status": "BLOCKED_SEMANTICS",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_CRITERION_BINDINGS",
+          "detail": "individu.projets_personnels: Il manque l’extraction des critères par plan, leurs échelles et les coûts/règles de faisabilité perçue."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "information_et_planification",
+      "id": "individu.projets_personnels",
+      "kernel_candidate": null,
+      "parents": [
+        "individu.attachement[objet]",
+        "individu.croyance[proposition]",
+        "individu.identites_declarees",
+        "individu.memoire_episodique",
+        "individu.normes_interiorisees[norme]"
+      ],
+      "status": "BLOCKED_SEMANTICS",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_COUNTED_SET",
+          "detail": "Counting all source records would count duplicate reports or contradictory classifications; do not silently do so."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "observables_memoire_et_compteurs_causaux",
+      "id": "individu.promesses_rompues[relation,contexte]",
+      "kernel_candidate": "count_selected",
+      "parents": [
+        "extension.temps_physique",
+        "individu.memoire_episodique",
+        "individu.observations_disponibles"
+      ],
+      "status": "PARTIAL_OPERATOR_BLOCKED",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_COUNTED_SET",
+          "detail": "Counting all source records would count duplicate reports or contradictory classifications; do not silently do so."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "observables_memoire_et_compteurs_causaux",
+      "id": "individu.promesses_tenues[relation,contexte]",
+      "kernel_candidate": "count_selected",
+      "parents": [
+        "extension.temps_physique",
+        "individu.memoire_episodique",
+        "individu.observations_disponibles"
+      ],
+      "status": "PARTIAL_OPERATOR_BLOCKED",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_CONSTITUTIVE_RELATION",
+          "detail": "individu.protections_effectives[exposition]: Il manque la relation constitutive propre au canal/processus : capacités, expositions et bornes ne donnent pas son débit."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "protection_et_contrainte",
+      "id": "individu.protections_effectives[exposition]",
+      "kernel_candidate": null,
+      "parents": [
+        "commun.integrite[actif,fonction]",
+        "extension.activites_executees[personne]",
+        "individu.objets_en_garde",
+        "individu.position"
+      ],
+      "status": "BLOCKED_SEMANTICS",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_CONSTITUTIVE_RELATION",
+          "detail": "individu.puissance_effort: Il manque la relation constitutive propre au canal/processus : capacités, expositions et bornes ne donnent pas son débit."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "flux",
+      "id": "individu.puissance_effort",
+      "kernel_candidate": null,
+      "parents": [
+        "extension.activites_executees[personne]",
+        "individu.capacite_fonctionnelle[organe]",
+        "individu.charge_portee",
+        "individu.position"
+      ],
+      "status": "BLOCKED_SEMANTICS",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_CONSTITUTIVE_RELATION",
+          "detail": "individu.puissance_metabolique: Il manque la relation constitutive propre au canal/processus : capacités, expositions et bornes ne donnent pas son débit."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "flux",
+      "id": "individu.puissance_metabolique",
+      "kernel_candidate": null,
+      "parents": [
+        "extension.composition_compartiment[compartiment,substance]",
+        "extension.phase_circadienne",
+        "individu.capacite_fonctionnelle[organe]",
+        "individu.puissance_effort",
+        "individu.temperature_centrale"
+      ],
+      "status": "BLOCKED_SEMANTICS",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_LEARNING_UPDATE",
+          "detail": "individu.reactivite_stress: Il manque la règle d’encodage du feedback/pratique et de changement de cet état ; aucun score parent librement additionné."
+        },
+        {
+          "code": "MISSING_APPRAISAL_PORT",
+          "detail": "No target is generated from bounds or from sharing a mechanism family."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "dispositions_effectives",
+      "id": "individu.reactivite_stress",
+      "kernel_candidate": "bounded_relaxation",
+      "parents": [
+        "individu.charge_stress",
+        "individu.developpement_effectif[fonction]",
+        "individu.memoire_episodique",
+        "individu.sommeil_manquant"
+      ],
+      "status": "MODEL_TEMPLATE_BLOCKED",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_LEARNING_UPDATE",
+          "detail": "individu.repertoire_gestes[competence]: Il manque la règle d’encodage du feedback/pratique et de changement de cet état ; aucun score parent librement additionné."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "stocks_materiels_et_engagements",
+      "id": "individu.repertoire_gestes[competence]",
+      "kernel_candidate": null,
+      "parents": [
+        "extension.activites_executees[personne]",
+        "extension.instruction_recue[episode,competence]",
+        "individu.memoire_episodique",
+        "individu.observations_disponibles"
+      ],
+      "status": "BLOCKED_SEMANTICS",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_OPERATIONAL_DEFINITION",
+          "detail": "Need definition and measurement of available oxygen and binding/storage accessibility; total quantity is not automatically functional availability."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "stocks_biologiques",
+      "id": "individu.reserve_oxygene_disponible",
+      "kernel_candidate": null,
+      "parents": [
+        "commun.lois_physiques_retenues",
+        "extension.composition_compartiment[compartiment,substance]",
+        "individu.capacite_fonctionnelle[organe]"
+      ],
+      "status": "BLOCKED_SEMANTICS",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_LEARNING_UPDATE",
+          "detail": "individu.satisfaction_activite[acte]: Il manque la règle d’encodage du feedback/pratique et de changement de cet état ; aucun score parent librement additionné."
+        },
+        {
+          "code": "MISSING_APPRAISAL_PORT",
+          "detail": "No target is generated from bounds or from sharing a mechanism family."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "experience_et_culture",
+      "id": "individu.satisfaction_activite[acte]",
+      "kernel_candidate": "bounded_relaxation",
+      "parents": [
+        "individu.attachement[objet]",
+        "individu.croyance[proposition]",
+        "individu.memoire_episodique",
+        "individu.preference_activite[acte]",
+        "individu.projets_personnels"
+      ],
+      "status": "MODEL_TEMPLATE_BLOCKED",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_LEARNING_UPDATE",
+          "detail": "individu.sensibilite_iniquite: Il manque la règle d’encodage du feedback/pratique et de changement de cet état ; aucun score parent librement additionné."
+        },
+        {
+          "code": "MISSING_APPRAISAL_PORT",
+          "detail": "No target is generated from bounds or from sharing a mechanism family."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "dispositions_effectives",
+      "id": "individu.sensibilite_iniquite",
+      "kernel_candidate": "bounded_relaxation",
+      "parents": [
+        "individu.croyance[proposition]",
+        "individu.memoire_episodique",
+        "individu.normes_interiorisees[norme]"
+      ],
+      "status": "MODEL_TEMPLATE_BLOCKED",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_APPRAISAL_FUNCTION",
+          "detail": "individu.sentiment_autonomie: La cible affective doit être une fonction opérationnelle des expériences/perceptions propres à cet item ; sa borne ne la définit pas."
+        },
+        {
+          "code": "MISSING_APPRAISAL_PORT",
+          "detail": "No target is generated from bounds or from sharing a mechanism family."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "affects_et_adaptation",
+      "id": "individu.sentiment_autonomie",
+      "kernel_candidate": "bounded_relaxation",
+      "parents": [
+        "individu.croyance[proposition]",
+        "individu.intention_engagee",
+        "individu.memoire_episodique",
+        "individu.plans_percus_faisables"
+      ],
+      "status": "MODEL_TEMPLATE_BLOCKED",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_APPRAISAL_FUNCTION",
+          "detail": "individu.sentiment_securite: La cible affective doit être une fonction opérationnelle des expériences/perceptions propres à cet item ; sa borne ne la définit pas."
+        },
+        {
+          "code": "MISSING_APPRAISAL_PORT",
+          "detail": "No target is generated from bounds or from sharing a mechanism family."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "affects_et_adaptation",
+      "id": "individu.sentiment_securite",
+      "kernel_candidate": "bounded_relaxation",
+      "parents": [
+        "individu.confiance[personne,domaine]",
+        "individu.croyance[proposition]",
+        "individu.memoire_episodique",
+        "individu.menaces_recues"
+      ],
+      "status": "MODEL_TEMPLATE_BLOCKED",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_PROCESS_SPECIFIC_LAW",
+          "detail": "individu.sommeil_manquant: Il faut nommer fonction biologique, compartiments, unité/mesure, loi constitutive et paramètres propres au processus."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "stocks_biologiques",
+      "id": "individu.sommeil_manquant",
+      "kernel_candidate": null,
+      "parents": [
+        "extension.phase_circadienne",
+        "extension.temps_physique",
+        "individu.date_naissance_historique",
+        "individu.etat_conscience",
+        "individu.part_temps_repos",
+        "individu.puissance_effort"
+      ],
+      "status": "BLOCKED_SEMANTICS",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_PROCESS_SPECIFIC_LAW",
+          "detail": "individu.variantes_somatiques[tissu,marqueur]: Il faut nommer fonction biologique, compartiments, unité/mesure, loi constitutive et paramètres propres au processus."
+        }
+      ],
+      "downstream_item_count": 102,
+      "family": "biologie_et_heredite",
+      "id": "individu.variantes_somatiques[tissu,marqueur]",
+      "kernel_candidate": null,
+      "parents": [
+        "extension.temps_physique",
+        "individu.exposition_radiative_cumulee",
+        "individu.exposition_toxique_cumulee[agent]",
+        "individu.genotype_initial[marqueur]",
+        "individu.integrite_organe[organe]"
+      ],
+      "status": "BLOCKED_SEMANTICS",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_COUNTED_SET",
+          "detail": "Counting all source records would count duplicate reports or contradictory classifications; do not silently do so."
+        }
+      ],
+      "downstream_item_count": 4,
+      "family": "observables_memoire_et_compteurs_causaux",
+      "id": "individu.actions_ratees[contexte,action]",
+      "kernel_candidate": "count_selected",
+      "parents": [
+        "extension.temps_physique",
+        "individu.memoire_episodique",
+        "individu.observations_disponibles"
+      ],
+      "status": "PARTIAL_OPERATOR_BLOCKED",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_COUNTED_SET",
+          "detail": "Counting all source records would count duplicate reports or contradictory classifications; do not silently do so."
+        }
+      ],
+      "downstream_item_count": 4,
+      "family": "observables_memoire_et_compteurs_causaux",
+      "id": "individu.actions_reussies[contexte,action]",
+      "kernel_candidate": "count_selected",
+      "parents": [
+        "extension.temps_physique",
+        "individu.memoire_episodique",
+        "individu.observations_disponibles"
+      ],
+      "status": "PARTIAL_OPERATOR_BLOCKED",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_LEARNING_UPDATE",
+          "detail": "individu.competence_effective[competence]: Il manque la règle d’encodage du feedback/pratique et de changement de cet état ; aucun score parent librement additionné."
+        },
+        {
+          "code": "MISSING_APPRAISAL_PORT",
+          "detail": "No target is generated from bounds or from sharing a mechanism family."
+        }
+      ],
+      "downstream_item_count": 3,
+      "family": "stocks_materiels_et_engagements",
+      "id": "individu.competence_effective[competence]",
+      "kernel_candidate": "bounded_relaxation",
+      "parents": [
+        "extension.activites_executees[personne]",
+        "extension.instruction_recue[episode,competence]",
+        "individu.actions_ratees[contexte,action]",
+        "individu.actions_reussies[contexte,action]",
+        "individu.attention_disponible",
+        "individu.repertoire_gestes[competence]",
+        "individu.vitesse_apprentissage[competence]",
+        "individu.vitesse_oubli[competence]"
+      ],
+      "status": "MODEL_TEMPLATE_BLOCKED",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_CONSTITUTIVE_RELATION",
+          "detail": "individu.vitesse_apprentissage[competence]: Il manque la relation constitutive propre au canal/processus : capacités, expositions et bornes ne donnent pas son débit."
+        }
+      ],
+      "downstream_item_count": 3,
+      "family": "dispositions_effectives",
+      "id": "individu.vitesse_apprentissage[competence]",
+      "kernel_candidate": null,
+      "parents": [
+        "extension.parametres_forme[forme,sortie,contexte]",
+        "individu.capacite_fonctionnelle[organe]",
+        "individu.competence_effective[competence]",
+        "individu.developpement_effectif[fonction]",
+        "individu.fatigue"
+      ],
+      "status": "BLOCKED_SEMANTICS",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_CONSTITUTIVE_RELATION",
+          "detail": "individu.vitesse_oubli[competence]: Il manque la relation constitutive propre au canal/processus : capacités, expositions et bornes ne donnent pas son débit."
+        }
+      ],
+      "downstream_item_count": 3,
+      "family": "dispositions_effectives",
+      "id": "individu.vitesse_oubli[competence]",
+      "kernel_candidate": null,
+      "parents": [
+        "extension.activites_executees[personne]",
+        "extension.parametres_forme[forme,sortie,contexte]",
+        "extension.temps_physique",
+        "individu.competence_effective[competence]",
+        "individu.memoire_episodique"
+      ],
+      "status": "BLOCKED_SEMANTICS",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_GUARDS_AND_TIMER_STATE",
+          "detail": "individu.duree_confirmation[transition]: Il manque l’automate complet, les gardes typées et la mémoire des durées de confirmation/récupération."
+        }
+      ],
+      "downstream_item_count": 2,
+      "family": "seuils_et_hysteresis",
+      "id": "individu.duree_confirmation[transition]",
+      "kernel_candidate": null,
+      "parents": [
+        "extension.parametres_forme[forme,sortie,contexte]",
+        "individu.capacite_fonctionnelle[organe]",
+        "individu.developpement_effectif[fonction]"
+      ],
+      "status": "BLOCKED_SEMANTICS",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_PROCESS_SPECIFIC_LAW",
+          "detail": "individu.seuil_besoin_entree[besoin]: Il faut nommer fonction biologique, compartiments, unité/mesure, loi constitutive et paramètres propres au processus."
+        }
+      ],
+      "downstream_item_count": 2,
+      "family": "seuils_et_hysteresis",
+      "id": "individu.seuil_besoin_entree[besoin]",
+      "kernel_candidate": null,
+      "parents": [
+        "extension.composition_compartiment[compartiment,substance]",
+        "extension.parametres_forme[forme,sortie,contexte]",
+        "individu.capacite_fonctionnelle[organe]",
+        "individu.developpement_effectif[fonction]"
+      ],
+      "status": "BLOCKED_SEMANTICS",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_PROCESS_SPECIFIC_LAW",
+          "detail": "individu.seuil_besoin_sortie[besoin]: Il faut nommer fonction biologique, compartiments, unité/mesure, loi constitutive et paramètres propres au processus."
+        }
+      ],
+      "downstream_item_count": 2,
+      "family": "seuils_et_hysteresis",
+      "id": "individu.seuil_besoin_sortie[besoin]",
+      "kernel_candidate": null,
+      "parents": [
+        "extension.composition_compartiment[compartiment,substance]",
+        "extension.parametres_forme[forme,sortie,contexte]",
+        "individu.capacite_fonctionnelle[organe]",
+        "individu.developpement_effectif[fonction]"
+      ],
+      "status": "BLOCKED_SEMANTICS",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_PROCESS_SPECIFIC_LAW",
+          "detail": "individu.capacite_reproductive: Il faut nommer fonction biologique, compartiments, unité/mesure, loi constitutive et paramètres propres au processus."
+        }
+      ],
+      "downstream_item_count": 1,
+      "family": "stocks_biologiques",
+      "id": "individu.capacite_reproductive",
+      "kernel_candidate": null,
+      "parents": [
+        "extension.temps_physique",
+        "foyer_equipage.registre_soins",
+        "individu.charge_toxique[agent]",
+        "individu.date_naissance_historique",
+        "individu.developpement_effectif[fonction]",
+        "individu.integrite_organe[organe]"
+      ],
+      "status": "BLOCKED_SEMANTICS",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_ITEM_SEMANTICS",
+          "detail": "individu.identites_attribuees[observateur]: Need identity hypotheses, observable likelihoods and provenance; do not infer identity from a generic scalar."
+        }
+      ],
+      "downstream_item_count": 1,
+      "family": "institutions_identite_legitimite",
+      "id": "individu.identites_attribuees[observateur]",
+      "kernel_candidate": "bayes_update",
+      "parents": [
+        "commun.messages_en_transit",
+        "commun.observations_disponibles[agent]",
+        "commun.provenance_percue[agent,message]"
+      ],
+      "status": "PARTIAL_OPERATOR_BLOCKED",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_VIEW_OPERATOR",
+          "detail": "individu.milieu_respire: La source décrit une vue mais pas encore la jointure, sélection, éligibilité et transformation exactes qui préservent son sens."
+        }
+      ],
+      "downstream_item_count": 1,
+      "family": "environnement_et_expositions",
+      "id": "individu.milieu_respire",
+      "kernel_candidate": null,
+      "parents": [
+        "extension.registre_localisation_garde[objet]",
+        "individu.objets_en_garde",
+        "individu.position",
+        "individu.protections_effectives[exposition]"
+      ],
+      "status": "BLOCKED_SEMANTICS",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_ITEM_SEMANTICS",
+          "detail": "individu.regime_besoin[besoin]: The item has multiple named regimes; a two-state kernel does not implement latent/active/critical/recovery. Need per-need guards, transition table, units and confirmation timer memory."
+        }
+      ],
+      "downstream_item_count": 1,
+      "family": "seuils_et_hysteresis",
+      "id": "individu.regime_besoin[besoin]",
+      "kernel_candidate": "hysteresis_binary",
+      "parents": [
+        "individu.duree_confirmation[transition]",
+        "individu.reserve_eau_corporelle",
+        "individu.reserve_oxygene_disponible",
+        "individu.reserve_substrats[nutriment]",
+        "individu.seuil_besoin_entree[besoin]",
+        "individu.seuil_besoin_sortie[besoin]",
+        "individu.sommeil_manquant",
+        "individu.temperature_centrale"
+      ],
+      "status": "PARTIAL_OPERATOR_BLOCKED",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_OPERATIONAL_DEFINITION",
+          "detail": "Need executable action preconditions/resource types and material opposition rules; legal interdiction alone is not physical impossibility."
+        }
+      ],
+      "downstream_item_count": 0,
+      "family": "monnaies_de_decision_derivees",
+      "id": "individu.actions_physiquement_faisables",
+      "kernel_candidate": null,
+      "parents": [
+        "commun.moyens_de_coercition",
+        "individu.capacite_fonctionnelle[organe]",
+        "individu.mobilite_effective",
+        "individu.reservations[objet]",
+        "individu.restrictions_mouvement",
+        "individu.stock_personnel[ressource]",
+        "individu.temps_disponible"
+      ],
+      "status": "BLOCKED_SEMANTICS",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_VIEW_OPERATOR",
+          "detail": "individu.capacite_emission[canal]: La source décrit une vue mais pas encore la jointure, sélection, éligibilité et transformation exactes qui préservent son sens."
+        }
+      ],
+      "downstream_item_count": 0,
+      "family": "graphes_contact_contention_circulation",
+      "id": "individu.capacite_emission[canal]",
+      "kernel_candidate": null,
+      "parents": [
+        "commun.capacite_de_liaison[type]",
+        "individu.attention_disponible",
+        "individu.capacite_fonctionnelle[organe]",
+        "individu.competence_effective[competence]",
+        "individu.objets_en_garde"
+      ],
+      "status": "BLOCKED_SEMANTICS",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_VIEW_OPERATOR",
+          "detail": "individu.capacite_transport[ressource]: La source décrit une vue mais pas encore la jointure, sélection, éligibilité et transformation exactes qui préservent son sens."
+        }
+      ],
+      "downstream_item_count": 0,
+      "family": "graphes_contact_contention_circulation",
+      "id": "individu.capacite_transport[ressource]",
+      "kernel_candidate": null,
+      "parents": [
+        "commun.capacite_de_liaison[type]",
+        "individu.charge_portee",
+        "individu.mobilite_effective",
+        "individu.objets_en_garde"
+      ],
+      "status": "BLOCKED_SEMANTICS",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_PROCESS_SPECIFIC_LAW",
+          "detail": "individu.etat_gestation: Il faut nommer fonction biologique, compartiments, unité/mesure, loi constitutive et paramètres propres au processus."
+        }
+      ],
+      "downstream_item_count": 0,
+      "family": "stocks_biologiques",
+      "id": "individu.etat_gestation",
+      "kernel_candidate": null,
+      "parents": [
+        "extension.activites_executees[personne]",
+        "extension.composition_compartiment[compartiment,substance]",
+        "extension.temps_physique",
+        "foyer_equipage.registre_soins",
+        "individu.capacite_reproductive",
+        "individu.contacts_physiques",
+        "individu.integrite_organe[organe]"
+      ],
+      "status": "BLOCKED_SEMANTICS",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_LEARNING_UPDATE",
+          "detail": "individu.inertie_revision: Il manque la règle d’encodage du feedback/pratique et de changement de cet état ; aucun score parent librement additionné."
+        },
+        {
+          "code": "MISSING_APPRAISAL_PORT",
+          "detail": "No target is generated from bounds or from sharing a mechanism family."
+        }
+      ],
+      "downstream_item_count": 0,
+      "family": "dispositions_effectives",
+      "id": "individu.inertie_revision",
+      "kernel_candidate": "bounded_relaxation",
+      "parents": [
+        "individu.memoire_episodique",
+        "individu.normes_interiorisees[norme]",
+        "individu.provenance_croyance[proposition]"
+      ],
+      "status": "MODEL_TEMPLATE_BLOCKED",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_GUARDS_AND_TIMER_STATE",
+          "detail": "individu.refractarite_restante[transition]: Il manque l’automate complet, les gardes typées et la mémoire des durées de confirmation/récupération."
+        }
+      ],
+      "downstream_item_count": 0,
+      "family": "seuils_et_hysteresis",
+      "id": "individu.refractarite_restante[transition]",
+      "kernel_candidate": null,
+      "parents": [
+        "extension.temps_physique",
+        "foyer_equipage.registre_soins",
+        "individu.instant_entree_regime[besoin]",
+        "individu.integrite_organe[organe]"
+      ],
+      "status": "BLOCKED_SEMANTICS",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_OPERATIONAL_DEFINITION",
+          "detail": "Need substrate energy densities, usable fraction and physiological validity; sum of masses is not energy."
+        }
+      ],
+      "downstream_item_count": 0,
+      "family": "stocks_biologiques",
+      "id": "individu.reserve_energie_metabolique",
+      "kernel_candidate": null,
+      "parents": [
+        "commun.lois_physiques_retenues",
+        "extension.composition_compartiment[compartiment,substance]",
+        "individu.capacite_fonctionnelle[organe]"
+      ],
+      "status": "BLOCKED_SEMANTICS",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_OPERATIONAL_DEFINITION",
+          "detail": "Need contextual choice boundary; no scalar threshold guaranteed. Comparison of perceived utilities must be specified first."
+        }
+      ],
+      "downstream_item_count": 0,
+      "family": "seuils_et_hysteresis",
+      "id": "individu.seuil_confiance_action[acte]",
+      "kernel_candidate": null,
+      "parents": [
+        "individu.attachement[objet]",
+        "individu.confiance[personne,domaine]",
+        "individu.cout_changement_intention",
+        "individu.modele_consequences[action]",
+        "individu.normes_interiorisees[norme]",
+        "individu.plans_percus_faisables"
+      ],
+      "status": "BLOCKED_SEMANTICS",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_PROCESS_SPECIFIC_LAW",
+          "detail": "individu.seuil_danger_entree[fonction]: Il faut nommer fonction biologique, compartiments, unité/mesure, loi constitutive et paramètres propres au processus."
+        }
+      ],
+      "downstream_item_count": 0,
+      "family": "seuils_et_hysteresis",
+      "id": "individu.seuil_danger_entree[fonction]",
+      "kernel_candidate": null,
+      "parents": [
+        "extension.composition_compartiment[compartiment,substance]",
+        "extension.parametres_forme[forme,sortie,contexte]",
+        "individu.capacite_fonctionnelle[organe]",
+        "individu.developpement_effectif[fonction]"
+      ],
+      "status": "BLOCKED_SEMANTICS",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_PROCESS_SPECIFIC_LAW",
+          "detail": "individu.seuil_danger_sortie[fonction]: Il faut nommer fonction biologique, compartiments, unité/mesure, loi constitutive et paramètres propres au processus."
+        }
+      ],
+      "downstream_item_count": 0,
+      "family": "seuils_et_hysteresis",
+      "id": "individu.seuil_danger_sortie[fonction]",
+      "kernel_candidate": null,
+      "parents": [
+        "extension.composition_compartiment[compartiment,substance]",
+        "extension.parametres_forme[forme,sortie,contexte]",
+        "individu.capacite_fonctionnelle[organe]",
+        "individu.developpement_effectif[fonction]"
+      ],
+      "status": "BLOCKED_SEMANTICS",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_OPERATIONAL_DEFINITION",
+          "detail": "Need contextual choice boundary; refusal cannot be an arbitrary second decision score."
+        }
+      ],
+      "downstream_item_count": 0,
+      "family": "seuils_et_hysteresis",
+      "id": "individu.seuil_refus[acte]",
+      "kernel_candidate": null,
+      "parents": [
+        "individu.attachement[objet]",
+        "individu.confiance[personne,domaine]",
+        "individu.cout_changement_intention",
+        "individu.modele_consequences[action]",
+        "individu.normes_interiorisees[norme]",
+        "individu.plans_percus_faisables"
+      ],
+      "status": "BLOCKED_SEMANTICS",
+      "unknown_values_replaced_by_zero": false
+    },
+    {
+      "blockers": [
+        {
+          "code": "MISSING_OPERATIONAL_DEFINITION",
+          "detail": "Need contextual choice boundary with alternatives, consequences and costs; no universal scalar breaking point."
+        }
+      ],
+      "downstream_item_count": 0,
+      "family": "seuils_et_hysteresis",
+      "id": "individu.seuil_rupture_relation[relation]",
+      "kernel_candidate": null,
+      "parents": [
+        "individu.attachement[objet]",
+        "individu.confiance[personne,domaine]",
+        "individu.cout_changement_intention",
+        "individu.modele_consequences[action]",
+        "individu.normes_interiorisees[norme]",
+        "individu.plans_percus_faisables"
+      ],
+      "status": "BLOCKED_SEMANTICS",
+      "unknown_values_replaced_by_zero": false
+    }
+  ],
+  "ordering": "decreasing downstream named-item reach; stable ID breaks ties; not an empirical importance score",
+  "scope": "unresolved full item contracts; a candidate subkernel does not complete the item"
+}

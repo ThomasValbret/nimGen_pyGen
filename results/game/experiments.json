@@ -1,0 +1,319 @@
+[
+  {
+    "baseline": [
+      {
+        "kind": "break_channel",
+        "tick": 0
+      }
+    ],
+    "horizon": 72,
+    "id": "water_channel",
+    "input_scope": "collective_boundary_intervention",
+    "intended_chain": "canal → collecte → réserve corporelle → fatigue → choix",
+    "intervention": [
+      {
+        "kind": "repair_channel",
+        "tick": 0
+      }
+    ],
+    "scenario": "shortage"
+  },
+  {
+    "baseline": [
+      {
+        "kind": "repair_channel",
+        "tick": 0
+      }
+    ],
+    "horizon": 72,
+    "id": "water_delivery",
+    "input_scope": "collective_boundary_intervention",
+    "intended_chain": "transport → stock partagé → consommation → santé/activité",
+    "intervention": [
+      {
+        "kind": "repair_channel",
+        "tick": 0
+      },
+      {
+        "amount": 72000,
+        "delay": 6,
+        "kind": "deliver_water",
+        "tick": 0
+      }
+    ],
+    "parameters": {
+      "transport": {
+        "source_flow_ml_per_hour": 0
+      }
+    },
+    "scenario": "shortage"
+  },
+  {
+    "baseline": [
+      {
+        "activity": "rest",
+        "actor": "$first",
+        "kind": "assign",
+        "tick": 0
+      }
+    ],
+    "horizon": 48,
+    "id": "care",
+    "input_scope": "person_action",
+    "intended_chain": "soin → charge pathogène → capacité → décisions",
+    "intervention": [
+      {
+        "actor": "$first",
+        "kind": "care",
+        "target": "$second",
+        "tick": 0
+      }
+    ],
+    "scenario": "outbreak"
+  },
+  {
+    "baseline": [
+      {
+        "activity": "rest",
+        "actor": "$first",
+        "kind": "assign",
+        "tick": 0
+      }
+    ],
+    "horizon": 48,
+    "id": "learning",
+    "input_scope": "person_action",
+    "intended_chain": "allocation du temps → pratique → compétence → possibilités",
+    "intervention": [
+      {
+        "activity": "learn",
+        "actor": "$first",
+        "kind": "assign",
+        "tick": 0
+      }
+    ],
+    "scenario": "village"
+  },
+  {
+    "baseline": [],
+    "horizon": 48,
+    "id": "information",
+    "input_scope": "person_action",
+    "intended_chain": "message → canal/délai → croyance → peur/choix",
+    "intervention": [
+      {
+        "actor": "$first",
+        "kind": "inform",
+        "proposition": "threat",
+        "target": "$second",
+        "tick": 0,
+        "value": 900
+      }
+    ],
+    "scenario": "conflict"
+  },
+  {
+    "baseline": [],
+    "horizon": 48,
+    "id": "promise",
+    "input_scope": "person_action",
+    "intended_chain": "promesse → arbitrage d'allocation → mémoire → confiance",
+    "intervention": [
+      {
+        "actor": "$first",
+        "amount": 500,
+        "due": 8,
+        "kind": "promise",
+        "resource": "water_ml",
+        "target": "$second",
+        "tick": 0
+      }
+    ],
+    "scenario": "attachment"
+  },
+  {
+    "baseline": [],
+    "horizon": 48,
+    "id": "credit",
+    "input_scope": "person_action",
+    "intended_chain": "prêt → comptes et créance → accès/obligation → choix",
+    "intervention": [
+      {
+        "actor": "$first",
+        "amount": 1000,
+        "kind": "lend",
+        "target": "$second",
+        "tick": 0
+      }
+    ],
+    "scenario": "village"
+  },
+  {
+    "baseline": [
+      {
+        "actor": "$first",
+        "key": "toxin_level",
+        "kind": "extension.environment",
+        "location": "workshop",
+        "tick": 0,
+        "value": 300
+      },
+      {
+        "actor": "$first",
+        "key": "radiation_rate",
+        "kind": "extension.environment",
+        "location": "workshop",
+        "tick": 0,
+        "value": 8
+      },
+      {
+        "actor": "$first",
+        "key": "temperature_mc",
+        "kind": "extension.environment",
+        "location": "workshop",
+        "tick": 0,
+        "value": 42000
+      },
+      {
+        "actor": "$first",
+        "key": "noise",
+        "kind": "extension.environment",
+        "location": "workshop",
+        "tick": 0,
+        "value": 800
+      },
+      {
+        "actor": "$first",
+        "key": "light",
+        "kind": "extension.environment",
+        "location": "workshop",
+        "tick": 0,
+        "value": 80
+      },
+      {
+        "activity": "rest",
+        "actor": "$first",
+        "kind": "assign",
+        "tick": 0
+      }
+    ],
+    "context_note": "Identical authored environmental setup in both branches; only the person's action differs.",
+    "horizon": 36,
+    "id": "hazardous_workshop",
+    "input_scope": "person_action_in_shared_synthetic_environment",
+    "intended_chain": "déplacement → exposition locale → organes/perception → capacité et décisions",
+    "intervention": [
+      {
+        "actor": "$first",
+        "key": "toxin_level",
+        "kind": "extension.environment",
+        "location": "workshop",
+        "tick": 0,
+        "value": 300
+      },
+      {
+        "actor": "$first",
+        "key": "radiation_rate",
+        "kind": "extension.environment",
+        "location": "workshop",
+        "tick": 0,
+        "value": 8
+      },
+      {
+        "actor": "$first",
+        "key": "temperature_mc",
+        "kind": "extension.environment",
+        "location": "workshop",
+        "tick": 0,
+        "value": 42000
+      },
+      {
+        "actor": "$first",
+        "key": "noise",
+        "kind": "extension.environment",
+        "location": "workshop",
+        "tick": 0,
+        "value": 800
+      },
+      {
+        "actor": "$first",
+        "key": "light",
+        "kind": "extension.environment",
+        "location": "workshop",
+        "tick": 0,
+        "value": 80
+      },
+      {
+        "actor": "$first",
+        "destination": "workshop",
+        "kind": "move",
+        "tick": 0
+      }
+    ],
+    "scenario": "village"
+  },
+  {
+    "baseline": [],
+    "horizon": 48,
+    "id": "calendar",
+    "input_scope": "person_action",
+    "intended_chain": "engagement → disponibilité/attention → activité/apprentissage → besoins",
+    "intervention": [
+      {
+        "actor": "$first",
+        "end": 12,
+        "kind": "extension.reserve_time",
+        "purpose": "appointment",
+        "tick": 0
+      }
+    ],
+    "scenario": "village"
+  },
+  {
+    "baseline": [
+      {
+        "actor": "$first",
+        "kind": "inform",
+        "proposition": "threat",
+        "secret": true,
+        "target": "$second",
+        "tick": 0,
+        "value": 900
+      },
+      {
+        "actor": "$second",
+        "disclose": false,
+        "kind": "inform",
+        "proposition": "threat",
+        "target": "$third",
+        "tick": 3,
+        "value": 900
+      }
+    ],
+    "horizon": 24,
+    "id": "secrecy",
+    "input_scope": "person_action",
+    "intended_chain": "confidence privée → décision de divulgation → message différé → croyance du tiers",
+    "intervention": [
+      {
+        "actor": "$first",
+        "kind": "inform",
+        "proposition": "threat",
+        "secret": true,
+        "target": "$second",
+        "tick": 0,
+        "value": 900
+      },
+      {
+        "actor": "$second",
+        "disclose": true,
+        "kind": "inform",
+        "proposition": "threat",
+        "target": "$third",
+        "tick": 3,
+        "value": 900
+      }
+    ],
+    "scenario": "village"
+  }
+]

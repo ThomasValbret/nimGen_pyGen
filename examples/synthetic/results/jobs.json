@@ -1,0 +1,59 @@
+[
+  {
+    "data_file": "training.csv",
+    "emits_observable_event": false,
+    "evidence_kind": "synthetic_known_test_law",
+    "families": [
+      {
+        "basis": [
+          {
+            "kind": "constant"
+          },
+          {
+            "feature": "x",
+            "kind": "linear"
+          },
+          {
+            "feature": "y",
+            "kind": "linear"
+          }
+        ],
+        "kind": "explicit"
+      }
+    ],
+    "forbidden_claims": [
+      "empirical_validation",
+      "social_or_biological_law",
+      "causal_intervention_effect"
+    ],
+    "group_field": "group",
+    "id": "synthetic_two_inputs",
+    "inputs": {
+      "x": {
+        "maximum": "4",
+        "minimum": "0",
+        "source_column": "x",
+        "unit": "1"
+      },
+      "y": {
+        "maximum": "4",
+        "minimum": "0",
+        "source_column": "y",
+        "unit": "1"
+      }
+    },
+    "output_bounds": [
+      "0",
+      "100"
+    ],
+    "output_unit": "synthetic_test_score",
+    "regularizations": [
+      "0.00000001"
+    ],
+    "source_url": null,
+    "split_field": "split",
+    "target": "value",
+    "target_scale": "1",
+    "usage": "software verification only"
+  }
+]

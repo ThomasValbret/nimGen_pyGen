@@ -1,0 +1,68 @@
+{
+  "datasets": {
+    "kasza2018": {
+      "publication_date": "2018-11-14",
+      "primary_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6266124/",
+      "downloaded_xml_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6266124/fullTextXML",
+      "source_table": "Table 2",
+      "source_population": "Civilian noninstitutionalized US adults age18+ at W1, exclusive current cigarette smokers at W1, interviewed at W2",
+      "overall_unweighted_n": 4893,
+      "baseline_window": [
+        "2013-09-12",
+        "2014-12-14"
+      ],
+      "followup_window": [
+        "2014-10-23",
+        "2015-10-30"
+      ],
+      "weighting": "W2 longitudinal population weights; BRR variances with Fay adjustment0.3; displayed standard errors are in percentage points",
+      "unweighted_counts": "The four raw event counts sum to the context denominator. Weighted probabilities must not be replaced by raw event count divided by this denominator.",
+      "current_cigarette_definition": "At least100 lifetime cigarettes and now smoking every day or some days",
+      "baseline_exclusive_definition": "Current cigarettes, no current use of any other tobacco product",
+      "followup_definition": "Four mutually exclusive states defined only by current cigarette and current ENDS use. Other tobacco products are unrestricted at followup.",
+      "nicotine_dependence": "Source-specific quartiles of a scaled16-item nicotine dependence score among W1 exclusive cigarette smokers; no universal numeric cutpoints supplied here.",
+      "instability": "Source grey-cell flags retained; source rule is denominator below50 or relative standard error above30 percent. Source flags must not be inferred solely from the raw event count."
+    },
+    "edwards2020": {
+      "publication_date": "2020-05",
+      "primary_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7517708/",
+      "source_table": "Table 3",
+      "source_population": "US civilian noninstitutionalized adults age18+ at each baseline wave; former established cigarette users with no cigarette use in the prior30 days",
+      "baseline_established_definition": "Previously smoked at least100 lifetime cigarettes, currently not smoking every day or some days, and no cigarette use in the past30 days. Other tobacco use can be present.",
+      "wave1_window": [
+        "2013-09-12",
+        "2014-12-14"
+      ],
+      "wave2_window": [
+        "2014-10-23",
+        "2015-10-30"
+      ],
+      "wave3_window": [
+        "2015-10-19",
+        "2016-10-23"
+      ],
+      "intervals": "W1→W2 and W2→W3 pooled as two approximately one-year intervals; a participant can contribute up to two correlated observations",
+      "weighting": "W3 all-wave population and replicate weights; BRR variance with Fay adjustment0.3; GEE model accounts for repeated-person dependence for reported associations",
+      "what_is_extracted": "Published descriptive weighted transition percentages and their95percent confidence intervals; no adjusted odds ratios extracted",
+      "aor_model_n_for_cigarettes": 7032,
+      "n_warning": "7032 is explicitly the unweighted observation denominator for the adjusted aOR model. It is not a per-cell denominator or an effective independent sample size; no per-cell counts fabricated.",
+      "time_since_last_use_bins": [
+        "More than30 days and up to1 year",
+        "More than1 year and up to2 years",
+        "More than2 years"
+      ]
+    }
+  },
+  "interpretation_limits": [
+    "These are endpoint transition probabilities across known survey wave pairs, not cross-sectional prevalences, instantaneous hazards, or person-time incidence rates.",
+    "State changes and reversals between interviews are unobserved; an endpoint non-user is not proven continuously abstinent throughout the interval.",
+    "A full multistate transition matrix is not supplied: Kasza begins only with exclusive cigarette users, Edwards with a differently defined former-cigarette group.",
+    "Do not stitch the two populations into a validated stationary Markov chain without explicit reconciliation and calibration assumptions.",
+    "Separate subgroup estimates overlap and are not a joint conditional model of all attributes. Do not multiply subgroup probabilities.",
+    "The derived no-cigarette event combines two source outcomes. Its standard error cannot be computed by adding component SEs or assuming independence; covariance is unavailable.",
+    "Published sums may differ from100percent through rounding; raw values are retained and no silent normalisation is applied.",
+    "No price variable or identified price-policy effect is present. No causal effect of e-cigarettes, income, dependence, age, or quit duration is established here.",
+    "US2013–2016 relationships are not automatically portable to France,2030, later products, or later simulated centuries.",
+    "A continuous-time hazard or a shorter simulation-step kernel requires additional assumptions and cannot be identified uniquely from these endpoint probabilities alone."
+  ]
+}

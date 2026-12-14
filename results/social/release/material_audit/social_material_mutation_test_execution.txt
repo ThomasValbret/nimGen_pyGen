@@ -1,0 +1,210 @@
+no_rest_recovery
+test_a_night_of_rest_recovers_fatigue_and_sleep_debt (material_test_contracts.SocialTimeAndWorkContracts.test_a_night_of_rest_recovers_fatigue_and_sleep_debt) ... FAIL
+
+======================================================================
+FAIL: test_a_night_of_rest_recovers_fatigue_and_sleep_debt (material_test_contracts.SocialTimeAndWorkContracts.test_a_night_of_rest_recovers_fatigue_and_sleep_debt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e831bf22a892/atelier_relations/tests/test_social_material.py", line 42, in test_a_night_of_rest_recovers_fatigue_and_sleep_debt
+    self.assertLess(body["fatigue"], 500)
+AssertionError: 500 not less than 500
+
+----------------------------------------------------------------------
+Ran 1 test in 0.015s
+
+FAILED (failures=1)
+
+income_counted_twice
+test_one_hour_of_wages_is_counted_once_in_the_income_flow (material_test_contracts.SocialTimeAndWorkContracts.test_one_hour_of_wages_is_counted_once_in_the_income_flow) ... FAIL
+
+======================================================================
+FAIL: test_one_hour_of_wages_is_counted_once_in_the_income_flow (material_test_contracts.SocialTimeAndWorkContracts.test_one_hour_of_wages_is_counted_once_in_the_income_flow)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e831bf22a892/atelier_relations/tests/test_social_material.py", line 54, in test_one_hour_of_wages_is_counted_once_in_the_income_flow
+    self.assertEqual(world.persons[F]["flows"]["income"], paid)
+AssertionError: 44 != 22
+
+----------------------------------------------------------------------
+Ran 1 test in 0.022s
+
+FAILED (failures=1)
+
+missed_work_counted_twice
+test_illness_counts_each_missed_scheduled_hour_only_once (material_test_contracts.SocialTimeAndWorkContracts.test_illness_counts_each_missed_scheduled_hour_only_once) ... FAIL
+
+======================================================================
+FAIL: test_illness_counts_each_missed_scheduled_hour_only_once (material_test_contracts.SocialTimeAndWorkContracts.test_illness_counts_each_missed_scheduled_hour_only_once)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e831bf22a892/atelier_relations/tests/test_social_material.py", line 63, in test_illness_counts_each_missed_scheduled_hour_only_once
+    self.assertEqual(world.social["missed_work_hours"][F], 1)
+AssertionError: 3 != 1
+
+----------------------------------------------------------------------
+Ran 1 test in 0.013s
+
+FAILED (failures=1)
+
+physical_presence_paid_despite_rest
+test_resting_ill_at_the_workplace_does_not_count_as_paid_work (material_test_contracts.SocialTimeAndWorkContracts.test_resting_ill_at_the_workplace_does_not_count_as_paid_work) ... FAIL
+
+======================================================================
+FAIL: test_resting_ill_at_the_workplace_does_not_count_as_paid_work (material_test_contracts.SocialTimeAndWorkContracts.test_resting_ill_at_the_workplace_does_not_count_as_paid_work)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e831bf22a892/atelier_relations/tests/test_social_material.py", line 78, in test_resting_ill_at_the_workplace_does_not_count_as_paid_work
+    self.assertEqual(world.accounts[F], money)
+AssertionError: 419 != 397
+
+----------------------------------------------------------------------
+Ran 1 test in 0.037s
+
+FAILED (failures=1)
+
+housing_without_sufficient_funds
+test_a_paid_housing_offer_cannot_be_taken_without_funds (material_test_contracts.SocialMaterialAccessContracts.test_a_paid_housing_offer_cannot_be_taken_without_funds) ... FAIL
+
+======================================================================
+FAIL: test_a_paid_housing_offer_cannot_be_taken_without_funds (material_test_contracts.SocialMaterialAccessContracts.test_a_paid_housing_offer_cannot_be_taken_without_funds)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e831bf22a892/atelier_relations/tests/test_social_material.py", line 101, in test_a_paid_housing_offer_cannot_be_taken_without_funds
+    self.assertEqual(world.persons[F]["home"], old_home)
+AssertionError: 'separate_home:person-0000' != 'family_home'
+- separate_home:person-0000
++ family_home
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.005s
+
+FAILED (failures=1)
+
+childcare_overwrites_paid_time
+test_an_extra_childcare_purchase_extends_paid_time (material_test_contracts.SocialMaterialAccessContracts.test_an_extra_childcare_purchase_extends_paid_time) ... FAIL
+
+======================================================================
+FAIL: test_an_extra_childcare_purchase_extends_paid_time (material_test_contracts.SocialMaterialAccessContracts.test_an_extra_childcare_purchase_extends_paid_time)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e831bf22a892/atelier_relations/tests/test_social_material.py", line 132, in test_an_extra_childcare_purchase_extends_paid_time
+    self.assertEqual(world.social["childcare_until"][home], first_until + 1)
+AssertionError: 2 != 11
+
+----------------------------------------------------------------------
+Ran 1 test in 0.012s
+
+FAILED (failures=1)
+
+dead_target_can_be_confronted
+test_a_dead_copresent_person_cannot_participate_in_confrontation (material_test_contracts.SocialTimeAndWorkContracts.test_a_dead_copresent_person_cannot_participate_in_confrontation) ... FAIL
+
+======================================================================
+FAIL: test_a_dead_copresent_person_cannot_participate_in_confrontation (material_test_contracts.SocialTimeAndWorkContracts.test_a_dead_copresent_person_cannot_participate_in_confrontation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e831bf22a892/atelier_relations/tests/test_social_material.py", line 87, in test_a_dead_copresent_person_cannot_participate_in_confrontation
+    self.assertEqual(social_events(world, "confrontation"), [])
+AssertionError: Lists differ: [{'id': 'event-000000003', 'tick': 0, 'typ[729 chars]5']}] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+{'id': 'event-000000003', 'tick': 0, 'type': 'social_confrontation', 'kind': 'social_confrontation', 'actor': 'person-0001', 'target': 'person-0000', 'facts': {'evidence_strength': 0, 'doubt': 0, 'accusation_is_not_truth': True, 'text': 'H confronte F à ses doutes.', 'observers': ['person-0001', 'person-0004', 'person-0005'], 'causal_event_ids': []}, 'payload': {'evidence_strength': 0, 'doubt': 0, 'accusation_is_not_truth': True, 'text': 'H confronte F à ses doutes.', 'observers': ['person-0001', 'person-0004', 'person-0005'], 'causal_event_ids': []}, 'parents': [{'path': 'accuser_evidence_belief', 'value': 0, 'category': 'state'}, {'path': 'accuser_inconsistency_belief', 'value': 0, 'category': 'state'}], 'audience': ['person-0001', 'person-0004', 'person-0005']}
+
+Diff is 1054 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 1 test in 0.011s
+
+FAILED (failures=1)
+
+inherited_move_silently_ignored
+test_inherited_move_is_executed_or_rejected_atomically (material_test_contracts.SocialInheritedInputContracts.test_inherited_move_is_executed_or_rejected_atomically) ... FAIL
+
+======================================================================
+FAIL: test_inherited_move_is_executed_or_rejected_atomically (material_test_contracts.SocialInheritedInputContracts.test_inherited_move_is_executed_or_rejected_atomically)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e831bf22a892/atelier_relations/tests/test_social_material.py", line 197, in test_inherited_move_is_executed_or_rejected_atomically
+    self.assertTrue(arrivals, "Accepted movement must produce a material arrival")
+AssertionError: [] is not true : Accepted movement must produce a material arrival
+
+----------------------------------------------------------------------
+Ran 1 test in 0.013s
+
+FAILED (failures=1)
+
+incoming_stock_not_deducted
+test_incoming_provisions_are_not_ordered_and_paid_for_twice (material_test_contracts.SocialMaterialAccessContracts.test_incoming_provisions_are_not_ordered_and_paid_for_twice) ... FAIL
+
+======================================================================
+FAIL: test_incoming_provisions_are_not_ordered_and_paid_for_twice (material_test_contracts.SocialMaterialAccessContracts.test_incoming_provisions_are_not_ordered_and_paid_for_twice)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e831bf22a892/atelier_relations/tests/test_social_material.py", line 156, in test_incoming_provisions_are_not_ordered_and_paid_for_twice
+    self.assertEqual(incoming_after, incoming_before)
+AssertionError: {'water_ml': 6400, 'food_kj': 13600} != {'water_ml': 3200, 'food_kj': 6800}
+- {'food_kj': 13600, 'water_ml': 6400}
+?             --                 ^^
+
++ {'food_kj': 6800, 'water_ml': 3200}
+?              +                ^^
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.005s
+
+FAILED (failures=1)
+
+housing_capacity_not_consumed
+test_one_vacancy_cannot_supply_two_separate_homes (material_test_contracts.SocialMaterialAccessContracts.test_one_vacancy_cannot_supply_two_separate_homes) ... FAIL
+
+======================================================================
+FAIL: test_one_vacancy_cannot_supply_two_separate_homes (material_test_contracts.SocialMaterialAccessContracts.test_one_vacancy_cannot_supply_two_separate_homes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e831bf22a892/atelier_relations/tests/test_social_material.py", line 120, in test_one_vacancy_cannot_supply_two_separate_homes
+    self.assertEqual(world.persons[H]["home"], old_h_home)
+AssertionError: 'separate_home:person-0001' != 'family_home'
+- separate_home:person-0001
++ family_home
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.005s
+
+FAILED (failures=1)
+
+spouse_budget_kept_after_separation
+test_separation_really_removes_access_to_spouses_supply_budget (material_test_contracts.SocialMaterialAccessContracts.test_separation_really_removes_access_to_spouses_supply_budget) ... FAIL
+
+======================================================================
+FAIL: test_separation_really_removes_access_to_spouses_supply_budget (material_test_contracts.SocialMaterialAccessContracts.test_separation_really_removes_access_to_spouses_supply_budget)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e831bf22a892/atelier_relations/tests/test_social_material.py", line 174, in test_separation_really_removes_access_to_spouses_supply_budget
+    self.assertGreater(shared.persons[F]["inventory"][resource],
+AssertionError: 3800 not greater than 3800 : water_ml
+
+----------------------------------------------------------------------
+Ran 1 test in 0.013s
+
+FAILED (failures=1)
+
+unsupported_legacy_acts_accepted
+test_unsupported_inherited_activity_cannot_commit_a_valid_prefix (material_test_contracts.SocialInheritedInputContracts.test_unsupported_inherited_activity_cannot_commit_a_valid_prefix) ... FAIL
+
+======================================================================
+FAIL: test_unsupported_inherited_activity_cannot_commit_a_valid_prefix (material_test_contracts.SocialInheritedInputContracts.test_unsupported_inherited_activity_cannot_commit_a_valid_prefix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e831bf22a892/atelier_relations/tests/test_social_material.py", line 204, in test_unsupported_inherited_activity_cannot_commit_a_valid_prefix
+    with self.assertRaises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.014s
+
+FAILED (failures=1)

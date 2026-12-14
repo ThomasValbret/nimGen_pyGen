@@ -1,0 +1,210 @@
+{
+  "schema_version": "1.0",
+  "title": "FAO 2004: adult BMR equations and grouped measurement benchmark",
+  "status": "source_extraction_for_offline_calibration",
+  "source": {
+    "organisation": "FAO/WHO/UNU",
+    "report": "Human energy requirements",
+    "publication_year": 2004,
+    "consultation_year": 2001,
+    "equation_original_reference": "Schofield 1985",
+    "landing_url": "https://www.fao.org/4/y5686e/y5686e00.htm",
+    "equations_url": "https://www.fao.org/4/y5686e/y5686e07.htm",
+    "pdf_url": "https://www.fao.org/4/y5686e/y5686e00.pdf",
+    "equation_locator": "Table 5.2, printed p.37, PDF p.44",
+    "measurements_locator": "Table 5.10, printed p.48, PDF p.55",
+    "citation_refs": [
+      "turn179095347view0",
+      "turn335340084view0",
+      "turn335340084view1",
+      "turn335340084view2"
+    ]
+  },
+  "execution_conventions": {
+    "numeric_coefficients": "Decimal strings preserve the published decimal coefficients; choose one energy-unit column as canonical.",
+    "canonical_output_unit": "MJ/day",
+    "age_partition": "Operational half-open adult bins [18,30), [30,60), [60,infinity). The report labels rows 18-30,30-60,>=60; boundary routing is explicit implementation convention, not a continuous biological step.",
+    "sex_field": "The two categories reproduce the source stratification and are not an exhaustive model of sex, endocrine state, or gender.",
+    "mass_domain": {
+      "algebraic_constraint": "body_mass_kg > 0",
+      "empirically_validated_min_kg": null,
+      "empirically_validated_max_kg": null
+    },
+    "scope": "Adult basal metabolic rate under basal conditions. Does not itself model pregnancy, lactation, illness, growth, or individual body composition.",
+    "energy_columns": "Published MJ and kcal coefficients/measurements are separately rounded; do not assert exact equality after conversion.",
+    "see": "Source SEE is an estimation-error statistic, not a hard bound and not by itself a justified individual Gaussian noise generator."
+  },
+  "equations": [
+    {
+      "id": "M_18_30",
+      "sex_category_as_source": "male",
+      "age_years_min_inclusive": 18,
+      "age_years_max_exclusive": 30,
+      "n_source": 2879,
+      "slope_MJ_per_kg_day": "0.063",
+      "intercept_MJ_per_day": "2.896",
+      "see_MJ_per_day": "0.641",
+      "slope_kcal_per_kg_day": "15.057",
+      "intercept_kcal_per_day": "692.2",
+      "see_kcal_per_day": "153",
+      "formula": "BMR = slope * body_mass_kg + intercept",
+      "evidence_kind": "published_empirical_predictive_equation",
+      "source_url": "https://www.fao.org/4/y5686e/y5686e07.htm",
+      "source_table": "5.2",
+      "pdf_page_1based": 44,
+      "printed_page": 37
+    },
+    {
+      "id": "M_30_60",
+      "sex_category_as_source": "male",
+      "age_years_min_inclusive": 30,
+      "age_years_max_exclusive": 60,
+      "n_source": 646,
+      "slope_MJ_per_kg_day": "0.048",
+      "intercept_MJ_per_day": "3.653",
+      "see_MJ_per_day": "0.700",
+      "slope_kcal_per_kg_day": "11.472",
+      "intercept_kcal_per_day": "873.1",
+      "see_kcal_per_day": "167",
+      "formula": "BMR = slope * body_mass_kg + intercept",
+      "evidence_kind": "published_empirical_predictive_equation",
+      "source_url": "https://www.fao.org/4/y5686e/y5686e07.htm",
+      "source_table": "5.2",
+      "pdf_page_1based": 44,
+      "printed_page": 37
+    },
+    {
+      "id": "M_60_plus",
+      "sex_category_as_source": "male",
+      "age_years_min_inclusive": 60,
+      "age_years_max_exclusive": null,
+      "n_source": 50,
+      "slope_MJ_per_kg_day": "0.049",
+      "intercept_MJ_per_day": "2.459",
+      "see_MJ_per_day": "0.686",
+      "slope_kcal_per_kg_day": "11.711",
+      "intercept_kcal_per_day": "587.7",
+      "see_kcal_per_day": "164",
+      "formula": "BMR = slope * body_mass_kg + intercept",
+      "evidence_kind": "published_empirical_predictive_equation",
+      "source_url": "https://www.fao.org/4/y5686e/y5686e07.htm",
+      "source_table": "5.2",
+      "pdf_page_1based": 44,
+      "printed_page": 37
+    },
+    {
+      "id": "F_18_30",
+      "sex_category_as_source": "female",
+      "age_years_min_inclusive": 18,
+      "age_years_max_exclusive": 30,
+      "n_source": 829,
+      "slope_MJ_per_kg_day": "0.062",
+      "intercept_MJ_per_day": "2.036",
+      "see_MJ_per_day": "0.497",
+      "slope_kcal_per_kg_day": "14.818",
+      "intercept_kcal_per_day": "486.6",
+      "see_kcal_per_day": "119",
+      "formula": "BMR = slope * body_mass_kg + intercept",
+      "evidence_kind": "published_empirical_predictive_equation",
+      "source_url": "https://www.fao.org/4/y5686e/y5686e07.htm",
+      "source_table": "5.2",
+      "pdf_page_1based": 44,
+      "printed_page": 37
+    },
+    {
+      "id": "F_30_60",
+      "sex_category_as_source": "female",
+      "age_years_min_inclusive": 30,
+      "age_years_max_exclusive": 60,
+      "n_source": 372,
+      "slope_MJ_per_kg_day": "0.034",
+      "intercept_MJ_per_day": "3.538",
+      "see_MJ_per_day": "0.465",
+      "slope_kcal_per_kg_day": "8.126",
+      "intercept_kcal_per_day": "845.6",
+      "see_kcal_per_day": "111",
+      "formula": "BMR = slope * body_mass_kg + intercept",
+      "evidence_kind": "published_empirical_predictive_equation",
+      "source_url": "https://www.fao.org/4/y5686e/y5686e07.htm",
+      "source_table": "5.2",
+      "pdf_page_1based": 44,
+      "printed_page": 37
+    },
+    {
+      "id": "F_60_plus",
+      "sex_category_as_source": "female",
+      "age_years_min_inclusive": 60,
+      "age_years_max_exclusive": null,
+      "n_source": 38,
+      "slope_MJ_per_kg_day": "0.038",
+      "intercept_MJ_per_day": "2.755",
+      "see_MJ_per_day": "0.451",
+      "slope_kcal_per_kg_day": "9.082",
+      "intercept_kcal_per_day": "658.5",
+      "see_kcal_per_day": "108",
+      "formula": "BMR = slope * body_mass_kg + intercept",
+      "evidence_kind": "published_empirical_predictive_equation",
+      "source_url": "https://www.fao.org/4/y5686e/y5686e07.htm",
+      "source_table": "5.2",
+      "pdf_page_1based": 44,
+      "printed_page": 37
+    }
+  ],
+  "additional_relations": [
+    {
+      "id": "PAL_definition",
+      "formula": "PAL = TEE / BMR",
+      "inputs": {
+        "TEE": "energy/day",
+        "BMR": "same energy/day, positive"
+      },
+      "output": "dimensionless",
+      "relation_kind": "definition",
+      "source_url": "https://www.fao.org/4/y5686e/y5686e07.htm",
+      "section": "5.3"
+    },
+    {
+      "id": "TEE_from_PAL",
+      "formula": "TEE = BMR * PAL",
+      "inputs": {
+        "BMR": "MJ/day",
+        "PAL": "dimensionless"
+      },
+      "output": "MJ/day",
+      "relation_kind": "algebraic_identity_if_same_unit_and_subject_and_PAL_defined_as_ratio; factorial_prediction_if_PAL_estimated",
+      "source_url": "https://www.fao.org/4/y5686e/y5686e07.htm",
+      "section": "5.1 and 5.3",
+      "mean_caveat": "For aggregates, mean(BMR*PAL) need not equal mean(BMR)*mean(PAL); source-table means must not be forced into an exact conservation identity."
+    }
+  ],
+  "source_worked_example": {
+    "source_url": "https://www.fao.org/4/y5686e/y5686e08.htm",
+    "section": "5.4.1",
+    "row_id": "F_18_30",
+    "body_mass_kg": "55",
+    "published_BMR_MJ_per_day": "5.45",
+    "published_BMR_kcal_per_day": "1302",
+    "published_PAL": "1.85",
+    "published_TEE_MJ_per_day": "10.08",
+    "kind": "worked_calculation_from_equation_not_independent_observation"
+  },
+  "measurement_file": "fao2004_table5_10_grouped_measurements.csv",
+  "measurement_constraints": {
+    "rows": 32,
+    "unit_of_observation": "sex/BMI/age group mean, not an individual",
+    "country": "United States",
+    "individual_variance_available": false,
+    "subject_level_training_overlap_checked": false,
+    "mean_age_available": false,
+    "PAL_definition_aggregated_exact_identity": false,
+    "allowed_claim": "comparison against a separately reported aggregate measured outcome",
+    "disallowed_claims": [
+      "independent subject-level clinical validation",
+      "training rows synthesized from Schofield equations are empirical observations",
+      "source sample size alone determines precision of the group mean"
+    ],
+    "splitting": "Keep row lineage and original source groups; a duplicated/rescaled source row cannot be in both fit and validation. Independence of underlying studies is unverified."
+  },
+  "conservation_status": "BMR equations are empirical predictions, not conservation laws. Stock-flow energy accounting is a separate model identity.",
+  "extraction_verification": "Table 5.2 coefficients and Table 5.10 rows checked against FAO PDF screenshots; no individual-level data or new coefficients created."
+}

@@ -1,0 +1,243 @@
+{
+  "source_publication": "https://www.insee.fr/fr/statistiques/6441712",
+  "source_workbook": "https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx",
+  "observational_not_causal": true,
+  "files": [
+    {
+      "filename": "README.md",
+      "bytes": 10468,
+      "sha256": "ae8ed60d54d93e81219a572445d4b310a297dd97a4972408015f1e325f808094"
+    },
+    {
+      "filename": "extract_insee_ia73.py",
+      "bytes": 13208,
+      "sha256": "f1485623c6e04964c4e9ce1c92cc93d19b15b7b6ac12a2ceaa0c624bbc4a3f2a"
+    },
+    {
+      "filename": "extract_insee_workbook.py",
+      "bytes": 10087,
+      "sha256": "733514c979001375712f057aafa7a44a769c4e8d70b3af3447f4e321e4376321"
+    },
+    {
+      "filename": "ia73_official.xlsx",
+      "bytes": 37276,
+      "sha256": "f01129027970e024aa04530607be5cd0b16392882ef305e2c46a4b026e5dc435"
+    },
+    {
+      "filename": "insee_ia73_complement1_rank_by_parent_ventile.csv",
+      "bytes": 4436,
+      "sha256": "d3f7c1b4621a55e31b7c6d60f315aeb484d4b7b846a8fbd07e3f795a7a9338a6",
+      "columns": [
+        "parent_income_ventile",
+        "child_income_mean_rank",
+        "child_income_q10_rank",
+        "child_income_q20_rank",
+        "child_income_q25_rank",
+        "child_income_median_rank",
+        "child_income_q75_rank",
+        "child_income_q80_rank",
+        "child_income_q90_rank",
+        "rank_unit",
+        "child_birth_year_min",
+        "child_birth_year_max",
+        "child_income_year",
+        "parent_income_year",
+        "evidence_type",
+        "source_url",
+        "source_sheet",
+        "source_cells"
+      ],
+      "rows": 20
+    },
+    {
+      "filename": "insee_ia73_complement2_rank_by_parent_centile.csv",
+      "bytes": 20883,
+      "sha256": "245963455e890c57a115f5cf1ed85adcae1253da561f31448d33f2bb0220896e",
+      "columns": [
+        "parent_income_centile",
+        "child_income_mean_rank",
+        "child_income_q10_rank",
+        "child_income_q20_rank",
+        "child_income_q25_rank",
+        "child_income_median_rank",
+        "child_income_q75_rank",
+        "child_income_q80_rank",
+        "child_income_q90_rank",
+        "rank_unit",
+        "child_birth_year_min",
+        "child_birth_year_max",
+        "child_income_year",
+        "parent_income_year",
+        "evidence_type",
+        "source_url",
+        "source_sheet",
+        "source_cells"
+      ],
+      "rows": 100
+    },
+    {
+      "filename": "insee_ia73_complement3_mobility_by_social_context.csv",
+      "bytes": 9171,
+      "sha256": "a18b0fb2ca18494b1d696621940d028e4c08b49c2305900b5aea2d719fcf2f33",
+      "columns": [
+        "context_variable_as_published",
+        "category_as_published",
+        "upward_mobility_pct",
+        "expanded_upward_mobility_pct",
+        "downward_mobility_pct",
+        "sticky_floor_pct",
+        "different_quintile_pct",
+        "rank_rank_slope",
+        "expected_child_rank_if_parent_rank25",
+        "child_birth_year_min",
+        "child_birth_year_max",
+        "child_income_year",
+        "parent_income_year",
+        "evidence_type",
+        "source_url",
+        "source_sheet",
+        "source_cells"
+      ],
+      "rows": 36
+    },
+    {
+      "filename": "insee_ia73_complement4_mobility_by_region.csv",
+      "bytes": 2657,
+      "sha256": "b3d2659e5666a4217f2487485e10d3a0f5f5a6b549bfe0475800a01f3de4e08f",
+      "columns": [
+        "region_2010_as_published",
+        "upward_mobility_pct",
+        "expanded_upward_mobility_pct",
+        "downward_mobility_pct",
+        "sticky_floor_pct",
+        "different_quintile_pct",
+        "rank_rank_slope",
+        "expected_child_rank_if_parent_rank25",
+        "child_birth_year_min",
+        "child_birth_year_max",
+        "child_income_year",
+        "parent_income_year",
+        "region_year",
+        "evidence_type",
+        "source_url",
+        "source_sheet",
+        "source_cells"
+      ],
+      "rows": 12
+    },
+    {
+      "filename": "insee_ia73_fig1_income_rank_by_parent_ventile.csv",
+      "bytes": 3097,
+      "sha256": "960ad324ac6cdb366ddc7a02449592d73d4d4e470013a6e15deadef222ad95f2",
+      "columns": [
+        "parent_income_ventile",
+        "child_income_mean_rank",
+        "child_income_q25_rank",
+        "child_income_median_rank",
+        "child_income_q75_rank",
+        "rank_unit",
+        "child_birth_year",
+        "child_income_year",
+        "parent_income_year",
+        "evidence_type",
+        "source_url",
+        "source_figure",
+        "source_row_label",
+        "extraction_line"
+      ],
+      "rows": 20
+    },
+    {
+      "filename": "insee_ia73_fig2_income_mobility_quintiles.csv",
+      "bytes": 4962,
+      "sha256": "995c49f1a68409d8de4c01ec4630e438ea69c8d9eb6974be91eef1427afccef5",
+      "columns": [
+        "parent_income_quintile",
+        "child_income_quintile",
+        "quintile_change",
+        "percentage_as_published",
+        "probability_as_published",
+        "parent_context_sum_pct",
+        "quality_status",
+        "ready_for_categorical_sampling",
+        "child_birth_year",
+        "child_income_year",
+        "parent_income_year",
+        "evidence_type",
+        "source_url",
+        "source_figure",
+        "source_row_label",
+        "extraction_line"
+      ],
+      "rows": 25
+    },
+    {
+      "filename": "insee_ia73_fig3_adjusted_relative_risks.csv",
+      "bytes": 9511,
+      "sha256": "29532b0de7e2573b2d1ac2b2dbf1471d8f10e82d01a0f0ea425128347cc83d15",
+      "columns": [
+        "context_variable_as_published",
+        "category_as_published",
+        "is_reference_category",
+        "risk_ratio",
+        "ci95_low",
+        "ci95_high",
+        "effect_measure",
+        "outcome",
+        "child_birth_year_min",
+        "child_birth_year_max",
+        "child_income_year",
+        "parent_income_year",
+        "evidence_type",
+        "source_url",
+        "source_figure",
+        "source_row_label",
+        "extraction_line"
+      ],
+      "rows": 35
+    },
+    {
+      "filename": "insee_ia73_fig4_upward_mobility_by_region.csv",
+      "bytes": 2834,
+      "sha256": "1b20e3f81da364957aed739a9e7d5396dd6538cceb47f9df7014b8d505c026d8",
+      "columns": [
+        "region_2010_as_published",
+        "upward_mobility_pct",
+        "upward_mobility_probability",
+        "missing_reason",
+        "outcome",
+        "child_birth_year_min",
+        "child_birth_year_max",
+        "child_income_year",
+        "parent_income_year",
+        "region_year",
+        "evidence_type",
+        "source_url",
+        "source_figure",
+        "source_row_label",
+        "extraction_line"
+      ],
+      "rows": 13
+    },
+    {
+      "filename": "metadata_insee_ia73.json",
+      "bytes": 5927,
+      "sha256": "b7b67fab60ddbc126e4e271fa494057e39b19900a2552698da4a1348909ae76d"
+    },
+    {
+      "filename": "source_tables_insee_ia73.json",
+      "bytes": 11907,
+      "sha256": "bf9cb341a14fd523d140522037703b0e5d5856efc9785d26c88ae5cc9de2f905"
+    },
+    {
+      "filename": "validation_insee_ia73.json",
+      "bytes": 897,
+      "sha256": "f8bbfc642ff5971cc9ad1550d35397b435ede58dd3baf5e80bd2db2358b0d544"
+    },
+    {
+      "filename": "validation_workbook_insee_ia73.json",
+      "bytes": 25910,
+      "sha256": "b65061854bb90fb3e490c03a587fd18df12057e1b76286c55a933c8a806efbfd"
+    }
+  ]
+}

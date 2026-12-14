@@ -1,0 +1,321 @@
+{
+  "schema_version": "1.0",
+  "status": "documented_evidence_use; world_engine_adapter_not_connected",
+  "purpose": "Relier les modèles empiriques exportés aux usages permis dans le catalogue, sans transformer une association ou une équation prédictive en mécanisme causal complet.",
+  "catalogue_registry": "catalogue/registre_individu_arbitre.json",
+  "catalogue_registry_version": "arbitrage_individu_2026-12-13",
+  "catalogue_registry_sha256": "5a563c70b14240fc20c83612beafca8ed9dc757756d93af71f86d5ce6394381f",
+  "model_directory": "../results/models",
+  "sources_document": "SOURCES.md",
+  "global_contract": {
+    "automatic_canonical_state_writes": false,
+    "direct_world_event_emission": false,
+    "causal_identification_claimed": false,
+    "world_incidence_validated": false,
+    "transfer_to_2030_or_other_population_validated": false,
+    "view_policy": "Les vues du registre restent calculées depuis leurs sources canoniques. Une cible empirique n'autorise pas un second état indépendant ni l'écriture directe dans une vue.",
+    "convention_policy": "Normalisation de probabilités, interpolation entre quantiles et rapprochement des populations sont des transformations ou hypothèses de modèle identifiées séparément des observations.",
+    "synthetic_data_policy": "Fixtures, données générées par une équation candidate, témoins d'incidence et exemples de documentation ne sont pas des preuves empiriques.",
+    "numeric_policy": "Les coefficients et proportions publiés restent traçables. Unité, population, période et protocole d'observation font partie de chaque cible."
+  },
+  "bindings": [
+    {
+      "binding_id": "fao_adult_basal_component",
+      "model_ids": [
+        "bmr_M_18_30",
+        "bmr_M_30_60",
+        "bmr_M_60_plus",
+        "bmr_F_18_30",
+        "bmr_F_30_60",
+        "bmr_F_60_plus"
+      ],
+      "evidence_kind": "published_empirical_predictive_equation",
+      "primary_sources": [
+        "https://www.fao.org/4/y5686e/y5686e07.htm",
+        "https://www.fao.org/4/y5686e/y5686e00.pdf"
+      ],
+      "source_locators": [
+        "Human energy requirements, 2004, Table 5.2, printed page 37, PDF page 44",
+        "Comparison data: Table 5.10, printed page 48, PDF page 55"
+      ],
+      "local_evidence_files": [
+        "physiology/fao2004_bmr_adult_coefficients.csv",
+        "physiology/fao2004_table5_10_grouped_measurements.csv",
+        "physiology/fao2004_relations.json"
+      ],
+      "catalogue_links": [
+        {
+          "id": "individu.puissance_metabolique",
+          "registry_section": "individual_items",
+          "registered_authority": "vue",
+          "role": "Candidat pour la composante basale adulte de référence seulement ; ne remplace pas toute la sortie."
+        },
+        {
+          "id": "individu.masse_tissus[tissu]",
+          "registry_section": "individual_items",
+          "registered_authority": "vue",
+          "role": "Source possible de reconstruction de la masse d'entrée, sous une partition corporelle disjointe explicitée ; aucun nouveau stock de masse."
+        },
+        {
+          "id": "extension.composition_compartiment[compartiment,substance]",
+          "registry_section": "new_schema_interfaces",
+          "registered_authority": "canonique",
+          "role": "Autorité corporelle amont à respecter dans la reconstruction des masses et bilans."
+        },
+        {
+          "id": "individu.puissance_effort",
+          "registry_section": "individual_items",
+          "registered_authority": "vue",
+          "role": "Autre composante à articuler sans compter deux fois une dépense déjà incluse dans un total."
+        }
+      ],
+      "source_output": {
+        "quantity": "adult_basal_metabolic_energy_per_day",
+        "unit": "MJ/day",
+        "formula": "slope_MJ_per_kg_day * body_mass_kg + intercept_MJ_per_day"
+      },
+      "unit_bridge": {
+        "target_unit": "W",
+        "expression": "basal_power_W = source_BMR_MJ_per_day * 625/54",
+        "factor_exact_rational": "625/54",
+        "derivation": "1 MJ = 1000000 J; 1 conventional day = 86400 s; 1 W = 1 J/s",
+        "offset": "0",
+        "status": "exact_unit_conversion_not_new_empirical_coefficient",
+        "time_semantics": "Jour de 86400 secondes pour l'unité énergétique de la source ; pas durée arbitraire d'un jour local planétaire."
+      },
+      "allowed_uses": [
+        "Évaluer la référence basale d'un adulte de la strate source à partir de sa masse.",
+        "Comparer la prédiction aux moyennes de groupes publiées séparément, avec leurs limites.",
+        "Calibrer ou contrôler la seule composante basale d'un modèle métabolique plus complet, une fois son périmètre défini."
+      ],
+      "integration_gates": [
+        "Choisir et documenter la strate source ; le routage informatique des classes d'âge n'est pas une discontinuité biologique.",
+        "Définir le périmètre de la puissance métabolique totale et l'articulation avec effort, thermorégulation, état physiologique et autres composantes.",
+        "Acheminer la puissance dans le bilan énergétique existant ; ne pas créer un second stock énergétique ou confondre directement dépense métabolique et chaleur stockée.",
+        "Vérifier l'adéquation empirique au contexte d'application ; le domaine algébrique masse > 0 ne fournit pas une plage de validité empirique."
+      ],
+      "forbidden_interpretations": [
+        "Complete_metabolism_from_BMR_alone",
+        "Exact_individual_physiological_truth",
+        "Independent_clinical_validation_from_group_mean_comparison",
+        "SEE_as_automatically_Gaussian_individual_noise",
+        "Empirical_BMR_regression_as_conservation_law"
+      ]
+    },
+    {
+      "binding_id": "insee_resource_household_conditional_targets",
+      "model_ids": [
+        "insee1990_mean",
+        "insee1990_q10",
+        "insee1990_q20",
+        "insee1990_q25",
+        "insee1990_median",
+        "insee1990_q75",
+        "insee1990_q80",
+        "insee1990_q90",
+        "insee1989_1992_mean",
+        "insee1989_1992_q10",
+        "insee1989_1992_q20",
+        "insee1989_1992_q25",
+        "insee1989_1992_median",
+        "insee1989_1992_q75",
+        "insee1989_1992_q80",
+        "insee1989_1992_q90",
+        "income_quintile_initialization",
+        "income_upward_by_region"
+      ],
+      "evidence_kind": "observational_conditional_summary_or_probability",
+      "primary_sources": [
+        "https://www.insee.fr/fr/statistiques/6441712",
+        "https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx"
+      ],
+      "source_locators": [
+        "Insee Analyses 73, published 2022-05-18; Figures 2 and 4",
+        "Workbook: Tableau complémentaire 1 and Tableau complémentaire 2"
+      ],
+      "local_evidence_files": [
+        "social/insee_ia73_complement1_rank_by_parent_ventile.csv",
+        "social/insee_ia73_complement2_rank_by_parent_centile.csv",
+        "social/insee_ia73_fig2_income_mobility_quintiles.csv",
+        "social/insee_ia73_fig4_upward_mobility_by_region.csv",
+        "social/metadata_insee_ia73.json",
+        "social/validation_workbook_insee_ia73.json",
+        "social/ia73_official.xlsx"
+      ],
+      "catalogue_links": [
+        {
+          "id": "interface.revenus_par_source[personne,devise,periode]",
+          "registry_section": "additional_interfaces",
+          "registered_authority": "vue",
+          "role": "Cible de mesure/calibration de distributions de revenus, après alignement de la définition et de la période ; pas de conversion directe du rang vers un flux."
+        },
+        {
+          "id": "interface.ressources_controlables[personne]",
+          "registry_section": "additional_interfaces",
+          "registered_authority": "vue",
+          "role": "Contexte du parcours économique et des contraintes de foyer, sans réduire les ressources mobilisables à un rang unique."
+        },
+        {
+          "id": "individu.debit_gains[devise]",
+          "registry_section": "individual_items",
+          "registered_authority": "vue",
+          "role": "Élément du parcours de revenus à comparer par un modèle de mesure approprié ; ne reçoit pas directement un rang tiré."
+        },
+        {
+          "id": "commun.ecritures_comptables",
+          "registry_section": "common_schema_interfaces",
+          "registered_authority": "canonique",
+          "role": "Autorité des paiements et soldes à préserver lorsque l'initialisation économique est reconstruite sous contraintes."
+        }
+      ],
+      "external_path_references": [
+        {
+          "id": "foyer_equipage.graphe_parentalite",
+          "registry_locator": "external_social_paths[theme=parentalité, soin et développement].path",
+          "definition_in_individual_registry": false,
+          "role": "Référence collective déjà citée par le registre ; support du contexte parental, sans preuve que tous ses effets sont identifiés par INSEE."
+        },
+        {
+          "id": "espece.liens_de_filiation",
+          "registry_locator": "external_social_paths[theme=héritage économique].path",
+          "definition_in_individual_registry": false,
+          "role": "Référence de filiation du parcours économique ; ne déclenche aucun transfert automatique de patrimoine."
+        }
+      ],
+      "source_output": {
+        "quantities": ["conditional_income_rank_mean", "conditional_income_rank_quantile", "conditional_income_quintile_category", "conditional_upward_mobility_event"],
+        "units": ["percentile_rank_on_source_0_to_100_scale", "quintile_label", "probability"],
+        "direct_money_conversion": null,
+        "rank_is_money_stock_or_account_balance": false
+      },
+      "allowed_uses": [
+        "Caler une reconstruction initiale cohérente des contextes territoire–foyer–personne sur des associations historiques documentées.",
+        "Comparer des distributions de revenus produites par un mécanisme candidat aux résumés conditionnels de la source, avec une mesure et une population comparables.",
+        "Utiliser les probabilités comme cibles de calibration ou distributions auxiliaires d'initialisation, en enregistrant leurs hypothèses de transport et leurs corrections de cohérence."
+      ],
+      "integration_gates": [
+        "Conserver les cohortes, années de revenus, territoires et définitions de la source.",
+        "Pour passer d'un rang à un montant, fournir une distribution de revenus monétaires documentée pour une population, une devise et une période définies ; cette distribution est absente du présent ajustement.",
+        "Distinguer revenu individuel de classement, revenu disponible du foyer, stock de patrimoine et solde de compte.",
+        "Produire les vues depuis les registres et opérations canoniques ; respecter la cohérence des foyers et la comptabilité.",
+        "Déclarer séparément l'interpolation entre quantiles, les normalisations et les hypothèses pour 2030 ou d'autres populations."
+      ],
+      "forbidden_direct_write_target_ids": [
+        "individu.solde_compte[devise]",
+        "individu.stock_personnel[ressource]"
+      ],
+      "forbidden_interpretations": [
+        "Parent_income_rank_as_causal_force_setting_child_future_income",
+        "Historical_intergenerational_table_as_annual_individual_transition_kernel",
+        "Income_rank_as_account_balance_or_wealth",
+        "Automatic_multiplication_of_separate_regional_and_social_conditionals",
+        "Causal_effect_of_education_inheritance_or_policy_identified_by_this_fit"
+      ]
+    },
+    {
+      "binding_id": "path_tobacco_endpoint_targets",
+      "model_ids": [
+        "path2018_cigarette_endpoint",
+        "path2020_cigarette_relapse_endpoint"
+      ],
+      "evidence_kind": "weighted_observational_endpoint_transition",
+      "primary_sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6266124/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7517708/"
+      ],
+      "source_locators": [
+        "Kasza et al., 2018-11-14, Table 2, DOI 10.3390/ijerph15112556",
+        "Edwards et al., 2020-05, Table 3, DOI 10.1136/tobaccocontrol-2020-055660"
+      ],
+      "local_evidence_files": [
+        "tobacco/path_kasza2018_table2_transitions.csv",
+        "tobacco/path_edwards2020_table3_cigarette_relapse.csv",
+        "tobacco/metadata_path_targets.json",
+        "tobacco/PMC6266124_source.xml",
+        "tobacco/source_edwards_table3_rows.json"
+      ],
+      "catalogue_links": [
+        {
+          "id": "interface.etat_usage[personne,produit]",
+          "registry_section": "additional_interfaces",
+          "registered_authority": "vue",
+          "role": "Cible de classification au moment d'un entretien simulé, selon les définitions et fenêtres exactes de l'étude."
+        },
+        {
+          "id": "extension.activites_executees[personne]",
+          "registry_section": "new_schema_interfaces",
+          "registered_authority": "canonique",
+          "role": "Histoire des épisodes exécutés à partir de laquelle construire l'observation d'usage et le temps écoulé depuis le dernier usage."
+        },
+        {
+          "id": "interface.tentatives_arret[personne,produit]",
+          "registry_section": "additional_interfaces",
+          "registered_authority": "vue",
+          "role": "Contexte d'histoire d'arrêt à représenter explicitement ; une absence d'usage à l'entretien ne prouve pas une tentative consciente ni une abstinence continue."
+        },
+        {
+          "id": "interface.dose_usage[personne,produit,periode]",
+          "registry_section": "additional_interfaces",
+          "registered_authority": "vue",
+          "role": "Mesure distincte d'une classification d'état ; les probabilités PATH extraites ne fournissent pas une loi quantitative de dose."
+        }
+      ],
+      "source_output": {
+        "quantity": "conditional_state_probability_at_next_survey_interview",
+        "unit": "probability",
+        "horizon": "Approximately one year; Edwards pools W1→W2 and W2→W3 as two annual intervals",
+        "is_continuous_time_hazard": false,
+        "is_probability_of_any_transient_relapse": false,
+        "is_cross_sectional_prevalence": false
+      },
+      "allowed_uses": [
+        "Comparer les classifications d'usage générées par un modèle comportemental à des probabilités longitudinales pondérées sur des états initiaux compatibles.",
+        "Calibrer les fréquences d'états à l'entretien suivant, en conservant séparément les populations initiales et la durée depuis le dernier usage.",
+        "Exécuter des tirages conditionnels de démonstration ou de calibration en les distinguant des épisodes physiques du monde."
+      ],
+      "integration_gates": [
+        "Définir un opérateur d'observation à partir des épisodes et du protocole d'enquête : usage actuel, usage dans les 30 jours, ancien usage établi et produits inclus.",
+        "Respecter les poids d'enquête ; les effectifs bruts ne sont pas les dénominateurs d'une vraisemblance binomiale des pourcentages pondérés.",
+        "Traiter les sous-contextes comme des marges distinctes ; leur produit n'identifie pas une loi jointe.",
+        "Ne pas raccorder automatiquement les deux populations initiales en une chaîne stationnaire ou convertir le risque d'état final en hazard journalier.",
+        "Fournir séparément les mécanismes et preuves pour apprentissage des habitudes, exposition, pharmacologie et effets d'interventions."
+      ],
+      "forbidden_direct_write_target_ids": [
+        "individu.force_habitude[contexte,action]",
+        "extension.adaptation_pharmacologique[agent]",
+        "vue_exemple.score_tabac"
+      ],
+      "forbidden_interpretations": [
+        "Transition_probability_as_habit_strength_or_pharmacological_state",
+        "Causal_price_tax_or_e_cigarette_effect",
+        "No_current_cigarette_and_no_ENDS_as_no_tobacco_of_any_kind",
+        "Endpoint_nonuse_as_continuous_abstinence_throughout_the_interval",
+        "Published_dependence_quartile_as_a_universal_habit_or_pharmacology_scale"
+      ]
+    }
+  ],
+  "excluded_from_empirical_evidence": [
+    {
+      "local_path": "catalogue/fixtures_synthetiques.json",
+      "role": "Fixture de vérification logicielle et de contrats, sans statut d'observation du monde réel."
+    },
+    {
+      "local_path": "catalogue/fixture_execution.json",
+      "role": "Résultat d'exécution de fixtures ; réussite logicielle distincte d'une calibration empirique."
+    },
+    {
+      "local_path": "../README.md#exemple-réutilisable--ajustement-multivarié-synthétique",
+      "role": "Exemple artificiel multivarié ; valeurs de test volontairement construites."
+    },
+    {
+      "local_path": "physiology/adversarial_cases.json",
+      "role": "Cas de test proposés ; ne créent pas de mesures physiologiques indépendantes."
+    }
+  ],
+  "verification": {
+    "scope": "Identifiants et autorité des liens vérifiés dans la version du registre désignée ; fichiers de modèles et sources locales vérifiés présents.",
+    "catalogue_links_kind": "Références typées à des enregistrements existants ; les références collectives de parcours sont signalées séparément.",
+    "coefficient_or_parent_causal_validation": false,
+    "integration_adapter_implemented": false
+  }
+}

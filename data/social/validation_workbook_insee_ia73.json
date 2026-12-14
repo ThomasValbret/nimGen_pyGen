@@ -1,0 +1,1384 @@
+{
+  "source_url": "https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx",
+  "workbook_sha256": "f01129027970e024aa04530607be5cd0b16392882ef305e2c46a4b026e5dc435",
+  "workbook_bytes": 37276,
+  "html_numeric_cells_checked": 222,
+  "all_checked_numeric_cells_match_official_workbook": true,
+  "figure2_parent_quintile4": {
+    "sheet": "Figure 2",
+    "cells": "E6:E10",
+    "percentage_values": [
+      "14.8",
+      "18.5",
+      "20.1",
+      "23.1",
+      "23.1"
+    ],
+    "sum_pct": "99.6",
+    "diagnostic": "The 99.6% sum is present in the official workbook as well as the publisher HTML; it is not an HTML extraction error.",
+    "policy": "Raw observations preserved. Any normalisation must be stored as a separate modelling transformation, not a corrected empirical measurement."
+  },
+  "additional_exports_rows": {
+    "insee_ia73_complement1_rank_by_parent_ventile.csv": 20,
+    "insee_ia73_complement2_rank_by_parent_centile.csv": 100,
+    "insee_ia73_complement3_mobility_by_social_context.csv": 36,
+    "insee_ia73_complement4_mobility_by_region.csv": 12
+  },
+  "indicator_definitions": {
+    "upward_mobility_pct": "P(child top20 | parent bottom20, subgroup), percent",
+    "expanded_upward_mobility_pct": "P(child top40 | parent bottom40, subgroup), percent",
+    "downward_mobility_pct": "P(child bottom20 | parent top20, subgroup), percent",
+    "sticky_floor_pct": "P(child bottom20 | parent bottom20, subgroup), percent",
+    "different_quintile_pct": "P(child quintile differs from parent quintile | subgroup), percent",
+    "rank_rank_slope": "Estimated linear rank-rank slope beta within subgroup; dimensionless",
+    "expected_child_rank_if_parent_rank25": "Regression-predicted mean child rank for parent rank25, on the 0–100 rank scale; this is not a transition probability"
+  },
+  "published_correction": {
+    "date": "2023-10-05",
+    "scope": "Complementary tables 3 and 4, column F",
+    "correction": "Different quintile replaces Same quintile; the current workbook is already corrected."
+  },
+  "limitations": [
+    "Complement1 extends Figure1 and must not be treated as an independent sample. It reports means with one decimal place rather than integer rounding, plus additional quantiles.",
+    "Complement2 pools cohorts 1989–1992 and has 100 parent-income centile contexts; it must not be merged as if identical to the single-cohort20-context figure1.",
+    "Complement3 gives separate subgroup summaries, not a joint conditional table. It cannot identify P(outcome | all covariates jointly) and cannot provide the baseline for the adjusted Figure3 model.",
+    "Published conditional means and quantiles do not uniquely identify full conditional distributions.",
+    "No standard errors, confidence intervals, or cell sample sizes are supplied for these complementary tables.",
+    "No causal intervention effect is identified by these descriptive relationships.",
+    "The workbook complementary table2 illustrative prose does not match all displayed row values; fixtures preserve numeric cells rather than repairing them from the prose."
+  ],
+  "checked_cells": [
+    {
+      "sheet": "Figure 1",
+      "cell": "B4",
+      "value": "38",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "C4",
+      "value": "11",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "D4",
+      "value": "31",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "E4",
+      "value": "61",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "B5",
+      "value": "41",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "C5",
+      "value": "18",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "D5",
+      "value": "38",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "E5",
+      "value": "63",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "B6",
+      "value": "43",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "C6",
+      "value": "19",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "D6",
+      "value": "40",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "E6",
+      "value": "66",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "B7",
+      "value": "43",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "C7",
+      "value": "18",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "D7",
+      "value": "40",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "E7",
+      "value": "66",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "B8",
+      "value": "45",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "C8",
+      "value": "22",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "D8",
+      "value": "43",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "E8",
+      "value": "66",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "B9",
+      "value": "46",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "C9",
+      "value": "22",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "D9",
+      "value": "43",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "E9",
+      "value": "69",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "B10",
+      "value": "44",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "C10",
+      "value": "24",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "D10",
+      "value": "42",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "E10",
+      "value": "65",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "B11",
+      "value": "45",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "C11",
+      "value": "23",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "D11",
+      "value": "42",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "E11",
+      "value": "67",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "B12",
+      "value": "50",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "C12",
+      "value": "28",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "D12",
+      "value": "49",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "E12",
+      "value": "71",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "B13",
+      "value": "49",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "C13",
+      "value": "29",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "D13",
+      "value": "48",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "E13",
+      "value": "69",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "B14",
+      "value": "52",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "C14",
+      "value": "28",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "D14",
+      "value": "53",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "E14",
+      "value": "76",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "B15",
+      "value": "53",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "C15",
+      "value": "33",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "D15",
+      "value": "52",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "E15",
+      "value": "74",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "B16",
+      "value": "55",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "C16",
+      "value": "31",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "D16",
+      "value": "58",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "E16",
+      "value": "77",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "B17",
+      "value": "55",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "C17",
+      "value": "32",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "D17",
+      "value": "57",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "E17",
+      "value": "78",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "B18",
+      "value": "55",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "C18",
+      "value": "31",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "D18",
+      "value": "57",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "E18",
+      "value": "80",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "B19",
+      "value": "56",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "C19",
+      "value": "32",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "D19",
+      "value": "58",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "E19",
+      "value": "81",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "B20",
+      "value": "57",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "C20",
+      "value": "34",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "D20",
+      "value": "61",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "E20",
+      "value": "82",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "B21",
+      "value": "59",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "C21",
+      "value": "37",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "D21",
+      "value": "65",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "E21",
+      "value": "85",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "B22",
+      "value": "63",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "C22",
+      "value": "38",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "D22",
+      "value": "72",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "E22",
+      "value": "89",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "B23",
+      "value": "63",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "C23",
+      "value": "37",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "D23",
+      "value": "74",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "E23",
+      "value": "91",
+      "match": true
+    },
+    {
+      "sheet": "Figure 2",
+      "cell": "B9",
+      "value": "31.1",
+      "match": true
+    },
+    {
+      "sheet": "Figure 2",
+      "cell": "B10",
+      "value": "22.4",
+      "match": true
+    },
+    {
+      "sheet": "Figure 2",
+      "cell": "B11",
+      "value": "18.8",
+      "match": true
+    },
+    {
+      "sheet": "Figure 2",
+      "cell": "B12",
+      "value": "15.4",
+      "match": true
+    },
+    {
+      "sheet": "Figure 2",
+      "cell": "B13",
+      "value": "12.3",
+      "match": true
+    },
+    {
+      "sheet": "Figure 2",
+      "cell": "C8",
+      "value": "22.7",
+      "match": true
+    },
+    {
+      "sheet": "Figure 2",
+      "cell": "C9",
+      "value": "25",
+      "match": true
+    },
+    {
+      "sheet": "Figure 2",
+      "cell": "C10",
+      "value": "21.8",
+      "match": true
+    },
+    {
+      "sheet": "Figure 2",
+      "cell": "C11",
+      "value": "17.7",
+      "match": true
+    },
+    {
+      "sheet": "Figure 2",
+      "cell": "C12",
+      "value": "12.8",
+      "match": true
+    },
+    {
+      "sheet": "Figure 2",
+      "cell": "D7",
+      "value": "15.9",
+      "match": true
+    },
+    {
+      "sheet": "Figure 2",
+      "cell": "D8",
+      "value": "21.5",
+      "match": true
+    },
+    {
+      "sheet": "Figure 2",
+      "cell": "D9",
+      "value": "24.1",
+      "match": true
+    },
+    {
+      "sheet": "Figure 2",
+      "cell": "D10",
+      "value": "21.3",
+      "match": true
+    },
+    {
+      "sheet": "Figure 2",
+      "cell": "D11",
+      "value": "17.2",
+      "match": true
+    },
+    {
+      "sheet": "Figure 2",
+      "cell": "E6",
+      "value": "14.8",
+      "match": true
+    },
+    {
+      "sheet": "Figure 2",
+      "cell": "E7",
+      "value": "18.5",
+      "match": true
+    },
+    {
+      "sheet": "Figure 2",
+      "cell": "E8",
+      "value": "20.1",
+      "match": true
+    },
+    {
+      "sheet": "Figure 2",
+      "cell": "E9",
+      "value": "23.1",
+      "match": true
+    },
+    {
+      "sheet": "Figure 2",
+      "cell": "E10",
+      "value": "23.1",
+      "match": true
+    },
+    {
+      "sheet": "Figure 2",
+      "cell": "F5",
+      "value": "15.5",
+      "match": true
+    },
+    {
+      "sheet": "Figure 2",
+      "cell": "F6",
+      "value": "12.6",
+      "match": true
+    },
+    {
+      "sheet": "Figure 2",
+      "cell": "F7",
+      "value": "15.2",
+      "match": true
+    },
+    {
+      "sheet": "Figure 2",
+      "cell": "F8",
+      "value": "22.5",
+      "match": true
+    },
+    {
+      "sheet": "Figure 2",
+      "cell": "F9",
+      "value": "34.2",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B6",
+      "value": "1",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C6",
+      "value": "1",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D6",
+      "value": "1",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B7",
+      "value": "0.68",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C7",
+      "value": "0.63",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D7",
+      "value": "0.74",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B9",
+      "value": "1",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C9",
+      "value": "1",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D9",
+      "value": "1",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B10",
+      "value": "0.91",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C10",
+      "value": "0.83",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D10",
+      "value": "0.99",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B11",
+      "value": "0.81",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C11",
+      "value": "0.71",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D11",
+      "value": "0.92",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B12",
+      "value": "0.71",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C12",
+      "value": "0.59",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D12",
+      "value": "0.86",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B14",
+      "value": "1",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C14",
+      "value": "1",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D14",
+      "value": "1",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B15",
+      "value": "1.25",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C15",
+      "value": "1.15",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D15",
+      "value": "1.36",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B16",
+      "value": "1.24",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C16",
+      "value": "1.07",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D16",
+      "value": "1.43",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B18",
+      "value": "1",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C18",
+      "value": "1",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D18",
+      "value": "1",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B19",
+      "value": "1.08",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C19",
+      "value": "0.99",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D19",
+      "value": "1.18",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B21",
+      "value": "1",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C21",
+      "value": "1",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D21",
+      "value": "1",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B22",
+      "value": "1.16",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C22",
+      "value": "1.03",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D22",
+      "value": "1.3",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B24",
+      "value": "1",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C24",
+      "value": "1",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D24",
+      "value": "1",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B25",
+      "value": "1.14",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C25",
+      "value": "1.02",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D25",
+      "value": "1.27",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B26",
+      "value": "1.34",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C26",
+      "value": "1.17",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D26",
+      "value": "1.54",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B27",
+      "value": "1.35",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C27",
+      "value": "1.17",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D27",
+      "value": "1.55",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B29",
+      "value": "1",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C29",
+      "value": "1",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D29",
+      "value": "1",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B30",
+      "value": "0.88",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C30",
+      "value": "0.71",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D30",
+      "value": "1.08",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B31",
+      "value": "1.08",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C31",
+      "value": "0.94",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D31",
+      "value": "1.24",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B32",
+      "value": "1",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C32",
+      "value": "0.86",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D32",
+      "value": "1.18",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B33",
+      "value": "0.82",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C33",
+      "value": "0.72",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D33",
+      "value": "0.93",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B34",
+      "value": "0.83",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C34",
+      "value": "0.74",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D34",
+      "value": "0.93",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B36",
+      "value": "1",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C36",
+      "value": "1",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D36",
+      "value": "1",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B37",
+      "value": "1.04",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C37",
+      "value": "0.86",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D37",
+      "value": "1.27",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B38",
+      "value": "0.85",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C38",
+      "value": "0.7",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D38",
+      "value": "1.03",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B39",
+      "value": "1.01",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C39",
+      "value": "0.81",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D39",
+      "value": "1.26",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B40",
+      "value": "0.92",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C40",
+      "value": "0.77",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D40",
+      "value": "1.08",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B41",
+      "value": "0.73",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C41",
+      "value": "0.61",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D41",
+      "value": "0.86",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B42",
+      "value": "1.15",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C42",
+      "value": "0.99",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D42",
+      "value": "1.34",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B43",
+      "value": "0.96",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C43",
+      "value": "0.79",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D43",
+      "value": "1.16",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B44",
+      "value": "0.89",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C44",
+      "value": "0.75",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D44",
+      "value": "1.06",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B45",
+      "value": "0.82",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C45",
+      "value": "0.68",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D45",
+      "value": "0.98",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B46",
+      "value": "0.93",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C46",
+      "value": "0.77",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D46",
+      "value": "1.11",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B47",
+      "value": "0.92",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C47",
+      "value": "0.76",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D47",
+      "value": "1.11",
+      "match": true
+    },
+    {
+      "sheet": "Figure 4",
+      "cell": "B4",
+      "value": "10.8",
+      "match": true
+    },
+    {
+      "sheet": "Figure 4",
+      "cell": "B5",
+      "value": "11.1",
+      "match": true
+    },
+    {
+      "sheet": "Figure 4",
+      "cell": "B6",
+      "value": "10.4",
+      "match": true
+    },
+    {
+      "sheet": "Figure 4",
+      "cell": "B7",
+      "value": "9.9",
+      "match": true
+    },
+    {
+      "sheet": "Figure 4",
+      "cell": "B8",
+      "value": "8.8",
+      "match": true
+    },
+    {
+      "sheet": "Figure 4",
+      "cell": "B9",
+      "value": "7.3",
+      "match": true
+    },
+    {
+      "sheet": "Figure 4",
+      "cell": "B10",
+      "value": "20.8",
+      "match": true
+    },
+    {
+      "sheet": "Figure 4",
+      "cell": "B11",
+      "value": "8.4",
+      "match": true
+    },
+    {
+      "sheet": "Figure 4",
+      "cell": "B12",
+      "value": "9.9",
+      "match": true
+    },
+    {
+      "sheet": "Figure 4",
+      "cell": "B13",
+      "value": "9.9",
+      "match": true
+    },
+    {
+      "sheet": "Figure 4",
+      "cell": "B14",
+      "value": "12.4",
+      "match": true
+    },
+    {
+      "sheet": "Figure 4",
+      "cell": "B15",
+      "value": "11",
+      "match": true
+    }
+  ]
+}

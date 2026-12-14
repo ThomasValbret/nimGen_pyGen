@@ -1,0 +1,531 @@
+{
+  "api": "run_kernel(kernel_id, inputs, params)",
+  "code_sha256": "9ae83a235a329eaf3b1725211490d6a448b696f4ce49e3bf85b0bcb7ec60852a",
+  "empirical_validation": "not_performed",
+  "fixture_api": "run_fixtures(fixtures, items_by_id=None)",
+  "item_api": "execute_item(item_record, inputs, params=None)",
+  "kernel_count": 26,
+  "kernels": [
+    {
+      "code_file": "kernels_reference.py",
+      "empirical_law": false,
+      "id": "append_events",
+      "operations": [
+        "validate identity uniqueness and chronological order",
+        "copy prior prefix exactly",
+        "append incoming events"
+      ],
+      "required_input_keys": [
+        "previous",
+        "incoming"
+      ],
+      "required_parameter_keys": [],
+      "schema_contract": "These are top-level keys, not a complete JSON Schema. Typed nested fields and domain checks are specified by the executable kernel and item input_schema."
+    },
+    {
+      "code_file": "kernels_reference.py",
+      "empirical_law": false,
+      "id": "available_duration",
+      "operations": [
+        "clip/merge unavailable intervals",
+        "subtract their union from explicit horizon"
+      ],
+      "required_input_keys": [
+        "records",
+        "window_start",
+        "window_end"
+      ],
+      "required_parameter_keys": [
+        "where",
+        "id_field",
+        "start_field",
+        "end_field"
+      ],
+      "schema_contract": "These are top-level keys, not a complete JSON Schema. Typed nested fields and domain checks are specified by the executable kernel and item input_schema."
+    },
+    {
+      "code_file": "kernels_reference.py",
+      "empirical_law": false,
+      "id": "bayes_update",
+      "law_status": "conditional mathematical identity given supplied likelihood; not a model of social credibility",
+      "operations": [
+        "validate prior support and normalization",
+        "multiply by supplied likelihood",
+        "reject impossible evidence",
+        "normalize posterior"
+      ],
+      "required_input_keys": [
+        "prior",
+        "likelihood"
+      ],
+      "required_parameter_keys": [],
+      "schema_contract": "These are top-level keys, not a complete JSON Schema. Typed nested fields and domain checks are specified by the executable kernel and item input_schema."
+    },
+    {
+      "code_file": "kernels_reference.py",
+      "empirical_law": false,
+      "id": "bounded_relaxation",
+      "law_status": "chosen discrete model given externally supplied target and rate; no psychological target inferred",
+      "operations": [
+        "require previous, target, rate and dt",
+        "validate state and target bounds",
+        "implicit-Euler update (x+k*dt*target)/(1+k*dt)"
+      ],
+      "required_input_keys": [
+        "previous",
+        "target",
+        "rate",
+        "dt"
+      ],
+      "required_parameter_keys": [
+        "low",
+        "high"
+      ],
+      "schema_contract": "These are top-level keys, not a complete JSON Schema. Typed nested fields and domain checks are specified by the executable kernel and item input_schema."
+    },
+    {
+      "code_file": "kernels_reference.py",
+      "empirical_law": false,
+      "id": "count_selected",
+      "operations": [
+        "select declared records",
+        "reject duplicate identities",
+        "count records; no output if source absent"
+      ],
+      "required_input_keys": [
+        "records"
+      ],
+      "required_parameter_keys": [
+        "where",
+        "id_field"
+      ],
+      "schema_contract": "These are top-level keys, not a complete JSON Schema. Typed nested fields and domain checks are specified by the executable kernel and item input_schema."
+    },
+    {
+      "code_file": "kernels_reference.py",
+      "empirical_law": false,
+      "id": "duration_since",
+      "operations": [
+        "subtract then from now",
+        "reject negative elapsed time"
+      ],
+      "required_input_keys": [
+        "now",
+        "then"
+      ],
+      "required_parameter_keys": [],
+      "schema_contract": "These are top-level keys, not a complete JSON Schema. Typed nested fields and domain checks are specified by the executable kernel and item input_schema."
+    },
+    {
+      "code_file": "kernels_reference.py",
+      "empirical_law": false,
+      "id": "flow_integral",
+      "operations": [
+        "require piecewise-constant rate on this interval",
+        "multiply rate by dt",
+        "add to previous exposure"
+      ],
+      "required_input_keys": [
+        "previous",
+        "rate",
+        "dt"
+      ],
+      "required_parameter_keys": [
+        "sampling_contract"
+      ],
+      "schema_contract": "These are top-level keys, not a complete JSON Schema. Typed nested fields and domain checks are specified by the executable kernel and item input_schema."
+    },
+    {
+      "code_file": "kernels_reference.py",
+      "empirical_law": false,
+      "id": "hysteresis_binary",
+      "operations": [
+        "validate two states and threshold order",
+        "switch at declared boundaries",
+        "retain previous state between thresholds"
+      ],
+      "required_input_keys": [
+        "previous",
+        "value"
+      ],
+      "required_parameter_keys": [
+        "low",
+        "high",
+        "activation_direction"
+      ],
+      "schema_contract": "These are top-level keys, not a complete JSON Schema. Typed nested fields and domain checks are specified by the executable kernel and item input_schema."
+    },
+    {
+      "code_file": "kernels_reference.py",
+      "empirical_law": false,
+      "id": "identity",
+      "operations": [
+        "require explicit source value",
+        "copy without coercing an ordinal, distribution or identifier"
+      ],
+      "required_input_keys": [
+        "value"
+      ],
+      "required_parameter_keys": [],
+      "schema_contract": "These are top-level keys, not a complete JSON Schema. Typed nested fields and domain checks are specified by the executable kernel and item input_schema."
+    },
+    {
+      "code_file": "kernels_reference.py",
+      "empirical_law": false,
+      "id": "interval_fraction",
+      "operations": [
+        "select episodes",
+        "clip to explicit window",
+        "merge overlapping intervals",
+        "divide union length by positive window length"
+      ],
+      "required_input_keys": [
+        "records",
+        "window_start",
+        "window_end"
+      ],
+      "required_parameter_keys": [
+        "where",
+        "id_field",
+        "start_field",
+        "end_field"
+      ],
+      "schema_contract": "These are top-level keys, not a complete JSON Schema. Typed nested fields and domain checks are specified by the executable kernel and item input_schema."
+    },
+    {
+      "code_file": "kernels_reference.py",
+      "empirical_law": false,
+      "id": "latest_time",
+      "operations": [
+        "select matching events",
+        "reject empty undefined case",
+        "maximum of explicit time field"
+      ],
+      "required_input_keys": [
+        "records"
+      ],
+      "required_parameter_keys": [
+        "where",
+        "id_field",
+        "time_field"
+      ],
+      "schema_contract": "These are top-level keys, not a complete JSON Schema. Typed nested fields and domain checks are specified by the executable kernel and item input_schema."
+    },
+    {
+      "code_file": "kernels_reference.py",
+      "empirical_law": false,
+      "id": "ledger_balance",
+      "operations": [
+        "validate unique postings",
+        "check every transaction balances by currency",
+        "sum selected account entries plus explicit opening balance"
+      ],
+      "required_input_keys": [
+        "opening_balance",
+        "postings"
+      ],
+      "required_parameter_keys": [
+        "currency",
+        "account"
+      ],
+      "schema_contract": "These are top-level keys, not a complete JSON Schema. Typed nested fields and domain checks are specified by the executable kernel and item input_schema."
+    },
+    {
+      "code_file": "kernels_reference.py",
+      "empirical_law": false,
+      "id": "ledger_flow",
+      "operations": [
+        "validate complete balanced transactions by currency",
+        "net all selected accounts per transaction",
+        "sum positive inflow or outflow magnitudes",
+        "divide by the explicit positive window"
+      ],
+      "required_input_keys": [
+        "postings",
+        "context"
+      ],
+      "required_parameter_keys": [
+        "direction"
+      ],
+      "schema_contract": "These are top-level keys, not a complete JSON Schema. Typed nested fields and domain checks are specified by the executable kernel and item input_schema."
+    },
+    {
+      "code_file": "kernels_reference.py",
+      "empirical_law": false,
+      "id": "normalized_weights",
+      "operations": [
+        "validate nonnegative importances",
+        "reject zero total",
+        "divide by total"
+      ],
+      "required_input_keys": [
+        "weights"
+      ],
+      "required_parameter_keys": [],
+      "schema_contract": "These are top-level keys, not a complete JSON Schema. Typed nested fields and domain checks are specified by the executable kernel and item input_schema."
+    },
+    {
+      "code_file": "kernels_reference.py",
+      "empirical_law": false,
+      "id": "positive_relaxation",
+      "law_status": "chosen discrete model with no upper bound, given supplied target and rate",
+      "operations": [
+        "require nonnegative previous, target, rate and dt",
+        "implicit-Euler update preserving nonnegativity"
+      ],
+      "required_input_keys": [
+        "previous",
+        "target",
+        "rate",
+        "dt"
+      ],
+      "required_parameter_keys": [],
+      "schema_contract": "These are top-level keys, not a complete JSON Schema. Typed nested fields and domain checks are specified by the executable kernel and item input_schema."
+    },
+    {
+      "code_file": "kernels_reference.py",
+      "empirical_law": false,
+      "id": "project_records",
+      "operations": [
+        "validate record identities",
+        "select explicit equality bindings",
+        "project declared fields",
+        "stable ordering"
+      ],
+      "required_input_keys": [
+        "records"
+      ],
+      "required_parameter_keys": [
+        "where",
+        "id_field",
+        "fields"
+      ],
+      "schema_contract": "These are top-level keys, not a complete JSON Schema. Typed nested fields and domain checks are specified by the executable kernel and item input_schema."
+    },
+    {
+      "code_file": "kernels_reference.py",
+      "empirical_law": false,
+      "id": "project_values",
+      "operations": [
+        "filter explicit equality conditions",
+        "project string identifiers",
+        "reject duplicate logical active records",
+        "sort deterministically"
+      ],
+      "required_input_keys": [
+        "records"
+      ],
+      "required_parameter_keys": [
+        "where",
+        "id_field",
+        "value_field"
+      ],
+      "schema_contract": "These are top-level keys, not a complete JSON Schema. Typed nested fields and domain checks are specified by the executable kernel and item input_schema."
+    },
+    {
+      "code_file": "kernels_reference.py",
+      "empirical_law": false,
+      "id": "registry_transaction",
+      "operations": [
+        "require explicit operations",
+        "validate existence and expected versions",
+        "apply addition/replacement/removal to copied state"
+      ],
+      "required_input_keys": [
+        "state",
+        "operations"
+      ],
+      "required_parameter_keys": [],
+      "schema_contract": "These are top-level keys, not a complete JSON Schema. Typed nested fields and domain checks are specified by the executable kernel and item input_schema."
+    },
+    {
+      "code_file": "kernels_reference.py",
+      "empirical_law": false,
+      "id": "relational_query",
+      "operations": [
+        "filter typed source rows and half-open validity",
+        "execute explicit predicate AST and declared-cardinality joins",
+        "evaluate applicability only when requested",
+        "project and deduplicate by explicit logical identity; reject conflicts"
+      ],
+      "required_input_keys": [
+        "tables",
+        "context"
+      ],
+      "required_parameter_keys": [
+        "sources",
+        "active_at_now",
+        "joins",
+        "where",
+        "evaluate_record_condition",
+        "select",
+        "distinct_on"
+      ],
+      "schema_contract": "These are top-level keys, not a complete JSON Schema. Typed nested fields and domain checks are specified by the executable kernel and item input_schema."
+    },
+    {
+      "code_file": "kernels_reference.py",
+      "conditional_parameter_requirements": {
+        "mode=sum": [
+          "value_field",
+          "unit_field",
+          "unit",
+          "signed"
+        ]
+      },
+      "empirical_law": false,
+      "id": "relational_rate",
+      "operations": [
+        "run a selected count or quantity query",
+        "divide by a supplied positive exact window",
+        "no rate extrapolation beyond that window"
+      ],
+      "required_input_keys": [
+        "tables",
+        "context"
+      ],
+      "required_parameter_keys": [
+        "mode",
+        "query"
+      ],
+      "schema_contract": "These are top-level keys, not a complete JSON Schema. Typed nested fields and domain checks are specified by the executable kernel and item input_schema."
+    },
+    {
+      "code_file": "kernels_reference.py",
+      "empirical_law": false,
+      "id": "relational_sum",
+      "operations": [
+        "run the intrinsic relational query",
+        "require common declared unit and admissible quantity sign",
+        "sum exact rationals; the empty supplied set has the mathematical empty sum"
+      ],
+      "required_input_keys": [
+        "tables",
+        "context"
+      ],
+      "required_parameter_keys": [
+        "query",
+        "value_field",
+        "unit_field",
+        "unit",
+        "signed"
+      ],
+      "schema_contract": "These are top-level keys, not a complete JSON Schema. Typed nested fields and domain checks are specified by the executable kernel and item input_schema."
+    },
+    {
+      "code_file": "kernels_reference.py",
+      "conditional_parameter_requirements": {
+        "value_semantics=consent": [
+          "event_decisions"
+        ]
+      },
+      "empirical_law": false,
+      "id": "scoped_event_transaction",
+      "operations": [
+        "validate scoped previous typed payload",
+        "filter subject and property",
+        "validate event kinds, issuer predicate, order and scope",
+        "validate typed payload and consent/legal scope",
+        "apply version-checked add or replacement; event generation remains upstream"
+      ],
+      "required_input_keys": [
+        "state",
+        "events",
+        "context"
+      ],
+      "required_parameter_keys": [
+        "property",
+        "event_kinds",
+        "guard",
+        "allowed_operations",
+        "value_schema",
+        "value_semantics"
+      ],
+      "schema_contract": "These are top-level keys, not a complete JSON Schema. Typed nested fields and domain checks are specified by the executable kernel and item input_schema."
+    },
+    {
+      "code_file": "kernels_reference.py",
+      "empirical_law": false,
+      "id": "stock_balance",
+      "operations": [
+        "validate transfer identities and units",
+        "sum signed amounts",
+        "add to previous stock",
+        "reject overdraw instead of clipping"
+      ],
+      "required_input_keys": [
+        "previous",
+        "transfers"
+      ],
+      "required_parameter_keys": [
+        "unit"
+      ],
+      "schema_contract": "These are top-level keys, not a complete JSON Schema. Typed nested fields and domain checks are specified by the executable kernel and item input_schema."
+    },
+    {
+      "code_file": "kernels_reference.py",
+      "empirical_law": false,
+      "id": "sum_delays",
+      "operations": [
+        "require sequential nonoverlapping decomposition",
+        "validate positive remote propagation",
+        "sum exact propagation, queue and service"
+      ],
+      "required_input_keys": [
+        "propagation",
+        "queue",
+        "service",
+        "remote"
+      ],
+      "required_parameter_keys": [
+        "composition"
+      ],
+      "schema_contract": "These are top-level keys, not a complete JSON Schema. Typed nested fields and domain checks are specified by the executable kernel and item input_schema."
+    },
+    {
+      "code_file": "kernels_reference.py",
+      "empirical_law": false,
+      "id": "sum_selected",
+      "operations": [
+        "select scope and substance",
+        "validate unique records and common unit",
+        "sum exact quantities; zero only for an explicitly empty sum"
+      ],
+      "required_input_keys": [
+        "records"
+      ],
+      "required_parameter_keys": [
+        "where",
+        "id_field",
+        "value_field",
+        "unit_field",
+        "unit",
+        "signed",
+        "empty_policy"
+      ],
+      "schema_contract": "These are top-level keys, not a complete JSON Schema. Typed nested fields and domain checks are specified by the executable kernel and item input_schema."
+    },
+    {
+      "code_file": "kernels_reference.py",
+      "empirical_law": false,
+      "id": "weighted_choice",
+      "law_status": "chosen aggregation rule on supplied comparable criteria; does not infer perceived consequences",
+      "operations": [
+        "require all criterion values for every candidate",
+        "normalize provided importances",
+        "sum weighted criteria minus explicit switch cost",
+        "return unresolved ties rather than arbitrary ID winner"
+      ],
+      "required_input_keys": [
+        "weights",
+        "candidates"
+      ],
+      "required_parameter_keys": [
+        "tie_policy"
+      ],
+      "schema_contract": "These are top-level keys, not a complete JSON Schema. Typed nested fields and domain checks are specified by the executable kernel and item input_schema."
+    }
+  ],
+  "note": "A typed projection, transaction or mathematical identity is not a discovered empirical law.",
+  "version": "kernel-contracts-v2"
+}

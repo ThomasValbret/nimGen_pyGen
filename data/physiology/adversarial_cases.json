@@ -1,0 +1,174 @@
+{
+  "status": "proposed_adversarial_cases_not_executed_against_calibrator",
+  "fixture_numbers": "All numbers below are synthetic software-test values, not empirical coefficients.",
+  "cases": [
+    {
+      "id": "hard_contradiction",
+      "fixture": {
+        "model": "f(x)=b+a*x",
+        "constraints_at_same_input": [
+          {
+            "x": 0,
+            "max": 0
+          },
+          {
+            "x": 0,
+            "min": 1
+          }
+        ]
+      },
+      "expected": "infeasible; no export; solver success flag never overrides hard-constraint residuals"
+    },
+    {
+      "id": "conservation_not_regression",
+      "fixture": {
+        "identity": "S_next=S+(Q_in-Q_out)*dt",
+        "S": 10,
+        "Q_in": 0,
+        "Q_out": 2,
+        "dt": 1,
+        "expected_S_next": 8,
+        "sink_increment": 2
+      },
+      "expected": "identity exact in selected arithmetic; a statistical penalty cannot replace it; clipping cannot lose the transferred amount"
+    },
+    {
+      "id": "lineage_leakage",
+      "fixture": {
+        "fit": "one FAO table5.10 row",
+        "validation": "same underlying row renamed or energy-rescaled"
+      },
+      "expected": "reject split as shared source lineage; different row IDs or units are insufficient"
+    },
+    {
+      "id": "formula_generated_pseudovalidation",
+      "fixture": {
+        "fit": "points synthesized from table5.2",
+        "validation": "other points synthesized from the same equation"
+      },
+      "expected": "label formula-conformance check only, never empirical validation"
+    },
+    {
+      "id": "freeze_other_outputs",
+      "fixture": {
+        "fit_target": "output_k",
+        "others": "coefficients, knots, scaling metadata and frozen parameters of every other output"
+      },
+      "expected": "canonical before/after representations identical for all other outputs, including failed fits; detect shared-array mutation"
+    },
+    {
+      "id": "export_erases_incidence",
+      "fixture": {
+        "exact_decimal_model": "f(x,y)=49.996+0.002*x+0.002*y",
+        "domain": {
+          "x": [
+            0,
+            1
+          ],
+          "y": [
+            0,
+            1
+          ]
+        },
+        "event": "f>=50",
+        "witness_x": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "witness_y": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "export_decimal_places": 2,
+        "rounded_model": "f(x,y)=50.00+0.00*x+0.00*y"
+      },
+      "expected": "exact witnesses switch false->true before export; rounded model always true; reject exported model even if pre-export fit passed"
+    },
+    {
+      "id": "hard_domain_between_anchors",
+      "fixture": {
+        "formula": "f(x)=x-x*x",
+        "x_domain": [
+          0,
+          1
+        ],
+        "required_output_max": "0.2",
+        "anchor_x": [
+          0,
+          1
+        ],
+        "interior_probe": "0.5"
+      },
+      "expected": "endpoints pass, interior value0.25 violates bound; vertex-only certificate invalid for squared/cubic bases"
+    },
+    {
+      "id": "dependent_aliases_are_not_two_causes",
+      "fixture": {
+        "names": [
+          "mass_kg",
+          "mass_g"
+        ],
+        "constraint": "mass_g=1000*mass_kg"
+      },
+      "expected": "do not certify two independent semantic causes by varying only one alias off the admissible manifold"
+    },
+    {
+      "id": "missing_arity_after_fit",
+      "fixture": {
+        "declared_parents": [
+          "x",
+          "y"
+        ],
+        "fitted_formula": "f(x,y)=x+0*y"
+      },
+      "expected": "structural parent count passes; effective-arity witness for y fails"
+    },
+    {
+      "id": "age_boundary_routing",
+      "fixture": {
+        "ages": [
+          18,
+          30,
+          60
+        ],
+        "expected_rows": [
+          "18_30",
+          "30_60",
+          "60_plus"
+        ]
+      },
+      "expected": "one adult bin only per age; dispatch convention reported; no claim that BMR jumps biologically at the birthday"
+    },
+    {
+      "id": "aggregate_product_not_conservation",
+      "fixture": {
+        "source": "FAO table5.10 male BMI18.5_to_25.0 age20-30",
+        "mean_BMR_MJ_per_day": "7.4",
+        "mean_PAL": "1.75",
+        "mean_TEE_MJ_per_day": "12.7"
+      },
+      "expected": "do not flag physical conservation violation from product of separately rounded/averaged columns"
+    },
+    {
+      "id": "publication_rounding_not_identity",
+      "fixture": {
+        "source": "FAO table5.2 female18_30",
+        "MJ_formula": "0.062*m+2.036",
+        "kcal_formula": "14.818*m+486.6"
+      },
+      "expected": "select a canonical coefficient set and convert its output; never require exact cross-column coefficient agreement"
+    }
+  ]
+}

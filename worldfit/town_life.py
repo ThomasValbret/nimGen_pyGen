@@ -38,7 +38,7 @@ class TownWorld(SocialWorld):
             "vacancies": root["vacancies"], "intentions": {}, "contacts": {},
             "recent": {}, "subscriptions": {}, "messages": [], "inboxes": {},
             "orders": [], "serial": 0, "observed_prices": {}, "daily_attendance": {},
-            "care_requests": {}, "trade_counts": {}, "route_count": 0,
+            "care_requests": {}, "trade_counts": {}, "route_count": 0, "appointments": [],
             "status": "UNMEASURED_GAME_CONVENTIONS",
         }
         self.social["jobs"] = {}
@@ -54,6 +54,7 @@ class TownWorld(SocialWorld):
         for uid, p in self.persons.items():
             pr = self.profile(uid)
             p["social"]["job"] = pr["profession"]
+            self.objects["tool:"+uid]["location"] = p["home"]
             p["mind"]["skill"] = pr["education"]
             if pr["profession"] == "doctor":
                 p["mind"]["knowledge"]["care"] = pr["education"]
@@ -371,6 +372,14 @@ class TownWorld(SocialWorld):
             self.persons[uid]["home"] = dest
             self.profile(uid)["home"] = dest
             self.town["intentions"].pop(uid,None)
+            for o in list(self._owned(uid,old)):
+                self._transfer_object(o,uid,"transit")
+                delay=travel_hours(route(self.town["buildings"][old]["door"],self.town["buildings"][dest]["door"]))
+                self.town["orders"].append({"item":o["uid"],"owner":uid,"shop":dest,"due":self.tick+delay,"paid":0})
+            for order in self.town["orders"]:
+                if order["owner"]==uid and order["shop"]==old:
+                    order["shop"]=dest
+                    order["due"]=max(order["due"],self.tick+1)
         self._event("relocation", people[0], None,{"residents":people,"from":old,"to":dest,"reason":reason},
                     [("prior_occupancy",old),("new_housing_access",dest)], observers=people)
 
@@ -505,7 +514,7 @@ class TownWorld(SocialWorld):
         # Match local coworkers/classmates, not every pair in the town.
         groups = defaultdict(list)
         for u,p in self.persons.items():
-            if p["alive"] and p["position"]!="transit" and p["activity"]["current"] in {"work","learn"}:
+            if p["alive"] and self._is_work_now(u) and p["position"]==self.profile(u)["work"]["place"] and p["activity"]["current"] in {"work","learn"}:
                 groups[p["position"]].append(u)
         for place, ids in sorted(groups.items()):
             ordered = sorted(ids,key=lambda u:draw(self.seed,place,self.tick,u,"work_group"))
@@ -520,7 +529,29 @@ class TownWorld(SocialWorld):
         return
 
     def _resolve_meetings(self):
-        return
+        for m in self.town["appointments"]:
+            if m["status"]!="accepted" or m["start"]>self.tick:
+                continue
+            a,b=m["actors"]
+            place=m["place"]
+            spec=LEISURE[self.town["buildings"][place]["kind"]]
+            present=all(self.persons[u]["alive"] and self.persons[u]["position"]==place for u in (a,b))
+            free=all(not self._is_work_now(u) and self.persons[u]["activity"]["current"] in {"wait","socialize"} for u in (a,b))
+            affordable=all(self.accounts[u]>=spec["price"] for u in (a,b))
+            open_now=spec["hours"][0]<=self.tick%24<spec["hours"][1]
+            if present and free and affordable and open_now:
+                firm=self.town["firms"].get(place)
+                if spec["price"]:
+                    for u in (a,b):
+                        self._payment(u,firm["account"],spec["price"])
+                self._experience(a,b,"shared_outing",750)
+                for u in (a,b):
+                    self.persons[u]["activity"]["current"]="socialize"
+                m["status"]="completed"
+            else:
+                m["status"]="missed"
+            self._event("outing_resolved",a,b,{"appointment":m["id"],"status":m["status"],"place":place},
+                        [("accepted_appointment",m["id"]),("actual_availability",{"present":present,"free":free,"affordable":affordable,"open":open_now})],observers=[a,b],causes=[m["cause"]])
 
     def _choose_leisure(self, uid):
         p = self.persons[uid]
@@ -585,7 +616,12 @@ class TownWorld(SocialWorld):
             if contacts:
                 target=max(contacts,key=lambda v:(p["relations"][v]["attachment"],v))
                 offer("message",place,170+self._preference(uid,"technology")+p["relations"][target]["attachment"]//3,target,phones[0]["uid"])
+                if p["relations"][target]["familiarity"]>300 and self.tick%24<17:
+                    offer("invite",place,220+self._preference(uid,"social")+p["relations"][target]["attachment"]//3,target,phones[0]["uid"])
             offer("phone_media",place,200+self._preference(uid,"screen")+p["mind"]["boredom"]//3,item=phones[0]["uid"])
+        for o in self._owned(uid,place,"eat"):
+            hunger=max(0,self.parameters["initial"]["energy_capacity_kj"]-p["body"]["energy_kj"])
+            offer("eat_object",place,hunger//10+self._preference(uid,"food"),item=o["uid"])
         if p["age_years"]>=12:
             for bid,f in self.town["firms"].items():
                 if f["kind"] not in {"grocer","retail"} or not 9<=self.tick%24<18:
@@ -614,14 +650,14 @@ class TownWorld(SocialWorld):
             if not p["alive"] or uid in self.social["journeys"]:
                 continue
             home=p["home"]
+            if uid in self.town["busy_participants"]:
+                continue
             p["activity"]["current"]="wait"
             requests=self.social["external_moves"].get(uid,[])
             if requests:
                 req=requests.pop(0)
                 self.town["intentions"].pop(uid,None)
                 self._travel(uid,req["destination"],"player_movement",duration=req.get("delay"))
-                continue
-            if uid in self.town.get("busy_participants",[]):
                 continue
             # Retain social question/confrontation/investigation primitives.
             plan=self.social["plans"].get(uid)
@@ -656,11 +692,19 @@ class TownWorld(SocialWorld):
                 continue
             work=self.profile(uid)["work"]
             hour=self.tick%24
-            if self._is_work_now(uid) and p["body"]["integrity"]>=self.social_parameters["illness_incapacitation"]:
+            commute=0 if p["position"]==work["place"] else travel_hours(route(self.town["buildings"][p["position"]]["door"],self.town["buildings"][work["place"]]["door"]))
+            upcoming=self._is_workday(uid) and work["start"]-commute<=hour<work["start"]
+            if (self._is_work_now(uid) or upcoming) and p["body"]["integrity"]>=self.social_parameters["illness_incapacitation"]:
                 self.town["intentions"].pop(uid,None)
                 self._travel(uid,work["place"],"school" if p["age_years"]<18 else "work")
-                if p["position"]==work["place"]:
+                if p["position"]==work["place"] and self._is_work_now(uid):
                     p["activity"]["current"]="learn" if p["age_years"]<18 else "work"
+                self.town["busy_participants"].append(uid)
+                continue
+            appointment=next((m for m in self.town["appointments"] if uid in m["actors"] and m["status"]=="accepted" and m["start"]-2<=self.tick<=m["start"]),None)
+            if appointment:
+                self._travel(uid,appointment["place"],"leisure",causal_event_ids=[appointment["cause"]])
+                self.town["busy_participants"].append(uid)
                 continue
             # Free activity options are constructed from actual affordances,
             # local people, contracts, budgets, needs, and open venues.
@@ -688,6 +732,7 @@ class TownWorld(SocialWorld):
         p=self.persons[uid]
         action,target,item=choice["action"],choice["target"],choice["item"]
         place=p["position"]
+        self.town["busy_participants"].append(uid)
         if action=="rest":
             p["activity"]["current"]="rest"
             return
@@ -757,20 +802,40 @@ class TownWorld(SocialWorld):
             p["activity"]["current"]="socialize"
         elif action=="browse":
             self._browse(uid,place)
-        elif action in {"watch","read","appreciate","phone_media","message"}:
+        elif action=="eat_object":
+            o=self.objects.get(item)
+            if not o or o["owner"]!=uid or o["location"]!=place or not o["active"] or "eat" not in o["affordances"]:
+                return
+            energy=o["energy_kj"]
+            p["inventory"]["food_kj"]+=energy
+            o["energy_kj"],o["active"]=0,False
+            self._finish_action(uid,"eat",None)
+            self._event("object_consumed",uid,None,{"object":item,"energy_kj":energy},
+                        [("edible_object_energy",energy),("consumer_body",p["body"]["energy_kj"])],causes=[choice["cause"]])
+        elif action in {"watch","read","appreciate","phone_media","message","invite"}:
             o=self.objects.get(item)
             if not o or o["location"]!=place or o["durability"]<=0:
                 return
             if action=="watch" and self.town["subscriptions"].get(p["home"],{}).get("active_until",0)<=self.tick:
                 return
-            if action=="message":
+            if action in {"message","invite"}:
                 if target not in self.town["contacts"][uid] or not self.persons[target]["alive"]:
                     return
-                self.town["messages"].append({"sender":uid,"receiver":target,"due":self.tick+1,"cause":choice["cause"]})
+                msg={"sender":uid,"receiver":target,"due":self.tick+1,"cause":choice["cause"],"kind":action}
+                if action=="invite":
+                    # Shared activity chosen from preferences, travel and affordability.
+                    venues=[(b,k) for b,k in self.town["buildings"].items() if k["kind"] in {"park","leisure","cinema","bar"}
+                            and min(p["age_years"],self.persons[target]["age_years"])>=LEISURE[k["kind"]]["min_age"]
+                            and self.accounts[uid]>=LEISURE[k["kind"]]["price"]]
+                    if not venues:
+                        return
+                    b,k=max(venues,key=lambda row:(self._preference(uid,LEISURE[row[1]["kind"]]["topic"])-self._distance(place,row[0]),row[0]))
+                    msg.update(place=b,start=(self.tick//24+1)*24+19)
+                self.town["messages"].append(msg)
             self._use(o)
             self._event("object_used",uid,target,{"object":item,"affordance":action},
                         [("object_properties",o["affordances"]),("activity_preference",choice["score"])])
-            p["activity"]["current"]="socialize" if action=="message" else "wait"
+            p["activity"]["current"]="socialize" if action in {"message","invite"} else "wait"
         elif action=="repair":
             self._repair(uid,place)
         elif action=="home_time":
@@ -838,10 +903,9 @@ class TownWorld(SocialWorld):
             # Consumption is a separate choice. Durable acquisitions travel
             # to the home by an explicit reserved delivery; no object copy.
             if "eat" in o["affordances"] and p["body"]["energy_kj"]<self.parameters["initial"]["energy_capacity_kj"]//2:
-                p["inventory"]["food_kj"]+=o["energy_kj"]
-                o["energy_kj"],o["active"]=0,False
-                self._event("object_consumed",uid,None,{"object":oid,"food_in_inventory":p["inventory"]["food_kj"]},
-                            [("edible_affordance",True),("body_energy",p["body"]["energy_kj"])])
+                # The purchase opens an additional use opportunity; choosing
+                # it occurs on a later tick. No consumption is implicit.
+                pass
             else:
                 self._transfer_object(o,uid,"transit")
                 delay=travel_hours(route(self.town["buildings"][bid]["door"],self.town["buildings"][p["home"]]["door"]))
@@ -878,8 +942,27 @@ class TownWorld(SocialWorld):
             r=self.persons[b]["relations"][a]
             old=r["familiarity"]
             r["familiarity"]=clamp(old+12)
-            self._event("message_received",b,a,{"sender":a,"sent_cause":m["cause"]},
+            received=self._event("message_received",b,a,{"sender":a,"sent_cause":m["cause"],"kind":m.get("kind","message")},
                         [("addressed_message",m),("receiver_access",True)],observers=[b],causes=[m["cause"]])
+            if m.get("kind")=="invite":
+                rel=self.persons[b]["relations"][a]
+                spec=LEISURE[self.town["buildings"][m["place"]]["kind"]]
+                hour=m["start"]%24
+                day=m["start"]//24%7
+                work=self.profile(b)["work"]
+                conflict=work["active"] and day in work["weekdays"] and work["start"]<=hour<work["end"]
+                value=rel["attachment"]+self._preference(b,spec["topic"])-self.persons[b]["body"]["fatigue"]//3
+                accepted=(value>300 and not conflict and self.accounts[b]>=spec["price"]
+                          and not any(x["status"]=="accepted" and b in x["actors"] and x["start"]==m["start"] for x in self.town["appointments"]))
+                ev=self._event("invitation_answered",b,a,{"accepted":accepted,"place":m["place"],"start":m["start"]},
+                    [("received_invitation",received["id"]),("recipient_evaluation",{"value":value,"conflict":conflict,"funds":self.accounts[b]})],observers=[b],causes=[received["id"]])
+                # The reply itself must travel before a common appointment.
+                self.town["messages"].append({"sender":b,"receiver":a,"due":self.tick+1,"cause":ev["id"],"kind":"invite_reply",
+                    "accepted":accepted,"place":m["place"],"start":m["start"]})
+            elif m.get("kind")=="invite_reply" and m["accepted"]:
+                if not any(x["status"]=="accepted" and x["start"]==m["start"] and set(x["actors"])&{a,b} for x in self.town["appointments"]):
+                    self.town["serial"]+=1
+                    self.town["appointments"].append({"id":"outing-"+str(self.town["serial"]),"actors":[a,b],"place":m["place"],"start":m["start"],"status":"accepted","cause":received["id"]})
 
     def _attendance(self):
         # Each firm pays its own staff; public services and production are

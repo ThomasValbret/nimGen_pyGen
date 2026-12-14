@@ -1,0 +1,50 @@
+name: P00 isolated baseline replay
+on:
+  push:
+    branches: ['audit/p00-2026-12-14']
+    paths: ['.github/workflows/p00-baseline.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 9307df90f0258ccb39aae0e8c9f38f76b7b0dd29
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Environment and immutable input
+        run: |
+          mkdir -p "$RUNNER_TEMP/p00"
+          git rev-parse HEAD | tee "$RUNNER_TEMP/p00/head.txt"
+          git ls-tree -r HEAD > "$RUNNER_TEMP/p00/git-tree.txt"
+          git status --porcelain > "$RUNNER_TEMP/p00/status-before.txt"
+          (python -VV; uname -a; lscpu; free -h) > "$RUNNER_TEMP/p00/environment.txt"
+          python -m pip install numpy==2.3.5 scipy==1.17.0 openpyxl==3.1.5 2>&1 | tee "$RUNNER_TEMP/p00/install.log"
+          python -m pip freeze >> "$RUNNER_TEMP/p00/environment.txt"
+      - name: Catalogue regeneration and audits
+        shell: bash
+        run: |
+          set +e
+          out="$RUNNER_TEMP/p00"
+          run() { name="$1"; shift; printf '%q ' "$@" > "$out/$name.command"; printf '\n' >> "$out/$name.command"; "$@" > "$out/$name.log" 2>&1; echo "$?" > "$out/$name.exit"; }
+          run archive_sha256 sha256sum artifacts/releases/atelier_relations_social_2026-12-14.zip
+          run compile python -B data/catalogue/compile_catalogue.py --registry data/catalogue/registre_individu_arbitre.json --out "$out/compiled"
+          run regenerate python -B data/catalogue/verify_regeneration.py --registry data/catalogue/registre_individu_arbitre.json --report "$out/regeneration.json"
+          run fixtures python -B data/catalogue/kernels_reference.py --fixtures data/catalogue/fixtures_synthetiques.json --catalogue data/catalogue/individual_compilation.json
+          run individu python -B audit_individu.py --output "$out/individu"
+          run social python -B audit_social.py --full --output "$out/social"
+          git status --porcelain > "$out/status-after.txt"
+          git diff --exit-code > "$out/tracked-diff.txt"
+          (cd "$out"; find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+      - name: Upload receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: P00-replay
+          path: ${{ runner.temp }}/p00/
+          retention-days: 30

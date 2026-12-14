@@ -63,6 +63,17 @@ def relax(value, target, rate):
     return clamp(value + (target - value) * rate // SCALE)
 
 
+def weighted_course_score(weights, courses, habit_bonus=0, extension_bonus=0,
+                          risk=0, switch_cost=0):
+    """Common integer arbitration kernel for all layers' action proposals.
+
+    Courses are already discounted; callers specify concrete consequences.
+    This is exactly the original individual score, not a new city utility.
+    """
+    return (sum(weights[c] * courses[c] for c in COURSES) // SCALE
+            + habit_bonus + extension_bonus - risk - switch_cost)
+
+
 def _integer(value, name, minimum=None):
     if isinstance(value, bool) or not isinstance(value, int):
         raise ValueError(name + " must be an integer")
@@ -622,11 +633,10 @@ class GameWorld:
                     discounts[course] = other_discount if course in {"attachment", "equity", "reciprocity"} else self_discount
             undiscounted = deepcopy(expected)
             expected = {course: value * discounts[course] // SCALE for course, value in expected.items()}
-            score = sum(weights[c] * expected[c] for c in COURSES) // SCALE
-            score += m["habits"].get(action, 0) // 5 + int(bonuses.get(action, 0))
-            score -= risk
-            if action != p["activity"]["previous"]:
-                score -= prm["decision"]["switch_cost"]
+            score = weighted_course_score(
+                weights, expected, m["habits"].get(action, 0) // 5,
+                int(bonuses.get(action, 0)), risk,
+                prm["decision"]["switch_cost"] if action != p["activity"]["previous"] else 0)
             options.append({"action": action, "target": target, "feasible": bool(feasible), "score": score,
                             "courses": expected, "weights": deepcopy(weights), "risk": risk,
                             "undiscounted_courses": undiscounted, "discounts": discounts,

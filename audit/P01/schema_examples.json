@@ -1,0 +1,638 @@
+[
+  {
+    "schema": "identity",
+    "expected": true,
+    "id": "I-valid",
+    "data": {
+      "contract_version": "P01-0.1",
+      "world_id": "w",
+      "branch_id": "b",
+      "protocol_id": "v",
+      "identities": [
+        {
+          "uid": "a",
+          "namespace": "instance",
+          "role": "object",
+          "created": {
+            "tick": 0,
+            "phase": 0
+          },
+          "creation_evidence": "s0",
+          "retired": null,
+          "predecessors": [],
+          "sources": []
+        }
+      ],
+      "authorities": [
+        {
+          "key": {
+            "world_id": "w",
+            "subject_id": "a",
+            "schema_id": "stock",
+            "domain": "resources",
+            "indices": []
+          },
+          "owner_id": "a",
+          "interval": {
+            "start": {
+              "tick": 0,
+              "phase": 0
+            },
+            "end": null
+          },
+          "evidence_id": "e0"
+        }
+      ],
+      "memberships": [],
+      "representations": [],
+      "source_mappings": []
+    }
+  },
+  {
+    "schema": "identity",
+    "expected": false,
+    "id": "I-no-uid",
+    "data": {
+      "contract_version": "P01-0.1",
+      "world_id": "w",
+      "branch_id": "b",
+      "protocol_id": "v",
+      "identities": [
+        {
+          "namespace": "instance",
+          "role": "object",
+          "created": {
+            "tick": 0,
+            "phase": 0
+          },
+          "creation_evidence": "s0",
+          "retired": null,
+          "predecessors": [],
+          "sources": []
+        }
+      ],
+      "authorities": [
+        {
+          "key": {
+            "world_id": "w",
+            "subject_id": "a",
+            "schema_id": "stock",
+            "domain": "resources",
+            "indices": []
+          },
+          "owner_id": "a",
+          "interval": {
+            "start": {
+              "tick": 0,
+              "phase": 0
+            },
+            "end": null
+          },
+          "evidence_id": "e0"
+        }
+      ],
+      "memberships": [],
+      "representations": [],
+      "source_mappings": []
+    }
+  },
+  {
+    "schema": "identity",
+    "expected": false,
+    "id": "I-negative-residual",
+    "data": {
+      "contract_version": "P01-0.1",
+      "world_id": "w",
+      "branch_id": "b",
+      "protocol_id": "v",
+      "identities": [
+        {
+          "uid": "a",
+          "namespace": "instance",
+          "role": "object",
+          "created": {
+            "tick": 0,
+            "phase": 0
+          },
+          "creation_evidence": "s0",
+          "retired": null,
+          "predecessors": [],
+          "sources": []
+        }
+      ],
+      "authorities": [
+        {
+          "key": {
+            "world_id": "w",
+            "subject_id": "a",
+            "schema_id": "stock",
+            "domain": "resources",
+            "indices": []
+          },
+          "owner_id": "a",
+          "interval": {
+            "start": {
+              "tick": 0,
+              "phase": 0
+            },
+            "end": null
+          },
+          "evidence_id": "e0"
+        }
+      ],
+      "memberships": [],
+      "representations": [
+        {
+          "aggregate_id": "g",
+          "profile": "coarse",
+          "anchors": [],
+          "residual_count": -1,
+          "total_count": 0,
+          "residual_exclusion_evidence": "x",
+          "commitments": [],
+          "pending": [],
+          "fact_ids": [],
+          "evidence_id": "x"
+        }
+      ],
+      "source_mappings": []
+    }
+  },
+  {
+    "schema": "transition",
+    "expected": true,
+    "id": "T-valid",
+    "data": {
+      "contract_version": "P01-0.1",
+      "world_id": "w",
+      "branch_id": "b",
+      "protocol_id": "v",
+      "resolution_policy_id": "r",
+      "transition_id": "t",
+      "at": {
+        "tick": 1,
+        "phase": 0
+      },
+      "mechanism": {
+        "uid": "m",
+        "revision": "1"
+      },
+      "trigger": {
+        "kind": "external",
+        "parent_event_ids": [],
+        "evidence_id": "input1",
+        "schedule_id": null
+      },
+      "action": {
+        "mode": "incarnated",
+        "actor_id": "a",
+        "mandate_id": "grant",
+        "capability_id": "cap",
+        "operation": "transfer",
+        "targets": [
+          "a"
+        ],
+        "information_ids": []
+      },
+      "reads": [
+        {
+          "key": {
+            "world_id": "w",
+            "subject_id": "a",
+            "schema_id": "stock",
+            "domain": "resources",
+            "indices": []
+          },
+          "expected_revision": "1",
+          "actual_revision": "1",
+          "evidence_id": "read1"
+        }
+      ],
+      "preconditions": [
+        {
+          "id": "stock",
+          "satisfied": true,
+          "evidence_id": "check1"
+        }
+      ],
+      "rights": {
+        "id": "grant",
+        "satisfied": true,
+        "evidence_id": "check2"
+      },
+      "rng": [],
+      "status": "committed",
+      "writes": [
+        {
+          "key": {
+            "world_id": "w",
+            "subject_id": "a",
+            "schema_id": "stock",
+            "domain": "resources",
+            "indices": []
+          },
+          "authority_id": "a",
+          "owner_id": "a",
+          "expected_revision": "1",
+          "new_revision": "2",
+          "value": "1",
+          "provenance": {
+            "kind": "invented",
+            "source": "fixture",
+            "revision": "1",
+            "method": "synthetic",
+            "domain": "test"
+          }
+        }
+      ],
+      "flows": [],
+      "events": [],
+      "pending": [],
+      "invalidates": [],
+      "provenance": {
+        "kind": "invented",
+        "source": "fixture",
+        "revision": "1",
+        "method": "synthetic",
+        "domain": "test"
+      }
+    }
+  },
+  {
+    "schema": "transition",
+    "expected": false,
+    "id": "T-no-actor",
+    "data": {
+      "contract_version": "P01-0.1",
+      "world_id": "w",
+      "branch_id": "b",
+      "protocol_id": "v",
+      "resolution_policy_id": "r",
+      "transition_id": "t",
+      "at": {
+        "tick": 1,
+        "phase": 0
+      },
+      "mechanism": {
+        "uid": "m",
+        "revision": "1"
+      },
+      "trigger": {
+        "kind": "external",
+        "parent_event_ids": [],
+        "evidence_id": "input1",
+        "schedule_id": null
+      },
+      "action": {
+        "mode": "incarnated",
+        "mandate_id": "grant",
+        "capability_id": "cap",
+        "operation": "transfer",
+        "targets": [
+          "a"
+        ],
+        "information_ids": []
+      },
+      "reads": [
+        {
+          "key": {
+            "world_id": "w",
+            "subject_id": "a",
+            "schema_id": "stock",
+            "domain": "resources",
+            "indices": []
+          },
+          "expected_revision": "1",
+          "actual_revision": "1",
+          "evidence_id": "read1"
+        }
+      ],
+      "preconditions": [
+        {
+          "id": "stock",
+          "satisfied": true,
+          "evidence_id": "check1"
+        }
+      ],
+      "rights": {
+        "id": "grant",
+        "satisfied": true,
+        "evidence_id": "check2"
+      },
+      "rng": [],
+      "status": "committed",
+      "writes": [
+        {
+          "key": {
+            "world_id": "w",
+            "subject_id": "a",
+            "schema_id": "stock",
+            "domain": "resources",
+            "indices": []
+          },
+          "authority_id": "a",
+          "owner_id": "a",
+          "expected_revision": "1",
+          "new_revision": "2",
+          "value": "1",
+          "provenance": {
+            "kind": "invented",
+            "source": "fixture",
+            "revision": "1",
+            "method": "synthetic",
+            "domain": "test"
+          }
+        }
+      ],
+      "flows": [],
+      "events": [],
+      "pending": [],
+      "invalidates": [],
+      "provenance": {
+        "kind": "invented",
+        "source": "fixture",
+        "revision": "1",
+        "method": "synthetic",
+        "domain": "test"
+      }
+    }
+  },
+  {
+    "schema": "transition",
+    "expected": false,
+    "id": "T-rejected-write",
+    "data": {
+      "contract_version": "P01-0.1",
+      "world_id": "w",
+      "branch_id": "b",
+      "protocol_id": "v",
+      "resolution_policy_id": "r",
+      "transition_id": "t",
+      "at": {
+        "tick": 1,
+        "phase": 0
+      },
+      "mechanism": {
+        "uid": "m",
+        "revision": "1"
+      },
+      "trigger": {
+        "kind": "external",
+        "parent_event_ids": [],
+        "evidence_id": "input1",
+        "schedule_id": null
+      },
+      "action": {
+        "mode": "incarnated",
+        "actor_id": "a",
+        "mandate_id": "grant",
+        "capability_id": "cap",
+        "operation": "transfer",
+        "targets": [
+          "a"
+        ],
+        "information_ids": []
+      },
+      "reads": [
+        {
+          "key": {
+            "world_id": "w",
+            "subject_id": "a",
+            "schema_id": "stock",
+            "domain": "resources",
+            "indices": []
+          },
+          "expected_revision": "1",
+          "actual_revision": "1",
+          "evidence_id": "read1"
+        }
+      ],
+      "preconditions": [
+        {
+          "id": "stock",
+          "satisfied": true,
+          "evidence_id": "check1"
+        }
+      ],
+      "rights": {
+        "id": "grant",
+        "satisfied": true,
+        "evidence_id": "check2"
+      },
+      "rng": [],
+      "status": "rejected",
+      "writes": [
+        {
+          "key": {
+            "world_id": "w",
+            "subject_id": "a",
+            "schema_id": "stock",
+            "domain": "resources",
+            "indices": []
+          },
+          "authority_id": "a",
+          "owner_id": "a",
+          "expected_revision": "1",
+          "new_revision": "2",
+          "value": "1",
+          "provenance": {
+            "kind": "invented",
+            "source": "fixture",
+            "revision": "1",
+            "method": "synthetic",
+            "domain": "test"
+          }
+        }
+      ],
+      "flows": [],
+      "events": [],
+      "pending": [],
+      "invalidates": [],
+      "provenance": {
+        "kind": "invented",
+        "source": "fixture",
+        "revision": "1",
+        "method": "synthetic",
+        "domain": "test"
+      }
+    }
+  },
+  {
+    "schema": "transition",
+    "expected": false,
+    "id": "T-commit-false-precondition",
+    "data": {
+      "contract_version": "P01-0.1",
+      "world_id": "w",
+      "branch_id": "b",
+      "protocol_id": "v",
+      "resolution_policy_id": "r",
+      "transition_id": "t",
+      "at": {
+        "tick": 1,
+        "phase": 0
+      },
+      "mechanism": {
+        "uid": "m",
+        "revision": "1"
+      },
+      "trigger": {
+        "kind": "external",
+        "parent_event_ids": [],
+        "evidence_id": "input1",
+        "schedule_id": null
+      },
+      "action": {
+        "mode": "incarnated",
+        "actor_id": "a",
+        "mandate_id": "grant",
+        "capability_id": "cap",
+        "operation": "transfer",
+        "targets": [
+          "a"
+        ],
+        "information_ids": []
+      },
+      "reads": [
+        {
+          "key": {
+            "world_id": "w",
+            "subject_id": "a",
+            "schema_id": "stock",
+            "domain": "resources",
+            "indices": []
+          },
+          "expected_revision": "1",
+          "actual_revision": "1",
+          "evidence_id": "read1"
+        }
+      ],
+      "preconditions": [
+        {
+          "id": "stock",
+          "satisfied": false,
+          "evidence_id": "check1"
+        }
+      ],
+      "rights": {
+        "id": "grant",
+        "satisfied": true,
+        "evidence_id": "check2"
+      },
+      "rng": [],
+      "status": "committed",
+      "writes": [
+        {
+          "key": {
+            "world_id": "w",
+            "subject_id": "a",
+            "schema_id": "stock",
+            "domain": "resources",
+            "indices": []
+          },
+          "authority_id": "a",
+          "owner_id": "a",
+          "expected_revision": "1",
+          "new_revision": "2",
+          "value": "1",
+          "provenance": {
+            "kind": "invented",
+            "source": "fixture",
+            "revision": "1",
+            "method": "synthetic",
+            "domain": "test"
+          }
+        }
+      ],
+      "flows": [],
+      "events": [],
+      "pending": [],
+      "invalidates": [],
+      "provenance": {
+        "kind": "invented",
+        "source": "fixture",
+        "revision": "1",
+        "method": "synthetic",
+        "domain": "test"
+      }
+    }
+  },
+  {
+    "schema": "transition",
+    "expected": true,
+    "id": "T-rejected-clean",
+    "data": {
+      "contract_version": "P01-0.1",
+      "world_id": "w",
+      "branch_id": "b",
+      "protocol_id": "v",
+      "resolution_policy_id": "r",
+      "transition_id": "t",
+      "at": {
+        "tick": 1,
+        "phase": 0
+      },
+      "mechanism": {
+        "uid": "m",
+        "revision": "1"
+      },
+      "trigger": {
+        "kind": "external",
+        "parent_event_ids": [],
+        "evidence_id": "input1",
+        "schedule_id": null
+      },
+      "action": {
+        "mode": "incarnated",
+        "actor_id": "a",
+        "mandate_id": "grant",
+        "capability_id": "cap",
+        "operation": "transfer",
+        "targets": [
+          "a"
+        ],
+        "information_ids": []
+      },
+      "reads": [
+        {
+          "key": {
+            "world_id": "w",
+            "subject_id": "a",
+            "schema_id": "stock",
+            "domain": "resources",
+            "indices": []
+          },
+          "expected_revision": "1",
+          "actual_revision": "1",
+          "evidence_id": "read1"
+        }
+      ],
+      "preconditions": [
+        {
+          "id": "stock",
+          "satisfied": true,
+          "evidence_id": "check1"
+        }
+      ],
+      "rights": {
+        "id": "grant",
+        "satisfied": false,
+        "evidence_id": "check2"
+      },
+      "rng": [],
+      "status": "rejected",
+      "writes": [],
+      "flows": [],
+      "events": [],
+      "pending": [],
+      "invalidates": [],
+      "provenance": {
+        "kind": "invented",
+        "source": "fixture",
+        "revision": "1",
+        "method": "synthetic",
+        "domain": "test"
+      }
+    }
+  }
+]

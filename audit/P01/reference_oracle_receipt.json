@@ -1,0 +1,1068 @@
+{
+  "schema": "p01.reference_oracle_receipt.v0.1",
+  "date": "2026-12-14",
+  "status": "PASS_FIXTURES_ONLY",
+  "environment": "V8 code-mode isolate; engine exact version unavailable. Generated Node wrapper not executed here.",
+  "command_executed": "run(doc) in isolate using same functions and records",
+  "replay_command": "node audit/P01/run_invariants.mjs",
+  "scope": "Toy normalized traces; no production adapter, no certification of full predicates. Thresholds illustrative.",
+  "first_harness": {
+    "status": "FAIL_HARNESS",
+    "note": "First draft returned undefined for absent mediator-control and null for absent schedule; both were ERROR rather than explicit FAIL; original code not persisted. Corrected by explicit Boolean guards and revised compact oracle.",
+    "observed": [
+      {
+        "invariant": "I26",
+        "case": "I26-N03",
+        "expected": "FAIL",
+        "actual": "ERROR"
+      },
+      {
+        "invariant": "I29",
+        "case": "I29-N03",
+        "expected": "FAIL",
+        "actual": "ERROR"
+      }
+    ]
+  },
+  "invariants": 29,
+  "cases": 129,
+  "matched": 129,
+  "positive_accepted": 40,
+  "negative_rejected": 86,
+  "open_preserved": 3,
+  "errors": 0,
+  "results": [
+    {
+      "invariant": "I01",
+      "case": "I01-01",
+      "description": "Renommage et homonymie",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true
+    },
+    {
+      "invariant": "I01",
+      "case": "I01-02",
+      "description": "UID recyclé",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I01",
+      "case": "I01-03",
+      "description": "UID dupliqué",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I01",
+      "case": "I01-04",
+      "description": "Tombstone perdue",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I02",
+      "case": "I02-01",
+      "description": "IX identiques numériquement, non fusionnés",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true
+    },
+    {
+      "invariant": "I02",
+      "case": "I02-02",
+      "description": "Alias par numéro",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I02",
+      "case": "I02-03",
+      "description": "Référence historique supprimée",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I03",
+      "case": "I03-01",
+      "description": "Fusion préserve dettes",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true
+    },
+    {
+      "invariant": "I03",
+      "case": "I03-02",
+      "description": "Dette perdue",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I03",
+      "case": "I03-03",
+      "description": "Dette dupliquée",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I03",
+      "case": "I03-04",
+      "description": "Filiation perdue",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I03",
+      "case": "I03-05",
+      "description": "Scission explicite",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true
+    },
+    {
+      "invariant": "I04",
+      "case": "I04-01",
+      "description": "Publication distincte de l'indice",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true
+    },
+    {
+      "invariant": "I04",
+      "case": "I04-02",
+      "description": "Deuxième état",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I04",
+      "case": "I04-03",
+      "description": "Écriture d'une vue",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I05",
+      "case": "I05-01",
+      "description": "Transfert t5 sans chevauchement",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true
+    },
+    {
+      "invariant": "I05",
+      "case": "I05-02",
+      "description": "Chevauchement",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I05",
+      "case": "I05-03",
+      "description": "Écriture ancien owner",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I06",
+      "case": "I06-01",
+      "description": "Famille + travail + localisation",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true
+    },
+    {
+      "invariant": "I06",
+      "case": "I06-02",
+      "description": "Deux positions exclusives",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I07",
+      "case": "I07-01",
+      "description": "Promouvoir B retire 1 du résidu",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true
+    },
+    {
+      "invariant": "I07",
+      "case": "I07-02",
+      "description": "Double compte B",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I07",
+      "case": "I07-03",
+      "description": "Échéance perdue",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I07",
+      "case": "I07-04",
+      "description": "Ancrage perdu",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I08",
+      "case": "I08-01",
+      "description": "Vivant avant 4, mort après",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true
+    },
+    {
+      "invariant": "I08",
+      "case": "I08-02",
+      "description": "Réécriture de fait",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I08",
+      "case": "I08-03",
+      "description": "Intervalles incompatibles",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I08",
+      "case": "I08-04",
+      "description": "Fait supprimé",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I09",
+      "case": "I09-01",
+      "description": "Rumeur fausse reçue",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true
+    },
+    {
+      "invariant": "I09",
+      "case": "I09-02",
+      "description": "Rumeur tue B",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I09",
+      "case": "I09-03",
+      "description": "Fuite vers C",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I09",
+      "case": "I09-04",
+      "description": "Information avant délai",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I10",
+      "case": "I10-01",
+      "description": "Un malade, A engagé",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true
+    },
+    {
+      "invariant": "I10",
+      "case": "I10-02",
+      "description": "Inversion de A/B",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I10",
+      "case": "I10-03",
+      "description": "Deux malades",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I10",
+      "case": "I10-04",
+      "description": "Fait réécrit",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I11",
+      "case": "I11-01",
+      "description": "Événement distinct de prévision",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true
+    },
+    {
+      "invariant": "I11",
+      "case": "I11-02",
+      "description": "Prévision promue directement en fait",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I11",
+      "case": "I11-03",
+      "description": "Préconditions invalides",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I12",
+      "case": "I12-01",
+      "description": "2030 extrapolé",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true
+    },
+    {
+      "invariant": "I12",
+      "case": "I12-02",
+      "description": "Futur dit observé",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I12",
+      "case": "I12-03",
+      "description": "Source manquante",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I12",
+      "case": "I12-04",
+      "description": "Inconnu forcé à zéro",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I13",
+      "case": "I13-01",
+      "description": "Matière en transit, chaleur sortie",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true
+    },
+    {
+      "invariant": "I13",
+      "case": "I13-02",
+      "description": "Grammes créés",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I13",
+      "case": "I13-03",
+      "description": "Masse vs joules",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I13",
+      "case": "I13-04",
+      "description": "Transfert unilatéral",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I13",
+      "case": "I13-05",
+      "description": "Sortie non autorisée",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I14",
+      "case": "I14-01",
+      "description": "Naissance unique",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true
+    },
+    {
+      "invariant": "I14",
+      "case": "I14-02",
+      "description": "Naissance double",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I14",
+      "case": "I14-03",
+      "description": "Identité double",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I14",
+      "case": "I14-04",
+      "description": "Événement double",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I15",
+      "case": "I15-01",
+      "description": "Prêt bilatéral",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true
+    },
+    {
+      "invariant": "I15",
+      "case": "I15-02",
+      "description": "Créance effacée seule",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I15",
+      "case": "I15-03",
+      "description": "Nominal différent",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I15",
+      "case": "I15-04",
+      "description": "Extinction événementielle bilatérale",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true
+    },
+    {
+      "invariant": "I16",
+      "case": "I16-01",
+      "description": "Usage A, prétention B et titre distinct",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true
+    },
+    {
+      "invariant": "I16",
+      "case": "I16-02",
+      "description": "Deux usages exclusifs effectifs",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I17",
+      "case": "I17-01",
+      "description": "Copie et changement d'attachement",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true
+    },
+    {
+      "invariant": "I17",
+      "case": "I17-02",
+      "description": "Copie détruit original",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I17",
+      "case": "I17-03",
+      "description": "Cible inconnue",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I18",
+      "case": "I18-01",
+      "description": "Permutation et ajout",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true
+    },
+    {
+      "invariant": "I18",
+      "case": "I18-02",
+      "description": "Nom dans adresse",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I18",
+      "case": "I18-03",
+      "description": "Décalage RNG",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I18",
+      "case": "I18-04",
+      "description": "Collision sémantique",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I19",
+      "case": "I19-01",
+      "description": "Mandat valide",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true
+    },
+    {
+      "invariant": "I19",
+      "case": "I19-02",
+      "description": "Acteur absent",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I19",
+      "case": "I19-03",
+      "description": "Mandat expiré",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I19",
+      "case": "I19-04",
+      "description": "Information secrète",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I19",
+      "case": "I19-05",
+      "description": "Écriture auteur masquée",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I19",
+      "case": "I19-06",
+      "description": "Auteur réécrit même branche",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I19",
+      "case": "I19-07",
+      "description": "Auteur branche explicite",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true
+    },
+    {
+      "invariant": "I20",
+      "case": "I20-01",
+      "description": "Endogène à t0 avec parent",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true
+    },
+    {
+      "invariant": "I20",
+      "case": "I20-02",
+      "description": "Inversion",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I20",
+      "case": "I20-03",
+      "description": "Cycle",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I20",
+      "case": "I20-04",
+      "description": "Orphelin",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I21",
+      "case": "I21-01",
+      "description": "Un lit et règle explicite",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true
+    },
+    {
+      "invariant": "I21",
+      "case": "I21-02",
+      "description": "Arbitre absent",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I21",
+      "case": "I21-03",
+      "description": "Ordre nom décide",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I21",
+      "case": "I21-04",
+      "description": "Permutation change gagnant",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I21",
+      "case": "I21-05",
+      "description": "Indépendant diverge",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I22",
+      "case": "I22-01",
+      "description": "Débit autorisé",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true
+    },
+    {
+      "invariant": "I22",
+      "case": "I22-02",
+      "description": "Lecture obsolète",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I22",
+      "case": "I22-03",
+      "description": "Autorité fausse",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I22",
+      "case": "I22-04",
+      "description": "Invalidation perdue",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I22",
+      "case": "I22-05",
+      "description": "Refus avec débit",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I22",
+      "case": "I22-06",
+      "description": "Précondition fausse",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I22",
+      "case": "I22-07",
+      "description": "Refus sans effet",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true
+    },
+    {
+      "invariant": "I23",
+      "case": "I23-01",
+      "description": "Deux jeux, même livre",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true
+    },
+    {
+      "invariant": "I23",
+      "case": "I23-02",
+      "description": "Caméra change résolution",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I23",
+      "case": "I23-03",
+      "description": "RNG décalé",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I23",
+      "case": "I23-04",
+      "description": "Jeu change loi",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I23",
+      "case": "I23-05",
+      "description": "Futur changé",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I24",
+      "case": "I24-01",
+      "description": "Échéance causée à t0",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true
+    },
+    {
+      "invariant": "I24",
+      "case": "I24-02",
+      "description": "Endogène t0 sans parent",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I24",
+      "case": "I24-03",
+      "description": "Échéance sans planification",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I24",
+      "case": "I24-04",
+      "description": "Import sans snapshot",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I25",
+      "case": "I25-01",
+      "description": "Migration compatible",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true
+    },
+    {
+      "invariant": "I25",
+      "case": "I25-02",
+      "description": "Dette perdue",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I25",
+      "case": "I25-03",
+      "description": "Source altérée",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I25",
+      "case": "I25-04",
+      "description": "Révision même branche",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I25",
+      "case": "I25-05",
+      "description": "Révision autre branche",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true
+    },
+    {
+      "invariant": "I25",
+      "case": "I25-06",
+      "description": "Extension modifie hors cône",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I26",
+      "case": "I26-01",
+      "description": "Effet total mesuré",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true
+    },
+    {
+      "invariant": "I26",
+      "case": "I26-02",
+      "description": "Variable inchangée",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I26",
+      "case": "I26-03",
+      "description": "Action auteur",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I26",
+      "case": "I26-04",
+      "description": "Médiation sans contrôle",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I26",
+      "case": "I26-05",
+      "description": "Autre graine",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I26",
+      "case": "I26-06",
+      "description": "Contrôle médiateur",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true
+    },
+    {
+      "invariant": "I26",
+      "case": "I26-07",
+      "description": "Non testé",
+      "expected": "OPEN",
+      "actual": "OPEN",
+      "match": true
+    },
+    {
+      "invariant": "I27",
+      "case": "I27-01",
+      "description": "Projet actif",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true
+    },
+    {
+      "invariant": "I27",
+      "case": "I27-02",
+      "description": "Date scénaristique",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I27",
+      "case": "I27-03",
+      "description": "Projet abandonné",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I27",
+      "case": "I27-04",
+      "description": "Absence de découverte",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true
+    },
+    {
+      "invariant": "I28",
+      "case": "I28-01",
+      "description": "Même loi jointe et effets",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true
+    },
+    {
+      "invariant": "I28",
+      "case": "I28-02",
+      "description": "Marges égales corrélation inversée",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I28",
+      "case": "I28-03",
+      "description": "Même futur marginal, effets opposés",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I28",
+      "case": "I28-04",
+      "description": "Dette exacte perdue",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I28",
+      "case": "I28-05",
+      "description": "Seuil non choisi",
+      "expected": "OPEN",
+      "actual": "OPEN",
+      "match": true
+    },
+    {
+      "invariant": "I28",
+      "case": "I28-06",
+      "description": "Fort, cas fini",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true
+    },
+    {
+      "invariant": "I28",
+      "case": "I28-07",
+      "description": "Fort, trajectoire divergente",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I29",
+      "case": "I29-01",
+      "description": "Deux facteurs d'une conjonction",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true
+    },
+    {
+      "invariant": "I29",
+      "case": "I29-02",
+      "description": "F(x,y)=x, y décoratif",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I29",
+      "case": "I29-03",
+      "description": "Deux alias",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I29",
+      "case": "I29-04",
+      "description": "Échéance orpheline",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "match": true
+    },
+    {
+      "invariant": "I29",
+      "case": "I29-05",
+      "description": "Monofactoriel justifié hybride",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true
+    },
+    {
+      "invariant": "I29",
+      "case": "I29-06",
+      "description": "Échéance engagée",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true
+    },
+    {
+      "invariant": "I29",
+      "case": "I29-07",
+      "description": "Condition initiale",
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true
+    },
+    {
+      "invariant": "I29",
+      "case": "I29-08",
+      "description": "Profil non choisi",
+      "expected": "OPEN",
+      "actual": "OPEN",
+      "match": true
+    }
+  ]
+}

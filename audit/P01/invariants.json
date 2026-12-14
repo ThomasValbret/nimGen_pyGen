@@ -1,0 +1,6853 @@
+{
+  "schema_version": "p01.invariants.v0.1",
+  "status": "R_A_NON_RATIFIE",
+  "date": "2026-12-14",
+  "scope": "Reference predicates over synthetic normalized records. The adapter must supply full evidence, not fabricate fields or default missing values. Predicate coverage does not prove completeness or production compliance. Hard candidates are proposed elimination conditions, not new decisions. OPEN is not PASS. Negative fixtures are intentional.",
+  "invariants": [
+    {
+      "id": "I01",
+      "name": "Identité immuable",
+      "requirements": [
+        "E1",
+        "E3",
+        "E4",
+        "E6",
+        "E10",
+        "E11"
+      ],
+      "decision_candidates": [
+        "P01-A01"
+      ],
+      "classification": "HARD_CANDIDATE",
+      "status": "R_A_NON_RATIFIE",
+      "predicate": "Unicité UID dans le monde; identité de création persistante; retrait non réutilisé; label indépendant.",
+      "adapter_evidence_required": "Registres avant/après, créations et tombstones.",
+      "scope": "Normalised synthetic trace; adapter and complete runtime unverified",
+      "fixtures": [
+        {
+          "id": "I01-01",
+          "expected": "PASS",
+          "description": "Renommage et homonymie",
+          "input": {
+            "before": [
+              {
+                "uid": "a",
+                "world": "w",
+                "kind": "person",
+                "birth": 0,
+                "name": "Alice",
+                "retired": null
+              },
+              {
+                "uid": "b",
+                "world": "w",
+                "kind": "person",
+                "birth": 0,
+                "name": "Alice",
+                "retired": 4
+              }
+            ],
+            "after": [
+              {
+                "uid": "a",
+                "world": "w",
+                "kind": "person",
+                "birth": 0,
+                "name": "Alicia",
+                "retired": null
+              },
+              {
+                "uid": "b",
+                "world": "w",
+                "kind": "person",
+                "birth": 0,
+                "name": "Alice",
+                "retired": 4
+              },
+              {
+                "uid": "c",
+                "world": "w",
+                "kind": "person",
+                "birth": 5,
+                "name": "Alice",
+                "retired": null
+              }
+            ]
+          }
+        },
+        {
+          "id": "I01-02",
+          "expected": "FAIL",
+          "description": "UID recyclé",
+          "input": {
+            "before": [
+              {
+                "uid": "a",
+                "world": "w",
+                "kind": "person",
+                "birth": 0,
+                "name": "Alice",
+                "retired": null
+              },
+              {
+                "uid": "b",
+                "world": "w",
+                "kind": "person",
+                "birth": 0,
+                "name": "Alice",
+                "retired": 4
+              }
+            ],
+            "after": [
+              {
+                "uid": "a",
+                "world": "w",
+                "kind": "person",
+                "birth": 0,
+                "name": "Alicia",
+                "retired": null
+              },
+              {
+                "uid": "b",
+                "world": "w",
+                "kind": "person",
+                "birth": 5,
+                "name": "Alice",
+                "retired": null
+              },
+              {
+                "uid": "c",
+                "world": "w",
+                "kind": "person",
+                "birth": 5,
+                "name": "Alice",
+                "retired": null
+              }
+            ]
+          }
+        },
+        {
+          "id": "I01-03",
+          "expected": "FAIL",
+          "description": "UID dupliqué",
+          "input": {
+            "before": [
+              {
+                "uid": "a",
+                "world": "w",
+                "kind": "person",
+                "birth": 0,
+                "name": "Alice",
+                "retired": null
+              },
+              {
+                "uid": "b",
+                "world": "w",
+                "kind": "person",
+                "birth": 0,
+                "name": "Alice",
+                "retired": 4
+              }
+            ],
+            "after": [
+              {
+                "uid": "a",
+                "world": "w",
+                "kind": "person",
+                "birth": 0,
+                "name": "Alicia",
+                "retired": null
+              },
+              {
+                "uid": "b",
+                "world": "w",
+                "kind": "person",
+                "birth": 0,
+                "name": "Alice",
+                "retired": 4
+              },
+              {
+                "uid": "c",
+                "world": "w",
+                "kind": "person",
+                "birth": 5,
+                "name": "Alice",
+                "retired": null
+              },
+              {
+                "uid": "a",
+                "world": "w",
+                "kind": "person",
+                "birth": 0,
+                "name": "Alicia",
+                "retired": null
+              }
+            ]
+          }
+        },
+        {
+          "id": "I01-04",
+          "expected": "FAIL",
+          "description": "Tombstone perdue",
+          "input": {
+            "before": [
+              {
+                "uid": "a",
+                "world": "w",
+                "kind": "person",
+                "birth": 0,
+                "name": "Alice",
+                "retired": null
+              },
+              {
+                "uid": "b",
+                "world": "w",
+                "kind": "person",
+                "birth": 0,
+                "name": "Alice",
+                "retired": 4
+              }
+            ],
+            "after": [
+              {
+                "uid": "a",
+                "world": "w",
+                "kind": "person",
+                "birth": 0,
+                "name": "Alicia",
+                "retired": null
+              },
+              {
+                "uid": "c",
+                "world": "w",
+                "kind": "person",
+                "birth": 5,
+                "name": "Alice",
+                "retired": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "I02",
+      "name": "Sources qualifiées",
+      "requirements": [
+        "E6",
+        "E10",
+        "E11"
+      ],
+      "decision_candidates": [
+        "P01-A01",
+        "P01-A12"
+      ],
+      "classification": "HARD_CANDIDATE",
+      "status": "R_A_NON_RATIFIE",
+      "predicate": "Clé de source (page,snapshot,registre,ID local) unique; ancien lien conservé; alias exige examen et preuve.",
+      "adapter_evidence_required": "Crosswalk et références révisionnées.",
+      "scope": "Normalised synthetic trace; adapter and complete runtime unverified",
+      "fixtures": [
+        {
+          "id": "I02-01",
+          "expected": "PASS",
+          "description": "IX identiques numériquement, non fusionnés",
+          "input": {
+            "before": [
+              {
+                "page": "35a",
+                "snapshot": "sha:a",
+                "register": "IX",
+                "local": "13"
+              },
+              {
+                "page": "35g",
+                "snapshot": "sha:g",
+                "register": "IX",
+                "local": "13"
+              }
+            ],
+            "after": [
+              {
+                "page": "35a",
+                "snapshot": "sha:a",
+                "register": "IX",
+                "local": "13"
+              },
+              {
+                "page": "35g",
+                "snapshot": "sha:g",
+                "register": "IX",
+                "local": "13"
+              }
+            ],
+            "links": [
+              {
+                "from": [
+                  "35a",
+                  "sha:a",
+                  "IX",
+                  "13"
+                ],
+                "to": [
+                  "35g",
+                  "sha:g",
+                  "IX",
+                  "13"
+                ],
+                "relation": "candidate",
+                "reviewed": false,
+                "evidence": "à comparer"
+              }
+            ]
+          }
+        },
+        {
+          "id": "I02-02",
+          "expected": "FAIL",
+          "description": "Alias par numéro",
+          "input": {
+            "before": [
+              {
+                "page": "35a",
+                "snapshot": "sha:a",
+                "register": "IX",
+                "local": "13"
+              },
+              {
+                "page": "35g",
+                "snapshot": "sha:g",
+                "register": "IX",
+                "local": "13"
+              }
+            ],
+            "after": [
+              {
+                "page": "35a",
+                "snapshot": "sha:a",
+                "register": "IX",
+                "local": "13"
+              },
+              {
+                "page": "35g",
+                "snapshot": "sha:g",
+                "register": "IX",
+                "local": "13"
+              }
+            ],
+            "links": [
+              {
+                "from": [
+                  "35a",
+                  "sha:a",
+                  "IX",
+                  "13"
+                ],
+                "to": [
+                  "35g",
+                  "sha:g",
+                  "IX",
+                  "13"
+                ],
+                "relation": "alias",
+                "reviewed": false,
+                "evidence": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "I02-03",
+          "expected": "FAIL",
+          "description": "Référence historique supprimée",
+          "input": {
+            "before": [
+              {
+                "page": "35a",
+                "snapshot": "sha:a",
+                "register": "IX",
+                "local": "13"
+              },
+              {
+                "page": "35g",
+                "snapshot": "sha:g",
+                "register": "IX",
+                "local": "13"
+              }
+            ],
+            "after": [
+              {
+                "page": "35a",
+                "snapshot": "sha:a",
+                "register": "IX",
+                "local": "13"
+              }
+            ],
+            "links": [
+              {
+                "from": [
+                  "35a",
+                  "sha:a",
+                  "IX",
+                  "13"
+                ],
+                "to": [
+                  "35g",
+                  "sha:g",
+                  "IX",
+                  "13"
+                ],
+                "relation": "candidate",
+                "reviewed": false,
+                "evidence": "à comparer"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "I03",
+      "name": "Fusion et scission",
+      "requirements": [
+        "E1",
+        "E6",
+        "E7",
+        "E8",
+        "E11"
+      ],
+      "decision_candidates": [
+        "P01-A01"
+      ],
+      "classification": "HARD_CANDIDATE",
+      "status": "R_A_NON_RATIFIE",
+      "predicate": "Pour transfert sans extinction d'obligation, multiensemble des engagements identique; filiation complète.",
+      "adapter_evidence_required": "UID, événements et engagements avant/après.",
+      "scope": "Normalised synthetic trace; adapter and complete runtime unverified",
+      "fixtures": [
+        {
+          "id": "I03-01",
+          "expected": "PASS",
+          "description": "Fusion préserve dettes",
+          "input": {
+            "pre": [
+              {
+                "uid": "a",
+                "obligations": [
+                  "d1"
+                ]
+              },
+              {
+                "uid": "b",
+                "obligations": [
+                  "d2"
+                ]
+              }
+            ],
+            "post": [
+              {
+                "uid": "c",
+                "obligations": [
+                  "d1",
+                  "d2"
+                ]
+              }
+            ],
+            "links": [
+              {
+                "old": "a",
+                "new": "c",
+                "event": "merge"
+              },
+              {
+                "old": "b",
+                "new": "c",
+                "event": "merge"
+              }
+            ]
+          }
+        },
+        {
+          "id": "I03-02",
+          "expected": "FAIL",
+          "description": "Dette perdue",
+          "input": {
+            "pre": [
+              {
+                "uid": "a",
+                "obligations": [
+                  "d1"
+                ]
+              },
+              {
+                "uid": "b",
+                "obligations": [
+                  "d2"
+                ]
+              }
+            ],
+            "post": [
+              {
+                "uid": "c",
+                "obligations": [
+                  "d1"
+                ]
+              }
+            ],
+            "links": [
+              {
+                "old": "a",
+                "new": "c",
+                "event": "merge"
+              },
+              {
+                "old": "b",
+                "new": "c",
+                "event": "merge"
+              }
+            ]
+          }
+        },
+        {
+          "id": "I03-03",
+          "expected": "FAIL",
+          "description": "Dette dupliquée",
+          "input": {
+            "pre": [
+              {
+                "uid": "a",
+                "obligations": [
+                  "d1"
+                ]
+              },
+              {
+                "uid": "b",
+                "obligations": [
+                  "d2"
+                ]
+              }
+            ],
+            "post": [
+              {
+                "uid": "c",
+                "obligations": [
+                  "d1",
+                  "d2",
+                  "d1"
+                ]
+              }
+            ],
+            "links": [
+              {
+                "old": "a",
+                "new": "c",
+                "event": "merge"
+              },
+              {
+                "old": "b",
+                "new": "c",
+                "event": "merge"
+              }
+            ]
+          }
+        },
+        {
+          "id": "I03-04",
+          "expected": "FAIL",
+          "description": "Filiation perdue",
+          "input": {
+            "pre": [
+              {
+                "uid": "a",
+                "obligations": [
+                  "d1"
+                ]
+              },
+              {
+                "uid": "b",
+                "obligations": [
+                  "d2"
+                ]
+              }
+            ],
+            "post": [
+              {
+                "uid": "c",
+                "obligations": [
+                  "d1",
+                  "d2"
+                ]
+              }
+            ],
+            "links": [
+              {
+                "old": "a",
+                "new": "c",
+                "event": "merge"
+              }
+            ]
+          }
+        },
+        {
+          "id": "I03-05",
+          "expected": "PASS",
+          "description": "Scission explicite",
+          "input": {
+            "pre": [
+              {
+                "uid": "a",
+                "obligations": [
+                  "d1",
+                  "d2"
+                ]
+              }
+            ],
+            "post": [
+              {
+                "uid": "b",
+                "obligations": [
+                  "d1"
+                ]
+              },
+              {
+                "uid": "c",
+                "obligations": [
+                  "d2"
+                ]
+              }
+            ],
+            "links": [
+              {
+                "old": "a",
+                "new": "b",
+                "event": "split"
+              },
+              {
+                "old": "a",
+                "new": "c",
+                "event": "split"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "I04",
+      "name": "Vue non propriétaire",
+      "requirements": [
+        "E1",
+        "E6",
+        "E10"
+      ],
+      "decision_candidates": [
+        "P01-A02",
+        "P01-A08"
+      ],
+      "classification": "HARD_CANDIDATE",
+      "status": "R_A_NON_RATIFIE",
+      "predicate": "∀vue: ¬owns, dépendances existantes; aucune écriture directe de vue.",
+      "adapter_evidence_required": "Graphe de dérivation et écritures canoniques.",
+      "scope": "Normalised synthetic trace; adapter and complete runtime unverified",
+      "fixtures": [
+        {
+          "id": "I04-01",
+          "expected": "PASS",
+          "description": "Publication distincte de l'indice",
+          "input": {
+            "items": [
+              {
+                "key": "stock",
+                "kind": "state",
+                "owns": true,
+                "deps": []
+              },
+              {
+                "key": "total",
+                "kind": "view",
+                "owns": false,
+                "deps": [
+                  "stock"
+                ]
+              },
+              {
+                "key": "bulletin",
+                "kind": "document",
+                "owns": true,
+                "deps": [
+                  "total"
+                ]
+              }
+            ],
+            "writes": [
+              "bulletin"
+            ]
+          }
+        },
+        {
+          "id": "I04-02",
+          "expected": "FAIL",
+          "description": "Deuxième état",
+          "input": {
+            "items": [
+              {
+                "key": "stock",
+                "kind": "state",
+                "owns": true,
+                "deps": []
+              },
+              {
+                "key": "total",
+                "kind": "view",
+                "owns": true,
+                "deps": [
+                  "stock"
+                ]
+              },
+              {
+                "key": "bulletin",
+                "kind": "document",
+                "owns": true,
+                "deps": [
+                  "total"
+                ]
+              }
+            ],
+            "writes": [
+              "bulletin"
+            ]
+          }
+        },
+        {
+          "id": "I04-03",
+          "expected": "FAIL",
+          "description": "Écriture d'une vue",
+          "input": {
+            "items": [
+              {
+                "key": "stock",
+                "kind": "state",
+                "owns": true,
+                "deps": []
+              },
+              {
+                "key": "total",
+                "kind": "view",
+                "owns": false,
+                "deps": [
+                  "stock"
+                ]
+              },
+              {
+                "key": "bulletin",
+                "kind": "document",
+                "owns": true,
+                "deps": [
+                  "total"
+                ]
+              }
+            ],
+            "writes": [
+              "bulletin",
+              "total"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "I05",
+      "name": "Autorité exclusive temporelle",
+      "requirements": [
+        "E1",
+        "E6",
+        "E8",
+        "E10"
+      ],
+      "decision_candidates": [
+        "P01-A02",
+        "P01-A03",
+        "P01-A08"
+      ],
+      "classification": "HARD_CANDIDATE",
+      "status": "R_A_NON_RATIFIE",
+      "predicate": "Pour chaque clé et t, au plus une autorité, exactement une si commit; écrivain égal à cette autorité.",
+      "adapter_evidence_required": "Intervalles demi-ouverts et reçus commit.",
+      "scope": "Normalised synthetic trace; adapter and complete runtime unverified",
+      "fixtures": [
+        {
+          "id": "I05-01",
+          "expected": "PASS",
+          "description": "Transfert t5 sans chevauchement",
+          "input": {
+            "authorities": [
+              {
+                "key": [
+                  "w",
+                  "u",
+                  "s"
+                ],
+                "owner": "A",
+                "start": 0,
+                "end": 5
+              },
+              {
+                "key": [
+                  "w",
+                  "u",
+                  "s"
+                ],
+                "owner": "B",
+                "start": 5,
+                "end": null
+              }
+            ],
+            "writes": [
+              {
+                "key": [
+                  "w",
+                  "u",
+                  "s"
+                ],
+                "owner": "A",
+                "t": 4
+              },
+              {
+                "key": [
+                  "w",
+                  "u",
+                  "s"
+                ],
+                "owner": "B",
+                "t": 5
+              }
+            ]
+          }
+        },
+        {
+          "id": "I05-02",
+          "expected": "FAIL",
+          "description": "Chevauchement",
+          "input": {
+            "authorities": [
+              {
+                "key": [
+                  "w",
+                  "u",
+                  "s"
+                ],
+                "owner": "A",
+                "start": 0,
+                "end": 5
+              },
+              {
+                "key": [
+                  "w",
+                  "u",
+                  "s"
+                ],
+                "owner": "B",
+                "start": 4,
+                "end": null
+              }
+            ],
+            "writes": [
+              {
+                "key": [
+                  "w",
+                  "u",
+                  "s"
+                ],
+                "owner": "A",
+                "t": 4
+              },
+              {
+                "key": [
+                  "w",
+                  "u",
+                  "s"
+                ],
+                "owner": "B",
+                "t": 5
+              }
+            ]
+          }
+        },
+        {
+          "id": "I05-03",
+          "expected": "FAIL",
+          "description": "Écriture ancien owner",
+          "input": {
+            "authorities": [
+              {
+                "key": [
+                  "w",
+                  "u",
+                  "s"
+                ],
+                "owner": "A",
+                "start": 0,
+                "end": 5
+              },
+              {
+                "key": [
+                  "w",
+                  "u",
+                  "s"
+                ],
+                "owner": "B",
+                "start": 5,
+                "end": null
+              }
+            ],
+            "writes": [
+              {
+                "key": [
+                  "w",
+                  "u",
+                  "s"
+                ],
+                "owner": "A",
+                "t": 4
+              },
+              {
+                "key": [
+                  "w",
+                  "u",
+                  "s"
+                ],
+                "owner": "A",
+                "t": 5
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "I06",
+      "name": "Appartenances multiples",
+      "requirements": [
+        "E1",
+        "E3",
+        "E6"
+      ],
+      "decision_candidates": [
+        "P01-A02",
+        "P01-A03"
+      ],
+      "classification": "HARD_CANDIDATE",
+      "status": "R_A_NON_RATIFIE",
+      "predicate": "Intervalles non exclusifs coexistent; cardinalité par slot déclaré.",
+      "adapter_evidence_required": "Relations datées et contraintes de cardinalité.",
+      "scope": "Normalised synthetic trace; adapter and complete runtime unverified",
+      "fixtures": [
+        {
+          "id": "I06-01",
+          "expected": "PASS",
+          "description": "Famille + travail + localisation",
+          "input": {
+            "links": [
+              {
+                "subject": "p",
+                "target": "foyer",
+                "slot": "family",
+                "exclusive": false,
+                "start": 0,
+                "end": null
+              },
+              {
+                "subject": "p",
+                "target": "travail",
+                "slot": "work",
+                "exclusive": false,
+                "start": 0,
+                "end": null
+              },
+              {
+                "subject": "p",
+                "target": "home",
+                "slot": "physical",
+                "exclusive": true,
+                "start": 0,
+                "end": 5
+              },
+              {
+                "subject": "p",
+                "target": "transit",
+                "slot": "physical",
+                "exclusive": true,
+                "start": 5,
+                "end": null
+              }
+            ]
+          }
+        },
+        {
+          "id": "I06-02",
+          "expected": "FAIL",
+          "description": "Deux positions exclusives",
+          "input": {
+            "links": [
+              {
+                "subject": "p",
+                "target": "foyer",
+                "slot": "family",
+                "exclusive": false,
+                "start": 0,
+                "end": null
+              },
+              {
+                "subject": "p",
+                "target": "travail",
+                "slot": "work",
+                "exclusive": false,
+                "start": 0,
+                "end": null
+              },
+              {
+                "subject": "p",
+                "target": "home",
+                "slot": "physical",
+                "exclusive": true,
+                "start": 0,
+                "end": 5
+              },
+              {
+                "subject": "p",
+                "target": "transit",
+                "slot": "physical",
+                "exclusive": true,
+                "start": 4,
+                "end": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "I07",
+      "name": "Promotion/démotion et ancrages",
+      "requirements": [
+        "E1",
+        "E6",
+        "E7",
+        "E8"
+      ],
+      "decision_candidates": [
+        "P01-A03",
+        "P01-A13"
+      ],
+      "classification": "HARD_CANDIDATE",
+      "status": "R_A_NON_RATIFIE",
+      "predicate": "Total=ancrés+résidu; disjonction; identités ancrées, engagements et échéances inchangés.",
+      "adapter_evidence_required": "Bilan et certificat d'exclusion résiduelle; le fixture ne prouve pas l'exclusion exhaustive.",
+      "scope": "Normalised synthetic trace; adapter and complete runtime unverified",
+      "fixtures": [
+        {
+          "id": "I07-01",
+          "expected": "PASS",
+          "description": "Promouvoir B retire 1 du résidu",
+          "input": {
+            "before": {
+              "total": "3",
+              "anchors": [
+                "A"
+              ],
+              "residual": "2",
+              "residual_witness": [
+                "B"
+              ],
+              "commitments": [
+                "loan"
+              ],
+              "pending": [
+                "due"
+              ]
+            },
+            "after": {
+              "total": "3",
+              "anchors": [
+                "A",
+                "B"
+              ],
+              "residual": "1",
+              "residual_witness": [],
+              "commitments": [
+                "loan"
+              ],
+              "pending": [
+                "due"
+              ]
+            }
+          }
+        },
+        {
+          "id": "I07-02",
+          "expected": "FAIL",
+          "description": "Double compte B",
+          "input": {
+            "before": {
+              "total": "3",
+              "anchors": [
+                "A"
+              ],
+              "residual": "2",
+              "residual_witness": [
+                "B"
+              ],
+              "commitments": [
+                "loan"
+              ],
+              "pending": [
+                "due"
+              ]
+            },
+            "after": {
+              "total": "3",
+              "anchors": [
+                "A",
+                "B"
+              ],
+              "residual": "2",
+              "residual_witness": [
+                "B"
+              ],
+              "commitments": [
+                "loan"
+              ],
+              "pending": [
+                "due"
+              ]
+            }
+          }
+        },
+        {
+          "id": "I07-03",
+          "expected": "FAIL",
+          "description": "Échéance perdue",
+          "input": {
+            "before": {
+              "total": "3",
+              "anchors": [
+                "A"
+              ],
+              "residual": "2",
+              "residual_witness": [
+                "B"
+              ],
+              "commitments": [
+                "loan"
+              ],
+              "pending": [
+                "due"
+              ]
+            },
+            "after": {
+              "total": "3",
+              "anchors": [
+                "A",
+                "B"
+              ],
+              "residual": "1",
+              "residual_witness": [],
+              "commitments": [
+                "loan"
+              ],
+              "pending": []
+            }
+          }
+        },
+        {
+          "id": "I07-04",
+          "expected": "FAIL",
+          "description": "Ancrage perdu",
+          "input": {
+            "before": {
+              "total": "3",
+              "anchors": [
+                "A"
+              ],
+              "residual": "2",
+              "residual_witness": [
+                "B"
+              ],
+              "commitments": [
+                "loan"
+              ],
+              "pending": [
+                "due"
+              ]
+            },
+            "after": {
+              "total": "3",
+              "anchors": [
+                "B"
+              ],
+              "residual": "2",
+              "residual_witness": [],
+              "commitments": [
+                "loan"
+              ],
+              "pending": [
+                "due"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "I08",
+      "name": "Engagement immutable, temporalité",
+      "requirements": [
+        "E1",
+        "E6",
+        "E7",
+        "E10",
+        "E11"
+      ],
+      "decision_candidates": [
+        "P01-A04",
+        "P01-A05",
+        "P01-A12",
+        "P01-A13"
+      ],
+      "classification": "HARD_CANDIDATE",
+      "status": "R_A_NON_RATIFIE",
+      "predicate": "Journal antérieur inclus à contenu égal; faits exclusifs contradictoires sur même intervalle interdits.",
+      "adapter_evidence_required": "Faits vrais engagés (croyances séparées).",
+      "scope": "Normalised synthetic trace; adapter and complete runtime unverified",
+      "fixtures": [
+        {
+          "id": "I08-01",
+          "expected": "PASS",
+          "description": "Vivant avant 4, mort après",
+          "input": {
+            "before": [
+              {
+                "id": "f1",
+                "subject": "A",
+                "pred": "alive",
+                "value": true,
+                "start": 0,
+                "end": 4,
+                "committed_at": 0,
+                "exclusive": true
+              }
+            ],
+            "after": [
+              {
+                "id": "f1",
+                "subject": "A",
+                "pred": "alive",
+                "value": true,
+                "start": 0,
+                "end": 4,
+                "committed_at": 0,
+                "exclusive": true
+              },
+              {
+                "id": "f2",
+                "subject": "A",
+                "pred": "alive",
+                "value": false,
+                "start": 4,
+                "end": null,
+                "committed_at": 4,
+                "exclusive": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "I08-02",
+          "expected": "FAIL",
+          "description": "Réécriture de fait",
+          "input": {
+            "before": [
+              {
+                "id": "f1",
+                "subject": "A",
+                "pred": "alive",
+                "value": true,
+                "start": 0,
+                "end": 4,
+                "committed_at": 0,
+                "exclusive": true
+              }
+            ],
+            "after": [
+              {
+                "id": "f1",
+                "subject": "A",
+                "pred": "alive",
+                "value": false,
+                "start": 0,
+                "end": 4,
+                "committed_at": 0,
+                "exclusive": true
+              },
+              {
+                "id": "f2",
+                "subject": "A",
+                "pred": "alive",
+                "value": false,
+                "start": 4,
+                "end": null,
+                "committed_at": 4,
+                "exclusive": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "I08-03",
+          "expected": "FAIL",
+          "description": "Intervalles incompatibles",
+          "input": {
+            "before": [
+              {
+                "id": "f1",
+                "subject": "A",
+                "pred": "alive",
+                "value": true,
+                "start": 0,
+                "end": 4,
+                "committed_at": 0,
+                "exclusive": true
+              }
+            ],
+            "after": [
+              {
+                "id": "f1",
+                "subject": "A",
+                "pred": "alive",
+                "value": true,
+                "start": 0,
+                "end": 4,
+                "committed_at": 0,
+                "exclusive": true
+              },
+              {
+                "id": "f2",
+                "subject": "A",
+                "pred": "alive",
+                "value": false,
+                "start": 3,
+                "end": null,
+                "committed_at": 4,
+                "exclusive": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "I08-04",
+          "expected": "FAIL",
+          "description": "Fait supprimé",
+          "input": {
+            "before": [
+              {
+                "id": "f1",
+                "subject": "A",
+                "pred": "alive",
+                "value": true,
+                "start": 0,
+                "end": 4,
+                "committed_at": 0,
+                "exclusive": true
+              }
+            ],
+            "after": [
+              {
+                "id": "f2",
+                "subject": "A",
+                "pred": "alive",
+                "value": false,
+                "start": 4,
+                "end": null,
+                "committed_at": 4,
+                "exclusive": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "I09",
+      "name": "Croyance et accès",
+      "requirements": [
+        "E3",
+        "E7",
+        "E10"
+      ],
+      "decision_candidates": [
+        "P01-A04",
+        "P01-A05",
+        "P01-A11"
+      ],
+      "classification": "HARD_CANDIDATE",
+      "status": "R_A_NON_RATIFIE",
+      "predicate": "Mise à jour de croyance ne réécrit pas vérité; observation acteur exige audience et réception à temps.",
+      "adapter_evidence_required": "Journaux réception, audience, monde avant/après.",
+      "scope": "Normalised synthetic trace; adapter and complete runtime unverified",
+      "fixtures": [
+        {
+          "id": "I09-01",
+          "expected": "PASS",
+          "description": "Rumeur fausse reçue",
+          "input": {
+            "truth_before": {
+              "alive": true
+            },
+            "truth_after": {
+              "alive": true
+            },
+            "events": [
+              {
+                "id": "rumor",
+                "audience": [
+                  "A"
+                ],
+                "delivery": 4
+              }
+            ],
+            "observations": [
+              {
+                "viewer": "A",
+                "role": "actor",
+                "event": "rumor",
+                "received": 4,
+                "t": 4
+              }
+            ]
+          }
+        },
+        {
+          "id": "I09-02",
+          "expected": "FAIL",
+          "description": "Rumeur tue B",
+          "input": {
+            "truth_before": {
+              "alive": true
+            },
+            "truth_after": {
+              "alive": false
+            },
+            "events": [
+              {
+                "id": "rumor",
+                "audience": [
+                  "A"
+                ],
+                "delivery": 4
+              }
+            ],
+            "observations": [
+              {
+                "viewer": "A",
+                "role": "actor",
+                "event": "rumor",
+                "received": 4,
+                "t": 4
+              }
+            ]
+          }
+        },
+        {
+          "id": "I09-03",
+          "expected": "FAIL",
+          "description": "Fuite vers C",
+          "input": {
+            "truth_before": {
+              "alive": true
+            },
+            "truth_after": {
+              "alive": true
+            },
+            "events": [
+              {
+                "id": "rumor",
+                "audience": [
+                  "A"
+                ],
+                "delivery": 4
+              }
+            ],
+            "observations": [
+              {
+                "viewer": "C",
+                "role": "actor",
+                "event": "rumor",
+                "received": 4,
+                "t": 4
+              }
+            ]
+          }
+        },
+        {
+          "id": "I09-04",
+          "expected": "FAIL",
+          "description": "Information avant délai",
+          "input": {
+            "truth_before": {
+              "alive": true
+            },
+            "truth_after": {
+              "alive": true
+            },
+            "events": [
+              {
+                "id": "rumor",
+                "audience": [
+                  "A"
+                ],
+                "delivery": 4
+              }
+            ],
+            "observations": [
+              {
+                "viewer": "A",
+                "role": "actor",
+                "event": "rumor",
+                "received": 3,
+                "t": 3
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "I10",
+      "name": "Latent sous contraintes",
+      "requirements": [
+        "E1",
+        "E6",
+        "E7",
+        "E8"
+      ],
+      "decision_candidates": [
+        "P01-A04",
+        "P01-A05",
+        "P01-A13"
+      ],
+      "classification": "HARD_CANDIDATE",
+      "status": "R_A_NON_RATIFIE",
+      "predicate": "Réalisation compatible avec domaine, contraintes jointes et engagements.",
+      "adapter_evidence_required": "Contraintes et réalisation exportées; oracle fini du fixture.",
+      "scope": "Normalised synthetic trace; adapter and complete runtime unverified",
+      "fixtures": [
+        {
+          "id": "I10-01",
+          "expected": "PASS",
+          "description": "Un malade, A engagé",
+          "input": {
+            "allowed": [
+              "sick",
+              "well"
+            ],
+            "known": [
+              {
+                "uid": "A",
+                "value": "sick"
+              }
+            ],
+            "count_value": "sick",
+            "count": 1,
+            "realization": [
+              {
+                "uid": "A",
+                "value": "sick"
+              },
+              {
+                "uid": "B",
+                "value": "well"
+              }
+            ],
+            "before_facts": [
+              "A sick t0"
+            ],
+            "after_facts": [
+              "A sick t0"
+            ]
+          }
+        },
+        {
+          "id": "I10-02",
+          "expected": "FAIL",
+          "description": "Inversion de A/B",
+          "input": {
+            "allowed": [
+              "sick",
+              "well"
+            ],
+            "known": [
+              {
+                "uid": "A",
+                "value": "sick"
+              }
+            ],
+            "count_value": "sick",
+            "count": 1,
+            "realization": [
+              {
+                "uid": "A",
+                "value": "well"
+              },
+              {
+                "uid": "B",
+                "value": "sick"
+              }
+            ],
+            "before_facts": [
+              "A sick t0"
+            ],
+            "after_facts": [
+              "A sick t0"
+            ]
+          }
+        },
+        {
+          "id": "I10-03",
+          "expected": "FAIL",
+          "description": "Deux malades",
+          "input": {
+            "allowed": [
+              "sick",
+              "well"
+            ],
+            "known": [
+              {
+                "uid": "A",
+                "value": "sick"
+              }
+            ],
+            "count_value": "sick",
+            "count": 1,
+            "realization": [
+              {
+                "uid": "A",
+                "value": "sick"
+              },
+              {
+                "uid": "B",
+                "value": "sick"
+              }
+            ],
+            "before_facts": [
+              "A sick t0"
+            ],
+            "after_facts": [
+              "A sick t0"
+            ]
+          }
+        },
+        {
+          "id": "I10-04",
+          "expected": "FAIL",
+          "description": "Fait réécrit",
+          "input": {
+            "allowed": [
+              "sick",
+              "well"
+            ],
+            "known": [
+              {
+                "uid": "A",
+                "value": "sick"
+              }
+            ],
+            "count_value": "sick",
+            "count": 1,
+            "realization": [
+              {
+                "uid": "A",
+                "value": "sick"
+              },
+              {
+                "uid": "B",
+                "value": "well"
+              }
+            ],
+            "before_facts": [
+              "A sick t0"
+            ],
+            "after_facts": [
+              "A well t0"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "I11",
+      "name": "Prévision distincte",
+      "requirements": [
+        "E5",
+        "E7",
+        "E12"
+      ],
+      "decision_candidates": [
+        "P01-A04",
+        "P01-A13"
+      ],
+      "classification": "HARD_CANDIDATE",
+      "status": "R_A_NON_RATIFIE",
+      "predicate": "Prévision ne suffit pas à engager; événement mécaniste avec préconditions validées.",
+      "adapter_evidence_required": "Références prévisions et événements.",
+      "scope": "Normalised synthetic trace; adapter and complete runtime unverified",
+      "fixtures": [
+        {
+          "id": "I11-01",
+          "expected": "PASS",
+          "description": "Événement distinct de prévision",
+          "input": {
+            "forecasts": [
+              {
+                "id": "p",
+                "model": "m@1",
+                "conditions": [
+                  "funded"
+                ],
+                "expires": 100
+              }
+            ],
+            "new_facts": [
+              {
+                "source_kind": "event",
+                "mechanism": "discovery@1",
+                "conditions_met": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "I11-02",
+          "expected": "FAIL",
+          "description": "Prévision promue directement en fait",
+          "input": {
+            "forecasts": [
+              {
+                "id": "p",
+                "model": "m@1",
+                "conditions": [
+                  "funded"
+                ],
+                "expires": 100
+              }
+            ],
+            "new_facts": [
+              {
+                "source_kind": "forecast",
+                "mechanism": "discovery@1",
+                "conditions_met": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "I11-03",
+          "expected": "FAIL",
+          "description": "Préconditions invalides",
+          "input": {
+            "forecasts": [
+              {
+                "id": "p",
+                "model": "m@1",
+                "conditions": [
+                  "funded"
+                ],
+                "expires": 100
+              }
+            ],
+            "new_facts": [
+              {
+                "source_kind": "event",
+                "mechanism": "discovery@1",
+                "conditions_met": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "I12",
+      "name": "Provenance et initialisation",
+      "requirements": [
+        "E4",
+        "E5",
+        "E7",
+        "E10",
+        "E12"
+      ],
+      "decision_candidates": [
+        "P01-A04",
+        "P01-A05",
+        "P01-A10"
+      ],
+      "classification": "HARD_CANDIDATE",
+      "status": "R_A_NON_RATIFIE",
+      "predicate": "Statut/source/méthode/domaine; futur non observé; missing ≠ zéro.",
+      "adapter_evidence_required": "Manifeste, dates et preuves de source.",
+      "scope": "Normalised synthetic trace; adapter and complete runtime unverified",
+      "fixtures": [
+        {
+          "id": "I12-01",
+          "expected": "PASS",
+          "description": "2030 extrapolé",
+          "input": {
+            "as_of": 2026,
+            "values": [
+              {
+                "status": "observed",
+                "value": 20,
+                "source": "census",
+                "method": "observation",
+                "domain": "2025",
+                "valid_year": 2025,
+                "evidence_year": 2026
+              },
+              {
+                "status": "extrapolated",
+                "value": 23,
+                "source": "model",
+                "method": "projection",
+                "domain": "2030",
+                "valid_year": 2030,
+                "evidence_year": 2026
+              },
+              {
+                "status": "missing",
+                "value": null,
+                "source": "log",
+                "method": "unavailable",
+                "domain": "2030",
+                "valid_year": 2030,
+                "evidence_year": 2026
+              }
+            ]
+          }
+        },
+        {
+          "id": "I12-02",
+          "expected": "FAIL",
+          "description": "Futur dit observé",
+          "input": {
+            "as_of": 2026,
+            "values": [
+              {
+                "status": "observed",
+                "value": 20,
+                "source": "census",
+                "method": "observation",
+                "domain": "2025",
+                "valid_year": 2025,
+                "evidence_year": 2026
+              },
+              {
+                "status": "observed",
+                "value": 23,
+                "source": "model",
+                "method": "projection",
+                "domain": "2030",
+                "valid_year": 2030,
+                "evidence_year": 2026
+              },
+              {
+                "status": "missing",
+                "value": null,
+                "source": "log",
+                "method": "unavailable",
+                "domain": "2030",
+                "valid_year": 2030,
+                "evidence_year": 2026
+              }
+            ]
+          }
+        },
+        {
+          "id": "I12-03",
+          "expected": "FAIL",
+          "description": "Source manquante",
+          "input": {
+            "as_of": 2026,
+            "values": [
+              {
+                "status": "observed",
+                "value": 20,
+                "source": "",
+                "method": "observation",
+                "domain": "2025",
+                "valid_year": 2025,
+                "evidence_year": 2026
+              },
+              {
+                "status": "extrapolated",
+                "value": 23,
+                "source": "model",
+                "method": "projection",
+                "domain": "2030",
+                "valid_year": 2030,
+                "evidence_year": 2026
+              },
+              {
+                "status": "missing",
+                "value": null,
+                "source": "log",
+                "method": "unavailable",
+                "domain": "2030",
+                "valid_year": 2030,
+                "evidence_year": 2026
+              }
+            ]
+          }
+        },
+        {
+          "id": "I12-04",
+          "expected": "FAIL",
+          "description": "Inconnu forcé à zéro",
+          "input": {
+            "as_of": 2026,
+            "values": [
+              {
+                "status": "observed",
+                "value": 20,
+                "source": "census",
+                "method": "observation",
+                "domain": "2025",
+                "valid_year": 2025,
+                "evidence_year": 2026
+              },
+              {
+                "status": "extrapolated",
+                "value": 23,
+                "source": "model",
+                "method": "projection",
+                "domain": "2030",
+                "valid_year": 2030,
+                "evidence_year": 2026
+              },
+              {
+                "status": "missing",
+                "value": 0,
+                "source": "log",
+                "method": "unavailable",
+                "domain": "2030",
+                "valid_year": 2030,
+                "evidence_year": 2026
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "I13",
+      "name": "Bilans exacts, unités et arrondis",
+      "requirements": [
+        "E1",
+        "E6",
+        "E8",
+        "E10",
+        "E11"
+      ],
+      "decision_candidates": [
+        "P01-A06",
+        "P01-A12",
+        "P01-A13"
+      ],
+      "classification": "HARD_CANDIDATE",
+      "status": "R_A_NON_RATIFIE",
+      "predicate": "ΔS=Σflux signés en même unité; transferts appariés; bords, transformations et arrondis autorisés. Quantum exact BigInt de test.",
+      "adapter_evidence_required": "Comptes, flux, dimensions, unités et événements; validation de lois de transformation distincte.",
+      "scope": "Normalised synthetic trace; adapter and complete runtime unverified",
+      "fixtures": [
+        {
+          "id": "I13-01",
+          "expected": "PASS",
+          "description": "Matière en transit, chaleur sortie",
+          "input": {
+            "accounts": [
+              {
+                "key": "A",
+                "dim": "mass",
+                "unit": "g",
+                "before": "10",
+                "after": "7"
+              },
+              {
+                "key": "transit",
+                "dim": "mass",
+                "unit": "g",
+                "before": "0",
+                "after": "3"
+              },
+              {
+                "key": "energy",
+                "dim": "energy",
+                "unit": "J",
+                "before": "20",
+                "after": "19"
+              }
+            ],
+            "flows": [
+              {
+                "account": "A",
+                "dim": "mass",
+                "unit": "g",
+                "delta": "-3",
+                "type": "internal",
+                "event": "dispatch",
+                "transfer": "t1"
+              },
+              {
+                "account": "transit",
+                "dim": "mass",
+                "unit": "g",
+                "delta": "3",
+                "type": "internal",
+                "event": "dispatch",
+                "transfer": "t1"
+              },
+              {
+                "account": "energy",
+                "dim": "energy",
+                "unit": "J",
+                "delta": "-1",
+                "type": "boundary_out",
+                "event": "heat",
+                "transfer": null
+              }
+            ],
+            "authorized_events": [
+              "heat"
+            ]
+          }
+        },
+        {
+          "id": "I13-02",
+          "expected": "FAIL",
+          "description": "Grammes créés",
+          "input": {
+            "accounts": [
+              {
+                "key": "A",
+                "dim": "mass",
+                "unit": "g",
+                "before": "10",
+                "after": "7"
+              },
+              {
+                "key": "transit",
+                "dim": "mass",
+                "unit": "g",
+                "before": "0",
+                "after": "4"
+              },
+              {
+                "key": "energy",
+                "dim": "energy",
+                "unit": "J",
+                "before": "20",
+                "after": "19"
+              }
+            ],
+            "flows": [
+              {
+                "account": "A",
+                "dim": "mass",
+                "unit": "g",
+                "delta": "-3",
+                "type": "internal",
+                "event": "dispatch",
+                "transfer": "t1"
+              },
+              {
+                "account": "transit",
+                "dim": "mass",
+                "unit": "g",
+                "delta": "3",
+                "type": "internal",
+                "event": "dispatch",
+                "transfer": "t1"
+              },
+              {
+                "account": "energy",
+                "dim": "energy",
+                "unit": "J",
+                "delta": "-1",
+                "type": "boundary_out",
+                "event": "heat",
+                "transfer": null
+              }
+            ],
+            "authorized_events": [
+              "heat"
+            ]
+          }
+        },
+        {
+          "id": "I13-03",
+          "expected": "FAIL",
+          "description": "Masse vs joules",
+          "input": {
+            "accounts": [
+              {
+                "key": "A",
+                "dim": "mass",
+                "unit": "g",
+                "before": "10",
+                "after": "7"
+              },
+              {
+                "key": "transit",
+                "dim": "mass",
+                "unit": "g",
+                "before": "0",
+                "after": "3"
+              },
+              {
+                "key": "energy",
+                "dim": "energy",
+                "unit": "J",
+                "before": "20",
+                "after": "19"
+              }
+            ],
+            "flows": [
+              {
+                "account": "A",
+                "dim": "mass",
+                "unit": "g",
+                "delta": "-3",
+                "type": "internal",
+                "event": "dispatch",
+                "transfer": "t1"
+              },
+              {
+                "account": "transit",
+                "dim": "mass",
+                "unit": "J",
+                "delta": "3",
+                "type": "internal",
+                "event": "dispatch",
+                "transfer": "t1"
+              },
+              {
+                "account": "energy",
+                "dim": "energy",
+                "unit": "J",
+                "delta": "-1",
+                "type": "boundary_out",
+                "event": "heat",
+                "transfer": null
+              }
+            ],
+            "authorized_events": [
+              "heat"
+            ]
+          }
+        },
+        {
+          "id": "I13-04",
+          "expected": "FAIL",
+          "description": "Transfert unilatéral",
+          "input": {
+            "accounts": [
+              {
+                "key": "A",
+                "dim": "mass",
+                "unit": "g",
+                "before": "10",
+                "after": "7"
+              },
+              {
+                "key": "transit",
+                "dim": "mass",
+                "unit": "g",
+                "before": "0",
+                "after": "0"
+              },
+              {
+                "key": "energy",
+                "dim": "energy",
+                "unit": "J",
+                "before": "20",
+                "after": "19"
+              }
+            ],
+            "flows": [
+              {
+                "account": "A",
+                "dim": "mass",
+                "unit": "g",
+                "delta": "-3",
+                "type": "internal",
+                "event": "dispatch",
+                "transfer": "t1"
+              },
+              {
+                "account": "energy",
+                "dim": "energy",
+                "unit": "J",
+                "delta": "-1",
+                "type": "boundary_out",
+                "event": "heat",
+                "transfer": null
+              }
+            ],
+            "authorized_events": [
+              "heat"
+            ]
+          }
+        },
+        {
+          "id": "I13-05",
+          "expected": "FAIL",
+          "description": "Sortie non autorisée",
+          "input": {
+            "accounts": [
+              {
+                "key": "A",
+                "dim": "mass",
+                "unit": "g",
+                "before": "10",
+                "after": "7"
+              },
+              {
+                "key": "transit",
+                "dim": "mass",
+                "unit": "g",
+                "before": "0",
+                "after": "3"
+              },
+              {
+                "key": "energy",
+                "dim": "energy",
+                "unit": "J",
+                "before": "20",
+                "after": "19"
+              }
+            ],
+            "flows": [
+              {
+                "account": "A",
+                "dim": "mass",
+                "unit": "g",
+                "delta": "-3",
+                "type": "internal",
+                "event": "dispatch",
+                "transfer": "t1"
+              },
+              {
+                "account": "transit",
+                "dim": "mass",
+                "unit": "g",
+                "delta": "3",
+                "type": "internal",
+                "event": "dispatch",
+                "transfer": "t1"
+              },
+              {
+                "account": "energy",
+                "dim": "energy",
+                "unit": "J",
+                "delta": "-1",
+                "type": "boundary_out",
+                "event": "heat",
+                "transfer": null
+              }
+            ],
+            "authorized_events": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "I14",
+      "name": "Population",
+      "requirements": [
+        "E1",
+        "E6",
+        "E8"
+      ],
+      "decision_candidates": [
+        "P01-A02",
+        "P01-A03",
+        "P01-A06",
+        "P01-A13"
+      ],
+      "classification": "HARD_CANDIDATE",
+      "status": "R_A_NON_RATIFIE",
+      "predicate": "N1−N0=B−D+entrées−sorties; ni événement ni détail comptés deux fois.",
+      "adapter_evidence_required": "Comptes et événements, certificat de disjonction.",
+      "scope": "Normalised synthetic trace; adapter and complete runtime unverified",
+      "fixtures": [
+        {
+          "id": "I14-01",
+          "expected": "PASS",
+          "description": "Naissance unique",
+          "input": {
+            "before": [
+              {
+                "key": "detail",
+                "count": "1"
+              },
+              {
+                "key": "residual",
+                "count": "2"
+              }
+            ],
+            "after": [
+              {
+                "key": "detail",
+                "count": "1"
+              },
+              {
+                "key": "residual",
+                "count": "3"
+              }
+            ],
+            "events": [
+              {
+                "id": "birth1",
+                "kind": "birth",
+                "n": "1"
+              }
+            ],
+            "detailed": [
+              "A"
+            ],
+            "residual_witness": [
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "I14-02",
+          "expected": "FAIL",
+          "description": "Naissance double",
+          "input": {
+            "before": [
+              {
+                "key": "detail",
+                "count": "1"
+              },
+              {
+                "key": "residual",
+                "count": "2"
+              }
+            ],
+            "after": [
+              {
+                "key": "detail",
+                "count": "2"
+              },
+              {
+                "key": "residual",
+                "count": "3"
+              }
+            ],
+            "events": [
+              {
+                "id": "birth1",
+                "kind": "birth",
+                "n": "1"
+              }
+            ],
+            "detailed": [
+              "A"
+            ],
+            "residual_witness": [
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "I14-03",
+          "expected": "FAIL",
+          "description": "Identité double",
+          "input": {
+            "before": [
+              {
+                "key": "detail",
+                "count": "1"
+              },
+              {
+                "key": "residual",
+                "count": "2"
+              }
+            ],
+            "after": [
+              {
+                "key": "detail",
+                "count": "1"
+              },
+              {
+                "key": "residual",
+                "count": "3"
+              }
+            ],
+            "events": [
+              {
+                "id": "birth1",
+                "kind": "birth",
+                "n": "1"
+              }
+            ],
+            "detailed": [
+              "A"
+            ],
+            "residual_witness": [
+              "B",
+              "A"
+            ]
+          }
+        },
+        {
+          "id": "I14-04",
+          "expected": "FAIL",
+          "description": "Événement double",
+          "input": {
+            "before": [
+              {
+                "key": "detail",
+                "count": "1"
+              },
+              {
+                "key": "residual",
+                "count": "2"
+              }
+            ],
+            "after": [
+              {
+                "key": "detail",
+                "count": "1"
+              },
+              {
+                "key": "residual",
+                "count": "3"
+              }
+            ],
+            "events": [
+              {
+                "id": "birth1",
+                "kind": "birth",
+                "n": "1"
+              },
+              {
+                "id": "birth1",
+                "kind": "birth",
+                "n": "1"
+              }
+            ],
+            "detailed": [
+              "A"
+            ],
+            "residual_witness": [
+              "B"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "I15",
+      "name": "Dette et contreparties",
+      "requirements": [
+        "E6",
+        "E7",
+        "E8"
+      ],
+      "decision_candidates": [
+        "P01-A06"
+      ],
+      "classification": "HARD_CANDIDATE",
+      "status": "R_A_NON_RATIFIE",
+      "predicate": "Instrument unique, parties distinctes, nominal égal dans les deux écritures; cause explicite.",
+      "adapter_evidence_required": "Registre des prêts et événements.",
+      "scope": "Normalised synthetic trace; adapter and complete runtime unverified",
+      "fixtures": [
+        {
+          "id": "I15-01",
+          "expected": "PASS",
+          "description": "Prêt bilatéral",
+          "input": {
+            "instruments": [
+              {
+                "id": "loan",
+                "debtor": "A",
+                "creditor": "B",
+                "nominal": "5",
+                "due": 10,
+                "status": "active",
+                "cause": "issue"
+              }
+            ],
+            "postings": [
+              {
+                "instrument": "loan",
+                "party": "A",
+                "side": "liability",
+                "amount": "5"
+              },
+              {
+                "instrument": "loan",
+                "party": "B",
+                "side": "claim",
+                "amount": "5"
+              }
+            ]
+          }
+        },
+        {
+          "id": "I15-02",
+          "expected": "FAIL",
+          "description": "Créance effacée seule",
+          "input": {
+            "instruments": [
+              {
+                "id": "loan",
+                "debtor": "A",
+                "creditor": "B",
+                "nominal": "5",
+                "due": 10,
+                "status": "active",
+                "cause": "issue"
+              }
+            ],
+            "postings": [
+              {
+                "instrument": "loan",
+                "party": "A",
+                "side": "liability",
+                "amount": "5"
+              }
+            ]
+          }
+        },
+        {
+          "id": "I15-03",
+          "expected": "FAIL",
+          "description": "Nominal différent",
+          "input": {
+            "instruments": [
+              {
+                "id": "loan",
+                "debtor": "A",
+                "creditor": "B",
+                "nominal": "5",
+                "due": 10,
+                "status": "active",
+                "cause": "issue"
+              }
+            ],
+            "postings": [
+              {
+                "instrument": "loan",
+                "party": "A",
+                "side": "liability",
+                "amount": "5"
+              },
+              {
+                "instrument": "loan",
+                "party": "B",
+                "side": "claim",
+                "amount": "4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "I15-04",
+          "expected": "PASS",
+          "description": "Extinction événementielle bilatérale",
+          "input": {
+            "instruments": [
+              {
+                "id": "loan",
+                "debtor": "A",
+                "creditor": "B",
+                "nominal": "0",
+                "due": 10,
+                "status": "default",
+                "cause": "default"
+              }
+            ],
+            "postings": [
+              {
+                "instrument": "loan",
+                "party": "A",
+                "side": "liability",
+                "amount": "0"
+              },
+              {
+                "instrument": "loan",
+                "party": "B",
+                "side": "claim",
+                "amount": "0"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "I16",
+      "name": "Droits vs prétentions",
+      "requirements": [
+        "E3",
+        "E7",
+        "E8"
+      ],
+      "decision_candidates": [
+        "P01-A06"
+      ],
+      "classification": "HARD_CANDIDATE",
+      "status": "R_A_NON_RATIFIE",
+      "predicate": "Dans régime exclusif, titulaires effectifs incompatibles; prétentions contradictoires admises.",
+      "adapter_evidence_required": "Droits effectifs, types et intervalles.",
+      "scope": "Normalised synthetic trace; adapter and complete runtime unverified",
+      "fixtures": [
+        {
+          "id": "I16-01",
+          "expected": "PASS",
+          "description": "Usage A, prétention B et titre distinct",
+          "input": {
+            "rights": [
+              {
+                "object": "land",
+                "right": "use",
+                "holder": "A",
+                "kind": "effective",
+                "exclusive": true,
+                "start": 0,
+                "end": null
+              },
+              {
+                "object": "land",
+                "right": "use",
+                "holder": "B",
+                "kind": "claim",
+                "exclusive": true,
+                "start": 0,
+                "end": null
+              },
+              {
+                "object": "land",
+                "right": "title",
+                "holder": "B",
+                "kind": "effective",
+                "exclusive": true,
+                "start": 0,
+                "end": null
+              }
+            ]
+          }
+        },
+        {
+          "id": "I16-02",
+          "expected": "FAIL",
+          "description": "Deux usages exclusifs effectifs",
+          "input": {
+            "rights": [
+              {
+                "object": "land",
+                "right": "use",
+                "holder": "A",
+                "kind": "effective",
+                "exclusive": true,
+                "start": 0,
+                "end": null
+              },
+              {
+                "object": "land",
+                "right": "use",
+                "holder": "B",
+                "kind": "effective",
+                "exclusive": true,
+                "start": 0,
+                "end": null
+              },
+              {
+                "object": "land",
+                "right": "title",
+                "holder": "B",
+                "kind": "effective",
+                "exclusive": true,
+                "start": 0,
+                "end": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "I17",
+      "name": "Savoir et attachement",
+      "requirements": [
+        "E6",
+        "E7",
+        "E8"
+      ],
+      "decision_candidates": [
+        "P01-A06"
+      ],
+      "classification": "HARD_CANDIDATE",
+      "status": "R_A_NON_RATIFIE",
+      "predicate": "Copie non destructive; oubli distinct; attachement lié à UID, cause sans bilan additif.",
+      "adapter_evidence_required": "Acquisitions et identités.",
+      "scope": "Normalised synthetic trace; adapter and complete runtime unverified",
+      "fixtures": [
+        {
+          "id": "I17-01",
+          "expected": "PASS",
+          "description": "Copie et changement d'attachement",
+          "input": {
+            "ids": [
+              "A",
+              "B"
+            ],
+            "before": [
+              {
+                "holder": "A",
+                "knowledge": "k"
+              }
+            ],
+            "after": [
+              {
+                "holder": "A",
+                "knowledge": "k"
+              },
+              {
+                "holder": "B",
+                "knowledge": "k"
+              }
+            ],
+            "copies": [
+              {
+                "from": "A",
+                "to": "B",
+                "knowledge": "k",
+                "event": "teach"
+              }
+            ],
+            "attachments": [
+              {
+                "from": "A",
+                "to": "B",
+                "before": 1,
+                "after": 9,
+                "cause": "care"
+              }
+            ]
+          }
+        },
+        {
+          "id": "I17-02",
+          "expected": "FAIL",
+          "description": "Copie détruit original",
+          "input": {
+            "ids": [
+              "A",
+              "B"
+            ],
+            "before": [
+              {
+                "holder": "A",
+                "knowledge": "k"
+              }
+            ],
+            "after": [
+              {
+                "holder": "B",
+                "knowledge": "k"
+              }
+            ],
+            "copies": [
+              {
+                "from": "A",
+                "to": "B",
+                "knowledge": "k",
+                "event": "teach"
+              }
+            ],
+            "attachments": [
+              {
+                "from": "A",
+                "to": "B",
+                "before": 1,
+                "after": 9,
+                "cause": "care"
+              }
+            ]
+          }
+        },
+        {
+          "id": "I17-03",
+          "expected": "FAIL",
+          "description": "Cible inconnue",
+          "input": {
+            "ids": [
+              "A",
+              "B"
+            ],
+            "before": [
+              {
+                "holder": "A",
+                "knowledge": "k"
+              }
+            ],
+            "after": [
+              {
+                "holder": "A",
+                "knowledge": "k"
+              },
+              {
+                "holder": "B",
+                "knowledge": "k"
+              }
+            ],
+            "copies": [
+              {
+                "from": "A",
+                "to": "B",
+                "knowledge": "k",
+                "event": "teach"
+              }
+            ],
+            "attachments": [
+              {
+                "from": "A",
+                "to": "C",
+                "before": 1,
+                "after": 9,
+                "cause": "care"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "I18",
+      "name": "RNG adressé",
+      "requirements": [
+        "E1",
+        "E4",
+        "E6",
+        "E10",
+        "E11"
+      ],
+      "decision_candidates": [
+        "P01-A01",
+        "P01-A07",
+        "P01-A09",
+        "P01-A12"
+      ],
+      "classification": "HARD_CANDIDATE",
+      "status": "R_A_NON_RATIFIE",
+      "predicate": "Clé sémantique structurée; injectivité occurrences; même valeur sous permutations/ajouts indépendants/renommage.",
+      "adapter_evidence_required": "Trace d'adresses, valeurs et occurrences stables.",
+      "scope": "Normalised synthetic trace; adapter and complete runtime unverified",
+      "fixtures": [
+        {
+          "id": "I18-01",
+          "expected": "PASS",
+          "description": "Permutation et ajout",
+          "input": {
+            "base": [
+              {
+                "occurrence_id": "A",
+                "domain": "world-v1",
+                "seed": "s",
+                "mechanism": "m",
+                "revision": "1",
+                "roles": [
+                  [
+                    "actor",
+                    "A"
+                  ]
+                ],
+                "occurrence": "event1",
+                "purpose": "choice",
+                "index": 0,
+                "distribution": "u@1",
+                "value": 3,
+                "address": [
+                  "world-v1",
+                  "s",
+                  "m",
+                  "1",
+                  [
+                    [
+                      "actor",
+                      "A"
+                    ]
+                  ],
+                  "event1",
+                  "choice",
+                  0,
+                  "u@1"
+                ],
+                "display_name": "Alice"
+              },
+              {
+                "occurrence_id": "B",
+                "domain": "world-v1",
+                "seed": "s",
+                "mechanism": "m",
+                "revision": "1",
+                "roles": [
+                  [
+                    "actor",
+                    "B"
+                  ]
+                ],
+                "occurrence": "event1",
+                "purpose": "choice",
+                "index": 0,
+                "distribution": "u@1",
+                "value": 7,
+                "address": [
+                  "world-v1",
+                  "s",
+                  "m",
+                  "1",
+                  [
+                    [
+                      "actor",
+                      "B"
+                    ]
+                  ],
+                  "event1",
+                  "choice",
+                  0,
+                  "u@1"
+                ]
+              }
+            ],
+            "variant": [
+              {
+                "occurrence_id": "B",
+                "domain": "world-v1",
+                "seed": "s",
+                "mechanism": "m",
+                "revision": "1",
+                "roles": [
+                  [
+                    "actor",
+                    "B"
+                  ]
+                ],
+                "occurrence": "event1",
+                "purpose": "choice",
+                "index": 0,
+                "distribution": "u@1",
+                "value": 7,
+                "address": [
+                  "world-v1",
+                  "s",
+                  "m",
+                  "1",
+                  [
+                    [
+                      "actor",
+                      "B"
+                    ]
+                  ],
+                  "event1",
+                  "choice",
+                  0,
+                  "u@1"
+                ]
+              },
+              {
+                "occurrence_id": "C",
+                "domain": "world-v1",
+                "seed": "s",
+                "mechanism": "m",
+                "revision": "1",
+                "roles": [
+                  [
+                    "actor",
+                    "C"
+                  ]
+                ],
+                "occurrence": "event1",
+                "purpose": "weather",
+                "index": 0,
+                "distribution": "u@1",
+                "value": 9,
+                "address": [
+                  "world-v1",
+                  "s",
+                  "m",
+                  "1",
+                  [
+                    [
+                      "actor",
+                      "C"
+                    ]
+                  ],
+                  "event1",
+                  "weather",
+                  0,
+                  "u@1"
+                ]
+              },
+              {
+                "occurrence_id": "A",
+                "domain": "world-v1",
+                "seed": "s",
+                "mechanism": "m",
+                "revision": "1",
+                "roles": [
+                  [
+                    "actor",
+                    "A"
+                  ]
+                ],
+                "occurrence": "event1",
+                "purpose": "choice",
+                "index": 0,
+                "distribution": "u@1",
+                "value": 3,
+                "address": [
+                  "world-v1",
+                  "s",
+                  "m",
+                  "1",
+                  [
+                    [
+                      "actor",
+                      "A"
+                    ]
+                  ],
+                  "event1",
+                  "choice",
+                  0,
+                  "u@1"
+                ],
+                "display_name": "Alicia"
+              }
+            ]
+          }
+        },
+        {
+          "id": "I18-02",
+          "expected": "FAIL",
+          "description": "Nom dans adresse",
+          "input": {
+            "base": [
+              {
+                "occurrence_id": "A",
+                "domain": "world-v1",
+                "seed": "s",
+                "mechanism": "m",
+                "revision": "1",
+                "roles": [
+                  [
+                    "actor",
+                    "A"
+                  ]
+                ],
+                "occurrence": "event1",
+                "purpose": "choice",
+                "index": 0,
+                "distribution": "u@1",
+                "value": 3,
+                "address": [
+                  "world-v1",
+                  "s",
+                  "m",
+                  "1",
+                  [
+                    [
+                      "actor",
+                      "A"
+                    ]
+                  ],
+                  "event1",
+                  "choice",
+                  0,
+                  "u@1"
+                ],
+                "display_name": "Alice"
+              },
+              {
+                "occurrence_id": "B",
+                "domain": "world-v1",
+                "seed": "s",
+                "mechanism": "m",
+                "revision": "1",
+                "roles": [
+                  [
+                    "actor",
+                    "B"
+                  ]
+                ],
+                "occurrence": "event1",
+                "purpose": "choice",
+                "index": 0,
+                "distribution": "u@1",
+                "value": 7,
+                "address": [
+                  "world-v1",
+                  "s",
+                  "m",
+                  "1",
+                  [
+                    [
+                      "actor",
+                      "B"
+                    ]
+                  ],
+                  "event1",
+                  "choice",
+                  0,
+                  "u@1"
+                ]
+              }
+            ],
+            "variant": [
+              {
+                "occurrence_id": "B",
+                "domain": "world-v1",
+                "seed": "s",
+                "mechanism": "m",
+                "revision": "1",
+                "roles": [
+                  [
+                    "actor",
+                    "B"
+                  ]
+                ],
+                "occurrence": "event1",
+                "purpose": "choice",
+                "index": 0,
+                "distribution": "u@1",
+                "value": 7,
+                "address": [
+                  "world-v1",
+                  "s",
+                  "m",
+                  "1",
+                  [
+                    [
+                      "actor",
+                      "B"
+                    ]
+                  ],
+                  "event1",
+                  "choice",
+                  0,
+                  "u@1"
+                ]
+              },
+              {
+                "occurrence_id": "C",
+                "domain": "world-v1",
+                "seed": "s",
+                "mechanism": "m",
+                "revision": "1",
+                "roles": [
+                  [
+                    "actor",
+                    "C"
+                  ]
+                ],
+                "occurrence": "event1",
+                "purpose": "weather",
+                "index": 0,
+                "distribution": "u@1",
+                "value": 9,
+                "address": [
+                  "world-v1",
+                  "s",
+                  "m",
+                  "1",
+                  [
+                    [
+                      "actor",
+                      "C"
+                    ]
+                  ],
+                  "event1",
+                  "weather",
+                  0,
+                  "u@1"
+                ]
+              },
+              {
+                "occurrence_id": "A",
+                "domain": "world-v1",
+                "seed": "s",
+                "mechanism": "m",
+                "revision": "1",
+                "roles": [
+                  [
+                    "actor",
+                    "A"
+                  ]
+                ],
+                "occurrence": "event1",
+                "purpose": "choice",
+                "index": 0,
+                "distribution": "u@1",
+                "value": 3,
+                "address": [
+                  "world-v1",
+                  "s",
+                  "m",
+                  "1",
+                  [
+                    [
+                      "actor",
+                      "A"
+                    ]
+                  ],
+                  "event1",
+                  "choice",
+                  0,
+                  "u@1",
+                  "Alicia"
+                ],
+                "display_name": "Alicia"
+              }
+            ]
+          }
+        },
+        {
+          "id": "I18-03",
+          "expected": "FAIL",
+          "description": "Décalage RNG",
+          "input": {
+            "base": [
+              {
+                "occurrence_id": "A",
+                "domain": "world-v1",
+                "seed": "s",
+                "mechanism": "m",
+                "revision": "1",
+                "roles": [
+                  [
+                    "actor",
+                    "A"
+                  ]
+                ],
+                "occurrence": "event1",
+                "purpose": "choice",
+                "index": 0,
+                "distribution": "u@1",
+                "value": 3,
+                "address": [
+                  "world-v1",
+                  "s",
+                  "m",
+                  "1",
+                  [
+                    [
+                      "actor",
+                      "A"
+                    ]
+                  ],
+                  "event1",
+                  "choice",
+                  0,
+                  "u@1"
+                ],
+                "display_name": "Alice"
+              },
+              {
+                "occurrence_id": "B",
+                "domain": "world-v1",
+                "seed": "s",
+                "mechanism": "m",
+                "revision": "1",
+                "roles": [
+                  [
+                    "actor",
+                    "B"
+                  ]
+                ],
+                "occurrence": "event1",
+                "purpose": "choice",
+                "index": 0,
+                "distribution": "u@1",
+                "value": 7,
+                "address": [
+                  "world-v1",
+                  "s",
+                  "m",
+                  "1",
+                  [
+                    [
+                      "actor",
+                      "B"
+                    ]
+                  ],
+                  "event1",
+                  "choice",
+                  0,
+                  "u@1"
+                ]
+              }
+            ],
+            "variant": [
+              {
+                "occurrence_id": "B",
+                "domain": "world-v1",
+                "seed": "s",
+                "mechanism": "m",
+                "revision": "1",
+                "roles": [
+                  [
+                    "actor",
+                    "B"
+                  ]
+                ],
+                "occurrence": "event1",
+                "purpose": "choice",
+                "index": 0,
+                "distribution": "u@1",
+                "value": 7,
+                "address": [
+                  "world-v1",
+                  "s",
+                  "m",
+                  "1",
+                  [
+                    [
+                      "actor",
+                      "B"
+                    ]
+                  ],
+                  "event1",
+                  "choice",
+                  0,
+                  "u@1"
+                ]
+              },
+              {
+                "occurrence_id": "C",
+                "domain": "world-v1",
+                "seed": "s",
+                "mechanism": "m",
+                "revision": "1",
+                "roles": [
+                  [
+                    "actor",
+                    "C"
+                  ]
+                ],
+                "occurrence": "event1",
+                "purpose": "weather",
+                "index": 0,
+                "distribution": "u@1",
+                "value": 9,
+                "address": [
+                  "world-v1",
+                  "s",
+                  "m",
+                  "1",
+                  [
+                    [
+                      "actor",
+                      "C"
+                    ]
+                  ],
+                  "event1",
+                  "weather",
+                  0,
+                  "u@1"
+                ]
+              },
+              {
+                "occurrence_id": "A",
+                "domain": "world-v1",
+                "seed": "s",
+                "mechanism": "m",
+                "revision": "1",
+                "roles": [
+                  [
+                    "actor",
+                    "A"
+                  ]
+                ],
+                "occurrence": "event1",
+                "purpose": "choice",
+                "index": 0,
+                "distribution": "u@1",
+                "value": 4,
+                "address": [
+                  "world-v1",
+                  "s",
+                  "m",
+                  "1",
+                  [
+                    [
+                      "actor",
+                      "A"
+                    ]
+                  ],
+                  "event1",
+                  "choice",
+                  0,
+                  "u@1"
+                ],
+                "display_name": "Alicia"
+              }
+            ]
+          }
+        },
+        {
+          "id": "I18-04",
+          "expected": "FAIL",
+          "description": "Collision sémantique",
+          "input": {
+            "base": [
+              {
+                "occurrence_id": "A",
+                "domain": "world-v1",
+                "seed": "s",
+                "mechanism": "m",
+                "revision": "1",
+                "roles": [
+                  [
+                    "actor",
+                    "A"
+                  ]
+                ],
+                "occurrence": "event1",
+                "purpose": "choice",
+                "index": 0,
+                "distribution": "u@1",
+                "value": 3,
+                "address": [
+                  "world-v1",
+                  "s",
+                  "m",
+                  "1",
+                  [
+                    [
+                      "actor",
+                      "A"
+                    ]
+                  ],
+                  "event1",
+                  "choice",
+                  0,
+                  "u@1"
+                ],
+                "display_name": "Alice"
+              },
+              {
+                "occurrence_id": "B",
+                "domain": "world-v1",
+                "seed": "s",
+                "mechanism": "m",
+                "revision": "1",
+                "roles": [
+                  [
+                    "actor",
+                    "B"
+                  ]
+                ],
+                "occurrence": "event1",
+                "purpose": "choice",
+                "index": 0,
+                "distribution": "u@1",
+                "value": 7,
+                "address": [
+                  "world-v1",
+                  "s",
+                  "m",
+                  "1",
+                  [
+                    [
+                      "actor",
+                      "B"
+                    ]
+                  ],
+                  "event1",
+                  "choice",
+                  0,
+                  "u@1"
+                ]
+              }
+            ],
+            "variant": [
+              {
+                "occurrence_id": "B",
+                "domain": "world-v1",
+                "seed": "s",
+                "mechanism": "m",
+                "revision": "1",
+                "roles": [
+                  [
+                    "actor",
+                    "B"
+                  ]
+                ],
+                "occurrence": "event1",
+                "purpose": "choice",
+                "index": 0,
+                "distribution": "u@1",
+                "value": 7,
+                "address": [
+                  "world-v1",
+                  "s",
+                  "m",
+                  "1",
+                  [
+                    [
+                      "actor",
+                      "B"
+                    ]
+                  ],
+                  "event1",
+                  "choice",
+                  0,
+                  "u@1"
+                ]
+              },
+              {
+                "occurrence_id": "C",
+                "domain": "world-v1",
+                "seed": "s",
+                "mechanism": "m",
+                "revision": "1",
+                "roles": [
+                  [
+                    "actor",
+                    "C"
+                  ]
+                ],
+                "occurrence": "event1",
+                "purpose": "weather",
+                "index": 0,
+                "distribution": "u@1",
+                "value": 9,
+                "address": [
+                  "world-v1",
+                  "s",
+                  "m",
+                  "1",
+                  [
+                    [
+                      "actor",
+                      "C"
+                    ]
+                  ],
+                  "event1",
+                  "weather",
+                  0,
+                  "u@1"
+                ]
+              },
+              {
+                "occurrence_id": "A",
+                "domain": "world-v1",
+                "seed": "s",
+                "mechanism": "m",
+                "revision": "1",
+                "roles": [
+                  [
+                    "actor",
+                    "A"
+                  ]
+                ],
+                "occurrence": "event1",
+                "purpose": "choice",
+                "index": 0,
+                "distribution": "u@1",
+                "value": 3,
+                "address": [
+                  "world-v1",
+                  "s",
+                  "m",
+                  "1",
+                  [
+                    [
+                      "actor",
+                      "A"
+                    ]
+                  ],
+                  "event1",
+                  "choice",
+                  0,
+                  "u@1"
+                ],
+                "display_name": "Alicia"
+              },
+              {
+                "occurrence_id": "other",
+                "domain": "world-v1",
+                "seed": "s",
+                "mechanism": "m",
+                "revision": "1",
+                "roles": [
+                  [
+                    "actor",
+                    "A"
+                  ]
+                ],
+                "occurrence": "event1",
+                "purpose": "choice",
+                "index": 0,
+                "distribution": "u@1",
+                "value": 3,
+                "address": [
+                  "world-v1",
+                  "s",
+                  "m",
+                  "1",
+                  [
+                    [
+                      "actor",
+                      "A"
+                    ]
+                  ],
+                  "event1",
+                  "choice",
+                  0,
+                  "u@1"
+                ],
+                "display_name": "Alicia"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "I19",
+      "name": "Action incarnée/auteur",
+      "requirements": [
+        "E2",
+        "E3",
+        "E7",
+        "E9",
+        "E10"
+      ],
+      "decision_candidates": [
+        "P01-A05",
+        "P01-A08",
+        "P01-A11"
+      ],
+      "classification": "HARD_CANDIDATE",
+      "status": "R_A_NON_RATIFIE",
+      "predicate": "Acteur, mandat, capacité et information valides; auteur consigné; modification passée sur branche distincte.",
+      "adapter_evidence_required": "Intentions, droits, canaux et livre.",
+      "scope": "Normalised synthetic trace; adapter and complete runtime unverified",
+      "fixtures": [
+        {
+          "id": "I19-01",
+          "expected": "PASS",
+          "description": "Mandat valide",
+          "input": {
+            "branch": "b",
+            "actors": [
+              "P"
+            ],
+            "authors": [
+              "tester"
+            ],
+            "systems": [
+              "m"
+            ],
+            "input_log": [
+              "author_set"
+            ],
+            "rewrites_past": false,
+            "grants": [
+              {
+                "actor": "P",
+                "mandate": "job",
+                "capability": "allocate",
+                "target": "stock",
+                "start": 0,
+                "end": 8
+              }
+            ],
+            "received": [
+              {
+                "actor": "P",
+                "id": "notice",
+                "t": 1
+              }
+            ],
+            "action": {
+              "mode": "incarnated",
+              "actor": "P",
+              "mandate": "job",
+              "capability": "allocate",
+              "information": [
+                "notice"
+              ],
+              "target": "stock",
+              "t": 2,
+              "branch": "b",
+              "operation": "transfer"
+            }
+          }
+        },
+        {
+          "id": "I19-02",
+          "expected": "FAIL",
+          "description": "Acteur absent",
+          "input": {
+            "branch": "b",
+            "actors": [
+              "P"
+            ],
+            "authors": [
+              "tester"
+            ],
+            "systems": [
+              "m"
+            ],
+            "input_log": [
+              "author_set"
+            ],
+            "rewrites_past": false,
+            "grants": [
+              {
+                "actor": "P",
+                "mandate": "job",
+                "capability": "allocate",
+                "target": "stock",
+                "start": 0,
+                "end": 8
+              }
+            ],
+            "received": [
+              {
+                "actor": "P",
+                "id": "notice",
+                "t": 1
+              }
+            ],
+            "action": {
+              "mode": "incarnated",
+              "actor": null,
+              "mandate": "job",
+              "capability": "allocate",
+              "information": [
+                "notice"
+              ],
+              "target": "stock",
+              "t": 2,
+              "branch": "b",
+              "operation": "transfer"
+            }
+          }
+        },
+        {
+          "id": "I19-03",
+          "expected": "FAIL",
+          "description": "Mandat expiré",
+          "input": {
+            "branch": "b",
+            "actors": [
+              "P"
+            ],
+            "authors": [
+              "tester"
+            ],
+            "systems": [
+              "m"
+            ],
+            "input_log": [
+              "author_set"
+            ],
+            "rewrites_past": false,
+            "grants": [
+              {
+                "actor": "P",
+                "mandate": "job",
+                "capability": "allocate",
+                "target": "stock",
+                "start": 0,
+                "end": 8
+              }
+            ],
+            "received": [
+              {
+                "actor": "P",
+                "id": "notice",
+                "t": 1
+              }
+            ],
+            "action": {
+              "mode": "incarnated",
+              "actor": "P",
+              "mandate": "job",
+              "capability": "allocate",
+              "information": [
+                "notice"
+              ],
+              "target": "stock",
+              "t": 9,
+              "branch": "b",
+              "operation": "transfer"
+            }
+          }
+        },
+        {
+          "id": "I19-04",
+          "expected": "FAIL",
+          "description": "Information secrète",
+          "input": {
+            "branch": "b",
+            "actors": [
+              "P"
+            ],
+            "authors": [
+              "tester"
+            ],
+            "systems": [
+              "m"
+            ],
+            "input_log": [
+              "author_set"
+            ],
+            "rewrites_past": false,
+            "grants": [
+              {
+                "actor": "P",
+                "mandate": "job",
+                "capability": "allocate",
+                "target": "stock",
+                "start": 0,
+                "end": 8
+              }
+            ],
+            "received": [
+              {
+                "actor": "P",
+                "id": "notice",
+                "t": 1
+              }
+            ],
+            "action": {
+              "mode": "incarnated",
+              "actor": "P",
+              "mandate": "job",
+              "capability": "allocate",
+              "information": [
+                "secret"
+              ],
+              "target": "stock",
+              "t": 2,
+              "branch": "b",
+              "operation": "transfer"
+            }
+          }
+        },
+        {
+          "id": "I19-05",
+          "expected": "FAIL",
+          "description": "Écriture auteur masquée",
+          "input": {
+            "branch": "b",
+            "actors": [
+              "P"
+            ],
+            "authors": [
+              "tester"
+            ],
+            "systems": [
+              "m"
+            ],
+            "input_log": [
+              "author_set"
+            ],
+            "rewrites_past": false,
+            "grants": [
+              {
+                "actor": "P",
+                "mandate": "job",
+                "capability": "allocate",
+                "target": "stock",
+                "start": 0,
+                "end": 8
+              }
+            ],
+            "received": [
+              {
+                "actor": "P",
+                "id": "notice",
+                "t": 1
+              }
+            ],
+            "action": {
+              "mode": "incarnated",
+              "actor": "P",
+              "mandate": "job",
+              "capability": "allocate",
+              "information": [
+                "notice"
+              ],
+              "target": "stock",
+              "t": 2,
+              "branch": "b",
+              "operation": "author_set"
+            }
+          }
+        },
+        {
+          "id": "I19-06",
+          "expected": "FAIL",
+          "description": "Auteur réécrit même branche",
+          "input": {
+            "branch": "b",
+            "actors": [
+              "P"
+            ],
+            "authors": [
+              "tester"
+            ],
+            "systems": [
+              "m"
+            ],
+            "input_log": [
+              "author_set"
+            ],
+            "rewrites_past": true,
+            "grants": [
+              {
+                "actor": "P",
+                "mandate": "job",
+                "capability": "allocate",
+                "target": "stock",
+                "start": 0,
+                "end": 8
+              }
+            ],
+            "received": [
+              {
+                "actor": "P",
+                "id": "notice",
+                "t": 1
+              }
+            ],
+            "action": {
+              "mode": "author",
+              "actor": "tester",
+              "mandate": "job",
+              "capability": "allocate",
+              "information": [
+                "notice"
+              ],
+              "target": "stock",
+              "t": 2,
+              "branch": "b",
+              "operation": "author_set"
+            }
+          }
+        },
+        {
+          "id": "I19-07",
+          "expected": "PASS",
+          "description": "Auteur branche explicite",
+          "input": {
+            "branch": "b",
+            "actors": [
+              "P"
+            ],
+            "authors": [
+              "tester"
+            ],
+            "systems": [
+              "m"
+            ],
+            "input_log": [
+              "author_set"
+            ],
+            "rewrites_past": true,
+            "grants": [
+              {
+                "actor": "P",
+                "mandate": "job",
+                "capability": "allocate",
+                "target": "stock",
+                "start": 0,
+                "end": 8
+              }
+            ],
+            "received": [
+              {
+                "actor": "P",
+                "id": "notice",
+                "t": 1
+              }
+            ],
+            "action": {
+              "mode": "author",
+              "actor": "tester",
+              "mandate": "job",
+              "capability": "allocate",
+              "information": [
+                "notice"
+              ],
+              "target": "stock",
+              "t": 2,
+              "branch": "revision",
+              "operation": "author_set"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "I20",
+      "name": "Ordre partiel",
+      "requirements": [
+        "E1",
+        "E4",
+        "E5",
+        "E10"
+      ],
+      "decision_candidates": [
+        "P01-A07",
+        "P01-A08",
+        "P01-A14"
+      ],
+      "classification": "HARD_CANDIDATE",
+      "status": "R_A_NON_RATIFIE",
+      "predicate": "Parent ≺ enfant selon temps+phase; aucun orphelin ni cycle engagé.",
+      "adapter_evidence_required": "Journal causal et temps; solveur algébrique séparé.",
+      "scope": "Normalised synthetic trace; adapter and complete runtime unverified",
+      "fixtures": [
+        {
+          "id": "I20-01",
+          "expected": "PASS",
+          "description": "Endogène à t0 avec parent",
+          "input": {
+            "events": [
+              {
+                "id": "init",
+                "t": 0,
+                "phase": 0,
+                "parents": [],
+                "kind": "initial"
+              },
+              {
+                "id": "e1",
+                "t": 0,
+                "phase": 1,
+                "parents": [
+                  "init"
+                ],
+                "kind": "endogenous"
+              },
+              {
+                "id": "e2",
+                "t": 0,
+                "phase": 2,
+                "parents": [
+                  "e1"
+                ],
+                "kind": "endogenous"
+              },
+              {
+                "id": "e3",
+                "t": 2,
+                "phase": 0,
+                "parents": [
+                  "e2"
+                ],
+                "kind": "endogenous"
+              }
+            ]
+          }
+        },
+        {
+          "id": "I20-02",
+          "expected": "FAIL",
+          "description": "Inversion",
+          "input": {
+            "events": [
+              {
+                "id": "init",
+                "t": 0,
+                "phase": 0,
+                "parents": [],
+                "kind": "initial"
+              },
+              {
+                "id": "e1",
+                "t": 0,
+                "phase": 1,
+                "parents": [
+                  "init"
+                ],
+                "kind": "endogenous"
+              },
+              {
+                "id": "e2",
+                "t": 0,
+                "phase": 2,
+                "parents": [
+                  "e1"
+                ],
+                "kind": "endogenous"
+              },
+              {
+                "id": "e3",
+                "t": -1,
+                "phase": 0,
+                "parents": [
+                  "e2"
+                ],
+                "kind": "endogenous"
+              }
+            ]
+          }
+        },
+        {
+          "id": "I20-03",
+          "expected": "FAIL",
+          "description": "Cycle",
+          "input": {
+            "events": [
+              {
+                "id": "init",
+                "t": 0,
+                "phase": 0,
+                "parents": [],
+                "kind": "initial"
+              },
+              {
+                "id": "e1",
+                "t": 0,
+                "phase": 1,
+                "parents": [
+                  "e2"
+                ],
+                "kind": "endogenous"
+              },
+              {
+                "id": "e2",
+                "t": 0,
+                "phase": 2,
+                "parents": [
+                  "e1"
+                ],
+                "kind": "endogenous"
+              },
+              {
+                "id": "e3",
+                "t": 2,
+                "phase": 0,
+                "parents": [
+                  "e2"
+                ],
+                "kind": "endogenous"
+              }
+            ]
+          }
+        },
+        {
+          "id": "I20-04",
+          "expected": "FAIL",
+          "description": "Orphelin",
+          "input": {
+            "events": [
+              {
+                "id": "init",
+                "t": 0,
+                "phase": 0,
+                "parents": [],
+                "kind": "initial"
+              },
+              {
+                "id": "e1",
+                "t": 0,
+                "phase": 1,
+                "parents": [
+                  "init"
+                ],
+                "kind": "endogenous"
+              },
+              {
+                "id": "e2",
+                "t": 0,
+                "phase": 2,
+                "parents": [
+                  "absent"
+                ],
+                "kind": "endogenous"
+              },
+              {
+                "id": "e3",
+                "t": 2,
+                "phase": 0,
+                "parents": [
+                  "e2"
+                ],
+                "kind": "endogenous"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "I21",
+      "name": "Contention et indépendance",
+      "requirements": [
+        "E1",
+        "E4",
+        "E8",
+        "E9",
+        "E10"
+      ],
+      "decision_candidates": [
+        "P01-A07",
+        "P01-A08"
+      ],
+      "classification": "HARD_CANDIDATE",
+      "status": "R_A_NON_RATIFIE",
+      "predicate": "Conflit R/W ou W/W ⇒ règle déclarée; ordre indépendant commute, gagnant invariant au renommage.",
+      "adapter_evidence_required": "Read/write sets et permutations; fixture ne valide pas politique métier.",
+      "scope": "Normalised synthetic trace; adapter and complete runtime unverified",
+      "fixtures": [
+        {
+          "id": "I21-01",
+          "expected": "PASS",
+          "description": "Un lit et règle explicite",
+          "input": {
+            "proposals": [
+              {
+                "id": "p1",
+                "reads": [
+                  "bed"
+                ],
+                "writes": [
+                  "bed"
+                ]
+              },
+              {
+                "id": "p2",
+                "reads": [
+                  "bed"
+                ],
+                "writes": [
+                  "bed"
+                ]
+              },
+              {
+                "id": "p3",
+                "reads": [],
+                "writes": [
+                  "weather"
+                ]
+              }
+            ],
+            "conflicts": [
+              {
+                "ids": [
+                  "p1",
+                  "p2"
+                ],
+                "rule": "triage@1",
+                "winner": "p1",
+                "basis": "priority_then_rng",
+                "replay_winner": "p1"
+              }
+            ],
+            "independent_a": {
+              "bed": "p1",
+              "weather": 1
+            },
+            "independent_b": {
+              "weather": 1,
+              "bed": "p1"
+            }
+          }
+        },
+        {
+          "id": "I21-02",
+          "expected": "FAIL",
+          "description": "Arbitre absent",
+          "input": {
+            "proposals": [
+              {
+                "id": "p1",
+                "reads": [
+                  "bed"
+                ],
+                "writes": [
+                  "bed"
+                ]
+              },
+              {
+                "id": "p2",
+                "reads": [
+                  "bed"
+                ],
+                "writes": [
+                  "bed"
+                ]
+              },
+              {
+                "id": "p3",
+                "reads": [],
+                "writes": [
+                  "weather"
+                ]
+              }
+            ],
+            "conflicts": [],
+            "independent_a": {
+              "bed": "p1",
+              "weather": 1
+            },
+            "independent_b": {
+              "weather": 1,
+              "bed": "p1"
+            }
+          }
+        },
+        {
+          "id": "I21-03",
+          "expected": "FAIL",
+          "description": "Ordre nom décide",
+          "input": {
+            "proposals": [
+              {
+                "id": "p1",
+                "reads": [
+                  "bed"
+                ],
+                "writes": [
+                  "bed"
+                ]
+              },
+              {
+                "id": "p2",
+                "reads": [
+                  "bed"
+                ],
+                "writes": [
+                  "bed"
+                ]
+              },
+              {
+                "id": "p3",
+                "reads": [],
+                "writes": [
+                  "weather"
+                ]
+              }
+            ],
+            "conflicts": [
+              {
+                "ids": [
+                  "p1",
+                  "p2"
+                ],
+                "rule": "triage@1",
+                "winner": "p1",
+                "basis": "name",
+                "replay_winner": "p1"
+              }
+            ],
+            "independent_a": {
+              "bed": "p1",
+              "weather": 1
+            },
+            "independent_b": {
+              "weather": 1,
+              "bed": "p1"
+            }
+          }
+        },
+        {
+          "id": "I21-04",
+          "expected": "FAIL",
+          "description": "Permutation change gagnant",
+          "input": {
+            "proposals": [
+              {
+                "id": "p1",
+                "reads": [
+                  "bed"
+                ],
+                "writes": [
+                  "bed"
+                ]
+              },
+              {
+                "id": "p2",
+                "reads": [
+                  "bed"
+                ],
+                "writes": [
+                  "bed"
+                ]
+              },
+              {
+                "id": "p3",
+                "reads": [],
+                "writes": [
+                  "weather"
+                ]
+              }
+            ],
+            "conflicts": [
+              {
+                "ids": [
+                  "p1",
+                  "p2"
+                ],
+                "rule": "triage@1",
+                "winner": "p1",
+                "basis": "priority_then_rng",
+                "replay_winner": "p2"
+              }
+            ],
+            "independent_a": {
+              "bed": "p1",
+              "weather": 1
+            },
+            "independent_b": {
+              "weather": 1,
+              "bed": "p1"
+            }
+          }
+        },
+        {
+          "id": "I21-05",
+          "expected": "FAIL",
+          "description": "Indépendant diverge",
+          "input": {
+            "proposals": [
+              {
+                "id": "p1",
+                "reads": [
+                  "bed"
+                ],
+                "writes": [
+                  "bed"
+                ]
+              },
+              {
+                "id": "p2",
+                "reads": [
+                  "bed"
+                ],
+                "writes": [
+                  "bed"
+                ]
+              },
+              {
+                "id": "p3",
+                "reads": [],
+                "writes": [
+                  "weather"
+                ]
+              }
+            ],
+            "conflicts": [
+              {
+                "ids": [
+                  "p1",
+                  "p2"
+                ],
+                "rule": "triage@1",
+                "winner": "p1",
+                "basis": "priority_then_rng",
+                "replay_winner": "p1"
+              }
+            ],
+            "independent_a": {
+              "bed": "p1",
+              "weather": 1
+            },
+            "independent_b": {
+              "weather": 2,
+              "bed": "p1"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "I22",
+      "name": "Commit atomique",
+      "requirements": [
+        "E1",
+        "E4",
+        "E8",
+        "E10"
+      ],
+      "decision_candidates": [
+        "P01-A07",
+        "P01-A08",
+        "P01-A11"
+      ],
+      "classification": "HARD_CANDIDATE",
+      "status": "R_A_NON_RATIFIE",
+      "predicate": "Préconditions/droits/read-set/autorité/invalidation valides; delta exact; refus sans écriture.",
+      "adapter_evidence_required": "Proposition et snapshots.",
+      "scope": "Normalised synthetic trace; adapter and complete runtime unverified",
+      "fixtures": [
+        {
+          "id": "I22-01",
+          "expected": "PASS",
+          "description": "Débit autorisé",
+          "input": {
+            "before": {
+              "stock": 5
+            },
+            "after": {
+              "stock": 3
+            },
+            "transition": {
+              "status": "committed",
+              "preconditions": [
+                true
+              ],
+              "rights": true,
+              "reads": [
+                {
+                  "expected": 2,
+                  "actual": 2
+                }
+              ],
+              "writes": [
+                {
+                  "key": "stock",
+                  "value": 3,
+                  "owner": "ledger",
+                  "authority": "ledger"
+                }
+              ],
+              "events": [
+                "debit"
+              ],
+              "invalidates": [
+                "sum"
+              ],
+              "required_invalidation": [
+                "sum"
+              ],
+              "pending": []
+            }
+          }
+        },
+        {
+          "id": "I22-02",
+          "expected": "FAIL",
+          "description": "Lecture obsolète",
+          "input": {
+            "before": {
+              "stock": 5
+            },
+            "after": {
+              "stock": 3
+            },
+            "transition": {
+              "status": "committed",
+              "preconditions": [
+                true
+              ],
+              "rights": true,
+              "reads": [
+                {
+                  "expected": 2,
+                  "actual": 3
+                }
+              ],
+              "writes": [
+                {
+                  "key": "stock",
+                  "value": 3,
+                  "owner": "ledger",
+                  "authority": "ledger"
+                }
+              ],
+              "events": [
+                "debit"
+              ],
+              "invalidates": [
+                "sum"
+              ],
+              "required_invalidation": [
+                "sum"
+              ],
+              "pending": []
+            }
+          }
+        },
+        {
+          "id": "I22-03",
+          "expected": "FAIL",
+          "description": "Autorité fausse",
+          "input": {
+            "before": {
+              "stock": 5
+            },
+            "after": {
+              "stock": 3
+            },
+            "transition": {
+              "status": "committed",
+              "preconditions": [
+                true
+              ],
+              "rights": true,
+              "reads": [
+                {
+                  "expected": 2,
+                  "actual": 2
+                }
+              ],
+              "writes": [
+                {
+                  "key": "stock",
+                  "value": 3,
+                  "owner": "wrong",
+                  "authority": "ledger"
+                }
+              ],
+              "events": [
+                "debit"
+              ],
+              "invalidates": [
+                "sum"
+              ],
+              "required_invalidation": [
+                "sum"
+              ],
+              "pending": []
+            }
+          }
+        },
+        {
+          "id": "I22-04",
+          "expected": "FAIL",
+          "description": "Invalidation perdue",
+          "input": {
+            "before": {
+              "stock": 5
+            },
+            "after": {
+              "stock": 3
+            },
+            "transition": {
+              "status": "committed",
+              "preconditions": [
+                true
+              ],
+              "rights": true,
+              "reads": [
+                {
+                  "expected": 2,
+                  "actual": 2
+                }
+              ],
+              "writes": [
+                {
+                  "key": "stock",
+                  "value": 3,
+                  "owner": "ledger",
+                  "authority": "ledger"
+                }
+              ],
+              "events": [
+                "debit"
+              ],
+              "invalidates": [],
+              "required_invalidation": [
+                "sum"
+              ],
+              "pending": []
+            }
+          }
+        },
+        {
+          "id": "I22-05",
+          "expected": "FAIL",
+          "description": "Refus avec débit",
+          "input": {
+            "before": {
+              "stock": 5
+            },
+            "after": {
+              "stock": 3
+            },
+            "transition": {
+              "status": "rejected",
+              "preconditions": [
+                true
+              ],
+              "rights": true,
+              "reads": [
+                {
+                  "expected": 2,
+                  "actual": 2
+                }
+              ],
+              "writes": [
+                {
+                  "key": "stock",
+                  "value": 3,
+                  "owner": "ledger",
+                  "authority": "ledger"
+                }
+              ],
+              "events": [
+                "debit"
+              ],
+              "invalidates": [
+                "sum"
+              ],
+              "required_invalidation": [
+                "sum"
+              ],
+              "pending": []
+            }
+          }
+        },
+        {
+          "id": "I22-06",
+          "expected": "FAIL",
+          "description": "Précondition fausse",
+          "input": {
+            "before": {
+              "stock": 5
+            },
+            "after": {
+              "stock": 3
+            },
+            "transition": {
+              "status": "committed",
+              "preconditions": [
+                false
+              ],
+              "rights": true,
+              "reads": [
+                {
+                  "expected": 2,
+                  "actual": 2
+                }
+              ],
+              "writes": [
+                {
+                  "key": "stock",
+                  "value": 3,
+                  "owner": "ledger",
+                  "authority": "ledger"
+                }
+              ],
+              "events": [
+                "debit"
+              ],
+              "invalidates": [
+                "sum"
+              ],
+              "required_invalidation": [
+                "sum"
+              ],
+              "pending": []
+            }
+          }
+        },
+        {
+          "id": "I22-07",
+          "expected": "PASS",
+          "description": "Refus sans effet",
+          "input": {
+            "before": {
+              "stock": 5
+            },
+            "after": {
+              "stock": 5
+            },
+            "transition": {
+              "status": "rejected",
+              "preconditions": [
+                true
+              ],
+              "rights": true,
+              "reads": [
+                {
+                  "expected": 2,
+                  "actual": 2
+                }
+              ],
+              "writes": [],
+              "events": [],
+              "invalidates": [],
+              "required_invalidation": [
+                "sum"
+              ],
+              "pending": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "I23",
+      "name": "Neutralité des lectures",
+      "requirements": [
+        "E1",
+        "E2",
+        "E4",
+        "E6",
+        "E7",
+        "E10"
+      ],
+      "decision_candidates": [
+        "P01-A04",
+        "P01-A09",
+        "P01-A10",
+        "P01-A11",
+        "P01-A13"
+      ],
+      "classification": "HARD_CANDIDATE",
+      "status": "R_A_NON_RATIFIE",
+      "predicate": "Même graine/initial/livre/protocole/résolution: futur, lois, tirages et engagements égaux quelle que soit lecture passive.",
+      "adapter_evidence_required": "Runs appariés et calendriers de lecture; pas égalité de rendu.",
+      "scope": "Normalised synthetic trace; adapter and complete runtime unverified",
+      "fixtures": [
+        {
+          "id": "I23-01",
+          "expected": "PASS",
+          "description": "Deux jeux, même livre",
+          "input": {
+            "a": {
+              "protocol": "v",
+              "resolution": "r",
+              "ledger": [
+                "a1"
+              ],
+              "seed": "s",
+              "initial": {
+                "water": 4
+              },
+              "law": "L",
+              "future": [
+                "event1"
+              ],
+              "rng": [
+                [
+                  "m",
+                  "occ",
+                  5
+                ]
+              ],
+              "pending": [
+                "due"
+              ],
+              "committed": [
+                "f1"
+              ],
+              "game": "RPG",
+              "queries": []
+            },
+            "b": {
+              "protocol": "v",
+              "resolution": "r",
+              "ledger": [
+                "a1"
+              ],
+              "seed": "s",
+              "initial": {
+                "water": 4
+              },
+              "law": "L",
+              "future": [
+                "event1"
+              ],
+              "rng": [
+                [
+                  "m",
+                  "occ",
+                  5
+                ]
+              ],
+              "pending": [
+                "due"
+              ],
+              "committed": [
+                "f1"
+              ],
+              "game": "strategy",
+              "queries": [
+                "A",
+                "B",
+                "A"
+              ]
+            }
+          }
+        },
+        {
+          "id": "I23-02",
+          "expected": "FAIL",
+          "description": "Caméra change résolution",
+          "input": {
+            "a": {
+              "protocol": "v",
+              "resolution": "r",
+              "ledger": [
+                "a1"
+              ],
+              "seed": "s",
+              "initial": {
+                "water": 4
+              },
+              "law": "L",
+              "future": [
+                "event1"
+              ],
+              "rng": [
+                [
+                  "m",
+                  "occ",
+                  5
+                ]
+              ],
+              "pending": [
+                "due"
+              ],
+              "committed": [
+                "f1"
+              ],
+              "game": "RPG",
+              "queries": []
+            },
+            "b": {
+              "protocol": "v",
+              "resolution": "changed",
+              "ledger": [
+                "a1"
+              ],
+              "seed": "s",
+              "initial": {
+                "water": 4
+              },
+              "law": "L",
+              "future": [
+                "event1"
+              ],
+              "rng": [
+                [
+                  "m",
+                  "occ",
+                  5
+                ]
+              ],
+              "pending": [
+                "due"
+              ],
+              "committed": [
+                "f1"
+              ],
+              "game": "strategy",
+              "queries": [
+                "A",
+                "B",
+                "A"
+              ]
+            }
+          }
+        },
+        {
+          "id": "I23-03",
+          "expected": "FAIL",
+          "description": "RNG décalé",
+          "input": {
+            "a": {
+              "protocol": "v",
+              "resolution": "r",
+              "ledger": [
+                "a1"
+              ],
+              "seed": "s",
+              "initial": {
+                "water": 4
+              },
+              "law": "L",
+              "future": [
+                "event1"
+              ],
+              "rng": [
+                [
+                  "m",
+                  "occ",
+                  5
+                ]
+              ],
+              "pending": [
+                "due"
+              ],
+              "committed": [
+                "f1"
+              ],
+              "game": "RPG",
+              "queries": []
+            },
+            "b": {
+              "protocol": "v",
+              "resolution": "r",
+              "ledger": [
+                "a1"
+              ],
+              "seed": "s",
+              "initial": {
+                "water": 4
+              },
+              "law": "L",
+              "future": [
+                "event1"
+              ],
+              "rng": [
+                [
+                  "m",
+                  "occ",
+                  6
+                ]
+              ],
+              "pending": [
+                "due"
+              ],
+              "committed": [
+                "f1"
+              ],
+              "game": "strategy",
+              "queries": [
+                "A",
+                "B",
+                "A"
+              ]
+            }
+          }
+        },
+        {
+          "id": "I23-04",
+          "expected": "FAIL",
+          "description": "Jeu change loi",
+          "input": {
+            "a": {
+              "protocol": "v",
+              "resolution": "r",
+              "ledger": [
+                "a1"
+              ],
+              "seed": "s",
+              "initial": {
+                "water": 4
+              },
+              "law": "L",
+              "future": [
+                "event1"
+              ],
+              "rng": [
+                [
+                  "m",
+                  "occ",
+                  5
+                ]
+              ],
+              "pending": [
+                "due"
+              ],
+              "committed": [
+                "f1"
+              ],
+              "game": "RPG",
+              "queries": []
+            },
+            "b": {
+              "protocol": "v",
+              "resolution": "r",
+              "ledger": [
+                "a1"
+              ],
+              "seed": "s",
+              "initial": {
+                "water": 4
+              },
+              "law": "L2",
+              "future": [
+                "event1"
+              ],
+              "rng": [
+                [
+                  "m",
+                  "occ",
+                  5
+                ]
+              ],
+              "pending": [
+                "due"
+              ],
+              "committed": [
+                "f1"
+              ],
+              "game": "strategy",
+              "queries": [
+                "A",
+                "B",
+                "A"
+              ]
+            }
+          }
+        },
+        {
+          "id": "I23-05",
+          "expected": "FAIL",
+          "description": "Futur changé",
+          "input": {
+            "a": {
+              "protocol": "v",
+              "resolution": "r",
+              "ledger": [
+                "a1"
+              ],
+              "seed": "s",
+              "initial": {
+                "water": 4
+              },
+              "law": "L",
+              "future": [
+                "event1"
+              ],
+              "rng": [
+                [
+                  "m",
+                  "occ",
+                  5
+                ]
+              ],
+              "pending": [
+                "due"
+              ],
+              "committed": [
+                "f1"
+              ],
+              "game": "RPG",
+              "queries": []
+            },
+            "b": {
+              "protocol": "v",
+              "resolution": "r",
+              "ledger": [
+                "a1"
+              ],
+              "seed": "s",
+              "initial": {
+                "water": 4
+              },
+              "law": "L",
+              "future": [
+                "e2"
+              ],
+              "rng": [
+                [
+                  "m",
+                  "occ",
+                  5
+                ]
+              ],
+              "pending": [
+                "due"
+              ],
+              "committed": [
+                "f1"
+              ],
+              "game": "strategy",
+              "queries": [
+                "A",
+                "B",
+                "A"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "I24",
+      "name": "Causes, import t0, échéances",
+      "requirements": [
+        "E1",
+        "E5",
+        "E7",
+        "E10",
+        "E12"
+      ],
+      "decision_candidates": [
+        "P01-A05",
+        "P01-A08",
+        "P01-A10",
+        "P01-A14"
+      ],
+      "classification": "HARD_CANDIDATE",
+      "status": "R_A_NON_RATIFIE",
+      "predicate": "Frontière initial/externe sourcée; endogène émetteur+parents; échéance liée à planification et date.",
+      "adapter_evidence_required": "Événements et livre de planification.",
+      "scope": "Normalised synthetic trace; adapter and complete runtime unverified",
+      "fixtures": [
+        {
+          "id": "I24-01",
+          "expected": "PASS",
+          "description": "Échéance causée à t0",
+          "input": {
+            "snapshots": [
+              "s0"
+            ],
+            "inputs": [
+              "i1"
+            ],
+            "schedules": [
+              {
+                "event": "scheduled",
+                "due": 10
+              }
+            ],
+            "events": [
+              {
+                "id": "init",
+                "kind": "initial",
+                "t": 0,
+                "mechanism": "",
+                "parents": [],
+                "provenance": "s0"
+              },
+              {
+                "id": "input",
+                "kind": "external",
+                "t": 0,
+                "mechanism": "",
+                "parents": [],
+                "provenance": "i1"
+              },
+              {
+                "id": "scheduled",
+                "kind": "endogenous",
+                "t": 0,
+                "mechanism": "appointment@1",
+                "parents": [
+                  "input"
+                ],
+                "provenance": "trace"
+              },
+              {
+                "id": "due",
+                "kind": "deadline",
+                "t": 10,
+                "mechanism": "timer@1",
+                "parents": [
+                  "scheduled"
+                ],
+                "provenance": "trace"
+              }
+            ]
+          }
+        },
+        {
+          "id": "I24-02",
+          "expected": "FAIL",
+          "description": "Endogène t0 sans parent",
+          "input": {
+            "snapshots": [
+              "s0"
+            ],
+            "inputs": [
+              "i1"
+            ],
+            "schedules": [
+              {
+                "event": "scheduled",
+                "due": 10
+              }
+            ],
+            "events": [
+              {
+                "id": "init",
+                "kind": "initial",
+                "t": 0,
+                "mechanism": "",
+                "parents": [],
+                "provenance": "s0"
+              },
+              {
+                "id": "input",
+                "kind": "external",
+                "t": 0,
+                "mechanism": "",
+                "parents": [],
+                "provenance": "i1"
+              },
+              {
+                "id": "scheduled",
+                "kind": "endogenous",
+                "t": 0,
+                "mechanism": "appointment@1",
+                "parents": [],
+                "provenance": "trace"
+              },
+              {
+                "id": "due",
+                "kind": "deadline",
+                "t": 10,
+                "mechanism": "timer@1",
+                "parents": [
+                  "scheduled"
+                ],
+                "provenance": "trace"
+              }
+            ]
+          }
+        },
+        {
+          "id": "I24-03",
+          "expected": "FAIL",
+          "description": "Échéance sans planification",
+          "input": {
+            "snapshots": [
+              "s0"
+            ],
+            "inputs": [
+              "i1"
+            ],
+            "schedules": [],
+            "events": [
+              {
+                "id": "init",
+                "kind": "initial",
+                "t": 0,
+                "mechanism": "",
+                "parents": [],
+                "provenance": "s0"
+              },
+              {
+                "id": "input",
+                "kind": "external",
+                "t": 0,
+                "mechanism": "",
+                "parents": [],
+                "provenance": "i1"
+              },
+              {
+                "id": "scheduled",
+                "kind": "endogenous",
+                "t": 0,
+                "mechanism": "appointment@1",
+                "parents": [
+                  "input"
+                ],
+                "provenance": "trace"
+              },
+              {
+                "id": "due",
+                "kind": "deadline",
+                "t": 10,
+                "mechanism": "timer@1",
+                "parents": [
+                  "scheduled"
+                ],
+                "provenance": "trace"
+              }
+            ]
+          }
+        },
+        {
+          "id": "I24-04",
+          "expected": "FAIL",
+          "description": "Import sans snapshot",
+          "input": {
+            "snapshots": [],
+            "inputs": [
+              "i1"
+            ],
+            "schedules": [
+              {
+                "event": "scheduled",
+                "due": 10
+              }
+            ],
+            "events": [
+              {
+                "id": "init",
+                "kind": "initial",
+                "t": 0,
+                "mechanism": "",
+                "parents": [],
+                "provenance": "s0"
+              },
+              {
+                "id": "input",
+                "kind": "external",
+                "t": 0,
+                "mechanism": "",
+                "parents": [],
+                "provenance": "i1"
+              },
+              {
+                "id": "scheduled",
+                "kind": "endogenous",
+                "t": 0,
+                "mechanism": "appointment@1",
+                "parents": [
+                  "input"
+                ],
+                "provenance": "trace"
+              },
+              {
+                "id": "due",
+                "kind": "deadline",
+                "t": 10,
+                "mechanism": "timer@1",
+                "parents": [
+                  "scheduled"
+                ],
+                "provenance": "trace"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "I25",
+      "name": "Migration et extension",
+      "requirements": [
+        "E4",
+        "E6",
+        "E7",
+        "E10",
+        "E11"
+      ],
+      "decision_candidates": [
+        "P01-A01",
+        "P01-A09",
+        "P01-A12"
+      ],
+      "classification": "HARD_CANDIDATE",
+      "status": "R_A_NON_RATIFIE",
+      "predicate": "Source intacte; compatible préserve projection et exacts; révision sur branche; extension indépendante préserve hors cône.",
+      "adapter_evidence_required": "Snapshots et manifestes, dépendances et projection.",
+      "scope": "Normalised synthetic trace; adapter and complete runtime unverified",
+      "fixtures": [
+        {
+          "id": "I25-01",
+          "expected": "PASS",
+          "description": "Migration compatible",
+          "input": {
+            "kind": "compatible",
+            "old": {
+              "branch": "b",
+              "protocol": "v1",
+              "ids": [
+                "A"
+              ],
+              "commitments": [
+                "loan"
+              ],
+              "balances": {
+                "cash": "5"
+              },
+              "pending": [
+                "due"
+              ]
+            },
+            "source_after": {
+              "branch": "b",
+              "protocol": "v1",
+              "ids": [
+                "A"
+              ],
+              "commitments": [
+                "loan"
+              ],
+              "balances": {
+                "cash": "5"
+              },
+              "pending": [
+                "due"
+              ]
+            },
+            "new": {
+              "branch": "b",
+              "protocol": "v2",
+              "ids": [
+                "A"
+              ],
+              "commitments": [
+                "loan"
+              ],
+              "balances": {
+                "cash": "5"
+              },
+              "pending": [
+                "due"
+              ]
+            },
+            "projection_old": {
+              "alive": true
+            },
+            "projection_new": {
+              "alive": true
+            }
+          }
+        },
+        {
+          "id": "I25-02",
+          "expected": "FAIL",
+          "description": "Dette perdue",
+          "input": {
+            "kind": "compatible",
+            "old": {
+              "branch": "b",
+              "protocol": "v1",
+              "ids": [
+                "A"
+              ],
+              "commitments": [
+                "loan"
+              ],
+              "balances": {
+                "cash": "5"
+              },
+              "pending": [
+                "due"
+              ]
+            },
+            "source_after": {
+              "branch": "b",
+              "protocol": "v1",
+              "ids": [
+                "A"
+              ],
+              "commitments": [
+                "loan"
+              ],
+              "balances": {
+                "cash": "5"
+              },
+              "pending": [
+                "due"
+              ]
+            },
+            "new": {
+              "branch": "b",
+              "protocol": "v2",
+              "ids": [
+                "A"
+              ],
+              "commitments": [],
+              "balances": {
+                "cash": "5"
+              },
+              "pending": [
+                "due"
+              ]
+            },
+            "projection_old": {
+              "alive": true
+            },
+            "projection_new": {
+              "alive": true
+            }
+          }
+        },
+        {
+          "id": "I25-03",
+          "expected": "FAIL",
+          "description": "Source altérée",
+          "input": {
+            "kind": "compatible",
+            "old": {
+              "branch": "b",
+              "protocol": "v1",
+              "ids": [
+                "A"
+              ],
+              "commitments": [
+                "loan"
+              ],
+              "balances": {
+                "cash": "5"
+              },
+              "pending": [
+                "due"
+              ]
+            },
+            "source_after": {
+              "branch": "b",
+              "protocol": "v1",
+              "ids": [
+                "A"
+              ],
+              "commitments": [
+                "loan"
+              ],
+              "balances": {
+                "cash": "4"
+              },
+              "pending": [
+                "due"
+              ]
+            },
+            "new": {
+              "branch": "b",
+              "protocol": "v2",
+              "ids": [
+                "A"
+              ],
+              "commitments": [
+                "loan"
+              ],
+              "balances": {
+                "cash": "5"
+              },
+              "pending": [
+                "due"
+              ]
+            },
+            "projection_old": {
+              "alive": true
+            },
+            "projection_new": {
+              "alive": true
+            }
+          }
+        },
+        {
+          "id": "I25-04",
+          "expected": "FAIL",
+          "description": "Révision même branche",
+          "input": {
+            "kind": "semantic",
+            "old": {
+              "branch": "b",
+              "protocol": "v1",
+              "ids": [
+                "A"
+              ],
+              "commitments": [
+                "loan"
+              ],
+              "balances": {
+                "cash": "5"
+              },
+              "pending": [
+                "due"
+              ]
+            },
+            "source_after": {
+              "branch": "b",
+              "protocol": "v1",
+              "ids": [
+                "A"
+              ],
+              "commitments": [
+                "loan"
+              ],
+              "balances": {
+                "cash": "5"
+              },
+              "pending": [
+                "due"
+              ]
+            },
+            "new": {
+              "branch": "b",
+              "protocol": "v2",
+              "ids": [
+                "A"
+              ],
+              "commitments": [
+                "loan"
+              ],
+              "balances": {
+                "cash": "5"
+              },
+              "pending": [
+                "due"
+              ]
+            },
+            "projection_old": {
+              "alive": true
+            },
+            "projection_new": {
+              "alive": true
+            }
+          }
+        },
+        {
+          "id": "I25-05",
+          "expected": "PASS",
+          "description": "Révision autre branche",
+          "input": {
+            "kind": "semantic",
+            "old": {
+              "branch": "b",
+              "protocol": "v1",
+              "ids": [
+                "A"
+              ],
+              "commitments": [
+                "loan"
+              ],
+              "balances": {
+                "cash": "5"
+              },
+              "pending": [
+                "due"
+              ]
+            },
+            "source_after": {
+              "branch": "b",
+              "protocol": "v1",
+              "ids": [
+                "A"
+              ],
+              "commitments": [
+                "loan"
+              ],
+              "balances": {
+                "cash": "5"
+              },
+              "pending": [
+                "due"
+              ]
+            },
+            "new": {
+              "branch": "b2",
+              "protocol": "v2",
+              "ids": [
+                "A"
+              ],
+              "commitments": [
+                "loan"
+              ],
+              "balances": {
+                "cash": "5"
+              },
+              "pending": [
+                "due"
+              ]
+            },
+            "projection_old": {
+              "alive": true
+            },
+            "projection_new": {
+              "alive": true
+            }
+          }
+        },
+        {
+          "id": "I25-06",
+          "expected": "FAIL",
+          "description": "Extension modifie hors cône",
+          "input": {
+            "kind": "independent_extension",
+            "old": {
+              "branch": "b",
+              "protocol": "v1",
+              "ids": [
+                "A"
+              ],
+              "commitments": [
+                "loan"
+              ],
+              "balances": {
+                "cash": "5"
+              },
+              "pending": [
+                "due"
+              ]
+            },
+            "source_after": {
+              "branch": "b",
+              "protocol": "v1",
+              "ids": [
+                "A"
+              ],
+              "commitments": [
+                "loan"
+              ],
+              "balances": {
+                "cash": "5"
+              },
+              "pending": [
+                "due"
+              ]
+            },
+            "new": {
+              "branch": "b",
+              "protocol": "v1",
+              "ids": [
+                "A"
+              ],
+              "commitments": [
+                "loan"
+              ],
+              "balances": {
+                "cash": "5"
+              },
+              "pending": [
+                "due"
+              ]
+            },
+            "outside_old": {
+              "weather": 1
+            },
+            "outside_new": {
+              "weather": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "I26",
+      "name": "Témoin interventionnel",
+      "requirements": [
+        "E3",
+        "E9",
+        "E10"
+      ],
+      "decision_candidates": [
+        "P01-A08",
+        "P01-A10",
+        "P01-A11",
+        "P01-A14"
+      ],
+      "classification": "HARD_FOR_CLAIM",
+      "status": "R_A_NON_RATIFIE",
+      "predicate": "Revendication témoin⇒ intervention incarnée admissible/atteignable, contexte apparié, Δvariable et Δobservable non nuls; médiation exige blocage.",
+      "adapter_evidence_required": "Runs et preuve admissibilité; médiation partielle, pas simple attestation adapter.",
+      "scope": "Normalised synthetic trace; adapter and complete runtime unverified",
+      "fixtures": [
+        {
+          "id": "I26-01",
+          "expected": "PASS",
+          "description": "Effet total mesuré",
+          "input": {
+            "claim": "total_effect",
+            "admissible": true,
+            "reachable": true,
+            "incarnated": true,
+            "base": {
+              "seed": "s",
+              "initial": "same",
+              "other_inputs": [
+                "i"
+              ],
+              "variable": 1,
+              "observable": 10
+            },
+            "alt": {
+              "seed": "s",
+              "initial": "same",
+              "other_inputs": [
+                "i"
+              ],
+              "variable": 2,
+              "observable": 7
+            }
+          }
+        },
+        {
+          "id": "I26-02",
+          "expected": "FAIL",
+          "description": "Variable inchangée",
+          "input": {
+            "claim": "total_effect",
+            "admissible": true,
+            "reachable": true,
+            "incarnated": true,
+            "base": {
+              "seed": "s",
+              "initial": "same",
+              "other_inputs": [
+                "i"
+              ],
+              "variable": 1,
+              "observable": 10
+            },
+            "alt": {
+              "seed": "s",
+              "initial": "same",
+              "other_inputs": [
+                "i"
+              ],
+              "variable": 1,
+              "observable": 7
+            }
+          }
+        },
+        {
+          "id": "I26-03",
+          "expected": "FAIL",
+          "description": "Action auteur",
+          "input": {
+            "claim": "total_effect",
+            "admissible": true,
+            "reachable": true,
+            "incarnated": false,
+            "base": {
+              "seed": "s",
+              "initial": "same",
+              "other_inputs": [
+                "i"
+              ],
+              "variable": 1,
+              "observable": 10
+            },
+            "alt": {
+              "seed": "s",
+              "initial": "same",
+              "other_inputs": [
+                "i"
+              ],
+              "variable": 2,
+              "observable": 7
+            }
+          }
+        },
+        {
+          "id": "I26-04",
+          "expected": "FAIL",
+          "description": "Médiation sans contrôle",
+          "input": {
+            "claim": "mediated",
+            "admissible": true,
+            "reachable": true,
+            "incarnated": true,
+            "base": {
+              "seed": "s",
+              "initial": "same",
+              "other_inputs": [
+                "i"
+              ],
+              "variable": 1,
+              "observable": 10
+            },
+            "alt": {
+              "seed": "s",
+              "initial": "same",
+              "other_inputs": [
+                "i"
+              ],
+              "variable": 2,
+              "observable": 7
+            }
+          }
+        },
+        {
+          "id": "I26-05",
+          "expected": "FAIL",
+          "description": "Autre graine",
+          "input": {
+            "claim": "total_effect",
+            "admissible": true,
+            "reachable": true,
+            "incarnated": true,
+            "base": {
+              "seed": "s",
+              "initial": "same",
+              "other_inputs": [
+                "i"
+              ],
+              "variable": 1,
+              "observable": 10
+            },
+            "alt": {
+              "seed": "different",
+              "initial": "same",
+              "other_inputs": [
+                "i"
+              ],
+              "variable": 2,
+              "observable": 7
+            }
+          }
+        },
+        {
+          "id": "I26-06",
+          "expected": "PASS",
+          "description": "Contrôle médiateur",
+          "input": {
+            "claim": "mediated",
+            "admissible": true,
+            "reachable": true,
+            "incarnated": true,
+            "base": {
+              "seed": "s",
+              "initial": "same",
+              "other_inputs": [
+                "i"
+              ],
+              "variable": 1,
+              "observable": 10
+            },
+            "alt": {
+              "seed": "s",
+              "initial": "same",
+              "other_inputs": [
+                "i"
+              ],
+              "variable": 2,
+              "observable": 7
+            },
+            "block": {
+              "intervention": "same_alt",
+              "variable": 1,
+              "observable": 9
+            }
+          }
+        },
+        {
+          "id": "I26-07",
+          "expected": "OPEN",
+          "description": "Non testé",
+          "input": {
+            "claim": "NON_TESTE"
+          }
+        }
+      ]
+    },
+    {
+      "id": "I27",
+      "name": "Lore endogène",
+      "requirements": [
+        "E5",
+        "E10",
+        "E12"
+      ],
+      "decision_candidates": [
+        "P01-A10",
+        "P01-A14"
+      ],
+      "classification": "HARD_CANDIDATE",
+      "status": "R_A_NON_RATIFIE",
+      "predicate": "Découverte issue de projet actif, ressources, prérequis, mécanisme; date du lore seule interdite.",
+      "adapter_evidence_required": "Traces projets et campagnes avec/sans découverte; pas preuve globale ici.",
+      "scope": "Normalised synthetic trace; adapter and complete runtime unverified",
+      "fixtures": [
+        {
+          "id": "I27-01",
+          "expected": "PASS",
+          "description": "Projet actif",
+          "input": {
+            "projects": [
+              {
+                "id": "p",
+                "active": true,
+                "resources": 5,
+                "prereqs": [
+                  "k"
+                ]
+              }
+            ],
+            "discoveries": [
+              {
+                "project": "p",
+                "mechanism": "research@1",
+                "resources": 2,
+                "prereqs": [
+                  "k"
+                ],
+                "trigger": "project_progress"
+              }
+            ]
+          }
+        },
+        {
+          "id": "I27-02",
+          "expected": "FAIL",
+          "description": "Date scénaristique",
+          "input": {
+            "projects": [
+              {
+                "id": "p",
+                "active": true,
+                "resources": 5,
+                "prereqs": [
+                  "k"
+                ]
+              }
+            ],
+            "discoveries": [
+              {
+                "project": "p",
+                "mechanism": "research@1",
+                "resources": 2,
+                "prereqs": [
+                  "k"
+                ],
+                "trigger": "lore_date"
+              }
+            ]
+          }
+        },
+        {
+          "id": "I27-03",
+          "expected": "FAIL",
+          "description": "Projet abandonné",
+          "input": {
+            "projects": [
+              {
+                "id": "p",
+                "active": false,
+                "resources": 5,
+                "prereqs": [
+                  "k"
+                ]
+              }
+            ],
+            "discoveries": [
+              {
+                "project": "p",
+                "mechanism": "research@1",
+                "resources": 2,
+                "prereqs": [
+                  "k"
+                ],
+                "trigger": "project_progress"
+              }
+            ]
+          }
+        },
+        {
+          "id": "I27-04",
+          "expected": "PASS",
+          "description": "Absence de découverte",
+          "input": {
+            "projects": [
+              {
+                "id": "p",
+                "active": false,
+                "resources": 5,
+                "prereqs": [
+                  "k"
+                ]
+              }
+            ],
+            "discoveries": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "I28",
+      "name": "Équivalence inter-résolution",
+      "requirements": [
+        "E1",
+        "E4",
+        "E6",
+        "E7",
+        "E8",
+        "E10"
+      ],
+      "decision_candidates": [
+        "P01-A13",
+        "P01-A16"
+      ],
+      "classification": "PROFILE_CONDITIONAL",
+      "status": "R_A_NON_RATIFIE",
+      "predicate": "R1 exact; fort: commutation; faible: distance de lois jointes et effets ≤ seuils pré-enregistrés; sinon OPEN.",
+      "adapter_evidence_required": "Trajectoires fines/grossières et interventions appariées. TV et seuil 0 illustratifs seulement.",
+      "scope": "Normalised synthetic trace; adapter and complete runtime unverified",
+      "fixtures": [
+        {
+          "id": "I28-01",
+          "expected": "PASS",
+          "description": "Même loi jointe et effets",
+          "input": {
+            "profile": "weak",
+            "exact_a": {
+              "count": 2,
+              "debt": "5",
+              "fact": "A alive"
+            },
+            "exact_b": {
+              "count": 2,
+              "debt": "5",
+              "fact": "A alive"
+            },
+            "trajectories_a": [
+              [
+                "poor",
+                "sick"
+              ],
+              [
+                "rich",
+                "well"
+              ]
+            ],
+            "trajectories_b": [
+              [
+                "poor",
+                "sick"
+              ],
+              [
+                "rich",
+                "well"
+              ]
+            ],
+            "interventions_a": [
+              [
+                1
+              ],
+              [
+                0
+              ]
+            ],
+            "interventions_b": [
+              [
+                1
+              ],
+              [
+                0
+              ]
+            ],
+            "thresholds": {
+              "pre_registered": true,
+              "trajectory_tv": 0,
+              "intervention_tv": 0
+            }
+          }
+        },
+        {
+          "id": "I28-02",
+          "expected": "FAIL",
+          "description": "Marges égales corrélation inversée",
+          "input": {
+            "profile": "weak",
+            "exact_a": {
+              "count": 2,
+              "debt": "5",
+              "fact": "A alive"
+            },
+            "exact_b": {
+              "count": 2,
+              "debt": "5",
+              "fact": "A alive"
+            },
+            "trajectories_a": [
+              [
+                "poor",
+                "sick"
+              ],
+              [
+                "rich",
+                "well"
+              ]
+            ],
+            "trajectories_b": [
+              [
+                "poor",
+                "well"
+              ],
+              [
+                "rich",
+                "sick"
+              ]
+            ],
+            "interventions_a": [
+              [
+                1
+              ],
+              [
+                0
+              ]
+            ],
+            "interventions_b": [
+              [
+                1
+              ],
+              [
+                0
+              ]
+            ],
+            "thresholds": {
+              "pre_registered": true,
+              "trajectory_tv": 0,
+              "intervention_tv": 0
+            }
+          }
+        },
+        {
+          "id": "I28-03",
+          "expected": "FAIL",
+          "description": "Même futur marginal, effets opposés",
+          "input": {
+            "profile": "weak",
+            "exact_a": {
+              "count": 2,
+              "debt": "5",
+              "fact": "A alive"
+            },
+            "exact_b": {
+              "count": 2,
+              "debt": "5",
+              "fact": "A alive"
+            },
+            "trajectories_a": [
+              [
+                "poor",
+                "sick"
+              ],
+              [
+                "rich",
+                "well"
+              ]
+            ],
+            "trajectories_b": [
+              [
+                "poor",
+                "sick"
+              ],
+              [
+                "rich",
+                "well"
+              ]
+            ],
+            "interventions_a": [
+              [
+                1
+              ],
+              [
+                0
+              ]
+            ],
+            "interventions_b": [
+              [
+                -1
+              ],
+              [
+                0
+              ]
+            ],
+            "thresholds": {
+              "pre_registered": true,
+              "trajectory_tv": 0,
+              "intervention_tv": 0
+            }
+          }
+        },
+        {
+          "id": "I28-04",
+          "expected": "FAIL",
+          "description": "Dette exacte perdue",
+          "input": {
+            "profile": "weak",
+            "exact_a": {
+              "count": 2,
+              "debt": "5",
+              "fact": "A alive"
+            },
+            "exact_b": {
+              "count": 2,
+              "debt": "4",
+              "fact": "A alive"
+            },
+            "trajectories_a": [
+              [
+                "poor",
+                "sick"
+              ],
+              [
+                "rich",
+                "well"
+              ]
+            ],
+            "trajectories_b": [
+              [
+                "poor",
+                "sick"
+              ],
+              [
+                "rich",
+                "well"
+              ]
+            ],
+            "interventions_a": [
+              [
+                1
+              ],
+              [
+                0
+              ]
+            ],
+            "interventions_b": [
+              [
+                1
+              ],
+              [
+                0
+              ]
+            ],
+            "thresholds": {
+              "pre_registered": true,
+              "trajectory_tv": 0,
+              "intervention_tv": 0
+            }
+          }
+        },
+        {
+          "id": "I28-05",
+          "expected": "OPEN",
+          "description": "Seuil non choisi",
+          "input": {
+            "profile": "weak",
+            "exact_a": {
+              "count": 2,
+              "debt": "5",
+              "fact": "A alive"
+            },
+            "exact_b": {
+              "count": 2,
+              "debt": "5",
+              "fact": "A alive"
+            },
+            "trajectories_a": [
+              [
+                "poor",
+                "sick"
+              ],
+              [
+                "rich",
+                "well"
+              ]
+            ],
+            "trajectories_b": [
+              [
+                "poor",
+                "sick"
+              ],
+              [
+                "rich",
+                "well"
+              ]
+            ],
+            "interventions_a": [
+              [
+                1
+              ],
+              [
+                0
+              ]
+            ],
+            "interventions_b": [
+              [
+                1
+              ],
+              [
+                0
+              ]
+            ],
+            "thresholds": null
+          }
+        },
+        {
+          "id": "I28-06",
+          "expected": "PASS",
+          "description": "Fort, cas fini",
+          "input": {
+            "profile": "strong",
+            "exact_a": {
+              "count": 2,
+              "debt": "5",
+              "fact": "A alive"
+            },
+            "exact_b": {
+              "count": 2,
+              "debt": "5",
+              "fact": "A alive"
+            },
+            "trajectories_a": [
+              [
+                "poor",
+                "sick"
+              ],
+              [
+                "rich",
+                "well"
+              ]
+            ],
+            "trajectories_b": [
+              [
+                "poor",
+                "sick"
+              ],
+              [
+                "rich",
+                "well"
+              ]
+            ],
+            "interventions_a": [
+              [
+                1
+              ],
+              [
+                0
+              ]
+            ],
+            "interventions_b": [
+              [
+                1
+              ],
+              [
+                0
+              ]
+            ],
+            "thresholds": {
+              "pre_registered": true,
+              "trajectory_tv": 0,
+              "intervention_tv": 0
+            }
+          }
+        },
+        {
+          "id": "I28-07",
+          "expected": "FAIL",
+          "description": "Fort, trajectoire divergente",
+          "input": {
+            "profile": "strong",
+            "exact_a": {
+              "count": 2,
+              "debt": "5",
+              "fact": "A alive"
+            },
+            "exact_b": {
+              "count": 2,
+              "debt": "5",
+              "fact": "A alive"
+            },
+            "trajectories_a": [
+              [
+                "poor",
+                "sick"
+              ],
+              [
+                "rich",
+                "well"
+              ]
+            ],
+            "trajectories_b": [
+              [
+                "rich",
+                "well"
+              ],
+              [
+                "poor",
+                "sick"
+              ]
+            ],
+            "interventions_a": [
+              [
+                1
+              ],
+              [
+                0
+              ]
+            ],
+            "interventions_b": [
+              [
+                1
+              ],
+              [
+                0
+              ]
+            ],
+            "thresholds": {
+              "pre_registered": true,
+              "trajectory_tv": 0,
+              "intervention_tv": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "I29",
+      "name": "Arity effective et cas hérités",
+      "requirements": [
+        "E1",
+        "E5",
+        "E9",
+        "E10",
+        "E12"
+      ],
+      "decision_candidates": [
+        "P01-A14",
+        "P01-A20"
+      ],
+      "classification": "PROFILE_CONDITIONAL",
+      "status": "R_A_NON_RATIFIE",
+      "predicate": "Facteur effectif si contraste univarié à autres fixés change résultat; classes sémantiques distinctes. Strict≥2; hybride≥2 ou 1 justifié; causal≥1; hérités liés à cause.",
+      "adapter_evidence_required": "Tables de vérité ou interventions contrôlées; identifiants non alias; preuve limitée au domaine.",
+      "scope": "Normalised synthetic trace; adapter and complete runtime unverified",
+      "fixtures": [
+        {
+          "id": "I29-01",
+          "expected": "PASS",
+          "description": "Deux facteurs d'une conjonction",
+          "input": {
+            "kind": "endogenous",
+            "profile": "strict",
+            "factor_ids": [
+              "need",
+              "capacity"
+            ],
+            "rows": [
+              {
+                "factors": [
+                  0,
+                  0
+                ],
+                "output": 0
+              },
+              {
+                "factors": [
+                  1,
+                  0
+                ],
+                "output": 0
+              },
+              {
+                "factors": [
+                  0,
+                  1
+                ],
+                "output": 0
+              },
+              {
+                "factors": [
+                  1,
+                  1
+                ],
+                "output": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "I29-02",
+          "expected": "FAIL",
+          "description": "F(x,y)=x, y décoratif",
+          "input": {
+            "kind": "endogenous",
+            "profile": "strict",
+            "factor_ids": [
+              "need",
+              "capacity"
+            ],
+            "rows": [
+              {
+                "factors": [
+                  0,
+                  0
+                ],
+                "output": 0
+              },
+              {
+                "factors": [
+                  1,
+                  0
+                ],
+                "output": 1
+              },
+              {
+                "factors": [
+                  0,
+                  1
+                ],
+                "output": 0
+              },
+              {
+                "factors": [
+                  1,
+                  1
+                ],
+                "output": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "I29-03",
+          "expected": "FAIL",
+          "description": "Deux alias",
+          "input": {
+            "kind": "endogenous",
+            "profile": "strict",
+            "factor_ids": [
+              "need",
+              "need"
+            ],
+            "rows": [
+              {
+                "factors": [
+                  0,
+                  0
+                ],
+                "output": 0
+              },
+              {
+                "factors": [
+                  1,
+                  0
+                ],
+                "output": 0
+              },
+              {
+                "factors": [
+                  0,
+                  1
+                ],
+                "output": 0
+              },
+              {
+                "factors": [
+                  1,
+                  1
+                ],
+                "output": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "I29-04",
+          "expected": "FAIL",
+          "description": "Échéance orpheline",
+          "input": {
+            "kind": "deadline",
+            "schedule": null,
+            "t": 10
+          }
+        },
+        {
+          "id": "I29-05",
+          "expected": "PASS",
+          "description": "Monofactoriel justifié hybride",
+          "input": {
+            "kind": "endogenous",
+            "profile": "hybrid",
+            "factor_ids": [
+              "need",
+              "capacity"
+            ],
+            "rows": [
+              {
+                "factors": [
+                  0,
+                  0
+                ],
+                "output": 0
+              },
+              {
+                "factors": [
+                  1,
+                  0
+                ],
+                "output": 1
+              },
+              {
+                "factors": [
+                  0,
+                  1
+                ],
+                "output": 0
+              },
+              {
+                "factors": [
+                  1,
+                  1
+                ],
+                "output": 1
+              }
+            ],
+            "justification": "seuil physique"
+          }
+        },
+        {
+          "id": "I29-06",
+          "expected": "PASS",
+          "description": "Échéance engagée",
+          "input": {
+            "kind": "deadline",
+            "schedule": {
+              "event": "e0",
+              "due": 10
+            },
+            "t": 10
+          }
+        },
+        {
+          "id": "I29-07",
+          "expected": "PASS",
+          "description": "Condition initiale",
+          "input": {
+            "kind": "initial",
+            "snapshot_provenance": "sha:snapshot"
+          }
+        },
+        {
+          "id": "I29-08",
+          "expected": "OPEN",
+          "description": "Profil non choisi",
+          "input": {
+            "kind": "endogenous",
+            "profile": "undecided",
+            "factor_ids": [
+              "need",
+              "capacity"
+            ],
+            "rows": [
+              {
+                "factors": [
+                  0,
+                  0
+                ],
+                "output": 0
+              },
+              {
+                "factors": [
+                  1,
+                  0
+                ],
+                "output": 0
+              },
+              {
+                "factors": [
+                  0,
+                  1
+                ],
+                "output": 0
+              },
+              {
+                "factors": [
+                  1,
+                  1
+                ],
+                "output": 1
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

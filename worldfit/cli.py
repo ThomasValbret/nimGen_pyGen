@@ -45,6 +45,10 @@ def main(argv=None):
     chronicle.add_argument('--parameters',help='Paramètres sociaux de jeu JSON ou @fichier')
     chronicle.add_argument('--actions',default='[]',help='Interventions JSON ou @fichier')
     chronicle.add_argument('--output',default='results/social/manual')
+    town=sub.add_parser('town',help='Simuler une ville procédurale avec économie, objets, relations et déplacements')
+    town.add_argument('--seed',default='town-a');town.add_argument('--population',type=int,default=166)
+    town.add_argument('--days',type=int,default=30);town.add_argument('--output',default='results/town/manual')
+    town.add_argument('--actions',default='[]');town.add_argument('--parameters')
     args=p.parse_args(argv)
     if args.command=='run':
         from .pipeline import run
@@ -102,3 +106,10 @@ def main(argv=None):
             parameters=json_argument(args.parameters) if args.parameters else None)
         print(json.dumps(result,ensure_ascii=False,indent=2))
 
+
+    elif args.command=='town':
+        from .town_life import simulate_town
+        result=simulate_town(args.output,seed=args.seed,population=args.population,days=args.days,
+            actions=json_argument(args.actions),
+            parameters=json_argument(args.parameters) if args.parameters else None)
+        print(json.dumps(result,ensure_ascii=False,indent=2))

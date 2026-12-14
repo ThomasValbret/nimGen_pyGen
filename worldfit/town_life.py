@@ -364,7 +364,10 @@ class TownWorld(SocialWorld):
             self._event("rent",payer,prop["owner"],{"property":bid,"paid":paid,"arrears":prop["arrears"]},
                         [("lease_due",due),("household_liquidity_before",funds)], observers=tenants+[prop["owner"]])
             if prop["missed_periods"] >= self.tp["rent_grace_periods"]:
-                self._relocate(tenants,"shelter-0","rent_default",bid)
+                used=sum(p["alive"] and p["home"]=="shelter-0" for p in self.persons.values())
+                capacity=self.town["buildings"]["shelter-0"]["capacity"]
+                dest="shelter-0" if used+len(tenants)<=capacity else "park-0"
+                self._relocate(tenants,dest,"rent_default",bid)
                 prop["tenants"],prop["residents"] = [],[]
                 prop["arrears"],prop["missed_periods"] = 0,0
                 if due > paid:
@@ -483,8 +486,15 @@ class TownWorld(SocialWorld):
                         [("available_seat",s["id"]),("education_and_choice",{"education":pr["education"],"score":score})])
 
     def _household_members(self, uid):
-        home = self.persons[uid]["home"]
-        return [v for v,p in self.persons.items() if p["alive"] and p["home"]==home]
+        home=self.persons[uid]["home"]
+        pr=self.profile(uid)
+        # Sharing a shelter or street does not create kinship or spending rights.
+        family={uid,*pr["parents"],*pr["children"]}
+        if pr.get("spouse") and not pr["separated"]:
+            family.add(pr["spouse"])
+        for parent in pr["parents"]:
+            family.update(self.profile(parent)["children"])
+        return sorted(v for v in family if self.persons[v]["alive"] and self.persons[v]["home"]==home)
 
     def _friend(self,a,b):
         ra,rb=self.persons[a]["relations"][b],self.persons[b]["relations"][a]
@@ -771,7 +781,10 @@ class TownWorld(SocialWorld):
             if self._is_work_now(target) and q["position"]==self.profile(target)["work"]["place"]:
                 return
             if action=="intimate_time":
-                if p["age_years"]<18 or q["age_years"]<18 or not p["relations"][target]["consent"] or not q["relations"][uid]["consent"]:
+                if (p["age_years"]<18 or q["age_years"]<18 or not p["relations"][target]["consent"]
+                    or not q["relations"][uid]["consent"] or self._is_work_now(target)
+                    or target in self.profile(uid)["parents"]+self.profile(uid)["children"]
+                    or (set(self.profile(uid)["parents"])&set(self.profile(target)["parents"]))):
                     return
                 r=q["relations"][uid]
                 reply=r["attraction"]+r["attachment"]//3-(0 if self.profile(target).get("spouse")==uid else self._values(target)["commitment"]//2)
@@ -794,7 +807,6 @@ class TownWorld(SocialWorld):
                 obj=self.objects.get(item)
                 if not obj or obj["location"]!=place or "play" not in obj["affordances"] or obj["durability"]<=0:
                     return
-                self._use(obj)
             # Ordinary invitations require positive willingness too.
             if action!="intimate_time":
                 if self._is_work_now(target):
@@ -804,6 +816,8 @@ class TownWorld(SocialWorld):
                 if reply<0 or q["body"]["fatigue"]>850:
                     self._event("invitation_refused",uid,target,{"kind":action},[("proposal",choice["score"]),("recipient_evaluation",reply)],observers=[uid,target],causes=[choice["cause"]])
                     return
+            if action=="play":
+                self._use(obj)
             self._experience(uid,target,action,650,causes=[choice["cause"]])
             self.town["busy_participants"].append(target)
             q["activity"]["current"]="socialize"
@@ -876,7 +890,7 @@ class TownWorld(SocialWorld):
         elif action=="repair":
             self._repair(uid,place)
         elif action=="home_time":
-            family=[v for v in self._present(place,exclude=[uid]) if self.persons[v]["home"]==p["home"]]
+            family=[v for v in self._present(place,exclude=[uid]) if v in self._household_members(uid)]
             family=[v for v in family if v not in self.town["busy_participants"] and not self._is_work_now(v)]
             family=[v for v in family if self._preference(v,"social")+self.persons[v]["relations"][uid]["attachment"]//2>=0]
             if family:
@@ -1149,7 +1163,8 @@ class TownWorld(SocialWorld):
                  "buildings":dict(Counter(b["kind"] for b in self.town["buildings"].values())),
                  "professions":dict(Counter(self.profile(u)["profession"] for u in self.persons)),
                  "tenants":sum(len(p["tenants"]) for p in self.town["properties"].values()),
-                 "shelter_residents":sum(p["home"]=="shelter-0" for p in self.persons.values()),
+                 "shelter_residents":sum(p["home"]=="shelter-0" for p in self.persons.values() if p["alive"]),
+                 "without_roof":sum(p["home"]=="park-0" for p in self.persons.values() if p["alive"]),
                  "property_owners":len({p["owner"] for p in self.town["properties"].values()}),
                  "assets":dict(Counter(o["town_type"] for o in self.objects.values() if o.get("active") and "town_type" in o)),
                  "trade_counts":deepcopy(self.town["trade_counts"]),

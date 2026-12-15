@@ -267,6 +267,26 @@
       "pass": true
     },
     {
+      "id": "C02_post_commit_snapshot_revalidates",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "C03_unflagged_stale_pending_rejects",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "error": "stale event read in fixture",
+      "pass": true
+    },
+    {
+      "id": "C04_flagged_unknown_pending_key_rejects",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "error": "unknown pending read key",
+      "pass": true
+    },
+    {
       "id": "C_reject_missing_right",
       "expected": true,
       "actual": true,
@@ -334,8 +354,8 @@
     }
   ],
   "summary": {
-    "passed": 51,
-    "total": 51,
+    "passed": 54,
+    "total": 54,
     "failed": []
   },
   "vectors": {
@@ -382,5 +402,24 @@
   },
   "scope": "Reference boundary fixture only: no G2 runtime adapter, no distribution other than bounded/u-open, no production D3 or R2. Handoff fixture changes representation label but not actual representation.",
   "environment": "V8 code execution; no platform portability claim",
-  "preregistration": "preregistration.json"
+  "preregistration": "preregistration.json",
+  "regression": {
+    "pre_fix": {
+      "passed": 53,
+      "total": 54,
+      "failed": [
+        "C02_post_commit_snapshot_revalidates"
+      ]
+    },
+    "pre_fix_failures": [
+      {
+        "id": "C02_post_commit_snapshot_revalidates",
+        "expected": true,
+        "actual": "REJECT",
+        "error": "stale event read in fixture",
+        "pass": false
+      }
+    ],
+    "fix": "Pending obligations with changed read versions remain recorded, marked revalidation_required; unknown read keys rejected. Execution of marked obligations requires revalidation by a future scheduler, not implemented in this fixture."
+  }
 }

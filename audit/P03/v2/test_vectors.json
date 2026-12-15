@@ -1,0 +1,208 @@
+{
+  "rng": {
+    "algorithms": {
+      "sha256": {
+        "cpu_s_for_20000": 0.05420815400000001,
+        "calls_per_cpu_s": 368948.1844373449,
+        "first_words": [
+          "16964119132730328414",
+          "1230394764605376897",
+          "1256510269834453545",
+          "14273278374088040970"
+        ],
+        "counts_10": [
+          1999,
+          2006,
+          2011,
+          2015,
+          2062,
+          1983,
+          1916,
+          1971,
+          2051,
+          1986
+        ],
+        "chi_square_descriptive": 7.6049999999999995,
+        "unique_words": 20000
+      },
+      "blake2b": {
+        "cpu_s_for_20000": 0.06204156400000005,
+        "calls_per_cpu_s": 322364.53613580705,
+        "first_words": [
+          "5382597141263985133",
+          "6400090897779725523",
+          "6093831764003582819",
+          "12170148749072832891"
+        ],
+        "counts_10": [
+          2016,
+          2007,
+          2013,
+          1975,
+          1959,
+          1980,
+          2031,
+          2026,
+          2038,
+          1955
+        ],
+        "chi_square_descriptive": 4.143,
+        "unique_words": 20000
+      },
+      "philox": {
+        "cpu_s_for_20000": 0.19264082299999996,
+        "calls_per_cpu_s": 103820.15446435257,
+        "first_words": [
+          "14115819122164752297",
+          "631128964855263540",
+          "16465943454747993338",
+          "17846172213225574176"
+        ],
+        "counts_10": [
+          2043,
+          2045,
+          2027,
+          1988,
+          2016,
+          1913,
+          2087,
+          1930,
+          1922,
+          2029
+        ],
+        "chi_square_descriptive": 15.983,
+        "unique_words": 20000
+      },
+      "threefry": {
+        "cpu_s_for_20000": 0.18448081799999994,
+        "calls_per_cpu_s": 108412.35537019359,
+        "first_words": [
+          "15940505872317651313",
+          "5188448816399897024",
+          "14317541554860774469",
+          "14679013659058257971"
+        ],
+        "counts_10": [
+          1997,
+          2002,
+          2067,
+          2021,
+          2007,
+          1981,
+          2001,
+          2045,
+          1972,
+          1907
+        ],
+        "chi_square_descriptive": 8.405999999999999,
+        "unique_words": 20000
+      }
+    },
+    "fair_two_equal_claimants": {
+      "sha256": [
+        493,
+        507
+      ],
+      "blake2b": [
+        521,
+        479
+      ],
+      "philox": [
+        494,
+        506
+      ],
+      "threefry": [
+        512,
+        488
+      ]
+    },
+    "static_UID": [
+      1000,
+      0
+    ],
+    "note": "Descriptive only; no independence or security certification. Counter generators include SHA256 address mapping; Python implementation."
+  },
+  "arithmetic": {
+    "steps": 200000,
+    "recurrence": "17/60 per minute minus 3 every 47; exact same inputs, continuous observation on minute lattice; separate from engine fixture",
+    "profiles": {
+      "fraction": {
+        "final_exact": "131705/3",
+        "error": "0",
+        "error_float": 0.0,
+        "cpu_s": 0.1172743570000001,
+        "first_ge_1000_min": 4546
+      },
+      "numerator60": {
+        "final_exact": "131705/3",
+        "error": "0",
+        "error_float": 0.0,
+        "cpu_s": 0.014420254999999882,
+        "first_ge_1000_min": 4546
+      },
+      "fixed6": {
+        "final_exact": "219508/5",
+        "error": "-1/15",
+        "error_float": -0.06666666666666667,
+        "cpu_s": 0.015394348999999918,
+        "first_ge_1000_min": 4546
+      },
+      "fixed9": {
+        "final_exact": "219508333/5000",
+        "error": "-1/15000",
+        "error_float": -6.666666666666667e-05,
+        "cpu_s": 0.0152422430000001,
+        "first_ge_1000_min": 4546
+      },
+      "float64": {
+        "final_exact": "754224890291679/17179869184",
+        "error": "-3683/51539607552",
+        "error_float": -7.145960504810016e-08,
+        "cpu_s": 0.01864125299999997,
+        "first_ge_1000_min": 4546
+      }
+    }
+  },
+  "clock": {
+    "rows": [
+      {
+        "years": 0,
+        "int_microseconds": "0",
+        "float64_ulp_us": 4.940656e-318,
+        "one_us_distinct": true,
+        "tenth_us_distinct": true,
+        "int64_fits": true
+      },
+      {
+        "years": 100,
+        "int_microseconds": "3153600000000000",
+        "float64_ulp_us": 0.476837158203125,
+        "one_us_distinct": true,
+        "tenth_us_distinct": false,
+        "int64_fits": true
+      },
+      {
+        "years": 200,
+        "int_microseconds": "6307200000000000",
+        "float64_ulp_us": 0.95367431640625,
+        "one_us_distinct": true,
+        "tenth_us_distinct": false,
+        "int64_fits": true
+      }
+    ],
+    "fold_utc": [
+      "2026-10-25T00:30:00+00:00",
+      "2026-10-25T01:30:00+00:00"
+    ],
+    "gap_roundtrip": "2026-03-29T03:30:00+02:00",
+    "tzdb": "host tzdata (record separately, no pinned civil calendar in fixture)"
+  },
+  "dense_dispatch": {
+    "n": 100000,
+    "slots": 2048,
+    "sorted_cpu_s": 0.03216585000000016,
+    "heap_cpu_s": 0.0906696199999999,
+    "wheel_cpu_s": 0.04010849299999997,
+    "scope": "offline bounded dense arrivals; not full mechanisms, no queue updates/cancellations"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "version": "P03.v2.0-candidate",
+  "status": "R_CANDIDATE_NOT_RATIFIED",
+  "parents": {
+    "G1": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+    "G2": "94fd654febe73f0c54c094fbd17e37aec80f8662"
+  },
+  "contract_version": "P01-0.1",
+  "time": {
+    "tick_unit": "microsecond",
+    "epoch": "world-specific physical origin; signed int64 checked nonnegative elapsed ticks",
+    "origin_required": true,
+    "phase": "nonnegative causal microstep; do not identify phase with worker/order",
+    "ordering": [
+      "tick",
+      "phase",
+      "dependency DAG/SCC barrier",
+      "semantic conflict policy",
+      "stable transition ID (only commuting residual ties)"
+    ],
+    "fixture_tick": "minute; exact multiply by 60_000_000; reject nonintegral inverse",
+    "civil_calendar": "versioned calendar + zone/rules + fold or explicit gap resolution; no civil month as duration; future reforms branch/ledger",
+    "biological_clock": "state dependent integrated exposure, age, residence time, hazard; stored with units and last update",
+    "player_clock": "presentation/pacing only; action carries simulation tick and rights; no authoritative mutation by screen time",
+    "deadline": "absolute tick/phase, stable occurrence/parents, versioned condition, invalidate on read/rate change",
+    "jump_bound": "min of pending deadlines, inputs invalidation, guard roots, validity horizon, solver error bound, requested observation requiring materialization; passive query cannot affect RNG",
+    "zero_delay": "topologically evaluate DAG; SCC solve explicitly or bound phase budget and fail closed; never silently drop events"
+  },
+  "numeric": {
+    "canonical": "G1 JSON exchange: int/strings/bool/null, sorted UTF-8 keys; forbid floating authoritative state, distinguish IDs and display names; specify Unicode and unit schema before D3",
+    "conserved": "checked int64 or wider accumulator, quantities with unit + dimension + scale, exact residual, explicit rounding ledger; no silent saturation",
+    "oracle": "Fraction rational for finite small tests; exact numerator with declared denominator for compatible rates",
+    "approximate": "strict float64 only declared local solver, fixed operation/reduction policy, no fast-math/FMA contraction unless explicitly in profile; quantize commit with error budget and guard bracketing; no claim D3",
+    "rule": "When exact integer numerator fits, prefer it; otherwise rational/residual or fixed-point per dimension with measured error; continuous dynamics may have different method/step",
+    "overflow": "reject before addition/multiplication/scale conversion; prove bound including cross products; no wrap except RNG words",
+    "rounding": "ties-to-even default candidate for quantization; causal event lattice ceil crossing; never use rounding to generate stock; export residual",
+    "hashes": "canonical committed state hash separate from causal trace hash, scheduler caches excluded; protocol includes encoding version"
+  },
+  "rng": {
+    "default_test_profile": "sha256-addressed fixture v2 (not production migration)",
+    "alternatives": [
+      "BLAKE2b-64 address digest",
+      "Philox4x32-10",
+      "Threefry2x64-20",
+      "keyed PRF HMAC for security-sensitive separable use; not benchmarked",
+      "stateful independent streams only for isolated reversible solver internals, never authoritative cross-component draw"
+    ],
+    "seed_type": "canonical nonempty string, reject implicit coercion at public port; fixture still uses str(seed)",
+    "address_fields": [
+      "domain/version",
+      "world_id",
+      "canonical_seed",
+      "mechanism_id",
+      "mechanism_revision",
+      "sorted distinct semantic roles (role,uid)",
+      "stable occurrence_id",
+      "purpose",
+      "draw_index",
+      "distribution_revision"
+    ],
+    "branch_policy": "same inherited identity + protocol + same inputs gives common random numbers; new semantic occurrence gets new identity, fork id not implicit salt; explicit resampling is new recorded protocol/domain",
+    "occurrence": "derive from semantic parent IDs + occurrence kind + stable participant/episode local index or calendar rule instance; never global event sequence, tick alone, insertion index, name, or resolution level",
+    "byte_mapping": "fixture canonical ASCII JSON list; SHA-256 of canonical [P03.bits.v2, address ASCII JSON string, rejection attempt]; SHA first 8 bytes big endian; BLAKE2b digest_size=8 of same bytes; Philox maps first six SHA little-endian uint32 words ctr/key, output word0 + word1<<32; Threefry first four SHA little-endian uint64 words ctr/key output word0",
+    "distribution": "bounded exact unbiased via rejection x < floor(2^64/n)*n then x mod n; attempt within draw, abort on budget. Bernoulli rational via bounded denominator; categorical cumulative integer weights; open uniform midpoint of top 52 bits for fixture hazard only",
+    "hazard": "persist one target/budget per episode, H(t)=integral lambda, root at first crossing, update remaining hazard under changed rate; fixture uses one constant rate/episode and ceil(-log1p(-u)*1e6), libm not D3; never sample again solely from step/promotion",
+    "collision": "address schema and typed validation; reject duplicate roles; compare input tuple, distinguish address alias/digest collision/output tie; 100k diagnostic only",
+    "D1": "same protocol/data/commands/environment; 4 algorithms replay tests pass scoped",
+    "D2": "same semantic inputs permutation/name/worker counts 1/2/4/8 passes immutable proposals; no full shared writes/distributed certification",
+    "D3": "OPEN; known-answer core matches 6 official vectors, independent machine/compiler/transform/serialization not certified"
+  },
+  "commit": {
+    "proposal": "pure reads versioned state + time + addressed draws; returns conditions, rights, writes, flows, events, pending, invalidates",
+    "commit": "global barrier or relevant contention domain, verify read revisions and authority, balance, rights, causal parents; deterministic semantic allocation then stable ordering for commuting outputs; reject yields zero writes/flows/events/pending/invalidates",
+    "rollback": "only uncommitted speculation; committed facts immutable; explicit new branch/migration for changed protocol"
+  }
+}

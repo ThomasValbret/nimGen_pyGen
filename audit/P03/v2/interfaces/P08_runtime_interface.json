@@ -1,0 +1,56 @@
+{
+  "version": "P03.v2.0-candidate",
+  "status": "R_CANDIDATE_NOT_RATIFIED",
+  "parents": {
+    "G1": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+    "G2": "94fd654febe73f0c54c094fbd17e37aec80f8662"
+  },
+  "contract_version": "P01-0.1",
+  "purpose": "persistence/replay/parallel scheduler evidence",
+  "checkpoint": [
+    "engine and scheduler revision",
+    "canonical serialization version",
+    "world/branch/parent/protocol/data/parameter SHAs",
+    "resolution profile and authority",
+    "physical tick/phase and calendar profile",
+    "committed state and ledger, last updates, residuals, hazard budgets, stable obligations",
+    "event and transition IDs and parents",
+    "pending physical deadlines including cancellation/version, no cached root identity required",
+    "state_hash and trace prefix hash with sequence scope"
+  ],
+  "transaction": "immutable proposals with revision reads; commit atomic transition+flows+events+pending+invalidations/checkpoint watermark; retry stale proposal; no side effects on rejection",
+  "replay": "D1 same manifest, D2 changed proposal worker count/partition with same conflict policy, D3 independent platform; changed profile creates migration/branch, not pretend identical history",
+  "parallel": "partition by dependency/authority, same-time noncommuting resource arbitration barrier; pure proposals parallel; deterministic merge and exact reductions; speculative only precommit with cancellation",
+  "measure_columns": [
+    "n",
+    "days",
+    "seed",
+    "engine",
+    "rng",
+    "workers",
+    "cpu_s",
+    "wall_s",
+    "cpu_per_365d",
+    "peak_rss_kib",
+    "trace_bytes",
+    "scheduler_round",
+    "flow_eval",
+    "guard_eval",
+    "root_eval",
+    "heap_push",
+    "heap_pop",
+    "stale_root",
+    "proposal_eval",
+    "rng_calls",
+    "trace_hash",
+    "state_hash"
+  ],
+  "storage": "stream causal hash; retain committed facts and causal references; compression/checkpoint policy must not drop obligations or replay evidence; fixture trace_bytes is JSON line logical bytes, not database size",
+  "acceptance": [
+    "atomic crash/recovery and fork replay byte-identical",
+    "checkpoint and pending resumption equivalence",
+    "parallel conflict and independent mechanism perturbation",
+    "D3 across x86 and ARM Nim compiler/library and transforms; migration keeps old events"
+  ],
+  "gate": "PARTIAL: no persistence crash test, no distributed or D3 proof"
+}

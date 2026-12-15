@@ -1,0 +1,44 @@
+{
+  "version": "P03.v2.0-candidate",
+  "status": "R_CANDIDATE_NOT_RATIFIED",
+  "parents": {
+    "G1": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+    "G2": "94fd654febe73f0c54c094fbd17e37aec80f8662"
+  },
+  "contract_version": "P01-0.1",
+  "purpose": "pure function recipe and time validity",
+  "signature": "propose(context, immutable versioned reads, params, now, requested_horizon, semantic draws) -> TransitionProposal + HorizonCertificate",
+  "inputs": [
+    "G2 mechanism ID and exact bound read/write/projection IDs",
+    "domain/unit/scale/value/status and validity",
+    "parameter provenance revision",
+    "at.tick/phase / duration",
+    "addressed draw request by occurrence/roles/purpose/index/distribution revision"
+  ],
+  "outputs": [
+    "proposed writes/flows/events/pending/invalidates (G1)",
+    "next_hard_deadline/guard bracket or proof none in interval",
+    "valid_until and dependency generations",
+    "error_bound per observable, residual and overflow status",
+    "optional analytic flow / solver profile ID"
+  ],
+  "alternatives": [
+    "exact formula or conservation/lookup",
+    "piecewise or bounded integration",
+    "semi-Markov integrated hazard",
+    "coupled solver for SCC with residual and iteration limits"
+  ],
+  "constraints": [
+    "read views only; one writer per owned field; compare revisions on commit",
+    "calibration offline, freeze parameter versions; no adaptive runtime fitting of causal laws",
+    "reject unresolved crossing, missing units, unauthorized writes, nonconvergence",
+    "never fit projection as independent stock; split at impulses and changed rate",
+    "use full pending hazard target over interruptions"
+  ],
+  "acceptance": [
+    "G1 schema + semantic checks",
+    "oracle/error curves on identical mechanisms and ablations",
+    "guard and validity certificate with measured tolerances; no default R2 acceptance"
+  ],
+  "gate": "PARTIAL: interface and M40 candidate reference; no functions calibrated"
+}

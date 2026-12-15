@@ -1,0 +1,151 @@
+{
+  "contract_version": "P01-0.1",
+  "world_id": "p03-fixture",
+  "branch_id": "p03-candidate",
+  "protocol_id": "P03.v2.0-candidate",
+  "resolution_policy_id": "fixture-minute-exact",
+  "transition_id": "M03/care/day/0/P000001/grant/transition",
+  "at": {
+    "tick": 28800000000,
+    "phase": 2
+  },
+  "mechanism": {
+    "uid": "M03",
+    "revision": "fixture.v2"
+  },
+  "trigger": {
+    "kind": "endogenous",
+    "parent_event_ids": [
+      "day/0/request/P000001",
+      "day/0/capacity"
+    ],
+    "evidence_id": "fixture:claim",
+    "schedule_id": null
+  },
+  "action": {
+    "mode": "system",
+    "mechanism_id": "M03",
+    "operation": "reserve"
+  },
+  "reads": [
+    {
+      "key": {
+        "world_id": "p03-fixture",
+        "subject_id": "clinic",
+        "schema_id": "commun.capacite_de_service[service]",
+        "domain": "simulation",
+        "indices": [
+          "care"
+        ]
+      },
+      "expected_revision": "0",
+      "actual_revision": "0",
+      "evidence_id": "fixture:daily_quota"
+    }
+  ],
+  "preconditions": [
+    {
+      "id": "capacity_available",
+      "satisfied": true,
+      "evidence_id": "fixture:capacity_available"
+    }
+  ],
+  "rights": {
+    "id": "eligible_claim",
+    "satisfied": true,
+    "evidence_id": "fixture:eligible_claim"
+  },
+  "rng": [
+    {
+      "domain": "p03.address.v2",
+      "seed": "17",
+      "mechanism_id": "M03",
+      "revision": "fixture.v2",
+      "roles": [
+        {
+          "role": "subject",
+          "uid": "P000001"
+        }
+      ],
+      "occurrence_id": "care/day/0",
+      "purpose": "lottery",
+      "index": 0,
+      "distribution_revision": "u64.v1",
+      "result": "1230394764605376897"
+    }
+  ],
+  "status": "committed",
+  "writes": [
+    {
+      "key": {
+        "world_id": "p03-fixture",
+        "subject_id": "clinic",
+        "schema_id": "commun.droits_de_reservation",
+        "domain": "simulation",
+        "indices": [
+          "P000001",
+          "0"
+        ]
+      },
+      "owner_id": "clinic",
+      "authority_id": "clinic-reservations",
+      "expected_revision": "0",
+      "new_revision": "1",
+      "value": {
+        "holder_uid": "P000001",
+        "quantity": 1,
+        "unit": "dose"
+      },
+      "provenance": {
+        "kind": "invented",
+        "source": "P03.v2 fixture",
+        "revision": "fixture.v2",
+        "method": "M03 synthetic reservation analogue",
+        "domain": "simulation"
+      }
+    }
+  ],
+  "flows": [],
+  "events": [
+    {
+      "id": "M03/care/day/0/P000001/grant",
+      "kind": "endogenous",
+      "at": {
+        "tick": 28800000000,
+        "phase": 2
+      },
+      "parents": [
+        "day/0/request/P000001",
+        "day/0/capacity"
+      ],
+      "mechanism_id": "M03",
+      "provenance": {
+        "kind": "invented",
+        "source": "P03.v2 fixture",
+        "revision": "fixture.v2",
+        "method": "M03 synthetic reservation analogue",
+        "domain": "simulation"
+      }
+    }
+  ],
+  "pending": [
+    {
+      "id": "M04/care/day/0/P000001/arrival",
+      "scheduled_by": "M03/care/day/0/P000001/grant",
+      "due": {
+        "tick": 33180000000,
+        "phase": 3
+      },
+      "target_id": "P000001",
+      "condition_id": "valid_reservation"
+    }
+  ],
+  "invalidates": [],
+  "provenance": {
+    "kind": "invented",
+    "source": "P03.v2 fixture",
+    "revision": "fixture.v2",
+    "method": "M03 synthetic reservation analogue",
+    "domain": "simulation"
+  }
+}

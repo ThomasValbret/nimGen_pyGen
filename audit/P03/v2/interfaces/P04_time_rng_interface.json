@@ -1,0 +1,44 @@
+{
+  "version": "P03.v2.0-candidate",
+  "status": "R_CANDIDATE_NOT_RATIFIED",
+  "parents": {
+    "G1": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+    "G2": "94fd654febe73f0c54c094fbd17e37aec80f8662"
+  },
+  "contract_version": "P01-0.1",
+  "purpose": "representation independent time and addressed draws; no change of law on zoom",
+  "imports": [
+    "numeric_rng_protocol.json",
+    "G1 transition schema",
+    "G2 exact owned ports"
+  ],
+  "snapshot_required": [
+    "world_id",
+    "protocol_id",
+    "resolution_policy_id",
+    "uid or cohort anchor",
+    "at.tick/phase",
+    "state and units/scale/residual",
+    "last_update_at",
+    "committed event IDs",
+    "pending physical deadlines/occurrence IDs/parents/versions",
+    "integrated hazard target and accumulated budget per episode",
+    "calendar profile and instance IDs",
+    "R1 identity, custody, capacity and ledger",
+    "R2 approximation profile/uncertainty"
+  ],
+  "operations": {
+    "advance": "advance(owner, from_at, to_at, bound, reads, profile) -> proposal; reject if to_at > horizon",
+    "next_boundary": "min(deadlines, guards, validity horizon, external input)",
+    "project": "project(state, time, obligations, residuals, hazards) -> summary + latent constraints + pending; never discard committed obligations",
+    "lift": "lift(summary, constraints, anchors, same RNG protocol) -> compatible realization or reject; no re-draw on query or promotion",
+    "transfer": "one atomic authority handoff at barrier, invalidate old scheduler caches only; preserve semantic occurrences and pending effects"
+  },
+  "acceptance": [
+    "fine/coarse loop with identical R1, measured R2 distributions/interventions",
+    "passive observation permutations must not change committed trace",
+    "resume across representation preserves hazard remainder and deadline",
+    "refinement does not consume stock twice; audit rejected lifts"
+  ],
+  "gate": "PARTIAL: no resolution transfers executed"
+}

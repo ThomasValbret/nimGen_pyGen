@@ -1,0 +1,601 @@
+{
+  "version": "P03-b2.3-candidate",
+  "status": "R_NOT_RATIFIED",
+  "extends": "P03-b2.1-candidate",
+  "g2": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+  "scope": "Candidate extension, not a normative FMI implementation. JSON schemas structural; semantic assertions in rules require runtime adapter.",
+  "consumers": [
+    "P04",
+    "P05",
+    "P08"
+  ],
+  "schemas": {
+    "solverRequest": {
+      "type": "object",
+      "properties": {
+        "scc_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "equation_revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mechanism_uids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "snapshot_hash": {
+          "type": "string",
+          "minLength": 1
+        },
+        "now": {
+          "type": "object",
+          "properties": {
+            "tick": {
+              "type": "string",
+              "pattern": "^(0|-?[1-9][0-9]*)$"
+            },
+            "microstep": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]*)$"
+            },
+            "phase": {
+              "enum": [
+                "snapshot",
+                "propose",
+                "resolve",
+                "commit",
+                "notify"
+              ]
+            }
+          },
+          "required": [
+            "tick",
+            "microstep",
+            "phase"
+          ],
+          "additionalProperties": false
+        },
+        "read_versions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string",
+                "minLength": 1
+              },
+              "version": {
+                "type": "string",
+                "minLength": 1
+              },
+              "owner_uid": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "key",
+              "version",
+              "owner_uid"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "port_bindings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "schema_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "instance_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "authority_key": {
+                "type": "string",
+                "minLength": 1
+              },
+              "unit_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "temporal_role": {
+                "enum": [
+                  "instantaneous",
+                  "previous",
+                  "proposed",
+                  "committed"
+                ]
+              }
+            },
+            "required": [
+              "schema_uid",
+              "instance_uid",
+              "authority_key",
+              "unit_uid",
+              "temporal_role"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "numeric_profile_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "domain_profile_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "solver_profile_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "root_selection_policy_uid": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "residual_profile_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "iteration_budget": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "scc_uid",
+        "equation_revision",
+        "mechanism_uids",
+        "snapshot_hash",
+        "now",
+        "read_versions",
+        "port_bindings",
+        "numeric_profile_uid",
+        "domain_profile_uid",
+        "solver_profile_uid",
+        "root_selection_policy_uid",
+        "residual_profile_uid",
+        "iteration_budget"
+      ],
+      "additionalProperties": false
+    },
+    "solverResult": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "unique_verified",
+            "candidate_root",
+            "nonunique",
+            "inconsistent",
+            "nonconverged",
+            "out_of_domain",
+            "stale",
+            "blocked"
+          ]
+        },
+        "snapshot_hash": {
+          "type": "string",
+          "minLength": 1
+        },
+        "residuals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "equation_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "unit_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "value": {
+                "type": "string",
+                "minLength": 1
+              },
+              "scale": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "equation_uid",
+              "unit_uid",
+              "value",
+              "scale"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "iteration_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "proposed_values": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "authority_key": {
+                "type": "string",
+                "minLength": 1
+              },
+              "expected_version": {
+                "type": "string",
+                "minLength": 1
+              },
+              "numeric_profile_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "unit_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "value": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "authority_key",
+              "expected_version",
+              "numeric_profile_uid",
+              "unit_uid",
+              "value"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "uniqueness_evidence_uid": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "selection_evidence_uid": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "status",
+        "snapshot_hash",
+        "residuals",
+        "iteration_count",
+        "proposed_values",
+        "uniqueness_evidence_uid",
+        "selection_evidence_uid",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "couplingRequest": {
+      "type": "object",
+      "properties": {
+        "coupling_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "from_tick": {
+          "type": "string",
+          "pattern": "^(0|-?[1-9][0-9]*)$"
+        },
+        "requested_to_tick": {
+          "type": "string",
+          "pattern": "^(0|-?[1-9][0-9]*)$"
+        },
+        "snapshot_hash": {
+          "type": "string",
+          "minLength": 1
+        },
+        "read_versions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string",
+                "minLength": 1
+              },
+              "version": {
+                "type": "string",
+                "minLength": 1
+              },
+              "owner_uid": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "key",
+              "version",
+              "owner_uid"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "boundary_contract_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "policy_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "numeric_profile_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "allow_early_return": {
+          "type": "boolean"
+        },
+        "max_iterations": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "coupling_uid",
+        "from_tick",
+        "requested_to_tick",
+        "snapshot_hash",
+        "read_versions",
+        "boundary_contract_uid",
+        "policy_uid",
+        "numeric_profile_uid",
+        "allow_early_return",
+        "max_iterations"
+      ],
+      "additionalProperties": false
+    },
+    "couplingResult": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "proposed",
+            "early_return",
+            "retry_smaller_step",
+            "refused",
+            "blocked"
+          ]
+        },
+        "snapshot_hash": {
+          "type": "string",
+          "minLength": 1
+        },
+        "last_successful_tick": {
+          "type": "string",
+          "pattern": "^(0|-?[1-9][0-9]*)$"
+        },
+        "proposed_transfers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "transaction_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source_authority_key": {
+                "type": "string",
+                "minLength": 1
+              },
+              "destination_authority_key": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source_port_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "destination_port_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "unit_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "numeric_profile_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "quantity": {
+                "type": "string",
+                "minLength": 1
+              },
+              "from_tick": {
+                "type": "string",
+                "pattern": "^(0|-?[1-9][0-9]*)$"
+              },
+              "to_tick": {
+                "type": "string",
+                "pattern": "^(0|-?[1-9][0-9]*)$"
+              },
+              "external_source_uid": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "transaction_uid",
+              "source_authority_key",
+              "destination_authority_key",
+              "source_port_uid",
+              "destination_port_uid",
+              "unit_uid",
+              "numeric_profile_uid",
+              "quantity",
+              "from_tick",
+              "to_tick",
+              "external_source_uid"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "boundary_residuals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "unit_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "value": {
+                "type": "string",
+                "minLength": 1
+              },
+              "scale": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "unit_uid",
+              "value",
+              "scale"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "iterations": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "event_uids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "status",
+        "snapshot_hash",
+        "last_successful_tick",
+        "proposed_transfers",
+        "boundary_residuals",
+        "iterations",
+        "event_uids",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "border": {
+      "type": "object",
+      "properties": {
+        "transaction_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_authority_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "destination_authority_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_port_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "destination_port_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unit_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "numeric_profile_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "quantity": {
+          "type": "string",
+          "minLength": 1
+        },
+        "from_tick": {
+          "type": "string",
+          "pattern": "^(0|-?[1-9][0-9]*)$"
+        },
+        "to_tick": {
+          "type": "string",
+          "pattern": "^(0|-?[1-9][0-9]*)$"
+        },
+        "external_source_uid": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "transaction_uid",
+        "source_authority_key",
+        "destination_authority_key",
+        "source_port_uid",
+        "destination_port_uid",
+        "unit_uid",
+        "numeric_profile_uid",
+        "quantity",
+        "from_tick",
+        "to_tick",
+        "external_source_uid"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "rules": [
+    "Classify edges at actual port instance and version. Do not equate G2 documentary SCC with instantaneous algebraic cycle. Pure acyclic direct feedthrough can be evaluated topologically; unresolved edges block relevant solve. A true instantaneous SCC needs declared equations, consistent initial/boundary conditions and domain.",
+    "Snapshot/reads are immutable during nonlinear or partitioned iteration. No public fact, consumed resource, RNG occurrence counter or queued obligation may be committed by speculative trial. Commit only after validating authority, read versions, residual budget in appropriate units, domain and convergence.",
+    "Uniqueness or explicit semantic branch/root selection is required when the result changes world facts. Small residual alone insufficient. Solver failure/inconsistent/nonunique without policy returns refusal or explicit request for smaller step; never silently insert delay or fix root using traversal.",
+    "Each internal conservative transfer uses one transaction UID, one signed quantity in agreed unit and paired debit/credit at the same declared boundary. Source/sink requires documented external source. Approximate residual and exact ledger are separate; track rounding/quantization residual explicitly.",
+    "Co-simulation must expose proposed interval, actual reached time, discontinuities/thresholds, error estimate and retry semantics. Shorten/repeat an interval from saved snapshot before commit. Preserve all coupled subsystems at the same accepted frontier; no local publication before global commit.",
+    "Speculative execution is optional; safe commit frontier requires proof that no earlier admissible event can arrive, not merely count of currently observed events. A full closed synthetic batch is a limited safe frontier; distributed runtime needs lookahead or equivalent GVT/anti-message semantics, storage and cost validation.",
+    "Preserve paused hazard threshold, integrated hazard, residual and active age when aborting or handing off. Retry same occurrence with identical semantic address unless law explicitly declares new occurrence."
+  ],
+  "evidence": [
+    "scc_temporal_audit.json",
+    "solver_receipt.json C01-C04",
+    "guard_receipt.json C05-C06",
+    "cosim_receipt.json C07"
+  ],
+  "open": [
+    "209 compiled prior/projection conflicts; 62 unresolved compiled reads",
+    "actual per-instance authority and typed equations",
+    "production numeric tolerances and conditioning",
+    "distributed rollback and safe frontier",
+    "Nim portability and R2"
+  ]
+}

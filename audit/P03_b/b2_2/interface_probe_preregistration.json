@@ -1,0 +1,59 @@
+{
+  "version": "b2.2-interface-probe",
+  "scope": "Fixture only; source contracts b2.1, actual family/port UIDs, synthetic entities, owner and versions. No production authorities or R2.",
+  "cases": [
+    [
+      "valid",
+      "accept"
+    ],
+    [
+      "overlap authority",
+      "reject"
+    ],
+    [
+      "owner mismatch",
+      "reject"
+    ],
+    [
+      "stale write",
+      "reject"
+    ],
+    [
+      "missing parent",
+      "reject"
+    ],
+    [
+      "duplicate event UID",
+      "reject"
+    ],
+    [
+      "past due",
+      "reject"
+    ],
+    [
+      "hazard residual mismatch",
+      "reject"
+    ],
+    [
+      "hazard age missing",
+      "reject"
+    ],
+    [
+      "read/write unit mismatch",
+      "reject"
+    ],
+    [
+      "unknown port UID",
+      "reject"
+    ],
+    [
+      "refusal writes",
+      "reject"
+    ],
+    [
+      "paused hazard reset on handoff",
+      "reject"
+    ]
+  ],
+  "requirements": "Validate schema copies for consistency and selected semantic predicates beyond shape. Hazard arithmetic exact rational or integer fixture; no float tolerance. No production adapter."
+}

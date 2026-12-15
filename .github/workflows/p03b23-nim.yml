@@ -1,0 +1,28 @@
+name: P03-b2.3 Nim raw RNG portability
+on:
+  push:
+    branches:
+      - audit/p03-b-2026-12-15
+    paths:
+      - 'audit/P03_b/b2_3/portable_rng.nim'
+      - 'audit/P03_b/b2_3/verify_nim.py'
+      - '.github/workflows/p03b23-nim.yml'
+permissions:
+  contents: read
+jobs:
+  raw-rng:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout isolated audit commit
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install distribution Nim compiler
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends nim gcc clang
+          nim --version
+          uname -a
+      - name: Compare raw words against Python oracle
+        run: python3 -B audit/P03_b/b2_3/verify_nim.py

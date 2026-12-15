@@ -1,0 +1,11 @@
+{
+  "status": "PRE_REGISTERED_FOR_ADDITIONAL_PYTHON_CAMPAIGN",
+  "previous": "ebf86e8a1af1b7e0ad0fedee86360005860a9299",
+  "historical_needs_and_2D_collisions": "Exploratory results already observed, not preregistered. Preserve these as exploratory, not confirmatory.",
+  "design": {
+    "rng": "Compare historical FNV1a/SplitMix32 exact source, historical runtime SHA-256 exact source, typed HMAC-SHA256, Philox4x64 NumPy, Threefry2x32-20 explicit implementation. Fixed seed 1379, 5000 distinct structured addresses, same mapping per profile across serial, permutation, 1/2/4 workers, independent added namespace. Count value mismatches; known-answer vector Threefry zero. Per-profile CPU, elapsed, RSS (process high-water, not allocation). No RNG quality certification. Compare Python FNV u32 vectors to V8 committed sample.",
+    "scheduler": "same event set, same order by due and stable ID, heap vs daily scan; 200-year Gregorian horizon 73048 days; 100,1000,10000 events; 3 repetitions; deterministic integer kernel and no-op scheduler-only mode; report CPU, wall, RSS per process; no memory ranking if baseline dominates.",
+    "numeric": "exact 0.1*100000 scaled integer and Fraction oracle, Decimal context 34, float; strict overflow before cast, stable reductions, serialization reject floats in historical GameWorld. Calendar Europe/Paris DST ambiguous local times: fold=0/1; nonexistent wall time roundtrip; no adoption of future tzdb policy.",
+    "limits": "one Linux/x86 environment, no full D3, no production authority or calibrated outcomes."
+  }
+}

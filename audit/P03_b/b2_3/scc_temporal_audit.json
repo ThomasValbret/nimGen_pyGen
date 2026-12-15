@@ -1,0 +1,3175 @@
+{
+  "g2": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+  "source_blobs": {
+    "scc_plan.json": "37eff1de9563c7696d3ab3c748cf84720c4274b8",
+    "dependency_edges.csv": "2ae057bba706ede5bfc7faf7543cf4f4268e97cf",
+    "candidate_items.jsonl": "4ef6cdd07b46ee3219f7f72a5d8f391e43eb8b25",
+    "mechanism_contracts_candidates.jsonl": "79c75b6cc07291c76fc6b9d29b8335f6a80baf51"
+  },
+  "scope": "Recomputed candidate SCCs from G2 explicit projections and compiled candidate reads; documentary topology only. Excluded prior/commit edges from strict graph, retained ambiguity separately; no authority or state equations invented.",
+  "counts": {
+    "nodes": 3632,
+    "edges": 12587,
+    "explicit_projection": 377,
+    "compiled_projection": 335,
+    "ambiguous_compiled": 271,
+    "conflict_with_prior": 209,
+    "unresolved_compiled": 62
+  },
+  "candidateGraphs": [
+    {
+      "name": "explicit_projection",
+      "edge_rows": 377,
+      "unique_edges": 377,
+      "nontrivial": [],
+      "self_loops": [],
+      "interpretation": "Documentary candidates, not proven algebraic equations."
+    },
+    {
+      "name": "explicit_plus_unresolved_compiled",
+      "edge_rows": 439,
+      "unique_edges": 439,
+      "nontrivial": [],
+      "self_loops": [],
+      "interpretation": "Documentary candidates, not proven algebraic equations."
+    },
+    {
+      "name": "explicit_plus_all_compiled",
+      "edge_rows": 712,
+      "unique_edges": 648,
+      "nontrivial": [
+        [
+          {
+            "uid": "p02:205641b910130500",
+            "label": "individu.vitesse_apprentissage[competence]"
+          },
+          {
+            "uid": "p02:4480fbe28c4f44fd",
+            "label": "individu.competence_effective[competence]"
+          },
+          {
+            "uid": "p02:9b0851cea754b0b1",
+            "label": "individu.vitesse_oubli[competence]"
+          }
+        ],
+        [
+          {
+            "uid": "p02:190d3131e2012c01",
+            "label": "individu.poids_attachement"
+          },
+          {
+            "uid": "p02:1cecf1e9a4302b11",
+            "label": "individu.preference_activite[acte]"
+          },
+          {
+            "uid": "p02:212eb2793eadcd81",
+            "label": "individu.colere"
+          },
+          {
+            "uid": "p02:38cd004318f17a6d",
+            "label": "individu.peur"
+          },
+          {
+            "uid": "p02:454f3f965a307e2c",
+            "label": "individu.joie"
+          },
+          {
+            "uid": "p02:45f03b28b92d4850",
+            "label": "individu.cout_changement_intention"
+          },
+          {
+            "uid": "p02:462a9fc2821c8e86",
+            "label": "individu.modele_consequences[action]"
+          },
+          {
+            "uid": "p02:4a125bdcef652a7b",
+            "label": "individu.attention_disponible"
+          },
+          {
+            "uid": "p02:52be7885ac5a56a8",
+            "label": "individu.poids_autonomie"
+          },
+          {
+            "uid": "p02:5dac14da5b3426d2",
+            "label": "individu.satisfaction_activite[acte]"
+          },
+          {
+            "uid": "p02:61e8b0628b79f1ba",
+            "label": "individu.aversion[objet]"
+          },
+          {
+            "uid": "p02:62bda8e283b2d2d3",
+            "label": "individu.attachement[objet]"
+          },
+          {
+            "uid": "p02:80df5d0963a414d5",
+            "label": "individu.culpabilite"
+          },
+          {
+            "uid": "p02:83aea4299a0905cc",
+            "label": "individu.horizon_projection"
+          },
+          {
+            "uid": "p02:90446fffddee8058",
+            "label": "individu.sentiment_autonomie"
+          },
+          {
+            "uid": "p02:909a72746878bc36",
+            "label": "individu.curiosite"
+          },
+          {
+            "uid": "p02:95432617535d556a",
+            "label": "individu.intention_engagee"
+          },
+          {
+            "uid": "p02:977bf6ee051d7ef7",
+            "label": "individu.aversion_incertitude"
+          },
+          {
+            "uid": "p02:9960f31b9949ffb2",
+            "label": "individu.ennui"
+          },
+          {
+            "uid": "p02:aaddd8b080a0c71a",
+            "label": "individu.reactivite_stress"
+          },
+          {
+            "uid": "p02:b028a36e575cb809",
+            "label": "individu.poids_survie"
+          },
+          {
+            "uid": "p02:d6486ca45c6970d0",
+            "label": "individu.plasticite_attachement[objet]"
+          },
+          {
+            "uid": "p02:d78a6d38ae8896aa",
+            "label": "individu.charge_stress"
+          },
+          {
+            "uid": "p02:eb07e65065bbdd9c",
+            "label": "individu.poids_curiosite"
+          },
+          {
+            "uid": "p02:ecd2f825472c48ee",
+            "label": "individu.actualisation_percue[delai,beneficiaire]"
+          },
+          {
+            "uid": "p02:f270d8c30422eb47",
+            "label": "individu.force_habitude[contexte,action]"
+          }
+        ],
+        [
+          {
+            "uid": "p02:222c83a3afd45998",
+            "label": "individu.capacite_fonctionnelle[organe]"
+          },
+          {
+            "uid": "p02:9093cf9bd2e16473",
+            "label": "individu.production_pathogene[agent_variant]"
+          },
+          {
+            "uid": "p02:cf91af37c067f4f2",
+            "label": "individu.charge_pathogene[agent_variant]"
+          },
+          {
+            "uid": "p02:d1fec0fd6faf95c2",
+            "label": "individu.clairance_pathogene[agent_variant]"
+          }
+        ],
+        [
+          {
+            "uid": "p02:a94ad1735174b7c8",
+            "label": "individu.confiance[personne,domaine]"
+          },
+          {
+            "uid": "p02:e977d5448ee1a400",
+            "label": "individu.plasticite_confiance[relation]"
+          }
+        ]
+      ],
+      "self_loops": [
+        "p02:62bda8e283b2d2d3",
+        "p02:61e8b0628b79f1ba",
+        "p02:977bf6ee051d7ef7",
+        "p02:d78a6d38ae8896aa",
+        "p02:212eb2793eadcd81",
+        "p02:4480fbe28c4f44fd",
+        "p02:80df5d0963a414d5",
+        "p02:909a72746878bc36",
+        "p02:9960f31b9949ffb2",
+        "p02:1334a2b7fa762ea5",
+        "p02:f270d8c30422eb47",
+        "p02:6ecc4275ee9b8421",
+        "p02:2bbe072bc6ca0b1b",
+        "p02:454f3f965a307e2c",
+        "p02:38cd004318f17a6d",
+        "p02:190d3131e2012c01",
+        "p02:52be7885ac5a56a8",
+        "p02:f3a6604d4d076b90",
+        "p02:eb07e65065bbdd9c",
+        "p02:278c455a6749d300",
+        "p02:edd7ffd73667d38c",
+        "p02:33e25143a9a41951",
+        "p02:35bbcf909ee5ccc6",
+        "p02:3c56550028e064f8",
+        "p02:b028a36e575cb809",
+        "p02:1cecf1e9a4302b11",
+        "p02:be1811d16b240c8d",
+        "p02:aaddd8b080a0c71a",
+        "p02:5dac14da5b3426d2",
+        "p02:83d2f9c55df0897d",
+        "p02:90446fffddee8058",
+        "p02:f492ae99a1b9da89"
+      ],
+      "interpretation": "Documentary candidates, not proven algebraic equations."
+    }
+  ],
+  "components": [
+    {
+      "kind": "structural_candidate",
+      "index": 2999,
+      "size": 3,
+      "items": [
+        {
+          "uid": "p02:bd811fc69da23a98",
+          "label": "espece.carbone_par_reservoir"
+        },
+        {
+          "uid": "p02:ce152a1818221222",
+          "label": "espece.temperature_ocean[astre,cellule]"
+        },
+        {
+          "uid": "p02:d42b897a55d6959c",
+          "label": "### M24 — Émissions, climat, météo et exposition territoriale"
+        }
+      ],
+      "internal_edges": {
+        "participation/unspecified": 2,
+        "candidate_read/versioned_prior_read": 2,
+        "candidate_write_proposal/commit_or_delayed": 2
+      },
+      "explicit_projection_scc": [],
+      "explicit_self_loops": [],
+      "status": "A_REQUIRE_PORT_TEMPORAL_BINDING_BEFORE_ALGEBRAIC_SOLVE"
+    },
+    {
+      "kind": "structural_candidate",
+      "index": 3028,
+      "size": 262,
+      "items": [
+        {
+          "uid": "p02:010012a44a0a0434",
+          "label": "extension.champ_radiatif[cellule,spectre]"
+        },
+        {
+          "uid": "p02:017db310bc3d8538",
+          "label": "commun.provenance_percue[agent,message]"
+        },
+        {
+          "uid": "p02:02c383b375be6d3f",
+          "label": "commun.pratiques_effectives[groupe]"
+        },
+        {
+          "uid": "p02:02e799cb9d0b0862",
+          "label": "individu.droits_acces[objet]"
+        },
+        {
+          "uid": "p02:0304002975df436e",
+          "label": "R.politique"
+        },
+        {
+          "uid": "p02:06a114f089c881d5",
+          "label": "individu.seuil_besoin_sortie[besoin]"
+        },
+        {
+          "uid": "p02:06aec4ffdfcef73c",
+          "label": "commun.capacite_de_liaison[type]"
+        },
+        {
+          "uid": "p02:08b560e3d3140b09",
+          "label": "extension.phase_circadienne"
+        },
+        {
+          "uid": "p02:099cd7459ab57609",
+          "label": "individu.mandats"
+        },
+        {
+          "uid": "p02:0ddbc1aab64bd87b",
+          "label": "extension.instruction_recue[episode,competence]"
+        },
+        {
+          "uid": "p02:0e51afcfd1890036",
+          "label": "commun.engagements"
+        },
+        {
+          "uid": "p02:0f4a5fc1277326d9",
+          "label": "individu.besoin_actif[besoin]"
+        },
+        {
+          "uid": "p02:11648d65f8af8590",
+          "label": "R.travailler"
+        },
+        {
+          "uid": "p02:12f92aa5f37071aa",
+          "label": "village_ilot.nutriments_disponibles[element]"
+        },
+        {
+          "uid": "p02:1334a2b7fa762ea5",
+          "label": "individu.exposition_toxique_cumulee[agent]"
+        },
+        {
+          "uid": "p02:162b1bd02caf7c53",
+          "label": "commun.sauvegardes_verifiables"
+        },
+        {
+          "uid": "p02:1886f70932a074e9",
+          "label": "individu.reserve_eau_corporelle"
+        },
+        {
+          "uid": "p02:190d3131e2012c01",
+          "label": "individu.poids_attachement"
+        },
+        {
+          "uid": "p02:19a9bc4fedf198e0",
+          "label": "commun.couverture_active[contrat]"
+        },
+        {
+          "uid": "p02:1b9cf62c958846ab",
+          "label": "individu.itineraire_engage"
+        },
+        {
+          "uid": "p02:1cec65d9d4198051",
+          "label": "commun.ecritures_comptables"
+        },
+        {
+          "uid": "p02:1cecf1e9a4302b11",
+          "label": "individu.preference_activite[acte]"
+        },
+        {
+          "uid": "p02:1ec40e040c798896",
+          "label": "individu.consentement[partenaire,acte]"
+        },
+        {
+          "uid": "p02:1eeaf05d4af0603e",
+          "label": "individu.part_temps_repos"
+        },
+        {
+          "uid": "p02:1f53d80095960d7a",
+          "label": "individu.contacts_physiques"
+        },
+        {
+          "uid": "p02:1fce93e8a341e1e1",
+          "label": "individu.memoire_immunitaire[cible]"
+        },
+        {
+          "uid": "p02:20098f17cd7371c1",
+          "label": "R.soin"
+        },
+        {
+          "uid": "p02:205641b910130500",
+          "label": "individu.vitesse_apprentissage[competence]"
+        },
+        {
+          "uid": "p02:20c65316f5d2add6",
+          "label": "individu.mobilite_effective"
+        },
+        {
+          "uid": "p02:212eb2793eadcd81",
+          "label": "individu.colere"
+        },
+        {
+          "uid": "p02:222c83a3afd45998",
+          "label": "individu.capacite_fonctionnelle[organe]"
+        },
+        {
+          "uid": "p02:262de4589ad977fe",
+          "label": "individu.charge_toxique[agent]"
+        },
+        {
+          "uid": "p02:278c455a6749d300",
+          "label": "individu.poids_devoir"
+        },
+        {
+          "uid": "p02:28d2510baded592e",
+          "label": "interface.etat_usage[personne,produit]"
+        },
+        {
+          "uid": "p02:28f47391bb5c732b",
+          "label": "individu.duree_confirmation[transition]"
+        },
+        {
+          "uid": "p02:2bbe072bc6ca0b1b",
+          "label": "individu.inertie_revision"
+        },
+        {
+          "uid": "p02:2e1b1e844e430ff5",
+          "label": "commun.actifs_materiels[proprietaire]"
+        },
+        {
+          "uid": "p02:2e83858755c2e1ac",
+          "label": "polity_colonie.ergols_embarques[vehicule,espece_chimique]"
+        },
+        {
+          "uid": "p02:2f8aba856cb1e7a0",
+          "label": "commun.legitimite[institution,public,critere]"
+        },
+        {
+          "uid": "p02:310b345fd51ac9aa",
+          "label": "individu.developpement_effectif[fonction]"
+        },
+        {
+          "uid": "p02:311264a54ddaa297",
+          "label": "extension.champ_acoustique[cellule,frequence]"
+        },
+        {
+          "uid": "p02:311369f1cd4d1c7d",
+          "label": "R.apprendre"
+        },
+        {
+          "uid": "p02:326f33cf27de2567",
+          "label": "individu.croyance[proposition]"
+        },
+        {
+          "uid": "p02:3281e504fb0a8002",
+          "label": "commun.titres_exclusifs[objet,droit]"
+        },
+        {
+          "uid": "p02:32c4273c85d96186",
+          "label": "individu.etat_gestation"
+        },
+        {
+          "uid": "p02:3372a7c033347ea1",
+          "label": "interface.opportunites_connues[personne,type]"
+        },
+        {
+          "uid": "p02:33e25143a9a41951",
+          "label": "individu.poids_identite"
+        },
+        {
+          "uid": "p02:35bbcf909ee5ccc6",
+          "label": "individu.poids_reciprocite"
+        },
+        {
+          "uid": "p02:35bde1d65db3ea7a",
+          "label": "commun.temperature[cellule]"
+        },
+        {
+          "uid": "p02:37c2eff01b3b7698",
+          "label": "extension.activites_executees[personne]"
+        },
+        {
+          "uid": "p02:38cd004318f17a6d",
+          "label": "individu.peur"
+        },
+        {
+          "uid": "p02:39f0a71e338c5d72",
+          "label": "interface.valeur_option[action]"
+        },
+        {
+          "uid": "p02:3a6ff3357320ea7b",
+          "label": "polity_colonie.traites_actifs"
+        },
+        {
+          "uid": "p02:3c56550028e064f8",
+          "label": "individu.poids_statut"
+        },
+        {
+          "uid": "p02:3cae888a55b510aa",
+          "label": "commun.budget_travail[competence]"
+        },
+        {
+          "uid": "p02:3d621102dd3a5948",
+          "label": "interface.interet_politique[personne,domaine]"
+        },
+        {
+          "uid": "p02:3e1ef05def5b8211",
+          "label": "polity_colonie.trajectoires_engagees"
+        },
+        {
+          "uid": "p02:3e4c8ca9c5538d55",
+          "label": "commun.decisions_non_executees"
+        },
+        {
+          "uid": "p02:3fc4c3fa1b91de28",
+          "label": "individu.projets_personnels"
+        },
+        {
+          "uid": "p02:40ac2212b309491b",
+          "label": "R.succession"
+        },
+        {
+          "uid": "p02:40ad13f5dcf1fcf1",
+          "label": "individu.promesses_tenues[relation,contexte]"
+        },
+        {
+          "uid": "p02:40dea0adb9bb4887",
+          "label": "individu.engagements_calendaires"
+        },
+        {
+          "uid": "p02:4112973bd387b179",
+          "label": "individu.milieu_respire"
+        },
+        {
+          "uid": "p02:43060b07cfd9cf29",
+          "label": "individu.absorption_toxique[agent]"
+        },
+        {
+          "uid": "p02:44721b1a41fffcf8",
+          "label": "individu.etat_conscience"
+        },
+        {
+          "uid": "p02:4480fbe28c4f44fd",
+          "label": "individu.competence_effective[competence]"
+        },
+        {
+          "uid": "p02:454f3f965a307e2c",
+          "label": "individu.joie"
+        },
+        {
+          "uid": "p02:45f03b28b92d4850",
+          "label": "individu.cout_changement_intention"
+        },
+        {
+          "uid": "p02:46286c80ded5d04c",
+          "label": "individu.dettes_contractees"
+        },
+        {
+          "uid": "p02:462a9fc2821c8e86",
+          "label": "individu.modele_consequences[action]"
+        },
+        {
+          "uid": "p02:46646b670116b10d",
+          "label": "extension.energie_thermique[compartiment]"
+        },
+        {
+          "uid": "p02:487e41b1fb9ac541",
+          "label": "interface.efficacite_politique_percue[personne,acte,institution]"
+        },
+        {
+          "uid": "p02:48d927d12e28b475",
+          "label": "individu.sommeil_manquant"
+        },
+        {
+          "uid": "p02:48df6d526ee93b1d",
+          "label": "individu.repertoire_gestes[competence]"
+        },
+        {
+          "uid": "p02:4a125bdcef652a7b",
+          "label": "individu.attention_disponible"
+        },
+        {
+          "uid": "p02:508451f7d7452d9c",
+          "label": "individu.variantes_somatiques[tissu,marqueur]"
+        },
+        {
+          "uid": "p02:50f24976da84e9a6",
+          "label": "individu.liens_dependance"
+        },
+        {
+          "uid": "p02:528efd70d711da71",
+          "label": "commun.delai_de_propagation[transfert]"
+        },
+        {
+          "uid": "p02:52be7885ac5a56a8",
+          "label": "individu.poids_autonomie"
+        },
+        {
+          "uid": "p02:52cbee2b1644bece",
+          "label": "commun.positions_debitrices[contrat]"
+        },
+        {
+          "uid": "p02:53685b92bc95b0e3",
+          "label": "individu.actions_ratees[contexte,action]"
+        },
+        {
+          "uid": "p02:57ea7bed56e0643a",
+          "label": "individu.actions_reussies[contexte,action]"
+        },
+        {
+          "uid": "p02:5852ed78de58093a",
+          "label": "commun.regles_en_vigueur"
+        },
+        {
+          "uid": "p02:58eaaadb58070c8e",
+          "label": "individu.exposition_infectieuse_cumulee[agent]"
+        },
+        {
+          "uid": "p02:5b4242a2c8c8a696",
+          "label": "foyer_equipage.stock_air[gaz,compartiment]"
+        },
+        {
+          "uid": "p02:5c8ea59de4f1bfaa",
+          "label": "interface.reversibilite[action]"
+        },
+        {
+          "uid": "p02:5dac14da5b3426d2",
+          "label": "individu.satisfaction_activite[acte]"
+        },
+        {
+          "uid": "p02:61e8b0628b79f1ba",
+          "label": "individu.aversion[objet]"
+        },
+        {
+          "uid": "p02:629f766241361774",
+          "label": "individu.protections_effectives[exposition]"
+        },
+        {
+          "uid": "p02:62bda8e283b2d2d3",
+          "label": "individu.attachement[objet]"
+        },
+        {
+          "uid": "p02:6784fdd38f3817a1",
+          "label": "individu.illuminance_recue"
+        },
+        {
+          "uid": "p02:6807b2c122f58e6f",
+          "label": "foyer_equipage.soin_affecte[beneficiaire,aidant]"
+        },
+        {
+          "uid": "p02:6a29f149feb0dcca",
+          "label": "individu.obligations"
+        },
+        {
+          "uid": "p02:6de5d95497b8c8da",
+          "label": "individu.temperature_centrale"
+        },
+        {
+          "uid": "p02:6ecc4275ee9b8421",
+          "label": "individu.honte"
+        },
+        {
+          "uid": "p02:704d9f8e736c9398",
+          "label": "commun.integrite[actif,fonction]"
+        },
+        {
+          "uid": "p02:7464d95b348f67dd",
+          "label": "individu.contacts_informationnels"
+        },
+        {
+          "uid": "p02:78ad608dd557ecc9",
+          "label": "interface.eligibilite[personne,poste]"
+        },
+        {
+          "uid": "p02:78c1515c20998b58",
+          "label": "R.attachement"
+        },
+        {
+          "uid": "p02:78d7ad7d62cce2dc",
+          "label": "individu.actions_physiquement_faisables"
+        },
+        {
+          "uid": "p02:7aa8c4d77aa170dc",
+          "label": "commun.etat_conditionnement[lot]"
+        },
+        {
+          "uid": "p02:7d130f36e9b46021",
+          "label": "R.contention"
+        },
+        {
+          "uid": "p02:7d3464e8fa3e5cff",
+          "label": "extension.flux_compartiment[source,destination,substance,processus]"
+        },
+        {
+          "uid": "p02:7dd66decd56868e3",
+          "label": "individu.restrictions_mouvement"
+        },
+        {
+          "uid": "p02:7eb41d20877b0379",
+          "label": "individu.stock_personnel[ressource]"
+        },
+        {
+          "uid": "p02:80df5d0963a414d5",
+          "label": "individu.culpabilite"
+        },
+        {
+          "uid": "p02:80fc32affac88a23",
+          "label": "polity_colonie.programmes_de_recherche"
+        },
+        {
+          "uid": "p02:82214bcd229eed50",
+          "label": "commun.delai_de_file[demande]"
+        },
+        {
+          "uid": "p02:82c3598059c64cf1",
+          "label": "individu.identites_declarees"
+        },
+        {
+          "uid": "p02:82ebeee0068e4859",
+          "label": "commun.observations_disponibles[agent]"
+        },
+        {
+          "uid": "p02:82f3f91f18554ed5",
+          "label": "interface.emplois_et_contrats[personne]"
+        },
+        {
+          "uid": "p02:835f62f0442f2883",
+          "label": "individu.charge_portee"
+        },
+        {
+          "uid": "p02:83aea4299a0905cc",
+          "label": "individu.horizon_projection"
+        },
+        {
+          "uid": "p02:83be48b7604dacea",
+          "label": "R.norme_et_institution"
+        },
+        {
+          "uid": "p02:83d2f9c55df0897d",
+          "label": "individu.sensibilite_iniquite"
+        },
+        {
+          "uid": "p02:857640227b71bc34",
+          "label": "commun.droits_de_reservation"
+        },
+        {
+          "uid": "p02:86255297c24cf66f",
+          "label": "individu.deuil_en_cours[objet]"
+        },
+        {
+          "uid": "p02:87725d458f48137f",
+          "label": "village_ilot.biomasse_cultivee[culture]"
+        },
+        {
+          "uid": "p02:88e84635d2192ff1",
+          "label": "commun.droits_reconnus"
+        },
+        {
+          "uid": "p02:893438b199306b37",
+          "label": "individu.puissance_effort"
+        },
+        {
+          "uid": "p02:899c94875ffddd56",
+          "label": "individu.actions_connues"
+        },
+        {
+          "uid": "p02:89b7c3f59f992ad1",
+          "label": "individu.menaces_recues"
+        },
+        {
+          "uid": "p02:89fc8b2cb3ebf89c",
+          "label": "individu.capacite_reproductive"
+        },
+        {
+          "uid": "p02:8bd1606f2c01dc73",
+          "label": "individu.temps_deliberation"
+        },
+        {
+          "uid": "p02:8c6f8965b3fbccb8",
+          "label": "individu.exposition_radiative_cumulee"
+        },
+        {
+          "uid": "p02:8de93477326688b1",
+          "label": "individu.puissance_metabolique"
+        },
+        {
+          "uid": "p02:8e24e4bac4d7606c",
+          "label": "individu.latence_message[canal]"
+        },
+        {
+          "uid": "p02:8fe5c801ff3065f3",
+          "label": "commun.budget_energetique[usage]"
+        },
+        {
+          "uid": "p02:90446fffddee8058",
+          "label": "individu.sentiment_autonomie"
+        },
+        {
+          "uid": "p02:9093cf9bd2e16473",
+          "label": "individu.production_pathogene[agent_variant]"
+        },
+        {
+          "uid": "p02:909a72746878bc36",
+          "label": "individu.curiosite"
+        },
+        {
+          "uid": "p02:90ec362101dcb42f",
+          "label": "individu.observations_disponibles"
+        },
+        {
+          "uid": "p02:91b040d7ea6bfb1c",
+          "label": "commun.reserve_indemnisation[organisme,devise]"
+        },
+        {
+          "uid": "p02:923138fe786a626e",
+          "label": "R.croyance"
+        },
+        {
+          "uid": "p02:936e4995e322b85b",
+          "label": "interface.candidatures[personne,poste]"
+        },
+        {
+          "uid": "p02:93c6332590cc7990",
+          "label": "extension.adaptation_pharmacologique[agent]"
+        },
+        {
+          "uid": "p02:95432617535d556a",
+          "label": "individu.intention_engagee"
+        },
+        {
+          "uid": "p02:9645707be1f5c415",
+          "label": "individu.date_naissance_historique"
+        },
+        {
+          "uid": "p02:977bf6ee051d7ef7",
+          "label": "individu.aversion_incertitude"
+        },
+        {
+          "uid": "p02:979224b8110e7840",
+          "label": "commun.membres[collectif]"
+        },
+        {
+          "uid": "p02:99158f290e8f7625",
+          "label": "individu.integrite_organe[organe]"
+        },
+        {
+          "uid": "p02:9960f31b9949ffb2",
+          "label": "individu.ennui"
+        },
+        {
+          "uid": "p02:99c8172d216b770b",
+          "label": "individu.douleur"
+        },
+        {
+          "uid": "p02:9ae39f1d252496e9",
+          "label": "commun.budget_liquide[compte,devise]"
+        },
+        {
+          "uid": "p02:9b0851cea754b0b1",
+          "label": "individu.vitesse_oubli[competence]"
+        },
+        {
+          "uid": "p02:9b8eac6b08665fb5",
+          "label": "foyer_equipage.etat_canal[arete]"
+        },
+        {
+          "uid": "p02:9cc90c3399eec47f",
+          "label": "commun.versions_logicielles_installees"
+        },
+        {
+          "uid": "p02:a1b98624bd0568a4",
+          "label": "individu.objets_en_garde"
+        },
+        {
+          "uid": "p02:a32bf249c7b75542",
+          "label": "individu.legitimite_procedure[institution]"
+        },
+        {
+          "uid": "p02:a39b9ae6af1d7e15",
+          "label": "extension.composition_compartiment[compartiment,substance]"
+        },
+        {
+          "uid": "p02:a57e54c9a93355b1",
+          "label": "individu.plans_percus_faisables"
+        },
+        {
+          "uid": "p02:a94ad1735174b7c8",
+          "label": "individu.confiance[personne,domaine]"
+        },
+        {
+          "uid": "p02:aa6749b4407f57e5",
+          "label": "individu.provenance_croyance[proposition]"
+        },
+        {
+          "uid": "p02:aacdc3d113f12a9b",
+          "label": "R.canal"
+        },
+        {
+          "uid": "p02:aaddd8b080a0c71a",
+          "label": "individu.reactivite_stress"
+        },
+        {
+          "uid": "p02:ae008fee71b920e4",
+          "label": "commun.mandats"
+        },
+        {
+          "uid": "p02:af7f0ad9872919ae",
+          "label": "commun.croyances[agent,proposition]"
+        },
+        {
+          "uid": "p02:b028a36e575cb809",
+          "label": "individu.poids_survie"
+        },
+        {
+          "uid": "p02:b20e369d27257b89",
+          "label": "individu.solde_compte[devise]"
+        },
+        {
+          "uid": "p02:b3114a6095b38227",
+          "label": "commun.positions_creditrices[contrat]"
+        },
+        {
+          "uid": "p02:b48acca922d55bf0",
+          "label": "individu.intensite_sonore_recue"
+        },
+        {
+          "uid": "p02:b676b694f5f2dde9",
+          "label": "village_ilot.population_de_pollinisateurs[espece]"
+        },
+        {
+          "uid": "p02:b6974476840d81a4",
+          "label": "commun.messages_en_transit"
+        },
+        {
+          "uid": "p02:b6e8c7dbf12be9dd",
+          "label": "village_ilot.reserve_hydrique_du_sol"
+        },
+        {
+          "uid": "p02:b94e1062e6acf647",
+          "label": "individu.regime_besoin[besoin]"
+        },
+        {
+          "uid": "p02:b99331039bd90cd1",
+          "label": "interface.exposition_sociale_usage[personne,produit,periode]"
+        },
+        {
+          "uid": "p02:be1811d16b240c8d",
+          "label": "individu.preference_sensorielle[modalite]"
+        },
+        {
+          "uid": "p02:be8312a451c70df4",
+          "label": "individu.seuil_besoin_entree[besoin]"
+        },
+        {
+          "uid": "p02:be91029ab6c669f4",
+          "label": "interface.ressources_controlables[personne]"
+        },
+        {
+          "uid": "p02:c2a0600013e58097",
+          "label": "interface.manque[personne,agent]"
+        },
+        {
+          "uid": "p02:c2ee8a858fe8a4a3",
+          "label": "individu.reserve_substrats[nutriment]"
+        },
+        {
+          "uid": "p02:c327f7413d0a40e8",
+          "label": "extension.evenements_monde"
+        },
+        {
+          "uid": "p02:c87a1b2081413795",
+          "label": "polity_colonie.delegations"
+        },
+        {
+          "uid": "p02:c9df54f5ee5e670a",
+          "label": "ville.logements_vacants"
+        },
+        {
+          "uid": "p02:cb83341e5621ea55",
+          "label": "individu.reserve_oxygene_disponible"
+        },
+        {
+          "uid": "p02:cf2549895aa627f0",
+          "label": "commun.capacite_de_production[procede]"
+        },
+        {
+          "uid": "p02:cf91af37c067f4f2",
+          "label": "individu.charge_pathogene[agent_variant]"
+        },
+        {
+          "uid": "p02:d0f0673fd4ff30a2",
+          "label": "interface.soutiens_politiques[candidat,public]"
+        },
+        {
+          "uid": "p02:d0f48bbee961834a",
+          "label": "polity_colonie.soutien_a_la_succession[candidat,public]"
+        },
+        {
+          "uid": "p02:d1dee89ee3e273da",
+          "label": "commun.regime_actif[processus]"
+        },
+        {
+          "uid": "p02:d1fec0fd6faf95c2",
+          "label": "individu.clairance_pathogene[agent_variant]"
+        },
+        {
+          "uid": "p02:d2c03663c8126c66",
+          "label": "R.contagion"
+        },
+        {
+          "uid": "p02:d41818891f6d7e1d",
+          "label": "individu.accessibilite_signal[modalite]"
+        },
+        {
+          "uid": "p02:d42b857a55d68ed0",
+          "label": "### M20 — Concevoir, naître, grandir, vieillir et mourir"
+        },
+        {
+          "uid": "p02:d42b867a55d69083",
+          "label": "### M21 — Se déplacer, migrer, accueillir et s’établir"
+        },
+        {
+          "uid": "p02:d42b877a55d69236",
+          "label": "### M22 — Travailler, prendre soin, habiter et reproduire le quotidien"
+        },
+        {
+          "uid": "p02:d42b887a55d693e9",
+          "label": "### M23 — Sols, eau, agriculture, écologie et renouvellement"
+        },
+        {
+          "uid": "p02:d42b8a7a55d6974f",
+          "label": "### M25 — Construire, entretenir et réorganiser un établissement"
+        },
+        {
+          "uid": "p02:d42b8b7a55d69902",
+          "label": "### M26 — Conflit, protection, coercition et désescalade"
+        },
+        {
+          "uid": "p02:d42b8c7a55d69ab5",
+          "label": "### M27 — Héritage, succession et continuité entre générations"
+        },
+        {
+          "uid": "p02:d42b8d7a55d69c68",
+          "label": "### M28 — Mission distante, colonisation et autonomie locale"
+        },
+        {
+          "uid": "p02:d42b8e7a55d69e1b",
+          "label": "### M29 — Prévenir, détecter et coordonner un risque commun"
+        },
+        {
+          "uid": "p02:d42e887a55d8c9c0",
+          "label": "### M33 — Repos, émotion, attention et adaptation"
+        },
+        {
+          "uid": "p02:d42e897a55d8cb73",
+          "label": "### M32 — Définir un mandat, déléguer, recevoir un compte rendu"
+        },
+        {
+          "uid": "p02:d42e8a7a55d8cd26",
+          "label": "### M31 — Intégrité numérique, confidentialité et confiance dans les données"
+        },
+        {
+          "uid": "p02:d42e8b7a55d8ced9",
+          "label": "### M30 — Culture, identité, pratique et légitimité"
+        },
+        {
+          "uid": "p02:d42e8c7a55d8d08c",
+          "label": "### M37 — Promesse conditionnelle, assurance et garantie"
+        },
+        {
+          "uid": "p02:d42e8d7a55d8d23f",
+          "label": "### M36 — Dégrader ou conserver un lot au repos et en transit"
+        },
+        {
+          "uid": "p02:d42e8e7a55d8d3f2",
+          "label": "### M35 — Explorer, établir une mesure et réviser le modèle du monde"
+        },
+        {
+          "uid": "p02:d42e8f7a55d8d5a5",
+          "label": "### M34 — Activité libre, jeu, beauté et création"
+        },
+        {
+          "uid": "p02:d42e927a55d8dabe",
+          "label": "### M39 — Contraindre les réseaux par leur physique"
+        },
+        {
+          "uid": "p02:d42e937a55d8dc71",
+          "label": "### M38 — Faire évoluer une disposition effective"
+        },
+        {
+          "uid": "p02:d4320b7a55dbde30",
+          "label": "### M06 — Usure, inspection et maintenance"
+        },
+        {
+          "uid": "p02:d4320c7a55dbdfe3",
+          "label": "### M07 — Exposition, atteinte, soin et récupération"
+        },
+        {
+          "uid": "p02:d4320d7a55dbe196",
+          "label": "### M04 — Acheminer dans un canal capacitaire"
+        },
+        {
+          "uid": "p02:d4320e7a55dbe349",
+          "label": "### M05 — Rompre, détourner, isoler, rétablir un canal"
+        },
+        {
+          "uid": "p02:d4320f7a55dbe4fc",
+          "label": "### M02 — Transformer matière, énergie et travail"
+        },
+        {
+          "uid": "p02:d432107a55dbe6af",
+          "label": "### M03 — Contention et exclusion sur ressource rare"
+        },
+        {
+          "uid": "p02:d432127a55dbea15",
+          "label": "### M01 — Accéder, prélever, consommer, restituer"
+        },
+        {
+          "uid": "p02:d432197a55dbf5fa",
+          "label": "### M08 — Contagion, immunité et évolution du pathogène"
+        },
+        {
+          "uid": "p02:d4321a7a55dbf7ad",
+          "label": "### M09 — Franchissement et conversion de régime"
+        },
+        {
+          "uid": "p02:d4358e7a55def2a0",
+          "label": "### M19 — Reproduire, sélectionner, capturer ou dissoudre une institution"
+        },
+        {
+          "uid": "p02:d4358f7a55def453",
+          "label": "### M18 — Revendiquer un droit, juger, appliquer, résister"
+        },
+        {
+          "uid": "p02:d435967a55df0038",
+          "label": "### M11 — Transmettre information, langage et réputation"
+        },
+        {
+          "uid": "p02:d435977a55df01eb",
+          "label": "### M10 — Observer, diagnostiquer et réviser une croyance"
+        },
+        {
+          "uid": "p02:d435987a55df039e",
+          "label": "### M13 — Délibérer, s’engager, agir, réviser un plan"
+        },
+        {
+          "uid": "p02:d435997a55df0551",
+          "label": "### M12 — Apprendre, pratiquer, oublier, innover"
+        },
+        {
+          "uid": "p02:d4359a7a55df0704",
+          "label": "### M15 — Négocier, échanger et former une alliance"
+        },
+        {
+          "uid": "p02:d4359b7a55df08b7",
+          "label": "### M14 — Construire ou rompre un attachement adressé"
+        },
+        {
+          "uid": "p02:d4359c7a55df0a6a",
+          "label": "### M17 — Créer, transférer, servir et restructurer une dette"
+        },
+        {
+          "uid": "p02:d4359d7a55df0c1d",
+          "label": "### M16 — Prix, échange marchand et rationnement"
+        },
+        {
+          "uid": "p02:d43f897a55e73ea6",
+          "label": "### M40 — Hériter, varier et modifier la composition biologique d’une population"
+        },
+        {
+          "uid": "p02:d4bc22474766c87a",
+          "label": "commun.pression_hydraulique[noeud]"
+        },
+        {
+          "uid": "p02:d51686138d7fae0e",
+          "label": "individu.position"
+        },
+        {
+          "uid": "p02:d6486ca45c6970d0",
+          "label": "individu.plasticite_attachement[objet]"
+        },
+        {
+          "uid": "p02:d78a6d38ae8896aa",
+          "label": "individu.charge_stress"
+        },
+        {
+          "uid": "p02:da4089ef7fd00b75",
+          "label": "individu.statut_juridique"
+        },
+        {
+          "uid": "p02:dc846aa2a78c77d7",
+          "label": "R.consommer"
+        },
+        {
+          "uid": "p02:e09f75d6f65c9893",
+          "label": "R.reversibilite"
+        },
+        {
+          "uid": "p02:e1ec3bf5885e4e93",
+          "label": "foyer_equipage.graphe_parentalite"
+        },
+        {
+          "uid": "p02:e2ac73cc1a8e96a4",
+          "label": "espece.population_par_habitat_et_cohorte"
+        },
+        {
+          "uid": "p02:e3245c7587d304b9",
+          "label": "commun.potentiel_electrique[noeud]"
+        },
+        {
+          "uid": "p02:e4e03794ac6fb0da",
+          "label": "individu.memoire_episodique"
+        },
+        {
+          "uid": "p02:e63a10c86e0394b8",
+          "label": "individu.ingestion[ressource]"
+        },
+        {
+          "uid": "p02:e67d82ebd31620fa",
+          "label": "R.decision"
+        },
+        {
+          "uid": "p02:e7f1ff88abbdfe9c",
+          "label": "extension.calendrier_operations"
+        },
+        {
+          "uid": "p02:e93b5540afe68eb5",
+          "label": "commun.inventaire_physique[bien,lieu]"
+        },
+        {
+          "uid": "p02:e977d5448ee1a400",
+          "label": "individu.plasticite_confiance[relation]"
+        },
+        {
+          "uid": "p02:e995b15973a6df66",
+          "label": "individu.promesses_rompues[relation,contexte]"
+        },
+        {
+          "uid": "p02:ea079a01fa7deee4",
+          "label": "individu.reservations[objet]"
+        },
+        {
+          "uid": "p02:ea638890aa9fcbb1",
+          "label": "commun.usure[actif,composant]"
+        },
+        {
+          "uid": "p02:eb07e65065bbdd9c",
+          "label": "individu.poids_curiosite"
+        },
+        {
+          "uid": "p02:eb2119548f40e53f",
+          "label": "commun.sinistre_notifie[dossier]"
+        },
+        {
+          "uid": "p02:ecd2f825472c48ee",
+          "label": "individu.actualisation_percue[delai,beneficiaire]"
+        },
+        {
+          "uid": "p02:edd7ffd73667d38c",
+          "label": "individu.poids_equite"
+        },
+        {
+          "uid": "p02:ede5e5ed5ccb6386",
+          "label": "foyer_equipage.registre_soins"
+        },
+        {
+          "uid": "p02:ef0632f2c20ab4d8",
+          "label": "individu.preuves_disponibles"
+        },
+        {
+          "uid": "p02:f23736de9e6d6a3f",
+          "label": "individu.genotype_initial[marqueur]"
+        },
+        {
+          "uid": "p02:f270d8c30422eb47",
+          "label": "individu.force_habitude[contexte,action]"
+        },
+        {
+          "uid": "p02:f2dded1c8e2175cb",
+          "label": "commun.file_attente[ressource]"
+        },
+        {
+          "uid": "p02:f3a6604d4d076b90",
+          "label": "individu.poids_confort"
+        },
+        {
+          "uid": "p02:f4143cfb7c45721b",
+          "label": "espece.liens_de_filiation"
+        },
+        {
+          "uid": "p02:f492ae99a1b9da89",
+          "label": "individu.sentiment_securite"
+        },
+        {
+          "uid": "p02:f594b2ac0c3c38c8",
+          "label": "individu.temps_disponible"
+        },
+        {
+          "uid": "p02:faddf2f917122b8c",
+          "label": "individu.capacite_emission[canal]"
+        },
+        {
+          "uid": "p02:fb958233a4dcb932",
+          "label": "extension.registre_localisation_garde[objet]"
+        },
+        {
+          "uid": "p02:fc8f33bf67ac3feb",
+          "label": "individu.legitimite_resultat[institution]"
+        },
+        {
+          "uid": "p02:fd10307c79df2482",
+          "label": "individu.fatigue"
+        },
+        {
+          "uid": "p02:fd2505e5410f8bf9",
+          "label": "R.usage_produit"
+        },
+        {
+          "uid": "p02:fec7bcdfb6b520e5",
+          "label": "commun.composition_lot[lot,substance]"
+        },
+        {
+          "uid": "p02:ff1c8e80b0d55d6c",
+          "label": "commun.contamination_lot[lot,agent]"
+        },
+        {
+          "uid": "p02:ff71acba8c06a85c",
+          "label": "individu.normes_interiorisees[norme]"
+        }
+      ],
+      "internal_edges": {
+        "participation/unspecified": 1145,
+        "transition_read/prior_or_versioned_read_to_commit_candidate": 290,
+        "initialization/initial_instance_binding": 119,
+        "initialization_context/initialization": 156,
+        "previous_state/previous_to_next": 58,
+        "projection/same_instant_candidate": 230,
+        "compiled_port_read/projection": 230,
+        "compiled_port_read/unknown": 34,
+        "compiled_port_read/context": 12,
+        "compiled_port_read/transition": 3,
+        "compiled_port_read/previous_state": 3,
+        "compiled_port_read/initialization": 3,
+        "compiled_dependency/unspecified": 280,
+        "read/versioned_read_candidate": 73,
+        "write_proposal/commit_or_delayed_candidate": 30,
+        "design_path/timing_unresolved": 13,
+        "candidate_read/versioned_prior_read": 154,
+        "candidate_write_proposal/commit_or_delayed": 125,
+        "candidate_projection_result/post_commit_projection_not_write": 43,
+        "candidate_follow_up/after_event_commit": 1,
+        "candidate_event_handoff/after_commit_or_later_due_time": 45
+      },
+      "explicit_projection_scc": [],
+      "explicit_self_loops": [],
+      "status": "A_REQUIRE_PORT_TEMPORAL_BINDING_BEFORE_ALGEBRAIC_SOLVE"
+    },
+    {
+      "kind": "instantaneous_projection_candidate",
+      "index": 3444,
+      "size": 2,
+      "items": [
+        {
+          "uid": "p02:a94ad1735174b7c8",
+          "label": "individu.confiance[personne,domaine]"
+        },
+        {
+          "uid": "p02:e977d5448ee1a400",
+          "label": "individu.plasticite_confiance[relation]"
+        }
+      ],
+      "internal_edges": {
+        "projection/same_instant_candidate": 1,
+        "transition_read/prior_or_versioned_read_to_commit_candidate": 1,
+        "previous_state/previous_to_next": 1,
+        "compiled_port_read/projection": 1,
+        "compiled_dependency/unspecified": 1
+      },
+      "explicit_projection_scc": [],
+      "explicit_self_loops": [],
+      "status": "A_REQUIRE_PORT_TEMPORAL_BINDING_BEFORE_ALGEBRAIC_SOLVE"
+    },
+    {
+      "kind": "instantaneous_projection_candidate",
+      "index": 3534,
+      "size": 4,
+      "items": [
+        {
+          "uid": "p02:222c83a3afd45998",
+          "label": "individu.capacite_fonctionnelle[organe]"
+        },
+        {
+          "uid": "p02:9093cf9bd2e16473",
+          "label": "individu.production_pathogene[agent_variant]"
+        },
+        {
+          "uid": "p02:cf91af37c067f4f2",
+          "label": "individu.charge_pathogene[agent_variant]"
+        },
+        {
+          "uid": "p02:d1fec0fd6faf95c2",
+          "label": "individu.clairance_pathogene[agent_variant]"
+        }
+      ],
+      "internal_edges": {
+        "projection/same_instant_candidate": 5,
+        "transition_read/prior_or_versioned_read_to_commit_candidate": 2,
+        "previous_state/previous_to_next": 1,
+        "compiled_port_read/projection": 2,
+        "compiled_dependency/unspecified": 2
+      },
+      "explicit_projection_scc": [],
+      "explicit_self_loops": [],
+      "status": "A_REQUIRE_PORT_TEMPORAL_BINDING_BEFORE_ALGEBRAIC_SOLVE"
+    },
+    {
+      "kind": "instantaneous_projection_candidate",
+      "index": 3555,
+      "size": 26,
+      "items": [
+        {
+          "uid": "p02:190d3131e2012c01",
+          "label": "individu.poids_attachement"
+        },
+        {
+          "uid": "p02:1cecf1e9a4302b11",
+          "label": "individu.preference_activite[acte]"
+        },
+        {
+          "uid": "p02:212eb2793eadcd81",
+          "label": "individu.colere"
+        },
+        {
+          "uid": "p02:38cd004318f17a6d",
+          "label": "individu.peur"
+        },
+        {
+          "uid": "p02:454f3f965a307e2c",
+          "label": "individu.joie"
+        },
+        {
+          "uid": "p02:45f03b28b92d4850",
+          "label": "individu.cout_changement_intention"
+        },
+        {
+          "uid": "p02:462a9fc2821c8e86",
+          "label": "individu.modele_consequences[action]"
+        },
+        {
+          "uid": "p02:4a125bdcef652a7b",
+          "label": "individu.attention_disponible"
+        },
+        {
+          "uid": "p02:52be7885ac5a56a8",
+          "label": "individu.poids_autonomie"
+        },
+        {
+          "uid": "p02:5dac14da5b3426d2",
+          "label": "individu.satisfaction_activite[acte]"
+        },
+        {
+          "uid": "p02:61e8b0628b79f1ba",
+          "label": "individu.aversion[objet]"
+        },
+        {
+          "uid": "p02:62bda8e283b2d2d3",
+          "label": "individu.attachement[objet]"
+        },
+        {
+          "uid": "p02:80df5d0963a414d5",
+          "label": "individu.culpabilite"
+        },
+        {
+          "uid": "p02:83aea4299a0905cc",
+          "label": "individu.horizon_projection"
+        },
+        {
+          "uid": "p02:90446fffddee8058",
+          "label": "individu.sentiment_autonomie"
+        },
+        {
+          "uid": "p02:909a72746878bc36",
+          "label": "individu.curiosite"
+        },
+        {
+          "uid": "p02:95432617535d556a",
+          "label": "individu.intention_engagee"
+        },
+        {
+          "uid": "p02:977bf6ee051d7ef7",
+          "label": "individu.aversion_incertitude"
+        },
+        {
+          "uid": "p02:9960f31b9949ffb2",
+          "label": "individu.ennui"
+        },
+        {
+          "uid": "p02:aaddd8b080a0c71a",
+          "label": "individu.reactivite_stress"
+        },
+        {
+          "uid": "p02:b028a36e575cb809",
+          "label": "individu.poids_survie"
+        },
+        {
+          "uid": "p02:d6486ca45c6970d0",
+          "label": "individu.plasticite_attachement[objet]"
+        },
+        {
+          "uid": "p02:d78a6d38ae8896aa",
+          "label": "individu.charge_stress"
+        },
+        {
+          "uid": "p02:eb07e65065bbdd9c",
+          "label": "individu.poids_curiosite"
+        },
+        {
+          "uid": "p02:ecd2f825472c48ee",
+          "label": "individu.actualisation_percue[delai,beneficiaire]"
+        },
+        {
+          "uid": "p02:f270d8c30422eb47",
+          "label": "individu.force_habitude[contexte,action]"
+        }
+      ],
+      "internal_edges": {
+        "transition_read/prior_or_versioned_read_to_commit_candidate": 45,
+        "previous_state/previous_to_next": 20,
+        "projection/same_instant_candidate": 9,
+        "compiled_port_read/projection": 64,
+        "compiled_dependency/unspecified": 64
+      },
+      "explicit_projection_scc": [],
+      "explicit_self_loops": [],
+      "status": "A_REQUIRE_PORT_TEMPORAL_BINDING_BEFORE_ALGEBRAIC_SOLVE"
+    },
+    {
+      "kind": "instantaneous_projection_candidate",
+      "index": 3556,
+      "size": 3,
+      "items": [
+        {
+          "uid": "p02:205641b910130500",
+          "label": "individu.vitesse_apprentissage[competence]"
+        },
+        {
+          "uid": "p02:4480fbe28c4f44fd",
+          "label": "individu.competence_effective[competence]"
+        },
+        {
+          "uid": "p02:9b0851cea754b0b1",
+          "label": "individu.vitesse_oubli[competence]"
+        }
+      ],
+      "internal_edges": {
+        "projection/same_instant_candidate": 2,
+        "transition_read/prior_or_versioned_read_to_commit_candidate": 2,
+        "previous_state/previous_to_next": 1,
+        "compiled_port_read/projection": 3,
+        "compiled_dependency/unspecified": 3
+      },
+      "explicit_projection_scc": [],
+      "explicit_self_loops": [],
+      "status": "A_REQUIRE_PORT_TEMPORAL_BINDING_BEFORE_ALGEBRAIC_SOLVE"
+    }
+  ],
+  "conflicting_pairs": [
+    {
+      "from": "p02:62bda8e283b2d2d3",
+      "to": "p02:62bda8e283b2d2d3",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:a94ad1735174b7c8",
+      "to": "p02:62bda8e283b2d2d3",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:e4e03794ac6fb0da",
+      "to": "p02:62bda8e283b2d2d3",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:ff71acba8c06a85c",
+      "to": "p02:62bda8e283b2d2d3",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:d6486ca45c6970d0",
+      "to": "p02:62bda8e283b2d2d3",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:3fc4c3fa1b91de28",
+      "to": "p02:62bda8e283b2d2d3",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:5dac14da5b3426d2",
+      "to": "p02:62bda8e283b2d2d3",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:61e8b0628b79f1ba",
+      "to": "p02:61e8b0628b79f1ba",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:e4e03794ac6fb0da",
+      "to": "p02:61e8b0628b79f1ba",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:99c8172d216b770b",
+      "to": "p02:61e8b0628b79f1ba",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:38cd004318f17a6d",
+      "to": "p02:61e8b0628b79f1ba",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:ff71acba8c06a85c",
+      "to": "p02:61e8b0628b79f1ba",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:977bf6ee051d7ef7",
+      "to": "p02:977bf6ee051d7ef7",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:e4e03794ac6fb0da",
+      "to": "p02:977bf6ee051d7ef7",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:326f33cf27de2567",
+      "to": "p02:977bf6ee051d7ef7",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:3fc4c3fa1b91de28",
+      "to": "p02:977bf6ee051d7ef7",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:d78a6d38ae8896aa",
+      "to": "p02:977bf6ee051d7ef7",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:58eaaadb58070c8e",
+      "to": "p02:cf91af37c067f4f2",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:9093cf9bd2e16473",
+      "to": "p02:cf91af37c067f4f2",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:d1fec0fd6faf95c2",
+      "to": "p02:cf91af37c067f4f2",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:1fce93e8a341e1e1",
+      "to": "p02:cf91af37c067f4f2",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:d78a6d38ae8896aa",
+      "to": "p02:d78a6d38ae8896aa",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:38cd004318f17a6d",
+      "to": "p02:d78a6d38ae8896aa",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:212eb2793eadcd81",
+      "to": "p02:d78a6d38ae8896aa",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:99c8172d216b770b",
+      "to": "p02:d78a6d38ae8896aa",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:90446fffddee8058",
+      "to": "p02:d78a6d38ae8896aa",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:f492ae99a1b9da89",
+      "to": "p02:d78a6d38ae8896aa",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:aaddd8b080a0c71a",
+      "to": "p02:d78a6d38ae8896aa",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:1eeaf05d4af0603e",
+      "to": "p02:d78a6d38ae8896aa",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:93c6332590cc7990",
+      "to": "p02:d78a6d38ae8896aa",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:262de4589ad977fe",
+      "to": "p02:d78a6d38ae8896aa",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:212eb2793eadcd81",
+      "to": "p02:212eb2793eadcd81",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:e4e03794ac6fb0da",
+      "to": "p02:212eb2793eadcd81",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:326f33cf27de2567",
+      "to": "p02:212eb2793eadcd81",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:61e8b0628b79f1ba",
+      "to": "p02:212eb2793eadcd81",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:ff71acba8c06a85c",
+      "to": "p02:212eb2793eadcd81",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:d78a6d38ae8896aa",
+      "to": "p02:212eb2793eadcd81",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:4480fbe28c4f44fd",
+      "to": "p02:4480fbe28c4f44fd",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:205641b910130500",
+      "to": "p02:4480fbe28c4f44fd",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:9b0851cea754b0b1",
+      "to": "p02:4480fbe28c4f44fd",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:4a125bdcef652a7b",
+      "to": "p02:4480fbe28c4f44fd",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:0ddbc1aab64bd87b",
+      "to": "p02:4480fbe28c4f44fd",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:37c2eff01b3b7698",
+      "to": "p02:4480fbe28c4f44fd",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:48df6d526ee93b1d",
+      "to": "p02:4480fbe28c4f44fd",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:57ea7bed56e0643a",
+      "to": "p02:4480fbe28c4f44fd",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:53685b92bc95b0e3",
+      "to": "p02:4480fbe28c4f44fd",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:90ec362101dcb42f",
+      "to": "p02:a94ad1735174b7c8",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:e977d5448ee1a400",
+      "to": "p02:a94ad1735174b7c8",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:e995b15973a6df66",
+      "to": "p02:a94ad1735174b7c8",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:40ad13f5dcf1fcf1",
+      "to": "p02:a94ad1735174b7c8",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:aa6749b4407f57e5",
+      "to": "p02:a94ad1735174b7c8",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:80df5d0963a414d5",
+      "to": "p02:80df5d0963a414d5",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:e4e03794ac6fb0da",
+      "to": "p02:80df5d0963a414d5",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:ff71acba8c06a85c",
+      "to": "p02:80df5d0963a414d5",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:326f33cf27de2567",
+      "to": "p02:80df5d0963a414d5",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:62bda8e283b2d2d3",
+      "to": "p02:80df5d0963a414d5",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:909a72746878bc36",
+      "to": "p02:909a72746878bc36",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:326f33cf27de2567",
+      "to": "p02:909a72746878bc36",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:9960f31b9949ffb2",
+      "to": "p02:909a72746878bc36",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:5dac14da5b3426d2",
+      "to": "p02:909a72746878bc36",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:fd10307c79df2482",
+      "to": "p02:909a72746878bc36",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:3fc4c3fa1b91de28",
+      "to": "p02:909a72746878bc36",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:9960f31b9949ffb2",
+      "to": "p02:9960f31b9949ffb2",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:f270d8c30422eb47",
+      "to": "p02:9960f31b9949ffb2",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:5dac14da5b3426d2",
+      "to": "p02:9960f31b9949ffb2",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:3fc4c3fa1b91de28",
+      "to": "p02:9960f31b9949ffb2",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:4a125bdcef652a7b",
+      "to": "p02:9960f31b9949ffb2",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:e4e03794ac6fb0da",
+      "to": "p02:9960f31b9949ffb2",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:222c83a3afd45998",
+      "to": "p02:44721b1a41fffcf8",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:cb83341e5621ea55",
+      "to": "p02:44721b1a41fffcf8",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:262de4589ad977fe",
+      "to": "p02:44721b1a41fffcf8",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:48d927d12e28b475",
+      "to": "p02:44721b1a41fffcf8",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:08b560e3d3140b09",
+      "to": "p02:44721b1a41fffcf8",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:ede5e5ed5ccb6386",
+      "to": "p02:44721b1a41fffcf8",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:49108dc08e991dfa",
+      "to": "p02:1334a2b7fa762ea5",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:1334a2b7fa762ea5",
+      "to": "p02:1334a2b7fa762ea5",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:43060b07cfd9cf29",
+      "to": "p02:1334a2b7fa762ea5",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:f270d8c30422eb47",
+      "to": "p02:f270d8c30422eb47",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:37c2eff01b3b7698",
+      "to": "p02:f270d8c30422eb47",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:e4e03794ac6fb0da",
+      "to": "p02:f270d8c30422eb47",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:5dac14da5b3426d2",
+      "to": "p02:f270d8c30422eb47",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:1cecf1e9a4302b11",
+      "to": "p02:f270d8c30422eb47",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:6ecc4275ee9b8421",
+      "to": "p02:6ecc4275ee9b8421",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:82c3598059c64cf1",
+      "to": "p02:6ecc4275ee9b8421",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:326f33cf27de2567",
+      "to": "p02:6ecc4275ee9b8421",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:ff71acba8c06a85c",
+      "to": "p02:6ecc4275ee9b8421",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:e4e03794ac6fb0da",
+      "to": "p02:6ecc4275ee9b8421",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:82ebeee0068e4859",
+      "to": "p02:d2f7a66c10adfc2f",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:017db310bc3d8538",
+      "to": "p02:d2f7a66c10adfc2f",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:b6974476840d81a4",
+      "to": "p02:d2f7a66c10adfc2f",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:2bbe072bc6ca0b1b",
+      "to": "p02:2bbe072bc6ca0b1b",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:e4e03794ac6fb0da",
+      "to": "p02:2bbe072bc6ca0b1b",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:aa6749b4407f57e5",
+      "to": "p02:2bbe072bc6ca0b1b",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:ff71acba8c06a85c",
+      "to": "p02:2bbe072bc6ca0b1b",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:ecd2f825472c48ee",
+      "to": "p02:95432617535d556a",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:977bf6ee051d7ef7",
+      "to": "p02:95432617535d556a",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:45f03b28b92d4850",
+      "to": "p02:95432617535d556a",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:80df5d0963a414d5",
+      "to": "p02:95432617535d556a",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:f270d8c30422eb47",
+      "to": "p02:95432617535d556a",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:6ecc4275ee9b8421",
+      "to": "p02:95432617535d556a",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:454f3f965a307e2c",
+      "to": "p02:95432617535d556a",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:462a9fc2821c8e86",
+      "to": "p02:95432617535d556a",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:a57e54c9a93355b1",
+      "to": "p02:95432617535d556a",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:190d3131e2012c01",
+      "to": "p02:95432617535d556a",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:52be7885ac5a56a8",
+      "to": "p02:95432617535d556a",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:f3a6604d4d076b90",
+      "to": "p02:95432617535d556a",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:eb07e65065bbdd9c",
+      "to": "p02:95432617535d556a",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:278c455a6749d300",
+      "to": "p02:95432617535d556a",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:edd7ffd73667d38c",
+      "to": "p02:95432617535d556a",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:33e25143a9a41951",
+      "to": "p02:95432617535d556a",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:35bbcf909ee5ccc6",
+      "to": "p02:95432617535d556a",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:3c56550028e064f8",
+      "to": "p02:95432617535d556a",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:b028a36e575cb809",
+      "to": "p02:95432617535d556a",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:454f3f965a307e2c",
+      "to": "p02:454f3f965a307e2c",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:5dac14da5b3426d2",
+      "to": "p02:454f3f965a307e2c",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:62bda8e283b2d2d3",
+      "to": "p02:454f3f965a307e2c",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:e4e03794ac6fb0da",
+      "to": "p02:454f3f965a307e2c",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:3fc4c3fa1b91de28",
+      "to": "p02:454f3f965a307e2c",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:38cd004318f17a6d",
+      "to": "p02:38cd004318f17a6d",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:326f33cf27de2567",
+      "to": "p02:38cd004318f17a6d",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:89b7c3f59f992ad1",
+      "to": "p02:38cd004318f17a6d",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:462a9fc2821c8e86",
+      "to": "p02:38cd004318f17a6d",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:d78a6d38ae8896aa",
+      "to": "p02:38cd004318f17a6d",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:190d3131e2012c01",
+      "to": "p02:190d3131e2012c01",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:62bda8e283b2d2d3",
+      "to": "p02:190d3131e2012c01",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:86255297c24cf66f",
+      "to": "p02:190d3131e2012c01",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:e4e03794ac6fb0da",
+      "to": "p02:190d3131e2012c01",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:52be7885ac5a56a8",
+      "to": "p02:52be7885ac5a56a8",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:90446fffddee8058",
+      "to": "p02:52be7885ac5a56a8",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:3fc4c3fa1b91de28",
+      "to": "p02:52be7885ac5a56a8",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:e4e03794ac6fb0da",
+      "to": "p02:52be7885ac5a56a8",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:f3a6604d4d076b90",
+      "to": "p02:f3a6604d4d076b90",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:99c8172d216b770b",
+      "to": "p02:f3a6604d4d076b90",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:fd10307c79df2482",
+      "to": "p02:f3a6604d4d076b90",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:be1811d16b240c8d",
+      "to": "p02:f3a6604d4d076b90",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:e4e03794ac6fb0da",
+      "to": "p02:f3a6604d4d076b90",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:eb07e65065bbdd9c",
+      "to": "p02:eb07e65065bbdd9c",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:909a72746878bc36",
+      "to": "p02:eb07e65065bbdd9c",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:3fc4c3fa1b91de28",
+      "to": "p02:eb07e65065bbdd9c",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:e4e03794ac6fb0da",
+      "to": "p02:eb07e65065bbdd9c",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:278c455a6749d300",
+      "to": "p02:278c455a6749d300",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:ff71acba8c06a85c",
+      "to": "p02:278c455a6749d300",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:6a29f149feb0dcca",
+      "to": "p02:278c455a6749d300",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:e4e03794ac6fb0da",
+      "to": "p02:278c455a6749d300",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:edd7ffd73667d38c",
+      "to": "p02:edd7ffd73667d38c",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:83d2f9c55df0897d",
+      "to": "p02:edd7ffd73667d38c",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:ff71acba8c06a85c",
+      "to": "p02:edd7ffd73667d38c",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:e4e03794ac6fb0da",
+      "to": "p02:edd7ffd73667d38c",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:33e25143a9a41951",
+      "to": "p02:33e25143a9a41951",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:82c3598059c64cf1",
+      "to": "p02:33e25143a9a41951",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:ff71acba8c06a85c",
+      "to": "p02:33e25143a9a41951",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:e4e03794ac6fb0da",
+      "to": "p02:33e25143a9a41951",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:35bbcf909ee5ccc6",
+      "to": "p02:35bbcf909ee5ccc6",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:a94ad1735174b7c8",
+      "to": "p02:35bbcf909ee5ccc6",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:40ad13f5dcf1fcf1",
+      "to": "p02:35bbcf909ee5ccc6",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:e995b15973a6df66",
+      "to": "p02:35bbcf909ee5ccc6",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:e4e03794ac6fb0da",
+      "to": "p02:35bbcf909ee5ccc6",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:3c56550028e064f8",
+      "to": "p02:3c56550028e064f8",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:326f33cf27de2567",
+      "to": "p02:3c56550028e064f8",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:82c3598059c64cf1",
+      "to": "p02:3c56550028e064f8",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:ff71acba8c06a85c",
+      "to": "p02:3c56550028e064f8",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:e4e03794ac6fb0da",
+      "to": "p02:3c56550028e064f8",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:b028a36e575cb809",
+      "to": "p02:b028a36e575cb809",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:38cd004318f17a6d",
+      "to": "p02:b028a36e575cb809",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:3fc4c3fa1b91de28",
+      "to": "p02:b028a36e575cb809",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:e4e03794ac6fb0da",
+      "to": "p02:b028a36e575cb809",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:d78a6d38ae8896aa",
+      "to": "p02:b028a36e575cb809",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:1cecf1e9a4302b11",
+      "to": "p02:1cecf1e9a4302b11",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:5dac14da5b3426d2",
+      "to": "p02:1cecf1e9a4302b11",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:e4e03794ac6fb0da",
+      "to": "p02:1cecf1e9a4302b11",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:f270d8c30422eb47",
+      "to": "p02:1cecf1e9a4302b11",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:62bda8e283b2d2d3",
+      "to": "p02:1cecf1e9a4302b11",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:be1811d16b240c8d",
+      "to": "p02:be1811d16b240c8d",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:e4e03794ac6fb0da",
+      "to": "p02:be1811d16b240c8d",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:99c8172d216b770b",
+      "to": "p02:be1811d16b240c8d",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:d41818891f6d7e1d",
+      "to": "p02:be1811d16b240c8d",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:aaddd8b080a0c71a",
+      "to": "p02:aaddd8b080a0c71a",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:d78a6d38ae8896aa",
+      "to": "p02:aaddd8b080a0c71a",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:e4e03794ac6fb0da",
+      "to": "p02:aaddd8b080a0c71a",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:48d927d12e28b475",
+      "to": "p02:aaddd8b080a0c71a",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:310b345fd51ac9aa",
+      "to": "p02:aaddd8b080a0c71a",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:1886f70932a074e9",
+      "to": "p02:b94e1062e6acf647",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:c2ee8a858fe8a4a3",
+      "to": "p02:b94e1062e6acf647",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:cb83341e5621ea55",
+      "to": "p02:b94e1062e6acf647",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:48d927d12e28b475",
+      "to": "p02:b94e1062e6acf647",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:6de5d95497b8c8da",
+      "to": "p02:b94e1062e6acf647",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:be8312a451c70df4",
+      "to": "p02:b94e1062e6acf647",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:06a114f089c881d5",
+      "to": "p02:b94e1062e6acf647",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:28f47391bb5c732b",
+      "to": "p02:b94e1062e6acf647",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:5dac14da5b3426d2",
+      "to": "p02:5dac14da5b3426d2",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:1cecf1e9a4302b11",
+      "to": "p02:5dac14da5b3426d2",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:3fc4c3fa1b91de28",
+      "to": "p02:5dac14da5b3426d2",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:62bda8e283b2d2d3",
+      "to": "p02:5dac14da5b3426d2",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:e4e03794ac6fb0da",
+      "to": "p02:5dac14da5b3426d2",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:326f33cf27de2567",
+      "to": "p02:5dac14da5b3426d2",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:83d2f9c55df0897d",
+      "to": "p02:83d2f9c55df0897d",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:ff71acba8c06a85c",
+      "to": "p02:83d2f9c55df0897d",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:e4e03794ac6fb0da",
+      "to": "p02:83d2f9c55df0897d",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:326f33cf27de2567",
+      "to": "p02:83d2f9c55df0897d",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:90446fffddee8058",
+      "to": "p02:90446fffddee8058",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:a57e54c9a93355b1",
+      "to": "p02:90446fffddee8058",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:e4e03794ac6fb0da",
+      "to": "p02:90446fffddee8058",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:95432617535d556a",
+      "to": "p02:90446fffddee8058",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:326f33cf27de2567",
+      "to": "p02:90446fffddee8058",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:f492ae99a1b9da89",
+      "to": "p02:f492ae99a1b9da89",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:326f33cf27de2567",
+      "to": "p02:f492ae99a1b9da89",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:89b7c3f59f992ad1",
+      "to": "p02:f492ae99a1b9da89",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:a94ad1735174b7c8",
+      "to": "p02:f492ae99a1b9da89",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:e4e03794ac6fb0da",
+      "to": "p02:f492ae99a1b9da89",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    }
+  ],
+  "unresolved_pairs": [
+    {
+      "from": "p02:49108dc08e991dfa",
+      "to": "p02:62bda8e283b2d2d3",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:30284561cdd1ee7b",
+      "to": "p02:62bda8e283b2d2d3",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:49108dc08e991dfa",
+      "to": "p02:61e8b0628b79f1ba",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:30284561cdd1ee7b",
+      "to": "p02:61e8b0628b79f1ba",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:49108dc08e991dfa",
+      "to": "p02:977bf6ee051d7ef7",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:30284561cdd1ee7b",
+      "to": "p02:977bf6ee051d7ef7",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:49108dc08e991dfa",
+      "to": "p02:d78a6d38ae8896aa",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:30284561cdd1ee7b",
+      "to": "p02:d78a6d38ae8896aa",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:49108dc08e991dfa",
+      "to": "p02:212eb2793eadcd81",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:30284561cdd1ee7b",
+      "to": "p02:212eb2793eadcd81",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:49108dc08e991dfa",
+      "to": "p02:4480fbe28c4f44fd",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:30284561cdd1ee7b",
+      "to": "p02:4480fbe28c4f44fd",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:49108dc08e991dfa",
+      "to": "p02:80df5d0963a414d5",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:30284561cdd1ee7b",
+      "to": "p02:80df5d0963a414d5",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:49108dc08e991dfa",
+      "to": "p02:909a72746878bc36",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:30284561cdd1ee7b",
+      "to": "p02:909a72746878bc36",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:49108dc08e991dfa",
+      "to": "p02:9960f31b9949ffb2",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:30284561cdd1ee7b",
+      "to": "p02:9960f31b9949ffb2",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:49108dc08e991dfa",
+      "to": "p02:f270d8c30422eb47",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:30284561cdd1ee7b",
+      "to": "p02:f270d8c30422eb47",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:49108dc08e991dfa",
+      "to": "p02:6ecc4275ee9b8421",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:30284561cdd1ee7b",
+      "to": "p02:6ecc4275ee9b8421",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:49108dc08e991dfa",
+      "to": "p02:2bbe072bc6ca0b1b",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:30284561cdd1ee7b",
+      "to": "p02:2bbe072bc6ca0b1b",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:49108dc08e991dfa",
+      "to": "p02:454f3f965a307e2c",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:30284561cdd1ee7b",
+      "to": "p02:454f3f965a307e2c",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:49108dc08e991dfa",
+      "to": "p02:38cd004318f17a6d",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:30284561cdd1ee7b",
+      "to": "p02:38cd004318f17a6d",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:49108dc08e991dfa",
+      "to": "p02:190d3131e2012c01",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:30284561cdd1ee7b",
+      "to": "p02:190d3131e2012c01",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:49108dc08e991dfa",
+      "to": "p02:52be7885ac5a56a8",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:30284561cdd1ee7b",
+      "to": "p02:52be7885ac5a56a8",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:49108dc08e991dfa",
+      "to": "p02:f3a6604d4d076b90",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:30284561cdd1ee7b",
+      "to": "p02:f3a6604d4d076b90",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:49108dc08e991dfa",
+      "to": "p02:eb07e65065bbdd9c",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:30284561cdd1ee7b",
+      "to": "p02:eb07e65065bbdd9c",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:49108dc08e991dfa",
+      "to": "p02:278c455a6749d300",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:30284561cdd1ee7b",
+      "to": "p02:278c455a6749d300",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:49108dc08e991dfa",
+      "to": "p02:edd7ffd73667d38c",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:30284561cdd1ee7b",
+      "to": "p02:edd7ffd73667d38c",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:49108dc08e991dfa",
+      "to": "p02:33e25143a9a41951",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:30284561cdd1ee7b",
+      "to": "p02:33e25143a9a41951",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:49108dc08e991dfa",
+      "to": "p02:35bbcf909ee5ccc6",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:30284561cdd1ee7b",
+      "to": "p02:35bbcf909ee5ccc6",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:49108dc08e991dfa",
+      "to": "p02:3c56550028e064f8",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:30284561cdd1ee7b",
+      "to": "p02:3c56550028e064f8",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:49108dc08e991dfa",
+      "to": "p02:b028a36e575cb809",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:30284561cdd1ee7b",
+      "to": "p02:b028a36e575cb809",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:49108dc08e991dfa",
+      "to": "p02:1cecf1e9a4302b11",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:30284561cdd1ee7b",
+      "to": "p02:1cecf1e9a4302b11",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:49108dc08e991dfa",
+      "to": "p02:be1811d16b240c8d",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:30284561cdd1ee7b",
+      "to": "p02:be1811d16b240c8d",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:49108dc08e991dfa",
+      "to": "p02:aaddd8b080a0c71a",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:30284561cdd1ee7b",
+      "to": "p02:aaddd8b080a0c71a",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:49108dc08e991dfa",
+      "to": "p02:5dac14da5b3426d2",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:30284561cdd1ee7b",
+      "to": "p02:5dac14da5b3426d2",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:49108dc08e991dfa",
+      "to": "p02:83d2f9c55df0897d",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:30284561cdd1ee7b",
+      "to": "p02:83d2f9c55df0897d",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:49108dc08e991dfa",
+      "to": "p02:90446fffddee8058",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:30284561cdd1ee7b",
+      "to": "p02:90446fffddee8058",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:49108dc08e991dfa",
+      "to": "p02:f492ae99a1b9da89",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    },
+    {
+      "from": "p02:30284561cdd1ee7b",
+      "to": "p02:f492ae99a1b9da89",
+      "type": "compiled_port_read",
+      "temporal": "projection"
+    }
+  ]
+}

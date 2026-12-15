@@ -1,0 +1,50 @@
+{
+  "version": "P03-b2.3",
+  "status": "PRE_REGISTERED_BEFORE_SOLVER_AND_COUPLING_EXPERIMENTS",
+  "parent": "cbf08505247c83d2c929e470ed91247a998d8d9d",
+  "g2": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+  "scope": "Independent synthetic tests; no P03 original or P04 used. Graph audit performed before this preregistration.",
+  "experiments": [
+    {
+      "id": "C01",
+      "law": "x=b+A*x, fixed examples: contraction, divergent fixed point with invertible system, singular consistent, inconsistent; plus hydraulic triangle M39 with fixed reference; compare exact rational elimination, Jacobi, Gauss-Seidel, damped iteration; finite max iterations; residual max norm <=1e-10 test fixture threshold only; no commit on failure; use two update orders",
+      "metrics": [
+        "residual",
+        "iterations",
+        "error vs exact oracle",
+        "status"
+      ]
+    },
+    {
+      "id": "C02",
+      "law": "nonlinear x^2=1 and x^2+1=0, Newton from specified starts; multiple equilibria cannot be selected silently; reject no root/nonprogress; residual <=1e-10 fixture threshold",
+      "metrics": [
+        "root",
+        "status",
+        "residual"
+      ]
+    },
+    {
+      "id": "C03",
+      "law": "two tanks capacity factors 1 and 4, masses 10/0; flux F=x-y/4, stop valve when x<=5, horizon 8h; analytic crossing ln(8/3)/1.25. Compare split frozen peer exact local advances, shared explicit flux, shared implicit trapezoid, exact coupled event with early return. Steps .5,.25,.125,.0625. No clipping after step; show mass and threshold errors; early-return candidate preserves state at event; tolerance descriptive except exact shared balance within 1e-10 float fixture",
+      "metrics": [
+        "mass residual",
+        "event time error",
+        "final x,y",
+        "evaluations"
+      ]
+    },
+    {
+      "id": "C04",
+      "law": "single virtual optimistic coordinator: 200 signed integer transfers at sorted semantic timestamps, deterministic capacity/refusal; 20 permutations arrival. Speculative replay and invalidation on earlier event; commit only after sealed batch; compare canonical traces to conservative oracle, no publication before seal; no claim of distributed Time Warp",
+      "metrics": [
+        "rollbacks",
+        "reexecuted events",
+        "exact journal equality",
+        "balance",
+        "late-after-seal rejection"
+      ]
+    }
+  ],
+  "limits": "No new production tolerances. Nim compiler not installed; network DNS blocked locally; prepare standalone port and reproducibility instructions, label nonexecuted unless compiler actually runs. No D3 overall."
+}

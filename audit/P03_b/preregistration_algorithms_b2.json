@@ -1,0 +1,94 @@
+{
+  "status": "PRE_REGISTERED_BEFORE_EXECUTION",
+  "version": "b2.1",
+  "scope": "Supplement independent from b1, synthetic mechanisms, no calibration or production certification",
+  "experiments": [
+    {
+      "id": "A01",
+      "law": "dx/dt=5(y-x),dy/dt=-0.05*y,x0=0,y0=1; horizon 48 h",
+      "reference": "closed-form analytic x,y",
+      "candidates": [
+        "global Euler dt=0.01/0.05/0.25",
+        "multirate exact fast frozen slow at 0.25/1 h",
+        "equilibrium x=y"
+      ],
+      "metrics": [
+        "max abs x/y error at common integer times",
+        "RMSE x",
+        "evaluation counts",
+        "wall ms three repeats"
+      ],
+      "rejection": "no tolerance ratified; report transient and instability"
+    },
+    {
+      "id": "A02",
+      "law": "immigration-death CTMC N0=0, birth 2/h, death 0.5*N/h, T=8 h",
+      "reference": "Poisson mean 4*(1-exp(-4))",
+      "candidates": [
+        "direct SSA",
+        "next reaction with residual internal clocks",
+        "nonnegative tau-leap dt=1,.25,.125"
+      ],
+      "sample": 5000,
+      "metrics": [
+        "mean",
+        "variance",
+        "TV distance to analytic Poisson",
+        "events/kernel evaluations",
+        "wall ms"
+      ],
+      "rejection": "N<0 forbidden; no acceptance threshold for sampling error. Different random namespaces; compare distribution not paired traces"
+    },
+    {
+      "id": "A03",
+      "law": "Weibull shape 2, scale 10, active clock suspended at age 3 for 5h",
+      "reference": "analytic inverse cumulative hazard",
+      "candidates": [
+        "event inversion",
+        "tick integration with same E and grid rounding",
+        "checkpoint/resume plus deliberate age-reset witness"
+      ],
+      "sample": 2000,
+      "metrics": [
+        "paired event delay",
+        "checkpoint equality",
+        "changed trajectories with reset",
+        "no events in suspension"
+      ],
+      "rejection": "checkpoint equality hard for this law"
+    },
+    {
+      "id": "A04",
+      "law": "individual lots of 5 units, stock/transport outage/clinic/payment; scheduled dispatch, arrival, care; two or more scheduling backends",
+      "reference": "ordered event list",
+      "candidates": [
+        "heap",
+        "integer tick",
+        "sorted list"
+      ],
+      "metrics": [
+        "identical canonical state and committed trace, lot ownership, resource and monetary balance",
+        "permutation",
+        "read-only observation",
+        "save/restart",
+        "intervention and duplicate arrival"
+      ],
+      "rejection": "any mismatch in exact law invalid. Full production authority not inferred"
+    },
+    {
+      "id": "A05",
+      "law": "simulated zero-delay feedback with decreasing delays, stale version proposal",
+      "reference": "reject non-progress and stale commit",
+      "candidates": [
+        "guarded event loop",
+        "version check before commit"
+      ],
+      "metrics": [
+        "rejection/no mutation"
+      ],
+      "rejection": "do not advertise full optimistic simulation"
+    }
+  ],
+  "randomness": "test-only SplitMix64 on disjoint packed bounded numeric fields; not a new production profile; index domain, trial, role, occurrence. Repeats 3 for wall time; no CPU/RSS from V8. Earlier Python CPU/RSS separately.",
+  "g1g2": "Use only family-level mappings; A02 M08/M23 candidate analogy; A01 M07/M39 candidate analogy; A03 M09/M35; A04 B07 family links; A05 I20/I22. No new exact instance authority."
+}

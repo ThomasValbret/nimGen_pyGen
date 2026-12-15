@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:lost-humanity:p03r:bridge:v1",
+  "$defs": {
+    "stamp": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tick",
+        "microstep",
+        "phase"
+      ],
+      "properties": {
+        "tick": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)$"
+        },
+        "microstep": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)$"
+        },
+        "phase": {
+          "enum": [
+            "snapshot",
+            "propose",
+            "resolve",
+            "commit",
+            "notify"
+          ]
+        }
+      }
+    },
+    "address": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "protocol_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "world_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mechanism_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mechanism_revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "subjects": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "role_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "entity_uid": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "role_uid",
+              "entity_uid"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "occurrence_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "usage_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "draw_index": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)$"
+        },
+        "distribution_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "distribution_revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rejection_attempt": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)$"
+        }
+      },
+      "required": [
+        "protocol_uid",
+        "world_uid",
+        "mechanism_uid",
+        "mechanism_revision",
+        "subjects",
+        "occurrence_uid",
+        "usage_uid",
+        "draw_index",
+        "distribution_uid",
+        "distribution_revision",
+        "rejection_attempt"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "description": "Structural types only; int64 bound, role uniqueness, Unicode validity, exact conversions and causal constraints checked by semantic codec."
+}

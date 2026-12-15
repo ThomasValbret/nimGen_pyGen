@@ -1,0 +1,1441 @@
+{
+  "version": "P03R.v1",
+  "parents": {
+    "G1": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+    "G2": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+    "P03": "e0bfb5a1f76846752f42ff6610413cce8c8ea802",
+    "P03b": "080ee489282d1237e1f4dea136e9004da2dd7564",
+    "P04": "2e7a104349191e543ad5aaa5e89c81e4b0774319"
+  },
+  "qualification": "Normative boundary contract; source schema fixtures KEEP; no production certification",
+  "decisions": "../decision_register.jsonl",
+  "decision_ids": [
+    "P01-A12",
+    "P01-A19",
+    "P03R-D05"
+  ],
+  "schemas": {
+    "checkpoint": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "snapshot": {
+          "type": "object",
+          "properties": {
+            "world_uid": {
+              "type": "string",
+              "minLength": 1
+            },
+            "protocol_uid": {
+              "type": "string",
+              "minLength": 1
+            },
+            "now": {
+              "type": "object",
+              "properties": {
+                "tick": {
+                  "type": "string",
+                  "pattern": "^(0|-?[1-9][0-9]*)$"
+                },
+                "microstep": {
+                  "type": "string",
+                  "pattern": "^(0|[1-9][0-9]*)$"
+                },
+                "phase": {
+                  "enum": [
+                    "snapshot",
+                    "propose",
+                    "resolve",
+                    "commit",
+                    "notify"
+                  ]
+                }
+              },
+              "required": [
+                "tick",
+                "microstep",
+                "phase"
+              ],
+              "additionalProperties": false
+            },
+            "calendar_profile_uid": {
+              "type": "string",
+              "minLength": 1
+            },
+            "representation_uid": {
+              "type": "string",
+              "minLength": 1
+            },
+            "resolution_policy_uid": {
+              "type": "string",
+              "minLength": 1
+            },
+            "anchored_uids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "authority_keys": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "state_ports": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "schema_uid": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "instance_uid": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "authority_key": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "unit_uid": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "version": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "value": {},
+                  "status": {
+                    "enum": [
+                      "fact",
+                      "belief",
+                      "forecast",
+                      "latent"
+                    ]
+                  }
+                },
+                "required": [
+                  "schema_uid",
+                  "instance_uid",
+                  "authority_key",
+                  "unit_uid",
+                  "version",
+                  "value",
+                  "status"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "commit_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "pending_events": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "event_uid": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "mechanism_uid": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "mechanism_revision": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "occurrence_uid": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "due_tick": {
+                    "type": "string",
+                    "pattern": "^(0|-?[1-9][0-9]*)$"
+                  },
+                  "created_at": {
+                    "type": "object",
+                    "properties": {
+                      "tick": {
+                        "type": "string",
+                        "pattern": "^(0|-?[1-9][0-9]*)$"
+                      },
+                      "microstep": {
+                        "type": "string",
+                        "pattern": "^(0|[1-9][0-9]*)$"
+                      },
+                      "phase": {
+                        "enum": [
+                          "snapshot",
+                          "propose",
+                          "resolve",
+                          "commit",
+                          "notify"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "tick",
+                      "microstep",
+                      "phase"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "parents": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "owner_uid": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "authority_key": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "read_versions": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "key": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "version": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "key",
+                        "version"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "conflict_policy_uid": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "kind": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "payload": {
+                    "type": "object"
+                  },
+                  "state": {
+                    "enum": [
+                      "planned",
+                      "cancelled",
+                      "committed"
+                    ]
+                  }
+                },
+                "required": [
+                  "event_uid",
+                  "mechanism_uid",
+                  "mechanism_revision",
+                  "occurrence_uid",
+                  "due_tick",
+                  "created_at",
+                  "parents",
+                  "owner_uid",
+                  "authority_key",
+                  "read_versions",
+                  "conflict_policy_uid",
+                  "kind",
+                  "payload",
+                  "state"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "hazards": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "process_uid": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "occurrence_uid": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "threshold": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "integrated_hazard": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "residual": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "numeric_profile_uid": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "last_tick": {
+                    "type": "string",
+                    "pattern": "^(0|-?[1-9][0-9]*)$"
+                  },
+                  "rate_law_revision": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "paused": {
+                    "type": "boolean"
+                  },
+                  "rng_address": {
+                    "type": "object",
+                    "properties": {
+                      "protocol_uid": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "world_uid": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "mechanism_uid": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "mechanism_revision": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "subjects": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "role_uid": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "entity_uid": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "role_uid",
+                            "entity_uid"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "occurrence_uid": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "usage_uid": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "draw_index": {
+                        "type": "string",
+                        "pattern": "^(0|[1-9][0-9]*)$"
+                      },
+                      "distribution_uid": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "distribution_revision": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "rejection_attempt": {
+                        "type": "string",
+                        "pattern": "^(0|[1-9][0-9]*)$"
+                      }
+                    },
+                    "required": [
+                      "protocol_uid",
+                      "world_uid",
+                      "mechanism_uid",
+                      "mechanism_revision",
+                      "subjects",
+                      "occurrence_uid",
+                      "usage_uid",
+                      "draw_index",
+                      "distribution_uid",
+                      "distribution_revision",
+                      "rejection_attempt"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "active_age_ticks": {
+                    "type": "string",
+                    "pattern": "^(0|[1-9][0-9]*)$"
+                  }
+                },
+                "required": [
+                  "process_uid",
+                  "occurrence_uid",
+                  "threshold",
+                  "integrated_hazard",
+                  "residual",
+                  "numeric_profile_uid",
+                  "last_tick",
+                  "rate_law_revision",
+                  "paused",
+                  "rng_address",
+                  "active_age_ticks"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "residuals": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "unit_uid": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "amount": {
+                    "type": "string",
+                    "pattern": "^(0|-?[1-9][0-9]*)$"
+                  }
+                },
+                "required": [
+                  "key",
+                  "unit_uid",
+                  "amount"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "ledger_head": {
+              "type": "string",
+              "minLength": 1
+            },
+            "authority_bindings": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "authority_key": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "owner_uid": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "valid_from_tick": {
+                    "type": "string",
+                    "pattern": "^(0|-?[1-9][0-9]*)$"
+                  },
+                  "valid_until_tick": {
+                    "type": "string",
+                    "pattern": "^(0|-?[1-9][0-9]*)$"
+                  },
+                  "version": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "source_uid": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "authority_key",
+                  "owner_uid",
+                  "valid_from_tick",
+                  "valid_until_tick",
+                  "version",
+                  "source_uid"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "world_uid",
+            "protocol_uid",
+            "now",
+            "calendar_profile_uid",
+            "representation_uid",
+            "resolution_policy_uid",
+            "anchored_uids",
+            "authority_keys",
+            "state_ports",
+            "commit_ids",
+            "pending_events",
+            "hazards",
+            "residuals",
+            "ledger_head",
+            "authority_bindings"
+          ],
+          "additionalProperties": false
+        },
+        "input_log_head": {
+          "type": "string",
+          "minLength": 1
+        },
+        "journal_hash_profile_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "state_hash": {
+          "type": "string",
+          "minLength": 1
+        },
+        "manifest_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "law_versions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "rng_profile": {
+          "type": "object",
+          "properties": {
+            "profile_uid": {
+              "type": "string",
+              "minLength": 1
+            },
+            "algorithm_uid": {
+              "type": "string",
+              "minLength": 1
+            },
+            "algorithm_revision": {
+              "type": "string",
+              "minLength": 1
+            },
+            "world_key_ref": {
+              "type": "string",
+              "minLength": 1
+            },
+            "address_encoding_uid": {
+              "type": "string",
+              "minLength": 1
+            },
+            "word_bits": {
+              "enum": [
+                32,
+                64,
+                128,
+                256
+              ]
+            },
+            "distribution_profile_uid": {
+              "type": "string",
+              "minLength": 1
+            },
+            "collision_policy_uid": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "profile_uid",
+            "algorithm_uid",
+            "algorithm_revision",
+            "world_key_ref",
+            "address_encoding_uid",
+            "word_bits",
+            "distribution_profile_uid",
+            "collision_policy_uid"
+          ],
+          "additionalProperties": false
+        },
+        "numeric_profiles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "profile_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "domain_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kind": {
+                "enum": [
+                  "integer",
+                  "fixed",
+                  "rational",
+                  "binary64",
+                  "decimal"
+                ]
+              },
+              "unit_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "rounding_policy_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "overflow_policy": {
+                "enum": [
+                  "reject",
+                  "explicit_bigint_profile"
+                ]
+              },
+              "reduction_policy_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "encoding": {
+                "enum": [
+                  "decimal_integer",
+                  "reduced_fraction",
+                  "signed_scaled_integer",
+                  "ieee754_hex_big_endian",
+                  "canonical_decimal"
+                ]
+              }
+            },
+            "required": [
+              "profile_uid",
+              "domain_uid",
+              "kind",
+              "unit_uid",
+              "rounding_policy_uid",
+              "overflow_policy",
+              "reduction_policy_uid",
+              "encoding"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "time_profile": {
+          "type": "object",
+          "properties": {
+            "profile_uid": {
+              "type": "string",
+              "minLength": 1
+            },
+            "epoch": {
+              "type": "string",
+              "minLength": 1
+            },
+            "quantum_seconds": {
+              "type": "object",
+              "properties": {
+                "numerator": {
+                  "type": "string",
+                  "pattern": "^[1-9][0-9]*$"
+                },
+                "denominator": {
+                  "type": "string",
+                  "pattern": "^[1-9][0-9]*$"
+                }
+              },
+              "required": [
+                "numerator",
+                "denominator"
+              ],
+              "additionalProperties": false
+            },
+            "integer_width": {
+              "enum": [
+                64,
+                128,
+                "arbitrary"
+              ]
+            },
+            "civil_calendar_uid": {
+              "type": "string",
+              "minLength": 1
+            },
+            "tzdb_version": {
+              "type": "string",
+              "minLength": 1
+            },
+            "leap_second_policy": {
+              "enum": [
+                "explicit_table",
+                "excluded_declared"
+              ]
+            },
+            "rounding_policy_uid": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "profile_uid",
+            "epoch",
+            "quantum_seconds",
+            "integer_width",
+            "civil_calendar_uid",
+            "tzdb_version",
+            "leap_second_policy",
+            "rounding_policy_uid"
+          ],
+          "additionalProperties": false
+        },
+        "storage_format_uid": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "snapshot",
+        "input_log_head",
+        "journal_hash_profile_uid",
+        "state_hash",
+        "manifest_uid",
+        "law_versions",
+        "rng_profile",
+        "numeric_profiles",
+        "time_profile",
+        "storage_format_uid"
+      ],
+      "additionalProperties": false
+    },
+    "snapshot": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "world_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "protocol_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "now": {
+          "type": "object",
+          "properties": {
+            "tick": {
+              "type": "string",
+              "pattern": "^(0|-?[1-9][0-9]*)$"
+            },
+            "microstep": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]*)$"
+            },
+            "phase": {
+              "enum": [
+                "snapshot",
+                "propose",
+                "resolve",
+                "commit",
+                "notify"
+              ]
+            }
+          },
+          "required": [
+            "tick",
+            "microstep",
+            "phase"
+          ],
+          "additionalProperties": false
+        },
+        "calendar_profile_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "representation_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "resolution_policy_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "anchored_uids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "authority_keys": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "state_ports": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "schema_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "instance_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "authority_key": {
+                "type": "string",
+                "minLength": 1
+              },
+              "unit_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "version": {
+                "type": "string",
+                "minLength": 1
+              },
+              "value": {},
+              "status": {
+                "enum": [
+                  "fact",
+                  "belief",
+                  "forecast",
+                  "latent"
+                ]
+              }
+            },
+            "required": [
+              "schema_uid",
+              "instance_uid",
+              "authority_key",
+              "unit_uid",
+              "version",
+              "value",
+              "status"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "commit_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "pending_events": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "event_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "mechanism_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "mechanism_revision": {
+                "type": "string",
+                "minLength": 1
+              },
+              "occurrence_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "due_tick": {
+                "type": "string",
+                "pattern": "^(0|-?[1-9][0-9]*)$"
+              },
+              "created_at": {
+                "type": "object",
+                "properties": {
+                  "tick": {
+                    "type": "string",
+                    "pattern": "^(0|-?[1-9][0-9]*)$"
+                  },
+                  "microstep": {
+                    "type": "string",
+                    "pattern": "^(0|[1-9][0-9]*)$"
+                  },
+                  "phase": {
+                    "enum": [
+                      "snapshot",
+                      "propose",
+                      "resolve",
+                      "commit",
+                      "notify"
+                    ]
+                  }
+                },
+                "required": [
+                  "tick",
+                  "microstep",
+                  "phase"
+                ],
+                "additionalProperties": false
+              },
+              "parents": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "owner_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "authority_key": {
+                "type": "string",
+                "minLength": 1
+              },
+              "read_versions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "key": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "version": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "key",
+                    "version"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "conflict_policy_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kind": {
+                "type": "string",
+                "minLength": 1
+              },
+              "payload": {
+                "type": "object"
+              },
+              "state": {
+                "enum": [
+                  "planned",
+                  "cancelled",
+                  "committed"
+                ]
+              }
+            },
+            "required": [
+              "event_uid",
+              "mechanism_uid",
+              "mechanism_revision",
+              "occurrence_uid",
+              "due_tick",
+              "created_at",
+              "parents",
+              "owner_uid",
+              "authority_key",
+              "read_versions",
+              "conflict_policy_uid",
+              "kind",
+              "payload",
+              "state"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "hazards": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "process_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "occurrence_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "threshold": {
+                "type": "string",
+                "minLength": 1
+              },
+              "integrated_hazard": {
+                "type": "string",
+                "minLength": 1
+              },
+              "residual": {
+                "type": "string",
+                "minLength": 1
+              },
+              "numeric_profile_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "last_tick": {
+                "type": "string",
+                "pattern": "^(0|-?[1-9][0-9]*)$"
+              },
+              "rate_law_revision": {
+                "type": "string",
+                "minLength": 1
+              },
+              "paused": {
+                "type": "boolean"
+              },
+              "rng_address": {
+                "type": "object",
+                "properties": {
+                  "protocol_uid": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "world_uid": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "mechanism_uid": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "mechanism_revision": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "subjects": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "role_uid": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "entity_uid": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "role_uid",
+                        "entity_uid"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "occurrence_uid": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "usage_uid": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "draw_index": {
+                    "type": "string",
+                    "pattern": "^(0|[1-9][0-9]*)$"
+                  },
+                  "distribution_uid": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "distribution_revision": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "rejection_attempt": {
+                    "type": "string",
+                    "pattern": "^(0|[1-9][0-9]*)$"
+                  }
+                },
+                "required": [
+                  "protocol_uid",
+                  "world_uid",
+                  "mechanism_uid",
+                  "mechanism_revision",
+                  "subjects",
+                  "occurrence_uid",
+                  "usage_uid",
+                  "draw_index",
+                  "distribution_uid",
+                  "distribution_revision",
+                  "rejection_attempt"
+                ],
+                "additionalProperties": false
+              },
+              "active_age_ticks": {
+                "type": "string",
+                "pattern": "^(0|[1-9][0-9]*)$"
+              }
+            },
+            "required": [
+              "process_uid",
+              "occurrence_uid",
+              "threshold",
+              "integrated_hazard",
+              "residual",
+              "numeric_profile_uid",
+              "last_tick",
+              "rate_law_revision",
+              "paused",
+              "rng_address",
+              "active_age_ticks"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "residuals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string",
+                "minLength": 1
+              },
+              "unit_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "amount": {
+                "type": "string",
+                "pattern": "^(0|-?[1-9][0-9]*)$"
+              }
+            },
+            "required": [
+              "key",
+              "unit_uid",
+              "amount"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "ledger_head": {
+          "type": "string",
+          "minLength": 1
+        },
+        "authority_bindings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "authority_key": {
+                "type": "string",
+                "minLength": 1
+              },
+              "owner_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "valid_from_tick": {
+                "type": "string",
+                "pattern": "^(0|-?[1-9][0-9]*)$"
+              },
+              "valid_until_tick": {
+                "type": "string",
+                "pattern": "^(0|-?[1-9][0-9]*)$"
+              },
+              "version": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source_uid": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "authority_key",
+              "owner_uid",
+              "valid_from_tick",
+              "valid_until_tick",
+              "version",
+              "source_uid"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "world_uid",
+        "protocol_uid",
+        "now",
+        "calendar_profile_uid",
+        "representation_uid",
+        "resolution_policy_uid",
+        "anchored_uids",
+        "authority_keys",
+        "state_ports",
+        "commit_ids",
+        "pending_events",
+        "hazards",
+        "residuals",
+        "ledger_head",
+        "authority_bindings"
+      ],
+      "additionalProperties": false
+    },
+    "event": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "event_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mechanism_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mechanism_revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "occurrence_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "due_tick": {
+          "type": "string",
+          "pattern": "^(0|-?[1-9][0-9]*)$"
+        },
+        "created_at": {
+          "type": "object",
+          "properties": {
+            "tick": {
+              "type": "string",
+              "pattern": "^(0|-?[1-9][0-9]*)$"
+            },
+            "microstep": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]*)$"
+            },
+            "phase": {
+              "enum": [
+                "snapshot",
+                "propose",
+                "resolve",
+                "commit",
+                "notify"
+              ]
+            }
+          },
+          "required": [
+            "tick",
+            "microstep",
+            "phase"
+          ],
+          "additionalProperties": false
+        },
+        "parents": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "owner_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "authority_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "read_versions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string",
+                "minLength": 1
+              },
+              "version": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "key",
+              "version"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "conflict_policy_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "payload": {
+          "type": "object"
+        },
+        "state": {
+          "enum": [
+            "planned",
+            "cancelled",
+            "committed"
+          ]
+        }
+      },
+      "required": [
+        "event_uid",
+        "mechanism_uid",
+        "mechanism_revision",
+        "occurrence_uid",
+        "due_tick",
+        "created_at",
+        "parents",
+        "owner_uid",
+        "authority_key",
+        "read_versions",
+        "conflict_policy_uid",
+        "kind",
+        "payload",
+        "state"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "source": {
+    "commit": "080ee489282d1237e1f4dea136e9004da2dd7564",
+    "path": "audit/P03_b/contracts/replay_contract_b.json",
+    "git_blob_sha": "a50b68955807cfa39e91a99499284974ad9dfd77"
+  },
+  "source_rules": [
+    "Reprise restaure état canonique, profils/version des lois, événements pendants, hazards, journal, entrées et autorité. Hash sur représentation canonique versionnée (UTF8, types explicites, ordre lexicographique par octets, sans nombres JSON non exacts ni valeurs non finies).",
+    "D1 exact pour protocole fixé; D2 invariance ordre/partitions/threads sur effets indépendants, ordre causal nécessaire conservé; D3 portabilité inter-implémentations testée séparément. R0/R1/R2 ne sont pas équivalents à D1/D2/D3.",
+    "Journal append-only des faits engagés; migration explicite conserve engagements, UID et bilans; changement de loi sur branche. Si rollback spéculatif, aucun effet public avant commit.",
+    "Pour une loi dépendante de l'âge de séjour, conserver active_age_ticks et la loi d'âge, avec pause/reprise explicites. Autorités liées par clé, propriétaire, source et intervalle semi-ouvert [valid_from_tick,valid_until_tick) ; leur exclusivité doit être vérifiée sémantiquement."
+  ],
+  "workloads": {
+    "commit": "080ee489282d1237e1f4dea136e9004da2dd7564",
+    "path": "audit/P03_b/contracts/scheduler_workloads_b.json",
+    "git_blob_sha": "9d9c24ce66c101beeaa864c59d8f615d02294907"
+  },
+  "workload_schemas": {
+    "workload": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "workload_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "circuit_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mechanism_uids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "horizon_seconds": {
+          "type": "string",
+          "minLength": 1
+        },
+        "entity_count": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)$"
+        },
+        "event_count": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)$"
+        },
+        "active_fraction": {
+          "type": "string",
+          "minLength": 1
+        },
+        "contention_pattern_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dependency_graph_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "numeric_profile_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rng_profile_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "observables": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "seed_set_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "metrics": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "workload_uid",
+        "circuit_uid",
+        "mechanism_uids",
+        "horizon_seconds",
+        "entity_count",
+        "event_count",
+        "active_fraction",
+        "contention_pattern_uid",
+        "dependency_graph_uid",
+        "numeric_profile_uid",
+        "rng_profile_uid",
+        "observables",
+        "seed_set_uid",
+        "metrics"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "workload_profiles": null,
+  "checkpoint": "physical stamp, world/branch/protocol/data/parameter IDs, all authoritative state and ownership, immutable journal/parents, pending events, residuals, hazards and active age, resolution/civil calendar, scheduler/RNG/distribution/encoding profiles, state hash & trace prefix; caches rebuildable; preserve evidence",
+  "D1": "same frozen profile replay",
+  "D2": "technical permutation within same policy",
+  "D3": "independent platform/language and transforms; OPEN; Nim CI failed",
+  "rollback": "only before commit; reject late/duplicate/incomplete closure without mutation; distributed speculation unqualified"
+}

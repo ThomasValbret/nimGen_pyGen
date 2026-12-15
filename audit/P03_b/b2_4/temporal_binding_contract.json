@@ -1,0 +1,43 @@
+{
+  "version": "P03-b2.4-candidate",
+  "extends": [
+    "P03-b2.1-candidate",
+    "P03-b2.3-candidate"
+  ],
+  "g2": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+  "scope": "Documentary temporal-role overlay of 335 compiled projection rows including exact 271 b2.3 queue rows; does not replace source registry or infer a new law.",
+  "key": [
+    "from_uid",
+    "to_uid",
+    "port"
+  ],
+  "roles": {
+    "SAME_INSTANT_VIEW_INPUT": "Declared view input; evaluate direct feedthrough topologically when actual binding is verified. View is not a second authority.",
+    "PRIOR_STATE": "Previous version of the same state instance; preserve checkpoint and history; no algebraic self-loop.",
+    "INTERVAL_DURATION": "Difference of accepted canonical endpoints; do not use absolute time as a duration. Reject negative intervals.",
+    "VERSIONED_PARAMETER_RATE": "Parameter version with unit inverse time and declared output/context; no default value fabricated.",
+    "INTERVAL_PHYSICAL_RATE": "Rate valid over a declared segment; integrate only with declared sampling contract and units. Rate change or event requires segmentation or a justified integrator.",
+    "TRANSITION_ADAPTER_INPUT": "Upstream source of an unresolved output-specific adapter; temporal role is a transition dependency, exact sampling/version, index alignment, law and actual port remain open. No same-instant algebraic equation inferred from stage label.",
+    "OPEN": "Insufficient evidence; block relevant binding; retain dependency."
+  },
+  "rules": [
+    "Preserve all G2 edges and provenance. This overlay only changes the candidate execution interpretation; do not patch G2 or promote G2 gate.",
+    "Distinguish a state at t- from a proposal and a committed state at t+. Do not read a partial commit as a transition input by traversal order.",
+    "Before changing a time step, state whether recurrence defines the discrete world law or approximates a continuous law. Historical implicit Euler relaxation is not invariant to subdivision, even in exact rational arithmetic.",
+    "Require valid snapshot, parameter version, UID and actual per-instance authority, and explicit unit compatibility. The historical flow integral does not enforce unit metadata itself.",
+    "Do not execute the 37 blocked canonical targets by injecting arbitrary parent scores or substituting generic parameters. Their historical execute_item rejects; supplied-port kernel experiments do not unblock them.",
+    "Retain 64 declared view edges in the 377-edge documentary projection graph; their actual binding/causal validity remains separate. True physical algebraic SCCs remain possible and use b2.3 solver contract."
+  ],
+  "consumers": [
+    "P04",
+    "P05",
+    "P08"
+  ],
+  "artifacts": [
+    "temporal_overlay.jsonl",
+    "adapter_worklist.jsonl",
+    "temporal_audit_receipt.json",
+    "kernel_receipt.json"
+  ],
+  "status": "R_A_NOT_RATIFIED"
+}

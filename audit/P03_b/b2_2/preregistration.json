@@ -1,0 +1,7 @@
+{
+ "version":"P03-b2.2", "scope":"New experiments; not original b1 recovery. No older P03 or P04 used.",
+ "historical_replay":"Check archive manifest and compare every deterministic field excluding environmental and timing fields (performed before this preregistration).",
+ "needs":"Use source legacy hab/parameters, exact rational conversions; nonpreemptive action, when idle choose highest declared priority among already due needs; no reset at start. Integrate exact constant rates, clamp at zero with explicit unmet drain. Include transitions at end of interval. Compare 72h single call to 6h, 10min and 37min partition; 7 historical agents and 20 new synthetic seed sets of 7 agents. Check exact state, event trace and conservation accounting. JSON checkpoint half way, replay. Negative: priority, no stock creation, invalid backwards time, zero-duration nonprogress. Guard raises instead of silently consuming time. No claim that dimensionless needs are conserved material.",
+ "rng":"Compare Python implementation with C unsigned-word implementations compiled GCC/Clang at O0/O3. Random123 upstream 3 KAT per algorithm (Philox4x32-10, Threefry2x32-20). Test 10000 counters and keys derived from SHA256 fixed domain string, same counter/key, compare entire output bytes. Raw block test only, not production RNG protocol. Check C build and versions. No Nim or other OS certification.",
+ "outcomes":"Report all failures. Hard equality only in exact rational fixture and raw RNG blocks. No new ratified numeric tolerance."
+}

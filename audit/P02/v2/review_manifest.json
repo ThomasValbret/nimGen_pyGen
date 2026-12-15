@@ -1,0 +1,76 @@
+{
+  "schema": "P02.v2.review_manifest",
+  "input_commit": "8230fbdbbdf085a9c2d70665eda5e766c3d1b1fd",
+  "inputs": {
+    "candidate_items.jsonl": {
+      "git_blob_sha": "6f577192cb4dd7d72ebd60ee1b706fb69af0c020",
+      "length_utf16": 1075156
+    },
+    "v2/item_contracts/commun.jsonl": {
+      "git_blob_sha": "b9ff8b5713c49e099af29b730c7bf54c0a7edf37",
+      "length_utf16": 1334894
+    },
+    "v2/item_contracts/individu.jsonl": {
+      "git_blob_sha": "f7763652f2d6dba4f7841e5a0d40f8e7a239b077",
+      "length_utf16": 1277375
+    },
+    "v2/item_contracts/foyer_equipage.jsonl": {
+      "git_blob_sha": "e8f272a9b85d41f51fc329fe4445a58cd9430046",
+      "length_utf16": 723081
+    },
+    "v2/item_contracts/village_ilot.jsonl": {
+      "git_blob_sha": "feba8e36096da2e8a09df67c854cceb1676f6bba",
+      "length_utf16": 631904
+    },
+    "v2/item_contracts/ville.jsonl": {
+      "git_blob_sha": "1ae635aaa393920bc01f14e8e48aa56fe2b5eb4c",
+      "length_utf16": 690747
+    },
+    "v2/item_contracts/polity_colonie.jsonl": {
+      "git_blob_sha": "5f61f8199df278206aa1a21ffeae087a97632b1e",
+      "length_utf16": 702048
+    },
+    "v2/item_contracts/espece.jsonl": {
+      "git_blob_sha": "e3d77b737f30f38da969ed7c0fb5c43947df860a",
+      "length_utf16": 560991
+    },
+    "v2/item_contracts/unscoped.jsonl": {
+      "git_blob_sha": "fc9eb35a66ab5933c3f02986827b5a5882e6c4ef",
+      "length_utf16": 429321
+    },
+    "v2/M40_port_spec.json": {
+      "git_blob_sha": "c163cf5c74ae8dc8caf253d7a6d7cc0b4271fbf2",
+      "length_utf16": 78825
+    },
+    "v2/historical_schema_fields.json": {
+      "git_blob_sha": "c05077e7df1adc4ba37cae35691f63f83305afde",
+      "length_utf16": 219706
+    },
+    "v2/semantic_review_groups.jsonl": {
+      "git_blob_sha": "21d39821e1d547d9951e15a037c8499215e8daf2",
+      "length_utf16": 608662
+    },
+    "v2/mechanism_semantic_review.json": {
+      "git_blob_sha": "0267c084bd7b0926fcd99810c78559a2ac5ce876",
+      "length_utf16": 130577
+    },
+    "mechanism_source_fields.jsonl": {
+      "git_blob_sha": "4799e4ac8f927bd3de86543edc1a5189a9c73dee",
+      "length_utf16": 233833
+    },
+    "v2/review_gaps_core.mjs": {
+      "git_blob_sha": "4788425c02e127b098b9d50a14ff215a5df38bfd",
+      "length_utf16": 35651
+    }
+  },
+  "output_files": [
+    "historical_producer_routes.jsonl",
+    "variant_review_status.jsonl",
+    "specialized_mechanism_review.jsonl",
+    "producer_role_rules.json",
+    "review_receipt.json",
+    "review_gaps.mjs"
+  ],
+  "runtime": "V8 Code Mode; deterministic review compiler, no world engine executed",
+  "reproduce": "node audit/P02/v2/review_gaps.mjs"
+}

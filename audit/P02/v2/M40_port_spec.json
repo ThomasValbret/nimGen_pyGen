@@ -17,16 +17,16 @@
       "write_schema_ids": [
         "commun.composition_lot[lot,substance]",
         "extension.composition_compartiment[compartiment,substance]",
-        "extension.activites_executees[personne]"
+        "extension.activites_executees[personne]",
+        "extension.registre_localisation_garde[objet]"
       ],
       "projection_schema_ids": [
         "individu.ingestion[ressource]",
         "individu.reserve_eau_corporelle",
-        "individu.reserve_energie_metabolique"
-      ],
-      "review_write_ids": [
+        "individu.reserve_energie_metabolique",
         "commun.inventaire_physique[bien,lieu]"
       ],
+      "review_write_ids": [],
       "review_projection_ids": [],
       "preconditions": "droit valide, lot accessible, capacité et quantité réservée",
       "boundary": "lot → compartiment, pertes/déchets et retour explicites; masse/quantité par substance",
@@ -58,16 +58,16 @@
       "write_schema_ids": [
         "commun.composition_lot[lot,substance]",
         "commun.budget_energetique[usage]",
-        "commun.budget_travail[competence]"
+        "commun.budget_travail[competence]",
+        "extension.registre_localisation_garde[objet]"
       ],
       "projection_schema_ids": [
         "commun.flux_transforme[procede]",
         "commun.flux_de_chaleur_rejetee",
-        "commun.flux_de_dechets[type]"
-      ],
-      "review_write_ids": [
+        "commun.flux_de_dechets[type]",
         "commun.inventaire_physique[bien,lieu]"
       ],
+      "review_write_ids": [],
       "review_projection_ids": [],
       "preconditions": "recette et intrants compatibles, énergie, travail et équipement disponibles",
       "boundary": "bilan intrants/produits/rebuts/chaleur, ressources par dimension",
@@ -138,11 +138,10 @@
       "projection_schema_ids": [
         "commun.stock_en_transit[bien,convoi]",
         "commun.delai_de_propagation[transfert]",
-        "commun.pertes_de_transport[bien,transfert]"
-      ],
-      "review_write_ids": [
+        "commun.pertes_de_transport[bien,transfert]",
         "commun.inventaire_physique[bien,lieu]"
       ],
+      "review_write_ids": [],
       "review_projection_ids": [],
       "preconditions": "itinéraire, droits et capacité, garde atomiquement transférée",
       "boundary": "transit et pertes comptés une fois, durée positive et ressources de trajet",
@@ -585,16 +584,17 @@
       ],
       "write_schema_ids": [
         "commun.ecritures_comptables",
-        "commun.engagements"
+        "commun.engagements",
+        "extension.registre_localisation_garde[objet]",
+        "commun.composition_lot[lot,substance]"
       ],
       "projection_schema_ids": [
         "commun.budget_liquide[compte,devise]",
         "individu.solde_compte[devise]",
-        "commun.besoins_non_satisfaits[cohorte,besoin]"
-      ],
-      "review_write_ids": [
+        "commun.besoins_non_satisfaits[cohorte,besoin]",
         "commun.inventaire_physique[bien,lieu]"
       ],
+      "review_write_ids": [],
       "review_projection_ids": [],
       "preconditions": "droit, stock, solvabilité ou crédit explicitement accordé, allocation",
       "boundary": "devise par compte et quantité de bien; paiement/livraison distincts",
@@ -1060,11 +1060,10 @@
       "projection_schema_ids": [
         "polity_colonie.volume_habitable_operationnel",
         "polity_colonie.age_des_ordres_recus",
-        "espece.temps_assistance_mutuelle"
-      ],
-      "review_write_ids": [
+        "espece.temps_assistance_mutuelle",
         "foyer_equipage.stock_air[gaz,compartiment]"
       ],
+      "review_write_ids": [],
       "review_projection_ids": [],
       "preconditions": "trajectoire/capacité, ressources de support-vie et mandat, latence",
       "boundary": "masse, énergie, temps; ordre distant ≠ exécution locale",
@@ -1077,7 +1076,20 @@
         "coupled physical/biological update where justified",
         "aggregate realization with exact R1 and measured R2"
       ],
-      "time": "versioned read before commit; concrete duration from source fields; coupled algebraic solver separate"
+      "time": "versioned read before commit; concrete duration from source fields; coupled algebraic solver separate",
+      "open_ports": [
+        {
+          "id": "M28.habitat_gas_quantity",
+          "type": "canonical_physical_stock",
+          "status": "A_AUTHORITY_ALTERNATIVES",
+          "alternatives": [
+            "composition de lot de gaz identifiée + compartiment",
+            "état physique d'habitat dédié, agrégé sans double comptage"
+          ],
+          "reason": "La fiche stock_air est vue; extension composition_compartiment a été introduite pour le corps, pas étendue silencieusement.",
+          "test": "Conserver moles/masse par gaz, variation due aux flux; contrôle promotion/démotion."
+        }
+      ]
     },
     {
       "id": "M29",
@@ -1165,7 +1177,8 @@
         "commun.versions_logicielles_installees",
         "commun.sauvegardes_verifiables",
         "commun.droits_reconnus",
-        "ville.capacite_de_stockage_numerique[site]"
+        "ville.capacite_de_stockage_numerique[site]",
+        "espece.lisibilite_des_supports"
       ],
       "write_schema_ids": [
         "commun.sauvegardes_verifiables",
@@ -1178,9 +1191,7 @@
         "ville.serveurs_operationnels"
       ],
       "review_write_ids": [],
-      "review_projection_ids": [
-        "espece.lisibilite_des_supports"
-      ],
+      "review_projection_ids": [],
       "preconditions": "permission, intégrité, format et support disponibles",
       "boundary": "octets et énergie/supports; contenu copiable, faits engagés préservés",
       "test": "Corrompre copie sans archive accessible : lecture échoue; restauration ne modifie pas faits historiques.",
@@ -1192,7 +1203,19 @@
         "coupled physical/biological update where justified",
         "aggregate realization with exact R1 and measured R2"
       ],
-      "time": "versioned read before commit; concrete duration from source fields; coupled algebraic solver separate"
+      "time": "versioned read before commit; concrete duration from source fields; coupled algebraic solver separate",
+      "open_ports": [
+        {
+          "id": "M31.support_readability",
+          "type": "state_or_projection",
+          "status": "A",
+          "alternatives": [
+            "état de compatibilité daté, mis à jour par événement",
+            "vue pure support-format-lecteur, nécessite révision d'autorité"
+          ],
+          "test": "Changer lecteur sans modifier contenu; retrouver observation exacte sans double état."
+        }
+      ]
     },
     {
       "id": "M32",
@@ -1282,7 +1305,8 @@
         "individu.competence_effective[competence]",
         "individu.attachement[objet]",
         "ville.lieux_culturels",
-        "ville.manifestations_programmees"
+        "ville.manifestations_programmees",
+        "commun.pratiques_effectives[groupe]"
       ],
       "write_schema_ids": [
         "extension.activites_executees[personne]",
@@ -1294,9 +1318,7 @@
         "individu.part_temps_contact[relation]"
       ],
       "review_write_ids": [],
-      "review_projection_ids": [
-        "commun.pratiques_effectives[groupe]"
-      ],
+      "review_projection_ids": [],
       "preconditions": "disponibilité, coût, accès, partenaires et consentement",
       "boundary": "temps, ressources de loisir, histoire relationnelle; œuvre et plaisir distincts",
       "test": "Annuler une soirée de jeu/film entre amis : temps et expérience changent, sans drame forcé.",
@@ -1308,7 +1330,10 @@
         "coupled physical/biological update where justified",
         "aggregate realization with exact R1 and measured R2"
       ],
-      "time": "versioned read before commit; concrete duration from source fields; coupled algebraic solver separate"
+      "time": "versioned read before commit; concrete duration from source fields; coupled algebraic solver separate",
+      "follow_up_mechanisms": [
+        "M30"
+      ]
     },
     {
       "id": "M35",
@@ -1436,14 +1461,13 @@
       "write_schema_ids": [
         "individu.force_habitude[contexte,action]",
         "individu.reactivite_stress",
-        "individu.preference_activite[acte]"
+        "individu.preference_activite[acte]",
+        "individu.sensibilite_iniquite"
       ],
       "projection_schema_ids": [
         "commun.distribution_des_dispositions[collectif]"
       ],
-      "review_write_ids": [
-        "individu.sensibilite_inequite"
-      ],
+      "review_write_ids": [],
       "review_projection_ids": [],
       "preconditions": "expérience effective et contexte, distinction disposition tirée/état appris",
       "boundary": "mémoire et temps; bornes d'échelle, non-conservation des préférences",
@@ -1535,7 +1559,8 @@
       "time": "versioned read before commit; concrete duration from source fields; coupled algebraic solver separate"
     }
   ],
-  "review_issues": [
+  "review_issues": [],
+  "first_pass_review_issues": [
     {
       "id": "M01",
       "s": "commun.inventaire_physique[bien,lieu]",
@@ -1587,6 +1612,48 @@
       "id": "M38",
       "s": "individu.sensibilite_inequite",
       "issue": "WRITE_NOT_CANONICAL"
+    }
+  ],
+  "corrections": [
+    {
+      "id": "M01",
+      "issue": "inventaire physique is a view",
+      "correction": "projection depuis composition des lots et garde; ne pas écrire deux stocks"
+    },
+    {
+      "id": "M02",
+      "issue": "inventaire physique is a view",
+      "correction": "projection depuis composition des lots et garde; ne pas écrire deux stocks"
+    },
+    {
+      "id": "M04",
+      "issue": "inventaire physique is a view",
+      "correction": "projection depuis composition des lots et garde; ne pas écrire deux stocks"
+    },
+    {
+      "id": "M16",
+      "issue": "inventaire physique is a view",
+      "correction": "projection depuis composition des lots et garde; ne pas écrire deux stocks"
+    },
+    {
+      "id": "M28",
+      "issue": "stock_air is view",
+      "correction": "projection et port physique explicitement ouvert"
+    },
+    {
+      "id": "M31",
+      "issue": "lisibilite historique canonique",
+      "correction": "lecture; producteur ou révision à arbitrer"
+    },
+    {
+      "id": "M34",
+      "issue": "pratiques is canonical",
+      "correction": "lecture, événement vers M30; pas de projection ni deuxième état"
+    },
+    {
+      "id": "M38",
+      "issue": "typo",
+      "correction": "ID exact sensibilite_iniquite"
     }
   ]
 }

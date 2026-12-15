@@ -1,0 +1,251 @@
+{
+  "protocol_version": "P03-b2.0-candidate",
+  "status": "R_NOT_RATIFIED",
+  "g1": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+  "g2": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+  "binding_file": "../g2_bindings_b.json",
+  "scope": "Experimental contracts, not production certification. Reject missing required fields, never manufacture authority or evidence.",
+  "kind": "time",
+  "consumers": [
+    "P04",
+    "P05",
+    "P08"
+  ],
+  "schemas": {
+    "timeProfile": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "profile_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "epoch": {
+          "type": "string",
+          "minLength": 1
+        },
+        "quantum_seconds": {
+          "type": "object",
+          "properties": {
+            "numerator": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]*$"
+            },
+            "denominator": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]*$"
+            }
+          },
+          "required": [
+            "numerator",
+            "denominator"
+          ],
+          "additionalProperties": false
+        },
+        "integer_width": {
+          "enum": [
+            64,
+            128,
+            "arbitrary"
+          ]
+        },
+        "civil_calendar_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tzdb_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "leap_second_policy": {
+          "enum": [
+            "explicit_table",
+            "excluded_declared"
+          ]
+        },
+        "rounding_policy_uid": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "profile_uid",
+        "epoch",
+        "quantum_seconds",
+        "integer_width",
+        "civil_calendar_uid",
+        "tzdb_version",
+        "leap_second_policy",
+        "rounding_policy_uid"
+      ],
+      "additionalProperties": false
+    },
+    "stamp": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "tick": {
+          "type": "string",
+          "pattern": "^(0|-?[1-9][0-9]*)$"
+        },
+        "microstep": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)$"
+        },
+        "phase": {
+          "enum": [
+            "snapshot",
+            "propose",
+            "resolve",
+            "commit",
+            "notify"
+          ]
+        }
+      },
+      "required": [
+        "tick",
+        "microstep",
+        "phase"
+      ],
+      "additionalProperties": false
+    },
+    "event": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "event_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mechanism_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mechanism_revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "occurrence_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "due_tick": {
+          "type": "string",
+          "pattern": "^(0|-?[1-9][0-9]*)$"
+        },
+        "created_at": {
+          "type": "object",
+          "properties": {
+            "tick": {
+              "type": "string",
+              "pattern": "^(0|-?[1-9][0-9]*)$"
+            },
+            "microstep": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]*)$"
+            },
+            "phase": {
+              "enum": [
+                "snapshot",
+                "propose",
+                "resolve",
+                "commit",
+                "notify"
+              ]
+            }
+          },
+          "required": [
+            "tick",
+            "microstep",
+            "phase"
+          ],
+          "additionalProperties": false
+        },
+        "parents": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "owner_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "authority_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "read_versions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string",
+                "minLength": 1
+              },
+              "version": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "key",
+              "version"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "conflict_policy_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "payload": {
+          "type": "object"
+        },
+        "state": {
+          "enum": [
+            "planned",
+            "cancelled",
+            "committed"
+          ]
+        }
+      },
+      "required": [
+        "event_uid",
+        "mechanism_uid",
+        "mechanism_revision",
+        "occurrence_uid",
+        "due_tick",
+        "created_at",
+        "parents",
+        "owner_uid",
+        "authority_key",
+        "read_versions",
+        "conflict_policy_uid",
+        "kind",
+        "payload",
+        "state"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "rules": [
+    "Tick entier encodé en chaîne décimale canonique, quantum rationnel en secondes. Aucune unité de production imposée : choisir profil par bornes de domaine, horizon et précision. Vérifier bornes avant addition et conversion.",
+    "Échéances et instants engagés monotones dans le monde, avec ordre causal (tick,microstep,phase). Les parents doivent précéder strictement enfants ; l'ordre total de stockage n'est pas une loi. Les phases réentrantes exigent microstep ou délai déclaré.",
+    "Préconditions sur snapshot, propositions, arbitrage sémantique des conflits, commit atomique, notifications dérivées. Clé de conflit/politique versionnée. Si absence de règle, refus explicite.",
+    "Les calendriers civils sont des projections versionnées ; DST fold/gap explicitement résolus. Horloges biologiques sont états ou intégrales, temps actif joueur ne réordonne pas causes.",
+    "Un saut ne traverse aucune échéance, rupture, seuil pertinent ni borne de validité non traitée. Détecter Zeno/non-progression, lever erreur et ne jamais perdre du temps."
+  ],
+  "evidence": [
+    "B01,B02,B06, historical needs, DST fold/gap, Python scheduler"
+  ],
+  "open": [
+    "Quantum, époque, échelle physique UTC/TAI, calendrier fictionnel après présent, borne de microsteps, arbitrage équitable et politique de simultanéité."
+  ]
+}

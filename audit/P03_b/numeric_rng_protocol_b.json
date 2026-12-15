@@ -1,0 +1,88 @@
+{
+  "protocol_version": "P03-b2.0-candidate",
+  "status": "R_NOT_RATIFIED",
+  "g1": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+  "g2": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+  "binding_file": "../g2_bindings_b.json",
+  "scope": "Experimental contracts, not production certification. Reject missing required fields, never manufacture authority or evidence.",
+  "contracts": [
+    "contracts/time_contract_b.json",
+    "contracts/rng_contract_b.json",
+    "contracts/kernel_execution_b.json",
+    "contracts/replay_contract_b.json"
+  ],
+  "numeric_profiles": [
+    {
+      "kind": "integer/fixed",
+      "use": "stocks, currency, population, ticks",
+      "requirements": [
+        "signed overflow checked before conversion",
+        "explicit scale and exact conservation",
+        "deterministic rounding with tracked residual"
+      ]
+    },
+    {
+      "kind": "rational",
+      "use": "oracle, categorical weights, exact ratios",
+      "requirements": [
+        "normal form gcd and positive denominator",
+        "bound bit growth"
+      ]
+    },
+    {
+      "kind": "decimal",
+      "use": "decimal regulated accounting or oracle",
+      "requirements": [
+        "context precision and rounding versioned"
+      ]
+    },
+    {
+      "kind": "binary64",
+      "use": "continuous kernels only where error justified",
+      "requirements": [
+        "operation order, FMA policy, transcendental library, rounding, denormal and signed-zero policy, finite only, exact encoding"
+      ]
+    },
+    {
+      "kind": "mixed",
+      "use": "per-domain boundary conversions",
+      "requirements": [
+        "explicit conversion contract and residual",
+        "no double authority"
+      ]
+    }
+  ],
+  "rng_profiles": [
+    {
+      "name": "fnv32",
+      "proof": "results/python_supplement_b2.json",
+      "limitations": "32-bit hierarchical collisions; type aliases"
+    },
+    {
+      "name": "sha256_legacy",
+      "proof": "results/python_supplement_b2.json",
+      "limitations": "type erasure via str"
+    },
+    {
+      "name": "hmac256",
+      "proof": "results/python_supplement_b2.json",
+      "limitations": "not selected"
+    },
+    {
+      "name": "philox4x64",
+      "proof": "results/python_supplement_b2.json",
+      "limitations": "per-address NumPy construction dominates benchmark"
+    },
+    {
+      "name": "threefry2x32",
+      "proof": "results/python_supplement_b2.json",
+      "limitations": "64-bit mapped counter, not production collision guarantee"
+    }
+  ],
+  "D1": "partial",
+  "D2": "partial",
+  "D3": "open",
+  "R0": "partial",
+  "R1": "partial checkpoint only",
+  "R2": "open"
+}

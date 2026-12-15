@@ -1,5 +1,5 @@
 {
-  "profile": "historical FNV1a/SplitMix32 exact u32, seed 1379",
+  "profile": "separate candidates, not a production protocol",
   "vectors": [
     {
       "address": [
@@ -143,5 +143,122 @@
     }
   ],
   "alias": true,
-  "scope": "V8 port only"
+  "scope": "V8 port only",
+  "historical_python": [
+    3384677955,
+    2641529136,
+    2096659177,
+    308585264,
+    2805584219,
+    1618424839,
+    1762102760,
+    2580421564,
+    3548156380,
+    1043376398,
+    2952635524,
+    2922438785,
+    3093153452,
+    4267097072,
+    2469282183,
+    4166665246,
+    569631153,
+    3439843551,
+    194344213,
+    296932899
+  ],
+  "cross_language_exact": true,
+  "threefry_zero": [
+    "0x6b200159",
+    "0x99ba4efe"
+  ],
+  "profiles": [
+    {
+      "profile": "fnv32",
+      "seed": 1379,
+      "first_words": [
+        "0xc9be1643",
+        "0x9d728930",
+        "0x7cf87ae9",
+        "0x1264a330",
+        "0xa739d15b"
+      ],
+      "series_digest": "32b41d909a6868b330860c195ad85b095d76616e190bf88275ec8342e8406570",
+      "n": 5000,
+      "encoding_reference": "src/python_supplement_b2.py rng_profile/encode"
+    },
+    {
+      "profile": "sha256_legacy",
+      "seed": 1379,
+      "first_words": [
+        "0x902e5838455afcbd6e8d6755f1bb8001604ca4b267922957c797a3772a4ace7a",
+        "0xd0feb112850724efecead05ed2455694d031838b837220575750e11db31f8281",
+        "0x531f86fa62c7d3dfa28a87a9324223b5a7935ca6f74efe9dc44ba14942daae7b",
+        "0x9ba5717a9091c98b7cbc1d00536771bfd5f4142dc1ac2658de50cb126500a756",
+        "0xc10ab86d3005745a46f4f6e812197a4b610b8f697c743d9831bf6ecc2611ee6e"
+      ],
+      "series_digest": "457df6464618762822cff752a1b05fbea97228b17500c3cbffd2b8bee44b4b68",
+      "n": 5000,
+      "encoding_reference": "src/python_supplement_b2.py rng_profile/encode"
+    },
+    {
+      "profile": "hmac256",
+      "seed": 1379,
+      "first_words": [
+        "0x1eacd38f44530260b4adb49c2d146e8c6428d8f7fc4a48d8a40c9be3a7cb882b",
+        "0xb41cec305aec943fcddaf6122ecab38b8c26d7914f8ffb56404d4c9e17ceee80",
+        "0xdf5438fb3a85bb6c905b92cc3e3cd48d6c1a61f3cb0dc12d3d7c2505b96f0bd",
+        "0x34214e33c56a726262fb95bd4bdf55f7adf05868adbd9ac6c1907895dfbc6264",
+        "0xfe7ab837b3be6fadcef85d0278069731dc6a9263ac4a5b49616b3601d7b1cec"
+      ],
+      "series_digest": "f4fa888127c77791163b7faedd4b46a7931ce3ef918de1ca3fcded17d4ff7896",
+      "n": 5000,
+      "encoding_reference": "src/python_supplement_b2.py rng_profile/encode"
+    },
+    {
+      "profile": "philox4x64",
+      "seed": 1379,
+      "first_words": [
+        "0x96d445e761755eb0",
+        "0x47ee48d0d5575717",
+        "0x5f568a2dbbe0028d",
+        "0x7d963165b8d81456",
+        "0xb2c783d4889cf0f6"
+      ],
+      "series_digest": "07a894ea295900ece7158126c703dbbecd7166b7aa898db338be5e61b1c0a6c5",
+      "n": 5000,
+      "encoding_reference": "src/python_supplement_b2.py rng_profile/encode"
+    },
+    {
+      "profile": "threefry2x32",
+      "seed": 1379,
+      "first_words": [
+        "0xdf14c668f4cf1afd",
+        "0x648b07b32f959e79",
+        "0xb56f266221950f27",
+        "0x704bb66ee68bb970",
+        "0x2506f8425579a71e"
+      ],
+      "series_digest": "5250c2aa8a672488df857d0b357e9d53fa14c4cd4d00e55cfe4779084a87fefb",
+      "n": 5000,
+      "encoding_reference": "src/python_supplement_b2.py rng_profile/encode"
+    }
+  ],
+  "distribution_negative": {
+    "modulo": [
+      43,
+      43,
+      43,
+      43,
+      42,
+      42
+    ],
+    "rejection": [
+      42,
+      42,
+      42,
+      42,
+      42,
+      42
+    ]
+  }
 }

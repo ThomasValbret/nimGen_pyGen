@@ -1,0 +1,113 @@
+{
+  "protocol_version": "P03-b2.0-candidate",
+  "status": "R_NOT_RATIFIED",
+  "g1": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+  "g2": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+  "binding_file": "../g2_bindings_b.json",
+  "scope": "Experimental contracts, not production certification. Reject missing required fields, never manufacture authority or evidence.",
+  "kind": "workloads",
+  "consumers": [
+    "P08"
+  ],
+  "schemas": {
+    "workload": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "workload_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "circuit_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mechanism_uids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "horizon_seconds": {
+          "type": "string",
+          "minLength": 1
+        },
+        "entity_count": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)$"
+        },
+        "event_count": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)$"
+        },
+        "active_fraction": {
+          "type": "string",
+          "minLength": 1
+        },
+        "contention_pattern_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dependency_graph_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "numeric_profile_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rng_profile_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "observables": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "seed_set_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "metrics": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "workload_uid",
+        "circuit_uid",
+        "mechanism_uids",
+        "horizon_seconds",
+        "entity_count",
+        "event_count",
+        "active_fraction",
+        "contention_pattern_uid",
+        "dependency_graph_uid",
+        "numeric_profile_uid",
+        "rng_profile_uid",
+        "observables",
+        "seed_set_uid",
+        "metrics"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "rules": [
+    "Les charges sont définies par mécanisme et non par couche : fréquence/densité d'événements, état actif/dormant, lectures/écritures, dépendances, taux conflit, distribution de délais et taille des payloads.",
+    "Comparer à loi, entrées, politique de conflit, précision et traces équivalentes. Mesurer CPU/année, wall, RSS, allocations, évaluations, évènements, latences et scaling. Séparer coût du scheduler et noyau, rapporter warm-up, versions et matériel.",
+    "Garder les traces, ne pas déduire la mémoire métier du RSS dominé par imports. Optimisme seulement avant commit, journal undo/anti-message et fenêtre de stabilité; jamais d'effet externe avant commit."
+  ],
+  "evidence": [
+    "Python heap vs scan: 100/1000/10000 events over 200 years, kernel/no-kernel; all six traces equal"
+  ],
+  "open": [
+    "Charges réelles six couches, threads writes, distribution, portage Nim, latence joueur et RSS incrémentale."
+  ]
+}

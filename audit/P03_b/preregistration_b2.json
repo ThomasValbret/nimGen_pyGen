@@ -1,0 +1,30 @@
+{
+  "version": "b2-supplement",
+  "status": "PRE_REGISTERED_BEFORE_NEW_EXECUTION_NOT_ORIGINAL_RESEARCH",
+  "inputs": {
+    "g1": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+    "g2": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+    "old": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29"
+  },
+  "design": {
+    "B01": "linear drain/refill hysteresis, analytical crossings versus fixed grids 1, 0.25, 0.0625 h and event engine; same rates; report error",
+    "B02": "discrete guard-service requests, exact daily schedule vs integer scan, equality of event traces",
+    "B03": "same stock and request set, sorted conflict policy vs naive permutation negative witness",
+    "B04": "constant hazard transport using identical addressed uniforms, exact inversion vs rounded grid; probability and timing errors separately",
+    "B05": "piecewise hazard with pause, inversion and integrated tick using same thresholds; restart retains residual",
+    "B06": "scheduled obligations over 100/200 Gregorian years from 2026-01-01, exact daily scan versus sorted events; identical traces",
+    "B07": "coupled stock/transport/medical/finance with two schedulers, state and ledger equality; interventions and passive read; exact invariants"
+  },
+  "rng": "historical FNV1a/SplitMix32 port; SHA256 historical replay via Python source; 200000 distinct historical addresses, detect collisions and int/string alias, typed encoding; rejection witness",
+  "numeric": "float vs scaled integer, exact rational oracle, overflow, order; no arbitrary tolerance",
+  "repeats": 3,
+  "metrics": [
+    "wall_ms V8 only",
+    "evaluations",
+    "events",
+    "errors",
+    "exact equality",
+    "invariant counterexamples"
+  ],
+  "limits": "No new empirical thresholds. CPU/RSS and D3 not certified in V8. Synthetic parameters not calibrated."
+}

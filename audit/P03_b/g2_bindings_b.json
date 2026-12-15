@@ -1,0 +1,933 @@
+[
+  {
+    "id": "B01",
+    "status": "R_SUBSET_FIXTURE_NOT_PRODUCTION_BINDING",
+    "mechanisms": [
+      {
+        "family": "M07",
+        "uid": "p02:d4320c7a55dbdfe3",
+        "source_id": "35a:interactions:M07",
+        "reads": [
+          "p02:1334a2b7fa762ea5",
+          "p02:8c6f8965b3fbccb8",
+          "p02:99158f290e8f7625",
+          "p02:629f766241361774",
+          "p02:a39b9ae6af1d7e15",
+          "p02:b0bb0d6d0e79b4dc",
+          "p02:26573d985b39df86"
+        ],
+        "writes": [
+          "p02:99158f290e8f7625",
+          "p02:99c8172d216b770b",
+          "p02:44721b1a41fffcf8",
+          "p02:a39b9ae6af1d7e15",
+          "p02:ede5e5ed5ccb6386"
+        ],
+        "projections": [
+          "individu.capacite_fonctionnelle[organe]",
+          "individu.charge_toxique[agent]"
+        ],
+        "read_schema_ids": [
+          "individu.exposition_toxique_cumulee[agent]",
+          "individu.exposition_radiative_cumulee",
+          "individu.integrite_organe[organe]",
+          "individu.protections_effectives[exposition]",
+          "extension.composition_compartiment[compartiment,substance]",
+          "ville.personnels_par_service",
+          "foyer_equipage.stock_medicaments[lot]"
+        ],
+        "write_schema_ids": [
+          "individu.integrite_organe[organe]",
+          "individu.douleur",
+          "individu.etat_conscience",
+          "extension.composition_compartiment[compartiment,substance]",
+          "foyer_equipage.registre_soins"
+        ],
+        "owner_candidate": "porteur biologique; médecin propose, jamais propriétaire du corps",
+        "preconditions": "dose et milieu compatibles; soin consenti/autorisé, temps/ressources et compétence",
+        "missing_uid_refs": []
+      },
+      {
+        "family": "M09",
+        "uid": "p02:d4321a7a55dbf7ad",
+        "source_id": "35a:interactions:M09",
+        "reads": [
+          "p02:7d5f4e6dc2efc2f7",
+          "p02:4cae37f76042d0f1",
+          "p02:dd16ac72169d5e9a",
+          "p02:6594f123eaf32887",
+          "p02:d1dee89ee3e273da",
+          "p02:48d927d12e28b475"
+        ],
+        "writes": [
+          "p02:d1dee89ee3e273da",
+          "p02:dabce7768534cabb",
+          "p02:b94e1062e6acf647"
+        ],
+        "projections": [
+          "individu.besoin_actif[besoin]",
+          "individu.duree_dans_regime[besoin]"
+        ],
+        "read_schema_ids": [
+          "commun.seuil_activation[politique]",
+          "commun.seuil_desactivation[politique]",
+          "commun.duree_minimale_de_regime[politique]",
+          "commun.dose_cumulee[processus,exposition]",
+          "commun.regime_actif[processus]",
+          "individu.sommeil_manquant"
+        ],
+        "write_schema_ids": [
+          "commun.regime_actif[processus]",
+          "commun.instant_derniere_transition[processus]",
+          "individu.regime_besoin[besoin]"
+        ],
+        "owner_candidate": "autorité du processus et politique versionnée",
+        "preconditions": "garde d'entrée/sortie, durée et version de politique compatibles",
+        "missing_uid_refs": []
+      }
+    ],
+    "specializations": [],
+    "limit": "Ports de famille, pas l'intégralité des ports exécutés par la fixture. Autorités d'instance ouvertes."
+  },
+  {
+    "id": "B02",
+    "status": "R_SUBSET_FIXTURE_NOT_PRODUCTION_BINDING",
+    "mechanisms": [
+      {
+        "family": "M03",
+        "uid": "p02:d432107a55dbe6af",
+        "source_id": "35a:interactions:M03",
+        "reads": [
+          "p02:718adefd416e1473",
+          "p02:f2dded1c8e2175cb",
+          "p02:857640227b71bc34",
+          "p02:d50446999ebabe23",
+          "p02:5852ed78de58093a"
+        ],
+        "writes": [
+          "p02:f2dded1c8e2175cb",
+          "p02:857640227b71bc34",
+          "p02:5755b369d56cdee7"
+        ],
+        "projections": [
+          "commun.delai_de_file[demande]",
+          "individu.reservations[objet]"
+        ],
+        "read_schema_ids": [
+          "commun.graphe_de_contention",
+          "commun.file_attente[ressource]",
+          "commun.droits_de_reservation",
+          "commun.capacite_de_service[service]",
+          "commun.regles_en_vigueur"
+        ],
+        "write_schema_ids": [
+          "commun.file_attente[ressource]",
+          "commun.droits_de_reservation",
+          "foyer_equipage.reservations_partagees[ressource]"
+        ],
+        "owner_candidate": "autorité de réservation de la ressource et du créneau",
+        "preconditions": "droits, capacité, incompatibilités et règle d'arbitrage versionnée",
+        "missing_uid_refs": []
+      },
+      {
+        "family": "M07",
+        "uid": "p02:d4320c7a55dbdfe3",
+        "source_id": "35a:interactions:M07",
+        "reads": [
+          "p02:1334a2b7fa762ea5",
+          "p02:8c6f8965b3fbccb8",
+          "p02:99158f290e8f7625",
+          "p02:629f766241361774",
+          "p02:a39b9ae6af1d7e15",
+          "p02:b0bb0d6d0e79b4dc",
+          "p02:26573d985b39df86"
+        ],
+        "writes": [
+          "p02:99158f290e8f7625",
+          "p02:99c8172d216b770b",
+          "p02:44721b1a41fffcf8",
+          "p02:a39b9ae6af1d7e15",
+          "p02:ede5e5ed5ccb6386"
+        ],
+        "projections": [
+          "individu.capacite_fonctionnelle[organe]",
+          "individu.charge_toxique[agent]"
+        ],
+        "read_schema_ids": [
+          "individu.exposition_toxique_cumulee[agent]",
+          "individu.exposition_radiative_cumulee",
+          "individu.integrite_organe[organe]",
+          "individu.protections_effectives[exposition]",
+          "extension.composition_compartiment[compartiment,substance]",
+          "ville.personnels_par_service",
+          "foyer_equipage.stock_medicaments[lot]"
+        ],
+        "write_schema_ids": [
+          "individu.integrite_organe[organe]",
+          "individu.douleur",
+          "individu.etat_conscience",
+          "extension.composition_compartiment[compartiment,substance]",
+          "foyer_equipage.registre_soins"
+        ],
+        "owner_candidate": "porteur biologique; médecin propose, jamais propriétaire du corps",
+        "preconditions": "dose et milieu compatibles; soin consenti/autorisé, temps/ressources et compétence",
+        "missing_uid_refs": []
+      },
+      {
+        "family": "M22",
+        "uid": "p02:d42b877a55d69236",
+        "source_id": "35a:interactions:M22",
+        "reads": [
+          "p02:f594b2ac0c3c38c8",
+          "p02:4480fbe28c4f44fd",
+          "p02:40dea0adb9bb4887",
+          "p02:0ef2ef5e512d9058",
+          "p02:7c337171d4f759bd",
+          "p02:61036a79ac3ab647",
+          "p02:b0bb0d6d0e79b4dc",
+          "p02:37f370bc99c81c13"
+        ],
+        "writes": [
+          "p02:fc925fed6045319d",
+          "p02:6807b2c122f58e6f",
+          "p02:37c2eff01b3b7698",
+          "p02:e7f1ff88abbdfe9c",
+          "p02:1cec65d9d4198051",
+          "p02:ede5e5ed5ccb6386"
+        ],
+        "projections": [
+          "individu.part_temps_travail",
+          "individu.part_temps_soin_donne",
+          "individu.part_temps_repos",
+          "individu.debit_gains[devise]",
+          "commun.charge_de_soin[aidant]"
+        ],
+        "read_schema_ids": [
+          "individu.temps_disponible",
+          "individu.competence_effective[competence]",
+          "individu.engagements_calendaires",
+          "foyer_equipage.graphe_appartenance",
+          "commun.obligations_de_soin",
+          "ville.emplois_offerts[competence]",
+          "ville.personnels_par_service",
+          "foyer_equipage.stock_nourriture[lot]"
+        ],
+        "write_schema_ids": [
+          "foyer_equipage.travail_affecte[tache,membre]",
+          "foyer_equipage.soin_affecte[beneficiaire,aidant]",
+          "extension.activites_executees[personne]",
+          "extension.calendrier_operations",
+          "commun.ecritures_comptables",
+          "foyer_equipage.registre_soins"
+        ],
+        "owner_candidate": "acteurs et employeur/foyer pour leurs ressources et engagements",
+        "preconditions": "horaire, disponibilités, compétence, consentement/obligation, rémunération convenue",
+        "missing_uid_refs": []
+      }
+    ],
+    "specializations": [],
+    "limit": "Ports de famille, pas l'intégralité des ports exécutés par la fixture. Autorités d'instance ouvertes."
+  },
+  {
+    "id": "B03",
+    "status": "R_SUBSET_FIXTURE_NOT_PRODUCTION_BINDING",
+    "mechanisms": [
+      {
+        "family": "M01",
+        "uid": "p02:d432127a55dbea15",
+        "source_id": "35a:interactions:M01",
+        "reads": [
+          "p02:0f4a5fc1277326d9",
+          "p02:02e799cb9d0b0862",
+          "p02:78d7ad7d62cce2dc",
+          "p02:e93b5540afe68eb5",
+          "p02:fec7bcdfb6b520e5",
+          "p02:95432617535d556a"
+        ],
+        "writes": [
+          "p02:fec7bcdfb6b520e5",
+          "p02:a39b9ae6af1d7e15",
+          "p02:37c2eff01b3b7698",
+          "p02:fb958233a4dcb932"
+        ],
+        "projections": [
+          "individu.ingestion[ressource]",
+          "individu.reserve_eau_corporelle",
+          "individu.reserve_energie_metabolique",
+          "commun.inventaire_physique[bien,lieu]"
+        ],
+        "read_schema_ids": [
+          "individu.besoin_actif[besoin]",
+          "individu.droits_acces[objet]",
+          "individu.actions_physiquement_faisables",
+          "commun.inventaire_physique[bien,lieu]",
+          "commun.composition_lot[lot,substance]",
+          "individu.intention_engagee"
+        ],
+        "write_schema_ids": [
+          "commun.composition_lot[lot,substance]",
+          "extension.composition_compartiment[compartiment,substance]",
+          "extension.activites_executees[personne]",
+          "extension.registre_localisation_garde[objet]"
+        ],
+        "owner_candidate": "gestionnaire du lot + porteur du compartiment receveur",
+        "preconditions": "droit valide, lot accessible, capacité et quantité réservée",
+        "missing_uid_refs": []
+      },
+      {
+        "family": "M03",
+        "uid": "p02:d432107a55dbe6af",
+        "source_id": "35a:interactions:M03",
+        "reads": [
+          "p02:718adefd416e1473",
+          "p02:f2dded1c8e2175cb",
+          "p02:857640227b71bc34",
+          "p02:d50446999ebabe23",
+          "p02:5852ed78de58093a"
+        ],
+        "writes": [
+          "p02:f2dded1c8e2175cb",
+          "p02:857640227b71bc34",
+          "p02:5755b369d56cdee7"
+        ],
+        "projections": [
+          "commun.delai_de_file[demande]",
+          "individu.reservations[objet]"
+        ],
+        "read_schema_ids": [
+          "commun.graphe_de_contention",
+          "commun.file_attente[ressource]",
+          "commun.droits_de_reservation",
+          "commun.capacite_de_service[service]",
+          "commun.regles_en_vigueur"
+        ],
+        "write_schema_ids": [
+          "commun.file_attente[ressource]",
+          "commun.droits_de_reservation",
+          "foyer_equipage.reservations_partagees[ressource]"
+        ],
+        "owner_candidate": "autorité de réservation de la ressource et du créneau",
+        "preconditions": "droits, capacité, incompatibilités et règle d'arbitrage versionnée",
+        "missing_uid_refs": []
+      }
+    ],
+    "specializations": [],
+    "limit": "Ports de famille, pas l'intégralité des ports exécutés par la fixture. Autorités d'instance ouvertes."
+  },
+  {
+    "id": "B04",
+    "status": "R_SUBSET_FIXTURE_NOT_PRODUCTION_BINDING",
+    "mechanisms": [
+      {
+        "family": "M04",
+        "uid": "p02:d4320d7a55dbe196",
+        "source_id": "35a:interactions:M04",
+        "reads": [
+          "p02:b46b2aa1b56468e5",
+          "p02:06aec4ffdfcef73c",
+          "p02:e93b5540afe68eb5",
+          "p02:1b9cf62c958846ab",
+          "p02:9b8eac6b08665fb5"
+        ],
+        "writes": [
+          "p02:fb958233a4dcb932",
+          "p02:d51686138d7fae0e",
+          "p02:1b9cf62c958846ab"
+        ],
+        "projections": [
+          "commun.stock_en_transit[bien,convoi]",
+          "commun.delai_de_propagation[transfert]",
+          "commun.pertes_de_transport[bien,transfert]",
+          "commun.inventaire_physique[bien,lieu]"
+        ],
+        "read_schema_ids": [
+          "commun.graphe_de_circulation",
+          "commun.capacite_de_liaison[type]",
+          "commun.inventaire_physique[bien,lieu]",
+          "individu.itineraire_engage",
+          "foyer_equipage.etat_canal[arete]"
+        ],
+        "write_schema_ids": [
+          "extension.registre_localisation_garde[objet]",
+          "individu.position",
+          "individu.itineraire_engage"
+        ],
+        "owner_candidate": "gestionnaire du canal et garde de l'objet / position de l'acteur",
+        "preconditions": "itinéraire, droits et capacité, garde atomiquement transférée",
+        "missing_uid_refs": []
+      },
+      {
+        "family": "M05",
+        "uid": "p02:d4320e7a55dbe349",
+        "source_id": "35a:interactions:M05",
+        "reads": [
+          "p02:704d9f8e736c9398",
+          "p02:b46b2aa1b56468e5",
+          "p02:ed52af7725c28dc5",
+          "p02:9b8eac6b08665fb5",
+          "p02:46af9fd058ea5744"
+        ],
+        "writes": [
+          "p02:704d9f8e736c9398",
+          "p02:9b8eac6b08665fb5",
+          "p02:098468aeaf884bcd"
+        ],
+        "projections": [
+          "commun.capacite_de_liaison[type]",
+          "ville.etat_des_reseaux"
+        ],
+        "read_schema_ids": [
+          "commun.integrite[actif,fonction]",
+          "commun.graphe_de_circulation",
+          "commun.pieces_disponibles[type,lieu]",
+          "foyer_equipage.etat_canal[arete]",
+          "espece.modes_communs_de_defaillance"
+        ],
+        "write_schema_ids": [
+          "commun.integrite[actif,fonction]",
+          "foyer_equipage.etat_canal[arete]",
+          "commun.maintenance_en_attente[gestionnaire]"
+        ],
+        "owner_candidate": "propriétaire ou exploitant du composant/canal",
+        "preconditions": "défaillance constatée, réparation mandatée et pièces compatibles",
+        "missing_uid_refs": []
+      }
+    ],
+    "specializations": [],
+    "limit": "Ports de famille, pas l'intégralité des ports exécutés par la fixture. Autorités d'instance ouvertes."
+  },
+  {
+    "id": "B05",
+    "status": "R_SUBSET_FIXTURE_NOT_PRODUCTION_BINDING",
+    "mechanisms": [
+      {
+        "family": "M35",
+        "uid": "p02:d42e8e7a55d8d3f2",
+        "source_id": "35a:interactions:M35",
+        "reads": [
+          "p02:80fc32affac88a23",
+          "p02:fb5209664058105b",
+          "p02:a2d556de5560a2ed",
+          "p02:4480fbe28c4f44fd",
+          "p02:6de566162d03faa6",
+          "p02:9ae39f1d252496e9"
+        ],
+        "writes": [
+          "p02:1ff711afad913dae",
+          "p02:219d95dbc775c12a",
+          "p02:82ebeee0068e4859",
+          "p02:80fc32affac88a23"
+        ],
+        "projections": [
+          "espece.diffusion_des_connaissances",
+          "espece.temps_de_corroboration"
+        ],
+        "read_schema_ids": [
+          "polity_colonie.programmes_de_recherche",
+          "polity_colonie.laboratoires_operationnels",
+          "espece.capacites_de_recherche_engagees",
+          "individu.competence_effective[competence]",
+          "commun.modele_mesure[capteur]",
+          "commun.budget_liquide[compte,devise]"
+        ],
+        "write_schema_ids": [
+          "espece.oeuvres_et_connaissances_identifiees",
+          "espece.repliques_archives",
+          "commun.observations_disponibles[agent]",
+          "polity_colonie.programmes_de_recherche"
+        ],
+        "owner_candidate": "chercheur et équipe mandatée, archive de résultats, comité de validation distinct",
+        "preconditions": "projet financé, méthode et instruments; validation, découverte et adoption distinctes",
+        "missing_uid_refs": []
+      }
+    ],
+    "specializations": [
+      {
+        "uid": "p02:0887deac7be33379",
+        "source_id": "35i:candidate:line135:1",
+        "excerpt": "- ARC-03 Découverte : tirage adressé quand prérequis satisfaits ; concurrence de priorité.",
+        "template_options": [
+          {
+            "family": "M35",
+            "mechanism_uid": "p02:d42e8e7a55d8d3f2",
+            "owner": "chercheur et équipe mandatée, archive de résultats, comité de validation distinct",
+            "candidate_reads": [
+              "polity_colonie.programmes_de_recherche",
+              "polity_colonie.laboratoires_operationnels",
+              "espece.capacites_de_recherche_engagees",
+              "individu.competence_effective[competence]",
+              "commun.modele_mesure[capteur]",
+              "commun.budget_liquide[compte,devise]"
+            ],
+            "candidate_writes": [
+              "espece.oeuvres_et_connaissances_identifiees",
+              "espece.repliques_archives",
+              "commun.observations_disponibles[agent]",
+              "polity_colonie.programmes_de_recherche"
+            ],
+            "candidate_projections": [
+              "espece.diffusion_des_connaissances",
+              "espece.temps_de_corroboration"
+            ],
+            "test": "Mêmes fonds mais perte de compétence ou réfutation : progrès peut échouer, aucune date garantie."
+          }
+        ]
+      },
+      {
+        "uid": "p02:2db81350396e790b",
+        "source_id": "35i:candidate:line186:1",
+        "excerpt": "- ARC-03 (découverte) : les tirages d'adresses des programmes privés sont distincts des tirages publics ; la concurrence de priorité peut être gagnée par un clandestin.",
+        "template_options": [
+          {
+            "family": "M35",
+            "mechanism_uid": "p02:d42e8e7a55d8d3f2",
+            "owner": "chercheur et équipe mandatée, archive de résultats, comité de validation distinct",
+            "candidate_reads": [
+              "polity_colonie.programmes_de_recherche",
+              "polity_colonie.laboratoires_operationnels",
+              "espece.capacites_de_recherche_engagees",
+              "individu.competence_effective[competence]",
+              "commun.modele_mesure[capteur]",
+              "commun.budget_liquide[compte,devise]"
+            ],
+            "candidate_writes": [
+              "espece.oeuvres_et_connaissances_identifiees",
+              "espece.repliques_archives",
+              "commun.observations_disponibles[agent]",
+              "polity_colonie.programmes_de_recherche"
+            ],
+            "candidate_projections": [
+              "espece.diffusion_des_connaissances",
+              "espece.temps_de_corroboration"
+            ],
+            "test": "Mêmes fonds mais perte de compétence ou réfutation : progrès peut échouer, aucune date garantie."
+          }
+        ]
+      }
+    ],
+    "limit": "Ports de famille, pas l'intégralité des ports exécutés par la fixture. Autorités d'instance ouvertes."
+  },
+  {
+    "id": "B06",
+    "status": "R_SUBSET_FIXTURE_NOT_PRODUCTION_BINDING",
+    "mechanisms": [
+      {
+        "family": "M17",
+        "uid": "p02:d4359c7a55df0a6a",
+        "source_id": "35a:interactions:M17",
+        "reads": [
+          "p02:0e51afcfd1890036",
+          "p02:9ae39f1d252496e9",
+          "p02:b3114a6095b38227",
+          "p02:52cbee2b1644bece",
+          "p02:5e1141217a4333ee",
+          "p02:1d774eff2e3db2c0"
+        ],
+        "writes": [
+          "p02:b67d5379947ca4dd",
+          "p02:35657d09dc8eccc6",
+          "p02:1cec65d9d4198051",
+          "p02:0e51afcfd1890036"
+        ],
+        "projections": [
+          "commun.positions_creditrices[contrat]",
+          "commun.positions_debitrices[contrat]",
+          "individu.dettes_contractees"
+        ],
+        "read_schema_ids": [
+          "commun.engagements",
+          "commun.budget_liquide[compte,devise]",
+          "commun.positions_creditrices[contrat]",
+          "commun.positions_debitrices[contrat]",
+          "polity_colonie.echeanciers",
+          "polity_colonie.textes_applicables"
+        ],
+        "write_schema_ids": [
+          "polity_colonie.contrats_de_dette",
+          "polity_colonie.defauts_en_instance",
+          "commun.ecritures_comptables",
+          "commun.engagements"
+        ],
+        "owner_candidate": "registre de l'instrument et autorités des comptes",
+        "preconditions": "instrument, contreparties, échéance, devise et droit explicites",
+        "missing_uid_refs": []
+      }
+    ],
+    "specializations": [],
+    "limit": "Ports de famille, pas l'intégralité des ports exécutés par la fixture. Autorités d'instance ouvertes."
+  },
+  {
+    "id": "B07",
+    "status": "R_SUBSET_FIXTURE_NOT_PRODUCTION_BINDING",
+    "mechanisms": [
+      {
+        "family": "M01",
+        "uid": "p02:d432127a55dbea15",
+        "source_id": "35a:interactions:M01",
+        "reads": [
+          "p02:0f4a5fc1277326d9",
+          "p02:02e799cb9d0b0862",
+          "p02:78d7ad7d62cce2dc",
+          "p02:e93b5540afe68eb5",
+          "p02:fec7bcdfb6b520e5",
+          "p02:95432617535d556a"
+        ],
+        "writes": [
+          "p02:fec7bcdfb6b520e5",
+          "p02:a39b9ae6af1d7e15",
+          "p02:37c2eff01b3b7698",
+          "p02:fb958233a4dcb932"
+        ],
+        "projections": [
+          "individu.ingestion[ressource]",
+          "individu.reserve_eau_corporelle",
+          "individu.reserve_energie_metabolique",
+          "commun.inventaire_physique[bien,lieu]"
+        ],
+        "read_schema_ids": [
+          "individu.besoin_actif[besoin]",
+          "individu.droits_acces[objet]",
+          "individu.actions_physiquement_faisables",
+          "commun.inventaire_physique[bien,lieu]",
+          "commun.composition_lot[lot,substance]",
+          "individu.intention_engagee"
+        ],
+        "write_schema_ids": [
+          "commun.composition_lot[lot,substance]",
+          "extension.composition_compartiment[compartiment,substance]",
+          "extension.activites_executees[personne]",
+          "extension.registre_localisation_garde[objet]"
+        ],
+        "owner_candidate": "gestionnaire du lot + porteur du compartiment receveur",
+        "preconditions": "droit valide, lot accessible, capacité et quantité réservée",
+        "missing_uid_refs": []
+      },
+      {
+        "family": "M03",
+        "uid": "p02:d432107a55dbe6af",
+        "source_id": "35a:interactions:M03",
+        "reads": [
+          "p02:718adefd416e1473",
+          "p02:f2dded1c8e2175cb",
+          "p02:857640227b71bc34",
+          "p02:d50446999ebabe23",
+          "p02:5852ed78de58093a"
+        ],
+        "writes": [
+          "p02:f2dded1c8e2175cb",
+          "p02:857640227b71bc34",
+          "p02:5755b369d56cdee7"
+        ],
+        "projections": [
+          "commun.delai_de_file[demande]",
+          "individu.reservations[objet]"
+        ],
+        "read_schema_ids": [
+          "commun.graphe_de_contention",
+          "commun.file_attente[ressource]",
+          "commun.droits_de_reservation",
+          "commun.capacite_de_service[service]",
+          "commun.regles_en_vigueur"
+        ],
+        "write_schema_ids": [
+          "commun.file_attente[ressource]",
+          "commun.droits_de_reservation",
+          "foyer_equipage.reservations_partagees[ressource]"
+        ],
+        "owner_candidate": "autorité de réservation de la ressource et du créneau",
+        "preconditions": "droits, capacité, incompatibilités et règle d'arbitrage versionnée",
+        "missing_uid_refs": []
+      },
+      {
+        "family": "M04",
+        "uid": "p02:d4320d7a55dbe196",
+        "source_id": "35a:interactions:M04",
+        "reads": [
+          "p02:b46b2aa1b56468e5",
+          "p02:06aec4ffdfcef73c",
+          "p02:e93b5540afe68eb5",
+          "p02:1b9cf62c958846ab",
+          "p02:9b8eac6b08665fb5"
+        ],
+        "writes": [
+          "p02:fb958233a4dcb932",
+          "p02:d51686138d7fae0e",
+          "p02:1b9cf62c958846ab"
+        ],
+        "projections": [
+          "commun.stock_en_transit[bien,convoi]",
+          "commun.delai_de_propagation[transfert]",
+          "commun.pertes_de_transport[bien,transfert]",
+          "commun.inventaire_physique[bien,lieu]"
+        ],
+        "read_schema_ids": [
+          "commun.graphe_de_circulation",
+          "commun.capacite_de_liaison[type]",
+          "commun.inventaire_physique[bien,lieu]",
+          "individu.itineraire_engage",
+          "foyer_equipage.etat_canal[arete]"
+        ],
+        "write_schema_ids": [
+          "extension.registre_localisation_garde[objet]",
+          "individu.position",
+          "individu.itineraire_engage"
+        ],
+        "owner_candidate": "gestionnaire du canal et garde de l'objet / position de l'acteur",
+        "preconditions": "itinéraire, droits et capacité, garde atomiquement transférée",
+        "missing_uid_refs": []
+      },
+      {
+        "family": "M05",
+        "uid": "p02:d4320e7a55dbe349",
+        "source_id": "35a:interactions:M05",
+        "reads": [
+          "p02:704d9f8e736c9398",
+          "p02:b46b2aa1b56468e5",
+          "p02:ed52af7725c28dc5",
+          "p02:9b8eac6b08665fb5",
+          "p02:46af9fd058ea5744"
+        ],
+        "writes": [
+          "p02:704d9f8e736c9398",
+          "p02:9b8eac6b08665fb5",
+          "p02:098468aeaf884bcd"
+        ],
+        "projections": [
+          "commun.capacite_de_liaison[type]",
+          "ville.etat_des_reseaux"
+        ],
+        "read_schema_ids": [
+          "commun.integrite[actif,fonction]",
+          "commun.graphe_de_circulation",
+          "commun.pieces_disponibles[type,lieu]",
+          "foyer_equipage.etat_canal[arete]",
+          "espece.modes_communs_de_defaillance"
+        ],
+        "write_schema_ids": [
+          "commun.integrite[actif,fonction]",
+          "foyer_equipage.etat_canal[arete]",
+          "commun.maintenance_en_attente[gestionnaire]"
+        ],
+        "owner_candidate": "propriétaire ou exploitant du composant/canal",
+        "preconditions": "défaillance constatée, réparation mandatée et pièces compatibles",
+        "missing_uid_refs": []
+      },
+      {
+        "family": "M07",
+        "uid": "p02:d4320c7a55dbdfe3",
+        "source_id": "35a:interactions:M07",
+        "reads": [
+          "p02:1334a2b7fa762ea5",
+          "p02:8c6f8965b3fbccb8",
+          "p02:99158f290e8f7625",
+          "p02:629f766241361774",
+          "p02:a39b9ae6af1d7e15",
+          "p02:b0bb0d6d0e79b4dc",
+          "p02:26573d985b39df86"
+        ],
+        "writes": [
+          "p02:99158f290e8f7625",
+          "p02:99c8172d216b770b",
+          "p02:44721b1a41fffcf8",
+          "p02:a39b9ae6af1d7e15",
+          "p02:ede5e5ed5ccb6386"
+        ],
+        "projections": [
+          "individu.capacite_fonctionnelle[organe]",
+          "individu.charge_toxique[agent]"
+        ],
+        "read_schema_ids": [
+          "individu.exposition_toxique_cumulee[agent]",
+          "individu.exposition_radiative_cumulee",
+          "individu.integrite_organe[organe]",
+          "individu.protections_effectives[exposition]",
+          "extension.composition_compartiment[compartiment,substance]",
+          "ville.personnels_par_service",
+          "foyer_equipage.stock_medicaments[lot]"
+        ],
+        "write_schema_ids": [
+          "individu.integrite_organe[organe]",
+          "individu.douleur",
+          "individu.etat_conscience",
+          "extension.composition_compartiment[compartiment,substance]",
+          "foyer_equipage.registre_soins"
+        ],
+        "owner_candidate": "porteur biologique; médecin propose, jamais propriétaire du corps",
+        "preconditions": "dose et milieu compatibles; soin consenti/autorisé, temps/ressources et compétence",
+        "missing_uid_refs": []
+      },
+      {
+        "family": "M09",
+        "uid": "p02:d4321a7a55dbf7ad",
+        "source_id": "35a:interactions:M09",
+        "reads": [
+          "p02:7d5f4e6dc2efc2f7",
+          "p02:4cae37f76042d0f1",
+          "p02:dd16ac72169d5e9a",
+          "p02:6594f123eaf32887",
+          "p02:d1dee89ee3e273da",
+          "p02:48d927d12e28b475"
+        ],
+        "writes": [
+          "p02:d1dee89ee3e273da",
+          "p02:dabce7768534cabb",
+          "p02:b94e1062e6acf647"
+        ],
+        "projections": [
+          "individu.besoin_actif[besoin]",
+          "individu.duree_dans_regime[besoin]"
+        ],
+        "read_schema_ids": [
+          "commun.seuil_activation[politique]",
+          "commun.seuil_desactivation[politique]",
+          "commun.duree_minimale_de_regime[politique]",
+          "commun.dose_cumulee[processus,exposition]",
+          "commun.regime_actif[processus]",
+          "individu.sommeil_manquant"
+        ],
+        "write_schema_ids": [
+          "commun.regime_actif[processus]",
+          "commun.instant_derniere_transition[processus]",
+          "individu.regime_besoin[besoin]"
+        ],
+        "owner_candidate": "autorité du processus et politique versionnée",
+        "preconditions": "garde d'entrée/sortie, durée et version de politique compatibles",
+        "missing_uid_refs": []
+      },
+      {
+        "family": "M17",
+        "uid": "p02:d4359c7a55df0a6a",
+        "source_id": "35a:interactions:M17",
+        "reads": [
+          "p02:0e51afcfd1890036",
+          "p02:9ae39f1d252496e9",
+          "p02:b3114a6095b38227",
+          "p02:52cbee2b1644bece",
+          "p02:5e1141217a4333ee",
+          "p02:1d774eff2e3db2c0"
+        ],
+        "writes": [
+          "p02:b67d5379947ca4dd",
+          "p02:35657d09dc8eccc6",
+          "p02:1cec65d9d4198051",
+          "p02:0e51afcfd1890036"
+        ],
+        "projections": [
+          "commun.positions_creditrices[contrat]",
+          "commun.positions_debitrices[contrat]",
+          "individu.dettes_contractees"
+        ],
+        "read_schema_ids": [
+          "commun.engagements",
+          "commun.budget_liquide[compte,devise]",
+          "commun.positions_creditrices[contrat]",
+          "commun.positions_debitrices[contrat]",
+          "polity_colonie.echeanciers",
+          "polity_colonie.textes_applicables"
+        ],
+        "write_schema_ids": [
+          "polity_colonie.contrats_de_dette",
+          "polity_colonie.defauts_en_instance",
+          "commun.ecritures_comptables",
+          "commun.engagements"
+        ],
+        "owner_candidate": "registre de l'instrument et autorités des comptes",
+        "preconditions": "instrument, contreparties, échéance, devise et droit explicites",
+        "missing_uid_refs": []
+      },
+      {
+        "family": "M22",
+        "uid": "p02:d42b877a55d69236",
+        "source_id": "35a:interactions:M22",
+        "reads": [
+          "p02:f594b2ac0c3c38c8",
+          "p02:4480fbe28c4f44fd",
+          "p02:40dea0adb9bb4887",
+          "p02:0ef2ef5e512d9058",
+          "p02:7c337171d4f759bd",
+          "p02:61036a79ac3ab647",
+          "p02:b0bb0d6d0e79b4dc",
+          "p02:37f370bc99c81c13"
+        ],
+        "writes": [
+          "p02:fc925fed6045319d",
+          "p02:6807b2c122f58e6f",
+          "p02:37c2eff01b3b7698",
+          "p02:e7f1ff88abbdfe9c",
+          "p02:1cec65d9d4198051",
+          "p02:ede5e5ed5ccb6386"
+        ],
+        "projections": [
+          "individu.part_temps_travail",
+          "individu.part_temps_soin_donne",
+          "individu.part_temps_repos",
+          "individu.debit_gains[devise]",
+          "commun.charge_de_soin[aidant]"
+        ],
+        "read_schema_ids": [
+          "individu.temps_disponible",
+          "individu.competence_effective[competence]",
+          "individu.engagements_calendaires",
+          "foyer_equipage.graphe_appartenance",
+          "commun.obligations_de_soin",
+          "ville.emplois_offerts[competence]",
+          "ville.personnels_par_service",
+          "foyer_equipage.stock_nourriture[lot]"
+        ],
+        "write_schema_ids": [
+          "foyer_equipage.travail_affecte[tache,membre]",
+          "foyer_equipage.soin_affecte[beneficiaire,aidant]",
+          "extension.activites_executees[personne]",
+          "extension.calendrier_operations",
+          "commun.ecritures_comptables",
+          "foyer_equipage.registre_soins"
+        ],
+        "owner_candidate": "acteurs et employeur/foyer pour leurs ressources et engagements",
+        "preconditions": "horaire, disponibilités, compétence, consentement/obligation, rémunération convenue",
+        "missing_uid_refs": []
+      },
+      {
+        "family": "M35",
+        "uid": "p02:d42e8e7a55d8d3f2",
+        "source_id": "35a:interactions:M35",
+        "reads": [
+          "p02:80fc32affac88a23",
+          "p02:fb5209664058105b",
+          "p02:a2d556de5560a2ed",
+          "p02:4480fbe28c4f44fd",
+          "p02:6de566162d03faa6",
+          "p02:9ae39f1d252496e9"
+        ],
+        "writes": [
+          "p02:1ff711afad913dae",
+          "p02:219d95dbc775c12a",
+          "p02:82ebeee0068e4859",
+          "p02:80fc32affac88a23"
+        ],
+        "projections": [
+          "espece.diffusion_des_connaissances",
+          "espece.temps_de_corroboration"
+        ],
+        "read_schema_ids": [
+          "polity_colonie.programmes_de_recherche",
+          "polity_colonie.laboratoires_operationnels",
+          "espece.capacites_de_recherche_engagees",
+          "individu.competence_effective[competence]",
+          "commun.modele_mesure[capteur]",
+          "commun.budget_liquide[compte,devise]"
+        ],
+        "write_schema_ids": [
+          "espece.oeuvres_et_connaissances_identifiees",
+          "espece.repliques_archives",
+          "commun.observations_disponibles[agent]",
+          "polity_colonie.programmes_de_recherche"
+        ],
+        "owner_candidate": "chercheur et équipe mandatée, archive de résultats, comité de validation distinct",
+        "preconditions": "projet financé, méthode et instruments; validation, découverte et adoption distinctes",
+        "missing_uid_refs": []
+      }
+    ],
+    "specializations": [],
+    "limit": "Ports de famille, pas l'intégralité des ports exécutés par la fixture. Autorités d'instance ouvertes."
+  }
+]

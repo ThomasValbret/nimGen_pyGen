@@ -1,0 +1,2 @@
+# Sources historiques extraites
+Notion : https://app.notion.com/p/42d70f92670b81e09ba8d5f5bc3dae5c et https://app.notion.com/p/43170f92670b8198af66c67514c98da0. Extraits des blocs Python, non modifiés. Le second script dépend du premier. runtime_addressed_uniform.py est un extrait, nécessite json, hashlib et Fraction. Baseline 9307df90f0258ccb39aae0e8c9f38f76b7b0dd29. Aucun résultat historique réputé réexécuté sans reçu.

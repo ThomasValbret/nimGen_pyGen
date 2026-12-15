@@ -1,0 +1,3 @@
+# P02 candidate compilation
+
+`node audit/P02/compile_P02.mjs . /tmp/p02-recompiled` depuis la branche P02. Le noyau a été exécuté dans un isolate V8; le CLI Node est fourni mais non exécuté dans cette session. Les champs absents des lignes compactes héritent des valeurs de candidate_schema.json. Les 158 fiches sont conservées dans protected_individual_baseline.jsonl et le registre Git historique. Les sources P00 restent intactes. Les dépendances documentaires sont distinctes des R/W et exclues des SCC. Les identifiants FNV-1a 64 bits sont des identifiants de proposition d'item contrôlés sans collision, pas des UID d'instances du monde. G2 PARTIAL; voir gate_receipt.json et coverage_report.md.

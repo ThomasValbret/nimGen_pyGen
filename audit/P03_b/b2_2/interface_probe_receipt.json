@@ -1,0 +1,437 @@
+{
+  "fixture": {
+    "snapshot": {
+      "world_uid": "fixture:world",
+      "protocol_uid": "fixture:protocol",
+      "now": {
+        "tick": "20",
+        "microstep": "0",
+        "phase": "commit"
+      },
+      "calendar_profile_uid": "fixture:calendar",
+      "representation_uid": "fixture:detail",
+      "resolution_policy_uid": "fixture:policy",
+      "anchored_uids": [
+        "fixture:person"
+      ],
+      "authority_keys": [
+        "fixture:source",
+        "fixture:dest"
+      ],
+      "state_ports": [
+        {
+          "schema_uid": "p02:fec7bcdfb6b520e5",
+          "instance_uid": "fixture:fixture:source",
+          "authority_key": "fixture:source",
+          "unit_uid": "fixture:unit",
+          "version": "1",
+          "value": "100",
+          "status": "fact"
+        },
+        {
+          "schema_uid": "p02:a39b9ae6af1d7e15",
+          "instance_uid": "fixture:fixture:dest",
+          "authority_key": "fixture:dest",
+          "unit_uid": "fixture:unit",
+          "version": "1",
+          "value": "0",
+          "status": "fact"
+        }
+      ],
+      "commit_ids": [
+        "fixture:commit"
+      ],
+      "pending_events": [
+        {
+          "event_uid": "fixture:event",
+          "mechanism_uid": "p02:d432127a55dbea15",
+          "mechanism_revision": "fixture:1",
+          "occurrence_uid": "fixture:occurrence",
+          "due_tick": "25",
+          "created_at": {
+            "tick": "20",
+            "microstep": "0",
+            "phase": "commit"
+          },
+          "parents": [
+            "fixture:commit"
+          ],
+          "owner_uid": "fixture:owner",
+          "authority_key": "fixture:source",
+          "read_versions": [
+            {
+              "key": "fixture:source",
+              "version": "1"
+            }
+          ],
+          "conflict_policy_uid": "fixture:policy",
+          "kind": "fixture:transfer",
+          "payload": {},
+          "state": "planned"
+        }
+      ],
+      "hazards": [
+        {
+          "process_uid": "fixture:process",
+          "occurrence_uid": "fixture:occurrence",
+          "threshold": "9",
+          "integrated_hazard": "4",
+          "residual": "5",
+          "numeric_profile_uid": "fixture:integer",
+          "last_tick": "20",
+          "rate_law_revision": "1",
+          "paused": true,
+          "rng_address": {
+            "protocol_uid": "fixture:protocol",
+            "world_uid": "fixture:world",
+            "mechanism_uid": "p02:d432127a55dbea15",
+            "mechanism_revision": "fixture:1",
+            "subjects": [
+              {
+                "role_uid": "fixture:actor",
+                "entity_uid": "fixture:person"
+              }
+            ],
+            "occurrence_uid": "fixture:occurrence",
+            "usage_uid": "fixture:hazard",
+            "draw_index": "0",
+            "distribution_uid": "fixture:integer-hazard",
+            "distribution_revision": "1",
+            "rejection_attempt": "0"
+          },
+          "active_age_ticks": "3"
+        }
+      ],
+      "residuals": [],
+      "ledger_head": "fixture:ledger",
+      "authority_bindings": [
+        {
+          "authority_key": "fixture:source",
+          "owner_uid": "fixture:owner",
+          "valid_from_tick": "0",
+          "valid_until_tick": "100",
+          "version": "1",
+          "source_uid": "fixture:synthetic-authority"
+        },
+        {
+          "authority_key": "fixture:dest",
+          "owner_uid": "fixture:owner",
+          "valid_from_tick": "0",
+          "valid_until_tick": "100",
+          "version": "1",
+          "source_uid": "fixture:synthetic-authority"
+        }
+      ]
+    },
+    "result": {
+      "status": "proposed",
+      "deltas": [
+        {
+          "authority_key": "fixture:source",
+          "expected_version": "1",
+          "unit_uid": "fixture:unit",
+          "quantity": "-5"
+        },
+        {
+          "authority_key": "fixture:dest",
+          "expected_version": "1",
+          "unit_uid": "fixture:unit",
+          "quantity": "5"
+        }
+      ],
+      "proposed_events": [],
+      "threshold_ticks": [],
+      "invalidate_keys": [],
+      "read_versions": [
+        {
+          "key": "fixture:source",
+          "version": "1"
+        }
+      ],
+      "rng_used": [],
+      "error_report": {},
+      "state_updates": []
+    },
+    "handoff": {
+      "world_uid": "fixture:world",
+      "protocol_uid": "fixture:protocol",
+      "now": {
+        "tick": "20",
+        "microstep": "0",
+        "phase": "commit"
+      },
+      "calendar_profile_uid": "fixture:calendar",
+      "representation_uid": "fixture:aggregate",
+      "resolution_policy_uid": "fixture:policy",
+      "anchored_uids": [
+        "fixture:person"
+      ],
+      "authority_keys": [
+        "fixture:source",
+        "fixture:dest"
+      ],
+      "state_ports": [
+        {
+          "schema_uid": "p02:fec7bcdfb6b520e5",
+          "instance_uid": "fixture:fixture:source",
+          "authority_key": "fixture:source",
+          "unit_uid": "fixture:unit",
+          "version": "1",
+          "value": "100",
+          "status": "fact"
+        },
+        {
+          "schema_uid": "p02:a39b9ae6af1d7e15",
+          "instance_uid": "fixture:fixture:dest",
+          "authority_key": "fixture:dest",
+          "unit_uid": "fixture:unit",
+          "version": "1",
+          "value": "0",
+          "status": "fact"
+        }
+      ],
+      "commit_ids": [
+        "fixture:commit"
+      ],
+      "pending_events": [
+        {
+          "event_uid": "fixture:event",
+          "mechanism_uid": "p02:d432127a55dbea15",
+          "mechanism_revision": "fixture:1",
+          "occurrence_uid": "fixture:occurrence",
+          "due_tick": "25",
+          "created_at": {
+            "tick": "20",
+            "microstep": "0",
+            "phase": "commit"
+          },
+          "parents": [
+            "fixture:commit"
+          ],
+          "owner_uid": "fixture:owner",
+          "authority_key": "fixture:source",
+          "read_versions": [
+            {
+              "key": "fixture:source",
+              "version": "1"
+            }
+          ],
+          "conflict_policy_uid": "fixture:policy",
+          "kind": "fixture:transfer",
+          "payload": {},
+          "state": "planned"
+        }
+      ],
+      "hazards": [
+        {
+          "process_uid": "fixture:process",
+          "occurrence_uid": "fixture:occurrence",
+          "threshold": "9",
+          "integrated_hazard": "4",
+          "residual": "5",
+          "numeric_profile_uid": "fixture:integer",
+          "last_tick": "20",
+          "rate_law_revision": "1",
+          "paused": true,
+          "rng_address": {
+            "protocol_uid": "fixture:protocol",
+            "world_uid": "fixture:world",
+            "mechanism_uid": "p02:d432127a55dbea15",
+            "mechanism_revision": "fixture:1",
+            "subjects": [
+              {
+                "role_uid": "fixture:actor",
+                "entity_uid": "fixture:person"
+              }
+            ],
+            "occurrence_uid": "fixture:occurrence",
+            "usage_uid": "fixture:hazard",
+            "draw_index": "0",
+            "distribution_uid": "fixture:integer-hazard",
+            "distribution_revision": "1",
+            "rejection_attempt": "0"
+          },
+          "active_age_ticks": "3"
+        }
+      ],
+      "residuals": [],
+      "ledger_head": "fixture:ledger",
+      "authority_bindings": [
+        {
+          "authority_key": "fixture:source",
+          "owner_uid": "fixture:owner",
+          "valid_from_tick": "0",
+          "valid_until_tick": "100",
+          "version": "1",
+          "source_uid": "fixture:synthetic-authority"
+        },
+        {
+          "authority_key": "fixture:dest",
+          "owner_uid": "fixture:owner",
+          "valid_from_tick": "0",
+          "valid_until_tick": "100",
+          "version": "1",
+          "source_uid": "fixture:synthetic-authority"
+        }
+      ]
+    }
+  },
+  "copies": [
+    {
+      "name": "event root",
+      "pass": true
+    },
+    {
+      "name": "snapshot root",
+      "pass": true
+    },
+    {
+      "name": "checkpoint snapshot",
+      "pass": true
+    },
+    {
+      "name": "checkpoint hazard",
+      "pass": true
+    },
+    {
+      "name": "kernel proposal event",
+      "pass": true
+    },
+    {
+      "name": "kernel rng address",
+      "pass": true
+    },
+    {
+      "name": "checkpoint rng profile",
+      "pass": true
+    },
+    {
+      "name": "checkpoint numeric profile",
+      "pass": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "valid",
+      "expected": "accept",
+      "actual": "accept",
+      "errors": [],
+      "pass": true
+    },
+    {
+      "name": "overlap authority",
+      "expected": "reject",
+      "actual": "reject",
+      "errors": [
+        "authority_overlap:fixture:source",
+        "authority_count"
+      ],
+      "pass": true
+    },
+    {
+      "name": "owner mismatch",
+      "expected": "reject",
+      "actual": "reject",
+      "errors": [
+        "owner_mismatch",
+        "handoff_lost_commitment_or_process_state"
+      ],
+      "pass": true
+    },
+    {
+      "name": "stale write",
+      "expected": "reject",
+      "actual": "reject",
+      "errors": [
+        "stale_write"
+      ],
+      "pass": true
+    },
+    {
+      "name": "missing parent",
+      "expected": "reject",
+      "actual": "reject",
+      "errors": [
+        "missing_committed_parent_fixture",
+        "handoff_lost_commitment_or_process_state"
+      ],
+      "pass": true
+    },
+    {
+      "name": "duplicate event UID",
+      "expected": "reject",
+      "actual": "reject",
+      "errors": [
+        "duplicate_event",
+        "handoff_lost_commitment_or_process_state"
+      ],
+      "pass": true
+    },
+    {
+      "name": "past due",
+      "expected": "reject",
+      "actual": "reject",
+      "errors": [
+        "past_due",
+        "handoff_lost_commitment_or_process_state"
+      ],
+      "pass": true
+    },
+    {
+      "name": "hazard residual mismatch",
+      "expected": "reject",
+      "actual": "reject",
+      "errors": [
+        "hazard_residual",
+        "handoff_lost_commitment_or_process_state"
+      ],
+      "pass": true
+    },
+    {
+      "name": "hazard age missing",
+      "expected": "reject",
+      "actual": "reject",
+      "errors": [
+        "snapshot.hazards[0].active_age_ticks:required"
+      ],
+      "pass": true
+    },
+    {
+      "name": "read/write unit mismatch",
+      "expected": "reject",
+      "actual": "reject",
+      "errors": [
+        "unit_mismatch"
+      ],
+      "pass": true
+    },
+    {
+      "name": "unknown port UID",
+      "expected": "reject",
+      "actual": "reject",
+      "errors": [
+        "unknown_port"
+      ],
+      "pass": true
+    },
+    {
+      "name": "refusal writes",
+      "expected": "reject",
+      "actual": "reject",
+      "errors": [
+        "refusal_writes"
+      ],
+      "pass": true
+    },
+    {
+      "name": "paused hazard reset on handoff",
+      "expected": "reject",
+      "actual": "reject",
+      "errors": [
+        "handoff_lost_commitment_or_process_state"
+      ],
+      "pass": true
+    }
+  ],
+  "scope": "Nonempty synthetic fixture with exact G2 M01 UIDs. Partial schema subset and fixture-specific semantics. Not production binding, full JSON Schema, or R1 certification."
+}

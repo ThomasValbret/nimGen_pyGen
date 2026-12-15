@@ -1,0 +1,481 @@
+{
+  "checks": [
+    {
+      "id": "C05_unique",
+      "pass": true,
+      "detail": "fixture-level transaction and residual guards; no real authority inferred"
+    },
+    {
+      "id": "C05_nonunique_zero_residual",
+      "pass": true,
+      "detail": "fixture-level transaction and residual guards; no real authority inferred"
+    },
+    {
+      "id": "C05_inconsistent",
+      "pass": true,
+      "detail": "fixture-level transaction and residual guards; no real authority inferred"
+    },
+    {
+      "id": "C05_nonconverged",
+      "pass": true,
+      "detail": "fixture-level transaction and residual guards; no real authority inferred"
+    },
+    {
+      "id": "C05_stale",
+      "pass": true,
+      "detail": "fixture-level transaction and residual guards; no real authority inferred"
+    },
+    {
+      "id": "C05_out_of_domain",
+      "pass": true,
+      "detail": "fixture-level transaction and residual guards; no real authority inferred"
+    },
+    {
+      "id": "C06_complete_batch",
+      "pass": true,
+      "detail": "actual seal API"
+    },
+    {
+      "id": "C06_duplicate",
+      "pass": true,
+      "detail": "actual duplicate input"
+    },
+    {
+      "id": "C06_late",
+      "pass": true,
+      "detail": "actual receive after seal, compare all state"
+    },
+    {
+      "id": "C06_no_publication",
+      "pass": true,
+      "detail": "public journal empty until seal"
+    },
+    {
+      "id": "C06_trace",
+      "pass": true,
+      "detail": "exact sorted oracle, all 20 permutations"
+    }
+  ],
+  "raw": {
+    "solver": [
+      {
+        "id": "unique",
+        "expected": "accepted",
+        "status": "accepted",
+        "reasons": [],
+        "no_mutation": false,
+        "state": {
+          "value": [
+            6,
+            2
+          ],
+          "version": 4,
+          "journal": [
+            {
+              "value": [
+                6,
+                2
+              ],
+              "version": 4
+            }
+          ]
+        },
+        "pass": true
+      },
+      {
+        "id": "nonunique_zero_residual",
+        "expected": "refused",
+        "status": "refused",
+        "reasons": [
+          "no_unique_solution"
+        ],
+        "no_mutation": true,
+        "state": {
+          "value": [
+            10,
+            0
+          ],
+          "version": 3,
+          "journal": []
+        },
+        "pass": true
+      },
+      {
+        "id": "inconsistent",
+        "expected": "refused",
+        "status": "refused",
+        "reasons": [
+          "no_unique_solution",
+          "nonconvergence"
+        ],
+        "no_mutation": true,
+        "state": {
+          "value": [
+            10,
+            0
+          ],
+          "version": 3,
+          "journal": []
+        },
+        "pass": true
+      },
+      {
+        "id": "nonconverged",
+        "expected": "refused",
+        "status": "refused",
+        "reasons": [
+          "nonconvergence"
+        ],
+        "no_mutation": true,
+        "state": {
+          "value": [
+            10,
+            0
+          ],
+          "version": 3,
+          "journal": []
+        },
+        "pass": true
+      },
+      {
+        "id": "stale",
+        "expected": "refused",
+        "status": "refused",
+        "reasons": [
+          "stale"
+        ],
+        "no_mutation": true,
+        "state": {
+          "value": [
+            10,
+            0
+          ],
+          "version": 3,
+          "journal": []
+        },
+        "pass": true
+      },
+      {
+        "id": "out_of_domain",
+        "expected": "refused",
+        "status": "refused",
+        "reasons": [
+          "domain"
+        ],
+        "no_mutation": true,
+        "state": {
+          "value": [
+            10,
+            0
+          ],
+          "version": 3,
+          "journal": []
+        },
+        "pass": true
+      }
+    ],
+    "rollback": [
+      {
+        "seed": 1,
+        "early": "refused_incomplete",
+        "earlyUnchanged": true,
+        "duplicate": "refused_duplicate",
+        "dupUnchanged": true,
+        "noEarly": true,
+        "seal": "committed",
+        "late": "refused_sealed",
+        "lateUnchanged": true,
+        "traceEqual": true,
+        "stateEqual": true,
+        "rollbacks": 195,
+        "reexecutions": 9689
+      },
+      {
+        "seed": 2,
+        "early": "refused_incomplete",
+        "earlyUnchanged": true,
+        "duplicate": "refused_duplicate",
+        "dupUnchanged": true,
+        "noEarly": true,
+        "seal": "committed",
+        "late": "refused_sealed",
+        "lateUnchanged": true,
+        "traceEqual": true,
+        "stateEqual": true,
+        "rollbacks": 194,
+        "reexecutions": 10013
+      },
+      {
+        "seed": 3,
+        "early": "refused_incomplete",
+        "earlyUnchanged": true,
+        "duplicate": "refused_duplicate",
+        "dupUnchanged": true,
+        "noEarly": true,
+        "seal": "committed",
+        "late": "refused_sealed",
+        "lateUnchanged": true,
+        "traceEqual": true,
+        "stateEqual": true,
+        "rollbacks": 189,
+        "reexecutions": 10151
+      },
+      {
+        "seed": 4,
+        "early": "refused_incomplete",
+        "earlyUnchanged": true,
+        "duplicate": "refused_duplicate",
+        "dupUnchanged": true,
+        "noEarly": true,
+        "seal": "committed",
+        "late": "refused_sealed",
+        "lateUnchanged": true,
+        "traceEqual": true,
+        "stateEqual": true,
+        "rollbacks": 193,
+        "reexecutions": 10392
+      },
+      {
+        "seed": 5,
+        "early": "refused_incomplete",
+        "earlyUnchanged": true,
+        "duplicate": "refused_duplicate",
+        "dupUnchanged": true,
+        "noEarly": true,
+        "seal": "committed",
+        "late": "refused_sealed",
+        "lateUnchanged": true,
+        "traceEqual": true,
+        "stateEqual": true,
+        "rollbacks": 191,
+        "reexecutions": 9529
+      },
+      {
+        "seed": 6,
+        "early": "refused_incomplete",
+        "earlyUnchanged": true,
+        "duplicate": "refused_duplicate",
+        "dupUnchanged": true,
+        "noEarly": true,
+        "seal": "committed",
+        "late": "refused_sealed",
+        "lateUnchanged": true,
+        "traceEqual": true,
+        "stateEqual": true,
+        "rollbacks": 191,
+        "reexecutions": 9998
+      },
+      {
+        "seed": 7,
+        "early": "refused_incomplete",
+        "earlyUnchanged": true,
+        "duplicate": "refused_duplicate",
+        "dupUnchanged": true,
+        "noEarly": true,
+        "seal": "committed",
+        "late": "refused_sealed",
+        "lateUnchanged": true,
+        "traceEqual": true,
+        "stateEqual": true,
+        "rollbacks": 196,
+        "reexecutions": 9024
+      },
+      {
+        "seed": 8,
+        "early": "refused_incomplete",
+        "earlyUnchanged": true,
+        "duplicate": "refused_duplicate",
+        "dupUnchanged": true,
+        "noEarly": true,
+        "seal": "committed",
+        "late": "refused_sealed",
+        "lateUnchanged": true,
+        "traceEqual": true,
+        "stateEqual": true,
+        "rollbacks": 194,
+        "reexecutions": 9484
+      },
+      {
+        "seed": 9,
+        "early": "refused_incomplete",
+        "earlyUnchanged": true,
+        "duplicate": "refused_duplicate",
+        "dupUnchanged": true,
+        "noEarly": true,
+        "seal": "committed",
+        "late": "refused_sealed",
+        "lateUnchanged": true,
+        "traceEqual": true,
+        "stateEqual": true,
+        "rollbacks": 189,
+        "reexecutions": 10269
+      },
+      {
+        "seed": 10,
+        "early": "refused_incomplete",
+        "earlyUnchanged": true,
+        "duplicate": "refused_duplicate",
+        "dupUnchanged": true,
+        "noEarly": true,
+        "seal": "committed",
+        "late": "refused_sealed",
+        "lateUnchanged": true,
+        "traceEqual": true,
+        "stateEqual": true,
+        "rollbacks": 190,
+        "reexecutions": 10221
+      },
+      {
+        "seed": 11,
+        "early": "refused_incomplete",
+        "earlyUnchanged": true,
+        "duplicate": "refused_duplicate",
+        "dupUnchanged": true,
+        "noEarly": true,
+        "seal": "committed",
+        "late": "refused_sealed",
+        "lateUnchanged": true,
+        "traceEqual": true,
+        "stateEqual": true,
+        "rollbacks": 198,
+        "reexecutions": 9802
+      },
+      {
+        "seed": 12,
+        "early": "refused_incomplete",
+        "earlyUnchanged": true,
+        "duplicate": "refused_duplicate",
+        "dupUnchanged": true,
+        "noEarly": true,
+        "seal": "committed",
+        "late": "refused_sealed",
+        "lateUnchanged": true,
+        "traceEqual": true,
+        "stateEqual": true,
+        "rollbacks": 194,
+        "reexecutions": 8994
+      },
+      {
+        "seed": 13,
+        "early": "refused_incomplete",
+        "earlyUnchanged": true,
+        "duplicate": "refused_duplicate",
+        "dupUnchanged": true,
+        "noEarly": true,
+        "seal": "committed",
+        "late": "refused_sealed",
+        "lateUnchanged": true,
+        "traceEqual": true,
+        "stateEqual": true,
+        "rollbacks": 197,
+        "reexecutions": 10372
+      },
+      {
+        "seed": 14,
+        "early": "refused_incomplete",
+        "earlyUnchanged": true,
+        "duplicate": "refused_duplicate",
+        "dupUnchanged": true,
+        "noEarly": true,
+        "seal": "committed",
+        "late": "refused_sealed",
+        "lateUnchanged": true,
+        "traceEqual": true,
+        "stateEqual": true,
+        "rollbacks": 197,
+        "reexecutions": 9568
+      },
+      {
+        "seed": 15,
+        "early": "refused_incomplete",
+        "earlyUnchanged": true,
+        "duplicate": "refused_duplicate",
+        "dupUnchanged": true,
+        "noEarly": true,
+        "seal": "committed",
+        "late": "refused_sealed",
+        "lateUnchanged": true,
+        "traceEqual": true,
+        "stateEqual": true,
+        "rollbacks": 195,
+        "reexecutions": 10741
+      },
+      {
+        "seed": 16,
+        "early": "refused_incomplete",
+        "earlyUnchanged": true,
+        "duplicate": "refused_duplicate",
+        "dupUnchanged": true,
+        "noEarly": true,
+        "seal": "committed",
+        "late": "refused_sealed",
+        "lateUnchanged": true,
+        "traceEqual": true,
+        "stateEqual": true,
+        "rollbacks": 195,
+        "reexecutions": 10316
+      },
+      {
+        "seed": 17,
+        "early": "refused_incomplete",
+        "earlyUnchanged": true,
+        "duplicate": "refused_duplicate",
+        "dupUnchanged": true,
+        "noEarly": true,
+        "seal": "committed",
+        "late": "refused_sealed",
+        "lateUnchanged": true,
+        "traceEqual": true,
+        "stateEqual": true,
+        "rollbacks": 197,
+        "reexecutions": 10572
+      },
+      {
+        "seed": 18,
+        "early": "refused_incomplete",
+        "earlyUnchanged": true,
+        "duplicate": "refused_duplicate",
+        "dupUnchanged": true,
+        "noEarly": true,
+        "seal": "committed",
+        "late": "refused_sealed",
+        "lateUnchanged": true,
+        "traceEqual": true,
+        "stateEqual": true,
+        "rollbacks": 193,
+        "reexecutions": 9872
+      },
+      {
+        "seed": 19,
+        "early": "refused_incomplete",
+        "earlyUnchanged": true,
+        "duplicate": "refused_duplicate",
+        "dupUnchanged": true,
+        "noEarly": true,
+        "seal": "committed",
+        "late": "refused_sealed",
+        "lateUnchanged": true,
+        "traceEqual": true,
+        "stateEqual": true,
+        "rollbacks": 192,
+        "reexecutions": 10248
+      },
+      {
+        "seed": 20,
+        "early": "refused_incomplete",
+        "earlyUnchanged": true,
+        "duplicate": "refused_duplicate",
+        "dupUnchanged": true,
+        "noEarly": true,
+        "seal": "committed",
+        "late": "refused_sealed",
+        "lateUnchanged": true,
+        "traceEqual": true,
+        "stateEqual": true,
+        "rollbacks": 195,
+        "reexecutions": 10091
+      }
+    ]
+  },
+  "scope": "C05 synthetic commit guard; C06 single-host coordinator with complete sealed batch, not distributed Time Warp or GVT. Supersedes only the weak C04 late-rejection witness."
+}

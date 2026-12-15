@@ -1,0 +1,76 @@
+Moteur 1, pas fin : 1 tick = 10 min ; 432 ticks pour 3 jours ; 7 habitants.
+
+Journal de l'habitant 0, jour 1 (pas fin) :
+  j1 02:40 commence à boire         stock 0.30
+  j1 03:25 termine de boire         stock 0.95
+  j1 05:30 commence à manger        stock 0.29
+  j1 06:25 termine de manger        stock 0.95
+  j1 08:50 commence à boire         stock 0.30
+  j1 09:34 termine de boire         stock 0.95
+  j1 14:40 commence à manger        stock 0.29
+  j1 15:35 termine de manger        stock 0.95
+  j1 15:40 commence à boire         stock 0.22
+  j1 16:30 termine de boire         stock 0.95
+  j1 18:10 commence à dormir        stock 0.25
+  j1 21:22 termine de dormir        stock 0.95
+  j1 22:00 commence à boire         stock 0.29
+  j1 22:45 termine de boire         stock 0.95
+  j1 23:40 commence à discuter      stock 0.25
+
+État à l'écran à la fin du jour 1 (fa/so/sl/soc = stocks) :
+  H0  fa[###.......]0.28  so[########..]0.80  so[#########.]0.87  so[####......]0.38
+  H1  fa[########..]0.77  so[########..]0.80  so[#####.....]0.51  so[#######...]0.72
+  H2  fa[###.......]0.33  so[#####.....]0.46  so[######....]0.61  so[#####.....]0.49
+  H3  fa[####......]0.39  so[#######...]0.74  so[#######...]0.70  so[#####.....]0.53
+  H4  fa[########..]0.77  so[######....]0.56  so[#####.....]0.46  so[####......]0.44
+  H5  fa[####......]0.38  so[#######...]0.68  so[#######...]0.66  so[#######...]0.67
+  H6  fa[#######...]0.65  so[########..]0.76  so[######....]0.62  so[##........]0.25
+
+Premier déclenchement de chaque habitant (déphasage) :
+  H0 : j1 02:40 commence à boire (stock 0.30)
+  H1 : j1 02:30 commence à boire (stock 0.30)
+  H2 : j1 04:40 commence à boire (stock 0.29)
+  H3 : j1 01:00 commence à boire (stock 0.29)
+  H4 : j1 01:30 commence à boire (stock 0.29)
+  H5 : j1 03:40 commence à manger (stock 0.30)
+  H6 : j1 02:20 commence à boire (stock 0.29)
+
+Bilan moteur 1, pas fin (3 jours) :
+  H0 : 7 repas, 11 boissons, 2 nuits, 2 discussions ; creux min faim 0.16 / soif 0.08 / sommeil 0.22 ; épuisements 0
+  H1 : 8 repas, 11 boissons, 3 nuits, 2 discussions ; creux min faim 0.29 / soif 0.02 / sommeil 0.22 ; épuisements 0
+  H2 : 8 repas, 10 boissons, 3 nuits, 1 discussions ; creux min faim 0.29 / soif 0.08 / sommeil 0.25 ; épuisements 0
+  H3 : 8 repas, 11 boissons, 3 nuits, 1 discussions ; creux min faim 0.13 / soif 0.00 / sommeil 0.25 ; épuisements 2
+  H4 : 8 repas, 11 boissons, 3 nuits, 2 discussions ; creux min faim 0.28 / soif 0.00 / sommeil 0.22 ; épuisements 0
+  H5 : 7 repas, 10 boissons, 3 nuits, 2 discussions ; creux min faim 0.06 / soif 0.00 / sommeil 0.22 ; épuisements 1
+  H6 : 8 repas, 11 boissons, 3 nuits, 2 discussions ; creux min faim 0.15 / soif 0.22 / sommeil 0.25 ; épuisements 0
+
+Moteur 2, pas grossier naïf : 1 pas = 6 h, seuils observés aux frontières ; 12 pas pour 3 jours (36 fois moins de mises à jour).
+Bilan moteur 2 (3 jours) :
+  H0 : 3 repas, 6 boissons, 1 nuits, 1 discussions ; creux min faim 0.00 / soif 0.00 / sommeil 0.00 ; épuisements 3
+  H1 : 2 repas, 6 boissons, 1 nuits, 2 discussions ; creux min faim 0.00 / soif 0.00 / sommeil 0.00 ; épuisements 4
+  H2 : 5 repas, 3 boissons, 2 nuits, 1 discussions ; creux min faim 0.00 / soif 0.00 / sommeil 0.00 ; épuisements 0
+  H3 : 4 repas, 4 boissons, 2 nuits, 1 discussions ; creux min faim 0.00 / soif 0.00 / sommeil 0.08 ; épuisements 5
+  H4 : 4 repas, 6 boissons, 0 nuits, 1 discussions ; creux min faim 0.00 / soif 0.00 / sommeil 0.00 ; épuisements 4
+  H5 : 4 repas, 5 boissons, 2 nuits, 0 discussions ; creux min faim 0.00 / soif 0.00 / sommeil 0.15 ; épuisements 2
+  H6 : 3 repas, 5 boissons, 2 nuits, 1 discussions ; creux min faim 0.00 / soif 0.00 / sommeil 0.16 ; épuisements 2
+
+Moteur 3, pas grossier événementiel : 1 pas = 6 h, franchissements calculés dans le pas ; 12 pas pour 3 jours.
+Bilan moteur 3 (3 jours) :
+  H0 : 8 repas, 11 boissons, 3 nuits, 2 discussions ; creux min faim 0.49 / soif 0.31 / sommeil 0.25 ; épuisements 0
+  H1 : 8 repas, 11 boissons, 3 nuits, 2 discussions ; creux min faim 0.46 / soif 0.02 / sommeil 0.23 ; épuisements 0
+  H2 : 8 repas, 11 boissons, 3 nuits, 1 discussions ; creux min faim 0.31 / soif 0.15 / sommeil 0.31 ; épuisements 0
+  H3 : 8 repas, 11 boissons, 3 nuits, 1 discussions ; creux min faim 0.35 / soif 0.20 / sommeil 0.26 ; épuisements 1
+  H4 : 8 repas, 11 boissons, 3 nuits, 2 discussions ; creux min faim 0.44 / soif 0.13 / sommeil 0.27 ; épuisements 0
+  H5 : 8 repas, 10 boissons, 3 nuits, 2 discussions ; creux min faim 0.35 / soif 0.23 / sommeil 0.30 ; épuisements 1
+  H6 : 8 repas, 12 boissons, 3 nuits, 2 discussions ; creux min faim 0.47 / soif 0.34 / sommeil 0.25 ; épuisements 0
+
+Comparaison des totaux sur 3 jours :
+  besoin          pas fin    naïf 6h   évémt 6h
+  faim                 54         25         56
+  soif                 75         35         77
+  sommeil              20         10         21
+  social               12          7         12
+  épuisements           3         20          2
+  creux faim moyen     0.19       0.00       0.41
+
+Reproductibilité (recalcul complet, moteurs 1 et 3) : True

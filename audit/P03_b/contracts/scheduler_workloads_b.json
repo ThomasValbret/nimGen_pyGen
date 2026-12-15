@@ -1,5 +1,5 @@
 {
-  "protocol_version": "P03-b2.0-candidate",
+  "protocol_version": "P03-b2.1-candidate",
   "status": "R_NOT_RATIFIED",
   "g1": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
   "g2": "94fd654febe73f0c54c094fbd17e37aec80f8662",
@@ -105,7 +105,8 @@
     "Garder les traces, ne pas déduire la mémoire métier du RSS dominé par imports. Optimisme seulement avant commit, journal undo/anti-message et fenêtre de stabilité; jamais d'effet externe avant commit."
   ],
   "evidence": [
-    "Python heap vs scan: 100/1000/10000 events over 200 years, kernel/no-kernel; all six traces equal"
+    "Python heap vs scan: 100/1000/10000 events over 200 years, kernel/no-kernel; all six traces equal",
+    "A01/A02 solver evaluation counts; A04 dynamic transport-care-accounting, 3 equivalent schedulers"
   ],
   "open": [
     "Charges réelles six couches, threads writes, distribution, portage Nim, latence joueur et RSS incrémentale."

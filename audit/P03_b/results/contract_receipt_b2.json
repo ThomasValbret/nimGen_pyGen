@@ -1,0 +1,149 @@
+{
+  "scope": "Structural subset: type, enum, pattern, required, minLength, additionalProperties, items. Generated positive specimens and missing-required negative controls. Not semantic validation nor full JSON Schema certification; V8 validator body executed.",
+  "results": [
+    {
+      "contract": "contracts/time_contract_b.json",
+      "schema": "timeProfile",
+      "positive": [],
+      "negative": [
+        "$.profile_uid:required"
+      ],
+      "pass": true
+    },
+    {
+      "contract": "contracts/time_contract_b.json",
+      "schema": "stamp",
+      "positive": [],
+      "negative": [
+        "$.tick:required"
+      ],
+      "pass": true
+    },
+    {
+      "contract": "contracts/time_contract_b.json",
+      "schema": "event",
+      "positive": [],
+      "negative": [
+        "$.event_uid:required"
+      ],
+      "pass": true
+    },
+    {
+      "contract": "contracts/rng_contract_b.json",
+      "schema": "address",
+      "positive": [],
+      "negative": [
+        "$.protocol_uid:required"
+      ],
+      "pass": true
+    },
+    {
+      "contract": "contracts/rng_contract_b.json",
+      "schema": "rngProfile",
+      "positive": [],
+      "negative": [
+        "$.profile_uid:required"
+      ],
+      "pass": true
+    },
+    {
+      "contract": "contracts/resolution_handoff_b.json",
+      "schema": "snapshot",
+      "positive": [],
+      "negative": [
+        "$.world_uid:required"
+      ],
+      "pass": true
+    },
+    {
+      "contract": "contracts/resolution_handoff_b.json",
+      "schema": "hazard",
+      "positive": [],
+      "negative": [
+        "$.process_uid:required"
+      ],
+      "pass": true
+    },
+    {
+      "contract": "contracts/kernel_execution_b.json",
+      "schema": "kernelRequest",
+      "positive": [],
+      "negative": [
+        "$.mechanism_uid:required"
+      ],
+      "pass": true
+    },
+    {
+      "contract": "contracts/kernel_execution_b.json",
+      "schema": "kernelResult",
+      "positive": [],
+      "negative": [
+        "$.status:required"
+      ],
+      "pass": true
+    },
+    {
+      "contract": "contracts/kernel_execution_b.json",
+      "schema": "numeric",
+      "positive": [],
+      "negative": [
+        "$.profile_uid:required"
+      ],
+      "pass": true
+    },
+    {
+      "contract": "contracts/kernel_execution_b.json",
+      "schema": "port",
+      "positive": [],
+      "negative": [
+        "$.schema_uid:required"
+      ],
+      "pass": true
+    },
+    {
+      "contract": "contracts/kernel_execution_b.json",
+      "schema": "delta",
+      "positive": [],
+      "negative": [
+        "$.authority_key:required"
+      ],
+      "pass": true
+    },
+    {
+      "contract": "contracts/scheduler_workloads_b.json",
+      "schema": "workload",
+      "positive": [],
+      "negative": [
+        "$.workload_uid:required"
+      ],
+      "pass": true
+    },
+    {
+      "contract": "contracts/replay_contract_b.json",
+      "schema": "checkpoint",
+      "positive": [],
+      "negative": [
+        "$.snapshot:required"
+      ],
+      "pass": true
+    },
+    {
+      "contract": "contracts/replay_contract_b.json",
+      "schema": "snapshot",
+      "positive": [],
+      "negative": [
+        "$.world_uid:required"
+      ],
+      "pass": true
+    },
+    {
+      "contract": "contracts/replay_contract_b.json",
+      "schema": "event",
+      "positive": [],
+      "negative": [
+        "$.event_uid:required"
+      ],
+      "pass": true
+    }
+  ]
+}

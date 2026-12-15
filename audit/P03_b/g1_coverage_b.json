@@ -31,8 +31,8 @@
     "id": "I05",
     "name": "Autorité exclusive temporelle",
     "classification": "HARD_CANDIDATE",
-    "status": "OPEN",
-    "evidence": "instance authorities not bound"
+    "status": "PARTIAL",
+    "evidence": "A04 fixture per-lot authority/ownership and duplicate refusal; production binding open"
   },
   {
     "id": "I06",
@@ -46,14 +46,14 @@
     "name": "Promotion/démotion et ancrages",
     "classification": "HARD_CANDIDATE",
     "status": "PARTIAL",
-    "evidence": "B06 obligations preserved on checkpoint, not resolution change"
+    "evidence": "A03 paused age and hazard checkpoint, A04 cross-scheduler pending events; resolution change open"
   },
   {
     "id": "I08",
     "name": "Engagement immutable, temporalité",
     "classification": "HARD_CANDIDATE",
     "status": "PARTIAL",
-    "evidence": "B06/B07 synthetic traces, no journal mutation injection"
+    "evidence": "A04 exact 64 commits after replay and permutation"
   },
   {
     "id": "I09",
@@ -88,7 +88,7 @@
     "name": "Bilans exacts, unités et arrondis",
     "classification": "HARD_CANDIDATE",
     "status": "PARTIAL",
-    "evidence": "B03/B07 exact integer balances, historical creation counterexample"
+    "evidence": "A04 material 100 and accounting 1000 preserved; B03/B07; historical stock-creation negative"
   },
   {
     "id": "I14",
@@ -102,7 +102,7 @@
     "name": "Dette et contreparties",
     "classification": "HARD_CANDIDATE",
     "status": "PARTIAL",
-    "evidence": "B07 paired payment, not a full debt instrument"
+    "evidence": "A04 accounting ledger paired; no comprehensive debt adapter"
   },
   {
     "id": "I16",
@@ -137,56 +137,56 @@
     "name": "Ordre partiel",
     "classification": "HARD_CANDIDATE",
     "status": "PARTIAL",
-    "evidence": "B06/B07 order, not generic SCC proof"
+    "evidence": "A04 parent precedes child; dynamic queue equality; no general graph proof"
   },
   {
     "id": "I21",
     "name": "Contention et indépendance",
     "classification": "HARD_CANDIDATE",
     "status": "PARTIAL",
-    "evidence": "B03 and B07 permutation; historical tie-break counterexample"
+    "evidence": "A04 permutation and duplicate refusal; no general concurrent scheduler proof"
   },
   {
     "id": "I22",
     "name": "Commit atomique",
     "classification": "HARD_CANDIDATE",
     "status": "PARTIAL",
-    "evidence": "synthetic stock checks, no concurrency conflict stress"
+    "evidence": "A05 stale proposal no mutation; A04 duplicate rejected; production atomicity open"
   },
   {
     "id": "I23",
     "name": "Neutralité des lectures",
     "classification": "HARD_CANDIDATE",
     "status": "PARTIAL",
-    "evidence": "B07 passive JSON read, no production observation adapter"
+    "evidence": "A04 observation no trace change; B07"
   },
   {
     "id": "I24",
     "name": "Causes, import t0, échéances",
     "classification": "HARD_CANDIDATE",
     "status": "PARTIAL",
-    "evidence": "B06 obligations linked to schedule"
+    "evidence": "A03 exact age/threshold and A04 pending obligations restored"
   },
   {
     "id": "I25",
     "name": "Migration et extension",
     "classification": "HARD_CANDIDATE",
     "status": "PARTIAL",
-    "evidence": "RNG independent namespace, no migrations"
+    "evidence": "A04 cross-scheduler checkpoint; protocol migration open"
   },
   {
     "id": "I26",
     "name": "Témoin interventionnel",
     "classification": "HARD_FOR_CLAIM",
     "status": "PARTIAL",
-    "evidence": "B07 dispatch intervention; not a full actor mandate witness"
+    "evidence": "A04 intervention one removed delivery -> one fewer care"
   },
   {
     "id": "I27",
     "name": "Lore endogène",
     "classification": "HARD_CANDIDATE",
     "status": "PARTIAL",
-    "evidence": "B05 pause hazard, no full research project resource constraints"
+    "evidence": "A03 suspended risk trajectory; endogenous world model open"
   },
   {
     "id": "I28",

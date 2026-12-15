@@ -1,5 +1,5 @@
 {
-  "protocol_version": "P03-b2.0-candidate",
+  "protocol_version": "P03-b2.1-candidate",
   "status": "R_NOT_RATIFIED",
   "g1": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
   "g2": "94fd654febe73f0c54c094fbd17e37aec80f8662",
@@ -510,6 +510,42 @@
         },
         "error_report": {
           "type": "object"
+        },
+        "state_updates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "authority_key": {
+                "type": "string",
+                "minLength": 1
+              },
+              "expected_version": {
+                "type": "string",
+                "minLength": 1
+              },
+              "unit_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "numeric_profile_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "value": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "authority_key",
+              "expected_version",
+              "unit_uid",
+              "numeric_profile_uid",
+              "value"
+            ],
+            "additionalProperties": false
+          }
         }
       },
       "required": [
@@ -520,7 +556,8 @@
         "invalidate_keys",
         "read_versions",
         "rng_used",
-        "error_report"
+        "error_report",
+        "state_updates"
       ],
       "additionalProperties": false
     },
@@ -541,7 +578,8 @@
             "integer",
             "fixed",
             "rational",
-            "binary64"
+            "binary64",
+            "decimal"
           ]
         },
         "unit_uid": {
@@ -567,7 +605,8 @@
             "decimal_integer",
             "reduced_fraction",
             "signed_scaled_integer",
-            "ieee754_hex_big_endian"
+            "ieee754_hex_big_endian",
+            "canonical_decimal"
           ]
         }
       },
@@ -662,10 +701,12 @@
     "Le scheduler fournit l'intervalle et le snapshot versionné. Noyau déterministe à entrées et RNG explicites; ne lit ni wall clock ni RNG global, pas d'écriture directe.",
     "Le contrat de fonction déclare unité, domaine, autorité, paramètres et provenance, entrées/ports G2 exacts, état mémoire, conditions de validité, mode de solveur, pas et budget d'erreur, politique de seuil et discontinuité. Si horizon invalide, needs_smaller_step ou refusal.",
     "Les deltas sont propositions avec clé, unité et version attendue. Un noyau ne tranche pas seul une contention inter-noyau. Le commit vérifie droits/préconditions/read-set/autorité et bilans.",
-    "Les paramètres appris hors simulation et versionnés ne sont pas des preuves causales. Les ports de g2_bindings_b.json sont au niveau famille; l'adaptateur doit prouver le sous-ensemble exact par instance."
+    "Les paramètres appris hors simulation et versionnés ne sont pas des preuves causales. Les ports de g2_bindings_b.json sont au niveau famille; l'adaptateur doit prouver le sous-ensemble exact par instance.",
+    "Deltas entiers pour transferts conservatifs; state_updates propose une valeur canonique encodée par profil pour états non additifs/continus. Unités, encodage, versions et autorité à valider avant commit."
   ],
   "evidence": [
-    "B01 convergence, historical counterexamples, B03 contention, B07 ledger"
+    "B01 convergence, historical counterexamples, B03 contention, B07 ledger",
+    "A01 coupled analytic reference; A02 SSA/next reaction/tau-leap; A04 and A05 stale version rejection"
   ],
   "open": [
     "Schemas values typed per item, calibration, full G1 adapter, 223 mechanisms outside circuit bindings."

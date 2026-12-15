@@ -1,0 +1,8 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+const root=path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+export function validate(s,v,p='$'){const e=[];if(s.enum&&!s.enum.includes(v))e.push(p+':enum');if(s.type==='object'&&(v===null||typeof v!=='object'||Array.isArray(v)))return [p+':object'];if(s.type==='array'&&!Array.isArray(v))return [p+':array'];if(s.type==='string'&&typeof v!=='string')return [p+':string'];if(s.type==='boolean'&&typeof v!=='boolean')return [p+':boolean'];if(s.type==='string'&&s.minLength!==undefined&&v.length<s.minLength)e.push(p+':minLength');if(s.pattern&&typeof v==='string'&&!new RegExp(s.pattern).test(v))e.push(p+':pattern');if(s.type==='object'){for(const k of s.required??[])if(!Object.hasOwn(v,k))e.push(p+'.'+k+':required');for(const [k,x] of Object.entries(v))if(s.properties?.[k])e.push(...validate(s.properties[k],x,p+'.'+k));else if(s.additionalProperties===false)e.push(p+'.'+k+':additional');}if(s.type==='array'&&s.items)for(const [i,x] of v.entries())e.push(...validate(s.items,x,p+'['+i+']'));return e;}
+export function run(fixtures,load){return fixtures.map(f=>{let s=load(f.contract).schemas[f.schema];let positive=validate(s,f.value);let negative=structuredClone(f.value);delete negative[s.required[0]];let rejected=validate(s,negative);return {contract:f.contract,schema:f.schema,positive,negative:rejected,pass:positive.length===0&&rejected.length>0};});}
+const fixtures=JSON.parse(fs.readFileSync(path.join(root,'tests/contract_fixtures_b2.json'),'utf8'));
+const r=run(fixtures,p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8')));console.log(JSON.stringify(r,null,2));if(r.some(x=>!x.pass))process.exitCode=1;

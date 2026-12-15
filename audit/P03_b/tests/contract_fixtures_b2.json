@@ -1,0 +1,336 @@
+[
+  {
+    "contract": "contracts/time_contract_b.json",
+    "schema": "timeProfile",
+    "value": {
+      "profile_uid": "fixture:profile_uid",
+      "epoch": "fixture:epoch",
+      "quantum_seconds": {
+        "numerator": "1",
+        "denominator": "1"
+      },
+      "integer_width": 64,
+      "civil_calendar_uid": "fixture:civil_calendar_uid",
+      "tzdb_version": "fixture:tzdb_version",
+      "leap_second_policy": "explicit_table",
+      "rounding_policy_uid": "fixture:rounding_policy_uid"
+    }
+  },
+  {
+    "contract": "contracts/time_contract_b.json",
+    "schema": "stamp",
+    "value": {
+      "tick": "0",
+      "microstep": "0",
+      "phase": "snapshot"
+    }
+  },
+  {
+    "contract": "contracts/time_contract_b.json",
+    "schema": "event",
+    "value": {
+      "event_uid": "fixture:event_uid",
+      "mechanism_uid": "fixture:mechanism_uid",
+      "mechanism_revision": "fixture:mechanism_revision",
+      "occurrence_uid": "fixture:occurrence_uid",
+      "due_tick": "0",
+      "created_at": {
+        "tick": "0",
+        "microstep": "0",
+        "phase": "snapshot"
+      },
+      "parents": [],
+      "owner_uid": "fixture:owner_uid",
+      "authority_key": "fixture:authority_key",
+      "read_versions": [],
+      "conflict_policy_uid": "fixture:conflict_policy_uid",
+      "kind": "fixture:kind",
+      "payload": {},
+      "state": "planned"
+    }
+  },
+  {
+    "contract": "contracts/rng_contract_b.json",
+    "schema": "address",
+    "value": {
+      "protocol_uid": "fixture:protocol_uid",
+      "world_uid": "fixture:world_uid",
+      "mechanism_uid": "fixture:mechanism_uid",
+      "mechanism_revision": "fixture:mechanism_revision",
+      "subjects": [],
+      "occurrence_uid": "fixture:occurrence_uid",
+      "usage_uid": "fixture:usage_uid",
+      "draw_index": "0",
+      "distribution_uid": "fixture:distribution_uid",
+      "distribution_revision": "fixture:distribution_revision",
+      "rejection_attempt": "0"
+    }
+  },
+  {
+    "contract": "contracts/rng_contract_b.json",
+    "schema": "rngProfile",
+    "value": {
+      "profile_uid": "fixture:profile_uid",
+      "algorithm_uid": "fixture:algorithm_uid",
+      "algorithm_revision": "fixture:algorithm_revision",
+      "world_key_ref": "fixture:world_key_ref",
+      "address_encoding_uid": "fixture:address_encoding_uid",
+      "word_bits": 32,
+      "distribution_profile_uid": "fixture:distribution_profile_uid",
+      "collision_policy_uid": "fixture:collision_policy_uid"
+    }
+  },
+  {
+    "contract": "contracts/resolution_handoff_b.json",
+    "schema": "snapshot",
+    "value": {
+      "world_uid": "fixture:world_uid",
+      "protocol_uid": "fixture:protocol_uid",
+      "now": {
+        "tick": "0",
+        "microstep": "0",
+        "phase": "snapshot"
+      },
+      "calendar_profile_uid": "fixture:calendar_profile_uid",
+      "representation_uid": "fixture:representation_uid",
+      "resolution_policy_uid": "fixture:resolution_policy_uid",
+      "anchored_uids": [],
+      "authority_keys": [],
+      "state_ports": [],
+      "commit_ids": [],
+      "pending_events": [],
+      "hazards": [],
+      "residuals": [],
+      "ledger_head": "fixture:ledger_head",
+      "authority_bindings": []
+    }
+  },
+  {
+    "contract": "contracts/resolution_handoff_b.json",
+    "schema": "hazard",
+    "value": {
+      "process_uid": "fixture:process_uid",
+      "occurrence_uid": "fixture:occurrence_uid",
+      "threshold": "fixture:threshold",
+      "integrated_hazard": "fixture:integrated_hazard",
+      "residual": "fixture:residual",
+      "numeric_profile_uid": "fixture:numeric_profile_uid",
+      "last_tick": "0",
+      "rate_law_revision": "fixture:rate_law_revision",
+      "paused": false,
+      "rng_address": {
+        "protocol_uid": "fixture:protocol_uid",
+        "world_uid": "fixture:world_uid",
+        "mechanism_uid": "fixture:mechanism_uid",
+        "mechanism_revision": "fixture:mechanism_revision",
+        "subjects": [],
+        "occurrence_uid": "fixture:occurrence_uid",
+        "usage_uid": "fixture:usage_uid",
+        "draw_index": "0",
+        "distribution_uid": "fixture:distribution_uid",
+        "distribution_revision": "fixture:distribution_revision",
+        "rejection_attempt": "0"
+      },
+      "active_age_ticks": "0"
+    }
+  },
+  {
+    "contract": "contracts/kernel_execution_b.json",
+    "schema": "kernelRequest",
+    "value": {
+      "mechanism_uid": "fixture:mechanism_uid",
+      "revision": "fixture:revision",
+      "occurrence_uid": "fixture:occurrence_uid",
+      "now": {
+        "tick": "0",
+        "microstep": "0",
+        "phase": "snapshot"
+      },
+      "valid_until_tick": "0",
+      "dt_ticks": "0",
+      "reads": [],
+      "numeric_profile_uid": "fixture:numeric_profile_uid",
+      "parameter_set_uid": "fixture:parameter_set_uid",
+      "rng_addresses": [],
+      "policy_uid": "fixture:policy_uid"
+    }
+  },
+  {
+    "contract": "contracts/kernel_execution_b.json",
+    "schema": "kernelResult",
+    "value": {
+      "status": "proposed",
+      "deltas": [],
+      "proposed_events": [],
+      "threshold_ticks": [],
+      "invalidate_keys": [],
+      "read_versions": [],
+      "rng_used": [],
+      "error_report": {},
+      "state_updates": []
+    }
+  },
+  {
+    "contract": "contracts/kernel_execution_b.json",
+    "schema": "numeric",
+    "value": {
+      "profile_uid": "fixture:profile_uid",
+      "domain_uid": "fixture:domain_uid",
+      "kind": "integer",
+      "unit_uid": "fixture:unit_uid",
+      "rounding_policy_uid": "fixture:rounding_policy_uid",
+      "overflow_policy": "reject",
+      "reduction_policy_uid": "fixture:reduction_policy_uid",
+      "encoding": "decimal_integer"
+    }
+  },
+  {
+    "contract": "contracts/kernel_execution_b.json",
+    "schema": "port",
+    "value": {
+      "schema_uid": "fixture:schema_uid",
+      "instance_uid": "fixture:instance_uid",
+      "authority_key": "fixture:authority_key",
+      "unit_uid": "fixture:unit_uid",
+      "version": "fixture:version",
+      "value": "fixture:value",
+      "status": "fact"
+    }
+  },
+  {
+    "contract": "contracts/kernel_execution_b.json",
+    "schema": "delta",
+    "value": {
+      "authority_key": "fixture:authority_key",
+      "expected_version": "fixture:expected_version",
+      "unit_uid": "fixture:unit_uid",
+      "quantity": "0"
+    }
+  },
+  {
+    "contract": "contracts/scheduler_workloads_b.json",
+    "schema": "workload",
+    "value": {
+      "workload_uid": "fixture:workload_uid",
+      "circuit_uid": "fixture:circuit_uid",
+      "mechanism_uids": [],
+      "horizon_seconds": "fixture:horizon_seconds",
+      "entity_count": "0",
+      "event_count": "0",
+      "active_fraction": "fixture:active_fraction",
+      "contention_pattern_uid": "fixture:contention_pattern_uid",
+      "dependency_graph_uid": "fixture:dependency_graph_uid",
+      "numeric_profile_uid": "fixture:numeric_profile_uid",
+      "rng_profile_uid": "fixture:rng_profile_uid",
+      "observables": [],
+      "seed_set_uid": "fixture:seed_set_uid",
+      "metrics": []
+    }
+  },
+  {
+    "contract": "contracts/replay_contract_b.json",
+    "schema": "checkpoint",
+    "value": {
+      "snapshot": {
+        "world_uid": "fixture:world_uid",
+        "protocol_uid": "fixture:protocol_uid",
+        "now": {
+          "tick": "0",
+          "microstep": "0",
+          "phase": "snapshot"
+        },
+        "calendar_profile_uid": "fixture:calendar_profile_uid",
+        "representation_uid": "fixture:representation_uid",
+        "resolution_policy_uid": "fixture:resolution_policy_uid",
+        "anchored_uids": [],
+        "authority_keys": [],
+        "state_ports": [],
+        "commit_ids": [],
+        "pending_events": [],
+        "hazards": [],
+        "residuals": [],
+        "ledger_head": "fixture:ledger_head",
+        "authority_bindings": []
+      },
+      "input_log_head": "fixture:input_log_head",
+      "journal_hash_profile_uid": "fixture:journal_hash_profile_uid",
+      "state_hash": "fixture:state_hash",
+      "manifest_uid": "fixture:manifest_uid",
+      "law_versions": [],
+      "rng_profile": {
+        "profile_uid": "fixture:profile_uid",
+        "algorithm_uid": "fixture:algorithm_uid",
+        "algorithm_revision": "fixture:algorithm_revision",
+        "world_key_ref": "fixture:world_key_ref",
+        "address_encoding_uid": "fixture:address_encoding_uid",
+        "word_bits": 32,
+        "distribution_profile_uid": "fixture:distribution_profile_uid",
+        "collision_policy_uid": "fixture:collision_policy_uid"
+      },
+      "numeric_profiles": [],
+      "time_profile": {
+        "profile_uid": "fixture:profile_uid",
+        "epoch": "fixture:epoch",
+        "quantum_seconds": {
+          "numerator": "1",
+          "denominator": "1"
+        },
+        "integer_width": 64,
+        "civil_calendar_uid": "fixture:civil_calendar_uid",
+        "tzdb_version": "fixture:tzdb_version",
+        "leap_second_policy": "explicit_table",
+        "rounding_policy_uid": "fixture:rounding_policy_uid"
+      },
+      "storage_format_uid": "fixture:storage_format_uid"
+    }
+  },
+  {
+    "contract": "contracts/replay_contract_b.json",
+    "schema": "snapshot",
+    "value": {
+      "world_uid": "fixture:world_uid",
+      "protocol_uid": "fixture:protocol_uid",
+      "now": {
+        "tick": "0",
+        "microstep": "0",
+        "phase": "snapshot"
+      },
+      "calendar_profile_uid": "fixture:calendar_profile_uid",
+      "representation_uid": "fixture:representation_uid",
+      "resolution_policy_uid": "fixture:resolution_policy_uid",
+      "anchored_uids": [],
+      "authority_keys": [],
+      "state_ports": [],
+      "commit_ids": [],
+      "pending_events": [],
+      "hazards": [],
+      "residuals": [],
+      "ledger_head": "fixture:ledger_head",
+      "authority_bindings": []
+    }
+  },
+  {
+    "contract": "contracts/replay_contract_b.json",
+    "schema": "event",
+    "value": {
+      "event_uid": "fixture:event_uid",
+      "mechanism_uid": "fixture:mechanism_uid",
+      "mechanism_revision": "fixture:mechanism_revision",
+      "occurrence_uid": "fixture:occurrence_uid",
+      "due_tick": "0",
+      "created_at": {
+        "tick": "0",
+        "microstep": "0",
+        "phase": "snapshot"
+      },
+      "parents": [],
+      "owner_uid": "fixture:owner_uid",
+      "authority_key": "fixture:authority_key",
+      "read_versions": [],
+      "conflict_policy_uid": "fixture:conflict_policy_uid",
+      "kind": "fixture:kind",
+      "payload": {},
+      "state": "planned"
+    }
+  }
+]

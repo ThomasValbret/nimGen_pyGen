@@ -31,6 +31,22 @@
         "rss_unit": "KiB on Linux",
         "timings": "three repeats; per-profile subprocess; high water includes imports"
       }
+    },
+    "A01_A05": {
+      "commit": "85566c9c239d3a5315b8dc459250886199aba3c3",
+      "checks": 15,
+      "expected": 15,
+      "trajectory_count_ssa": 25000,
+      "trajectory_count_semimarkov": 2000,
+      "checkpoint_exact": true,
+      "dynamic_scheduler_trace_equal": true,
+      "scope": "synthetic V8",
+      "metrics": "evaluation counts and wall-clock timings, no CPU/RSS claim"
+    },
+    "contract_structural_checks": {
+      "schemas": 16,
+      "positive_and_negative_pass": 16,
+      "scope": "structural subset; not runtime semantics"
     }
   },
   "G1": "PARTIAL",

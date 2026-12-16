@@ -1,0 +1,20 @@
+{
+  "version":"P05-A.v1.fixture.1",
+  "purpose":"counterexamples and numerical comparison only, not clinical or production calibration",
+  "seeds":[17,101,1009,65537,999983],
+  "split":"whole context profiles, train 0..2, validation 3, test 4..5; FAO models untouched; grouped FAO comparison descriptive only",
+  "experiments":{
+    "E-A":"energy ledger exact; compare scalar vs composition-aware synthetic weight trajectories; FAO six source models on grouped measurements, ambiguous age bands separate",
+    "E-B":"sleep debt vs homeostatic vs circadian model on distinct schedule profiles; demonstrate same accumulated awake time different phase",
+    "E-C":"one vs two thermal compartments on different boundary schedules; energy conservation, step convergence and boundary sensitivity",
+    "E-D":"single vs two synthetic kinetic compartments on input/clearance profiles; conservation, identifiability with and without intermediate observations",
+    "E-E":"equal common score different organ-specific response; no universal causal state",
+    "E-F":"instant bonus vs delayed/decaying vs saturating synthetic care response; resource/time consent gate",
+    "E-G":"atomic ledger transfers, shortage, simultaneous conflicts, read purity and partition sensitivity; no actual engine claim",
+    "E-H":"micro vs means vs joint stratification under nonlinear exposure; compare exact expected intervention effects",
+    "E-I":"passive views and active intervention distinction; no human playtest claim"
+  },
+  "criteria":"exact for rational mass/energy/identity ledgers; numerical solver fixture tolerance 1e-8 for analytic checks only, no empirical or R2 threshold; report held-out RMSE all forms, rank and failure cases; do not promote synthetic fits",
+  "negative_controls":"unit mismatch; missing consent; insufficient stock; non-finite/out-of-domain inputs; mean-only response; hidden state; duplicated authority; reset or order dependence where applicable",
+  "disclosure":"Synthetic generic dimensionless or explicitly abstract units, not treatment guidance. No actual patient data. No optimization of historical functions. P04x proofs absent; do not claim replay."
+}

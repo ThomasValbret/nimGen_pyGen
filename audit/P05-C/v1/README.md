@@ -1,0 +1,9 @@
+# P05-C v1 — publication partielle
+
+Passe 2 du 16 décembre 2026. Lot personnalité, affects, attachement, confiance, relations et communication. Aucune modification du moteur ou de main. Parent d'audit P04x d3c89f733f34b146bc9c8cc07e311892833206f0. G2 v2 94fd654febe73f0c54c094fbd17e37aec80f8662, G1R 6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa, P04 2e7a104349191e543ad5aaa5e89c81e4b0774319. Programme : https://app.notion.com/p/43670f92670b81f4a216ea47dc3511c3.
+
+Le paquet complet local Lost_Humanity_P05-C_v1.zip a été vérifié : SHA-256 efbd12eed4cda908e6bc9855e53e7004759ae7efe2b069fbf5b88bb670410c52. Il contient le rapport original analysis_pass1.md (SHA-256 35d2362028cfbeb00ddbaeb73a1ed5607957f8c6e7a42ba7cdf3d23d337ef7e7), les registres, code, traces, 156000 observations synthétiques, 126400 prédictions, recettes, 325 métriques, reçus, et manifeste. Ce ZIP est remis dans la conversation, PAS présent dans GitHub. L'absence de canal de transfert du binaire local ne doit pas être masquée : ce dépôt partiel n'est pas le paquet intégral.
+
+21 OWNED restent ouverts, 13 KEEP, 78 SHARED_PORT, 5 CONTEXT, 320 OPEN, 3195 OUT_OF_SCOPE selon le filtre historique et graphe direct. La fermeture sémantique des variantes reste ouverte. 23/23 contrôles de fixture, 8/8 contre-exemples analytiques, 20 tests historiques ciblés + 99 sous-tests passent localement. Pas de coefficient humain ni de liaison d'autorité d'instance; R2, D3, calibration empirique, jouabilité humaine non validés. P04x brut non récupéré.
+
+Les fonctions déposées sont des primitives candidates, pas des lois de production. Voir le paquet complet pour rejouer scope_build.py, campaign.py et counterexamples.py. Les fichiers d'entrée de G2 restent intacts. Le guide Notion v0.0.6 inaccessible; envoi binaire Notion refusant instructions_version. DNS du runtime bloqué vers GitHub/OSF/Zenodo.

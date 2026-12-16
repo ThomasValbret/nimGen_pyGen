@@ -1,0 +1,11 @@
+{
+  "version":"P05-C.v1.synthetic",
+  "data":"synthetic only; no human coefficient estimates",
+  "seeds":[17,101,1009,65537,999983],
+  "splits":"groups 0-23 train, 24-31 validation, 32-39 test; time forecast conditional on observed preceding state; never use test for model selection",
+  "campaigns":{"AFFECT-C":"10 separate outputs; fixed relaxation vs fitted ARX vs nonlinear hinge ARX; compare test RMSE and lag1 residual; rank only validation","TRUST-C":"fixed increment, beta Bernoulli, EWMA, joint grid source reliability and truth; stationary vs change; Brier predictive probability, full vs noisy feedback","ATTACH-C":"scalar common predictor vs separate dimensions vs cross-lag state model; held-out groups","PERSON-C":"fixed trait vs context vs context+slow drift, prefix 6 observations per held-out individual; forecast held-out suffix","REL-C":"scalar vs actor+partner vs actor+partner+dyad context; new dyads","COMM-C":"delay, provenance duplicate, independent report, conflicting duplicate, no external feedback","COMPOSE-C":"delivery before affect, later outcome before trust, passive query, relation anchors, marginal counterexample"},
+  "rejection":"exact invariant violation rejects implementation; no universal numeric tolerance for human validity; report validation ranking and held-out losses per seed; no ratification from fit alone",
+  "numeric":"binary64 synthetic profile; elapsed seconds passed explicitly; fixture timestamps integer microseconds; no RNG inside runtime functions",
+  "parameters":"synthetic hypotheses only; not production law",
+  "reproduction":"python campaign.py --g2-root PATH_TO_SNAPSHOT"
+}

@@ -1,0 +1,25 @@
+{
+  "scope": "P05-D.v1 partial",
+  "files": [
+    "analysis_pass1.md",
+    "source_manifest.json",
+    "scope.json",
+    "scope_items.csv",
+    "function_registry.jsonl",
+    "port_bindings.jsonl",
+    "decision_register.jsonl",
+    "dependencies_and_handoffs.json",
+    "empirical_gaps.csv",
+    "raw/receipt.json",
+    "raw/historical_crosscheck.json",
+    "manifest.json"
+  ],
+  "gate": "gate_receipt.json",
+  "commands": [
+    "python -B src/build_scope.py <G2-checkout>",
+    "python -B tests/run_campaign.py",
+    "python -B tests/check_historical.py <G2-checkout>",
+    "python -B src/build_delivery.py <G2-checkout>"
+  ],
+  "preservation": "original source IDs and report; no main change"
+}

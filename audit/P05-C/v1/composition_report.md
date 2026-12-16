@@ -1,0 +1,7 @@
+# Composition P05-C (fixture locale)
+
+La trace `results/composition_trace.json` impose une émission au tick 10, une consultation passive au tick 11, une réception au tick 12, un appraisal fourni explicitement et une relaxation au tick 13, une action sociale externe au tick 14, puis un résultat vérifié au tick 15. Le contenu n'est pas le fait du monde : la croyance ne change qu'à réception; la confiance ne change qu'après feedback. Une copie de même origine ne déclenche pas une seconde mise à jour. Un conflit de contenu même origine est refusé.
+
+Il ne s'agit pas d'un scheduler ou d'un `TransitionProposal` G1R intégré : les ticks sont des entiers de fixture, les valeurs affectives sont des flottants de harnais, pas un état canonique. Le commit de production requiert le profil numérique et les versions d'autorité, le solveur/guard et les unités. Les fonctions ne lisent pas le RNG, l'horloge murale ou un état global; le générateur hors simulation utilise NumPy.
+
+Le témoin marginal donne E(XY)=0,5 contre 0 à marges 0,5 identiques. Il réfute une suffisance générale, pas toute agrégation. Le checkpoint testé ne représente pas une promotion/démotion dynamique réelle. Les obligations, liens orientés, messages en transit et résidus doivent rester ancrés. P04x brut non récupéré. Les tests hérités ciblés P05-C sur snapshot G2 passent sans retouche (20 tests et 99 sous-tests); ils sont complémentaires et non preuve que les nouvelles fonctions sont intégrées.

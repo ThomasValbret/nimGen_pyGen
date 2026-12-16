@@ -1,0 +1,65 @@
+name: P05-A evidence replay
+on:
+  push:
+    branches: [audit/p05-a-2026-12-16]
+    paths: ['.github/workflows/p05a-evidence-replay.yml']
+permissions:
+  contents: write
+jobs:
+  replay:
+    if: github.ref == 'refs/heads/audit/p05-a-2026-12-16'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.5'
+      - name: Replay without overwriting local evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE="$GITHUB_WORKSPACE"
+          SRC="$BASE/audit/P05/A/v1"
+          R="$(mktemp -d)"
+          cp -a "$SRC/." "$R/"
+          cd "$R"
+          mkdir -p results recipes fixtures
+          python -m pip install -r requirements.txt
+          python -B src/scope.py "$BASE" > results/scope.log
+          python -B src/campaign.py "$BASE" > results/campaign.log
+          python -B tests/test_composition.py "$BASE" > results/composition.log
+          python -B src/finalize.py "$BASE" > results/finalize.log
+          python - "$SRC" "$R" <<'PY'
+          import hashlib,json,shutil,sys
+          from pathlib import Path
+          src,r=map(Path,sys.argv[1:])
+          manifest=json.loads((src/'manifest_local_execution.json').read_text())
+          records=[]
+          for x in manifest['files']:
+              p=x['path'];f=r/p;expected=x['sha256'];d=src/p
+              if not f.is_file():
+                  records.append({'path':p,'status':'not_reproduced'})
+                  continue
+              actual=hashlib.sha256(f.read_bytes()).hexdigest()
+              if actual==expected and not d.exists():
+                  d.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(f,d)
+                  status='original_hash_match_transferred'
+              elif actual==expected:
+                  status='original_hash_match_already_present'
+              else:
+                  alt=src/'replay_remote'/p;alt.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(f,alt)
+                  status='replay_differs_original_preserved'
+              records.append({'path':p,'status':status,'expected_sha256':expected,'actual_sha256':actual})
+          out=src/'replay_remote'/'verification.json'
+          out.parent.mkdir(parents=True,exist_ok=True)
+          out.write_text(json.dumps({'qualification':'remote replay; never substitutes a nonmatching original','records':records},indent=2,sort_keys=True)+'\n')
+          PY
+          cd "$BASE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f audit/P05/A/v1
+          if ! git diff --cached --quiet; then
+            git commit -m "P05-A: verified remote replay, preserve original hashes"
+            git push origin HEAD:refs/heads/audit/p05-a-2026-12-16
+          fi

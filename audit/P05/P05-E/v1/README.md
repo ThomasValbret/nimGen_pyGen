@@ -1,3 +1,3 @@
-# P05-E v1 — livraison structurelle et documentaire
+# P05-E v1 — PARTIAL
 
-PARTIAL. Branche fondée sur G1R/P03-R 6cffe91. P04 et P04x sont des sources immuables divergentes, référencées sans fusion. Registre G2 intact. 115 ports exacts, 109 UID de cœur. Archive locale intégrale séparée. Les fonctions, décisions et reçus expérimentaux sont ajoutés séparément. Pas de calibration empirique ni d'autorité d'instance.
+Branche audit isolée fondée sur G1R 6cffe91, P04 et P04x référencés par commits divergents. Registre G2 intact. Raccord structurel et périmètre complet de 3632 UID compilés. Résultats locaux synthétiques et décisions à portée bornée. Dossier local complet incluant rapport original, scripts, données, résultats bruts, rejets et manifestes; certains fichiers ne sont pas encore transférés dans GitHub. Les reçus distants indiquent la provenance exacte et les limites. Aucun PASS empirique/global.

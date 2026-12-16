@@ -1,0 +1,1 @@
+V1 106/106 contrôles internes, null expiry violates exact G1R schema. V2 fixed finite exclusive interval and three extra checks. The complete v1 script and traces are preserved in local archive, not deposited here. No historical campaign redone.

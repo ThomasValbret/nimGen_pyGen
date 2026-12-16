@@ -1,0 +1,18 @@
+{
+  "empirical_next": "agent-specific exposure, dose, internal compartments and elimination; identifiability",
+  "experiment": "E-D",
+  "fixed_params": "fixtures/parameters.json",
+  "generator": "src/campaign.py",
+  "models": [
+    "P05A.fixture.E-D.one_compartment",
+    "P05A.fixture.E-D.saturating",
+    "P05A.fixture.E-D.two_compartment"
+  ],
+  "partition": "whole context groups, train 0..2 validation 3 test 4..5",
+  "protocol": "preregistration.json",
+  "raw": "results/raw_results.json",
+  "selection": "no production selection; compare within family only",
+  "status": "SYNTHETIC_ONLY",
+  "test": "results/checks.json",
+  "version": "v1"
+}

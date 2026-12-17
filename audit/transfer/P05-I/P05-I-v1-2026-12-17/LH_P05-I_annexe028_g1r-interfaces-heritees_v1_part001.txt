@@ -1,0 +1,1432 @@
+# g1r_interfaces_heritees
+
+Références historiques du raccord ; G1R est la référence commune applicable, pas une fusion implicite des profils
+Copies documentaires exactes. Les statuts des originaux sont historiques.
+Les offsets du catalogue sont des octets UTF-8, borne finale exclue.
+
+
+===== DOCUMENT =====
+{"origin": "GitHub privé", "source": "P03v2", "commit": "e0bfb5a1f76846752f42ff6610413cce8c8ea802", "source_path": "audit/P03/v2/interfaces/P05_function_interface.json", "git_blob_sha": "b056e84ae96586dc5383a71aa9995acd31ec162f", "sha256": "200bc1036e5ac8a2e2ed2266e623e7aab220fb4d9e56a75c4467159990d31b9a", "bytes": 1976}
+===== CONTENU EXACT =====
+{
+  "version": "P03.v2.0-candidate",
+  "status": "R_CANDIDATE_NOT_RATIFIED",
+  "parents": {
+    "G1": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+    "G2": "94fd654febe73f0c54c094fbd17e37aec80f8662"
+  },
+  "contract_version": "P01-0.1",
+  "purpose": "pure function recipe and time validity",
+  "signature": "propose(context, immutable versioned reads, params, now, requested_horizon, semantic draws) -> TransitionProposal + HorizonCertificate",
+  "inputs": [
+    "G2 mechanism ID and exact bound read/write/projection IDs",
+    "domain/unit/scale/value/status and validity",
+    "parameter provenance revision",
+    "at.tick/phase / duration",
+    "addressed draw request by occurrence/roles/purpose/index/distribution revision"
+  ],
+  "outputs": [
+    "proposed writes/flows/events/pending/invalidates (G1)",
+    "next_hard_deadline/guard bracket or proof none in interval",
+    "valid_until and dependency generations",
+    "error_bound per observable, residual and overflow status",
+    "optional analytic flow / solver profile ID"
+  ],
+  "alternatives": [
+    "exact formula or conservation/lookup",
+    "piecewise or bounded integration",
+    "semi-Markov integrated hazard",
+    "coupled solver for SCC with residual and iteration limits"
+  ],
+  "constraints": [
+    "read views only; one writer per owned field; compare revisions on commit",
+    "calibration offline, freeze parameter versions; no adaptive runtime fitting of causal laws",
+    "reject unresolved crossing, missing units, unauthorized writes, nonconvergence",
+    "never fit projection as independent stock; split at impulses and changed rate",
+    "use full pending hazard target over interruptions"
+  ],
+  "acceptance": [
+    "G1 schema + semantic checks",
+    "oracle/error curves on identical mechanisms and ablations",
+    "guard and validity certificate with measured tolerances; no default R2 acceptance"
+  ],
+  "gate": "PARTIAL: interface and M40 candidate reference; no functions calibrated"
+}
+
+===== FIN DOCUMENT =====
+
+===== DOCUMENT =====
+{"origin": "GitHub privé", "source": "P03b", "commit": "080ee489282d1237e1f4dea136e9004da2dd7564", "source_path": "audit/P03_b/contracts/kernel_execution_b.json", "git_blob_sha": "399ed5499d78b3af04eb0be43de3f8aa4b3de2c8", "sha256": "a446e454018065e4ae86795517b2428778bcbc057b1a7dacb8fcad8fbe81b8a3", "bytes": 19883}
+===== CONTENU EXACT =====
+{
+  "protocol_version": "P03-b2.1-candidate",
+  "status": "R_NOT_RATIFIED",
+  "g1": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+  "g2": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+  "binding_file": "../g2_bindings_b.json",
+  "scope": "Experimental contracts, not production certification. Reject missing required fields, never manufacture authority or evidence.",
+  "kind": "kernel_execution",
+  "consumers": [
+    "P05"
+  ],
+  "schemas": {
+    "kernelRequest": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "mechanism_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "occurrence_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "now": {
+          "type": "object",
+          "properties": {
+            "tick": {
+              "type": "string",
+              "pattern": "^(0|-?[1-9][0-9]*)$"
+            },
+            "microstep": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]*)$"
+            },
+            "phase": {
+              "enum": [
+                "snapshot",
+                "propose",
+                "resolve",
+                "commit",
+                "notify"
+              ]
+            }
+          },
+          "required": [
+            "tick",
+            "microstep",
+            "phase"
+          ],
+          "additionalProperties": false
+        },
+        "valid_until_tick": {
+          "type": "string",
+          "pattern": "^(0|-?[1-9][0-9]*)$"
+        },
+        "dt_ticks": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)$"
+        },
+        "reads": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "schema_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "instance_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "authority_key": {
+                "type": "string",
+                "minLength": 1
+              },
+              "unit_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "version": {
+                "type": "string",
+                "minLength": 1
+              },
+              "value": {},
+              "status": {
+                "enum": [
+                  "fact",
+                  "belief",
+                  "forecast",
+                  "latent"
+                ]
+              }
+            },
+            "required": [
+              "schema_uid",
+              "instance_uid",
+              "authority_key",
+              "unit_uid",
+              "version",
+              "value",
+              "status"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "numeric_profile_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "parameter_set_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rng_addresses": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "protocol_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "world_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "mechanism_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "mechanism_revision": {
+                "type": "string",
+                "minLength": 1
+              },
+              "subjects": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "role_uid": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "entity_uid": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "role_uid",
+                    "entity_uid"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "occurrence_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "usage_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "draw_index": {
+                "type": "string",
+                "pattern": "^(0|[1-9][0-9]*)$"
+              },
+              "distribution_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "distribution_revision": {
+                "type": "string",
+                "minLength": 1
+              },
+              "rejection_attempt": {
+                "type": "string",
+                "pattern": "^(0|[1-9][0-9]*)$"
+              }
+            },
+            "required": [
+              "protocol_uid",
+              "world_uid",
+              "mechanism_uid",
+              "mechanism_revision",
+              "subjects",
+              "occurrence_uid",
+              "usage_uid",
+              "draw_index",
+              "distribution_uid",
+              "distribution_revision",
+              "rejection_attempt"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "policy_uid": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "mechanism_uid",
+        "revision",
+        "occurrence_uid",
+        "now",
+        "valid_until_tick",
+        "dt_ticks",
+        "reads",
+        "numeric_profile_uid",
+        "parameter_set_uid",
+        "rng_addresses",
+        "policy_uid"
+      ],
+      "additionalProperties": false
+    },
+    "kernelResult": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "proposed",
+            "refused",
+            "needs_smaller_step",
+            "threshold_detected"
+          ]
+        },
+        "deltas": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "authority_key": {
+                "type": "string",
+                "minLength": 1
+              },
+              "expected_version": {
+                "type": "string",
+                "minLength": 1
+              },
+              "unit_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "quantity": {
+                "type": "string",
+                "pattern": "^(0|-?[1-9][0-9]*)$"
+              }
+            },
+            "required": [
+              "authority_key",
+              "expected_version",
+              "unit_uid",
+              "quantity"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "proposed_events": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "event_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "mechanism_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "mechanism_revision": {
+                "type": "string",
+                "minLength": 1
+              },
+              "occurrence_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "due_tick": {
+                "type": "string",
+                "pattern": "^(0|-?[1-9][0-9]*)$"
+              },
+              "created_at": {
+                "type": "object",
+                "properties": {
+                  "tick": {
+                    "type": "string",
+                    "pattern": "^(0|-?[1-9][0-9]*)$"
+                  },
+                  "microstep": {
+                    "type": "string",
+                    "pattern": "^(0|[1-9][0-9]*)$"
+                  },
+                  "phase": {
+                    "enum": [
+                      "snapshot",
+                      "propose",
+                      "resolve",
+                      "commit",
+                      "notify"
+                    ]
+                  }
+                },
+                "required": [
+                  "tick",
+                  "microstep",
+                  "phase"
+                ],
+                "additionalProperties": false
+              },
+              "parents": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "owner_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "authority_key": {
+                "type": "string",
+                "minLength": 1
+              },
+              "read_versions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "key": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "version": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "key",
+                    "version"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "conflict_policy_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kind": {
+                "type": "string",
+                "minLength": 1
+              },
+              "payload": {
+                "type": "object"
+              },
+              "state": {
+                "enum": [
+                  "planned",
+                  "cancelled",
+                  "committed"
+                ]
+              }
+            },
+            "required": [
+              "event_uid",
+              "mechanism_uid",
+              "mechanism_revision",
+              "occurrence_uid",
+              "due_tick",
+              "created_at",
+              "parents",
+              "owner_uid",
+              "authority_key",
+              "read_versions",
+              "conflict_policy_uid",
+              "kind",
+              "payload",
+              "state"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "threshold_ticks": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(0|-?[1-9][0-9]*)$"
+          }
+        },
+        "invalidate_keys": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "read_versions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string",
+                "minLength": 1
+              },
+              "version": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "key",
+              "version"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "rng_used": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "protocol_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "world_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "mechanism_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "mechanism_revision": {
+                "type": "string",
+                "minLength": 1
+              },
+              "subjects": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "role_uid": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "entity_uid": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "role_uid",
+                    "entity_uid"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "occurrence_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "usage_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "draw_index": {
+                "type": "string",
+                "pattern": "^(0|[1-9][0-9]*)$"
+              },
+              "distribution_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "distribution_revision": {
+                "type": "string",
+                "minLength": 1
+              },
+              "rejection_attempt": {
+                "type": "string",
+                "pattern": "^(0|[1-9][0-9]*)$"
+              }
+            },
+            "required": [
+              "protocol_uid",
+              "world_uid",
+              "mechanism_uid",
+              "mechanism_revision",
+              "subjects",
+              "occurrence_uid",
+              "usage_uid",
+              "draw_index",
+              "distribution_uid",
+              "distribution_revision",
+              "rejection_attempt"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "error_report": {
+          "type": "object"
+        },
+        "state_updates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "authority_key": {
+                "type": "string",
+                "minLength": 1
+              },
+              "expected_version": {
+                "type": "string",
+                "minLength": 1
+              },
+              "unit_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "numeric_profile_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "value": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "authority_key",
+              "expected_version",
+              "unit_uid",
+              "numeric_profile_uid",
+              "value"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "status",
+        "deltas",
+        "proposed_events",
+        "threshold_ticks",
+        "invalidate_keys",
+        "read_versions",
+        "rng_used",
+        "error_report",
+        "state_updates"
+      ],
+      "additionalProperties": false
+    },
+    "numeric": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "profile_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "domain_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "integer",
+            "fixed",
+            "rational",
+            "binary64",
+            "decimal"
+          ]
+        },
+        "unit_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rounding_policy_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "overflow_policy": {
+          "enum": [
+            "reject",
+            "explicit_bigint_profile"
+          ]
+        },
+        "reduction_policy_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "encoding": {
+          "enum": [
+            "decimal_integer",
+            "reduced_fraction",
+            "signed_scaled_integer",
+            "ieee754_hex_big_endian",
+            "canonical_decimal"
+          ]
+        }
+      },
+      "required": [
+        "profile_uid",
+        "domain_uid",
+        "kind",
+        "unit_uid",
+        "rounding_policy_uid",
+        "overflow_policy",
+        "reduction_policy_uid",
+        "encoding"
+      ],
+      "additionalProperties": false
+    },
+    "port": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "schema_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "instance_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "authority_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unit_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {},
+        "status": {
+          "enum": [
+            "fact",
+            "belief",
+            "forecast",
+            "latent"
+          ]
+        }
+      },
+      "required": [
+        "schema_uid",
+        "instance_uid",
+        "authority_key",
+        "unit_uid",
+        "version",
+        "value",
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "delta": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "authority_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expected_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unit_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "quantity": {
+          "type": "string",
+          "pattern": "^(0|-?[1-9][0-9]*)$"
+        }
+      },
+      "required": [
+        "authority_key",
+        "expected_version",
+        "unit_uid",
+        "quantity"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "rules": [
+    "Le scheduler fournit l'intervalle et le snapshot versionné. Noyau déterministe à entrées et RNG explicites; ne lit ni wall clock ni RNG global, pas d'écriture directe.",
+    "Le contrat de fonction déclare unité, domaine, autorité, paramètres et provenance, entrées/ports G2 exacts, état mémoire, conditions de validité, mode de solveur, pas et budget d'erreur, politique de seuil et discontinuité. Si horizon invalide, needs_smaller_step ou refusal.",
+    "Les deltas sont propositions avec clé, unité et version attendue. Un noyau ne tranche pas seul une contention inter-noyau. Le commit vérifie droits/préconditions/read-set/autorité et bilans.",
+    "Les paramètres appris hors simulation et versionnés ne sont pas des preuves causales. Les ports de g2_bindings_b.json sont au niveau famille; l'adaptateur doit prouver le sous-ensemble exact par instance.",
+    "Deltas entiers pour transferts conservatifs; state_updates propose une valeur canonique encodée par profil pour états non additifs/continus. Unités, encodage, versions et autorité à valider avant commit."
+  ],
+  "evidence": [
+    "B01 convergence, historical counterexamples, B03 contention, B07 ledger",
+    "A01 coupled analytic reference; A02 SSA/next reaction/tau-leap; A04 and A05 stale version rejection"
+  ],
+  "open": [
+    "Schemas values typed per item, calibration, full G1 adapter, 223 mechanisms outside circuit bindings."
+  ]
+}
+
+===== FIN DOCUMENT =====
+
+===== DOCUMENT =====
+{"origin": "GitHub privé", "source": "P03b", "commit": "080ee489282d1237e1f4dea136e9004da2dd7564", "source_path": "audit/P03_b/b2_3/coupling_solver_contract.json", "git_blob_sha": "7a9aa25a2dc76e508b244de112f1559f4fd07bd1", "sha256": "06cd6f35b7fba6cef4570c4a60c179c7aa7353916832a40e668b87c98b482ac3", "bytes": 16902}
+===== CONTENU EXACT =====
+{
+  "version": "P03-b2.3-candidate",
+  "status": "R_NOT_RATIFIED",
+  "extends": "P03-b2.1-candidate",
+  "g2": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+  "scope": "Candidate extension, not a normative FMI implementation. JSON schemas structural; semantic assertions in rules require runtime adapter.",
+  "consumers": [
+    "P04",
+    "P05",
+    "P08"
+  ],
+  "schemas": {
+    "solverRequest": {
+      "type": "object",
+      "properties": {
+        "scc_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "equation_revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mechanism_uids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "snapshot_hash": {
+          "type": "string",
+          "minLength": 1
+        },
+        "now": {
+          "type": "object",
+          "properties": {
+            "tick": {
+              "type": "string",
+              "pattern": "^(0|-?[1-9][0-9]*)$"
+            },
+            "microstep": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]*)$"
+            },
+            "phase": {
+              "enum": [
+                "snapshot",
+                "propose",
+                "resolve",
+                "commit",
+                "notify"
+              ]
+            }
+          },
+          "required": [
+            "tick",
+            "microstep",
+            "phase"
+          ],
+          "additionalProperties": false
+        },
+        "read_versions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string",
+                "minLength": 1
+              },
+              "version": {
+                "type": "string",
+                "minLength": 1
+              },
+              "owner_uid": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "key",
+              "version",
+              "owner_uid"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "port_bindings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "schema_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "instance_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "authority_key": {
+                "type": "string",
+                "minLength": 1
+              },
+              "unit_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "temporal_role": {
+                "enum": [
+                  "instantaneous",
+                  "previous",
+                  "proposed",
+                  "committed"
+                ]
+              }
+            },
+            "required": [
+              "schema_uid",
+              "instance_uid",
+              "authority_key",
+              "unit_uid",
+              "temporal_role"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "numeric_profile_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "domain_profile_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "solver_profile_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "root_selection_policy_uid": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "residual_profile_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "iteration_budget": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "scc_uid",
+        "equation_revision",
+        "mechanism_uids",
+        "snapshot_hash",
+        "now",
+        "read_versions",
+        "port_bindings",
+        "numeric_profile_uid",
+        "domain_profile_uid",
+        "solver_profile_uid",
+        "root_selection_policy_uid",
+        "residual_profile_uid",
+        "iteration_budget"
+      ],
+      "additionalProperties": false
+    },
+    "solverResult": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "unique_verified",
+            "candidate_root",
+            "nonunique",
+            "inconsistent",
+            "nonconverged",
+            "out_of_domain",
+            "stale",
+            "blocked"
+          ]
+        },
+        "snapshot_hash": {
+          "type": "string",
+          "minLength": 1
+        },
+        "residuals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "equation_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "unit_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "value": {
+                "type": "string",
+                "minLength": 1
+              },
+              "scale": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "equation_uid",
+              "unit_uid",
+              "value",
+              "scale"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "iteration_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "proposed_values": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "authority_key": {
+                "type": "string",
+                "minLength": 1
+              },
+              "expected_version": {
+                "type": "string",
+                "minLength": 1
+              },
+              "numeric_profile_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "unit_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "value": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "authority_key",
+              "expected_version",
+              "numeric_profile_uid",
+              "unit_uid",
+              "value"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "uniqueness_evidence_uid": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "selection_evidence_uid": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "status",
+        "snapshot_hash",
+        "residuals",
+        "iteration_count",
+        "proposed_values",
+        "uniqueness_evidence_uid",
+        "selection_evidence_uid",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "couplingRequest": {
+      "type": "object",
+      "properties": {
+        "coupling_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "from_tick": {
+          "type": "string",
+          "pattern": "^(0|-?[1-9][0-9]*)$"
+        },
+        "requested_to_tick": {
+          "type": "string",
+          "pattern": "^(0|-?[1-9][0-9]*)$"
+        },
+        "snapshot_hash": {
+          "type": "string",
+          "minLength": 1
+        },
+        "read_versions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string",
+                "minLength": 1
+              },
+              "version": {
+                "type": "string",
+                "minLength": 1
+              },
+              "owner_uid": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "key",
+              "version",
+              "owner_uid"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "boundary_contract_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "policy_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "numeric_profile_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "allow_early_return": {
+          "type": "boolean"
+        },
+        "max_iterations": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "coupling_uid",
+        "from_tick",
+        "requested_to_tick",
+        "snapshot_hash",
+        "read_versions",
+        "boundary_contract_uid",
+        "policy_uid",
+        "numeric_profile_uid",
+        "allow_early_return",
+        "max_iterations"
+      ],
+      "additionalProperties": false
+    },
+    "couplingResult": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "proposed",
+            "early_return",
+            "retry_smaller_step",
+            "refused",
+            "blocked"
+          ]
+        },
+        "snapshot_hash": {
+          "type": "string",
+          "minLength": 1
+        },
+        "last_successful_tick": {
+          "type": "string",
+          "pattern": "^(0|-?[1-9][0-9]*)$"
+        },
+        "proposed_transfers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "transaction_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source_authority_key": {
+                "type": "string",
+                "minLength": 1
+              },
+              "destination_authority_key": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source_port_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "destination_port_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "unit_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "numeric_profile_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "quantity": {
+                "type": "string",
+                "minLength": 1
+              },
+              "from_tick": {
+                "type": "string",
+                "pattern": "^(0|-?[1-9][0-9]*)$"
+              },
+              "to_tick": {
+                "type": "string",
+                "pattern": "^(0|-?[1-9][0-9]*)$"
+              },
+              "external_source_uid": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "transaction_uid",
+              "source_authority_key",
+              "destination_authority_key",
+              "source_port_uid",
+              "destination_port_uid",
+              "unit_uid",
+              "numeric_profile_uid",
+              "quantity",
+              "from_tick",
+              "to_tick",
+              "external_source_uid"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "boundary_residuals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "unit_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "value": {
+                "type": "string",
+                "minLength": 1
+              },
+              "scale": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "unit_uid",
+              "value",
+              "scale"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "iterations": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "event_uids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "status",
+        "snapshot_hash",
+        "last_successful_tick",
+        "proposed_transfers",
+        "boundary_residuals",
+        "iterations",
+        "event_uids",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "border": {
+      "type": "object",
+      "properties": {
+        "transaction_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_authority_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "destination_authority_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_port_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "destination_port_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unit_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "numeric_profile_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "quantity": {
+          "type": "string",
+          "minLength": 1
+        },
+        "from_tick": {
+          "type": "string",
+          "pattern": "^(0|-?[1-9][0-9]*)$"
+        },
+        "to_tick": {
+          "type": "string",
+          "pattern": "^(0|-?[1-9][0-9]*)$"
+        },
+        "external_source_uid": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "transaction_uid",
+        "source_authority_key",
+        "destination_authority_key",
+        "source_port_uid",
+        "destination_port_uid",
+        "unit_uid",
+        "numeric_profile_uid",
+        "quantity",
+        "from_tick",
+        "to_tick",
+        "external_source_uid"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "rules": [
+    "Classify edges at actual port instance and version. Do not equate G2 documentary SCC with instantaneous algebraic cycle. Pure acyclic direct feedthrough can be evaluated topologically; unresolved edges block relevant solve. A true instantaneous SCC needs declared equations, consistent initial/boundary conditions and domain.",
+    "Snapshot/reads are immutable during nonlinear or partitioned iteration. No public fact, consumed resource, RNG occurrence counter or queued obligation may be committed by speculative trial. Commit only after validating authority, read versions, residual budget in appropriate units, domain and convergence.",
+    "Uniqueness or explicit semantic branch/root selection is required when the result changes world facts. Small residual alone insufficient. Solver failure/inconsistent/nonunique without policy returns refusal or explicit request for smaller step; never silently insert delay or fix root using traversal.",
+    "Each internal conservative transfer uses one transaction UID, one signed quantity in agreed unit and paired debit/credit at the same declared boundary. Source/sink requires documented external source. Approximate residual and exact ledger are separate; track rounding/quantization residual explicitly.",
+    "Co-simulation must expose proposed interval, actual reached time, discontinuities/thresholds, error estimate and retry semantics. Shorten/repeat an interval from saved snapshot before commit. Preserve all coupled subsystems at the same accepted frontier; no local publication before global commit.",
+    "Speculative execution is optional; safe commit frontier requires proof that no earlier admissible event can arrive, not merely count of currently observed events. A full closed synthetic batch is a limited safe frontier; distributed runtime needs lookahead or equivalent GVT/anti-message semantics, storage and cost validation.",
+    "Preserve paused hazard threshold, integrated hazard, residual and active age when aborting or handing off. Retry same occurrence with identical semantic address unless law explicitly declares new occurrence."
+  ],
+  "evidence": [
+    "scc_temporal_audit.json",
+    "solver_receipt.json C01-C04",
+    "guard_receipt.json C05-C06",
+    "cosim_receipt.json C07"
+  ],
+  "open": [
+    "209 compiled prior/projection conflicts; 62 unresolved compiled reads",
+    "actual per-instance authority and typed equations",
+    "production numeric tolerances and conditioning",
+    "distributed rollback and safe frontier",
+    "Nim portability and R2"
+  ]
+}
+
+===== FIN DOCUMENT =====
+
+===== DOCUMENT =====
+{"origin": "GitHub privé", "source": "P03b", "commit": "080ee489282d1237e1f4dea136e9004da2dd7564", "source_path": "audit/P03_b/b2_4/temporal_binding_contract.json", "git_blob_sha": "e9c35a3dfd9335d49617105c21cd08fd4e86700c", "sha256": "689d9d3e718aaecff97fcca895c2f3f5b004de89f48e225b5a8e4170cd99b926", "bytes": 2910}
+===== CONTENU EXACT =====
+{
+  "version": "P03-b2.4-candidate",
+  "extends": [
+    "P03-b2.1-candidate",
+    "P03-b2.3-candidate"
+  ],
+  "g2": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+  "scope": "Documentary temporal-role overlay of 335 compiled projection rows including exact 271 b2.3 queue rows; does not replace source registry or infer a new law.",
+  "key": [
+    "from_uid",
+    "to_uid",
+    "port"
+  ],
+  "roles": {
+    "SAME_INSTANT_VIEW_INPUT": "Declared view input; evaluate direct feedthrough topologically when actual binding is verified. View is not a second authority.",
+    "PRIOR_STATE": "Previous version of the same state instance; preserve checkpoint and history; no algebraic self-loop.",
+    "INTERVAL_DURATION": "Difference of accepted canonical endpoints; do not use absolute time as a duration. Reject negative intervals.",
+    "VERSIONED_PARAMETER_RATE": "Parameter version with unit inverse time and declared output/context; no default value fabricated.",
+    "INTERVAL_PHYSICAL_RATE": "Rate valid over a declared segment; integrate only with declared sampling contract and units. Rate change or event requires segmentation or a justified integrator.",
+    "TRANSITION_ADAPTER_INPUT": "Upstream source of an unresolved output-specific adapter; temporal role is a transition dependency, exact sampling/version, index alignment, law and actual port remain open. No same-instant algebraic equation inferred from stage label.",
+    "OPEN": "Insufficient evidence; block relevant binding; retain dependency."
+  },
+  "rules": [
+    "Preserve all G2 edges and provenance. This overlay only changes the candidate execution interpretation; do not patch G2 or promote G2 gate.",
+    "Distinguish a state at t- from a proposal and a committed state at t+. Do not read a partial commit as a transition input by traversal order.",
+    "Before changing a time step, state whether recurrence defines the discrete world law or approximates a continuous law. Historical implicit Euler relaxation is not invariant to subdivision, even in exact rational arithmetic.",
+    "Require valid snapshot, parameter version, UID and actual per-instance authority, and explicit unit compatibility. The historical flow integral does not enforce unit metadata itself.",
+    "Do not execute the 37 blocked canonical targets by injecting arbitrary parent scores or substituting generic parameters. Their historical execute_item rejects; supplied-port kernel experiments do not unblock them.",
+    "Retain 64 declared view edges in the 377-edge documentary projection graph; their actual binding/causal validity remains separate. True physical algebraic SCCs remain possible and use b2.3 solver contract."
+  ],
+  "consumers": [
+    "P04",
+    "P05",
+    "P08"
+  ],
+  "artifacts": [
+    "temporal_overlay.jsonl",
+    "adapter_worklist.jsonl",
+    "temporal_audit_receipt.json",
+    "kernel_receipt.json"
+  ],
+  "status": "R_A_NOT_RATIFIED"
+}
+
+===== FIN DOCUMENT =====

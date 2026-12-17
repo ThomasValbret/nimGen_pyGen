@@ -6,7 +6,7 @@ Depuis `audit/orchestrator` sur la branche dédiée, utiliser Python 3.11+ et Gi
 
 La branche `audit/lh-orchestrateur-v2-controle` prolonge ba70ba3. Les preuves de cette installation figurent dans `controle/`. Le dossier `smoke/` et le premier reçu restent historiques. Depuis un clone neuf avec le PATH indiqué ci-dessous, lancer `./recheck.sh` pour comparer la restauration, les verrous, le transfert et le plan aux résultats déposés. Utiliser ensuite `python -B lh.py verify-publication ../orchestrator-receipts/controle/publication_receipt.json` pour relire le commit de livraison sur GitHub.
 
-P05-B v1 au commit 6bb99dd complète le catalogue en mémoire. Le plan propose une seule récupération conditionnelle. `discover` compare le diff à G2 et les reçus. `recover` récupère aussi les cinq documents publiés dans B. Le champ INDEX_ONLY exclut explicitement les cinq originaux dont seules les empreintes sont connues. Consulter `controle/heads.json` pour ces empreintes. L'ancien rapport sans titre v2 ne doit pas être renommé par déduction. Une source locale doit avoir un identifiant distinct des clés Git du catalogue.
+P05-B v1 est épinglé au commit dce7aadc. La route par défaut est KEEP. La porte scientifique reste PARTIAL. La commande `recover` vérifie les 96 entrées du manifeste et les 99 fichiers de la livraison, archive d’origine comprise, à partir du [reçu de publication](../orchestrator-receipts/p05-b-v1.json). Les résultats de contrôle antérieurs dans `controle/` documentent l’index historique 6bb99dd. Une source locale doit avoir un identifiant distinct des clés Git du catalogue.
 
 ## Installation et contrôles
 

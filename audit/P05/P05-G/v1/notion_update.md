@@ -1,0 +1,3 @@
+# Lost Humanity — P05-G v1 — passe 2 (17/12/2026)
+
+Statut scientifique PARTIAL. 3632 candidats qualifiés (29 OWNED, 8 KEEP, 251 SHARED_PORT, 79 OPEN, 948 CONTEXT, 2317 hors tranche) ; 158 fiches historiques intactes. 198/198 occurrences concordantes G2/G1R/P04/P04 v2 ; 224/224 assertions de fixture, 8/8 fits synthétiques, 9/9 fichiers identiques au rejeu local. 3 décisions sémantiques bornées, 8 arbitrages ouverts, G2 delta vide. Pas de calibration humaine, ni port runtime ou certification D3/R2. Le rapport visible est conservé, export source non vérifiable. Voir `publication_receipt.json` pour état exact de dépôt ; ne pas assimiler un dépôt partiel à une livraison complète.

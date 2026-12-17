@@ -1,0 +1,55 @@
+{
+  "instructions_version": "0.0.6",
+  "job": "P05-C",
+  "version": "v1",
+  "status": "PARTIAL_RECOVERY",
+  "supersedes_p04x_availability_only": [
+    "../2026-12-17/README.md",
+    "../2026-12-17/handoff.json"
+  ],
+  "p04x": {
+    "status": "RECONSTRUCTION_ARCHIVE_PUBLISHED_VERIFIED",
+    "branch": "audit/p04x-recovery-2026-12-17",
+    "commit": "a7d5b12b72bb53c68e1a1887867cbc756284ca93",
+    "publication_receipt": "audit/P04x/publication_2026-12-17/publication_receipt.json",
+    "archive": {
+      "filename": "Lost_Humanity_P04x_G1R_reconstruction_2026-12-15.zip",
+      "bytes": 9812118,
+      "sha256": "6690eb4e81c3b85cfbb9e4fb3de36df2068aa488e2b069fe95cac897462d60f6",
+      "entries": 33,
+      "crc": "PASS",
+      "source": "ZIP joint par Quentin dans le fil de récupération P04x",
+      "published_path": "audit/P04x/archives/Lost_Humanity_P04x_G1R_reconstruction_2026-12-15.zip",
+      "verification": "SHA-256, CRC et comparaison avec Git"
+    },
+    "historical_manifest_members_verified": 32,
+    "publication_manifest_files_verified": 53,
+    "original_report": {
+      "path_in_archive": "sources/P04x_research_original_report.md",
+      "bytes": 19869,
+      "sha256": "539a719c1cf814426e707be3f0d4daf4352c64f56bdbc4ef121882e866cba491",
+      "producer_date": "2026-12-15",
+      "original_member_published_path": "audit/P04x/reconstruction_G1R_2026-12-15/sources/P04x_research_original_report.md",
+      "compatibility_path": "audit/P04x/analysis_pass1.md",
+      "named_report_path": "audit/P04x/LH_P04x_contre-expertise-multiscalaire_analysis_pass1_v1_2026-12-15.md"
+    },
+    "p05_interface": {
+      "path": "audit/P04x/reconstruction_G1R_2026-12-15/interfaces/P05_interface.json",
+      "status": "R/OPEN implementation",
+      "limits": [
+        "R2 open",
+        "D3 open",
+        "no production migration or instance binding"
+      ]
+    },
+    "original_campaign_raw_zip": {
+      "status": "UNAVAILABLE",
+      "expected_sha256": "f19d2e61a53ef0e8231a3effba56d8026e06420b63da0ae9123b0a1be3519f71"
+    }
+  },
+  "p05c_archive": {
+    "status": "UNAVAILABLE_IN_SESSION",
+    "filename": "Lost_Humanity_P05-C_v1.zip",
+    "expected_sha256": "efbd12eed4cda908e6bc9855e53e7004759ae7efe2b069fbf5b88bb670410c52"
+  }
+}

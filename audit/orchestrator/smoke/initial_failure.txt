@@ -1,0 +1,36 @@
+test_ambiguity_and_origin (test_lh.Cases.test_ambiguity_and_origin) ... ok
+test_block (test_lh.Cases.test_block) ... ok
+test_confirmation (test_lh.Cases.test_confirmation) ... ok
+test_empty_manifest (test_lh.Cases.test_empty_manifest) ... ok
+test_failure_logs (test_lh.Cases.test_failure_logs) ... From https://github.com/ThomasValbret/nimGen_pyGen
+ * branch            a2669ca067a65a97db4b5e316c81e677e83355a4 -> FETCH_HEAD
+ok
+test_generic_duplicate_collision_versions (test_lh.Cases.test_generic_duplicate_collision_versions) ... ok
+test_missing (test_lh.Cases.test_missing) ... ok
+test_nim (test_lh.Cases.test_nim) ... From https://github.com/ThomasValbret/nimGen_pyGen
+ * branch            a2669ca067a65a97db4b5e316c81e677e83355a4 -> FETCH_HEAD
+ok
+test_plan (test_lh.Cases.test_plan) ... ok
+test_publication (test_lh.Cases.test_publication) ... To file:///tmp/tmpae4wjqf5/repo
+ * [new branch]      HEAD -> audit/lh-run-test
+Everything up-to-date
+FAIL
+test_python (test_lh.Cases.test_python) ... From https://github.com/ThomasValbret/nimGen_pyGen
+ * branch            49b782387a21ab4cf8701b63e1e9c9de0600237c -> FETCH_HEAD
+ok
+test_tamper (test_lh.Cases.test_tamper) ... ok
+test_zip_only (test_lh.Cases.test_zip_only) ... ok
+
+======================================================================
+FAIL: test_publication (test_lh.Cases.test_publication)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/nimGen_pyGen/audit/orchestrator/test_lh.py", line 161, in test_publication
+    with self.assertRaises(core.subprocess.CalledProcessError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CalledProcessError not raised
+
+----------------------------------------------------------------------
+Ran 13 tests in 1.068s
+
+FAILED (failures=1)

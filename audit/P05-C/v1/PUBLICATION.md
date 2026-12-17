@@ -1,0 +1,9 @@
+# Lost Humanity — P05-C v1 — publication de l’archive originale
+
+L’archive fournie par Quentin est disponible sous [archives/Lost_Humanity_P05-C_v1.zip](archives/Lost_Humanity_P05-C_v1.zip). Son SHA-256 concorde avec le reçu historique. Les 36 fichiers indexés et leur manifeste ont été vérifiés. Le [rapport original de passe 1](analysis_pass1.md), sa [copie sous le nom de remise](LH_P05-C_personnalite-affects-et-relations_analysis_pass1_v1_2026-12-16.md), le [rapport de production](research_P05-C.md) et les [résultats bruts](results/) sont accessibles directement.
+
+Le dépôt historique contenait déjà 13 fichiers identiques au ZIP. Les versions archivées de [README.md](publication_2026-12-17/original/README.md) et de [gate_receipt.json](publication_2026-12-17/original/gate_receipt.json) sont conservées à part. Le [verrou des entrées](publication_2026-12-17/input_lock.json) indique le chemin Git exact de chaque membre. Le [manifeste original](manifest.json) et son vérificateur s’appliquent à l’arborescence extraite du ZIP, qui contient les deux versions archivées à leurs chemins d’origine. Le [manifeste de publication](publication_2026-12-17/manifest.json) couvre les ajouts Git et le [reçu](publication_2026-12-17/publication_receipt.json) atteste la relecture depuis GitHub.
+
+Le ZIP de reconstruction P04x joint est identique à celui déjà publié. Le ZIP G2 v2 accessible dans cette livraison P04x correspond à l’empreinte historique de P05-C et ses 35 entrées utilisées par P05-C ont été vérifiées. Le ZIP brut de la campagne initiale P04x reste indisponible. [Reçu P04x](https://github.com/ThomasValbret/nimGen_pyGen/blob/a7d5b12b72bb53c68e1a1887867cbc756284ca93/audit/P04x/publication_2026-12-17/publication_receipt.json)
+
+La qualification scientifique historique reste **PARTIAL**. La validation empirique, l’intégration des ports à l’instance, la jouabilité, R2 et D3 restent ouverts. La reprise porte sur la vérification des preuves existantes.

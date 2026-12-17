@@ -1,0 +1,319 @@
+[
+  {
+    "alternatives": [
+      "event/transaction operator",
+      "coupled physical/biological update where justified",
+      "aggregate realization with exact R1 and measured R2"
+    ],
+    "boundary": "bilan intrants/produits/rebuts/chaleur, ressources par dimension",
+    "id": "M02",
+    "name": "Transformation et production",
+    "owner": "gestionnaire du procédé et inventaire par lieu",
+    "preconditions": "recette et intrants compatibles, énergie, travail et équipement disponibles",
+    "projection_schema_ids": [
+      "commun.flux_transforme[procede]",
+      "commun.flux_de_chaleur_rejetee",
+      "commun.flux_de_dechets[type]",
+      "commun.inventaire_physique[bien,lieu]"
+    ],
+    "read_schema_ids": [
+      "commun.graphe_de_dependance",
+      "commun.graphe_de_substitution",
+      "commun.capacite_de_production[procede]",
+      "commun.inventaire_physique[bien,lieu]",
+      "commun.budget_energetique[usage]",
+      "commun.budget_travail[competence]",
+      "individu.competence_effective[competence]"
+    ],
+    "review_projection_ids": [],
+    "review_write_ids": [],
+    "semantics": "Only exact bound schemas. Writes are proposals at appropriate owning instance, not direct mutation. May be optional by instance/scope, not every field required. Historical contract retains authority.",
+    "source": "35a § complément M01–M40",
+    "status": "R_PORT_CONTRACT_CANDIDATE",
+    "test": "Ablater un intrant limitant à compétence égale : la conversion ne peut plus fournir le lot.",
+    "time": "versioned read before commit; concrete duration from source fields; coupled algebraic solver separate",
+    "trigger": "ordre de production admissible ou réaction physique",
+    "write_schema_ids": [
+      "commun.composition_lot[lot,substance]",
+      "commun.budget_energetique[usage]",
+      "commun.budget_travail[competence]",
+      "extension.registre_localisation_garde[objet]"
+    ]
+  },
+  {
+    "alternatives": [
+      "event/transaction operator",
+      "coupled physical/biological update where justified",
+      "aggregate realization with exact R1 and measured R2"
+    ],
+    "boundary": "unité de mesure et distribution d'erreurs; assertion distincte de fait",
+    "id": "M10",
+    "name": "Observation et croyance",
+    "owner": "producteur de mesure; sujet de la croyance",
+    "preconditions": "observation datée, provenance, audience; observation passive externe sans mutation",
+    "projection_schema_ids": [
+      "individu.croyance[proposition]",
+      "individu.preuves_disponibles",
+      "individu.derniere_information[objet]"
+    ],
+    "read_schema_ids": [
+      "commun.modele_mesure[capteur]",
+      "commun.erreur_de_mesure[observable]",
+      "commun.couverture_de_mesure[observable]",
+      "commun.delai_de_publication[observable]",
+      "individu.accessibilite_signal[modalite]"
+    ],
+    "review_projection_ids": [],
+    "review_write_ids": [],
+    "semantics": "Only exact bound schemas. Writes are proposals at appropriate owning instance, not direct mutation. May be optional by instance/scope, not every field required. Historical contract retains authority.",
+    "source": "35a § complément M01–M40",
+    "status": "R_PORT_CONTRACT_CANDIDATE",
+    "test": "Présenter une preuve contradictoire: croyance peut varier, fait engagé et historique restent inchangés.",
+    "time": "versioned read before commit; concrete duration from source fields; coupled algebraic solver separate",
+    "trigger": "mesure reçue ou preuve devenue accessible",
+    "write_schema_ids": [
+      "commun.observations_disponibles[agent]",
+      "commun.croyances[agent,proposition]",
+      "individu.provenance_croyance[proposition]"
+    ]
+  },
+  {
+    "alternatives": [
+      "event/transaction operator",
+      "coupled physical/biological update where justified",
+      "aggregate realization with exact R1 and measured R2"
+    ],
+    "boundary": "information copiable, énergie/temps/bande passante non gratuits; message avant réception",
+    "id": "M11",
+    "name": "Message et transmission",
+    "owner": "émetteur / canal / récepteur pour leurs états distincts",
+    "preconditions": "canal accessible, audience, langage/code et droits, latence",
+    "projection_schema_ids": [
+      "commun.age_des_informations[agent,message]",
+      "individu.debit_messages[canal]",
+      "individu.latence_message[canal]"
+    ],
+    "read_schema_ids": [
+      "commun.graphe_de_contact",
+      "commun.graphe_de_circulation",
+      "commun.reputation[source,public,domaine]",
+      "individu.capacite_emission[canal]",
+      "ville.bande_passante[liaison]"
+    ],
+    "review_projection_ids": [],
+    "review_write_ids": [],
+    "semantics": "Only exact bound schemas. Writes are proposals at appropriate owning instance, not direct mutation. May be optional by instance/scope, not every field required. Historical contract retains authority.",
+    "source": "35a § complément M01–M40",
+    "status": "R_PORT_CONTRACT_CANDIDATE",
+    "test": "Couper le canal : croyance du destinataire ne se met pas à jour avant autre réception.",
+    "time": "versioned read before commit; concrete duration from source fields; coupled algebraic solver separate",
+    "trigger": "émission autorisée, réception, perte ou expiration",
+    "write_schema_ids": [
+      "commun.messages_en_transit",
+      "commun.observations_disponibles[agent]",
+      "commun.provenance_percue[agent,message]"
+    ]
+  },
+  {
+    "alternatives": [
+      "event/transaction operator",
+      "coupled physical/biological update where justified",
+      "aggregate realization with exact R1 and measured R2"
+    ],
+    "boundary": "temps d'apprentissage et pratique; connaissance publiée ≠ savoir-faire",
+    "id": "M12",
+    "name": "Apprentissage et savoir-faire",
+    "owner": "apprenant, tuteur et registre de compétence",
+    "preconditions": "prérequis, pratique ou expérience, outil et attention",
+    "projection_schema_ids": [
+      "commun.distribution_des_competences[collectif]",
+      "individu.vitesse_apprentissage[competence]"
+    ],
+    "read_schema_ids": [
+      "individu.competence_effective[competence]",
+      "individu.repertoire_gestes[competence]",
+      "individu.attention_disponible",
+      "extension.instruction_recue[episode,competence]",
+      "commun.budget_travail[competence]"
+    ],
+    "review_projection_ids": [],
+    "review_write_ids": [],
+    "semantics": "Only exact bound schemas. Writes are proposals at appropriate owning instance, not direct mutation. May be optional by instance/scope, not every field required. Historical contract retains authority.",
+    "source": "35a § complément M01–M40",
+    "status": "R_PORT_CONTRACT_CANDIDATE",
+    "test": "Une place scolaire disponible sans enseignement ni pratique ne donne aucune compétence.",
+    "time": "versioned read before commit; concrete duration from source fields; coupled algebraic solver separate",
+    "trigger": "instruction, pratique ou oubli à intervalle écoulé",
+    "write_schema_ids": [
+      "individu.competence_effective[competence]",
+      "individu.repertoire_gestes[competence]",
+      "extension.activites_executees[personne]"
+    ]
+  },
+  {
+    "alternatives": [
+      "event/transaction operator",
+      "coupled physical/biological update where justified",
+      "aggregate realization with exact R1 and measured R2"
+    ],
+    "boundary": "temps, attention, budget; proposition et exécution séparées",
+    "id": "M13",
+    "name": "Délibération et engagement",
+    "owner": "décideur incarné ou mandataire dans sa portée",
+    "preconditions": "droit, faisabilité, ressources, information accessible et réservation",
+    "projection_schema_ids": [
+      "individu.engagements_calendaires",
+      "individu.cout_changement_intention"
+    ],
+    "read_schema_ids": [
+      "individu.plans_percus_faisables",
+      "individu.actions_physiquement_faisables",
+      "individu.croyance[proposition]",
+      "individu.modele_consequences[action]",
+      "individu.poids_survie",
+      "individu.poids_confort",
+      "individu.poids_attachement",
+      "individu.temps_disponible",
+      "individu.obligations"
+    ],
+    "review_projection_ids": [],
+    "review_write_ids": [],
+    "semantics": "Only exact bound schemas. Writes are proposals at appropriate owning instance, not direct mutation. May be optional by instance/scope, not every field required. Historical contract retains authority.",
+    "source": "35a § complément M01–M40",
+    "status": "R_PORT_CONTRACT_CANDIDATE",
+    "test": "Modifier une croyance sans modifier réalité : intention peut changer; opération interdite reste refusée.",
+    "time": "versioned read before commit; concrete duration from source fields; coupled algebraic solver separate",
+    "trigger": "intention d'acteur, échéance ou événement perçu",
+    "write_schema_ids": [
+      "individu.intention_engagee",
+      "individu.projets_personnels",
+      "extension.calendrier_operations"
+    ]
+  },
+  {
+    "alternatives": [
+      "event/transaction operator",
+      "coupled physical/biological update where justified",
+      "aggregate realization with exact R1 and measured R2"
+    ],
+    "boundary": "octets et énergie/supports; contenu copiable, faits engagés préservés",
+    "id": "M31",
+    "name": "Données et intégrité",
+    "open_ports": [
+      {
+        "alternatives": [
+          "état de compatibilité daté, mis à jour par événement",
+          "vue pure support-format-lecteur, nécessite révision d'autorité"
+        ],
+        "id": "M31.support_readability",
+        "status": "A",
+        "test": "Changer lecteur sans modifier contenu; retrouver observation exacte sans double état.",
+        "type": "state_or_projection"
+      }
+    ],
+    "owner": "propriétaire du contenu et support; autorité d'accès",
+    "preconditions": "permission, intégrité, format et support disponibles",
+    "projection_schema_ids": [
+      "commun.obsolescence_des_supports[format]",
+      "ville.serveurs_operationnels"
+    ],
+    "read_schema_ids": [
+      "commun.compatibilites_logicielles",
+      "commun.versions_logicielles_installees",
+      "commun.sauvegardes_verifiables",
+      "commun.droits_reconnus",
+      "ville.capacite_de_stockage_numerique[site]",
+      "espece.lisibilite_des_supports"
+    ],
+    "review_projection_ids": [],
+    "review_write_ids": [],
+    "semantics": "Only exact bound schemas. Writes are proposals at appropriate owning instance, not direct mutation. May be optional by instance/scope, not every field required. Historical contract retains authority.",
+    "source": "35a § complément M01–M40",
+    "status": "R_PORT_CONTRACT_CANDIDATE",
+    "test": "Corrompre copie sans archive accessible : lecture échoue; restauration ne modifie pas faits historiques.",
+    "time": "versioned read before commit; concrete duration from source fields; coupled algebraic solver separate",
+    "trigger": "accès, copie, corruption ou restauration",
+    "write_schema_ids": [
+      "commun.sauvegardes_verifiables",
+      "commun.versions_logicielles_installees",
+      "espece.repliques_archives",
+      "commun.droits_reconnus"
+    ]
+  },
+  {
+    "alternatives": [
+      "event/transaction operator",
+      "coupled physical/biological update where justified",
+      "aggregate realization with exact R1 and measured R2"
+    ],
+    "boundary": "temps et énergie; affect non conservé et non lu comme vérité publique",
+    "id": "M33",
+    "name": "Repos, affect et attention",
+    "owner": "personne porteuse; pas d'accès auteur aux états privés",
+    "preconditions": "activité/état physiologique, contexte et durée; modèle d'affect à calibrer",
+    "projection_schema_ids": [
+      "individu.attention_disponible",
+      "individu.part_temps_repos"
+    ],
+    "read_schema_ids": [
+      "individu.sommeil_manquant",
+      "individu.charge_stress",
+      "individu.memoire_episodique",
+      "individu.attachement[objet]",
+      "individu.douleur",
+      "extension.activites_executees[personne]"
+    ],
+    "review_projection_ids": [],
+    "review_write_ids": [],
+    "semantics": "Only exact bound schemas. Writes are proposals at appropriate owning instance, not direct mutation. May be optional by instance/scope, not every field required. Historical contract retains authority.",
+    "source": "35a § complément M01–M40",
+    "status": "R_PORT_CONTRACT_CANDIDATE",
+    "test": "À durée de sommeil égale, charge/stress différent : récupération peut différer; pas de changement par caméra.",
+    "time": "versioned read before commit; concrete duration from source fields; coupled algebraic solver separate",
+    "trigger": "activité, exposition, événement perçu ou récupération",
+    "write_schema_ids": [
+      "individu.sommeil_manquant",
+      "individu.charge_stress",
+      "individu.fatigue",
+      "individu.peur",
+      "individu.joie",
+      "individu.ennui"
+    ]
+  },
+  {
+    "alternatives": [
+      "event/transaction operator",
+      "coupled physical/biological update where justified",
+      "aggregate realization with exact R1 and measured R2"
+    ],
+    "boundary": "mémoire et temps; bornes d'échelle, non-conservation des préférences",
+    "id": "M38",
+    "name": "Adaptation des dispositions",
+    "owner": "personne porteuse de disposition; historique et contexte",
+    "preconditions": "expérience effective et contexte, distinction disposition tirée/état appris",
+    "projection_schema_ids": [
+      "commun.distribution_des_dispositions[collectif]"
+    ],
+    "read_schema_ids": [
+      "individu.memoire_episodique",
+      "individu.reactivite_stress",
+      "individu.force_habitude[contexte,action]",
+      "individu.preference_activite[acte]",
+      "individu.charge_stress"
+    ],
+    "review_projection_ids": [],
+    "review_write_ids": [],
+    "semantics": "Only exact bound schemas. Writes are proposals at appropriate owning instance, not direct mutation. May be optional by instance/scope, not every field required. Historical contract retains authority.",
+    "source": "35a § complément M01–M40",
+    "status": "R_PORT_CONTRACT_CANDIDATE",
+    "test": "Varier répétition et contexte à tirage initial identique : habitude effective peut diverger.",
+    "time": "versioned read before commit; concrete duration from source fields; coupled algebraic solver separate",
+    "trigger": "expérience perçue répétée ou intervalle d'adaptation",
+    "write_schema_ids": [
+      "individu.force_habitude[contexte,action]",
+      "individu.reactivite_stress",
+      "individu.preference_activite[acte]",
+      "individu.sensibilite_iniquite"
+    ]
+  }
+]

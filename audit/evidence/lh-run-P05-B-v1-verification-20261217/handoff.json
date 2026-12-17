@@ -1,0 +1,34 @@
+{
+  "job": "P05-B",
+  "version": "v1",
+  "instructions_version": "0.0.6",
+  "scientific_status": "PARTIAL",
+  "route": "KEEP",
+  "historical_destination": {
+    "commit": "dce7aadc10dc89043c592c9ca29936463a0a53eb",
+    "path": "audit/P05/P05-B/v1/",
+    "archive": "audit/P05/P05-B/transport-v1/",
+    "publication_receipt_commit": "7eca9bb3508d4dae7f8d9f1c29e47ff810cb23ab",
+    "publication_receipt_path": "audit/orchestrator-receipts/p05-b-v1.json"
+  },
+  "supplement_destination": "audit/evidence/lh-run-P05-B-v1-verification-20261217/",
+  "exact_recovered_payload": "work/; 97 files including original manifest; bytewise unchanged",
+  "new_checks": "recovery/recovery_verification.json; source_byte_comparisons.json; g2_archive_git_comparison.json; run.log",
+  "gates": [
+    "gate_receipt.json = technical execution only",
+    "scientific_gate_receipt.json = bounded scientific status",
+    "work/gate_receipt.json = unaltered historical scientific receipt"
+  ],
+  "decisions": "decision_keep.jsonl; historical 4 D, 3 R, 5 A preserved",
+  "next_consumers": [
+    "P05-J may consume 32 output records and 97 schema port occurrences within their stated status",
+    "P06/P07/P08/P09 must retain open runtime bindings and reject synthetic coefficients as production defaults"
+  ],
+  "remaining_work": [
+    "72 adapter inputs and instance authorities",
+    "empirical trial data/protocol/licence and per-output identifiability",
+    "R2/D3 and full runtime composition",
+    "human playability"
+  ],
+  "no_new_pass": "No new analysis, fit, world simulation or P05-J campaign launched. No UID or port created."
+}

@@ -1,0 +1,1 @@
+Le snapshot G2 fourni est inclus à l'identique pour le rejeu autonome. Les preuves P04/P04x ne sont pas recopiées : elles sont déjà des pièces du projet et leurs empreintes sont dans `source_manifest.json`. Les références G1R/P04 Git sont en lecture seule et épinglées. Aucun autre corpus ni donnée humaine n'est incorporé.

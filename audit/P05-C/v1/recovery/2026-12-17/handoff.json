@@ -1,0 +1,42 @@
+{
+  "instructions_version": "0.0.6",
+  "job": "P05-C",
+  "version": "v1",
+  "status": "PARTIAL_RECOVERY",
+  "git_branch": "audit/p05-c-v1-recovery-2026-12-17",
+  "historical_path": "audit/P05-C/v1/",
+  "recovery_path": "audit/P05-C/v1/recovery/2026-12-17",
+  "historical_commit": "850143a1a38ce4acaa528bff7e1c0add000d6ff0",
+  "historical_handoff": "audit/P05-C/v1/handoff.json",
+  "gate_receipt": "gate_receipt.json",
+  "publication_receipt": "receipts/publication_receipt.json",
+  "gaps": {
+    "exact_pass1": [
+      "analysis_pass1.md",
+      "copie nommée du même original"
+    ],
+    "scope_and_models": [
+      "input_manifest.json",
+      "scope.json",
+      "scope_items.csv",
+      "scope_edges.csv",
+      "function_registry.jsonl",
+      "model_receipts.jsonl",
+      "empirical_gaps.csv"
+    ],
+    "raw_results_and_controls": [
+      "results/raw_synthetic_inputs.csv",
+      "results/predictions.csv",
+      "results/metrics.csv",
+      "results/checks.json",
+      "results/counterexamples.json",
+      "results/composition_trace.json",
+      "results/worldfit_fitter_receipt.json"
+    ],
+    "archive_manifest": [
+      "manifest.json historique (inventaire complet à confirmer à réception)"
+    ],
+    "p04x": "ZIP de reconstruction indisponible dans cette session. Cinq pièces documentaires vérifiées via P04 v2. Les preuves brutes P04/P04x ne sont requises que dans les sous-périmètres qui en dépendent."
+  },
+  "archive_resume": "À réception du ZIP P05-C, vérifier le SHA-256 externe, tous les CRC, le manifeste interne puis le SHA-256 du rapport. Publier les originaux manquants et signaler les conflits de versions sans écraser un fichier historique."
+}

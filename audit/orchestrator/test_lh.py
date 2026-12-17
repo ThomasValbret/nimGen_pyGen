@@ -1,3 +1,4 @@
+import json
 import shutil
 import tempfile
 import unittest
@@ -30,7 +31,12 @@ class Cases(unittest.TestCase):
     def test_plan(self):
         self.assertEqual(core.plan("P04"), [])
         self.assertEqual(core.plan("P05-A"), [])
-        self.assertEqual(len(core.plan("P05-B")), 3)
+        self.assertEqual(len(core.plan("P05-F")), 3)
+        step, = core.plan("P05-B")
+        self.assertEqual(step["action"], "recovery")
+        self.assertEqual(step["sources"]["B"]["sha"], core.B)
+        self.assertIn("PARTIAL_TEXT_INDEX_ONLY", core.plan("P05-J")[0]["sources"]["B"]["status"])
+        self.assertIsNone(core.CAT["sources"]["B"]["sha"])
         self.assertEqual(len(core.plan("P05-B", "report")), 1)
         self.assertEqual(core.plan("P05-B", "pending"), [])
         for job in core.JOBS:
@@ -136,6 +142,39 @@ class Cases(unittest.TestCase):
         next(self.out.glob("*.txt")).write_text("altéré")
         with self.assertRaises(ValueError):
             transfer.verify_inputs(self.out)
+
+    def test_provenance(self):
+        manifest = self.packet()
+        data = read(manifest)
+        data["attachments"][0]["source_commit_or_version"] = "autre"
+        manifest.write_text(json.dumps(data))
+        with self.assertRaisesRegex(ValueError, "verrou"):
+            transfer.verify_inputs(self.out)
+
+    def test_no_local_substitution(self):
+        item = {"source": "G2", "file": str(self.file), "path": self.file.name,
+                "producer": "fixture", "sha256": digest(self.file.read_bytes())}
+        with self.assertRaises(ValueError):
+            transfer.source_bytes(item, "P05-A")
+
+    def test_unpublished(self):
+        with self.assertRaisesRegex(ValueError, "sans livraison"):
+            transfer.source_bytes({"source": "F", "path": "manifest.json"}, "P05-J")
+
+    def test_missing_git_directory(self):
+        repo, sha = self.fixture()
+        with patch.object(core, "ROOT", repo), patch.object(
+            core, "git", lambda *args: git(*args, cwd=repo)
+        ):
+            with self.assertRaisesRegex(ValueError, "Source absente"):
+                core.checkout(sha, "absent/", self.out)
+
+    def test_report_not_executable(self):
+        save(self.root / "recipe.json", {"job": "P05-A", "script": self.file.name})
+        spec = self.root / "recipe.json"
+        with self.assertRaisesRegex(ValueError, "Recette invalide"):
+            delivery.run(spec, digest(spec.read_bytes()), self.out)
+        self.assertFalse(self.out.exists())
 
     def test_block(self):
         for name in ("../escape", "/root", "a/../../b", ".git/config"):

@@ -34,6 +34,7 @@ def slug(value):
 
 def import_report(path, origin, out):
     data = path.read_bytes()
+    require(readable(path.name, data) == ".md", "Export Markdown requis")
     lines = [
         line.strip().lstrip("# ").strip()
         for line in data.decode("utf-8-sig").splitlines()
@@ -117,11 +118,12 @@ def source_bytes(item, job):
     name = safe(item["path"])
     key = item["source"]
     if "file" in item:
+        require(key.strip() and key not in SOURCES and key != "v2", "Origine locale distincte requise")
         path = Path(item["file"])
         data = path.read_bytes()
         require(digest(data) == item["sha256"], "Empreinte locale")
-        if zipfile.is_zipfile(path):
-            with zipfile.ZipFile(path) as archive:
+        if zipfile.is_zipfile(io.BytesIO(data)):
+            with zipfile.ZipFile(io.BytesIO(data)) as archive:
                 require(len([i for i in archive.namelist() if i == name]) == 1, name)
                 require(archive.getinfo(name).file_size <= 100_000_000, name)
                 data = archive.read(name)  # CRC, aucune extraction sur disque
@@ -131,6 +133,7 @@ def source_bytes(item, job):
     require(key in JOBS[job]["inputs"], key)
     source = SOURCES[key]
     sha = pin(key)
+    require(sha, "Source sans livraison épinglée")
     fetch(sha)
     full = source["path"] + name
     return git("cat-file", "blob", sha + ":" + full), sha, source["producer"], full
@@ -158,6 +161,7 @@ def prepare(spec, out):
     job, version, scope = spec["job"], spec["version"], spec["scope"].strip()
     require(
         re.fullmatch("v[1-9][0-9]*", version)
+        and job in JOBS
         and scope
         and "\n" not in scope
         and " — " not in scope
@@ -307,17 +311,28 @@ def verify_inputs(out, opened=None):
         "Lot incompatible",
     )
     inputs = read(lock)["inputs"]
-    require(inputs, "Aucune entrée")
+    labels = {s["label"] for s in inputs}
+    require(inputs and len(labels) == len(inputs), "Entrées absentes ou dupliquées")
+    annexes = {n for n in names if n.startswith(prefix + "annexe")}
     for source in inputs:
-        payload = b"".join(
-            (out / r["attachment_name"]).read_bytes()
-            for r in rows
-            if r["attachment_name"].startswith(prefix + source["label"] + "_")
-        )
+        chunks = [r for r in rows if r["attachment_name"].startswith(
+            prefix + source["label"] + "_" + m["version"] + "_part"
+        )]
+        require(chunks, "Annexe sans contenu")
+        for r in chunks:
+            name = r["attachment_name"]
+            require(name in annexes and r["source"] == source["source"]
+                    and r["producer"] == source["producer"]
+                    and r["source_path"] == source["path"]
+                    and r["source_commit_or_version"] == source["revision"],
+                    "Annexe incompatible avec le verrou")
+            annexes.remove(name)
+        payload = b"".join((out / r["attachment_name"]).read_bytes() for r in chunks)
         require(
             len(payload) == source["bytes"] and digest(payload) == source["sha256"],
             source["path"],
         )
+    require(not annexes, "Annexe hors verrou")
     if opened is not None:
         require(
             opened["session"].strip()

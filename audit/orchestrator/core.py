@@ -50,8 +50,23 @@ def git(*args, cwd=ROOT, data=None):
 
 
 CAT = read(V2 / "launch_catalog.json")
-SOURCES = CAT["sources"]
-JOBS = CAT["jobs"]
+# Superposition locale, sans mutation du catalogue historique.
+B = "6bb99dd662c003e080084f1197375a1c941e0c56"
+B_FILES = ["README.md", "gate_receipt.json", "handoff.json",
+           "notion_update.md", "publication_receipt.json"]
+SOURCES = dict(CAT["sources"])
+SOURCES["B"] = dict(
+    SOURCES["B"], sha=B, path="audit/P05/P05-B/v1/", files=B_FILES,
+    archive="Paquet local P05-B v1 remis à Quentin. Transférer les originaux requis "
+            "et contrôler les empreintes de publication_receipt.json.",
+    state="PARTIAL_TEXT_INDEX_ONLY, rapport et preuves brutes absents de Git",
+)
+JOBS = dict(CAT["jobs"])
+JOBS["P05-B"] = dict(
+    JOBS["P05-B"], recommended_route="recover",
+    inputs=[*JOBS["P05-B"]["inputs"], "B"],
+    note="Index v1 uniquement. Récupérer les originaux utiles sans rejouer la campagne.",
+)
 
 
 def pin(key):
@@ -90,8 +105,10 @@ def tree(sha, prefix=""):
 
 
 def checkout(sha, prefix, dest):
+    entries = list(tree(sha, prefix))
+    require(entries, f"Source absente {sha}/{prefix}")
     dest.mkdir(parents=True)
-    for name, oid in tree(sha, prefix):
+    for name, oid in entries:
         path = dest / Path(name).relative_to(prefix)
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(git("cat-file", "blob", oid))
@@ -128,6 +145,28 @@ def verify(root, rows):
     return len(rows)
 
 
+def check_b():
+    source = SOURCES["B"]
+    prefix = source["path"]
+    base = pin("G2")
+    fetch(B)
+    fetch(base)
+    # Fonctionne également dans un clone superficiel.
+    diff = git("diff", "--name-status", base, B).decode().splitlines()
+    require(sorted(diff) == sorted("A\t" + prefix + n for n in B_FILES),
+            "Diff P05-B inattendu")
+    files = {n: git("cat-file", "blob", B + ":" + prefix + n) for n in B_FILES}
+    receipt = json.loads(files["publication_receipt.json"])
+    gate = json.loads(files["gate_receipt.json"])
+    require(receipt["base"] == base and sorted(receipt["remote_files"]) == sorted(files)
+            and receipt["lot"] == gate["lot"] == "P05-B"
+            and receipt["version"] == gate["version"] == "v1"
+            and receipt["status"] == "PARTIAL_TEXT_INDEX_ONLY"
+            and gate["status"] == "PARTIAL", "Reçus P05-B incompatibles")
+    return {"index_sha256": {k: digest(v) for k, v in files.items()},
+            "unverified_local_hashes": receipt["local_hashes"]}
+
+
 def discover():
     check_catalog()
     heads = {
@@ -147,6 +186,7 @@ def discover():
             git("ls-tree", "-d", "--name-only", sha, "audit/").decode().splitlines()
         )
     fetch(P04)
+    fetch(SOURCES["P04v2"]["sha"])
     diff = (
         git("diff", "--name-status", SOURCES["P04v2"]["sha"], P04).decode().splitlines()
     )
@@ -192,6 +232,7 @@ def discover():
         "heads": heads,
         "review_before_adoption": changes,
         "P04v2_additions": diff,
+        "P05-B": check_b(),
     }
 
 
@@ -269,10 +310,15 @@ def recover(out):
     check_catalog()
     out.mkdir(parents=True)
     result = {}
-    for key in ("P04v2", "A"):
+    for key in ("P04v2", "A", "B"):
         root = out / key
         checkout(pin(key), SOURCES[key]["path"], root)
-        if key == "A":
+        if key == "B":
+            index = check_b()
+            rows = inventory(root)
+            require({r["path"]: r["sha256"] for r in rows} == index["index_sha256"],
+                    "Index incomplet")
+        elif key == "A":
             commands = [
                 ["src/restore_recovered_evidence.py"],
                 ["src/verify_manifest.py", "--input", "manifest_local_execution.json"],
@@ -301,6 +347,7 @@ def recover(out):
         result[key] = {
             "sha": pin(key),
             "verified": len(rows),
+            "scope": "INDEX_ONLY" if key == "B" else "MANIFEST",
             "gate": digest((root / "gate_receipt.json").read_bytes()),
             "files": rows,
         }

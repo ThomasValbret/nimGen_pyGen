@@ -2,6 +2,12 @@
 
 Depuis `audit/orchestrator` sur la branche dédiée, utiliser Python 3.11+ et Git HTTPS avec les droits du dépôt. Le catalogue et le programme voisins restent ceux de 5da4f35. Aucune CI, recherche native, fusion ni transition de passe automatique. Toutes les destinations de travail doivent être neuves, hors livraisons. Ne pas fournir de secret dans les arguments, recettes, sources ou journaux.
 
+## Révision de contrôle
+
+La branche `audit/lh-orchestrateur-v2-controle` prolonge ba70ba3. Les preuves de cette installation figurent dans `controle/`. Le dossier `smoke/` et le premier reçu restent historiques. Depuis un clone neuf avec le PATH indiqué ci-dessous, lancer `./recheck.sh` pour comparer la restauration, les verrous, le transfert et le plan aux résultats déposés. Utiliser ensuite `python -B lh.py verify-publication ../orchestrator-receipts/controle/publication_receipt.json` pour relire le commit de livraison sur GitHub.
+
+P05-B v1 au commit 6bb99dd complète le catalogue en mémoire. Le plan propose une seule récupération conditionnelle. `discover` compare le diff à G2 et les reçus. `recover` récupère aussi les cinq documents publiés dans B. Le champ INDEX_ONLY exclut explicitement les cinq originaux dont seules les empreintes sont connues. Consulter `controle/heads.json` pour ces empreintes. L'ancien rapport sans titre v2 ne doit pas être renommé par déduction. Une source locale doit avoir un identifiant distinct des clés Git du catalogue.
+
 ## Installation et contrôles
 
 La CLI utilise la bibliothèque standard. Pour disposer aussi des dépendances Python de worldfit et de Nim sur Linux x86_64 avec GCC, curl, xz et venv, exécuter `./install.sh /workspace/scratch/lh-runtime` dans une nouvelle instance puis appliquer la ligne PATH affichée. Les versions et l'empreinte Nim figurent dans dependencies.lock. L'installation est locale à la machine.
@@ -11,11 +17,11 @@ python -B -m unittest -v
 python -B lh.py discover
 python -B lh.py plan
 python -B lh.py recover /workspace/scratch/reprise01
-python -B lh.py prepare example.json /workspace/scratch/technical
-python -B lh.py verify-inputs /workspace/scratch/technical
+python -B lh.py prepare example.json /workspace/scratch/technical02
+python -B lh.py verify-inputs /workspace/scratch/technical02
 ```
 
-Utiliser un autre identifiant si le répertoire existe. Les tests emploient des dépôts temporaires avec l'identité Git configurée et ignorent le test Nim si absent. Le dernier exemple reproduit uniquement le contrôle documentaire de smoke/prepare.json avec le même nom de dossier.
+Utiliser un autre identifiant si le répertoire existe. Les tests emploient des dépôts temporaires avec l'identité Git configurée et ignorent le test Nim si absent. Le dernier exemple reproduit uniquement le contrôle documentaire de controle/prepare.json avec le même nom de dossier.
 
 **Avant toute passe**, comparer les branches distantes avec `discover`. Les sources répertoriées sont téléchargées si nécessaire, les chemins et reçus inventoriés. Examiner les nouvelles têtes signalées, leur diff, les preuves et la provenance avant de modifier les épingles. Une branche inconnue ne remplace jamais une entrée d'elle-même. P04 v2 a déjà été examiné et surchargé dans core.pin. `recover` restaure P05-A via le script XZ historique et rejoue uniquement son vérificateur de manifeste. Il contrôle aussi le dossier local restauré de P04 v2. Les preuves restent dans le répertoire indiqué.
 

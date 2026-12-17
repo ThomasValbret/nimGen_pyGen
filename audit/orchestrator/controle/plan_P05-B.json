@@ -1,0 +1,52 @@
+{
+  "P05-B": [
+    {
+      "prompt": 1,
+      "action": "recovery",
+      "producer": "Codex",
+      "output": "preuves + contrôle",
+      "status": "conditionnel",
+      "human": "Transférer seulement si inaccessible et nécessaire",
+      "sources": {
+        "BASE": {
+          "producer": "Prototype worldfit",
+          "sha": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29",
+          "status": "disponible Git"
+        },
+        "G2": {
+          "producer": "P02 v2",
+          "sha": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+          "status": "PARTIAL structurel, pas de sélection finale"
+        },
+        "G1R": {
+          "producer": "P03-R",
+          "sha": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+          "status": "ratifié dans son périmètre, pas certification générale"
+        },
+        "P04v1": {
+          "producer": "P04 transfert/routage",
+          "sha": "2e7a104349191e543ad5aaa5e89c81e4b0774319",
+          "status": "PARTIAL"
+        },
+        "P04v2": {
+          "producer": "P04 v2",
+          "sha": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+          "status": "restauration vérifiée, PARTIAL"
+        },
+        "P04x": {
+          "producer": "P04x / reconstruction G1R",
+          "sha": "d3c89f733f34b146bc9c8cc07e311892833206f0",
+          "status": "reçu documentaire seulement"
+        },
+        "B": {
+          "producer": "P05-B",
+          "sha": "6bb99dd662c003e080084f1197375a1c941e0c56",
+          "status": "PARTIAL_TEXT_INDEX_ONLY, rapport et preuves brutes absents de Git"
+        }
+      },
+      "scope": "Index v1 uniquement. Récupérer les originaux utiles sans rejouer la campagne.",
+      "prerequisite": "vérifier les livraisons et conversations",
+      "location": "Paquet local P05-B v1 remis à Quentin. Transférer les originaux requis et contrôler les empreintes de publication_receipt.json."
+    }
+  ]
+}

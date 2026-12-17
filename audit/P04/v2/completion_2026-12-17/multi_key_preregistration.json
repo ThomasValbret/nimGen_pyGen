@@ -1,0 +1,7 @@
+{
+  "scope": "G1R whole-representation fixture only; source P04 v2 unchanged; no R2 policy or law change",
+  "parents": {"G1R":"6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa","P04":"9fb1c032d4410293086d6b88a503efb9ea2cad97"},
+  "hypothesis": "Historical single-key transfer can fail on a two-key snapshot with same owner. Reference whole-representation handoff must be atomic, explicitly versioned per key and stamped at commit; mixed-owner snapshots fail closed pending instance binding.",
+  "criteria": ["negative witness: historical transfer produces pending owner inconsistent with key binding", "all keys transferred or none", "exact preservation of facts, hazards, residuals, anchors, commitments and event payload/versions", "permutation of binding order leaves semantic state equal", "missing/stale keys, wrong stamp/phase, mixed owners, inconsistent pending ownership rejected with input unchanged"],
+  "no_new_D": true
+}

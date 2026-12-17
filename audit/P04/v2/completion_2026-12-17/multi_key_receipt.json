@@ -1,0 +1,497 @@
+{
+  "scope": "synthetic two-key whole-representation transfer only; no production or R2 proof",
+  "checks": [
+    {
+      "name": "legacy accepts invalid two-key owner mismatch",
+      "pass_": true,
+      "detail": {
+        "bindings": {
+          "fixture-other-ledger": {
+            "authority_key": "fixture-other-ledger",
+            "owner_uid": "fixture-cohort",
+            "valid_from_tick": "0",
+            "valid_until_tick": "9223372036854775807",
+            "version": "2",
+            "source_uid": "fixture-source"
+          },
+          "fixture-ledger": {
+            "authority_key": "fixture-ledger",
+            "owner_uid": "fixture-micro",
+            "valid_from_tick": "10",
+            "valid_until_tick": "9223372036854775807",
+            "version": "2",
+            "source_uid": "fixture-source"
+          }
+        },
+        "events": [
+          {
+            "event_uid": "fixture-due",
+            "mechanism_uid": "fixture-risk",
+            "mechanism_revision": "1",
+            "occurrence_uid": "fixture-due-occ",
+            "due_tick": "40",
+            "created_at": {
+              "tick": "0",
+              "microstep": "0",
+              "phase": "commit"
+            },
+            "parents": [
+              "fixture-fact"
+            ],
+            "owner_uid": "fixture-micro",
+            "authority_key": "fixture-ledger",
+            "read_versions": [
+              {
+                "key": "fixture-ledger",
+                "version": "1"
+              }
+            ],
+            "conflict_policy_uid": "fixture-one",
+            "kind": "settlement",
+            "payload": {
+              "amount": "12"
+            },
+            "state": "planned"
+          },
+          {
+            "event_uid": "fixture-other-due",
+            "mechanism_uid": "fixture-risk",
+            "mechanism_revision": "1",
+            "occurrence_uid": "fixture-other-occ",
+            "due_tick": "40",
+            "created_at": {
+              "tick": "0",
+              "microstep": "0",
+              "phase": "commit"
+            },
+            "parents": [
+              "fixture-fact"
+            ],
+            "owner_uid": "fixture-micro",
+            "authority_key": "fixture-other-ledger",
+            "read_versions": [
+              {
+                "key": "fixture-other-ledger",
+                "version": "2"
+              }
+            ],
+            "conflict_policy_uid": "fixture-one",
+            "kind": "settlement",
+            "payload": {
+              "amount": "12"
+            },
+            "state": "planned"
+          }
+        ]
+      }
+    },
+    {
+      "name": "input unchanged",
+      "pass_": true,
+      "detail": null
+    },
+    {
+      "name": "two active owners transferred",
+      "pass_": true,
+      "detail": null
+    },
+    {
+      "name": "exact commitments and quantities",
+      "pass_": true,
+      "detail": null
+    },
+    {
+      "name": "events only change owner",
+      "pass_": true,
+      "detail": null
+    },
+    {
+      "name": "original bounds retained",
+      "pass_": true,
+      "detail": null
+    },
+    {
+      "name": "versions per key",
+      "pass_": true,
+      "detail": null
+    },
+    {
+      "name": "permutation normalized state equality",
+      "pass_": true,
+      "detail": null
+    },
+    {
+      "name": "missing key",
+      "pass_": true,
+      "detail": null
+    },
+    {
+      "name": "stale second key",
+      "pass_": true,
+      "detail": null
+    },
+    {
+      "name": "wrong microstep",
+      "pass_": true,
+      "detail": null
+    },
+    {
+      "name": "wrong phase",
+      "pass_": true,
+      "detail": null
+    },
+    {
+      "name": "proposal is not commit barrier",
+      "pass_": true,
+      "detail": null
+    },
+    {
+      "name": "mixed ownership blocked",
+      "pass_": true,
+      "detail": null
+    },
+    {
+      "name": "pending owner mismatch",
+      "pass_": true,
+      "detail": null
+    }
+  ],
+  "passed": 15,
+  "total": 15,
+  "before": {
+    "world_uid": "fixture-world",
+    "protocol_uid": "P03R.v1",
+    "now": {
+      "tick": "10",
+      "microstep": "2",
+      "phase": "commit"
+    },
+    "calendar_profile_uid": "fixture-physical-only",
+    "representation_uid": "fixture-cohort",
+    "resolution_policy_uid": "fixture-fixed",
+    "anchored_uids": [
+      "fixture-u"
+    ],
+    "authority_keys": [
+      "fixture-ledger",
+      "fixture-other-ledger"
+    ],
+    "state_ports": [
+      {
+        "schema_uid": "fixture-stock",
+        "instance_uid": "fixture-u",
+        "authority_key": "fixture-ledger",
+        "unit_uid": "units",
+        "version": "1",
+        "value": "12",
+        "status": "fact"
+      },
+      {
+        "schema_uid": "fixture-other-stock",
+        "instance_uid": "fixture-u",
+        "authority_key": "fixture-other-ledger",
+        "unit_uid": "units",
+        "version": "1",
+        "value": "7",
+        "status": "fact"
+      }
+    ],
+    "commit_ids": [
+      "fixture-fact"
+    ],
+    "pending_events": [
+      {
+        "event_uid": "fixture-due",
+        "mechanism_uid": "fixture-risk",
+        "mechanism_revision": "1",
+        "occurrence_uid": "fixture-due-occ",
+        "due_tick": "40",
+        "created_at": {
+          "tick": "0",
+          "microstep": "0",
+          "phase": "commit"
+        },
+        "parents": [
+          "fixture-fact"
+        ],
+        "owner_uid": "fixture-cohort",
+        "authority_key": "fixture-ledger",
+        "read_versions": [
+          {
+            "key": "fixture-ledger",
+            "version": "1"
+          }
+        ],
+        "conflict_policy_uid": "fixture-one",
+        "kind": "settlement",
+        "payload": {
+          "amount": "12"
+        },
+        "state": "planned"
+      },
+      {
+        "event_uid": "fixture-other-due",
+        "mechanism_uid": "fixture-risk",
+        "mechanism_revision": "1",
+        "occurrence_uid": "fixture-other-occ",
+        "due_tick": "40",
+        "created_at": {
+          "tick": "0",
+          "microstep": "0",
+          "phase": "commit"
+        },
+        "parents": [
+          "fixture-fact"
+        ],
+        "owner_uid": "fixture-cohort",
+        "authority_key": "fixture-other-ledger",
+        "read_versions": [
+          {
+            "key": "fixture-other-ledger",
+            "version": "2"
+          }
+        ],
+        "conflict_policy_uid": "fixture-one",
+        "kind": "settlement",
+        "payload": {
+          "amount": "12"
+        },
+        "state": "planned"
+      }
+    ],
+    "hazards": [
+      {
+        "process_uid": "fixture-risk",
+        "occurrence_uid": "fixture-occ",
+        "threshold": "20",
+        "integrated_hazard": "10",
+        "residual": "10",
+        "numeric_profile_uid": "fixture-rational",
+        "last_tick": "10",
+        "rate_law_revision": "1",
+        "paused": false,
+        "rng_address": {
+          "protocol_uid": "P03.v2.0-candidate",
+          "world_uid": "fixture-world",
+          "mechanism_uid": "fixture-risk",
+          "mechanism_revision": "1",
+          "subjects": [
+            {
+              "role_uid": "subject",
+              "entity_uid": "fixture-u"
+            }
+          ],
+          "occurrence_uid": "fixture-occ",
+          "usage_uid": "hazard",
+          "draw_index": "0",
+          "distribution_uid": "fixture-fixed-threshold",
+          "distribution_revision": "1",
+          "rejection_attempt": "0"
+        },
+        "active_age_ticks": "10"
+      }
+    ],
+    "residuals": [
+      {
+        "key": "fixture-residual",
+        "unit_uid": "units",
+        "amount": "88"
+      }
+    ],
+    "ledger_head": "fixture-fact",
+    "authority_bindings": [
+      {
+        "authority_key": "fixture-ledger",
+        "owner_uid": "fixture-cohort",
+        "valid_from_tick": "0",
+        "valid_until_tick": "9223372036854775807",
+        "version": "1",
+        "source_uid": "fixture-source"
+      },
+      {
+        "authority_key": "fixture-other-ledger",
+        "owner_uid": "fixture-cohort",
+        "valid_from_tick": "0",
+        "valid_until_tick": "9223372036854775807",
+        "version": "2",
+        "source_uid": "fixture-source"
+      }
+    ]
+  },
+  "after": {
+    "world_uid": "fixture-world",
+    "protocol_uid": "P03R.v1",
+    "now": {
+      "tick": "10",
+      "microstep": "2",
+      "phase": "commit"
+    },
+    "calendar_profile_uid": "fixture-physical-only",
+    "representation_uid": "fixture-micro",
+    "resolution_policy_uid": "fixture-fixed",
+    "anchored_uids": [
+      "fixture-u"
+    ],
+    "authority_keys": [
+      "fixture-ledger",
+      "fixture-other-ledger"
+    ],
+    "state_ports": [
+      {
+        "schema_uid": "fixture-stock",
+        "instance_uid": "fixture-u",
+        "authority_key": "fixture-ledger",
+        "unit_uid": "units",
+        "version": "1",
+        "value": "12",
+        "status": "fact"
+      },
+      {
+        "schema_uid": "fixture-other-stock",
+        "instance_uid": "fixture-u",
+        "authority_key": "fixture-other-ledger",
+        "unit_uid": "units",
+        "version": "1",
+        "value": "7",
+        "status": "fact"
+      }
+    ],
+    "commit_ids": [
+      "fixture-fact"
+    ],
+    "pending_events": [
+      {
+        "event_uid": "fixture-due",
+        "mechanism_uid": "fixture-risk",
+        "mechanism_revision": "1",
+        "occurrence_uid": "fixture-due-occ",
+        "due_tick": "40",
+        "created_at": {
+          "tick": "0",
+          "microstep": "0",
+          "phase": "commit"
+        },
+        "parents": [
+          "fixture-fact"
+        ],
+        "owner_uid": "fixture-micro",
+        "authority_key": "fixture-ledger",
+        "read_versions": [
+          {
+            "key": "fixture-ledger",
+            "version": "1"
+          }
+        ],
+        "conflict_policy_uid": "fixture-one",
+        "kind": "settlement",
+        "payload": {
+          "amount": "12"
+        },
+        "state": "planned"
+      },
+      {
+        "event_uid": "fixture-other-due",
+        "mechanism_uid": "fixture-risk",
+        "mechanism_revision": "1",
+        "occurrence_uid": "fixture-other-occ",
+        "due_tick": "40",
+        "created_at": {
+          "tick": "0",
+          "microstep": "0",
+          "phase": "commit"
+        },
+        "parents": [
+          "fixture-fact"
+        ],
+        "owner_uid": "fixture-micro",
+        "authority_key": "fixture-other-ledger",
+        "read_versions": [
+          {
+            "key": "fixture-other-ledger",
+            "version": "2"
+          }
+        ],
+        "conflict_policy_uid": "fixture-one",
+        "kind": "settlement",
+        "payload": {
+          "amount": "12"
+        },
+        "state": "planned"
+      }
+    ],
+    "hazards": [
+      {
+        "process_uid": "fixture-risk",
+        "occurrence_uid": "fixture-occ",
+        "threshold": "20",
+        "integrated_hazard": "10",
+        "residual": "10",
+        "numeric_profile_uid": "fixture-rational",
+        "last_tick": "10",
+        "rate_law_revision": "1",
+        "paused": false,
+        "rng_address": {
+          "protocol_uid": "P03.v2.0-candidate",
+          "world_uid": "fixture-world",
+          "mechanism_uid": "fixture-risk",
+          "mechanism_revision": "1",
+          "subjects": [
+            {
+              "role_uid": "subject",
+              "entity_uid": "fixture-u"
+            }
+          ],
+          "occurrence_uid": "fixture-occ",
+          "usage_uid": "hazard",
+          "draw_index": "0",
+          "distribution_uid": "fixture-fixed-threshold",
+          "distribution_revision": "1",
+          "rejection_attempt": "0"
+        },
+        "active_age_ticks": "10"
+      }
+    ],
+    "residuals": [
+      {
+        "key": "fixture-residual",
+        "unit_uid": "units",
+        "amount": "88"
+      }
+    ],
+    "ledger_head": "fixture-fact",
+    "authority_bindings": [
+      {
+        "authority_key": "fixture-ledger",
+        "owner_uid": "fixture-cohort",
+        "valid_from_tick": "0",
+        "valid_until_tick": "10",
+        "version": "1",
+        "source_uid": "fixture-source"
+      },
+      {
+        "authority_key": "fixture-other-ledger",
+        "owner_uid": "fixture-cohort",
+        "valid_from_tick": "0",
+        "valid_until_tick": "10",
+        "version": "2",
+        "source_uid": "fixture-source"
+      },
+      {
+        "authority_key": "fixture-ledger",
+        "owner_uid": "fixture-micro",
+        "valid_from_tick": "10",
+        "valid_until_tick": "9223372036854775807",
+        "version": "2",
+        "source_uid": "fixture-source"
+      },
+      {
+        "authority_key": "fixture-other-ledger",
+        "owner_uid": "fixture-micro",
+        "valid_from_tick": "10",
+        "valid_until_tick": "9223372036854775807",
+        "version": "3",
+        "source_uid": "fixture-source"
+      }
+    ]
+  }
+}

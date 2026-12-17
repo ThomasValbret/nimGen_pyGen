@@ -1,0 +1,3 @@
+# P05-B v1 — dépôt partiel
+
+Index de résultats réels, uniquement. Les fichiers sources, rapport original, recettes, modèles, traces et code restent dans le paquet local remis à Quentin. Les SHA-256 de quelques fichiers centraux figurent dans publication_receipt.json. Ne pas interpréter ce répertoire distant comme la livraison intégrale, ni utiliser les paramètres synthétiques comme lois humaines. La branche est créée depuis G2 v2, sans fusion ni modification de main. Une publication complète nécessite le paquet local exact et un shell Git authentifié, avec vérification de chaque fichier. Voir notion_update.md et gate_receipt.json.

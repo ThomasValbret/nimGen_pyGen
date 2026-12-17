@@ -1,0 +1,197 @@
+# interfaces_p05_d
+
+Consommation documentaire des sorties autoritatives déjà livrées ; pertinence exacte des ports à confirmer par la recherche, aucun autre lot relancé
+Copies documentaires exactes. Les statuts des originaux sont historiques.
+Les offsets du catalogue sont des octets UTF-8, borne finale exclue.
+
+
+===== DOCUMENT =====
+{"origin": "GitHub privé", "source": "D", "commit": "08c25f94904aa917fff7cb84f9eb9cfd420159fb", "source_path": "audit/P05/P05-D/v1/README.md", "git_blob_sha": "4a0a132e96fee7e50bb72a90c499e2aa95000b9a", "sha256": "af1c672ebd6a057897033813671d4fd857f4f44d756f255457e19302cdb8d726", "bytes": 1164}
+===== CONTENU EXACT =====
+# Lost Humanity P05-D v1 — passe 2 partielle
+
+Python 3.13, dépendances standard. Conserver `analysis_pass1.md` tel quel. Extraire G2 v2 (commit 94fd654febe73f0c54c094fbd17e37aec80f8662) depuis son archive originale ou checkout privé; aucun besoin de réseau pour les tests. Depuis ce dossier :
+
+```sh
+python -B src/build_scope.py /chemin/checkout_G2
+python -B tests/run_campaign.py
+python -B tests/check_historical.py /chemin/checkout_G2
+python -B src/build_delivery.py /chemin/checkout_G2
+```
+
+Les fichiers raw contiennent les preuves effectivement exécutées. Les logs v0 documentent un exemple de mandat inadéquat corrigé; le glouton sous-optimal est un échec de candidat, pas un échec d'invariant. `source_manifest.json` référence les blobs et SHA-256 locaux; vérifier avec le commit distant. `manifest.json` couvre tous les fichiers livrés sauf lui-même. Les pièces scientifiques externes sont référencées dans le rapport original; aucun jeu de données externe sous licence non vérifiée n'est redistribué. Les scripts/fixtures sont privés, pour le projet. Ne pas traiter les coefficients de fixture comme des paramètres de production.
+
+===== FIN DOCUMENT =====
+
+===== DOCUMENT =====
+{"origin": "GitHub privé", "source": "D", "commit": "08c25f94904aa917fff7cb84f9eb9cfd420159fb", "source_path": "audit/P05/P05-D/v1/decision_register.jsonl", "git_blob_sha": "27611790630e4f598cf15c4602e811d72ab6f77a", "sha256": "a324b74043be1f350509fc2981324772290506a2f74f8c7fe03a4f580402cca2", "bytes": 4406}
+===== CONTENU EXACT =====
+{"authority": "KEEP G1R A01/A02/A03", "decision": "Identities du foyer et de l’équipage distinctes; une interface commune ne crée ni alias ni deuxième autorité.", "delegation": "LOGICAL_DELEGATION", "evidence": "D07/D08; G1R; G2 owner candidate", "id": "P05-D.D01", "limits": "not ontology implementation", "scope": "contract principle only, no G2 selection or canonical runtime mutation", "status": "D"}
+{"authority": "G1R A06/A07/A08", "decision": "Une occupation incompatible ne consomme pas simultanément la même capacité temporelle; refus sans mutation; aide extérieure par mandat et non appartenance fictive.", "delegation": "LOGICAL_DELEGATION", "evidence": "D02/D03; oracle and counterexample", "id": "P05-D.D02", "limits": "simultaneous compatible secondary activities remain open", "scope": "contract principle only, no G2 selection or canonical runtime mutation", "status": "D"}
+{"authority": "G1R A03/A06", "decision": "Les contributions, paiements et revenus sont des écritures à contrepartie; les vues de dette et les agrégats ne créent pas un deuxième stock. Le pooling universel n’est pas une loi.", "delegation": "LOGICAL_DELEGATION", "evidence": "D01 + historical ledger checks; original pass1 empirical counterexample", "id": "P05-D.D03", "limits": "precise sharing rules and instance ownership open", "scope": "contract principle only, no G2 selection or canonical runtime mutation", "status": "D"}
+{"authority": "G1R A06/A08", "decision": "Une quantité physique ne peut être engagée au-delà des disponibilités; si le domaine LES est infaisable, refuser la formule ou appliquer une politique explicite sans fabriquer de stock.", "delegation": "LOGICAL_DELEGATION", "evidence": "D04 + historical stock checks", "id": "P05-D.D04", "limits": "no mandated ration policy", "scope": "contract principle only, no G2 selection or canonical runtime mutation", "status": "D"}
+{"authority": "G1R A02/A08", "decision": "Une tâche de soin exigée mais non couverte conserve un état/obligation observable selon contrat, jamais une disparition par allocation. Le score scalaire seul ne suffit pas lorsque tâches/compétences diffèrent.", "delegation": "LOGICAL_DELEGATION", "evidence": "D02/D06 witness", "id": "P05-D.D05", "limits": "care need generation, units and durations open", "scope": "contract principle only, no G2 selection or canonical runtime mutation", "status": "D"}
+{"authority": "candidate", "decision": "Allocateur exact borné comme oracle de référence; ne pas adopter glouton universel.", "delegation": null, "evidence": "D02 counterexample", "id": "P05-D.R01", "limits": "scaling and policy comparison required", "scope": "contract principle only, no G2 selection or canonical runtime mutation", "status": "R"}
+{"authority": "candidate", "decision": "LES faisable et deux rationnements comme politiques candidates; biens privés/partageables séparés.", "delegation": null, "evidence": "D04/D05", "id": "P05-D.R02", "limits": "calibration and fairness open", "scope": "contract principle only, no G2 selection or canonical runtime mutation", "status": "R"}
+{"authority": "candidate", "decision": "Loisir explicite et restrictions d’équipage versionnées selon scénario.", "delegation": null, "evidence": "D02/D07 + M34 schema", "id": "P05-D.R03", "limits": "joint activity and human validation open", "scope": "contract principle only, no G2 selection or canonical runtime mutation", "status": "R"}
+{"authority": "open", "decision": "Règles de partage, admission/départ, urgence, propriété et succession.", "delegation": null, "evidence": "depends P05-F/G", "id": "P05-D.A01", "limits": "not invented", "scope": "contract principle only, no G2 selection or canonical runtime mutation", "status": "A"}
+{"authority": "open", "decision": "Paramètres soin, dépendance, fatigue, rémunération, économie d’échelle, loisir.", "delegation": null, "evidence": "empirical_gaps.csv", "id": "P05-D.A02", "limits": "no coefficients", "scope": "contract principle only, no G2 selection or canonical runtime mutation", "status": "A"}
+{"authority": "open", "decision": "Binding G1R/P03-R/P04 d’instance; microsecondes; résolution R2, D3 et scheduler.", "delegation": null, "evidence": "P03R P05 handoff", "id": "P05-D.A03", "limits": "not certified", "scope": "contract principle only, no G2 selection or canonical runtime mutation", "status": "A"}
+
+===== FIN DOCUMENT =====
+
+===== DOCUMENT =====
+{"origin": "GitHub privé", "source": "D", "commit": "08c25f94904aa917fff7cb84f9eb9cfd420159fb", "source_path": "audit/P05/P05-D/v1/dependencies_and_handoffs.json", "git_blob_sha": "68d4c82738261ba71b8915ad2f5ab121ccdb814c", "sha256": "9ae8ef991eec3a8cdcfc25db7566d12e3e2f3e00bc519f3ea2cc115b56668a09", "bytes": 1025}
+===== CONTENU EXACT =====
+{
+  "lot": "P05-D",
+  "upstream": {
+    "P05-A": "functional deficits, health capacity and care effect",
+    "P05-B": "attention/time capabilities",
+    "P05-C": "social preferences and effects",
+    "P05-E": "membership and demographic event",
+    "P05-F": "accounts, wages, prices, external credit and rights",
+    "P05-G": "mandates, legal authority and rules",
+    "P05-H": "transport and facilities, support-life",
+    "P04": "representation and R1/R2",
+    "P03R": "execution proposal and horizon certificate"
+  },
+  "downstream": {
+    "P05-J": "function_registry, ports, tests, scope and open gaps; do not merge source IDs",
+    "P07": "admissible work/care/leisure alternatives and resource consequences; no human PASS",
+    "P09": "instance-level proposal/commit adapters and coupled scenarios"
+  },
+  "scope_scc": "scope_scc.json; nontrivial components remain candidates, no algebraic proof",
+  "g2_delta": "empty; no source register modification",
+  "runtime_binding": "OPEN; test exact schema identities only"
+}
+
+===== FIN DOCUMENT =====
+
+===== DOCUMENT =====
+{"origin": "GitHub privé", "source": "D", "commit": "08c25f94904aa917fff7cb84f9eb9cfd420159fb", "source_path": "audit/P05/P05-D/v1/gate_receipt.json", "git_blob_sha": "3def41483dc1a3ce15aa1ddcd2c9cb1ee96a8be6", "sha256": "91c0c3d7c09c33ec1a8ed70aa444a7171d0097e779e23a1e4e7d144a22e7bf96", "bytes": 863}
+===== CONTENU EXACT =====
+{
+  "lot": "P05-D",
+  "status": "PARTIAL",
+  "analysis_pass1": "PASS_BYTE_IDENTICAL_LOCAL",
+  "scope": "PARTIAL: 3632 classified, 281 open variant review, 173 exact schema occurrences; no instance binding",
+  "synthetic": {
+    "passed": 335,
+    "total": 335,
+    "status": "PASS_FIXTURE_ONLY",
+    "replay": "same raw SHA-256 in two local runs"
+  },
+  "legacy": {
+    "passed": 15,
+    "total": 15,
+    "status": "PASS_FIXTURE_ONLY"
+  },
+  "logical_decisions": 5,
+  "recommendations": 3,
+  "open_groups": 3,
+  "empirical_calibration": "NOT_EXECUTED; existing INSEE models preserved only",
+  "worldfit_runtime": "NOT_EXECUTED",
+  "D3_R2": "OPEN",
+  "human_playability": "NOT_EXECUTED",
+  "G2_delta": "empty",
+  "publication": "LOCAL_ONLY at manifest generation; remote receipt separately if published",
+  "no_main_write": true,
+  "P04x_full_proofs": "BLOCKED"
+}
+
+===== FIN DOCUMENT =====
+
+===== DOCUMENT =====
+{"origin": "GitHub privé", "source": "D", "commit": "08c25f94904aa917fff7cb84f9eb9cfd420159fb", "source_path": "audit/P05/P05-D/v1/handoff.json", "git_blob_sha": "02a871df89a10840879b713898263977a40c1d58", "sha256": "06a55cef5043d6513f316d3b0180a73467f6a39344a242bf1665adb526d5360e", "bytes": 699}
+===== CONTENU EXACT =====
+{
+  "scope": "P05-D.v1 partial",
+  "files": [
+    "analysis_pass1.md",
+    "source_manifest.json",
+    "scope.json",
+    "scope_items.csv",
+    "function_registry.jsonl",
+    "port_bindings.jsonl",
+    "decision_register.jsonl",
+    "dependencies_and_handoffs.json",
+    "empirical_gaps.csv",
+    "raw/receipt.json",
+    "raw/historical_crosscheck.json",
+    "manifest.json"
+  ],
+  "gate": "gate_receipt.json",
+  "commands": [
+    "python -B src/build_scope.py <G2-checkout>",
+    "python -B tests/run_campaign.py",
+    "python -B tests/check_historical.py <G2-checkout>",
+    "python -B src/build_delivery.py <G2-checkout>"
+  ],
+  "preservation": "original source IDs and report; no main change"
+}
+
+===== FIN DOCUMENT =====
+
+===== DOCUMENT =====
+{"origin": "GitHub privé", "source": "D", "commit": "08c25f94904aa917fff7cb84f9eb9cfd420159fb", "source_path": "audit/P05/P05-D/v1/publication_receipt.json", "git_blob_sha": "e93a2943d73e525c3c5a9dba5e267d67333e9df7", "sha256": "5ae3364a98dd251578173e6baf6a278adc0ba2a0bcb8ea84942fa5aaddd61aff", "bytes": 1925}
+===== CONTENU EXACT =====
+{
+  "status": "PARTIAL",
+  "verified_commit": "824c621f7b90bf3fffdd02af461e248c7883499e",
+  "parent": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+  "verified_files_added": 31,
+  "original_and_core_exact_files": 18,
+  "main_unchanged": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29",
+  "verification": "recursive tree and comparison; 18 Git blob hashes match local originals; all changes added under lot directory",
+  "archive": {
+    "name": "Lost_Humanity_P05-D_v1.zip",
+    "bytes": 336536,
+    "files": 51,
+    "sha256": "6ee9125d12c37b585f0ead2c2f8adcd0cf43d368dab5f5d7de94b1bb0ff24f42",
+    "status": "local delivery only"
+  },
+  "local_only": [
+    "function_registry.jsonl",
+    "keep_or_delta.csv",
+    "logs/campaign.log",
+    "logs/campaign_v0.json",
+    "logs/historical_crosscheck.log",
+    "logs/p05d_v0.py",
+    "logs/preregistration.sha256",
+    "logs/receipt_v0.json",
+    "logs/replay.log",
+    "logs/run_campaign_v0.py",
+    "logs/scope.log",
+    "manifest.json",
+    "model_receipts.jsonl",
+    "models/F01.json",
+    "models/F02.json",
+    "models/F03.json",
+    "models/F04.json",
+    "models/F05.json",
+    "models/F06.json",
+    "models/F07.json",
+    "models/F08.json",
+    "models/F09.json",
+    "port_bindings.jsonl",
+    "raw/campaign.json",
+    "recipes/fixture_campaign.json",
+    "recipes/historical_crosscheck.json",
+    "scope_contracts.jsonl",
+    "scope_dependency_edges.csv",
+    "scope_items.csv",
+    "scope_scc.json",
+    "source_manifest.json",
+    "src/build_delivery.py",
+    "src/build_scope.py"
+  ],
+  "notion": "https://app.notion.com/p/43870f92670b8133ae21e5461a8e0b51",
+  "limits": [
+    "GitHub clone and direct Notion upload failed DNS; remaining files not transferred.",
+    "scope.json role count 281 OPEN_REVIEW; limits text says 282, editorial discrepancy; use role count.",
+    "No worldfit runtime, R2/D3, empirical calibration, human playability. P04x proofs absent."
+  ]
+}
+
+===== FIN DOCUMENT =====

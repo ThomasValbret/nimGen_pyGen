@@ -1,0 +1,103 @@
+{
+  "input_ports": {
+    "P05-A": "fatigue, stress, biological capacity, time availability",
+    "P05-C": "belief provenance, affect, preferences and trust as received; no rewriting",
+    "P05-D/F/G/H": "actual and perceived resources, mandates, schedules, offers, environment",
+    "P05-I": "teaching opportunity and receipt/practice; no automatic skill",
+    "P05-J": "function and gap registry, exact conditional projections, no fixture coefficients as defaults",
+    "P07": "actor, admissible actions, actual commit, UI passive observation"
+  },
+  "keep": "G2 all UIDs, G1R prior decisions, P04/P04x proofs in scope; no new authority",
+  "lot": "P05-B",
+  "proposal": "G1R propose(snapshot,versioned_reads,params,now,horizon,semantic draws); authority, unit, tick/microstep/phase, validity/horizon and distributions remain OPEN; no forced order for SCC",
+  "r2": "Only per-mechanism sufficient joint distribution of belief, context, skill, values, schedule and commitments; not validated",
+  "scc": [
+    {
+      "core_members": [
+        "p02:190d3131e2012c01",
+        "p02:205641b910130500",
+        "p02:278c455a6749d300",
+        "p02:2bbe072bc6ca0b1b",
+        "p02:33e25143a9a41951",
+        "p02:35bbcf909ee5ccc6",
+        "p02:3c56550028e064f8",
+        "p02:3fc4c3fa1b91de28",
+        "p02:4480fbe28c4f44fd",
+        "p02:45f03b28b92d4850",
+        "p02:462a9fc2821c8e86",
+        "p02:48df6d526ee93b1d",
+        "p02:4a125bdcef652a7b",
+        "p02:52be7885ac5a56a8",
+        "p02:53685b92bc95b0e3",
+        "p02:57ea7bed56e0643a",
+        "p02:78d7ad7d62cce2dc",
+        "p02:83aea4299a0905cc",
+        "p02:899c94875ffddd56",
+        "p02:8bd1606f2c01dc73",
+        "p02:95432617535d556a",
+        "p02:977bf6ee051d7ef7",
+        "p02:9b0851cea754b0b1",
+        "p02:a57e54c9a93355b1",
+        "p02:b028a36e575cb809",
+        "p02:e4e03794ac6fb0da",
+        "p02:eb07e65065bbdd9c",
+        "p02:ecd2f825472c48ee",
+        "p02:edd7ffd73667d38c",
+        "p02:f270d8c30422eb47",
+        "p02:f3a6604d4d076b90"
+      ],
+      "graph": "structural_candidate",
+      "id": 3028,
+      "qualification": "candidate graph only; not a physical instantaneous SCC",
+      "size": 262
+    },
+    {
+      "core_members": [
+        "p02:190d3131e2012c01",
+        "p02:45f03b28b92d4850",
+        "p02:462a9fc2821c8e86",
+        "p02:4a125bdcef652a7b",
+        "p02:52be7885ac5a56a8",
+        "p02:83aea4299a0905cc",
+        "p02:95432617535d556a",
+        "p02:977bf6ee051d7ef7",
+        "p02:b028a36e575cb809",
+        "p02:eb07e65065bbdd9c",
+        "p02:ecd2f825472c48ee",
+        "p02:f270d8c30422eb47"
+      ],
+      "graph": "instantaneous_projection_candidate",
+      "id": 3555,
+      "qualification": "candidate graph only; not a physical instantaneous SCC",
+      "size": 26
+    },
+    {
+      "core_members": [
+        "p02:205641b910130500",
+        "p02:4480fbe28c4f44fd",
+        "p02:9b0851cea754b0b1"
+      ],
+      "graph": "instantaneous_projection_candidate",
+      "id": 3556,
+      "qualification": "candidate graph only; not a physical instantaneous SCC",
+      "size": 3
+    }
+  ],
+  "status": "PARTIAL",
+  "temporal": {
+    "P04v1_core_routes": 32,
+    "adapter_input_open": 72,
+    "boundary_routes_touching_core": 21,
+    "direct_adapter_targets": 15,
+    "direct_target_rows": 120,
+    "incident_rows": 147,
+    "qualification": "Connector structural inspection only. No runtime binding. No all-port equality check against P04 v2; source references retained.",
+    "role_counts": {
+      "INTERVAL_DURATION": 14,
+      "PRIOR_STATE": 14,
+      "SAME_INSTANT_VIEW_INPUT": 6,
+      "TRANSITION_ADAPTER_INPUT": 72,
+      "VERSIONED_PARAMETER_RATE": 14
+    }
+  }
+}

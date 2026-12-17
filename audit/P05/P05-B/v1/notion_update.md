@@ -1,0 +1,5 @@
+# Lost Humanity — P05-B v1 — cognition, attention, décision, apprentissage et habitudes
+
+Porte **PARTIAL**. Passe 1 originale conservée bytewise (39 185 octets, SHA-256 ec02b0973d83bb1ad6ddd4e76724b61bf6662cad8bc44b60a7df2938462fbbf2). 32 sorties OWNED et 71 SHARED_PORT sur le registre G2 complet, 158 fiches D02 KEEP ; 97 occurrences de port résolues structurellement. G1R 15 cibles directes, 72 entrées d'adaptateur ouvertes. P04x reconstruction 32/32 fichiers de manifeste, P04 v2 local 33/33 ; preuves anciennes non rejouées.
+
+Campagne B01–B10 : 548/548 contrôles synthétiques dont six témoins négatifs, 26 ajustements, complément 21/21, replay 44/44 fichiers bytewise. Quatre D logiques limités, trois R, cinq A ; 2 KEEP exécutables, 1 KEEP audit, 1 sous-opérateur exact conditionnel, 8 prototypes partiels, 20 lois ouvertes. Aucun coefficient humain ni paramètre canonique. Les données, recettes, modèles et échecs sont dans le paquet local. Publication distante partielle ou non effectuée : voir `publication_receipt.json`. D3, R2, calibration externe, binding runtime et jouabilité restent OPEN. Ne pas confondre avec P05-J. Aucun changement de main ni G2.

@@ -1,0 +1,41 @@
+{
+  "instructions_version": "0.0.6",
+  "job": "P04x",
+  "status": "PARTIAL",
+  "branch": "audit/p04x-recovery-2026-12-17",
+  "destination": "audit/P04x/",
+  "base_commit": "d3c89f733f34b146bc9c8cc07e311892833206f0",
+  "restored_source_tree": "reconstruction_G1R_2026-12-15/",
+  "publication_receipt": "publication_receipt.json",
+  "missing_manifest_and_source_pins": "input_lock.json",
+  "notion_update": "notion_update.md",
+  "notion_target": "https://app.notion.com/p/43770f92670b81639a8fcbcb2dd5533f",
+  "required_single_transfer": {
+    "filename": "Lost_Humanity_P04x_G1R_reconstruction_2026-12-15.zip",
+    "bytes": 9812118,
+    "sha256": "6690eb4e81c3b85cfbb9e4fb3de36df2068aa488e2b069fe95cac897462d60f6",
+    "source": "fil producteur de reprise P04x",
+    "contains_exact_original_report": "sources/P04x_research_original_report.md"
+  },
+  "resume": [
+    "Vérifier SHA-256, CRC de tous les membres et les 32 empreintes du manifeste historique.",
+    "Ouvrir les membres en lecture seule et préserver le ZIP exact.",
+    "Préserver les chemins des pièces déjà contrôlées et vérifier toute collision par empreinte.",
+    "Copier le rapport exact vers analysis_pass1.md et le nom de remise demandé après contrôle de provenance.",
+    "Créer un nouveau reçu de publication et relire le commit distant."
+  ],
+  "historical_raw_archive": {
+    "sha256": "f19d2e61a53ef0e8231a3effba56d8026e06420b63da0ae9123b0a1be3519f71",
+    "status": "NOT_FOUND",
+    "separate_gap": true
+  },
+  "keep": {
+    "G1R_commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+    "G2_v2_commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+    "domains": [
+      "simulation",
+      "jeu"
+    ],
+    "existing_items_contracts_functions_and_evidence": true
+  }
+}

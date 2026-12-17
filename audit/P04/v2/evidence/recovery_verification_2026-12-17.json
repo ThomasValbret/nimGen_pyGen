@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-17",
+  "scope": "Recovery and targeted verification of existing P04.v2; no new model or ratification",
+  "base": "65716604ac424deeb959f495f13fab539be19a37",
+  "g1r": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+  "g2": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+  "p04": "2e7a104349191e543ad5aaa5e89c81e4b0774319",
+  "p04x": "d3c89f733f34b146bc9c8cc07e311892833206f0",
+  "local_archive": {
+    "name": "LH_P04_pass2_2026-12-16.zip",
+    "sha256": "07b012ab6c33f35370c45d112c14ff2cc9d1048a504fd8596f506b88807a0498",
+    "manifest_verified": 33,
+    "exact_members": 34,
+    "zip_itself_uploaded": false
+  },
+  "inputs": {
+    "name": "LH_P04_inputs_2026-12-16.zip",
+    "sha256": "3202a2afd465f50184c57ed2280fd14e698ac674633d47e77f2bebc47f0c23ca",
+    "zip_itself_uploaded": false
+  },
+  "replay": {
+    "command": "python scripts/run_delta.py --inputs /mnt/data/LH_P04_inputs_2026-12-16.zip",
+    "passed": 109,
+    "total": 109,
+    "failed": [],
+    "identical": [
+      "refine_tests.json",
+      "evidence/boundary_trace.json",
+      "evidence/lumpability.json",
+      "evidence/input_receipt.json",
+      "evidence/pass1_uid_crosswalk.json"
+    ],
+    "equal_excluding_performance": [
+      "evidence/initialization_raw.json",
+      "benchmark_P04.csv"
+    ],
+    "excluded": [
+      "cpu_ns",
+      "peak_traced_bytes"
+    ]
+  },
+  "g1r_schema": {
+    "blob": "14deb4ff5b5648cd1b17f7ed370c05ba99f6c974",
+    "validator": "targeted V8 validator covering keywords of snapshot schema",
+    "v2_valid": 4,
+    "v1_invalid_expected": 4,
+    "v1_issue": "null expiry field",
+    "scope": "schema shape, not production engine certification"
+  },
+  "p04x_reconstruction": {
+    "name": "Lost_Humanity_P04x_G1R_reconstruction_2026-12-15.zip",
+    "sha256": "6690eb4e81c3b85cfbb9e4fb3de36df2068aa488e2b069fe95cac897462d60f6",
+    "manifest_verified": 32,
+    "crc": "PASS",
+    "reported_previous_tests": "119/119, 14/14 deterministic sections; not rerun",
+    "archive_uploaded": false
+  },
+  "decisions": {
+    "KEEP": [
+      "P04-V2-D01",
+      "P04-V2-D02",
+      "G1R invariants"
+    ],
+    "new_D": [],
+    "R_A": "unchanged"
+  },
+  "status": "PARTIAL",
+  "limits": [
+    "Original historical P04/P04x raw evidence not recovered",
+    "P04 independent archive only referenced, not retrieved",
+    "P04x reconstruction and input ZIP verified locally but not pushed; native Git transport unavailable due DNS",
+    "R2, D3, runtime bindings, empirical dynamics and human play not certified"
+  ]
+}

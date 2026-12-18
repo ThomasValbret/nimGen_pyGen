@@ -1,0 +1,460 @@
+{
+  "affine": {
+    "nnls": {
+      "coefficients": [
+        0.12506832143083874,
+        0.0,
+        0.22090164478153435,
+        0.46362699418800535
+      ],
+      "complementarity_inf": 9.73510211895522e-14,
+      "holdout_exceeds_feasible": 2869,
+      "holdout_nonintegral": 5472,
+      "holdout_rmse": 1.9018203875797937,
+      "nonnegative": true,
+      "objective": 486.60467274770656,
+      "projected_gradient_inf": 4.406984895283586e-13,
+      "qualification": "diagnostic numerical candidate; not worldfit-certified, not feasible production law"
+    },
+    "worldfit_receipt": {
+      "candidate_coefficients": [
+        0.12506829903179198,
+        5.580997749367063e-18,
+        0.22090169026568388,
+        0.46362695515222313
+      ],
+      "certificate": {
+        "active_inequality_count": 1,
+        "complementarity_inf_norm": 3.564515603125024e-16,
+        "complementarity_tolerance": 4.876046727477098e-05,
+        "dual_feasible": true,
+        "dual_solver": {
+          "message": "The unconstrained solution is optimal.",
+          "name": "scipy.optimize.lsq_linear/bvls",
+          "status": 3,
+          "success": true
+        },
+        "equality_count": 0,
+        "gradient_scale": 63.86878768279871,
+        "interpretation": "Numerical first-order optimality check for this convex problem; not empirical, causal, or statistical validation.",
+        "is_exact_proof": false,
+        "kind": "numerical_KKT",
+        "multipliers": [
+          {
+            "bound": "lower",
+            "input_index": 1,
+            "label": "constraint_1",
+            "normalization_scale": 1.0,
+            "original_multiplier_ratio": {
+              "denominator": 1.0,
+              "numerator": 63.86878768279871
+            },
+            "original_multiplier_representable_in_float64": true,
+            "value_for_normalized_constraint": 63.86878768279871,
+            "value_for_original_constraint": 63.86878768279871
+          }
+        ],
+        "objective_data_fit": 486.60464480875083,
+        "objective_regularization": 2.7938958972866342e-05,
+        "passed": false,
+        "primal_feasible": true,
+        "stationarity_inf_norm": 7.71732498157561e-05,
+        "stationarity_tolerance": 6.4868787682798704e-06,
+        "strict_convexity_parameter": 0.0002
+      },
+      "coefficients": null,
+      "diagnostics": {
+        "causal_identification_performed": false,
+        "empirical_validation_performed": false,
+        "parameters": 4,
+        "positive_weight_rows": 192,
+        "regularization": 0.0001,
+        "rows": 192,
+        "weighted_design_rank": 4
+      },
+      "feasibility": {
+        "absolute_tolerance": 1e-08,
+        "constraints": [
+          {
+            "bound": "lower",
+            "input_index": 0,
+            "label": "constraint_0",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.12506829903179198,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0125068299031792e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 1,
+            "label": "constraint_1",
+            "normalization_scale": 1.0,
+            "normalized_activity": -5.580997749367063e-18,
+            "normalized_bound": -0.0,
+            "tolerance": 1e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 2,
+            "label": "constraint_2",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.22090169026568388,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0220901690265683e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 3,
+            "label": "constraint_3",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.46362695515222313,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0463626955152223e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          }
+        ],
+        "max_violation": 0.0,
+        "max_violation_to_tolerance": 0.0,
+        "normalization": "each nonzero constraint row divided by its maximum absolute coefficient",
+        "passed": true,
+        "relative_tolerance": 1e-09
+      },
+      "message": "Candidate rejected by independent primal/KKT checks",
+      "objective": 486.6046727477098,
+      "solver": {
+        "feasibility_solver": {
+          "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "name": "scipy.optimize.linprog/highs",
+          "status": 0,
+          "success": true
+        },
+        "iterations": 8,
+        "message": "Optimization terminated successfully",
+        "name": "scipy.optimize.minimize/SLSQP",
+        "objective_scale": 1400.0,
+        "status": 0,
+        "success": true,
+        "versions": {
+          "numpy": "2.3.5",
+          "scipy": "1.17.0"
+        }
+      },
+      "status": "uncertified",
+      "success": false
+    }
+  },
+  "hinges": {
+    "nnls": {
+      "coefficients": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.04280935461487068,
+        0.0,
+        0.4798466959197411,
+        0.819520836209013
+      ],
+      "complementarity_inf": 5.581185224462691e-14,
+      "holdout_exceeds_feasible": 3088,
+      "holdout_nonintegral": 5389,
+      "holdout_rmse": 1.3894596583144214,
+      "nonnegative": true,
+      "objective": 283.6522435560192,
+      "projected_gradient_inf": 1.1631184025900215e-13,
+      "qualification": "diagnostic numerical candidate; not worldfit-certified, not feasible production law"
+    },
+    "worldfit_receipt": {
+      "candidate_coefficients": [
+        -7.972143827241895e-17,
+        -3.231688508370155e-17,
+        4.385057644066916e-17,
+        -1.802049198840793e-16,
+        8.743925263228155e-18,
+        1.0957540814703054e-17,
+        0.042809270681145185,
+        3.5584575535023843e-17,
+        0.47984689323546204,
+        0.8195207497727361
+      ],
+      "certificate": {
+        "active_inequality_count": 7,
+        "complementarity_inf_norm": 2.753643230123265e-14,
+        "complementarity_tolerance": 2.8465224355603007e-05,
+        "dual_feasible": true,
+        "dual_solver": {
+          "message": "The unconstrained solution is optimal.",
+          "name": "scipy.optimize.lsq_linear/bvls",
+          "status": 3,
+          "success": true
+        },
+        "equality_count": 0,
+        "gradient_scale": 460.05641312593366,
+        "interpretation": "Numerical first-order optimality check for this convex problem; not empirical, causal, or statistical validation.",
+        "is_exact_proof": false,
+        "kind": "numerical_KKT",
+        "multipliers": [
+          {
+            "bound": "lower",
+            "input_index": 0,
+            "label": "constraint_0",
+            "normalization_scale": 1.0,
+            "original_multiplier_ratio": {
+              "denominator": 1.0,
+              "numerator": 345.4081223062852
+            },
+            "original_multiplier_representable_in_float64": true,
+            "value_for_normalized_constraint": 345.4081223062852,
+            "value_for_original_constraint": 345.4081223062852
+          },
+          {
+            "bound": "lower",
+            "input_index": 1,
+            "label": "constraint_1",
+            "normalization_scale": 1.0,
+            "original_multiplier_ratio": {
+              "denominator": 1.0,
+              "numerator": 460.05641312593366
+            },
+            "original_multiplier_representable_in_float64": true,
+            "value_for_normalized_constraint": 460.05641312593366,
+            "value_for_original_constraint": 460.05641312593366
+          },
+          {
+            "bound": "lower",
+            "input_index": 2,
+            "label": "constraint_2",
+            "normalization_scale": 1.0,
+            "original_multiplier_ratio": {
+              "denominator": 1.0,
+              "numerator": 18.347064193049626
+            },
+            "original_multiplier_representable_in_float64": true,
+            "value_for_normalized_constraint": 18.347064193049626,
+            "value_for_original_constraint": 18.347064193049626
+          },
+          {
+            "bound": "lower",
+            "input_index": 3,
+            "label": "constraint_3",
+            "normalization_scale": 1.0,
+            "original_multiplier_ratio": {
+              "denominator": 1.0,
+              "numerator": 35.525280496135565
+            },
+            "original_multiplier_representable_in_float64": true,
+            "value_for_normalized_constraint": 35.525280496135565,
+            "value_for_original_constraint": 35.525280496135565
+          },
+          {
+            "bound": "lower",
+            "input_index": 4,
+            "label": "constraint_4",
+            "normalization_scale": 1.0,
+            "original_multiplier_ratio": {
+              "denominator": 1.0,
+              "numerator": 171.21869088920204
+            },
+            "original_multiplier_representable_in_float64": true,
+            "value_for_normalized_constraint": 171.21869088920204,
+            "value_for_original_constraint": 171.21869088920204
+          },
+          {
+            "bound": "lower",
+            "input_index": 5,
+            "label": "constraint_5",
+            "normalization_scale": 1.0,
+            "original_multiplier_ratio": {
+              "denominator": 1.0,
+              "numerator": 153.60926416538632
+            },
+            "original_multiplier_representable_in_float64": true,
+            "value_for_normalized_constraint": 153.60926416538632,
+            "value_for_original_constraint": 153.60926416538632
+          },
+          {
+            "bound": "lower",
+            "input_index": 7,
+            "label": "constraint_7",
+            "normalization_scale": 1.0,
+            "original_multiplier_ratio": {
+              "denominator": 1.0,
+              "numerator": 21.624421484166934
+            },
+            "original_multiplier_representable_in_float64": true,
+            "value_for_normalized_constraint": 21.624421484166934,
+            "value_for_original_constraint": 21.624421484166934
+          }
+        ],
+        "objective_data_fit": 283.6521531860367,
+        "objective_regularization": 9.036999339120441e-05,
+        "passed": false,
+        "primal_feasible": true,
+        "stationarity_inf_norm": 0.0001420162257805887,
+        "stationarity_tolerance": 4.610564131259337e-05,
+        "strict_convexity_parameter": 0.0002
+      },
+      "coefficients": null,
+      "diagnostics": {
+        "causal_identification_performed": false,
+        "empirical_validation_performed": false,
+        "parameters": 10,
+        "positive_weight_rows": 192,
+        "regularization": 0.0001,
+        "rows": 192,
+        "weighted_design_rank": 10
+      },
+      "feasibility": {
+        "absolute_tolerance": 1e-08,
+        "constraints": [
+          {
+            "bound": "lower",
+            "input_index": 0,
+            "label": "constraint_0",
+            "normalization_scale": 1.0,
+            "normalized_activity": 7.972143827241895e-17,
+            "normalized_bound": -0.0,
+            "tolerance": 1e-08,
+            "violation": 7.972143827241895e-17,
+            "violation_to_tolerance": 7.972143827241894e-09
+          },
+          {
+            "bound": "lower",
+            "input_index": 1,
+            "label": "constraint_1",
+            "normalization_scale": 1.0,
+            "normalized_activity": 3.231688508370155e-17,
+            "normalized_bound": -0.0,
+            "tolerance": 1e-08,
+            "violation": 3.231688508370155e-17,
+            "violation_to_tolerance": 3.231688508370155e-09
+          },
+          {
+            "bound": "lower",
+            "input_index": 2,
+            "label": "constraint_2",
+            "normalization_scale": 1.0,
+            "normalized_activity": -4.385057644066916e-17,
+            "normalized_bound": -0.0,
+            "tolerance": 1e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 3,
+            "label": "constraint_3",
+            "normalization_scale": 1.0,
+            "normalized_activity": 1.802049198840793e-16,
+            "normalized_bound": -0.0,
+            "tolerance": 1e-08,
+            "violation": 1.802049198840793e-16,
+            "violation_to_tolerance": 1.802049198840793e-08
+          },
+          {
+            "bound": "lower",
+            "input_index": 4,
+            "label": "constraint_4",
+            "normalization_scale": 1.0,
+            "normalized_activity": -8.743925263228155e-18,
+            "normalized_bound": -0.0,
+            "tolerance": 1e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 5,
+            "label": "constraint_5",
+            "normalization_scale": 1.0,
+            "normalized_activity": -1.0957540814703054e-17,
+            "normalized_bound": -0.0,
+            "tolerance": 1e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 6,
+            "label": "constraint_6",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.042809270681145185,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0042809270681145e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 7,
+            "label": "constraint_7",
+            "normalization_scale": 1.0,
+            "normalized_activity": -3.5584575535023843e-17,
+            "normalized_bound": -0.0,
+            "tolerance": 1e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 8,
+            "label": "constraint_8",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.47984689323546204,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0479846893235462e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 9,
+            "label": "constraint_9",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.8195207497727361,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0819520749772736e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          }
+        ],
+        "max_violation": 1.802049198840793e-16,
+        "max_violation_to_tolerance": 1.802049198840793e-08,
+        "normalization": "each nonzero constraint row divided by its maximum absolute coefficient",
+        "passed": true,
+        "relative_tolerance": 1e-09
+      },
+      "message": "Candidate rejected by independent primal/KKT checks",
+      "objective": 283.6522435560301,
+      "solver": {
+        "feasibility_solver": {
+          "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "name": "scipy.optimize.linprog/highs",
+          "status": 0,
+          "success": true
+        },
+        "iterations": 15,
+        "message": "Optimization terminated successfully",
+        "name": "scipy.optimize.minimize/SLSQP",
+        "objective_scale": 1400.0,
+        "status": 0,
+        "success": true,
+        "versions": {
+          "numpy": "2.3.5",
+          "scipy": "1.17.0"
+        }
+      },
+      "status": "uncertified",
+      "success": false
+    }
+  }
+}

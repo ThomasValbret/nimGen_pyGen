@@ -1,0 +1,60 @@
+{
+  "grid": 5670,
+  "holdout": 5478,
+  "limits": "Synthetic target is enumeration of fixed fixture recipes; greedy exact only because equal yield and energy and ordered work costs. No empirical fit, no generic substitution or priority law.",
+  "metrics": {
+    "exact_symbolic_integer_holdout": {
+      "RMSE": 0.0,
+      "infeasible_upper_or_negative": 0,
+      "n": 5478,
+      "nonintegral_batch": 0
+    },
+    "exact_symbolic_integer_train": {
+      "RMSE": 0.0,
+      "infeasible_upper_or_negative": 0,
+      "n": 192,
+      "nonintegral_batch": 0
+    },
+    "fixed_best_holdout": {
+      "RMSE": 0.89132,
+      "infeasible_upper_or_negative": 0,
+      "n": 5478,
+      "nonintegral_batch": 0
+    },
+    "fixed_best_train": {
+      "RMSE": 0.540062,
+      "infeasible_upper_or_negative": 0,
+      "n": 192,
+      "nonintegral_batch": 0
+    },
+    "symbolic_continuous_holdout": {
+      "RMSE": 0.732316,
+      "infeasible_upper_or_negative": 1644,
+      "n": 5478,
+      "nonintegral_batch": 1602
+    },
+    "symbolic_continuous_train": {
+      "RMSE": 0.434347,
+      "infeasible_upper_or_negative": 30,
+      "n": 192,
+      "nonintegral_batch": 30
+    }
+  },
+  "models": {
+    "affine_nonnegative": {
+      "parameters": 4,
+      "rank": 4,
+      "status": "uncertified",
+      "success": false
+    },
+    "hinges_nonnegative": {
+      "parameters": 10,
+      "rank": 10,
+      "status": "uncertified",
+      "success": false
+    }
+  },
+  "oracle_equivalence": 5670,
+  "source_fitter_sha256": "1ae8224d742d39c808e145b956ea7c46c23f0d22de88b8f2d3623188337a1373",
+  "train": 192
+}

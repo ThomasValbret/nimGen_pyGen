@@ -97,6 +97,9 @@ def scope_and_registers(I,root,models,receipts,contracts):
                    'p02:9825a402461d1733':['A06_conditional_access'],'p02:6b3c23f7f1238ea3':['A01_exact_capacity'],
                    'p02:f2f1b9a5267379a2':['A01_exclusive_admission']}.items():annotations[uid].extend(names)
  for r in previous:
+  if r.get('validation'):
+   r['previous_validation_literal']=r['validation']
+   r['validation']='evidence/previous_reference_run/model_receipts.jsonl; evidence/previous_reference_run/evidence/reference_raw.json; evidence/previous_reference_run/evidence/discrimination_raw.json; results/contracts_raw.json'
   r['complement']=dict(status='KEEP_PREVIOUS_CONTRACT_AND_MODEL',original_commit='f8e35048ab669a07f3f57cdffb6613042b5b7d1b',
     protocols=annotations[r['uid']],new_models=[f'models/{name}.json' for name in annotations[r['uid']] if name in models],
     semantics='conditional fixture observable only; no canonical write or instance authority supplied',
@@ -169,6 +172,7 @@ def main():
  assert sha(original)==imported['sha256']=='bbed331230d332c8b76ada7973b6587011d1849225c86113e074d18399e97983'
  for name in ('analysis_pass1.md',imported['canonical'],'LH_P05-I_education-recherche-et-innovation_analysis_pass1_complement_v2_2026-12-18.md'):(root/name).write_bytes(original)
  (root/'sources/previous_analysis_pass1.md').write_bytes((I/'Previous/analysis_pass1.md').read_bytes())
+ shutil.copyfile(I/'Previous/function_registry.jsonl',root/'sources/previous_function_registry.jsonl')
  assert sha((root/'sources/previous_analysis_pass1.md').read_bytes())=='54f7198ec128075a7758896bf6faff2469ee2547d775ec4a56cd91a21b1df7f2'
  (root/'analysis_pass1.provenance.json').write_text(json.dumps(imported,ensure_ascii=False,indent=2)+'\n')
  bib=original.decode().split('## Bibliographie',1)[1]
@@ -189,7 +193,19 @@ def main():
  # BASE and original scoped reference are regression checks, not new empirical proofs.
  baseline=run_script([sys.executable,'-B','-m','unittest','discover','-s','tests','-v'],I/'BASE',root/'logs/baseline_suite.log')
  previous=old_regressions(I,root)
+ for src in (I/'Previous/models').glob('*.json'):shutil.copyfile(src,root/'models'/src.name)
+ for src in (I/'Previous/recipes').glob('*.json'):shutil.copyfile(src,root/'recipes'/src.name)
+ shutil.copyfile(CODE/'sources/preregistration.json',root/'recipes/preregistration.json')
  models,receipts=fit_complement(root,fit_constrained)
+ current_model_rows=rows(root/'model_receipts.jsonl');current_parameter_rows=rows(root/'parameter_registry.jsonl')
+ for name,newrows in [('model_receipts.jsonl',current_model_rows),('parameter_registry.jsonl',current_parameter_rows)]:
+  reused=rows(I/'Previous'/name)
+  for r in reused:r.update(reuse_status='KEEP_NOT_REFIT_IN_COMPLEMENT',source_commit='f8e35048ab669a07f3f57cdffb6613042b5b7d1b')
+  jl(root/name,reused+newrows)
+ with (root/'data/calibration_profiles.csv').open('w',newline='') as f:
+  writer=csv.writer(f);writer.writerow(['output','split','profile','normalized_inputs','target','provenance'])
+  for r in rows(root/'fixtures/calibration_profiles.jsonl'):writer.writerow([r['output'],r['split'],r['profile'],json.dumps(r['inputs']),r['target'],r['origin']])
+ (root/'data/README.md').write_text('# Données de cette livraison\n\nLes profils et cibles sont des conventions synthétiques préenregistrées dans le code, jamais des observations. Les données numériques du rapport ne sont pas importées comme paramètres. Les données amont autorisées restent aux commits de source_manifest.json ; aucun autre fichier P04/P04x n’est attendu.\n')
  legacy=module('previous_p05i_reference',I/'Previous/scripts/reference.py')
  tests=module('complement_contract_tests',CODE/'tests/run_contracts.py')
  contracts=tests.run(root,legacy,models)

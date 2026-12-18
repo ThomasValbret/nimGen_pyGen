@@ -1,0 +1,37 @@
+{
+  "P02": [
+    {
+      "prompt": 1,
+      "action": "recovery",
+      "producer": "Codex",
+      "output": "preuves + contrôle",
+      "status": "conditionnel",
+      "human": "Transférer seulement si inaccessible et nécessaire",
+      "sources": {
+        "G0": {
+          "producer": "P00",
+          "sha": "29e4256a43a9b78732efafb7d8b8f53d6d5627bd",
+          "status": "PARTIAL"
+        },
+        "G1": {
+          "producer": "P01",
+          "sha": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+          "status": "disponible Git"
+        },
+        "G2": {
+          "producer": "P02 v2",
+          "sha": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+          "status": "PARTIAL structurel, pas de sélection finale"
+        },
+        "G1R": {
+          "producer": "P03-R",
+          "sha": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+          "status": "ratifié dans son périmètre, pas certification générale"
+        }
+      },
+      "scope": "Complément historique si pas déjà distant ; ne pas refaire le catalogue.",
+      "prerequisite": "vérifier les livraisons et conversations",
+      "location": "G2_v2_nimGen_pyGen_94fd654.zip ; Lost_Humanity_P02_complement_historique_2026-12-15.zip — sources du projet, selon besoin"
+    }
+  ]
+}

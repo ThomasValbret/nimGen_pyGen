@@ -1,0 +1,12 @@
+{
+  "version":"P05-C.v1", "qualification":"R synthetic only",
+  "recipes":[
+    {"id":"AFFECT-C","outputs":["charge_stress","colere","culpabilite","curiosite","ennui","honte","joie","peur","sentiment_autonomie","sentiment_securite"],"models":["bounded relaxation with fitted alpha","ARX deterministic conditional mean","hinge ARX"],"open":"not a full stochastic BOU or AIM implementation; no human appraisal mapping"},
+    {"id":"ATTACH-C","outputs":["security","anxiety","avoidance"],"models":["scalar compression","single dimension","cross-lag"],"open":"experimental observable names, no new canonical UID; attachment to objects and plasticity not fitted"},
+    {"id":"PERSON-C","outputs":["synthetic expression of a disposition"],"models":["fixed","trait plus context","slow plus context"],"open":"not Big Five estimation; actual reactivite_stress and sensibilite_inequite laws unbound"},
+    {"id":"REL-C","outputs":["directional response"],"models":["scalar","actor partner","actor partner dyad feature"],"open":"observable fixture covariates, not fitted dyadic random effects or dissolution hazard"},
+    {"id":"TRUST-C","outputs":["truth probability based on source report"],"models":["fixed step","Beta Bernoulli treating feedback as truth","EWMA","symmetric reliability grid with known feedback noise"],"open":"grid marginalizes binary hidden truth in feedback likelihood but not a general joint source-bias or volatility inference; actual trust/competence/sincerity laws remain open"},
+    {"id":"COMM-C","outputs":["receipt eligibility","unique provenance"],"models":["exact timestamp/provenance fixture"],"open":"correlated evidence clusters, real channel distortions, verification authority and message capacity binding"},
+    {"id":"COMPOSE-C","outputs":["trace of receipt, appraisal, affect, later result"],"models":["controlled fixture"],"open":"action supplied, not autonomous decision; no six-layer world or P05-J execution"}
+  ],"parameter_file":"model_receipts.jsonl","raw_inputs":"results/raw_synthetic_inputs.csv","metrics":"results/metrics.csv","split":"preregistration.json"
+}

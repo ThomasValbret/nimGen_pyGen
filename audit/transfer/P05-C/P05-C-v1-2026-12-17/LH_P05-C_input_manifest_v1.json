@@ -1,0 +1,2444 @@
+{
+  "job": "P05-C",
+  "version": "v1",
+  "destination": "audit/transfer/P05-C/P05-C-v1-2026-12-17/",
+  "branch": "audit/lh-run-P05-C-v1-2026-12-17",
+  "status": "INPUTS_UNVERIFIED",
+  "packaging": "Git original files (no ZIP), not the local split capsules",
+  "sources": {
+    "P05C": "e4f6a61531af6940b88928f9c8a933f210c75e84",
+    "G2": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+    "G1R": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+    "P04v1": "2e7a104349191e543ad5aaa5e89c81e4b0774319",
+    "P04v2": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+    "P04x": "a7d5b12b72bb53c68e1a1887867cbc756284ca93",
+    "prototype": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29"
+  },
+  "attachments": [
+    {
+      "source": "P05C",
+      "source_path": "audit/P05-C/v1/manifest.json",
+      "commit": "e4f6a61531af6940b88928f9c8a933f210c75e84",
+      "attachment_name": "P05C/manifest.json",
+      "git_blob_sha": "b1db96948604e8132eca8eed87ceff17f0bcfcdc",
+      "sha256": "6c7e6042d796bdaa0981c3bfdc89f5fcb04e4aab3ed9a409ec47d4b9f6902875",
+      "bytes": 11805,
+      "verification": "connector readback"
+    },
+    {
+      "source": "P05C",
+      "source_path": "audit/P05-C/v1/README.md",
+      "commit": "e4f6a61531af6940b88928f9c8a933f210c75e84",
+      "attachment_name": "P05C/README.md",
+      "git_blob_sha": "150065401ce5898ded90116c5901b98556d21276",
+      "sha256": "1376429511edafe8e9e0781524d8305b9ee93cd29f54903c3443d1b58b07bf22",
+      "bytes": 1474,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P05C",
+      "source_path": "audit/P05-C/v1/analysis_pass1.md",
+      "commit": "e4f6a61531af6940b88928f9c8a933f210c75e84",
+      "attachment_name": "P05C/analysis_pass1.md",
+      "git_blob_sha": "955469da129c2200546453210a79d842fbc6f8b5",
+      "sha256": "35d2362028cfbeb00ddbaeb73a1ed5607957f8c6e7a42ba7cdf3d23d337ef7e7",
+      "bytes": 38854,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P05C",
+      "source_path": "audit/P05-C/v1/campaign.py",
+      "commit": "e4f6a61531af6940b88928f9c8a933f210c75e84",
+      "attachment_name": "P05C/campaign.py.txt",
+      "git_blob_sha": "08e7a8c2881a6b98dbf3125e6ed8ac04f229051c",
+      "sha256": "3d925ba95919926d8ce0f258ec75a288c48b401a1f2b87a757be3fb912f85e78",
+      "bytes": 15065,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P05C",
+      "source_path": "audit/P05-C/v1/composition_report.md",
+      "commit": "e4f6a61531af6940b88928f9c8a933f210c75e84",
+      "attachment_name": "P05C/composition_report.md",
+      "git_blob_sha": "64f282474fb137f44981b6bfd0dba81564c0e2d9",
+      "sha256": "498e86559a77fbe84aab3cd6281c99beade72d08279b728070eacadff5e6ed10",
+      "bytes": 1514,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P05C",
+      "source_path": "audit/P05-C/v1/counterexamples.py",
+      "commit": "e4f6a61531af6940b88928f9c8a933f210c75e84",
+      "attachment_name": "P05C/counterexamples.py.txt",
+      "git_blob_sha": "9ec123a34ca60cf856bbc5ce400d9eca27ad4817",
+      "sha256": "5aef37aebeeb649f1f3bc861c09444585a42d2d1cba818f208d1949375a44e91",
+      "bytes": 2503,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P05C",
+      "source_path": "audit/P05-C/v1/data_inventory.csv",
+      "commit": "e4f6a61531af6940b88928f9c8a933f210c75e84",
+      "attachment_name": "P05C/data_inventory.csv",
+      "git_blob_sha": "1f30be3e416e4b48d3c85fe376301b34b1f65ccb",
+      "sha256": "6279b01dd2c6f89044851423fcdaa94eb06f068fab18d0c15c71dd7d77f3a040",
+      "bytes": 1580,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P05C",
+      "source_path": "audit/P05-C/v1/decisions.jsonl",
+      "commit": "e4f6a61531af6940b88928f9c8a933f210c75e84",
+      "attachment_name": "P05C/decisions.jsonl",
+      "git_blob_sha": "1cbf64545c7fe11334cdb70b530d4ea3482391b6",
+      "sha256": "d7c399e5a3875a97aa3dcc5a232491ea9a84015435ed5d3efa78cb0beb0c3490",
+      "bytes": 3230,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P05C",
+      "source_path": "audit/P05-C/v1/empirical_gaps.csv",
+      "commit": "e4f6a61531af6940b88928f9c8a933f210c75e84",
+      "attachment_name": "P05C/empirical_gaps.csv",
+      "git_blob_sha": "a6ba8280eddb129b1913ade9ec7d0fc2c5a5c2ca",
+      "sha256": "68309177a58c76f929550270a1ac204f7ab9dde50efed9cd9dc8c27259fdc604",
+      "bytes": 10547,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P05C",
+      "source_path": "audit/P05-C/v1/function_registry.jsonl",
+      "commit": "e4f6a61531af6940b88928f9c8a933f210c75e84",
+      "attachment_name": "P05C/function_registry.jsonl",
+      "git_blob_sha": "3abc8194258e6bffdcfdd4e6eadb2b8baae85508",
+      "sha256": "7e982ee91093bdcc5e5ffff9878fa088d98082862b244d273e350226506fa84d",
+      "bytes": 91228,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P05C",
+      "source_path": "audit/P05-C/v1/functions.py",
+      "commit": "e4f6a61531af6940b88928f9c8a933f210c75e84",
+      "attachment_name": "P05C/functions.py.txt",
+      "git_blob_sha": "2cfaa395a3a3ecad4d3abc97a5e44c2ac50112af",
+      "sha256": "9292fe3f8ad435e66f8d297f695566bf442a9afd8a4269ef5e30a7b52deac2a9",
+      "bytes": 2023,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P05C",
+      "source_path": "audit/P05-C/v1/gate_receipt.json",
+      "commit": "e4f6a61531af6940b88928f9c8a933f210c75e84",
+      "attachment_name": "P05C/gate_receipt.json",
+      "git_blob_sha": "1375160f238aae560a13ba1095ab40d58107d024",
+      "sha256": "a9e30d28c91ffd954f2a262d04f1e15b1d97666c25ce82c0f57366e352cb9ac2",
+      "bytes": 863,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P05C",
+      "source_path": "audit/P05-C/v1/handoff.json",
+      "commit": "e4f6a61531af6940b88928f9c8a933f210c75e84",
+      "attachment_name": "P05C/handoff.json",
+      "git_blob_sha": "eace146d2a9563551e6175b7b224dd0d93054c4c",
+      "sha256": "5241cbd76305ff1d6f05ed76d1264c74f2273ba508d8e2cef89a95ae5fbae221",
+      "bytes": 1091,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P05C",
+      "source_path": "audit/P05-C/v1/input_manifest.json",
+      "commit": "e4f6a61531af6940b88928f9c8a933f210c75e84",
+      "attachment_name": "P05C/input_manifest.json",
+      "git_blob_sha": "96379977c39b9cec370ea058bb05397fa3b2a902",
+      "sha256": "a6eacd0a75168d667b13d8037da0bf3e1872f1e6653bc3b4adbf734d29c9e647",
+      "bytes": 6277,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P05C",
+      "source_path": "audit/P05-C/v1/model_receipts.jsonl",
+      "commit": "e4f6a61531af6940b88928f9c8a933f210c75e84",
+      "attachment_name": "P05C/model_receipts.jsonl",
+      "git_blob_sha": "5d3d474638144bccb2fab77bffadab6ec5448642",
+      "sha256": "76b658d522e21ed286b013f3647f59e979a1b9b47e1f3f5e2a4412b01514de56",
+      "bytes": 127673,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P05C",
+      "source_path": "audit/P05-C/v1/parent_refs.json",
+      "commit": "e4f6a61531af6940b88928f9c8a933f210c75e84",
+      "attachment_name": "P05C/parent_refs.json",
+      "git_blob_sha": "dedb1c79deb99de2f0446a9477ab2bee17ed4e0e",
+      "sha256": "b1370e46b9354442263a14855cbf630b0f2230e5953ff2dccd2e67c4f37c7233",
+      "bytes": 1790,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P05C",
+      "source_path": "audit/P05-C/v1/preregistration.json",
+      "commit": "e4f6a61531af6940b88928f9c8a933f210c75e84",
+      "attachment_name": "P05C/preregistration.json",
+      "git_blob_sha": "7bb71413eb181639b2aee7f4332245905666b568",
+      "sha256": "33ef3092e2116600bd4231fd4a302f92fc1bab52ed39e82f901c9db04c2b152a",
+      "bytes": 1639,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P05C",
+      "source_path": "audit/P05-C/v1/recipes_candidates.json",
+      "commit": "e4f6a61531af6940b88928f9c8a933f210c75e84",
+      "attachment_name": "P05C/recipes_candidates.json",
+      "git_blob_sha": "56410dbc2476252e10c0ddc7cf049e605642a265",
+      "sha256": "b61477ef6d3d0f03d7ff9ee12dea6ab2c5cd5e6c5ba1afe842ccf882391ff780",
+      "bytes": 2101,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P05C",
+      "source_path": "audit/P05-C/v1/research_P05-C.md",
+      "commit": "e4f6a61531af6940b88928f9c8a933f210c75e84",
+      "attachment_name": "P05C/research_P05-C.md",
+      "git_blob_sha": "d0dab4fe25426f6fd77dcd736ef8e1290cc1efed",
+      "sha256": "221a5741efe3cdae018d4f6fdbd8be6bdbfd95f5ecbe7c76f67e0e3738722551",
+      "bytes": 4737,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P05C",
+      "source_path": "audit/P05-C/v1/results/baseline_targeted.log",
+      "commit": "e4f6a61531af6940b88928f9c8a933f210c75e84",
+      "attachment_name": "P05C/results/baseline_targeted.log.txt",
+      "git_blob_sha": "d902880928f76a6afb6ceb97fd9c42b43d8538ff",
+      "sha256": "9b73596cbc0fdf409a77c60c804f0aeaecea5db060b968a9cbd5bdcbdb987468",
+      "bytes": 104,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P05C",
+      "source_path": "audit/P05-C/v1/results/checks.json",
+      "commit": "e4f6a61531af6940b88928f9c8a933f210c75e84",
+      "attachment_name": "P05C/results/checks.json",
+      "git_blob_sha": "9969ca58264a8f83e22e26b26c1074ebde748013",
+      "sha256": "ab5fcc03659e1143e26f6c164251c6e2dc8067466ff0fc3122b455f95eea97f2",
+      "bytes": 2344,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P05C",
+      "source_path": "audit/P05-C/v1/results/composition_trace.json",
+      "commit": "e4f6a61531af6940b88928f9c8a933f210c75e84",
+      "attachment_name": "P05C/results/composition_trace.json",
+      "git_blob_sha": "a59b09e09925d3e4924e912698fdf0f68127459a",
+      "sha256": "b63fd95caeb2347dcf375e99d6755b62ec4e0b5967840c5bb780b037a09cf15c",
+      "bytes": 1448,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P05C",
+      "source_path": "audit/P05-C/v1/results/counterexamples.json",
+      "commit": "e4f6a61531af6940b88928f9c8a933f210c75e84",
+      "attachment_name": "P05C/results/counterexamples.json",
+      "git_blob_sha": "c90a5fed3fabf65f136c69071d8d7df12af722fc",
+      "sha256": "cecd97398dea6e88493c081b82adea158a3c9dc8394d9fb1a314c13581d1a226",
+      "bytes": 1302,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P05C",
+      "source_path": "audit/P05-C/v1/results/execution_receipt.json",
+      "commit": "e4f6a61531af6940b88928f9c8a933f210c75e84",
+      "attachment_name": "P05C/results/execution_receipt.json",
+      "git_blob_sha": "dc4785cd2ee87d55a7bda0b601fa3845da8cb0d3",
+      "sha256": "ee39e6cfce0984917da96860fd9812db9c9d564fbd4eba5611d8d19acc2bee0c",
+      "bytes": 407,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P05C",
+      "source_path": "audit/P05-C/v1/results/initial_run/campaign.py",
+      "commit": "e4f6a61531af6940b88928f9c8a933f210c75e84",
+      "attachment_name": "P05C/results/initial_run/campaign.py.txt",
+      "git_blob_sha": "851ddcc52e3b47835c470e88ad889d4449c37241",
+      "sha256": "4a8c3a6255c18d6a570e5f65cc6ee24f2515a3232a657fac5e2cd79cb7ad1db1",
+      "bytes": 14939,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P05C",
+      "source_path": "audit/P05-C/v1/results/initial_run/checks.json",
+      "commit": "e4f6a61531af6940b88928f9c8a933f210c75e84",
+      "attachment_name": "P05C/results/initial_run/checks.json",
+      "git_blob_sha": "1121ce048fedf278b1437f5a05b67b7af336b72e",
+      "sha256": "e01877f5235c64502872bcc23c03054f4a2dd81bea7e1e7b006aa17cf2c8d8ab",
+      "bytes": 2344,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P05C",
+      "source_path": "audit/P05-C/v1/results/initial_run/execution_receipt.json",
+      "commit": "e4f6a61531af6940b88928f9c8a933f210c75e84",
+      "attachment_name": "P05C/results/initial_run/execution_receipt.json",
+      "git_blob_sha": "049ba4cda37068f4a04dc7071a302a6feccee245",
+      "sha256": "46a89f0deefa1167d0dd3419fb3f96a5358d54af20865ab812c34cf76b46dd4d",
+      "bytes": 400,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P05C",
+      "source_path": "audit/P05-C/v1/results/initial_run/functions.py",
+      "commit": "e4f6a61531af6940b88928f9c8a933f210c75e84",
+      "attachment_name": "P05C/results/initial_run/functions.py.txt",
+      "git_blob_sha": "2cfaa395a3a3ecad4d3abc97a5e44c2ac50112af",
+      "sha256": "9292fe3f8ad435e66f8d297f695566bf442a9afd8a4269ef5e30a7b52deac2a9",
+      "bytes": 2023,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P05C",
+      "source_path": "audit/P05-C/v1/results/metrics.csv",
+      "commit": "e4f6a61531af6940b88928f9c8a933f210c75e84",
+      "attachment_name": "P05C/results/metrics.csv",
+      "git_blob_sha": "a61e468493683473b22a8302fb557ffc2e0fcbe7",
+      "sha256": "2b58dbd8a05c65d2b6163794652b6e7a6ab366d9d3d932a8e85d1219ae446247",
+      "bytes": 49094,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P05C",
+      "source_path": "audit/P05-C/v1/results/predictions.csv",
+      "commit": "e4f6a61531af6940b88928f9c8a933f210c75e84",
+      "attachment_name": "P05C/results/predictions.csv",
+      "git_blob_sha": "6d21b37ffb7fbaad1e18f9ab1609df8c9bf1fb25",
+      "sha256": "48588ea2d95d0eea27191204b4d53662debf6910197c68680ee6fb4bc8ba55b4",
+      "bytes": 9764246,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P05C",
+      "source_path": "audit/P05-C/v1/results/raw_synthetic_inputs.csv",
+      "commit": "e4f6a61531af6940b88928f9c8a933f210c75e84",
+      "attachment_name": "P05C/results/raw_synthetic_inputs.csv",
+      "git_blob_sha": "07753e9d1c58604d989c8e05dd2af9e3f0686a71",
+      "sha256": "b16434e6576d1d22a8fbc84f67d76c91c3ff60815c2675d0028bbce791c8c22d",
+      "bytes": 12553381,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P05C",
+      "source_path": "audit/P05-C/v1/results/worldfit_fitter_receipt.json",
+      "commit": "e4f6a61531af6940b88928f9c8a933f210c75e84",
+      "attachment_name": "P05C/results/worldfit_fitter_receipt.json",
+      "git_blob_sha": "470c60784375a83ccc96fe74d2affaa32bb6ef2a",
+      "sha256": "f1844760f366adad09e97c58d7a9a5e73cbeaa4f41142e2479c31adc0e5b2d31",
+      "bytes": 2707,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P05C",
+      "source_path": "audit/P05-C/v1/scope.json",
+      "commit": "e4f6a61531af6940b88928f9c8a933f210c75e84",
+      "attachment_name": "P05C/scope.json",
+      "git_blob_sha": "c357baff510c4fa2991cc86db677f13555576748",
+      "sha256": "5460accc2dfeb47171a7f698937ae5f4a1d960276f66663358a8f7313191380b",
+      "bytes": 10936,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P05C",
+      "source_path": "audit/P05-C/v1/scope_build.py",
+      "commit": "e4f6a61531af6940b88928f9c8a933f210c75e84",
+      "attachment_name": "P05C/scope_build.py.txt",
+      "git_blob_sha": "546abd327aa102545a652aba86bfe142d1fed407",
+      "sha256": "6b8d8193a49a1e0bbc5d2302731b716b1baf5e5d3da29b7f49b641d926882bf8",
+      "bytes": 10544,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P05C",
+      "source_path": "audit/P05-C/v1/scope_edges.csv",
+      "commit": "e4f6a61531af6940b88928f9c8a933f210c75e84",
+      "attachment_name": "P05C/scope_edges.csv",
+      "git_blob_sha": "65a4345665691b43b36fa92378a0983bfc659337",
+      "sha256": "dd66b683acebd0494c2fd96c5ea8bcf756e28a98a9a19b331f6849249188f9f4",
+      "bytes": 166424,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P05C",
+      "source_path": "audit/P05-C/v1/scope_items.csv",
+      "commit": "e4f6a61531af6940b88928f9c8a933f210c75e84",
+      "attachment_name": "P05C/scope_items.csv",
+      "git_blob_sha": "fb5d83772f8a54f5645f9b129d23341cf13933a6",
+      "sha256": "e711e991688fd3baae0ddadec4b743b28156ddbde636f7e5c505104bcb32d8a0",
+      "bytes": 1603460,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P05C",
+      "source_path": "audit/P05-C/v1/verify_manifest.py",
+      "commit": "e4f6a61531af6940b88928f9c8a933f210c75e84",
+      "attachment_name": "P05C/verify_manifest.py.txt",
+      "git_blob_sha": "ce9103f627214ad4d0292750cf89b2f4763d5de8",
+      "sha256": "d038254b0ddd1723df5f2d34f0f5d7807db738cdb4bd043f03b44468f64841eb",
+      "bytes": 399,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G1R",
+      "source_path": "audit/P03_reconciliation/v1/manifest.json",
+      "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+      "attachment_name": "G1R/manifest.json",
+      "git_blob_sha": "354ab861d15cd42de050e93fbd7fe98d3dc90529",
+      "sha256": "7e9beef2a675c818824dd758086315636a9a4414d38f4577ec3f848e5c2ff993",
+      "bytes": 12374,
+      "verification": "connector readback"
+    },
+    {
+      "source": "G1R",
+      "source_path": "audit/P03_reconciliation/v1/G1R/KEEP.json",
+      "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+      "attachment_name": "G1R/G1R/KEEP.json",
+      "git_blob_sha": "6be5739eb5a02a968f3d9eee25755ef9af566c86",
+      "sha256": "c9af3cc3309a457c86957710d8dbc465257c7921d271dfdde7813aa3c0ca6038",
+      "bytes": 1759,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G1R",
+      "source_path": "audit/P03_reconciliation/v1/G1R/decision_candidates.csv",
+      "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+      "attachment_name": "G1R/G1R/decision_candidates.csv",
+      "git_blob_sha": "4bc31386082daec36b4dac9927f1e504cb5cf669",
+      "sha256": "b924e2895c4c0d00121b4038ddd8c0795031f1f02119e5cc566d03e265c98f02",
+      "bytes": 22486,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G1R",
+      "source_path": "audit/P03_reconciliation/v1/G1R/epistemic_contract.md",
+      "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+      "attachment_name": "G1R/G1R/epistemic_contract.md",
+      "git_blob_sha": "1e90a69cdb378def5fc5558e227f0a7775e9b641",
+      "sha256": "4a5e01510e65c1d8ee695e27e3c18657cbe557920dda68ae4783802474372fc6",
+      "bytes": 558,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G1R",
+      "source_path": "audit/P03_reconciliation/v1/G1R/identity_and_authority.schema.json",
+      "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+      "attachment_name": "G1R/G1R/identity_and_authority.schema.json",
+      "git_blob_sha": "9bc89aa494b9b408152d90bbe096da679e717e59",
+      "sha256": "183981f9be9a8f3f8218a453cb3c0cc527dd57c9a92a07302cf9a8bd3b364396",
+      "bytes": 9677,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G1R",
+      "source_path": "audit/P03_reconciliation/v1/G1R/invariants.json",
+      "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+      "attachment_name": "G1R/G1R/invariants.json",
+      "git_blob_sha": "a93a70cb8bf4c9fc8134603ec7226b73a94d8799",
+      "sha256": "8135c33f6fea9bf5810eb295ef6838a8e3bdf7df37f8d947e51f97bfdd41427b",
+      "bytes": 22547,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G1R",
+      "source_path": "audit/P03_reconciliation/v1/G1R/semantic_contracts.md",
+      "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+      "attachment_name": "G1R/G1R/semantic_contracts.md",
+      "git_blob_sha": "902e19a8674dc215a960663f64bf0bd8c6af9f79",
+      "sha256": "9be7bb3323a1a18b946d3ac94c37548f51e9d826a9a41495bcce78dadc872102",
+      "bytes": 9306,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G1R",
+      "source_path": "audit/P03_reconciliation/v1/G1R/transition_contract.schema.json",
+      "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+      "attachment_name": "G1R/G1R/transition_contract.schema.json",
+      "git_blob_sha": "a08a207e464a4c6db10c6864e9e7b6deb1c9d9be",
+      "sha256": "ae642c6cef7b06fe60ece64adb772e00696e989579f489b71101f7a55ea65cd3",
+      "bytes": 15818,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G1R",
+      "source_path": "audit/P03_reconciliation/v1/P04_port_diff.jsonl",
+      "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+      "attachment_name": "G1R/P04_port_diff.jsonl",
+      "git_blob_sha": "88aa3e2fcff3cac6c0a9ee79a63febffd8cbdcb9",
+      "sha256": "c00a42dc53d398f0f794bd8193d846aac6080ac5fcd858805c835c887d71eeb7",
+      "bytes": 64198,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G1R",
+      "source_path": "audit/P03_reconciliation/v1/README.md",
+      "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+      "attachment_name": "G1R/README.md",
+      "git_blob_sha": "d69e823690ad3e83c4b7c87438005da7871847fe",
+      "sha256": "96fc0df65ca460c4caa0427e530756bd5405ebb825fb154d424d62bc55278240",
+      "bytes": 1469,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G1R",
+      "source_path": "audit/P03_reconciliation/v1/adapter_worklist.jsonl",
+      "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+      "attachment_name": "G1R/adapter_worklist.jsonl",
+      "git_blob_sha": "07519c1320cad6394e1baaa301940efd8cd917a7",
+      "sha256": "d698eba4963c9a92054dfbdc1b9cfe9b883e0e70e2bf6dd8e434cdf095715238",
+      "bytes": 89562,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G1R",
+      "source_path": "audit/P03_reconciliation/v1/compatibility_and_migration.md",
+      "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+      "attachment_name": "G1R/compatibility_and_migration.md",
+      "git_blob_sha": "b1082f415747b92965880cf7929f3d0e532e2d8c",
+      "sha256": "88b6e2f07989e6095457f119427241ec9aa8c83db5527645927a5cfa835d9c48",
+      "bytes": 2150,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G1R",
+      "source_path": "audit/P03_reconciliation/v1/contracts/bridge.schema.json",
+      "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+      "attachment_name": "G1R/contracts/bridge.schema.json",
+      "git_blob_sha": "705c0499d1f33686d3c5251b98af98ba4725f93c",
+      "sha256": "3583ea534771e6d105d760f3637fc26d45dea5c342aed8ebe40069910b546381",
+      "bytes": 2815,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G1R",
+      "source_path": "audit/P03_reconciliation/v1/contracts/coupling_contract.json",
+      "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+      "attachment_name": "G1R/contracts/coupling_contract.json",
+      "git_blob_sha": "1c3f8c29877d79e37c1685740c01c9e1077fb87e",
+      "sha256": "816fe2d3afebb74bd85859dd7a59996d19d9f905fe9dd55dd7501c517b713fbf",
+      "bytes": 19850,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G1R",
+      "source_path": "audit/P03_reconciliation/v1/contracts/execution_contract.json",
+      "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+      "attachment_name": "G1R/contracts/execution_contract.json",
+      "git_blob_sha": "2f3f001e73349f3e7aa4728088eb5a0d00387d22",
+      "sha256": "421fc5447f4c4ffdc88940a0212526c9b4c82eaa94093c71e5341f4b7dbf24cf",
+      "bytes": 20197,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G1R",
+      "source_path": "audit/P03_reconciliation/v1/contracts/numeric_contract.json",
+      "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+      "attachment_name": "G1R/contracts/numeric_contract.json",
+      "git_blob_sha": "8c35f8e10ecff56a2bf278e427486bff472f2f0b",
+      "sha256": "c5d39eeaa821e0e3a457dcb017a6e43e667d6287372f0b253a454bc90ec06dd7",
+      "bytes": 3620,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G1R",
+      "source_path": "audit/P03_reconciliation/v1/contracts/replay_contract.json",
+      "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+      "attachment_name": "G1R/contracts/replay_contract.json",
+      "git_blob_sha": "0e40495ea8516da05d1305a8dd19e3ae2446f9cf",
+      "sha256": "88dece5f3a7ee2d60e73893ffc7501fb4958d57ef49e7e3245af963828afb6cc",
+      "bytes": 42326,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G1R",
+      "source_path": "audit/P03_reconciliation/v1/contracts/resolution_handoff.json",
+      "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+      "attachment_name": "G1R/contracts/resolution_handoff.json",
+      "git_blob_sha": "14deb4ff5b5648cd1b17f7ed370c05ba99f6c974",
+      "sha256": "78f816445ecf16f0cf8a3c7fd231b8349dabf4b2c3eb42d5dfde7d6f914f8738",
+      "bytes": 19555,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G1R",
+      "source_path": "audit/P03_reconciliation/v1/contracts/rng_contract.json",
+      "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+      "attachment_name": "G1R/contracts/rng_contract.json",
+      "git_blob_sha": "6a9e4b39b0543035d2c1b359bab386e0f2f3c5f7",
+      "sha256": "5382adb32aa1c34e061b390bf49d7a990e310ae3f232f34600caa66593f981bd",
+      "bytes": 9573,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G1R",
+      "source_path": "audit/P03_reconciliation/v1/contracts/time_contract.json",
+      "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+      "attachment_name": "G1R/contracts/time_contract.json",
+      "git_blob_sha": "9846ec7216ad04ed7f51ea11fefb895312b61f40",
+      "sha256": "40c40d98de5c15ac533bd2a8b2927108257064b90e3d482694a2568ce9205b29",
+      "bytes": 8695,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G1R",
+      "source_path": "audit/P03_reconciliation/v1/decision_register.jsonl",
+      "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+      "attachment_name": "G1R/decision_register.jsonl",
+      "git_blob_sha": "83cbfaef13ee9bc4d76572475407f249090f5ba9",
+      "sha256": "5af69056ddbd6a33335f0d76e7f33794efb3d3bb277e4626ba11b1d81ec88588",
+      "bytes": 98256,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G1R",
+      "source_path": "audit/P03_reconciliation/v1/evidence_crosswalk.csv",
+      "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+      "attachment_name": "G1R/evidence_crosswalk.csv",
+      "git_blob_sha": "2e0d77f2c94c9754e8cc47d9060e3d5e2629d0a3",
+      "sha256": "f7e0f5a87417ca55b5e3fa8444f28af54b8ce91c8e7b0707ce624d96a421ef76",
+      "bytes": 6158,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G1R",
+      "source_path": "audit/P03_reconciliation/v1/evidence_refs.json",
+      "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+      "attachment_name": "G1R/evidence_refs.json",
+      "git_blob_sha": "a019355a578de7ff5dbdf9fe71e4e514020689fa",
+      "sha256": "f2e37e9eee046e8ba8f1c2f346aa091b5185a5483b4077f0119031445c08e680",
+      "bytes": 1035,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G1R",
+      "source_path": "audit/P03_reconciliation/v1/gate_receipt.json",
+      "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+      "attachment_name": "G1R/gate_receipt.json",
+      "git_blob_sha": "681a410989e7af384c7e295593ab0518efc3be1d",
+      "sha256": "1e66809937c587aef57f6f6e05a66e76ba43e8b4d70e4fb50582bc309df1d87d",
+      "bytes": 1431,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G1R",
+      "source_path": "audit/P03_reconciliation/v1/gate_receipt_initial.json",
+      "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+      "attachment_name": "G1R/gate_receipt_initial.json",
+      "git_blob_sha": "e202185f181c77920dcbaaf3b2a2148a3aba1f36",
+      "sha256": "c3929910142d65505bd5090db919e1bd2e3b4b3a8ba234bcb05056c599f7c45f",
+      "bytes": 533,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G1R",
+      "source_path": "audit/P03_reconciliation/v1/handoff.json",
+      "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+      "attachment_name": "G1R/handoff.json",
+      "git_blob_sha": "a029cdd1ee9a2a26c7461215bee818541b780f0a",
+      "sha256": "f2307bacf147602c3d2df54f6aeb9fdc28d0e171244cca0417e9a6d840f5ad6a",
+      "bytes": 824,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G1R",
+      "source_path": "audit/P03_reconciliation/v1/handoff/P04.json",
+      "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+      "attachment_name": "G1R/handoff/P04.json",
+      "git_blob_sha": "3c241bdd6ee546ffe41c55dae52fa8b3f5eaf16c",
+      "sha256": "ced10a21e077b9d465dce0b182d8ce46c5eaec9e9e2ae2d7b322aef3be008e7f",
+      "bytes": 2188,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G1R",
+      "source_path": "audit/P03_reconciliation/v1/handoff/P05.json",
+      "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+      "attachment_name": "G1R/handoff/P05.json",
+      "git_blob_sha": "8a41e6341a3c6ae9bf88e398066acffd918696e2",
+      "sha256": "bcd13aee7db51902011bd3d35e5812d028f5d5c274bf748d44395c10a9218b6c",
+      "bytes": 2341,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G1R",
+      "source_path": "audit/P03_reconciliation/v1/handoff/P06.json",
+      "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+      "attachment_name": "G1R/handoff/P06.json",
+      "git_blob_sha": "867fb6f0336100b640bc8fc8727ce2be9f144703",
+      "sha256": "835f470e1a4c20161e8ea718bc03634f811e5b2f505809bf1bb03915d4b63d6c",
+      "bytes": 1254,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G1R",
+      "source_path": "audit/P03_reconciliation/v1/handoff/P07.json",
+      "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+      "attachment_name": "G1R/handoff/P07.json",
+      "git_blob_sha": "6c812bc73f42d44e79a62623346fb55bed451064",
+      "sha256": "2b00eb3945957a4f10d472963991c3f55f75abaaf4ceb705eb04f47fd1f082ea",
+      "bytes": 1320,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G1R",
+      "source_path": "audit/P03_reconciliation/v1/handoff/P08.json",
+      "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+      "attachment_name": "G1R/handoff/P08.json",
+      "git_blob_sha": "40f7879156c7f5d6f31f437998f06df9413da530",
+      "sha256": "0350dc9ab232b5013a5630aee18f9182a794a81f3b1d7f76e81af342c6d84cbf",
+      "bytes": 2014,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G1R",
+      "source_path": "audit/P03_reconciliation/v1/handoff/P09-P11.json",
+      "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+      "attachment_name": "G1R/handoff/P09-P11.json",
+      "git_blob_sha": "65ee73c035f5d57c9005b82c80038531f1e8bda5",
+      "sha256": "0567ecc34b909aefed70b5e4f5a0dca29630d8f3262a0c93f6ba991d44945c22",
+      "bytes": 1359,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G1R",
+      "source_path": "audit/P03_reconciliation/v1/interface_crosswalk.csv",
+      "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+      "attachment_name": "G1R/interface_crosswalk.csv",
+      "git_blob_sha": "126e5f8ca85eb08698622fc02ba021ba4ef2da43",
+      "sha256": "1236833dcf1cbf67a85516a60c52e1151fdbe35be828a6cb31e421702ea65b23",
+      "bytes": 224715,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G1R",
+      "source_path": "audit/P03_reconciliation/v1/mechanism_scheduler_matrix.jsonl",
+      "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+      "attachment_name": "G1R/mechanism_scheduler_matrix.jsonl",
+      "git_blob_sha": "300637ff6a483245f3f45412ab7700af698a8b7c",
+      "sha256": "fa921cf4ab549413db26473820c25e66c5ed4a2d4c30ae09fabe4ddb84569e6e",
+      "bytes": 393796,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G1R",
+      "source_path": "audit/P03_reconciliation/v1/preregistration.json",
+      "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+      "attachment_name": "G1R/preregistration.json",
+      "git_blob_sha": "db279a3c9e352ebe2222e02d945264adb4ef58b8",
+      "sha256": "f7edf07f2da7ce503c8e15ff625a2125fb1c08d35655c3821253bdcc7d1cc4a5",
+      "bytes": 1704,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G1R",
+      "source_path": "audit/P03_reconciliation/v1/reconciliation_report.md",
+      "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+      "attachment_name": "G1R/reconciliation_report.md",
+      "git_blob_sha": "58230d38bf05085fde51510d3f81c2fc63c3950f",
+      "sha256": "0439e279d06107d9c5ddabfccb14a89bd3d35fa251b8847450fbec380e7e2afb",
+      "bytes": 3233,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G1R",
+      "source_path": "audit/P03_reconciliation/v1/scripts/reconcile_structural.mjs",
+      "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+      "attachment_name": "G1R/scripts/reconcile_structural.mjs.txt",
+      "git_blob_sha": "c9e72763ac3e7ad64e00797ff1527d21c28a7396",
+      "sha256": "c66f499604cd9c4cebe1053c8ea762b809026657c5c6eb60ad870f0aaa806b77",
+      "bytes": 5283,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G1R",
+      "source_path": "audit/P03_reconciliation/v1/scripts/reference_boundary.mjs",
+      "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+      "attachment_name": "G1R/scripts/reference_boundary.mjs.txt",
+      "git_blob_sha": "499427b07ffd48430e2fb1c70c4bbbd186dd21fc",
+      "sha256": "7388e90a64360232f24fd586c12374e1d342f3320204afabfdce32582e152f69",
+      "bytes": 18200,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G1R",
+      "source_path": "audit/P03_reconciliation/v1/source_contract_refs.json",
+      "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+      "attachment_name": "G1R/source_contract_refs.json",
+      "git_blob_sha": "28f3b67397bdc8385625d4dcc71d2cb93ed4d7f8",
+      "sha256": "0481ec2b928ebefeeb933b1fb498403b822d87394fe087020415f1991e43420f",
+      "bytes": 2490,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G1R",
+      "source_path": "audit/P03_reconciliation/v1/source_manifest.json",
+      "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+      "attachment_name": "G1R/source_manifest.json",
+      "git_blob_sha": "030f89d2c241ff71f2befdd9fab869f425e62aaf",
+      "sha256": "849a3abe7e6330e9227acc1b352498d22ca30c86c2ca2e6663b2424f43c56a8f",
+      "bytes": 55165,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G1R",
+      "source_path": "audit/P03_reconciliation/v1/source_manifest_initial.json",
+      "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+      "attachment_name": "G1R/source_manifest_initial.json",
+      "git_blob_sha": "353e5b17d76ff905408996b5ddcd0346fe129e99",
+      "sha256": "33b5c11c1bf80b208899e5facee6e4cf15af072a08856f9a8a71cabfd3f0f353",
+      "bytes": 5046,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G1R",
+      "source_path": "audit/P03_reconciliation/v1/structural_reconciliation_receipt.json",
+      "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+      "attachment_name": "G1R/structural_reconciliation_receipt.json",
+      "git_blob_sha": "7587e9ae154e12d3101fe64842b727513df3f995",
+      "sha256": "c010db3c5d374c67fab52b10f5a93e63c199faee9285db8e539108e29061b88d",
+      "bytes": 3083,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G1R",
+      "source_path": "audit/P03_reconciliation/v1/temporal_overlay.jsonl",
+      "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+      "attachment_name": "G1R/temporal_overlay.jsonl",
+      "git_blob_sha": "8c53b1530882c0e9e35110fac297b1ea3a245543",
+      "sha256": "cf7e0de29c20b5c3db216e2d80cf337770ca1ffdea0e81b71015e9f8729f88a6",
+      "bytes": 250474,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G1R",
+      "source_path": "audit/P03_reconciliation/v1/test_vectors.json",
+      "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+      "attachment_name": "G1R/test_vectors.json",
+      "git_blob_sha": "cfee0f92170c915a111ed10148c093ca2cda6c4e",
+      "sha256": "490848d7d396e33eb1285ca65d77196c1c2d9918befceb4f714e660c5d8cd772",
+      "bytes": 1926,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G1R",
+      "source_path": "audit/P03_reconciliation/v1/tests/README.md",
+      "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+      "attachment_name": "G1R/tests/README.md",
+      "git_blob_sha": "34ff9291764f4316a2a25314dec5345e18e2160f",
+      "sha256": "56df69486582c9c0a33d4494c6d1ead5214d874b353b55211c579099ffa75c74",
+      "bytes": 847,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G1R",
+      "source_path": "audit/P03_reconciliation/v1/tests/boundary_receipt.json",
+      "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+      "attachment_name": "G1R/tests/boundary_receipt.json",
+      "git_blob_sha": "9eed1702767fef74f73522bbbabf0962bf4231e1",
+      "sha256": "fbc6ba50b427a16927c25cd1574246fe7c13c7245543697fe777f9d85539536d",
+      "bytes": 10244,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G1R",
+      "source_path": "audit/P03_reconciliation/v1/tests/boundary_receipt_initial.json",
+      "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+      "attachment_name": "G1R/tests/boundary_receipt_initial.json",
+      "git_blob_sha": "5d6ba89b5ea68b529cc4d8505ec2eae45fb3f206",
+      "sha256": "16d32b902e2f5d313a59a9c8cab65fb908b2992eb7995fd5791ec7064da24228",
+      "bytes": 9116,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G1R",
+      "source_path": "audit/P03_reconciliation/v1/tests/fixture_source.json",
+      "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+      "attachment_name": "G1R/tests/fixture_source.json",
+      "git_blob_sha": "8b99eb7763416d3855fbaaa84a7fd82b0e006fa0",
+      "sha256": "da098ddd24a6a1ae2b000fbb52912d83fc8fd5138dc3f171d37be96e76f5f313",
+      "bytes": 269,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/manifest.json",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/manifest.json",
+      "git_blob_sha": "c74849039753f452a612bbc80726aac07135ca35",
+      "sha256": "dfa1de344241187ace3f043bf692f73f28a480d87b541c01294781299f893257",
+      "bytes": 11696,
+      "verification": "connector readback"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/README.md",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/README.md",
+      "git_blob_sha": "997570726126ee874d636ca891895698f6214c40",
+      "sha256": "8c683f998614e3c6f3444bb8627cdee082ba398b77e30fd9b3290501707e338f",
+      "bytes": 925,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/analysis_pass1.provenance.json",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/analysis_pass1.provenance.json",
+      "git_blob_sha": "abef6c92ec290d17eff2ffce8c285cebcc2bfd70",
+      "sha256": "3be625c95a3f50732c6b5914e60b11b9d3e8159b02d3d38e9efbf83d234d8206",
+      "bytes": 411,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/benchmark_P04.csv",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/benchmark_P04.csv",
+      "git_blob_sha": "db21492297d1f7c6e24f32f39dcac8a86234a686",
+      "sha256": "6900af5134ba32bade80d2384d9946db15cb8fcb9907cc268fcc1a0fe667fdca",
+      "bytes": 1676,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/boundary_ports.json",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/boundary_ports.json",
+      "git_blob_sha": "3dd9815c5883793d78eaa613f0ea213f19e0d5ab",
+      "sha256": "722142324a1856479ad75be3d4940c7dde1a048bbe36e66603fe2b728854a016",
+      "bytes": 361690,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/data/README.md",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/data/README.md",
+      "git_blob_sha": "31d8094a5d7050f80f5519c158876984034645aa",
+      "sha256": "e57ea2e387e59f23fb598ecdc66305c35c2ffe22d62488d621a2fba7c3ec0dbf",
+      "bytes": 1210,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/data/initial_world_example.json",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/data/initial_world_example.json",
+      "git_blob_sha": "4857083f0bb1cadeccfb326e26d7640bb9a88fd1",
+      "sha256": "0feec6f68dfb0f59c484ecac98cc0c06ae29b8d5b1d4d12e5098c345cda97368",
+      "bytes": 1585,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/data/insee_pop_t4.csv",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/data/insee_pop_t4.csv",
+      "git_blob_sha": "1c451ec892edf6148319b8e44b59feabb484c129",
+      "sha256": "60069c19d03f71d1d0c2175ada75303fa02859bf6b43b4c3104013d2b206af84",
+      "bytes": 565,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/data_inventory.csv",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/data_inventory.csv",
+      "git_blob_sha": "3cf8069d5ec1e910442879dfb309a47e678d3d9b",
+      "sha256": "d1242757a04ffa2ddfecaa88c6afd74d5ffa672ff64677c3cd99fe86fa5d382c",
+      "bytes": 1989,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/decision_P04.md",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/decision_P04.md",
+      "git_blob_sha": "557bc5ca7cea581e4b145a7a5c7b48e5a59eae24",
+      "sha256": "9ab4be5852db728ce7624b3928200ba4fa511309083a306f5cf55983e74ee979",
+      "bytes": 3303,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/evidence/boundary_trace.json",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/evidence/boundary_trace.json",
+      "git_blob_sha": "5e447dcffbb22832fff1192ecb7034b88d8ed69d",
+      "sha256": "932796a15dc7aa04000689c8f6b659f7ab9fb039dc01c9367c854cf50f38955d",
+      "bytes": 26078,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/evidence/environment.json",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/evidence/environment.json",
+      "git_blob_sha": "c592dbb2b8c0fe1edae731683da8a8d045da7540",
+      "sha256": "ca640e2cc9a2499bca8f9bf52db8ce1f03d408fbdcd0bdb9885d0d17dd1d7351",
+      "bytes": 236,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/evidence/initial_schema_receipt.json",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/evidence/initial_schema_receipt.json",
+      "git_blob_sha": "eb0b52bc4aaf89452ea871030ed8dc8b6fc6e953",
+      "sha256": "d4d4297607a3c7b24c1d228864d9a028dc6a444fae6670b9a3cf4d0aba81b17e",
+      "bytes": 169,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/evidence/initialization_raw.json",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/evidence/initialization_raw.json",
+      "git_blob_sha": "0bdd3187d28333c4591491ef34329dae79fe0fb4",
+      "sha256": "1e2918778c825c2088ec977d0a44dca386cfa4b4134ee60e016f45eaab844dc0",
+      "bytes": 25847,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/evidence/input_receipt.json",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/evidence/input_receipt.json",
+      "git_blob_sha": "eb5da8d8883d2e7e3e0cdee919970c28f46abe44",
+      "sha256": "14ed9ffc26cb93f436810c445bac71012dc74ed3d47e659c536cb68878d84c9f",
+      "bytes": 1270,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/evidence/lumpability.json",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/evidence/lumpability.json",
+      "git_blob_sha": "b6d5fc3e633202d0c79abe1362581e354b047022",
+      "sha256": "cd4774527b6e8addb3f97bc729fba557ed73d1916d8f42ad899b471dc842fd34",
+      "bytes": 2781,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/evidence/pass1_uid_crosswalk.json",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/evidence/pass1_uid_crosswalk.json",
+      "git_blob_sha": "188184d6fcad05b9b94c981367f0acb4d6ea83f3",
+      "sha256": "169fd6f5403c20fdb10cc8a525734a7d1885a4a0829b3a10b3bcf9c3c10977f1",
+      "bytes": 48449,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/evidence/pilot_v1/benchmark_P04.csv",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/evidence/pilot_v1/benchmark_P04.csv",
+      "git_blob_sha": "24198c25c4847fa6be610937dc8eb3a15fe96557",
+      "sha256": "892a950a8035aa35d4eff395e73ea613a03dc83ebfd9ce72fe71158dda8b5b06",
+      "bytes": 1676,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/evidence/pilot_v1/boundary_trace.json",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/evidence/pilot_v1/boundary_trace.json",
+      "git_blob_sha": "d4942f7d4017a0f9a89ad8898579e82001afd788",
+      "sha256": "601b00facbd618b01f5cd59669058e882b867b90e1565e6b538f5da5febd3700",
+      "bytes": 26010,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/evidence/pilot_v1/environment.json",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/evidence/pilot_v1/environment.json",
+      "git_blob_sha": "c592dbb2b8c0fe1edae731683da8a8d045da7540",
+      "sha256": "ca640e2cc9a2499bca8f9bf52db8ce1f03d408fbdcd0bdb9885d0d17dd1d7351",
+      "bytes": 236,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/evidence/pilot_v1/incident.md",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/evidence/pilot_v1/incident.md",
+      "git_blob_sha": "05ffdee7e9411bcc67d5765e35f53ac6d4157c12",
+      "sha256": "f7386769733ee188a115b8c3852f4c3939ba7a9d7887cd885ae713d5e5341f36",
+      "bytes": 247,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/evidence/pilot_v1/initialization_raw.json",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/evidence/pilot_v1/initialization_raw.json",
+      "git_blob_sha": "c817f20aa46b3c3f91ed204ac0a70e65d5d93192",
+      "sha256": "4be36b017af2b1db48ef5405cd4d875a9fb2d987cdd2ffb4f4b49c484c49672f",
+      "bytes": 25847,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/evidence/pilot_v1/lumpability.json",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/evidence/pilot_v1/lumpability.json",
+      "git_blob_sha": "b6d5fc3e633202d0c79abe1362581e354b047022",
+      "sha256": "cd4774527b6e8addb3f97bc729fba557ed73d1916d8f42ad899b471dc842fd34",
+      "bytes": 2781,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/evidence/pilot_v1/refine_tests.json",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/evidence/pilot_v1/refine_tests.json",
+      "git_blob_sha": "7f51d3a8b43da4d054ea862346dbffb0bc7a5718",
+      "sha256": "b382b50cc133c88a755201181da066224b3e70497118f7b1c9444b6f15b6606d",
+      "bytes": 10331,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/evidence/pilot_v1/run_delta.py",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/evidence/pilot_v1/run_delta.py.txt",
+      "git_blob_sha": "8eeaa3aabbc81fc1b7557dfcef153bb1071a309a",
+      "sha256": "a240c22f2b257b17be49b925f9cad130363fb05f4b9fad9e77766765bdaf2c71",
+      "bytes": 16157,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/evidence/pilot_v1/run_stdout.json",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/evidence/pilot_v1/run_stdout.json",
+      "git_blob_sha": "367f121159097b78e101f1de05fcd5fc84c8c674",
+      "sha256": "611b2c893d064341e8bf784a766bdf577b834157ba98696670a71dd148cdef9d",
+      "bytes": 44,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/evidence/run_stdout.json",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/evidence/run_stdout.json",
+      "git_blob_sha": "b88188bed57483215565cf3655714671948c1078",
+      "sha256": "89a0499145aa8e27cff58192d23491f7f3dbf7749cc5f2a89ff622f257d02247",
+      "bytes": 44,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/gate_receipt.json",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/gate_receipt.json",
+      "git_blob_sha": "a066e778f6283d14cd0f8509e3ed13956bce6597",
+      "sha256": "3bcb2718f7d44b2e304aceb2217cc4d6e5685c567554bbefa801decc191df6c9",
+      "bytes": 1298,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/handoff.json",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/handoff.json",
+      "git_blob_sha": "7ebaa2608f839c38a077ebe706eea5652a477991",
+      "sha256": "888b450d62a7ce0645f8ab020013619470f6fb498ff735b7e5c5afc5aaf42cf2",
+      "bytes": 934,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/initial_world_schema.json",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/initial_world_schema.json",
+      "git_blob_sha": "4b366ed6fe2dd0092e9d3df6fbb99dfe5998784b",
+      "sha256": "ebb9f70d2cda84209a5636613b9ba1bae527ce2fccc41607e3593c31da0897c8",
+      "bytes": 1637,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/preregistration.json",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/preregistration.json",
+      "git_blob_sha": "0c426f771c88997711d3cdc8121012ef07808374",
+      "sha256": "c447f4f4a50e29f672c40fcb27732e6c7435c200742fe79cb0bdf922d8c70bec",
+      "bytes": 1996,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/profile_receipt.json",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/profile_receipt.json",
+      "git_blob_sha": "284dfca1be4614d309d91c06bc9d35db326b2a3d",
+      "sha256": "1406578b1a7e4d0c80c99150a8c14c1a16102d5b56400577a9bf881ae5a507f8",
+      "bytes": 1955,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/profile_source_refs.json",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/profile_source_refs.json",
+      "git_blob_sha": "17871cd78e65716f0ca285f7c1331b6c1203d17b",
+      "sha256": "dc1c5c961f842ca411afa0110e90eb3534886b9dd14ad7505d53cb141f910683",
+      "bytes": 800,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/refine_tests.json",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/refine_tests.json",
+      "git_blob_sha": "e97edc87d7d20a302128631304a961169baebafb",
+      "sha256": "52d4c55b916517cb5b6321310f656de6334b997f3245e251116a9b30423faa16",
+      "bytes": 10608,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/representation_contracts.jsonl",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/representation_contracts.jsonl",
+      "git_blob_sha": "188017c7016c196190bc7b11057a2b8763c07d15",
+      "sha256": "6086b5c3341e96f297f339e1af0f226d6bd288e87c3403c966cb48d94ff8efec",
+      "bytes": 122668,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/research_P04.md",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/research_P04.md",
+      "git_blob_sha": "78c1850ed32c56c681f741e5f000c4be095c97e2",
+      "sha256": "fe9128217b20273c9129bf083f3733479dfd7d6e6ad1dd0f279f49e0c31d4178",
+      "bytes": 2614,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/scripts/compile_profiles.mjs",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/scripts/compile_profiles.mjs.txt",
+      "git_blob_sha": "642c20d3031beff884192871c84259d694dd9230",
+      "sha256": "b82a3cb3c750b5d707572f77c309eb4c7ee44f29598b0c13a9b146422f659821",
+      "bytes": 3672,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/scripts/run_delta.py",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/scripts/run_delta.py.txt",
+      "git_blob_sha": "54e405cb4569b0a8e95d7286a58c5ce97884fdb6",
+      "sha256": "5ce2e9cccad45d222595db1972543bc37e51d9e9041763052c2c705bcf9fb87c",
+      "bytes": 16607,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/scripts/structural_audit.mjs",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/scripts/structural_audit.mjs.txt",
+      "git_blob_sha": "fc5e02367a86ebd7e6f21cfb1ba46abc024defda",
+      "sha256": "4d45f1ef79ec8f79c91dc47061cc528bbae970f2a376c34b48cd2338c9065e39",
+      "bytes": 5564,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/source_refs.json",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/source_refs.json",
+      "git_blob_sha": "b36d33413a39e561d25bc9bd691a91e09db03700",
+      "sha256": "cc04f645930b2cf413284edb76c4b11b5b1f328621951bafa66bd9cae5bd3a90",
+      "bytes": 1200,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/structural_receipt.json",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/structural_receipt.json",
+      "git_blob_sha": "2fb949b540d96870bf7c89231c6830fba03ef6b2",
+      "sha256": "fcc2667f4454e75d4cba4a6034f6fe64bc9ebc871f0e56eabfe56a56c2dea5ca",
+      "bytes": 1391,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/recovery/local_2026-12-16/manifest.json",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/recovery/local_2026-12-16/manifest.json",
+      "git_blob_sha": "5cb7075b10030a92318f294c3c6ad685dc07a76d",
+      "sha256": "17ffade779c18d2829da57f6e599f777221bdecece8455bb6792aede3f2be0aa",
+      "bytes": 7587,
+      "verification": "connector readback"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/recovery/local_2026-12-16/README.md",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/recovery/local_2026-12-16/README.md",
+      "git_blob_sha": "192216824c47d632d1b1b9daa221e363c32b77c9",
+      "sha256": "e55375e69428b6bfda4fa58e0cbb5c4c771a02fdee1fe4628af63a2b2efa32c9",
+      "bytes": 1569,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/recovery/local_2026-12-16/analysis_pass1.md",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/recovery/local_2026-12-16/analysis_pass1.md",
+      "git_blob_sha": "4be815669b135e9718b768ef40d8b35786ab46c9",
+      "sha256": "274411bd342c632522c170233896892fd66cbb73a3bf50016239ecc6fef7e043",
+      "bytes": 49047,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/recovery/local_2026-12-16/benchmark_P04.csv",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/recovery/local_2026-12-16/benchmark_P04.csv",
+      "git_blob_sha": "db21492297d1f7c6e24f32f39dcac8a86234a686",
+      "sha256": "6900af5134ba32bade80d2384d9946db15cb8fcb9907cc268fcc1a0fe667fdca",
+      "bytes": 1676,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/recovery/local_2026-12-16/data/README.md",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/recovery/local_2026-12-16/data/README.md",
+      "git_blob_sha": "31d8094a5d7050f80f5519c158876984034645aa",
+      "sha256": "e57ea2e387e59f23fb598ecdc66305c35c2ffe22d62488d621a2fba7c3ec0dbf",
+      "bytes": 1210,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/recovery/local_2026-12-16/data/initial_world_example.json",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/recovery/local_2026-12-16/data/initial_world_example.json",
+      "git_blob_sha": "4857083f0bb1cadeccfb326e26d7640bb9a88fd1",
+      "sha256": "0feec6f68dfb0f59c484ecac98cc0c06ae29b8d5b1d4d12e5098c345cda97368",
+      "bytes": 1585,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/recovery/local_2026-12-16/data/insee_pop_t4.csv",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/recovery/local_2026-12-16/data/insee_pop_t4.csv",
+      "git_blob_sha": "1c451ec892edf6148319b8e44b59feabb484c129",
+      "sha256": "60069c19d03f71d1d0c2175ada75303fa02859bf6b43b4c3104013d2b206af84",
+      "bytes": 565,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/recovery/local_2026-12-16/data_inventory.csv",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/recovery/local_2026-12-16/data_inventory.csv",
+      "git_blob_sha": "3cf8069d5ec1e910442879dfb309a47e678d3d9b",
+      "sha256": "d1242757a04ffa2ddfecaa88c6afd74d5ffa672ff64677c3cd99fe86fa5d382c",
+      "bytes": 1989,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/recovery/local_2026-12-16/decision_P04.md",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/recovery/local_2026-12-16/decision_P04.md",
+      "git_blob_sha": "557bc5ca7cea581e4b145a7a5c7b48e5a59eae24",
+      "sha256": "9ab4be5852db728ce7624b3928200ba4fa511309083a306f5cf55983e74ee979",
+      "bytes": 3303,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/recovery/local_2026-12-16/evidence/boundary_trace.json",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/recovery/local_2026-12-16/evidence/boundary_trace.json",
+      "git_blob_sha": "5e447dcffbb22832fff1192ecb7034b88d8ed69d",
+      "sha256": "932796a15dc7aa04000689c8f6b659f7ab9fb039dc01c9367c854cf50f38955d",
+      "bytes": 26078,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/recovery/local_2026-12-16/evidence/environment.json",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/recovery/local_2026-12-16/evidence/environment.json",
+      "git_blob_sha": "c592dbb2b8c0fe1edae731683da8a8d045da7540",
+      "sha256": "ca640e2cc9a2499bca8f9bf52db8ce1f03d408fbdcd0bdb9885d0d17dd1d7351",
+      "bytes": 236,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/recovery/local_2026-12-16/evidence/initial_schema_receipt.json",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/recovery/local_2026-12-16/evidence/initial_schema_receipt.json",
+      "git_blob_sha": "eb0b52bc4aaf89452ea871030ed8dc8b6fc6e953",
+      "sha256": "d4d4297607a3c7b24c1d228864d9a028dc6a444fae6670b9a3cf4d0aba81b17e",
+      "bytes": 169,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/recovery/local_2026-12-16/evidence/initialization_raw.json",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/recovery/local_2026-12-16/evidence/initialization_raw.json",
+      "git_blob_sha": "0bdd3187d28333c4591491ef34329dae79fe0fb4",
+      "sha256": "1e2918778c825c2088ec977d0a44dca386cfa4b4134ee60e016f45eaab844dc0",
+      "bytes": 25847,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/recovery/local_2026-12-16/evidence/input_receipt.json",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/recovery/local_2026-12-16/evidence/input_receipt.json",
+      "git_blob_sha": "eb5da8d8883d2e7e3e0cdee919970c28f46abe44",
+      "sha256": "14ed9ffc26cb93f436810c445bac71012dc74ed3d47e659c536cb68878d84c9f",
+      "bytes": 1270,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/recovery/local_2026-12-16/evidence/lumpability.json",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/recovery/local_2026-12-16/evidence/lumpability.json",
+      "git_blob_sha": "b6d5fc3e633202d0c79abe1362581e354b047022",
+      "sha256": "cd4774527b6e8addb3f97bc729fba557ed73d1916d8f42ad899b471dc842fd34",
+      "bytes": 2781,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/recovery/local_2026-12-16/evidence/pass1_uid_crosswalk.json",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/recovery/local_2026-12-16/evidence/pass1_uid_crosswalk.json",
+      "git_blob_sha": "188184d6fcad05b9b94c981367f0acb4d6ea83f3",
+      "sha256": "169fd6f5403c20fdb10cc8a525734a7d1885a4a0829b3a10b3bcf9c3c10977f1",
+      "bytes": 48449,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/recovery/local_2026-12-16/evidence/pilot_v1/benchmark_P04.csv",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/recovery/local_2026-12-16/evidence/pilot_v1/benchmark_P04.csv",
+      "git_blob_sha": "24198c25c4847fa6be610937dc8eb3a15fe96557",
+      "sha256": "892a950a8035aa35d4eff395e73ea613a03dc83ebfd9ce72fe71158dda8b5b06",
+      "bytes": 1676,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/recovery/local_2026-12-16/evidence/pilot_v1/boundary_trace.json",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/recovery/local_2026-12-16/evidence/pilot_v1/boundary_trace.json",
+      "git_blob_sha": "d4942f7d4017a0f9a89ad8898579e82001afd788",
+      "sha256": "601b00facbd618b01f5cd59669058e882b867b90e1565e6b538f5da5febd3700",
+      "bytes": 26010,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/recovery/local_2026-12-16/evidence/pilot_v1/environment.json",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/recovery/local_2026-12-16/evidence/pilot_v1/environment.json",
+      "git_blob_sha": "c592dbb2b8c0fe1edae731683da8a8d045da7540",
+      "sha256": "ca640e2cc9a2499bca8f9bf52db8ce1f03d408fbdcd0bdb9885d0d17dd1d7351",
+      "bytes": 236,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/recovery/local_2026-12-16/evidence/pilot_v1/incident.md",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/recovery/local_2026-12-16/evidence/pilot_v1/incident.md",
+      "git_blob_sha": "7a7bfc2ce7d793cf0ef0beb3e655db643ca5a369",
+      "sha256": "eeb3ddd4163f1482838828b5e5d4993cf0ee9323a0182af72a6e1c63db8b6e5b",
+      "bytes": 864,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/recovery/local_2026-12-16/evidence/pilot_v1/initialization_raw.json",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/recovery/local_2026-12-16/evidence/pilot_v1/initialization_raw.json",
+      "git_blob_sha": "c817f20aa46b3c3f91ed204ac0a70e65d5d93192",
+      "sha256": "4be36b017af2b1db48ef5405cd4d875a9fb2d987cdd2ffb4f4b49c484c49672f",
+      "bytes": 25847,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/recovery/local_2026-12-16/evidence/pilot_v1/lumpability.json",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/recovery/local_2026-12-16/evidence/pilot_v1/lumpability.json",
+      "git_blob_sha": "b6d5fc3e633202d0c79abe1362581e354b047022",
+      "sha256": "cd4774527b6e8addb3f97bc729fba557ed73d1916d8f42ad899b471dc842fd34",
+      "bytes": 2781,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/recovery/local_2026-12-16/evidence/pilot_v1/refine_tests.json",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/recovery/local_2026-12-16/evidence/pilot_v1/refine_tests.json",
+      "git_blob_sha": "7f51d3a8b43da4d054ea862346dbffb0bc7a5718",
+      "sha256": "b382b50cc133c88a755201181da066224b3e70497118f7b1c9444b6f15b6606d",
+      "bytes": 10331,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/recovery/local_2026-12-16/evidence/pilot_v1/run_delta.py",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/recovery/local_2026-12-16/evidence/pilot_v1/run_delta.py.txt",
+      "git_blob_sha": "8eeaa3aabbc81fc1b7557dfcef153bb1071a309a",
+      "sha256": "a240c22f2b257b17be49b925f9cad130363fb05f4b9fad9e77766765bdaf2c71",
+      "bytes": 16157,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/recovery/local_2026-12-16/evidence/pilot_v1/run_stdout.json",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/recovery/local_2026-12-16/evidence/pilot_v1/run_stdout.json",
+      "git_blob_sha": "367f121159097b78e101f1de05fcd5fc84c8c674",
+      "sha256": "611b2c893d064341e8bf784a766bdf577b834157ba98696670a71dd148cdef9d",
+      "bytes": 44,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/recovery/local_2026-12-16/evidence/run_stdout.json",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/recovery/local_2026-12-16/evidence/run_stdout.json",
+      "git_blob_sha": "b88188bed57483215565cf3655714671948c1078",
+      "sha256": "89a0499145aa8e27cff58192d23491f7f3dbf7749cc5f2a89ff622f257d02247",
+      "bytes": 44,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/recovery/local_2026-12-16/gate_receipt.json",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/recovery/local_2026-12-16/gate_receipt.json",
+      "git_blob_sha": "319d676315d1d7e19526fcfd9c0fddf87a278baf",
+      "sha256": "e006f00cf722899c32fb98e1ec06b156553d60432cb25410e2e0bd28da5286b9",
+      "bytes": 1441,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/recovery/local_2026-12-16/handoff.json",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/recovery/local_2026-12-16/handoff.json",
+      "git_blob_sha": "1d720f45d5791bb0554373c01c187ba9951f75bd",
+      "sha256": "1d8493c3f52297945b40ed8a20124404a27e06edc4c0f7147d4c51d47f4bd7e5",
+      "bytes": 1561,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/recovery/local_2026-12-16/initial_world_schema.json",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/recovery/local_2026-12-16/initial_world_schema.json",
+      "git_blob_sha": "4b366ed6fe2dd0092e9d3df6fbb99dfe5998784b",
+      "sha256": "ebb9f70d2cda84209a5636613b9ba1bae527ce2fccc41607e3593c31da0897c8",
+      "bytes": 1637,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/recovery/local_2026-12-16/preregistration.json",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/recovery/local_2026-12-16/preregistration.json",
+      "git_blob_sha": "0c426f771c88997711d3cdc8121012ef07808374",
+      "sha256": "c447f4f4a50e29f672c40fcb27732e6c7435c200742fe79cb0bdf922d8c70bec",
+      "bytes": 1996,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/recovery/local_2026-12-16/publication_verification.json",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/recovery/local_2026-12-16/publication_verification.json",
+      "git_blob_sha": "4a89e1aac92ba20dbc10fc2504f7c802f0ba2f63",
+      "sha256": "0b3a1fe17db483cb3bec7c54b2fb3360de263599ba54f8b0711a6af66c675bdd",
+      "bytes": 1101,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/recovery/local_2026-12-16/refine_tests.json",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/recovery/local_2026-12-16/refine_tests.json",
+      "git_blob_sha": "e97edc87d7d20a302128631304a961169baebafb",
+      "sha256": "52d4c55b916517cb5b6321310f656de6334b997f3245e251116a9b30423faa16",
+      "bytes": 10608,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/recovery/local_2026-12-16/research_P04.md",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/recovery/local_2026-12-16/research_P04.md",
+      "git_blob_sha": "6a74f0fae99cf07d2ab41139030d845d35d7ec78",
+      "sha256": "8a07bf6d4b446f7e45785742b8f80e5b618d9eee86330daa7e97cd3de487f0df",
+      "bytes": 6535,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v2",
+      "source_path": "audit/P04/v2/recovery/local_2026-12-16/scripts/run_delta.py",
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "attachment_name": "P04v2/recovery/local_2026-12-16/scripts/run_delta.py.txt",
+      "git_blob_sha": "54e405cb4569b0a8e95d7286a58c5ce97884fdb6",
+      "sha256": "5ce2e9cccad45d222595db1972543bc37e51d9e9041763052c2c705bcf9fb87c",
+      "bytes": 16607,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G2",
+      "source_path": "audit/P02/v2/M40_port_spec.json",
+      "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "attachment_name": "G2/M40_port_spec.json",
+      "git_blob_sha": "c163cf5c74ae8dc8caf253d7a6d7cc0b4271fbf2",
+      "sha256": "fec337cc87943fc928491bb5d17dde303b278a19e3efc1d683bfba36fc92ff52",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G2",
+      "source_path": "audit/P02/v2/README.md",
+      "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "attachment_name": "G2/README.md",
+      "git_blob_sha": "a47f4f615d282c46e4f1f40c8a71bb8741907672",
+      "sha256": "8752d9c236519073c81876556bf40f6c25a2f38fed7f212b6efbca6687013835",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G2",
+      "source_path": "audit/P02/v2/candidate_items.jsonl",
+      "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "attachment_name": "G2/candidate_items.jsonl",
+      "git_blob_sha": "4ef6cdd07b46ee3219f7f72a5d8f391e43eb8b25",
+      "sha256": "255c4676b02eca753d538ed2dcdd4ebccfd765718f0c5a97879545ecf4240078",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G2",
+      "source_path": "audit/P02/v2/crosswalk.csv",
+      "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "attachment_name": "G2/crosswalk.csv",
+      "git_blob_sha": "6a0dc2df8a9c94132f7e37dc1e8e2824121aafc2",
+      "sha256": "8e65969b3a7dfb5b5655c0ccfc50f57038f765b3ddda1b9ab165ec821504134f",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G2",
+      "source_path": "audit/P02/v2/dependency_edges.csv",
+      "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "attachment_name": "G2/dependency_edges.csv",
+      "git_blob_sha": "2ae057bba706ede5bfc7faf7543cf4f4268e97cf",
+      "sha256": "61cd8e4dd3e1577d5084b8ef199daa472b11f4dee4c77edeffdebc0ed27ff620",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G2",
+      "source_path": "audit/P02/v2/functional_hierarchy.json",
+      "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "attachment_name": "G2/functional_hierarchy.json",
+      "git_blob_sha": "daf0d6646822296f463ea90da9a9cb9bb0cca943",
+      "sha256": "06624358a088e32701fdc76a5dab0daaef6d0da4938cbd00b36bb49a0bfdd2ff",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G2",
+      "source_path": "audit/P02/v2/gaps.csv",
+      "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "attachment_name": "G2/gaps.csv",
+      "git_blob_sha": "a71a2fb5261f3fdd81fccd59a0bd778bc1ffa7fe",
+      "sha256": "26e22ed294fda9400e0e4ac0f9d391523476f94d19446f34c94ab8cd085ada04",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G2",
+      "source_path": "audit/P02/v2/gate_receipt.json",
+      "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "attachment_name": "G2/gate_receipt.json",
+      "git_blob_sha": "2c20d97078733b8ac83aeefeef35e1138adc076e",
+      "sha256": "506b3b76acdf4995e0722904b3fbe16ae013948cd1265181585841bef4488b96",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G2",
+      "source_path": "audit/P02/v2/historical_producer_routes.jsonl",
+      "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "attachment_name": "G2/historical_producer_routes.jsonl",
+      "git_blob_sha": "ad1bf8a5d54a542ed5dbb280bce280ecb5338c40",
+      "sha256": "00c78934906c05553a8ea56c83291ede40e966481f6a6e85af4a4cc35dcf9236",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G2",
+      "source_path": "audit/P02/v2/historical_schema_fields.json",
+      "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "attachment_name": "G2/historical_schema_fields.json",
+      "git_blob_sha": "c05077e7df1adc4ba37cae35691f63f83305afde",
+      "sha256": "0b5c4041c331fedcc413af96f082303f30caf9268f8c5a6aecf414c30f4b508c",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G2",
+      "source_path": "audit/P02/v2/item_contracts/commun.jsonl",
+      "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "attachment_name": "G2/item_contracts/commun.jsonl",
+      "git_blob_sha": "b9ff8b5713c49e099af29b730c7bf54c0a7edf37",
+      "sha256": "45ef0d302e478099bb3b5d3b0574919647a01ecfa08cf9a7edbc55742c3b1b0d",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G2",
+      "source_path": "audit/P02/v2/item_contracts/espece.jsonl",
+      "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "attachment_name": "G2/item_contracts/espece.jsonl",
+      "git_blob_sha": "e3d77b737f30f38da969ed7c0fb5c43947df860a",
+      "sha256": "854a3c26422106ad601db6da16f3f0635f23bc29bfe5edbac1fe428ac3be58a9",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G2",
+      "source_path": "audit/P02/v2/item_contracts/foyer_equipage.jsonl",
+      "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "attachment_name": "G2/item_contracts/foyer_equipage.jsonl",
+      "git_blob_sha": "e8f272a9b85d41f51fc329fe4445a58cd9430046",
+      "sha256": "87cb1703ab814f42f0d014746ae2ec6312ce7e800e0fefdee4eca63f3972e2f2",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G2",
+      "source_path": "audit/P02/v2/item_contracts/individu.jsonl",
+      "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "attachment_name": "G2/item_contracts/individu.jsonl",
+      "git_blob_sha": "f7763652f2d6dba4f7841e5a0d40f8e7a239b077",
+      "sha256": "bfb9dc1a655299a1f822e223643f41eef7fd5554aebdac0979e797f5cf22d59a",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G2",
+      "source_path": "audit/P02/v2/item_contracts/polity_colonie.jsonl",
+      "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "attachment_name": "G2/item_contracts/polity_colonie.jsonl",
+      "git_blob_sha": "5f61f8199df278206aa1a21ffeae087a97632b1e",
+      "sha256": "aab822df18dbf0891ba4a77df1bc2550e8d1743e77614ab877446aa8c1cb50ee",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G2",
+      "source_path": "audit/P02/v2/item_contracts/unscoped.jsonl",
+      "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "attachment_name": "G2/item_contracts/unscoped.jsonl",
+      "git_blob_sha": "fc9eb35a66ab5933c3f02986827b5a5882e6c4ef",
+      "sha256": "146f178b0b8da99844c5fa7ea78a6b3e79b7484f88958e2952a49a61fa6fa46e",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G2",
+      "source_path": "audit/P02/v2/item_contracts/village_ilot.jsonl",
+      "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "attachment_name": "G2/item_contracts/village_ilot.jsonl",
+      "git_blob_sha": "feba8e36096da2e8a09df67c854cceb1676f6bba",
+      "sha256": "bc6cb76bc0c71fb37f12424285e815eb9341ad1cd49f435f11682556dcfdd26c",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G2",
+      "source_path": "audit/P02/v2/item_contracts/ville.jsonl",
+      "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "attachment_name": "G2/item_contracts/ville.jsonl",
+      "git_blob_sha": "1ae635aaa393920bc01f14e8e48aa56fe2b5eb4c",
+      "sha256": "85094472d0792615aee23c202010c00ad745f2ed200fd507d3266b9f91db89e6",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G2",
+      "source_path": "audit/P02/v2/mechanism_contracts_candidates.jsonl",
+      "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "attachment_name": "G2/mechanism_contracts_candidates.jsonl",
+      "git_blob_sha": "79c75b6cc07291c76fc6b9d29b8335f6a80baf51",
+      "sha256": "c53175f876a28291e361097c76b9b4a4868216e14f39032bfc9b654a37348e0d",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G2",
+      "source_path": "audit/P02/v2/producer_role_rules.json",
+      "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "attachment_name": "G2/producer_role_rules.json",
+      "git_blob_sha": "1ee9a213002235945ae2033adea859b855a74e5c",
+      "sha256": "cbe38b7897ef0a7c2f242133648e8d917f2143cbefad4decfde0b57851e0025c",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G2",
+      "source_path": "audit/P02/v2/review_receipt.json",
+      "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "attachment_name": "G2/review_receipt.json",
+      "git_blob_sha": "e6470d7514a3848f0913e3f2ab695618182da09c",
+      "sha256": "c43db2ad555ca96798e86a98565d4b5984ccc4e073cebc8d2cee52e5d513f476",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G2",
+      "source_path": "audit/P02/v2/scc_plan.json",
+      "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "attachment_name": "G2/scc_plan.json",
+      "git_blob_sha": "37eff1de9563c7696d3ab3c748cf84720c4274b8",
+      "sha256": "b74a57cbdb6684c5293e4df293a207f58bdb8a5958cd0d2922d8e2c1d7491f25",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G2",
+      "source_path": "audit/P02/v2/source_manifest.json",
+      "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "attachment_name": "G2/source_manifest.json",
+      "git_blob_sha": "7aeb1a129daf101abb570d92b6dd48eecd72f1d1",
+      "sha256": "b024c758a8502609fdc11c8bbe564aabc6249fd3637e935fe6ee0d94f38b17e0",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "G2",
+      "source_path": "audit/P02/v2/specialized_mechanism_review.jsonl",
+      "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "attachment_name": "G2/specialized_mechanism_review.jsonl",
+      "git_blob_sha": "6e13d6534dc7c5ffaca579d7401f33fd1added26",
+      "sha256": "2c8d5593e9a01ad715520638f4bb9d102b640194f9c6c337ea0dd82d5ca578fd",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04x",
+      "source_path": "archive reconstruction README.md",
+      "commit": "a7d5b12b72bb53c68e1a1887867cbc756284ca93",
+      "attachment_name": "P04x/reconstruction/README.md",
+      "git_blob_sha": "62a2686f9178e39e3492177b4b0fd472f0da995c",
+      "sha256": "5917fabb38117a11c819f8582f8f040ccfa930a007cbfc05bed736b912235be3",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04x",
+      "source_path": "archive reconstruction benchmark_P04x.csv",
+      "commit": "a7d5b12b72bb53c68e1a1887867cbc756284ca93",
+      "attachment_name": "P04x/reconstruction/benchmark_P04x.csv",
+      "git_blob_sha": "0b55b79f87c76ec94603cea4ce20c1bee6075793",
+      "sha256": "f6cc32828cd5f9aff4b75f3978c93a0a308e4a46d5f03d3441dde6896f3d0197",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04x",
+      "source_path": "archive reconstruction boundary_ports.json",
+      "commit": "a7d5b12b72bb53c68e1a1887867cbc756284ca93",
+      "attachment_name": "P04x/reconstruction/boundary_ports.json",
+      "git_blob_sha": "5d72d9edcffba0aa06cbd41819b9c82cf79856b6",
+      "sha256": "9b048f24eb3d800f328a05e868416e85946eaa29071976cfa627400e61f40de0",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04x",
+      "source_path": "archive reconstruction data_inventory.csv",
+      "commit": "a7d5b12b72bb53c68e1a1887867cbc756284ca93",
+      "attachment_name": "P04x/reconstruction/data_inventory.csv",
+      "git_blob_sha": "d69252969a4eadc4312fe51cbda8e4f29f710d5b",
+      "sha256": "c40bd96046ca85819c987e08312e53045c22cb064458381fe79661c4b9ae7ac6",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04x",
+      "source_path": "archive reconstruction decision_P04x.md",
+      "commit": "a7d5b12b72bb53c68e1a1887867cbc756284ca93",
+      "attachment_name": "P04x/reconstruction/decision_P04x.md",
+      "git_blob_sha": "a00dde46dd7930737bc088d2a3a14df0f7eff7a0",
+      "sha256": "743acf9310952c25ac5067391d84f187d17b84d30cd947b152092c5c7e6655",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04x",
+      "source_path": "archive reconstruction evidence/G2_binding_receipt.json",
+      "commit": "a7d5b12b72bb53c68e1a1887867cbc756284ca93",
+      "attachment_name": "P04x/reconstruction/evidence/G2_binding_receipt.json",
+      "git_blob_sha": "069f640de35f3354ac6bc1f89dafb63f06d593db",
+      "sha256": "5d94d03f624cc47da546f9a6e988476c2cc3be29ed2020cf28d276b097c6c2",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04x",
+      "source_path": "archive reconstruction evidence/archive_verification.json",
+      "commit": "a7d5b12b72bb53c68e1a1887867cbc756284ca93",
+      "attachment_name": "P04x/reconstruction/evidence/archive_verification.json",
+      "git_blob_sha": "a8bf961583f28fffe595b9aaf7f2f9d8cf68ef16",
+      "sha256": "ddc92c9b81279f3c5c8969300b562747879b5a70c3c6a87d2eb46635fde9984e",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04x",
+      "source_path": "archive reconstruction evidence/execution_receipt.json",
+      "commit": "a7d5b12b72bb53c68e1a1887867cbc756284ca93",
+      "attachment_name": "P04x/reconstruction/evidence/execution_receipt.json",
+      "git_blob_sha": "c42b5d6788bf026f2e76578a969a4bdf584cda02",
+      "sha256": "4881ee48d019e7cd6affbe61a11a3bb11d3abdcd8659f664297d8ebb91bf7fb4",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04x",
+      "source_path": "archive reconstruction evidence/raw/all_results_reconstruction.json",
+      "commit": "a7d5b12b72bb53c68e1a1887867cbc756284ca93",
+      "attachment_name": "P04x/reconstruction/evidence/raw/all_results_reconstruction.json",
+      "git_blob_sha": "8a35a706d30fa3662f7a903316dbcf4d4b3869d4",
+      "sha256": "89cff64e907ea25094298667ece97a08f26269cbae997f6fba46dfb2c97ba3fb",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04x",
+      "source_path": "archive reconstruction evidence/replay_receipt.json",
+      "commit": "a7d5b12b72bb53c68e1a1887867cbc756284ca93",
+      "attachment_name": "P04x/reconstruction/evidence/replay_receipt.json",
+      "git_blob_sha": "14c65edf27fb14d6922e77ec8a048007559aaa76",
+      "sha256": "008494719cb29f9091f2b427d68e1c0d79bcccc7490f9e12e0ed37ea5772929c",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04x",
+      "source_path": "archive reconstruction family_representation_policies.json",
+      "commit": "a7d5b12b72bb53c68e1a1887867cbc756284ca93",
+      "attachment_name": "P04x/reconstruction/family_representation_policies.json",
+      "git_blob_sha": "4644e0540032c1188b0a88ab279284e8ba709be9",
+      "sha256": "ca83d1d2c9c08d6baa7c24a24e89aac7123362d5e6555fe3321ad67e8aed6896",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04x",
+      "source_path": "archive reconstruction initial_world_schema.json",
+      "commit": "a7d5b12b72bb53c68e1a1887867cbc756284ca93",
+      "attachment_name": "P04x/reconstruction/initial_world_schema.json",
+      "git_blob_sha": "6dd3783a418209e6a269ce80e587da776443e6f4",
+      "sha256": "bbc919936e83ca4a063e102b62a9e76a2eb7acc49becebaf01261dd0b4988bb0",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04x",
+      "source_path": "archive reconstruction interfaces/P05_interface.json",
+      "commit": "a7d5b12b72bb53c68e1a1887867cbc756284ca93",
+      "attachment_name": "P04x/reconstruction/interfaces/P05_interface.json",
+      "git_blob_sha": "1b0230774a83c70a500dd005fc22c1d08b415f69",
+      "sha256": "f73fff49b4792c68ece3e6fb8a8dc522d8fc6eed9c6b9b30ef6e0716fa1648f8",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04x",
+      "source_path": "archive reconstruction preregistration_reconstruction.json",
+      "commit": "a7d5b12b72bb53c68e1a1887867cbc756284ca93",
+      "attachment_name": "P04x/reconstruction/preregistration_reconstruction.json",
+      "git_blob_sha": "ab42b79fc3919c702c1848991aba3d7a5787f9e2",
+      "sha256": "e56ceaa0ff49475c42ca6fc8eb8a6a70cf244cb8da795433c669e15dd1ded1ce",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04x",
+      "source_path": "archive reconstruction refine_tests.json",
+      "commit": "a7d5b12b72bb53c68e1a1887867cbc756284ca93",
+      "attachment_name": "P04x/reconstruction/refine_tests.json",
+      "git_blob_sha": "25239043a65254e0313bd4a2d4ac581828c50f65",
+      "sha256": "aec6d9ce4e0fb4062355e0669aa0a51f451f974045ac967183a19edfcda079ac",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04x",
+      "source_path": "archive reconstruction representation_contracts.jsonl",
+      "commit": "a7d5b12b72bb53c68e1a1887867cbc756284ca93",
+      "attachment_name": "P04x/reconstruction/representation_contracts.jsonl",
+      "git_blob_sha": "3a3166ace9afc4199d328b4a04afc38d8a4d6d5f",
+      "sha256": "a046c03983366077d7cae73c42e1fad641d60c6cd2a4270607bc546e02188a2c",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04x",
+      "source_path": "archive reconstruction research_P04x.md",
+      "commit": "a7d5b12b72bb53c68e1a1887867cbc756284ca93",
+      "attachment_name": "P04x/reconstruction/research_P04x.md",
+      "git_blob_sha": "8a80e92fc5b83b54842be534856deec8aaf17ae2",
+      "sha256": "187d0ef86ec7fa0e2d4dbafa3590970db0a20f80b8f779805588631d62021c6b",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04x",
+      "source_path": "archive reconstruction run_manifest.json",
+      "commit": "a7d5b12b72bb53c68e1a1887867cbc756284ca93",
+      "attachment_name": "P04x/reconstruction/run_manifest.json",
+      "git_blob_sha": "fc322188dfae2da7ec505c7928fd580ead8b7501",
+      "sha256": "14156e5d29daecc4fbe8d55831612d5eea3dc308c2524619cffdc4adf77b7f88",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04x",
+      "source_path": "archive reconstruction scripts/run_campaign.py",
+      "commit": "a7d5b12b72bb53c68e1a1887867cbc756284ca93",
+      "attachment_name": "P04x/reconstruction/scripts/run_campaign.py.txt",
+      "git_blob_sha": "ba0dcdc9be2b2961c30a0837d56acfe42b6907ec",
+      "sha256": "b936f2690ce564f369aa3e808375f4c4cfb682f0c52528e3c8a5aede9e1f4ae8",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04x",
+      "source_path": "archive reconstruction sources/P04x_research_original_report.md",
+      "commit": "a7d5b12b72bb53c68e1a1887867cbc756284ca93",
+      "attachment_name": "P04x/reconstruction/sources/P04x_research_original_report.md",
+      "git_blob_sha": "d651b21c86f432ea580d1fc950d9cb8e6e0dcf16",
+      "sha256": "539a719c1cf814426e707be3f0d4daf4352c64f56bdbc4ef121882e866cba491",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "prototype_snapshot_G2",
+      "source_path": "data/SOURCES.md",
+      "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "attachment_name": "prototype_snapshot_G2/data/SOURCES.md",
+      "git_blob_sha": "e6233c6dfbda23f2779229f30d2bbfb6dce0baaa",
+      "sha256": "5e39b3ddce870c65c305fecdb5a2c96ecdaf2ea536a03208a62468cfcc4d9f44",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "prototype_snapshot_G2",
+      "source_path": "data/catalogue/blocked_items.json",
+      "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "attachment_name": "prototype_snapshot_G2/data/catalogue/blocked_items.json",
+      "git_blob_sha": "fc9bbb577862303ce37e731c852c7774880c1eb7",
+      "sha256": "3740c57df620e2437093c9e118692b6c618c1440690f936805699d72ac875930",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "prototype_snapshot_G2",
+      "source_path": "data/catalogue/compile_summary.json",
+      "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "attachment_name": "prototype_snapshot_G2/data/catalogue/compile_summary.json",
+      "git_blob_sha": "a89973cb2adc722b73f5c3b664be9960e8bec1a7",
+      "sha256": "930732646e3928ac6f55d5bd7fdad0aef4cea916a748b48a9ea3caf7ad2baf04",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "prototype_snapshot_G2",
+      "source_path": "data/catalogue/dependency_audit.json",
+      "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "attachment_name": "prototype_snapshot_G2/data/catalogue/dependency_audit.json",
+      "git_blob_sha": "2f24f65ecd4ea604b417b522932a830a0686d245",
+      "sha256": "1d7211682631ea061ede7daa58d4d3c0b40138ef34d7259c89867f49b3589942",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "prototype_snapshot_G2",
+      "source_path": "data/catalogue/fixtures_spec.json",
+      "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "attachment_name": "prototype_snapshot_G2/data/catalogue/fixtures_spec.json",
+      "git_blob_sha": "ee51e0318dcc298125f12d245f9405b3658a65e4",
+      "sha256": "d28239daf01cba2b7a254729d60815cdef27d75da0f867afda5dd8e164b3939d",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "prototype_snapshot_G2",
+      "source_path": "data/catalogue/individual_compilation.json",
+      "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "attachment_name": "prototype_snapshot_G2/data/catalogue/individual_compilation.json",
+      "git_blob_sha": "03ec762b88035b4754e19d5c556bdcdca3fec049",
+      "sha256": "e3de868fa5d9b9ccab95d9e49169ea226d616a71e52599906ee43c2a741f631d",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "prototype_snapshot_G2",
+      "source_path": "data/catalogue/kernel_contracts.json",
+      "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "attachment_name": "prototype_snapshot_G2/data/catalogue/kernel_contracts.json",
+      "git_blob_sha": "28a07b0622d99e7a77ecd09e55d2aca20c71287c",
+      "sha256": "06955d57c9b37086d42068ea0e0ef9499111bec84fb39d4d5fc7fd257762f718",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "prototype_snapshot_G2",
+      "source_path": "data/catalogue/kernels_reference.py",
+      "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "attachment_name": "prototype_snapshot_G2/data/catalogue/kernels_reference.py.txt",
+      "git_blob_sha": "f7237b428706fadf57857ff1160cd7ee7702339c",
+      "sha256": "9ae83a235a329eaf3b1725211490d6a448b696f4ce49e3bf85b0bcb7ec60852a",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "prototype_snapshot_G2",
+      "source_path": "data/catalogue/registre_individu_arbitre.json",
+      "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "attachment_name": "prototype_snapshot_G2/data/catalogue/registre_individu_arbitre.json",
+      "git_blob_sha": "df623267fe45c1cee789dc5ea74a1651d71e5244",
+      "sha256": "5a563c70b14240fc20c83612beafca8ed9dc757756d93af71f86d5ce6394381f",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "prototype_snapshot_G2",
+      "source_path": "data/catalogue/semantic_choices.json",
+      "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "attachment_name": "prototype_snapshot_G2/data/catalogue/semantic_choices.json",
+      "git_blob_sha": "854b0a29a9f2cc4f2f542216c4e2d13142927ea3",
+      "sha256": "ed72e065ec0c95e33232c1d6eff6a304a09c0824c2a167d7957c35d5e1eb4eec",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "prototype_snapshot_G2",
+      "source_path": "data/evidence_bindings.json",
+      "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "attachment_name": "prototype_snapshot_G2/data/evidence_bindings.json",
+      "git_blob_sha": "f8d62314e62cc34c0b4e8839c4b66f9eb6ab6647",
+      "sha256": "ede16732c051c727c672353a55c5cf327a7cdbf1dec03cf0e98847a7217a21b4",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "prototype_snapshot_G2",
+      "source_path": "data/game/default_parameters.json",
+      "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "attachment_name": "prototype_snapshot_G2/data/game/default_parameters.json",
+      "git_blob_sha": "12be0a2b8c6d1cf0e0f4cd9e0245a13863fa002b",
+      "sha256": "cb8875825daf5811e75a41481644233aa1d6e77e31e76aab15ba41665ca939e9",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "prototype_snapshot_G2",
+      "source_path": "data/game/individual_links.json",
+      "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "attachment_name": "prototype_snapshot_G2/data/game/individual_links.json",
+      "git_blob_sha": "fb98342957f9ef319f1d160860579c6616bf2152",
+      "sha256": "121c232668ff0e04275d53a90b3144435dc670ba05e79c6a7126ca7a8e7b9d44",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "prototype_snapshot_G2",
+      "source_path": "data/game/schema_game.json",
+      "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "attachment_name": "prototype_snapshot_G2/data/game/schema_game.json",
+      "git_blob_sha": "51fd49b66697eadbe8cfcd86683b4aa9e803dfec",
+      "sha256": "066b71ab940afb80b007ff787a3a3df7af080cbf6efb60baea8992e16edcbd65",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "prototype_snapshot_G2",
+      "source_path": "data/game/social_household.json",
+      "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "attachment_name": "prototype_snapshot_G2/data/game/social_household.json",
+      "git_blob_sha": "6413ae5db54c58d6c4f1868782a8a069601ff9bd",
+      "sha256": "62744b46ed5646a6dde116889d1f67db49b2de6d6628c4ea8d3e9b5e53e7c2ec",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "prototype_snapshot_G2",
+      "source_path": "data/game/social_parameters.json",
+      "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "attachment_name": "prototype_snapshot_G2/data/game/social_parameters.json",
+      "git_blob_sha": "7cce720abdd12a0ead25eae1965a6b1642679859",
+      "sha256": "6b7ab93f724edee04298284874e472252145847cc4f8288a0d8450650ad0e0f9",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "prototype_snapshot_G2",
+      "source_path": "docs/causalite_sociale.md",
+      "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "attachment_name": "prototype_snapshot_G2/docs/causalite_sociale.md",
+      "git_blob_sha": "a2e91f04708c0b81863da9d035f8ccbb1a9b9d87",
+      "sha256": "c1cef2764aaf5838134141cbb2e41a27130dac9651ec84fb051c86c2cd5f7824",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "prototype_snapshot_G2",
+      "source_path": "pyproject.toml",
+      "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "attachment_name": "prototype_snapshot_G2/pyproject.toml.txt",
+      "git_blob_sha": "0c236edc6d6ec7b874c2fc6937e73300752edd50",
+      "sha256": "85fccb198eff1ae51d87e3b0715b0ac27f2f6732ab09d10e663b306087b0fbad",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "prototype_snapshot_G2",
+      "source_path": "results/catalogue_status.json",
+      "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "attachment_name": "prototype_snapshot_G2/results/catalogue_status.json",
+      "git_blob_sha": "03ec762b88035b4754e19d5c556bdcdca3fec049",
+      "sha256": "e3de868fa5d9b9ccab95d9e49169ea226d616a71e52599906ee43c2a741f631d",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "prototype_snapshot_G2",
+      "source_path": "results/summary.json",
+      "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "attachment_name": "prototype_snapshot_G2/results/summary.json",
+      "git_blob_sha": "e02393643d41b56d0ba8c7c674f3504298721f1d",
+      "sha256": "ff1b46be0d551485f5e05ee821827a000fc8baa71f08ecd0dd4c5711f0264b0a",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "prototype_snapshot_G2",
+      "source_path": "worldfit/fitter.py",
+      "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "attachment_name": "prototype_snapshot_G2/worldfit/fitter.py.txt",
+      "git_blob_sha": "c77b93e571a30ca9514ab846a1074ae05060cca9",
+      "sha256": "1ae8224d742d39c808e145b956ea7c46c23f0d22de88b8f2d3623188337a1373",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "prototype_snapshot_G2",
+      "source_path": "worldfit/game_core.py",
+      "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "attachment_name": "prototype_snapshot_G2/worldfit/game_core.py.txt",
+      "git_blob_sha": "e5d44dcb5551dcf7624e3c04e16d014da232c376",
+      "sha256": "399be61ea55a85888cecf73581f43fab8e58dd8aa6f6f39e2884ad54cd68874f",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "prototype_snapshot_G2",
+      "source_path": "worldfit/game_links.py",
+      "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "attachment_name": "prototype_snapshot_G2/worldfit/game_links.py.txt",
+      "git_blob_sha": "16bb28e42e0e081d1ef12f2d4fadd1f1559060a3",
+      "sha256": "74ce3a7433bb50fe33f6752644d68a2c59b6e8fc6ac9173bc88e5ed30d79ab00",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "prototype_snapshot_G2",
+      "source_path": "worldfit/kernels.py",
+      "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "attachment_name": "prototype_snapshot_G2/worldfit/kernels.py.txt",
+      "git_blob_sha": "f7237b428706fadf57857ff1160cd7ee7702339c",
+      "sha256": "9ae83a235a329eaf3b1725211490d6a448b696f4ce49e3bf85b0bcb7ec60852a",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "prototype_snapshot_G2",
+      "source_path": "worldfit/pipeline.py",
+      "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "attachment_name": "prototype_snapshot_G2/worldfit/pipeline.py.txt",
+      "git_blob_sha": "551110f55b195e6fc7db1453477ab2f8eaf33199",
+      "sha256": "541249677700bba7fcb03af7c15d02403552d0c4d2557be8e3a7aedb52500ebd",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "prototype_snapshot_G2",
+      "source_path": "worldfit/runtime.py",
+      "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "attachment_name": "prototype_snapshot_G2/worldfit/runtime.py.txt",
+      "git_blob_sha": "01bee707c55cb5eb460d048d7b2fb23cb6ac19bb",
+      "sha256": "6e19f8311b85a8041ef33dde78fad6d70481034d6e0a95593c00a0423863b277",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "prototype_snapshot_G2",
+      "source_path": "worldfit/social_life.py",
+      "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "attachment_name": "prototype_snapshot_G2/worldfit/social_life.py.txt",
+      "git_blob_sha": "6da1e2e6207a3628618c1cd3654e0fe4aea61574",
+      "sha256": "5bc01267c0623aeac4596247ffbcea418ecc4a65a2d11dd37fea59ad89288219",
+      "bytes": null,
+      "verification": "original manifest or local verified archive blob; Git object reused"
+    },
+    {
+      "source": "P04v1",
+      "source_path": "audit/P04/representation_profiles.json",
+      "commit": "2e7a104349191e543ad5aaa5e89c81e4b0774319",
+      "attachment_name": "P04v1/representation_profiles.json",
+      "git_blob_sha": "556bc9dafe7de01f21d7e6e89ada80079b8a8d53",
+      "sha256": "51900c99885bcc609b79c7761f094238a0e67b6b0b948867a18b2a8f647163e8",
+      "bytes": 6828,
+      "verification": "connector UTF-8 readback"
+    },
+    {
+      "source": "P04v1",
+      "source_path": "audit/P04/historical_family_routes.jsonl",
+      "commit": "2e7a104349191e543ad5aaa5e89c81e4b0774319",
+      "attachment_name": "P04v1/historical_family_routes.jsonl",
+      "git_blob_sha": "2d89fd8905eb4dfa572b55c3981673a13ec08842",
+      "sha256": "a6e52dba4fa5cc2b27cee883d1e15d5ac9b6202acea4affe1d34430976dc70db",
+      "bytes": 65234,
+      "verification": "connector UTF-8 readback"
+    },
+    {
+      "source": "P04v1",
+      "source_path": "audit/P04/routing_receipt.json",
+      "commit": "2e7a104349191e543ad5aaa5e89c81e4b0774319",
+      "attachment_name": "P04v1/routing_receipt.json",
+      "git_blob_sha": "d637bbe6823f29041e5dcf5a33c06f007e902424",
+      "sha256": "46fca5bc9e5c2f4297e55926cd637ef64b64cb20a396fe2a3dd6546ffa8aba8e",
+      "bytes": 2463,
+      "verification": "connector UTF-8 readback"
+    },
+    {
+      "source": "P04v1",
+      "source_path": "audit/P04/reported_results_receipt.json",
+      "commit": "2e7a104349191e543ad5aaa5e89c81e4b0774319",
+      "attachment_name": "P04v1/reported_results_receipt.json",
+      "git_blob_sha": "44eaaa9442ff877935c2d665628564be34b9fe7b",
+      "sha256": "5c0c9f321a3b46a52a6e6be83dee52f4f84c603efc783d54267d3b2c63a4b4d8",
+      "bytes": 1918,
+      "verification": "connector UTF-8 readback"
+    },
+    {
+      "source": "P04v1",
+      "source_path": "audit/P04/boundary_routes.jsonl",
+      "commit": "2e7a104349191e543ad5aaa5e89c81e4b0774319",
+      "attachment_name": "P04v1/boundary_routes.jsonl",
+      "git_blob_sha": "8cddf23be95af561ed6cdf0d42e9029987ef9e06",
+      "sha256": "703a5e5f2242b8925ac925c84d65e7b1e04616b77133c1238e964bc1b0a341b7",
+      "bytes": 222147,
+      "verification": "connector UTF-8 readback"
+    },
+    {
+      "source": "P04v1",
+      "source_path": "audit/P04/representation_routes.jsonl",
+      "commit": "2e7a104349191e543ad5aaa5e89c81e4b0774319",
+      "attachment_name": "P04v1/representation_routes.jsonl",
+      "git_blob_sha": "3e612576f643a1197ed36fa5602c653c536df5c3",
+      "sha256": "0e83af5e248b1b5d5bdd47c38187e2c6d1e5c9fe388dec89bdcc79d2d3f466b0",
+      "bytes": 1346324,
+      "verification": "connector UTF-8 readback"
+    },
+    {
+      "source": "Notion",
+      "source_path": "43670f92670b81f4a216ea47dc3511c3",
+      "attachment_name": "programme_N0_2026-12-17.md",
+      "sha256": "90e7c14ed4b52566b5ec365bb1455381b4b935ce5634710354d55f1b24d92d69",
+      "bytes": 162087,
+      "verification": "textual export from source, hashed UTF-8"
+    },
+    {
+      "source": "Notion",
+      "source_path": "43570f92670b81b89a2cc27ec2afc020",
+      "attachment_name": "calibration_12.14.md",
+      "sha256": "923278834e8acddd7526eaba9d1c8eb2d8e5f9bb0c482545ecd4aeb2250e1c1c",
+      "bytes": 7323,
+      "verification": "textual export from source, hashed UTF-8"
+    },
+    {
+      "source": "transfer",
+      "source_path": "generated",
+      "attachment_name": "LH_P05-C_missing_inputs_v1.md",
+      "sha256": "71e3a147a13057cc4eafcbbf4b8905a41a7b4725ccc7718933c765168f9bdf6e",
+      "bytes": 884,
+      "verification": "textual export from source, hashed UTF-8"
+    },
+    {
+      "source": "transfer",
+      "source_path": "generated",
+      "attachment_name": "LH_P05-C_research_input_v1.md",
+      "sha256": "3f4e2445156102d07b0184548ec63ef3b7bbb58a96bfaf3729fdb927eed36cbf",
+      "bytes": 11028,
+      "verification": "textual export from source, hashed UTF-8"
+    }
+  ],
+  "missing": [
+    {
+      "source": "prototype",
+      "path": "snapshot Git 9307 exact et arborescences exhaustives tests/, recipes/empirical/, results/",
+      "error": "sélection issue du snapshot G2, pas preuve de l'identité au commit 9307 ; version locale contient les textes du snapshot G2."
+    },
+    {
+      "source": "P04/P04x",
+      "path": "archives brutes initiales",
+      "error": "P04x reconstruction seulement, P04v2 preuves locales et structurelles; campagnes originales non récupérées."
+    },
+    {
+      "source": "P04x",
+      "path": "reçu historique et pièces hors sélection",
+      "error": "preuves sélectionnées de la reconstruction ; voir archive et publication historique épinglées."
+    },
+    {
+      "source": "transfert",
+      "path": "lh.py",
+      "error": "non exécuté: DNS Git local indisponible; assemblage par objets Git. Les fichiers Git sont intacts et non fractionnés; version locale fractionnée séparée."
+    }
+  ],
+  "publication_method": "reuse exact blob objects in new tree; no source branch edits"
+}

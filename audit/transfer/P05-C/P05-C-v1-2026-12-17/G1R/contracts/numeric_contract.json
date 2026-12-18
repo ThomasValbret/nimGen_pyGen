@@ -1,0 +1,75 @@
+{
+  "version": "P03R.v1",
+  "parents": {
+    "G1": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+    "G2": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+    "P03": "e0bfb5a1f76846752f42ff6610413cce8c8ea802",
+    "P03b": "080ee489282d1237e1f4dea136e9004da2dd7564",
+    "P04": "2e7a104349191e543ad5aaa5e89c81e4b0774319"
+  },
+  "qualification": "Normative boundary contract; source schema fixtures KEEP; no production certification",
+  "decisions": "../decision_register.jsonl",
+  "decision_ids": [
+    "P01-A06",
+    "P01-A15"
+  ],
+  "legacy": {
+    "canonical": "G1 JSON exchange: int/strings/bool/null, sorted UTF-8 keys; forbid floating authoritative state, distinguish IDs and display names; specify Unicode and unit schema before D3",
+    "conserved": "checked int64 or wider accumulator, quantities with unit + dimension + scale, exact residual, explicit rounding ledger; no silent saturation",
+    "oracle": "Fraction rational for finite small tests; exact numerator with declared denominator for compatible rates",
+    "approximate": "strict float64 only declared local solver, fixed operation/reduction policy, no fast-math/FMA contraction unless explicitly in profile; quantize commit with error budget and guard bracketing; no claim D3",
+    "rule": "When exact integer numerator fits, prefer it; otherwise rational/residual or fixed-point per dimension with measured error; continuous dynamics may have different method/step",
+    "overflow": "reject before addition/multiplication/scale conversion; prove bound including cross products; no wrap except RNG words",
+    "rounding": "ties-to-even default candidate for quantization; causal event lattice ceil crossing; never use rounding to generate stock; export residual",
+    "hashes": "canonical committed state hash separate from causal trace hash, scheduler caches excluded; protocol includes encoding version"
+  },
+  "profiles": [
+    {
+      "kind": "integer/fixed",
+      "use": "stocks, currency, population, ticks",
+      "requirements": [
+        "signed overflow checked before conversion",
+        "explicit scale and exact conservation",
+        "deterministic rounding with tracked residual"
+      ]
+    },
+    {
+      "kind": "rational",
+      "use": "oracle, categorical weights, exact ratios",
+      "requirements": [
+        "normal form gcd and positive denominator",
+        "bound bit growth"
+      ]
+    },
+    {
+      "kind": "decimal",
+      "use": "decimal regulated accounting or oracle",
+      "requirements": [
+        "context precision and rounding versioned"
+      ]
+    },
+    {
+      "kind": "binary64",
+      "use": "continuous kernels only where error justified",
+      "requirements": [
+        "operation order, FMA policy, transcendental library, rounding, denormal and signed-zero policy, finite only, exact encoding"
+      ]
+    },
+    {
+      "kind": "mixed",
+      "use": "per-domain boundary conversions",
+      "requirements": [
+        "explicit conversion contract and residual",
+        "no double authority"
+      ]
+    }
+  ],
+  "reference": "exact integers/rationals for exact-domain comparisons; int64 checked for time, widen accumulators or reject overflow; canonical decimal/rational strings for cross-language exchange; binary64 finite, explicitly versioned rounding/transcendentals/FMA/reduction and conversion budget only for approximations",
+  "law_vs_solver": "exact rational recurrence may define discrete law; subdividing changes the law unless declared approximation with convergence; see b2.4",
+  "open": [
+    "format production",
+    "per-quantity scale/rounding",
+    "R2 tolerances",
+    "D3"
+  ]
+}

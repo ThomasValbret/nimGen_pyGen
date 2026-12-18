@@ -1,0 +1,556 @@
+{
+  "version": "G1R-v1-delta",
+  "parent": {
+    "commit": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+    "path": "audit/P01/invariants.json",
+    "git_blob_sha": "5780450f0a2d65dbab5ea6ac804125f37ea409ed"
+  },
+  "oracle": {
+    "commit": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+    "path": "audit/P01/reference_oracle_receipt.json",
+    "git_blob_sha": "557025c14f6473769aac964be143a1d658f11035"
+  },
+  "policy": "Réutiliser les 129 fixtures d'origine telles quelles. Les 3 OPEN restent ouverts dans le profil historique; aucun oracle réécrit.",
+  "invariants": [
+    {
+      "id": "I01",
+      "name": "Identité immuable",
+      "source_classification": "HARD_CANDIDATE",
+      "decision_ids": [
+        "P01-A01"
+      ],
+      "status": "D_NORMATIVE_SCOPED",
+      "predicate": "Unicité UID dans le monde; identité de création persistante; retrait non réutilisé; label indépendant.",
+      "adapter_evidence_required": "Registres avant/après, créations et tombstones.",
+      "scope": "Normalised synthetic trace; adapter and complete runtime unverified",
+      "fixtures_ref": {
+        "commit": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+        "path": "audit/P01/invariants.json",
+        "git_blob_sha": "5780450f0a2d65dbab5ea6ac804125f37ea409ed"
+      }
+    },
+    {
+      "id": "I02",
+      "name": "Sources qualifiées",
+      "source_classification": "HARD_CANDIDATE",
+      "decision_ids": [
+        "P01-A01",
+        "P01-A12"
+      ],
+      "status": "D_NORMATIVE_SCOPED",
+      "predicate": "Clé de source (page,snapshot,registre,ID local) unique; ancien lien conservé; alias exige examen et preuve.",
+      "adapter_evidence_required": "Crosswalk et références révisionnées.",
+      "scope": "Normalised synthetic trace; adapter and complete runtime unverified",
+      "fixtures_ref": {
+        "commit": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+        "path": "audit/P01/invariants.json",
+        "git_blob_sha": "5780450f0a2d65dbab5ea6ac804125f37ea409ed"
+      }
+    },
+    {
+      "id": "I03",
+      "name": "Fusion et scission",
+      "source_classification": "HARD_CANDIDATE",
+      "decision_ids": [
+        "P01-A01"
+      ],
+      "status": "D_NORMATIVE_SCOPED",
+      "predicate": "Pour transfert sans extinction d'obligation, multiensemble des engagements identique; filiation complète.",
+      "adapter_evidence_required": "UID, événements et engagements avant/après.",
+      "scope": "Normalised synthetic trace; adapter and complete runtime unverified",
+      "fixtures_ref": {
+        "commit": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+        "path": "audit/P01/invariants.json",
+        "git_blob_sha": "5780450f0a2d65dbab5ea6ac804125f37ea409ed"
+      }
+    },
+    {
+      "id": "I04",
+      "name": "Vue non propriétaire",
+      "source_classification": "HARD_CANDIDATE",
+      "decision_ids": [
+        "P01-A02",
+        "P01-A08"
+      ],
+      "status": "D_NORMATIVE_SCOPED",
+      "predicate": "∀vue: ¬owns, dépendances existantes; aucune écriture directe de vue.",
+      "adapter_evidence_required": "Graphe de dérivation et écritures canoniques.",
+      "scope": "Normalised synthetic trace; adapter and complete runtime unverified",
+      "fixtures_ref": {
+        "commit": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+        "path": "audit/P01/invariants.json",
+        "git_blob_sha": "5780450f0a2d65dbab5ea6ac804125f37ea409ed"
+      }
+    },
+    {
+      "id": "I05",
+      "name": "Autorité exclusive temporelle",
+      "source_classification": "HARD_CANDIDATE",
+      "decision_ids": [
+        "P01-A02",
+        "P01-A03",
+        "P01-A08"
+      ],
+      "status": "D_NORMATIVE_SCOPED",
+      "predicate": "Pour chaque clé et t, au plus une autorité, exactement une si commit; écrivain égal à cette autorité.",
+      "adapter_evidence_required": "Intervalles demi-ouverts et reçus commit.",
+      "scope": "Normalised synthetic trace; adapter and complete runtime unverified",
+      "fixtures_ref": {
+        "commit": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+        "path": "audit/P01/invariants.json",
+        "git_blob_sha": "5780450f0a2d65dbab5ea6ac804125f37ea409ed"
+      }
+    },
+    {
+      "id": "I06",
+      "name": "Appartenances multiples",
+      "source_classification": "HARD_CANDIDATE",
+      "decision_ids": [
+        "P01-A02",
+        "P01-A03"
+      ],
+      "status": "D_NORMATIVE_SCOPED",
+      "predicate": "Intervalles non exclusifs coexistent; cardinalité par slot déclaré.",
+      "adapter_evidence_required": "Relations datées et contraintes de cardinalité.",
+      "scope": "Normalised synthetic trace; adapter and complete runtime unverified",
+      "fixtures_ref": {
+        "commit": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+        "path": "audit/P01/invariants.json",
+        "git_blob_sha": "5780450f0a2d65dbab5ea6ac804125f37ea409ed"
+      }
+    },
+    {
+      "id": "I07",
+      "name": "Promotion/démotion et ancrages",
+      "source_classification": "HARD_CANDIDATE",
+      "decision_ids": [
+        "P01-A03",
+        "P01-A13"
+      ],
+      "status": "D_NORMATIVE_SCOPED",
+      "predicate": "Total=ancrés+résidu; disjonction; identités ancrées, engagements et échéances inchangés.",
+      "adapter_evidence_required": "Bilan et certificat d'exclusion résiduelle; le fixture ne prouve pas l'exclusion exhaustive.",
+      "scope": "Normalised synthetic trace; adapter and complete runtime unverified",
+      "fixtures_ref": {
+        "commit": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+        "path": "audit/P01/invariants.json",
+        "git_blob_sha": "5780450f0a2d65dbab5ea6ac804125f37ea409ed"
+      }
+    },
+    {
+      "id": "I08",
+      "name": "Engagement immutable, temporalité",
+      "source_classification": "HARD_CANDIDATE",
+      "decision_ids": [
+        "P01-A04",
+        "P01-A05",
+        "P01-A12",
+        "P01-A13"
+      ],
+      "status": "D_NORMATIVE_SCOPED",
+      "predicate": "Journal antérieur inclus à contenu égal; faits exclusifs contradictoires sur même intervalle interdits.",
+      "adapter_evidence_required": "Faits vrais engagés (croyances séparées).",
+      "scope": "Normalised synthetic trace; adapter and complete runtime unverified",
+      "fixtures_ref": {
+        "commit": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+        "path": "audit/P01/invariants.json",
+        "git_blob_sha": "5780450f0a2d65dbab5ea6ac804125f37ea409ed"
+      }
+    },
+    {
+      "id": "I09",
+      "name": "Croyance et accès",
+      "source_classification": "HARD_CANDIDATE",
+      "decision_ids": [
+        "P01-A04",
+        "P01-A05",
+        "P01-A11"
+      ],
+      "status": "D_NORMATIVE_SCOPED",
+      "predicate": "Mise à jour de croyance ne réécrit pas vérité; observation acteur exige audience et réception à temps.",
+      "adapter_evidence_required": "Journaux réception, audience, monde avant/après.",
+      "scope": "Normalised synthetic trace; adapter and complete runtime unverified",
+      "fixtures_ref": {
+        "commit": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+        "path": "audit/P01/invariants.json",
+        "git_blob_sha": "5780450f0a2d65dbab5ea6ac804125f37ea409ed"
+      }
+    },
+    {
+      "id": "I10",
+      "name": "Latent sous contraintes",
+      "source_classification": "HARD_CANDIDATE",
+      "decision_ids": [
+        "P01-A04",
+        "P01-A05",
+        "P01-A13"
+      ],
+      "status": "D_NORMATIVE_SCOPED",
+      "predicate": "Réalisation compatible avec domaine, contraintes jointes et engagements.",
+      "adapter_evidence_required": "Contraintes et réalisation exportées; oracle fini du fixture.",
+      "scope": "Normalised synthetic trace; adapter and complete runtime unverified",
+      "fixtures_ref": {
+        "commit": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+        "path": "audit/P01/invariants.json",
+        "git_blob_sha": "5780450f0a2d65dbab5ea6ac804125f37ea409ed"
+      }
+    },
+    {
+      "id": "I11",
+      "name": "Prévision distincte",
+      "source_classification": "HARD_CANDIDATE",
+      "decision_ids": [
+        "P01-A04",
+        "P01-A13"
+      ],
+      "status": "D_NORMATIVE_SCOPED",
+      "predicate": "Prévision ne suffit pas à engager; événement mécaniste avec préconditions validées.",
+      "adapter_evidence_required": "Références prévisions et événements.",
+      "scope": "Normalised synthetic trace; adapter and complete runtime unverified",
+      "fixtures_ref": {
+        "commit": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+        "path": "audit/P01/invariants.json",
+        "git_blob_sha": "5780450f0a2d65dbab5ea6ac804125f37ea409ed"
+      }
+    },
+    {
+      "id": "I12",
+      "name": "Provenance et initialisation",
+      "source_classification": "HARD_CANDIDATE",
+      "decision_ids": [
+        "P01-A04",
+        "P01-A05",
+        "P01-A10"
+      ],
+      "status": "D_NORMATIVE_SCOPED",
+      "predicate": "Statut/source/méthode/domaine; futur non observé; missing ≠ zéro.",
+      "adapter_evidence_required": "Manifeste, dates et preuves de source.",
+      "scope": "Normalised synthetic trace; adapter and complete runtime unverified",
+      "fixtures_ref": {
+        "commit": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+        "path": "audit/P01/invariants.json",
+        "git_blob_sha": "5780450f0a2d65dbab5ea6ac804125f37ea409ed"
+      }
+    },
+    {
+      "id": "I13",
+      "name": "Bilans exacts, unités et arrondis",
+      "source_classification": "HARD_CANDIDATE",
+      "decision_ids": [
+        "P01-A06",
+        "P01-A12",
+        "P01-A13"
+      ],
+      "status": "D_NORMATIVE_SCOPED",
+      "predicate": "ΔS=Σflux signés en même unité; transferts appariés; bords, transformations et arrondis autorisés. Quantum exact BigInt de test.",
+      "adapter_evidence_required": "Comptes, flux, dimensions, unités et événements; validation de lois de transformation distincte.",
+      "scope": "Normalised synthetic trace; adapter and complete runtime unverified",
+      "fixtures_ref": {
+        "commit": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+        "path": "audit/P01/invariants.json",
+        "git_blob_sha": "5780450f0a2d65dbab5ea6ac804125f37ea409ed"
+      }
+    },
+    {
+      "id": "I14",
+      "name": "Population",
+      "source_classification": "HARD_CANDIDATE",
+      "decision_ids": [
+        "P01-A02",
+        "P01-A03",
+        "P01-A06",
+        "P01-A13"
+      ],
+      "status": "D_NORMATIVE_SCOPED",
+      "predicate": "N1−N0=B−D+entrées−sorties; ni événement ni détail comptés deux fois.",
+      "adapter_evidence_required": "Comptes et événements, certificat de disjonction.",
+      "scope": "Normalised synthetic trace; adapter and complete runtime unverified",
+      "fixtures_ref": {
+        "commit": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+        "path": "audit/P01/invariants.json",
+        "git_blob_sha": "5780450f0a2d65dbab5ea6ac804125f37ea409ed"
+      }
+    },
+    {
+      "id": "I15",
+      "name": "Dette et contreparties",
+      "source_classification": "HARD_CANDIDATE",
+      "decision_ids": [
+        "P01-A06"
+      ],
+      "status": "D_NORMATIVE_SCOPED",
+      "predicate": "Instrument unique, parties distinctes, nominal égal dans les deux écritures; cause explicite.",
+      "adapter_evidence_required": "Registre des prêts et événements.",
+      "scope": "Normalised synthetic trace; adapter and complete runtime unverified",
+      "fixtures_ref": {
+        "commit": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+        "path": "audit/P01/invariants.json",
+        "git_blob_sha": "5780450f0a2d65dbab5ea6ac804125f37ea409ed"
+      }
+    },
+    {
+      "id": "I16",
+      "name": "Droits vs prétentions",
+      "source_classification": "HARD_CANDIDATE",
+      "decision_ids": [
+        "P01-A06"
+      ],
+      "status": "D_NORMATIVE_SCOPED",
+      "predicate": "Dans régime exclusif, titulaires effectifs incompatibles; prétentions contradictoires admises.",
+      "adapter_evidence_required": "Droits effectifs, types et intervalles.",
+      "scope": "Normalised synthetic trace; adapter and complete runtime unverified",
+      "fixtures_ref": {
+        "commit": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+        "path": "audit/P01/invariants.json",
+        "git_blob_sha": "5780450f0a2d65dbab5ea6ac804125f37ea409ed"
+      }
+    },
+    {
+      "id": "I17",
+      "name": "Savoir et attachement",
+      "source_classification": "HARD_CANDIDATE",
+      "decision_ids": [
+        "P01-A06"
+      ],
+      "status": "D_NORMATIVE_SCOPED",
+      "predicate": "Copie non destructive; oubli distinct; attachement lié à UID, cause sans bilan additif.",
+      "adapter_evidence_required": "Acquisitions et identités.",
+      "scope": "Normalised synthetic trace; adapter and complete runtime unverified",
+      "fixtures_ref": {
+        "commit": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+        "path": "audit/P01/invariants.json",
+        "git_blob_sha": "5780450f0a2d65dbab5ea6ac804125f37ea409ed"
+      }
+    },
+    {
+      "id": "I18",
+      "name": "RNG adressé",
+      "source_classification": "HARD_CANDIDATE",
+      "decision_ids": [
+        "P01-A01",
+        "P01-A07",
+        "P01-A09",
+        "P01-A12"
+      ],
+      "status": "D_NORMATIVE_SCOPED",
+      "predicate": "Clé sémantique structurée; injectivité occurrences; même valeur sous permutations/ajouts indépendants/renommage.",
+      "adapter_evidence_required": "Trace d'adresses, valeurs et occurrences stables.",
+      "scope": "Normalised synthetic trace; adapter and complete runtime unverified",
+      "fixtures_ref": {
+        "commit": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+        "path": "audit/P01/invariants.json",
+        "git_blob_sha": "5780450f0a2d65dbab5ea6ac804125f37ea409ed"
+      }
+    },
+    {
+      "id": "I19",
+      "name": "Action incarnée/auteur",
+      "source_classification": "HARD_CANDIDATE",
+      "decision_ids": [
+        "P01-A05",
+        "P01-A08",
+        "P01-A11"
+      ],
+      "status": "D_NORMATIVE_SCOPED",
+      "predicate": "Acteur, mandat, capacité et information valides; auteur consigné; modification passée sur branche distincte.",
+      "adapter_evidence_required": "Intentions, droits, canaux et livre.",
+      "scope": "Normalised synthetic trace; adapter and complete runtime unverified",
+      "fixtures_ref": {
+        "commit": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+        "path": "audit/P01/invariants.json",
+        "git_blob_sha": "5780450f0a2d65dbab5ea6ac804125f37ea409ed"
+      }
+    },
+    {
+      "id": "I20",
+      "name": "Ordre partiel",
+      "source_classification": "HARD_CANDIDATE",
+      "decision_ids": [
+        "P01-A07",
+        "P01-A08",
+        "P01-A14"
+      ],
+      "status": "D_NORMATIVE_SCOPED",
+      "predicate": "Parent ≺ enfant selon temps+phase; aucun orphelin ni cycle engagé.",
+      "adapter_evidence_required": "Journal causal et temps; solveur algébrique séparé.",
+      "scope": "Normalised synthetic trace; adapter and complete runtime unverified",
+      "fixtures_ref": {
+        "commit": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+        "path": "audit/P01/invariants.json",
+        "git_blob_sha": "5780450f0a2d65dbab5ea6ac804125f37ea409ed"
+      }
+    },
+    {
+      "id": "I21",
+      "name": "Contention et indépendance",
+      "source_classification": "HARD_CANDIDATE",
+      "decision_ids": [
+        "P01-A07",
+        "P01-A08"
+      ],
+      "status": "D_NORMATIVE_SCOPED",
+      "predicate": "Conflit R/W ou W/W ⇒ règle déclarée; ordre indépendant commute, gagnant invariant au renommage.",
+      "adapter_evidence_required": "Read/write sets et permutations; fixture ne valide pas politique métier.",
+      "scope": "Normalised synthetic trace; adapter and complete runtime unverified",
+      "fixtures_ref": {
+        "commit": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+        "path": "audit/P01/invariants.json",
+        "git_blob_sha": "5780450f0a2d65dbab5ea6ac804125f37ea409ed"
+      }
+    },
+    {
+      "id": "I22",
+      "name": "Commit atomique",
+      "source_classification": "HARD_CANDIDATE",
+      "decision_ids": [
+        "P01-A07",
+        "P01-A08",
+        "P01-A11"
+      ],
+      "status": "D_NORMATIVE_SCOPED",
+      "predicate": "Préconditions/droits/read-set/autorité/invalidation valides; delta exact; refus sans écriture.",
+      "adapter_evidence_required": "Proposition et snapshots.",
+      "scope": "Normalised synthetic trace; adapter and complete runtime unverified",
+      "fixtures_ref": {
+        "commit": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+        "path": "audit/P01/invariants.json",
+        "git_blob_sha": "5780450f0a2d65dbab5ea6ac804125f37ea409ed"
+      }
+    },
+    {
+      "id": "I23",
+      "name": "Neutralité des lectures",
+      "source_classification": "HARD_CANDIDATE",
+      "decision_ids": [
+        "P01-A04",
+        "P01-A09",
+        "P01-A10",
+        "P01-A11",
+        "P01-A13"
+      ],
+      "status": "D_NORMATIVE_SCOPED",
+      "predicate": "Même graine/initial/livre/protocole/résolution: futur, lois, tirages et engagements égaux quelle que soit lecture passive.",
+      "adapter_evidence_required": "Runs appariés et calendriers de lecture; pas égalité de rendu.",
+      "scope": "Normalised synthetic trace; adapter and complete runtime unverified",
+      "fixtures_ref": {
+        "commit": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+        "path": "audit/P01/invariants.json",
+        "git_blob_sha": "5780450f0a2d65dbab5ea6ac804125f37ea409ed"
+      }
+    },
+    {
+      "id": "I24",
+      "name": "Causes, import t0, échéances",
+      "source_classification": "HARD_CANDIDATE",
+      "decision_ids": [
+        "P01-A05",
+        "P01-A08",
+        "P01-A10",
+        "P01-A14"
+      ],
+      "status": "D_NORMATIVE_SCOPED",
+      "predicate": "Frontière initial/externe sourcée; endogène émetteur+parents; échéance liée à planification et date.",
+      "adapter_evidence_required": "Événements et livre de planification.",
+      "scope": "Normalised synthetic trace; adapter and complete runtime unverified",
+      "fixtures_ref": {
+        "commit": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+        "path": "audit/P01/invariants.json",
+        "git_blob_sha": "5780450f0a2d65dbab5ea6ac804125f37ea409ed"
+      }
+    },
+    {
+      "id": "I25",
+      "name": "Migration et extension",
+      "source_classification": "HARD_CANDIDATE",
+      "decision_ids": [
+        "P01-A01",
+        "P01-A09",
+        "P01-A12"
+      ],
+      "status": "D_NORMATIVE_SCOPED",
+      "predicate": "Source intacte; compatible préserve projection et exacts; révision sur branche; extension indépendante préserve hors cône.",
+      "adapter_evidence_required": "Snapshots et manifestes, dépendances et projection.",
+      "scope": "Normalised synthetic trace; adapter and complete runtime unverified",
+      "fixtures_ref": {
+        "commit": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+        "path": "audit/P01/invariants.json",
+        "git_blob_sha": "5780450f0a2d65dbab5ea6ac804125f37ea409ed"
+      }
+    },
+    {
+      "id": "I26",
+      "name": "Témoin interventionnel",
+      "source_classification": "HARD_FOR_CLAIM",
+      "decision_ids": [
+        "P01-A08",
+        "P01-A10",
+        "P01-A11",
+        "P01-A14"
+      ],
+      "status": "D_CONDITIONAL_FOR_PLAYABILITY_CLAIM",
+      "predicate": "Revendication témoin⇒ intervention incarnée admissible/atteignable, contexte apparié, Δvariable et Δobservable non nuls; médiation exige blocage.",
+      "adapter_evidence_required": "Runs et preuve admissibilité; médiation partielle, pas simple attestation adapter.",
+      "scope": "Normalised synthetic trace; adapter and complete runtime unverified",
+      "fixtures_ref": {
+        "commit": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+        "path": "audit/P01/invariants.json",
+        "git_blob_sha": "5780450f0a2d65dbab5ea6ac804125f37ea409ed"
+      }
+    },
+    {
+      "id": "I27",
+      "name": "Lore endogène",
+      "source_classification": "HARD_CANDIDATE",
+      "decision_ids": [
+        "P01-A10",
+        "P01-A14"
+      ],
+      "status": "D_NORMATIVE_SCOPED",
+      "predicate": "Découverte issue de projet actif, ressources, prérequis, mécanisme; date du lore seule interdite.",
+      "adapter_evidence_required": "Traces projets et campagnes avec/sans découverte; pas preuve globale ici.",
+      "scope": "Normalised synthetic trace; adapter and complete runtime unverified",
+      "fixtures_ref": {
+        "commit": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+        "path": "audit/P01/invariants.json",
+        "git_blob_sha": "5780450f0a2d65dbab5ea6ac804125f37ea409ed"
+      }
+    },
+    {
+      "id": "I28",
+      "name": "Équivalence inter-résolution",
+      "source_classification": "PROFILE_CONDITIONAL",
+      "decision_ids": [
+        "P01-A13",
+        "P01-A16"
+      ],
+      "status": "D_R1_AND_CONDITIONAL_R2_OPEN",
+      "predicate": "R1 exact; fort: commutation; faible: distance de lois jointes et effets ≤ seuils pré-enregistrés; sinon OPEN.",
+      "adapter_evidence_required": "Trajectoires fines/grossières et interventions appariées. TV et seuil 0 illustratifs seulement.",
+      "scope": "Normalised synthetic trace; adapter and complete runtime unverified",
+      "fixtures_ref": {
+        "commit": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+        "path": "audit/P01/invariants.json",
+        "git_blob_sha": "5780450f0a2d65dbab5ea6ac804125f37ea409ed"
+      }
+    },
+    {
+      "id": "I29",
+      "name": "Arity effective et cas hérités",
+      "source_classification": "PROFILE_CONDITIONAL",
+      "decision_ids": [
+        "P01-A14",
+        "P01-A20"
+      ],
+      "status": "D_CAUSAL_MINIMUM_AND_PROFILE_ARITY_OPEN",
+      "predicate": "Facteur effectif si contraste univarié à autres fixés change résultat; classes sémantiques distinctes. Strict≥2; hybride≥2 ou 1 justifié; causal≥1; hérités liés à cause.",
+      "adapter_evidence_required": "Tables de vérité ou interventions contrôlées; identifiants non alias; preuve limitée au domaine.",
+      "scope": "Normalised synthetic trace; adapter and complete runtime unverified",
+      "fixtures_ref": {
+        "commit": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+        "path": "audit/P01/invariants.json",
+        "git_blob_sha": "5780450f0a2d65dbab5ea6ac804125f37ea409ed"
+      }
+    }
+  ],
+  "runtime_validation": "NOT_CERTIFIED"
+}

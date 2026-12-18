@@ -1,0 +1,2174 @@
+{
+  "all_dependency_feedback_components": [
+    [
+      "extension.activites_executees[personne]",
+      "extension.adaptation_pharmacologique[agent]",
+      "extension.calendrier_operations",
+      "extension.champ_acoustique[cellule,frequence]",
+      "extension.champ_radiatif[cellule,spectre]",
+      "extension.composition_compartiment[compartiment,substance]",
+      "extension.energie_thermique[compartiment]",
+      "extension.flux_compartiment[source,destination,substance,processus]",
+      "extension.instruction_recue[episode,competence]",
+      "extension.phase_circadienne",
+      "individu.absorption_toxique[agent]",
+      "individu.accessibilite_signal[modalite]",
+      "individu.actions_connues",
+      "individu.actions_physiquement_faisables",
+      "individu.actualisation_percue[delai,beneficiaire]",
+      "individu.attachement[objet]",
+      "individu.attention_disponible",
+      "individu.aversion[objet]",
+      "individu.aversion_incertitude",
+      "individu.capacite_fonctionnelle[organe]",
+      "individu.charge_pathogene[agent_variant]",
+      "individu.charge_stress",
+      "individu.charge_toxique[agent]",
+      "individu.clairance_pathogene[agent_variant]",
+      "individu.colere",
+      "individu.confiance[personne,domaine]",
+      "individu.contacts_physiques",
+      "individu.cout_changement_intention",
+      "individu.culpabilite",
+      "individu.curiosite",
+      "individu.deuil_en_cours[objet]",
+      "individu.developpement_effectif[fonction]",
+      "individu.douleur",
+      "individu.engagements_calendaires",
+      "individu.ennui",
+      "individu.etat_conscience",
+      "individu.exposition_infectieuse_cumulee[agent]",
+      "individu.exposition_radiative_cumulee",
+      "individu.exposition_toxique_cumulee[agent]",
+      "individu.fatigue",
+      "individu.force_habitude[contexte,action]",
+      "individu.honte",
+      "individu.horizon_projection",
+      "individu.identites_declarees",
+      "individu.illuminance_recue",
+      "individu.ingestion[ressource]",
+      "individu.integrite_organe[organe]",
+      "individu.intensite_sonore_recue",
+      "individu.intention_engagee",
+      "individu.itineraire_engage",
+      "individu.joie",
+      "individu.memoire_episodique",
+      "individu.memoire_immunitaire[cible]",
+      "individu.milieu_respire",
+      "individu.mobilite_effective",
+      "individu.modele_consequences[action]",
+      "individu.normes_interiorisees[norme]",
+      "individu.part_temps_repos",
+      "individu.peur",
+      "individu.plans_percus_faisables",
+      "individu.plasticite_attachement[objet]",
+      "individu.plasticite_confiance[relation]",
+      "individu.poids_attachement",
+      "individu.poids_autonomie",
+      "individu.poids_confort",
+      "individu.poids_curiosite",
+      "individu.poids_devoir",
+      "individu.poids_equite",
+      "individu.poids_identite",
+      "individu.poids_reciprocite",
+      "individu.poids_statut",
+      "individu.poids_survie",
+      "individu.position",
+      "individu.preference_activite[acte]",
+      "individu.preference_sensorielle[modalite]",
+      "individu.production_pathogene[agent_variant]",
+      "individu.projets_personnels",
+      "individu.promesses_rompues[relation,contexte]",
+      "individu.promesses_tenues[relation,contexte]",
+      "individu.protections_effectives[exposition]",
+      "individu.puissance_effort",
+      "individu.puissance_metabolique",
+      "individu.reactivite_stress",
+      "individu.repertoire_gestes[competence]",
+      "individu.reservations[objet]",
+      "individu.reserve_oxygene_disponible",
+      "individu.satisfaction_activite[acte]",
+      "individu.sensibilite_iniquite",
+      "individu.sentiment_autonomie",
+      "individu.sentiment_securite",
+      "individu.sommeil_manquant",
+      "individu.temperature_centrale",
+      "individu.temps_deliberation",
+      "individu.temps_disponible",
+      "individu.variantes_somatiques[tissu,marqueur]"
+    ],
+    [
+      "individu.competence_effective[competence]",
+      "individu.vitesse_apprentissage[competence]",
+      "individu.vitesse_oubli[competence]"
+    ]
+  ],
+  "compiled_input_dependency_edges": [
+    {
+      "dependency": "extension.flux_compartiment[source,destination,substance,processus]",
+      "item": "individu.absorption_toxique[agent]"
+    },
+    {
+      "dependency": "individu.croyance[proposition]",
+      "item": "individu.actions_connues"
+    },
+    {
+      "dependency": "individu.memoire_episodique",
+      "item": "individu.actions_connues"
+    },
+    {
+      "dependency": "individu.repertoire_gestes[competence]",
+      "item": "individu.actions_connues"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.actions_ratees[contexte,action]"
+    },
+    {
+      "dependency": "individu.memoire_episodique",
+      "item": "individu.actions_ratees[contexte,action]"
+    },
+    {
+      "dependency": "individu.observations_disponibles",
+      "item": "individu.actions_ratees[contexte,action]"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.actions_reussies[contexte,action]"
+    },
+    {
+      "dependency": "individu.memoire_episodique",
+      "item": "individu.actions_reussies[contexte,action]"
+    },
+    {
+      "dependency": "individu.observations_disponibles",
+      "item": "individu.actions_reussies[contexte,action]"
+    },
+    {
+      "dependency": "individu.identites_attribuees[observateur]",
+      "item": "individu.alias_reconnus[observateur]"
+    },
+    {
+      "dependency": "commun.membres[collectif]",
+      "item": "individu.appartenances"
+    },
+    {
+      "dependency": "extension.parametres_forme[forme,sortie,contexte]",
+      "item": "individu.attachement[objet]"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.attachement[objet]"
+    },
+    {
+      "dependency": "individu.attachement[objet]",
+      "item": "individu.attachement[objet]"
+    },
+    {
+      "dependency": "individu.confiance[personne,domaine]",
+      "item": "individu.attachement[objet]"
+    },
+    {
+      "dependency": "individu.memoire_episodique",
+      "item": "individu.attachement[objet]"
+    },
+    {
+      "dependency": "individu.normes_interiorisees[norme]",
+      "item": "individu.attachement[objet]"
+    },
+    {
+      "dependency": "individu.plasticite_attachement[objet]",
+      "item": "individu.attachement[objet]"
+    },
+    {
+      "dependency": "individu.projets_personnels",
+      "item": "individu.attachement[objet]"
+    },
+    {
+      "dependency": "individu.satisfaction_activite[acte]",
+      "item": "individu.attachement[objet]"
+    },
+    {
+      "dependency": "extension.parametres_forme[forme,sortie,contexte]",
+      "item": "individu.aversion[objet]"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.aversion[objet]"
+    },
+    {
+      "dependency": "individu.aversion[objet]",
+      "item": "individu.aversion[objet]"
+    },
+    {
+      "dependency": "individu.douleur",
+      "item": "individu.aversion[objet]"
+    },
+    {
+      "dependency": "individu.memoire_episodique",
+      "item": "individu.aversion[objet]"
+    },
+    {
+      "dependency": "individu.normes_interiorisees[norme]",
+      "item": "individu.aversion[objet]"
+    },
+    {
+      "dependency": "individu.peur",
+      "item": "individu.aversion[objet]"
+    },
+    {
+      "dependency": "extension.parametres_forme[forme,sortie,contexte]",
+      "item": "individu.aversion_incertitude"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.aversion_incertitude"
+    },
+    {
+      "dependency": "individu.aversion_incertitude",
+      "item": "individu.aversion_incertitude"
+    },
+    {
+      "dependency": "individu.charge_stress",
+      "item": "individu.aversion_incertitude"
+    },
+    {
+      "dependency": "individu.croyance[proposition]",
+      "item": "individu.aversion_incertitude"
+    },
+    {
+      "dependency": "individu.memoire_episodique",
+      "item": "individu.aversion_incertitude"
+    },
+    {
+      "dependency": "individu.projets_personnels",
+      "item": "individu.aversion_incertitude"
+    },
+    {
+      "dependency": "individu.regime_besoin[besoin]",
+      "item": "individu.besoin_actif[besoin]"
+    },
+    {
+      "dependency": "individu.clairance_pathogene[agent_variant]",
+      "item": "individu.charge_pathogene[agent_variant]"
+    },
+    {
+      "dependency": "individu.exposition_infectieuse_cumulee[agent]",
+      "item": "individu.charge_pathogene[agent_variant]"
+    },
+    {
+      "dependency": "individu.memoire_immunitaire[cible]",
+      "item": "individu.charge_pathogene[agent_variant]"
+    },
+    {
+      "dependency": "individu.production_pathogene[agent_variant]",
+      "item": "individu.charge_pathogene[agent_variant]"
+    },
+    {
+      "dependency": "commun.composition_lot[lot,substance]",
+      "item": "individu.charge_portee"
+    },
+    {
+      "dependency": "extension.registre_localisation_garde[objet]",
+      "item": "individu.charge_portee"
+    },
+    {
+      "dependency": "extension.adaptation_pharmacologique[agent]",
+      "item": "individu.charge_stress"
+    },
+    {
+      "dependency": "extension.parametres_forme[forme,sortie,contexte]",
+      "item": "individu.charge_stress"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.charge_stress"
+    },
+    {
+      "dependency": "individu.charge_stress",
+      "item": "individu.charge_stress"
+    },
+    {
+      "dependency": "individu.charge_toxique[agent]",
+      "item": "individu.charge_stress"
+    },
+    {
+      "dependency": "individu.colere",
+      "item": "individu.charge_stress"
+    },
+    {
+      "dependency": "individu.douleur",
+      "item": "individu.charge_stress"
+    },
+    {
+      "dependency": "individu.part_temps_repos",
+      "item": "individu.charge_stress"
+    },
+    {
+      "dependency": "individu.peur",
+      "item": "individu.charge_stress"
+    },
+    {
+      "dependency": "individu.reactivite_stress",
+      "item": "individu.charge_stress"
+    },
+    {
+      "dependency": "individu.sentiment_autonomie",
+      "item": "individu.charge_stress"
+    },
+    {
+      "dependency": "individu.sentiment_securite",
+      "item": "individu.charge_stress"
+    },
+    {
+      "dependency": "extension.composition_compartiment[compartiment,substance]",
+      "item": "individu.charge_toxique[agent]"
+    },
+    {
+      "dependency": "extension.parametres_forme[forme,sortie,contexte]",
+      "item": "individu.colere"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.colere"
+    },
+    {
+      "dependency": "individu.aversion[objet]",
+      "item": "individu.colere"
+    },
+    {
+      "dependency": "individu.charge_stress",
+      "item": "individu.colere"
+    },
+    {
+      "dependency": "individu.colere",
+      "item": "individu.colere"
+    },
+    {
+      "dependency": "individu.croyance[proposition]",
+      "item": "individu.colere"
+    },
+    {
+      "dependency": "individu.memoire_episodique",
+      "item": "individu.colere"
+    },
+    {
+      "dependency": "individu.normes_interiorisees[norme]",
+      "item": "individu.colere"
+    },
+    {
+      "dependency": "extension.activites_executees[personne]",
+      "item": "individu.competence_effective[competence]"
+    },
+    {
+      "dependency": "extension.instruction_recue[episode,competence]",
+      "item": "individu.competence_effective[competence]"
+    },
+    {
+      "dependency": "extension.parametres_forme[forme,sortie,contexte]",
+      "item": "individu.competence_effective[competence]"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.competence_effective[competence]"
+    },
+    {
+      "dependency": "individu.actions_ratees[contexte,action]",
+      "item": "individu.competence_effective[competence]"
+    },
+    {
+      "dependency": "individu.actions_reussies[contexte,action]",
+      "item": "individu.competence_effective[competence]"
+    },
+    {
+      "dependency": "individu.attention_disponible",
+      "item": "individu.competence_effective[competence]"
+    },
+    {
+      "dependency": "individu.competence_effective[competence]",
+      "item": "individu.competence_effective[competence]"
+    },
+    {
+      "dependency": "individu.repertoire_gestes[competence]",
+      "item": "individu.competence_effective[competence]"
+    },
+    {
+      "dependency": "individu.vitesse_apprentissage[competence]",
+      "item": "individu.competence_effective[competence]"
+    },
+    {
+      "dependency": "individu.vitesse_oubli[competence]",
+      "item": "individu.competence_effective[competence]"
+    },
+    {
+      "dependency": "individu.observations_disponibles",
+      "item": "individu.confiance[personne,domaine]"
+    },
+    {
+      "dependency": "individu.plasticite_confiance[relation]",
+      "item": "individu.confiance[personne,domaine]"
+    },
+    {
+      "dependency": "individu.promesses_rompues[relation,contexte]",
+      "item": "individu.confiance[personne,domaine]"
+    },
+    {
+      "dependency": "individu.promesses_tenues[relation,contexte]",
+      "item": "individu.confiance[personne,domaine]"
+    },
+    {
+      "dependency": "individu.provenance_croyance[proposition]",
+      "item": "individu.confiance[personne,domaine]"
+    },
+    {
+      "dependency": "extension.evenements_monde",
+      "item": "individu.consentement[partenaire,acte]"
+    },
+    {
+      "dependency": "individu.consentement[partenaire,acte]",
+      "item": "individu.consentement[partenaire,acte]"
+    },
+    {
+      "dependency": "individu.croyance[proposition]",
+      "item": "individu.consentement[partenaire,acte]"
+    },
+    {
+      "dependency": "individu.intention_engagee",
+      "item": "individu.consentement[partenaire,acte]"
+    },
+    {
+      "dependency": "individu.temps_disponible",
+      "item": "individu.consentement[partenaire,acte]"
+    },
+    {
+      "dependency": "commun.graphe_de_circulation",
+      "item": "individu.contacts_informationnels"
+    },
+    {
+      "dependency": "commun.graphe_de_contact",
+      "item": "individu.contacts_informationnels"
+    },
+    {
+      "dependency": "commun.messages_en_transit",
+      "item": "individu.contacts_informationnels"
+    },
+    {
+      "dependency": "commun.duree_de_contact[contact]",
+      "item": "individu.contacts_physiques"
+    },
+    {
+      "dependency": "commun.graphe_de_contact",
+      "item": "individu.contacts_physiques"
+    },
+    {
+      "dependency": "commun.intensite_de_contact[contact]",
+      "item": "individu.contacts_physiques"
+    },
+    {
+      "dependency": "commun.engagements",
+      "item": "individu.creances_detenues"
+    },
+    {
+      "dependency": "commun.positions_creditrices[contrat]",
+      "item": "individu.creances_detenues"
+    },
+    {
+      "dependency": "commun.croyances[agent,proposition]",
+      "item": "individu.croyance[proposition]"
+    },
+    {
+      "dependency": "extension.parametres_forme[forme,sortie,contexte]",
+      "item": "individu.culpabilite"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.culpabilite"
+    },
+    {
+      "dependency": "individu.attachement[objet]",
+      "item": "individu.culpabilite"
+    },
+    {
+      "dependency": "individu.croyance[proposition]",
+      "item": "individu.culpabilite"
+    },
+    {
+      "dependency": "individu.culpabilite",
+      "item": "individu.culpabilite"
+    },
+    {
+      "dependency": "individu.memoire_episodique",
+      "item": "individu.culpabilite"
+    },
+    {
+      "dependency": "individu.normes_interiorisees[norme]",
+      "item": "individu.culpabilite"
+    },
+    {
+      "dependency": "extension.parametres_forme[forme,sortie,contexte]",
+      "item": "individu.curiosite"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.curiosite"
+    },
+    {
+      "dependency": "individu.croyance[proposition]",
+      "item": "individu.curiosite"
+    },
+    {
+      "dependency": "individu.curiosite",
+      "item": "individu.curiosite"
+    },
+    {
+      "dependency": "individu.ennui",
+      "item": "individu.curiosite"
+    },
+    {
+      "dependency": "individu.fatigue",
+      "item": "individu.curiosite"
+    },
+    {
+      "dependency": "individu.projets_personnels",
+      "item": "individu.curiosite"
+    },
+    {
+      "dependency": "individu.satisfaction_activite[acte]",
+      "item": "individu.curiosite"
+    },
+    {
+      "dependency": "extension.evenements_monde",
+      "item": "individu.date_naissance_historique"
+    },
+    {
+      "dependency": "commun.ecritures_comptables",
+      "item": "individu.debit_depenses[devise]"
+    },
+    {
+      "dependency": "commun.titres_exclusifs[objet,droit]",
+      "item": "individu.debit_depenses[devise]"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.debit_depenses[devise]"
+    },
+    {
+      "dependency": "commun.ecritures_comptables",
+      "item": "individu.debit_gains[devise]"
+    },
+    {
+      "dependency": "commun.titres_exclusifs[objet,droit]",
+      "item": "individu.debit_gains[devise]"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.debit_gains[devise]"
+    },
+    {
+      "dependency": "commun.messages_en_transit",
+      "item": "individu.debit_messages[canal]"
+    },
+    {
+      "dependency": "extension.evenements_monde",
+      "item": "individu.debit_messages[canal]"
+    },
+    {
+      "dependency": "individu.observations_disponibles",
+      "item": "individu.derniere_information[objet]"
+    },
+    {
+      "dependency": "commun.engagements",
+      "item": "individu.dettes_contractees"
+    },
+    {
+      "dependency": "commun.positions_debitrices[contrat]",
+      "item": "individu.dettes_contractees"
+    },
+    {
+      "dependency": "commun.droits_reconnus",
+      "item": "individu.droits_acces[objet]"
+    },
+    {
+      "dependency": "commun.regles_en_vigueur",
+      "item": "individu.droits_acces[objet]"
+    },
+    {
+      "dependency": "commun.titres_exclusifs[objet,droit]",
+      "item": "individu.droits_acces[objet]"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.duree_dans_regime[besoin]"
+    },
+    {
+      "dependency": "individu.instant_entree_regime[besoin]",
+      "item": "individu.duree_dans_regime[besoin]"
+    },
+    {
+      "dependency": "extension.calendrier_operations",
+      "item": "individu.engagements_calendaires"
+    },
+    {
+      "dependency": "extension.parametres_forme[forme,sortie,contexte]",
+      "item": "individu.ennui"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.ennui"
+    },
+    {
+      "dependency": "individu.attention_disponible",
+      "item": "individu.ennui"
+    },
+    {
+      "dependency": "individu.ennui",
+      "item": "individu.ennui"
+    },
+    {
+      "dependency": "individu.force_habitude[contexte,action]",
+      "item": "individu.ennui"
+    },
+    {
+      "dependency": "individu.memoire_episodique",
+      "item": "individu.ennui"
+    },
+    {
+      "dependency": "individu.projets_personnels",
+      "item": "individu.ennui"
+    },
+    {
+      "dependency": "individu.satisfaction_activite[acte]",
+      "item": "individu.ennui"
+    },
+    {
+      "dependency": "extension.phase_circadienne",
+      "item": "individu.etat_conscience"
+    },
+    {
+      "dependency": "foyer_equipage.registre_soins",
+      "item": "individu.etat_conscience"
+    },
+    {
+      "dependency": "individu.capacite_fonctionnelle[organe]",
+      "item": "individu.etat_conscience"
+    },
+    {
+      "dependency": "individu.charge_toxique[agent]",
+      "item": "individu.etat_conscience"
+    },
+    {
+      "dependency": "individu.reserve_oxygene_disponible",
+      "item": "individu.etat_conscience"
+    },
+    {
+      "dependency": "individu.sommeil_manquant",
+      "item": "individu.etat_conscience"
+    },
+    {
+      "dependency": "extension.flux_compartiment[source,destination,substance,processus]",
+      "item": "individu.excretion[ressource]"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.exposition_toxique_cumulee[agent]"
+    },
+    {
+      "dependency": "individu.absorption_toxique[agent]",
+      "item": "individu.exposition_toxique_cumulee[agent]"
+    },
+    {
+      "dependency": "individu.exposition_toxique_cumulee[agent]",
+      "item": "individu.exposition_toxique_cumulee[agent]"
+    },
+    {
+      "dependency": "extension.activites_executees[personne]",
+      "item": "individu.force_habitude[contexte,action]"
+    },
+    {
+      "dependency": "extension.parametres_forme[forme,sortie,contexte]",
+      "item": "individu.force_habitude[contexte,action]"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.force_habitude[contexte,action]"
+    },
+    {
+      "dependency": "individu.force_habitude[contexte,action]",
+      "item": "individu.force_habitude[contexte,action]"
+    },
+    {
+      "dependency": "individu.memoire_episodique",
+      "item": "individu.force_habitude[contexte,action]"
+    },
+    {
+      "dependency": "individu.preference_activite[acte]",
+      "item": "individu.force_habitude[contexte,action]"
+    },
+    {
+      "dependency": "individu.satisfaction_activite[acte]",
+      "item": "individu.force_habitude[contexte,action]"
+    },
+    {
+      "dependency": "espece.liens_de_filiation",
+      "item": "individu.genotype_initial[marqueur]"
+    },
+    {
+      "dependency": "individu.genotype_initial[marqueur]",
+      "item": "individu.genotype_initial[marqueur]"
+    },
+    {
+      "dependency": "extension.parametres_forme[forme,sortie,contexte]",
+      "item": "individu.honte"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.honte"
+    },
+    {
+      "dependency": "individu.croyance[proposition]",
+      "item": "individu.honte"
+    },
+    {
+      "dependency": "individu.honte",
+      "item": "individu.honte"
+    },
+    {
+      "dependency": "individu.identites_declarees",
+      "item": "individu.honte"
+    },
+    {
+      "dependency": "individu.memoire_episodique",
+      "item": "individu.honte"
+    },
+    {
+      "dependency": "individu.normes_interiorisees[norme]",
+      "item": "individu.honte"
+    },
+    {
+      "dependency": "commun.messages_en_transit",
+      "item": "individu.identites_attribuees[observateur]"
+    },
+    {
+      "dependency": "commun.observations_disponibles[agent]",
+      "item": "individu.identites_attribuees[observateur]"
+    },
+    {
+      "dependency": "commun.provenance_percue[agent,message]",
+      "item": "individu.identites_attribuees[observateur]"
+    },
+    {
+      "dependency": "extension.evenements_monde",
+      "item": "individu.identites_declarees"
+    },
+    {
+      "dependency": "individu.attachement[objet]",
+      "item": "individu.identites_declarees"
+    },
+    {
+      "dependency": "individu.identites_declarees",
+      "item": "individu.identites_declarees"
+    },
+    {
+      "dependency": "individu.intention_engagee",
+      "item": "individu.identites_declarees"
+    },
+    {
+      "dependency": "individu.normes_interiorisees[norme]",
+      "item": "individu.identites_declarees"
+    },
+    {
+      "dependency": "extension.parametres_forme[forme,sortie,contexte]",
+      "item": "individu.inertie_revision"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.inertie_revision"
+    },
+    {
+      "dependency": "individu.inertie_revision",
+      "item": "individu.inertie_revision"
+    },
+    {
+      "dependency": "individu.memoire_episodique",
+      "item": "individu.inertie_revision"
+    },
+    {
+      "dependency": "individu.normes_interiorisees[norme]",
+      "item": "individu.inertie_revision"
+    },
+    {
+      "dependency": "individu.provenance_croyance[proposition]",
+      "item": "individu.inertie_revision"
+    },
+    {
+      "dependency": "commun.composition_lot[lot,substance]",
+      "item": "individu.ingestion[ressource]"
+    },
+    {
+      "dependency": "extension.activites_executees[personne]",
+      "item": "individu.ingestion[ressource]"
+    },
+    {
+      "dependency": "extension.evenements_monde",
+      "item": "individu.instant_entree_regime[besoin]"
+    },
+    {
+      "dependency": "individu.actualisation_percue[delai,beneficiaire]",
+      "item": "individu.intention_engagee"
+    },
+    {
+      "dependency": "individu.aversion_incertitude",
+      "item": "individu.intention_engagee"
+    },
+    {
+      "dependency": "individu.cout_changement_intention",
+      "item": "individu.intention_engagee"
+    },
+    {
+      "dependency": "individu.culpabilite",
+      "item": "individu.intention_engagee"
+    },
+    {
+      "dependency": "individu.force_habitude[contexte,action]",
+      "item": "individu.intention_engagee"
+    },
+    {
+      "dependency": "individu.honte",
+      "item": "individu.intention_engagee"
+    },
+    {
+      "dependency": "individu.joie",
+      "item": "individu.intention_engagee"
+    },
+    {
+      "dependency": "individu.modele_consequences[action]",
+      "item": "individu.intention_engagee"
+    },
+    {
+      "dependency": "individu.plans_percus_faisables",
+      "item": "individu.intention_engagee"
+    },
+    {
+      "dependency": "individu.poids_attachement",
+      "item": "individu.intention_engagee"
+    },
+    {
+      "dependency": "individu.poids_autonomie",
+      "item": "individu.intention_engagee"
+    },
+    {
+      "dependency": "individu.poids_confort",
+      "item": "individu.intention_engagee"
+    },
+    {
+      "dependency": "individu.poids_curiosite",
+      "item": "individu.intention_engagee"
+    },
+    {
+      "dependency": "individu.poids_devoir",
+      "item": "individu.intention_engagee"
+    },
+    {
+      "dependency": "individu.poids_equite",
+      "item": "individu.intention_engagee"
+    },
+    {
+      "dependency": "individu.poids_identite",
+      "item": "individu.intention_engagee"
+    },
+    {
+      "dependency": "individu.poids_reciprocite",
+      "item": "individu.intention_engagee"
+    },
+    {
+      "dependency": "individu.poids_statut",
+      "item": "individu.intention_engagee"
+    },
+    {
+      "dependency": "individu.poids_survie",
+      "item": "individu.intention_engagee"
+    },
+    {
+      "dependency": "extension.parametres_forme[forme,sortie,contexte]",
+      "item": "individu.joie"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.joie"
+    },
+    {
+      "dependency": "individu.attachement[objet]",
+      "item": "individu.joie"
+    },
+    {
+      "dependency": "individu.joie",
+      "item": "individu.joie"
+    },
+    {
+      "dependency": "individu.memoire_episodique",
+      "item": "individu.joie"
+    },
+    {
+      "dependency": "individu.projets_personnels",
+      "item": "individu.joie"
+    },
+    {
+      "dependency": "individu.satisfaction_activite[acte]",
+      "item": "individu.joie"
+    },
+    {
+      "dependency": "commun.delai_de_file[demande]",
+      "item": "individu.latence_message[canal]"
+    },
+    {
+      "dependency": "commun.delai_de_propagation[transfert]",
+      "item": "individu.latence_message[canal]"
+    },
+    {
+      "dependency": "commun.delai_de_service[operation]",
+      "item": "individu.latence_message[canal]"
+    },
+    {
+      "dependency": "commun.legitimite[institution,public,critere]",
+      "item": "individu.legitimite_procedure[institution]"
+    },
+    {
+      "dependency": "commun.legitimite[institution,public,critere]",
+      "item": "individu.legitimite_resultat[institution]"
+    },
+    {
+      "dependency": "commun.engagements",
+      "item": "individu.liens_dependance"
+    },
+    {
+      "dependency": "commun.obligations_de_soin",
+      "item": "individu.liens_dependance"
+    },
+    {
+      "dependency": "commun.reseau_de_dependance_de_soin",
+      "item": "individu.liens_dependance"
+    },
+    {
+      "dependency": "foyer_equipage.graphe_parentalite",
+      "item": "individu.liens_dependance"
+    },
+    {
+      "dependency": "commun.mandats",
+      "item": "individu.mandats"
+    },
+    {
+      "dependency": "extension.composition_compartiment[compartiment,substance]",
+      "item": "individu.masse_tissus[tissu]"
+    },
+    {
+      "dependency": "individu.observations_disponibles",
+      "item": "individu.menaces_recues"
+    },
+    {
+      "dependency": "individu.provenance_croyance[proposition]",
+      "item": "individu.menaces_recues"
+    },
+    {
+      "dependency": "commun.regles_en_vigueur",
+      "item": "individu.nom_civil"
+    },
+    {
+      "dependency": "extension.evenements_monde",
+      "item": "individu.nom_civil"
+    },
+    {
+      "dependency": "individu.identifiant_personne",
+      "item": "individu.nom_civil"
+    },
+    {
+      "dependency": "individu.nom_civil",
+      "item": "individu.nom_civil"
+    },
+    {
+      "dependency": "extension.registre_localisation_garde[objet]",
+      "item": "individu.objets_en_garde"
+    },
+    {
+      "dependency": "commun.engagements",
+      "item": "individu.obligations"
+    },
+    {
+      "dependency": "commun.obligations_de_soin",
+      "item": "individu.obligations"
+    },
+    {
+      "dependency": "commun.regles_en_vigueur",
+      "item": "individu.obligations"
+    },
+    {
+      "dependency": "commun.observations_disponibles[agent]",
+      "item": "individu.observations_disponibles"
+    },
+    {
+      "dependency": "extension.activites_executees[personne]",
+      "item": "individu.part_temps_apprentissage"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.part_temps_apprentissage"
+    },
+    {
+      "dependency": "commun.duree_de_contact[contact]",
+      "item": "individu.part_temps_contact[relation]"
+    },
+    {
+      "dependency": "commun.graphe_de_contact",
+      "item": "individu.part_temps_contact[relation]"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.part_temps_contact[relation]"
+    },
+    {
+      "dependency": "extension.activites_executees[personne]",
+      "item": "individu.part_temps_repos"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.part_temps_repos"
+    },
+    {
+      "dependency": "extension.activites_executees[personne]",
+      "item": "individu.part_temps_soin_donne"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.part_temps_soin_donne"
+    },
+    {
+      "dependency": "extension.activites_executees[personne]",
+      "item": "individu.part_temps_soin_recu"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.part_temps_soin_recu"
+    },
+    {
+      "dependency": "extension.activites_executees[personne]",
+      "item": "individu.part_temps_travail"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.part_temps_travail"
+    },
+    {
+      "dependency": "extension.parametres_forme[forme,sortie,contexte]",
+      "item": "individu.peur"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.peur"
+    },
+    {
+      "dependency": "individu.charge_stress",
+      "item": "individu.peur"
+    },
+    {
+      "dependency": "individu.croyance[proposition]",
+      "item": "individu.peur"
+    },
+    {
+      "dependency": "individu.menaces_recues",
+      "item": "individu.peur"
+    },
+    {
+      "dependency": "individu.modele_consequences[action]",
+      "item": "individu.peur"
+    },
+    {
+      "dependency": "individu.peur",
+      "item": "individu.peur"
+    },
+    {
+      "dependency": "extension.parametres_forme[forme,sortie,contexte]",
+      "item": "individu.poids_attachement"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.poids_attachement"
+    },
+    {
+      "dependency": "individu.attachement[objet]",
+      "item": "individu.poids_attachement"
+    },
+    {
+      "dependency": "individu.deuil_en_cours[objet]",
+      "item": "individu.poids_attachement"
+    },
+    {
+      "dependency": "individu.memoire_episodique",
+      "item": "individu.poids_attachement"
+    },
+    {
+      "dependency": "individu.poids_attachement",
+      "item": "individu.poids_attachement"
+    },
+    {
+      "dependency": "extension.parametres_forme[forme,sortie,contexte]",
+      "item": "individu.poids_autonomie"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.poids_autonomie"
+    },
+    {
+      "dependency": "individu.memoire_episodique",
+      "item": "individu.poids_autonomie"
+    },
+    {
+      "dependency": "individu.poids_autonomie",
+      "item": "individu.poids_autonomie"
+    },
+    {
+      "dependency": "individu.projets_personnels",
+      "item": "individu.poids_autonomie"
+    },
+    {
+      "dependency": "individu.sentiment_autonomie",
+      "item": "individu.poids_autonomie"
+    },
+    {
+      "dependency": "extension.parametres_forme[forme,sortie,contexte]",
+      "item": "individu.poids_confort"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.poids_confort"
+    },
+    {
+      "dependency": "individu.douleur",
+      "item": "individu.poids_confort"
+    },
+    {
+      "dependency": "individu.fatigue",
+      "item": "individu.poids_confort"
+    },
+    {
+      "dependency": "individu.memoire_episodique",
+      "item": "individu.poids_confort"
+    },
+    {
+      "dependency": "individu.poids_confort",
+      "item": "individu.poids_confort"
+    },
+    {
+      "dependency": "individu.preference_sensorielle[modalite]",
+      "item": "individu.poids_confort"
+    },
+    {
+      "dependency": "extension.parametres_forme[forme,sortie,contexte]",
+      "item": "individu.poids_curiosite"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.poids_curiosite"
+    },
+    {
+      "dependency": "individu.curiosite",
+      "item": "individu.poids_curiosite"
+    },
+    {
+      "dependency": "individu.memoire_episodique",
+      "item": "individu.poids_curiosite"
+    },
+    {
+      "dependency": "individu.poids_curiosite",
+      "item": "individu.poids_curiosite"
+    },
+    {
+      "dependency": "individu.projets_personnels",
+      "item": "individu.poids_curiosite"
+    },
+    {
+      "dependency": "extension.parametres_forme[forme,sortie,contexte]",
+      "item": "individu.poids_devoir"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.poids_devoir"
+    },
+    {
+      "dependency": "individu.memoire_episodique",
+      "item": "individu.poids_devoir"
+    },
+    {
+      "dependency": "individu.normes_interiorisees[norme]",
+      "item": "individu.poids_devoir"
+    },
+    {
+      "dependency": "individu.obligations",
+      "item": "individu.poids_devoir"
+    },
+    {
+      "dependency": "individu.poids_devoir",
+      "item": "individu.poids_devoir"
+    },
+    {
+      "dependency": "extension.parametres_forme[forme,sortie,contexte]",
+      "item": "individu.poids_equite"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.poids_equite"
+    },
+    {
+      "dependency": "individu.memoire_episodique",
+      "item": "individu.poids_equite"
+    },
+    {
+      "dependency": "individu.normes_interiorisees[norme]",
+      "item": "individu.poids_equite"
+    },
+    {
+      "dependency": "individu.poids_equite",
+      "item": "individu.poids_equite"
+    },
+    {
+      "dependency": "individu.sensibilite_iniquite",
+      "item": "individu.poids_equite"
+    },
+    {
+      "dependency": "extension.parametres_forme[forme,sortie,contexte]",
+      "item": "individu.poids_identite"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.poids_identite"
+    },
+    {
+      "dependency": "individu.identites_declarees",
+      "item": "individu.poids_identite"
+    },
+    {
+      "dependency": "individu.memoire_episodique",
+      "item": "individu.poids_identite"
+    },
+    {
+      "dependency": "individu.normes_interiorisees[norme]",
+      "item": "individu.poids_identite"
+    },
+    {
+      "dependency": "individu.poids_identite",
+      "item": "individu.poids_identite"
+    },
+    {
+      "dependency": "extension.parametres_forme[forme,sortie,contexte]",
+      "item": "individu.poids_reciprocite"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.poids_reciprocite"
+    },
+    {
+      "dependency": "individu.confiance[personne,domaine]",
+      "item": "individu.poids_reciprocite"
+    },
+    {
+      "dependency": "individu.memoire_episodique",
+      "item": "individu.poids_reciprocite"
+    },
+    {
+      "dependency": "individu.poids_reciprocite",
+      "item": "individu.poids_reciprocite"
+    },
+    {
+      "dependency": "individu.promesses_rompues[relation,contexte]",
+      "item": "individu.poids_reciprocite"
+    },
+    {
+      "dependency": "individu.promesses_tenues[relation,contexte]",
+      "item": "individu.poids_reciprocite"
+    },
+    {
+      "dependency": "extension.parametres_forme[forme,sortie,contexte]",
+      "item": "individu.poids_statut"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.poids_statut"
+    },
+    {
+      "dependency": "individu.croyance[proposition]",
+      "item": "individu.poids_statut"
+    },
+    {
+      "dependency": "individu.identites_declarees",
+      "item": "individu.poids_statut"
+    },
+    {
+      "dependency": "individu.memoire_episodique",
+      "item": "individu.poids_statut"
+    },
+    {
+      "dependency": "individu.normes_interiorisees[norme]",
+      "item": "individu.poids_statut"
+    },
+    {
+      "dependency": "individu.poids_statut",
+      "item": "individu.poids_statut"
+    },
+    {
+      "dependency": "extension.parametres_forme[forme,sortie,contexte]",
+      "item": "individu.poids_survie"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.poids_survie"
+    },
+    {
+      "dependency": "individu.charge_stress",
+      "item": "individu.poids_survie"
+    },
+    {
+      "dependency": "individu.memoire_episodique",
+      "item": "individu.poids_survie"
+    },
+    {
+      "dependency": "individu.peur",
+      "item": "individu.poids_survie"
+    },
+    {
+      "dependency": "individu.poids_survie",
+      "item": "individu.poids_survie"
+    },
+    {
+      "dependency": "individu.projets_personnels",
+      "item": "individu.poids_survie"
+    },
+    {
+      "dependency": "extension.parametres_forme[forme,sortie,contexte]",
+      "item": "individu.preference_activite[acte]"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.preference_activite[acte]"
+    },
+    {
+      "dependency": "individu.attachement[objet]",
+      "item": "individu.preference_activite[acte]"
+    },
+    {
+      "dependency": "individu.force_habitude[contexte,action]",
+      "item": "individu.preference_activite[acte]"
+    },
+    {
+      "dependency": "individu.memoire_episodique",
+      "item": "individu.preference_activite[acte]"
+    },
+    {
+      "dependency": "individu.preference_activite[acte]",
+      "item": "individu.preference_activite[acte]"
+    },
+    {
+      "dependency": "individu.satisfaction_activite[acte]",
+      "item": "individu.preference_activite[acte]"
+    },
+    {
+      "dependency": "extension.parametres_forme[forme,sortie,contexte]",
+      "item": "individu.preference_sensorielle[modalite]"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.preference_sensorielle[modalite]"
+    },
+    {
+      "dependency": "individu.accessibilite_signal[modalite]",
+      "item": "individu.preference_sensorielle[modalite]"
+    },
+    {
+      "dependency": "individu.douleur",
+      "item": "individu.preference_sensorielle[modalite]"
+    },
+    {
+      "dependency": "individu.memoire_episodique",
+      "item": "individu.preference_sensorielle[modalite]"
+    },
+    {
+      "dependency": "individu.preference_sensorielle[modalite]",
+      "item": "individu.preference_sensorielle[modalite]"
+    },
+    {
+      "dependency": "commun.pression[cellule]",
+      "item": "individu.pression_locale"
+    },
+    {
+      "dependency": "individu.milieu_respire",
+      "item": "individu.pression_locale"
+    },
+    {
+      "dependency": "individu.position",
+      "item": "individu.pression_locale"
+    },
+    {
+      "dependency": "commun.sauvegardes_verifiables",
+      "item": "individu.preuves_disponibles"
+    },
+    {
+      "dependency": "individu.objets_en_garde",
+      "item": "individu.preuves_disponibles"
+    },
+    {
+      "dependency": "individu.observations_disponibles",
+      "item": "individu.preuves_disponibles"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.promesses_rompues[relation,contexte]"
+    },
+    {
+      "dependency": "individu.memoire_episodique",
+      "item": "individu.promesses_rompues[relation,contexte]"
+    },
+    {
+      "dependency": "individu.observations_disponibles",
+      "item": "individu.promesses_rompues[relation,contexte]"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.promesses_tenues[relation,contexte]"
+    },
+    {
+      "dependency": "individu.memoire_episodique",
+      "item": "individu.promesses_tenues[relation,contexte]"
+    },
+    {
+      "dependency": "individu.observations_disponibles",
+      "item": "individu.promesses_tenues[relation,contexte]"
+    },
+    {
+      "dependency": "commun.messages_en_transit",
+      "item": "individu.provenance_croyance[proposition]"
+    },
+    {
+      "dependency": "commun.observations_disponibles[agent]",
+      "item": "individu.provenance_croyance[proposition]"
+    },
+    {
+      "dependency": "commun.provenance_percue[agent,message]",
+      "item": "individu.provenance_croyance[proposition]"
+    },
+    {
+      "dependency": "extension.evenements_monde",
+      "item": "individu.provenance_croyance[proposition]"
+    },
+    {
+      "dependency": "extension.parametres_forme[forme,sortie,contexte]",
+      "item": "individu.reactivite_stress"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.reactivite_stress"
+    },
+    {
+      "dependency": "individu.charge_stress",
+      "item": "individu.reactivite_stress"
+    },
+    {
+      "dependency": "individu.developpement_effectif[fonction]",
+      "item": "individu.reactivite_stress"
+    },
+    {
+      "dependency": "individu.memoire_episodique",
+      "item": "individu.reactivite_stress"
+    },
+    {
+      "dependency": "individu.reactivite_stress",
+      "item": "individu.reactivite_stress"
+    },
+    {
+      "dependency": "individu.sommeil_manquant",
+      "item": "individu.reactivite_stress"
+    },
+    {
+      "dependency": "individu.duree_confirmation[transition]",
+      "item": "individu.regime_besoin[besoin]"
+    },
+    {
+      "dependency": "individu.reserve_eau_corporelle",
+      "item": "individu.regime_besoin[besoin]"
+    },
+    {
+      "dependency": "individu.reserve_oxygene_disponible",
+      "item": "individu.regime_besoin[besoin]"
+    },
+    {
+      "dependency": "individu.reserve_substrats[nutriment]",
+      "item": "individu.regime_besoin[besoin]"
+    },
+    {
+      "dependency": "individu.seuil_besoin_entree[besoin]",
+      "item": "individu.regime_besoin[besoin]"
+    },
+    {
+      "dependency": "individu.seuil_besoin_sortie[besoin]",
+      "item": "individu.regime_besoin[besoin]"
+    },
+    {
+      "dependency": "individu.sommeil_manquant",
+      "item": "individu.regime_besoin[besoin]"
+    },
+    {
+      "dependency": "individu.temperature_centrale",
+      "item": "individu.regime_besoin[besoin]"
+    },
+    {
+      "dependency": "commun.reputation[source,public,domaine]",
+      "item": "individu.reputation[observateur,domaine]"
+    },
+    {
+      "dependency": "commun.graphe_de_contention",
+      "item": "individu.reservations[objet]"
+    },
+    {
+      "dependency": "extension.composition_compartiment[compartiment,substance]",
+      "item": "individu.reserve_eau_corporelle"
+    },
+    {
+      "dependency": "extension.composition_compartiment[compartiment,substance]",
+      "item": "individu.reserve_micronutriments[nutriment]"
+    },
+    {
+      "dependency": "extension.composition_compartiment[compartiment,substance]",
+      "item": "individu.reserve_substrats[nutriment]"
+    },
+    {
+      "dependency": "commun.graphe_de_circulation",
+      "item": "individu.restrictions_mouvement"
+    },
+    {
+      "dependency": "commun.moyens_de_coercition",
+      "item": "individu.restrictions_mouvement"
+    },
+    {
+      "dependency": "extension.evenements_monde",
+      "item": "individu.restrictions_mouvement"
+    },
+    {
+      "dependency": "polity_colonie.restrictions_de_circulation",
+      "item": "individu.restrictions_mouvement"
+    },
+    {
+      "dependency": "extension.parametres_forme[forme,sortie,contexte]",
+      "item": "individu.satisfaction_activite[acte]"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.satisfaction_activite[acte]"
+    },
+    {
+      "dependency": "individu.attachement[objet]",
+      "item": "individu.satisfaction_activite[acte]"
+    },
+    {
+      "dependency": "individu.croyance[proposition]",
+      "item": "individu.satisfaction_activite[acte]"
+    },
+    {
+      "dependency": "individu.memoire_episodique",
+      "item": "individu.satisfaction_activite[acte]"
+    },
+    {
+      "dependency": "individu.preference_activite[acte]",
+      "item": "individu.satisfaction_activite[acte]"
+    },
+    {
+      "dependency": "individu.projets_personnels",
+      "item": "individu.satisfaction_activite[acte]"
+    },
+    {
+      "dependency": "individu.satisfaction_activite[acte]",
+      "item": "individu.satisfaction_activite[acte]"
+    },
+    {
+      "dependency": "commun.droits_reconnus",
+      "item": "individu.secrets_connus[proposition]"
+    },
+    {
+      "dependency": "individu.croyance[proposition]",
+      "item": "individu.secrets_connus[proposition]"
+    },
+    {
+      "dependency": "individu.observations_disponibles",
+      "item": "individu.secrets_connus[proposition]"
+    },
+    {
+      "dependency": "individu.provenance_croyance[proposition]",
+      "item": "individu.secrets_connus[proposition]"
+    },
+    {
+      "dependency": "extension.parametres_forme[forme,sortie,contexte]",
+      "item": "individu.sensibilite_iniquite"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.sensibilite_iniquite"
+    },
+    {
+      "dependency": "individu.croyance[proposition]",
+      "item": "individu.sensibilite_iniquite"
+    },
+    {
+      "dependency": "individu.memoire_episodique",
+      "item": "individu.sensibilite_iniquite"
+    },
+    {
+      "dependency": "individu.normes_interiorisees[norme]",
+      "item": "individu.sensibilite_iniquite"
+    },
+    {
+      "dependency": "individu.sensibilite_iniquite",
+      "item": "individu.sensibilite_iniquite"
+    },
+    {
+      "dependency": "extension.parametres_forme[forme,sortie,contexte]",
+      "item": "individu.sentiment_autonomie"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.sentiment_autonomie"
+    },
+    {
+      "dependency": "individu.croyance[proposition]",
+      "item": "individu.sentiment_autonomie"
+    },
+    {
+      "dependency": "individu.intention_engagee",
+      "item": "individu.sentiment_autonomie"
+    },
+    {
+      "dependency": "individu.memoire_episodique",
+      "item": "individu.sentiment_autonomie"
+    },
+    {
+      "dependency": "individu.plans_percus_faisables",
+      "item": "individu.sentiment_autonomie"
+    },
+    {
+      "dependency": "individu.sentiment_autonomie",
+      "item": "individu.sentiment_autonomie"
+    },
+    {
+      "dependency": "extension.parametres_forme[forme,sortie,contexte]",
+      "item": "individu.sentiment_securite"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.sentiment_securite"
+    },
+    {
+      "dependency": "individu.confiance[personne,domaine]",
+      "item": "individu.sentiment_securite"
+    },
+    {
+      "dependency": "individu.croyance[proposition]",
+      "item": "individu.sentiment_securite"
+    },
+    {
+      "dependency": "individu.memoire_episodique",
+      "item": "individu.sentiment_securite"
+    },
+    {
+      "dependency": "individu.menaces_recues",
+      "item": "individu.sentiment_securite"
+    },
+    {
+      "dependency": "individu.sentiment_securite",
+      "item": "individu.sentiment_securite"
+    },
+    {
+      "dependency": "commun.ecritures_comptables",
+      "item": "individu.solde_compte[devise]"
+    },
+    {
+      "dependency": "commun.decisions_non_executees",
+      "item": "individu.statut_juridique"
+    },
+    {
+      "dependency": "commun.perimetre_juridique[institution]",
+      "item": "individu.statut_juridique"
+    },
+    {
+      "dependency": "commun.regles_en_vigueur",
+      "item": "individu.statut_juridique"
+    },
+    {
+      "dependency": "extension.evenements_monde",
+      "item": "individu.statut_juridique"
+    },
+    {
+      "dependency": "individu.position",
+      "item": "individu.statut_juridique"
+    },
+    {
+      "dependency": "individu.statut_juridique",
+      "item": "individu.statut_juridique"
+    },
+    {
+      "dependency": "commun.inventaire_physique[bien,lieu]",
+      "item": "individu.stock_personnel[ressource]"
+    },
+    {
+      "dependency": "extension.registre_localisation_garde[objet]",
+      "item": "individu.stock_personnel[ressource]"
+    },
+    {
+      "dependency": "commun.temperature[cellule]",
+      "item": "individu.temperature_locale"
+    },
+    {
+      "dependency": "individu.position",
+      "item": "individu.temperature_locale"
+    },
+    {
+      "dependency": "extension.calendrier_operations",
+      "item": "individu.temps_deliberation"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.temps_deliberation"
+    },
+    {
+      "dependency": "extension.calendrier_operations",
+      "item": "individu.temps_disponible"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.temps_disponible"
+    },
+    {
+      "dependency": "individu.engagements_calendaires",
+      "item": "individu.temps_disponible"
+    },
+    {
+      "dependency": "individu.etat_conscience",
+      "item": "individu.temps_disponible"
+    },
+    {
+      "dependency": "individu.identifiant_personne",
+      "item": "individu.temps_disponible"
+    }
+  ],
+  "compiler_added_dependencies": [
+    {
+      "dependency": "extension.parametres_forme[forme,sortie,contexte]",
+      "item": "individu.attachement[objet]",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.attachement[objet]",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    },
+    {
+      "dependency": "extension.parametres_forme[forme,sortie,contexte]",
+      "item": "individu.aversion[objet]",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.aversion[objet]",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    },
+    {
+      "dependency": "extension.parametres_forme[forme,sortie,contexte]",
+      "item": "individu.aversion_incertitude",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.aversion_incertitude",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    },
+    {
+      "dependency": "extension.parametres_forme[forme,sortie,contexte]",
+      "item": "individu.charge_stress",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.charge_stress",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    },
+    {
+      "dependency": "extension.parametres_forme[forme,sortie,contexte]",
+      "item": "individu.colere",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.colere",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    },
+    {
+      "dependency": "extension.parametres_forme[forme,sortie,contexte]",
+      "item": "individu.competence_effective[competence]",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.competence_effective[competence]",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    },
+    {
+      "dependency": "extension.parametres_forme[forme,sortie,contexte]",
+      "item": "individu.culpabilite",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.culpabilite",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    },
+    {
+      "dependency": "extension.parametres_forme[forme,sortie,contexte]",
+      "item": "individu.curiosite",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.curiosite",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    },
+    {
+      "dependency": "commun.titres_exclusifs[objet,droit]",
+      "item": "individu.debit_depenses[devise]",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    },
+    {
+      "dependency": "commun.titres_exclusifs[objet,droit]",
+      "item": "individu.debit_gains[devise]",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    },
+    {
+      "dependency": "extension.parametres_forme[forme,sortie,contexte]",
+      "item": "individu.ennui",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.ennui",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    },
+    {
+      "dependency": "extension.parametres_forme[forme,sortie,contexte]",
+      "item": "individu.force_habitude[contexte,action]",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.force_habitude[contexte,action]",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    },
+    {
+      "dependency": "extension.parametres_forme[forme,sortie,contexte]",
+      "item": "individu.honte",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.honte",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    },
+    {
+      "dependency": "extension.parametres_forme[forme,sortie,contexte]",
+      "item": "individu.inertie_revision",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.inertie_revision",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    },
+    {
+      "dependency": "extension.parametres_forme[forme,sortie,contexte]",
+      "item": "individu.joie",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.joie",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    },
+    {
+      "dependency": "extension.parametres_forme[forme,sortie,contexte]",
+      "item": "individu.peur",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.peur",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    },
+    {
+      "dependency": "extension.parametres_forme[forme,sortie,contexte]",
+      "item": "individu.poids_attachement",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.poids_attachement",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    },
+    {
+      "dependency": "extension.parametres_forme[forme,sortie,contexte]",
+      "item": "individu.poids_autonomie",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.poids_autonomie",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    },
+    {
+      "dependency": "extension.parametres_forme[forme,sortie,contexte]",
+      "item": "individu.poids_confort",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.poids_confort",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    },
+    {
+      "dependency": "extension.parametres_forme[forme,sortie,contexte]",
+      "item": "individu.poids_curiosite",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.poids_curiosite",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    },
+    {
+      "dependency": "extension.parametres_forme[forme,sortie,contexte]",
+      "item": "individu.poids_devoir",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.poids_devoir",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    },
+    {
+      "dependency": "extension.parametres_forme[forme,sortie,contexte]",
+      "item": "individu.poids_equite",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.poids_equite",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    },
+    {
+      "dependency": "extension.parametres_forme[forme,sortie,contexte]",
+      "item": "individu.poids_identite",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.poids_identite",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    },
+    {
+      "dependency": "extension.parametres_forme[forme,sortie,contexte]",
+      "item": "individu.poids_reciprocite",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.poids_reciprocite",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    },
+    {
+      "dependency": "extension.parametres_forme[forme,sortie,contexte]",
+      "item": "individu.poids_statut",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.poids_statut",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    },
+    {
+      "dependency": "extension.parametres_forme[forme,sortie,contexte]",
+      "item": "individu.poids_survie",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.poids_survie",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    },
+    {
+      "dependency": "extension.parametres_forme[forme,sortie,contexte]",
+      "item": "individu.preference_activite[acte]",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.preference_activite[acte]",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    },
+    {
+      "dependency": "extension.parametres_forme[forme,sortie,contexte]",
+      "item": "individu.preference_sensorielle[modalite]",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.preference_sensorielle[modalite]",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    },
+    {
+      "dependency": "extension.parametres_forme[forme,sortie,contexte]",
+      "item": "individu.reactivite_stress",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.reactivite_stress",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    },
+    {
+      "dependency": "extension.parametres_forme[forme,sortie,contexte]",
+      "item": "individu.satisfaction_activite[acte]",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.satisfaction_activite[acte]",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    },
+    {
+      "dependency": "extension.parametres_forme[forme,sortie,contexte]",
+      "item": "individu.sensibilite_iniquite",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.sensibilite_iniquite",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    },
+    {
+      "dependency": "extension.parametres_forme[forme,sortie,contexte]",
+      "item": "individu.sentiment_autonomie",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.sentiment_autonomie",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    },
+    {
+      "dependency": "extension.parametres_forme[forme,sortie,contexte]",
+      "item": "individu.sentiment_securite",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.sentiment_securite",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    },
+    {
+      "dependency": "extension.temps_physique",
+      "item": "individu.temps_deliberation",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    },
+    {
+      "dependency": "individu.identifiant_personne",
+      "item": "individu.temps_disponible",
+      "status": "explicit_port_source_added_by_compilation_not_causal_proof"
+    }
+  ],
+  "direct_schema_self_edges": [],
+  "individual_count": 158,
+  "initialization_schema_self_edges": [
+    {
+      "binding": "Les instances du même schéma désignées comme parents sont les profils des géniteurs identifiés, jamais le même individu ; recombinaison/résidu conditionnels aux profils et aux contraintes, avec provenance, pas simple effet du lien de filiation.",
+      "item": "individu.genotype_initial[marqueur]",
+      "verdict": "explicit_instance_binding_requires_review"
+    }
+  ],
+  "interpretation": "Feedback components require time ordering or a coupled solver. A same-schema genetic parent is not necessarily the same person's instance. A physical port projection does not close the upstream world processes.",
+  "missing_compiled_port_dependencies": [],
+  "missing_declared_dependencies": [],
+  "not_a_proof": [
+    "causal incidence",
+    "empirical adequacy",
+    "event emergence depth",
+    "world-engine determinism",
+    "fine/coarse aggregation",
+    "complete dependency closure"
+  ],
+  "previous_state_reads": [
+    "individu.attachement[objet]",
+    "individu.aversion[objet]",
+    "individu.aversion_incertitude",
+    "individu.charge_pathogene[agent_variant]",
+    "individu.charge_stress",
+    "individu.colere",
+    "individu.competence_effective[competence]",
+    "individu.confiance[personne,domaine]",
+    "individu.consentement[partenaire,acte]",
+    "individu.culpabilite",
+    "individu.curiosite",
+    "individu.deuil_en_cours[objet]",
+    "individu.developpement_effectif[fonction]",
+    "individu.douleur",
+    "individu.ennui",
+    "individu.etat_conscience",
+    "individu.etat_gestation",
+    "individu.exposition_infectieuse_cumulee[agent]",
+    "individu.exposition_radiative_cumulee",
+    "individu.exposition_toxique_cumulee[agent]",
+    "individu.fatigue",
+    "individu.force_habitude[contexte,action]",
+    "individu.honte",
+    "individu.identites_attribuees[observateur]",
+    "individu.identites_declarees",
+    "individu.inertie_revision",
+    "individu.integrite_organe[organe]",
+    "individu.intention_engagee",
+    "individu.itineraire_engage",
+    "individu.joie",
+    "individu.memoire_episodique",
+    "individu.memoire_immunitaire[cible]",
+    "individu.nom_civil",
+    "individu.normes_interiorisees[norme]",
+    "individu.peur",
+    "individu.poids_attachement",
+    "individu.poids_autonomie",
+    "individu.poids_confort",
+    "individu.poids_curiosite",
+    "individu.poids_devoir",
+    "individu.poids_equite",
+    "individu.poids_identite",
+    "individu.poids_reciprocite",
+    "individu.poids_statut",
+    "individu.poids_survie",
+    "individu.position",
+    "individu.preference_activite[acte]",
+    "individu.preference_sensorielle[modalite]",
+    "individu.projets_personnels",
+    "individu.provenance_croyance[proposition]",
+    "individu.reactivite_stress",
+    "individu.regime_besoin[besoin]",
+    "individu.repertoire_gestes[competence]",
+    "individu.satisfaction_activite[acte]",
+    "individu.sensibilite_iniquite",
+    "individu.sentiment_autonomie",
+    "individu.sentiment_securite",
+    "individu.sommeil_manquant",
+    "individu.statut_juridique",
+    "individu.variantes_somatiques[tissu,marqueur]"
+  ],
+  "pure_view_cycles": [],
+  "reference_status": "PASS",
+  "registered_schema_count": 729,
+  "scope": "Declared schema references and declared port sources only. Initialization, transitions, views and previous state are distinct. No individual instances or causal runtime trace were executed."
+}

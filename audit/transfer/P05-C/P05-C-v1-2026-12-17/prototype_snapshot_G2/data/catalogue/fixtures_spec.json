@@ -1,0 +1,5603 @@
+{
+  "status": "all_values_synthetic_for_contract_testing_only",
+  "fixtures": [
+    {
+      "id": "archive_identity",
+      "kernel": "identity",
+      "inputs": {
+        "value": {
+          "name": "synthetic-person"
+        }
+      },
+      "params": {},
+      "synthetic": true,
+      "empirical_claim": false,
+      "expected": {
+        "name": "synthetic-person"
+      }
+    },
+    {
+      "id": "record_projection",
+      "kernel": "project_records",
+      "inputs": {
+        "records": [
+          {
+            "id": "b",
+            "actor": "q",
+            "value": "2",
+            "unit": "u"
+          },
+          {
+            "id": "a",
+            "actor": "p",
+            "value": "3",
+            "unit": "u"
+          }
+        ]
+      },
+      "params": {
+        "where": {
+          "actor": "p"
+        },
+        "id_field": "id",
+        "fields": [
+          "id"
+        ]
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "expected": [
+        {
+          "id": "a"
+        }
+      ]
+    },
+    {
+      "id": "count_projection",
+      "kernel": "count_selected",
+      "inputs": {
+        "records": [
+          {
+            "id": "b",
+            "actor": "q",
+            "value": "2",
+            "unit": "u"
+          },
+          {
+            "id": "a",
+            "actor": "p",
+            "value": "3",
+            "unit": "u"
+          }
+        ]
+      },
+      "params": {
+        "where": {
+          "actor": "p"
+        },
+        "id_field": "id"
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "expected": 1
+    },
+    {
+      "id": "sum_projection",
+      "kernel": "sum_selected",
+      "inputs": {
+        "records": [
+          {
+            "id": "b",
+            "actor": "q",
+            "value": "2",
+            "unit": "u"
+          },
+          {
+            "id": "a",
+            "actor": "p",
+            "value": "3",
+            "unit": "u"
+          }
+        ]
+      },
+      "params": {
+        "where": {
+          "actor": "p"
+        },
+        "id_field": "id",
+        "value_field": "value",
+        "unit_field": "unit",
+        "unit": "u",
+        "signed": false,
+        "empty_policy": "zero_empty_sum"
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "expected": "3"
+    },
+    {
+      "id": "sum_missing_records_rejected",
+      "kernel": "sum_selected",
+      "inputs": {},
+      "params": {
+        "where": {
+          "actor": "p"
+        },
+        "id_field": "id",
+        "value_field": "value",
+        "unit_field": "unit",
+        "unit": "u",
+        "signed": false,
+        "empty_policy": "zero_empty_sum"
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "expected_error": "MISSING_INPUT"
+    },
+    {
+      "id": "unit_mismatch_rejected",
+      "kernel": "sum_selected",
+      "inputs": {
+        "records": [
+          {
+            "id": "a",
+            "actor": "p",
+            "value": "3",
+            "unit": "other"
+          }
+        ]
+      },
+      "params": {
+        "where": {
+          "actor": "p"
+        },
+        "id_field": "id",
+        "value_field": "value",
+        "unit_field": "unit",
+        "unit": "u",
+        "signed": false,
+        "empty_policy": "zero_empty_sum"
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "expected_error": "UNIT_MISMATCH"
+    },
+    {
+      "id": "latest_received",
+      "kernel": "latest_time",
+      "inputs": {
+        "records": [
+          {
+            "id": "x",
+            "who": "p",
+            "t": "2"
+          },
+          {
+            "id": "y",
+            "who": "p",
+            "t": "5"
+          }
+        ]
+      },
+      "params": {
+        "where": {
+          "who": "p"
+        },
+        "id_field": "id",
+        "time_field": "t"
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "expected": "5"
+    },
+    {
+      "id": "no_event_not_zero",
+      "kernel": "latest_time",
+      "inputs": {
+        "records": []
+      },
+      "params": {
+        "where": {},
+        "id_field": "id",
+        "time_field": "t"
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "expected_error": "EMPTY_UNDEFINED"
+    },
+    {
+      "id": "elapsed_time",
+      "kernel": "duration_since",
+      "inputs": {
+        "now": "7",
+        "then": "3"
+      },
+      "params": {},
+      "synthetic": true,
+      "empirical_claim": false,
+      "expected": "4"
+    },
+    {
+      "id": "backward_time_rejected",
+      "kernel": "duration_since",
+      "inputs": {
+        "now": "3",
+        "then": "7"
+      },
+      "params": {},
+      "synthetic": true,
+      "empirical_claim": false,
+      "expected_error": "CAUSAL_TIME"
+    },
+    {
+      "id": "sequential_latency",
+      "kernel": "sum_delays",
+      "inputs": {
+        "propagation": "1",
+        "queue": "2",
+        "service": "3",
+        "remote": true
+      },
+      "params": {
+        "composition": "sequential_nonoverlapping"
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "expected": "6"
+    },
+    {
+      "id": "zero_remote_latency_rejected",
+      "kernel": "sum_delays",
+      "inputs": {
+        "propagation": "0",
+        "queue": "2",
+        "service": "3",
+        "remote": true
+      },
+      "params": {
+        "composition": "sequential_nonoverlapping"
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "expected_error": "CAUSAL_TIME"
+    },
+    {
+      "id": "overlap_not_double_counted",
+      "kernel": "interval_fraction",
+      "inputs": {
+        "records": [
+          {
+            "id": "a",
+            "kind": "rest",
+            "start": "1",
+            "end": "4"
+          },
+          {
+            "id": "b",
+            "kind": "rest",
+            "start": "3",
+            "end": "6"
+          }
+        ],
+        "window_start": "0",
+        "window_end": "10"
+      },
+      "params": {
+        "where": {
+          "kind": "rest"
+        },
+        "id_field": "id",
+        "start_field": "start",
+        "end_field": "end"
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "expected": "1/2"
+    },
+    {
+      "id": "available_complement",
+      "kernel": "available_duration",
+      "inputs": {
+        "records": [
+          {
+            "id": "a",
+            "kind": "rest",
+            "start": "1",
+            "end": "4"
+          },
+          {
+            "id": "b",
+            "kind": "rest",
+            "start": "3",
+            "end": "6"
+          }
+        ],
+        "window_start": "0",
+        "window_end": "10"
+      },
+      "params": {
+        "where": {
+          "kind": "rest"
+        },
+        "id_field": "id",
+        "start_field": "start",
+        "end_field": "end"
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "expected": "5"
+    },
+    {
+      "id": "balanced_stock",
+      "kernel": "stock_balance",
+      "inputs": {
+        "previous": "5",
+        "transfers": [
+          {
+            "id": "x",
+            "unit": "u",
+            "signed_amount": "-2"
+          },
+          {
+            "id": "y",
+            "unit": "u",
+            "signed_amount": "1"
+          }
+        ]
+      },
+      "params": {
+        "unit": "u"
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "expected": "4"
+    },
+    {
+      "id": "overdraw_not_clipped",
+      "kernel": "stock_balance",
+      "inputs": {
+        "previous": "1",
+        "transfers": [
+          {
+            "id": "x",
+            "unit": "u",
+            "signed_amount": "-2"
+          }
+        ]
+      },
+      "params": {
+        "unit": "u"
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "expected_error": "CONSERVATION"
+    },
+    {
+      "id": "constant_flux_integral",
+      "kernel": "flow_integral",
+      "inputs": {
+        "previous": "2",
+        "rate": "3",
+        "dt": "4"
+      },
+      "params": {
+        "sampling_contract": "constant_on_interval"
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "expected": "14"
+    },
+    {
+      "id": "unknown_integrator_rejected",
+      "kernel": "flow_integral",
+      "inputs": {
+        "previous": "2",
+        "rate": "3",
+        "dt": "4"
+      },
+      "params": {
+        "sampling_contract": "unspecified"
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "expected_error": "UNDEFINED_INTEGRATION"
+    },
+    {
+      "id": "ledger_balance",
+      "kernel": "ledger_balance",
+      "inputs": {
+        "opening_balance": "8",
+        "postings": [
+          {
+            "id": "a",
+            "transaction": "t",
+            "currency": "test",
+            "account": "p",
+            "amount": "-3"
+          },
+          {
+            "id": "b",
+            "transaction": "t",
+            "currency": "test",
+            "account": "q",
+            "amount": "3"
+          }
+        ]
+      },
+      "params": {
+        "currency": "test",
+        "account": "p"
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "expected": "5"
+    },
+    {
+      "id": "unbalanced_ledger_rejected",
+      "kernel": "ledger_balance",
+      "inputs": {
+        "opening_balance": "8",
+        "postings": [
+          {
+            "id": "a",
+            "transaction": "t",
+            "currency": "test",
+            "account": "p",
+            "amount": "-3"
+          }
+        ]
+      },
+      "params": {
+        "currency": "test",
+        "account": "p"
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "expected_error": "UNBALANCED_LEDGER"
+    },
+    {
+      "id": "bounded_relaxation",
+      "kernel": "bounded_relaxation",
+      "inputs": {
+        "previous": "0",
+        "target": "1",
+        "rate": "1",
+        "dt": "1"
+      },
+      "params": {
+        "low": "0",
+        "high": "1"
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "expected": "1/2"
+    },
+    {
+      "id": "bound_does_not_supply_target",
+      "kernel": "bounded_relaxation",
+      "inputs": {
+        "previous": "0",
+        "rate": "1",
+        "dt": "1"
+      },
+      "params": {
+        "low": "0",
+        "high": "1"
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "expected_error": "MISSING_INPUT"
+    },
+    {
+      "id": "positive_importance_relaxation",
+      "kernel": "positive_relaxation",
+      "inputs": {
+        "previous": "2",
+        "target": "4",
+        "rate": "1",
+        "dt": "1"
+      },
+      "params": {},
+      "synthetic": true,
+      "empirical_claim": false,
+      "expected": "3"
+    },
+    {
+      "id": "hysteresis_hold",
+      "kernel": "hysteresis_binary",
+      "inputs": {
+        "previous": "active",
+        "value": "5"
+      },
+      "params": {
+        "low": "3",
+        "high": "7",
+        "activation_direction": "high"
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "expected": "active"
+    },
+    {
+      "id": "hysteresis_release",
+      "kernel": "hysteresis_binary",
+      "inputs": {
+        "previous": "active",
+        "value": "2"
+      },
+      "params": {
+        "low": "3",
+        "high": "7",
+        "activation_direction": "high"
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "expected": "inactive"
+    },
+    {
+      "id": "four_state_not_faked",
+      "kernel": "hysteresis_binary",
+      "inputs": {
+        "previous": "recovery",
+        "value": "5"
+      },
+      "params": {
+        "low": "3",
+        "high": "7",
+        "activation_direction": "high"
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "expected_error": "SHAPE"
+    },
+    {
+      "id": "normalize_preferences",
+      "kernel": "normalized_weights",
+      "inputs": {
+        "weights": {
+          "survival": "1",
+          "attachment": "3"
+        }
+      },
+      "params": {},
+      "synthetic": true,
+      "empirical_claim": false,
+      "expected": {
+        "attachment": "3/4",
+        "survival": "1/4"
+      }
+    },
+    {
+      "id": "zero_preferences_rejected",
+      "kernel": "normalized_weights",
+      "inputs": {
+        "weights": {
+          "survival": "0",
+          "attachment": "0"
+        }
+      },
+      "params": {},
+      "synthetic": true,
+      "empirical_claim": false,
+      "expected_error": "DOMAIN"
+    },
+    {
+      "id": "same_formula_sacrifice",
+      "kernel": "weighted_choice",
+      "inputs": {
+        "weights": {
+          "survival": "1",
+          "attachment": "3"
+        },
+        "candidates": [
+          {
+            "id": "sacrifice",
+            "criteria": {
+              "survival": "0",
+              "attachment": "1"
+            },
+            "switch_cost": "0"
+          },
+          {
+            "id": "betray",
+            "criteria": {
+              "survival": "1",
+              "attachment": "0"
+            },
+            "switch_cost": "0"
+          }
+        ]
+      },
+      "params": {
+        "tie_policy": "return_ties"
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "expected": {
+        "selected": "sacrifice",
+        "ties": [],
+        "scores": {
+          "betray": "1/4",
+          "sacrifice": "3/4"
+        }
+      }
+    },
+    {
+      "id": "same_formula_betrayal",
+      "kernel": "weighted_choice",
+      "inputs": {
+        "weights": {
+          "survival": "1",
+          "attachment": "3"
+        },
+        "candidates": [
+          {
+            "id": "sacrifice",
+            "criteria": {
+              "survival": "0",
+              "attachment": "1/10"
+            },
+            "switch_cost": "0"
+          },
+          {
+            "id": "betray",
+            "criteria": {
+              "survival": "1",
+              "attachment": "0"
+            },
+            "switch_cost": "0"
+          }
+        ]
+      },
+      "params": {
+        "tie_policy": "return_ties"
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "expected": {
+        "selected": "betray",
+        "ties": [],
+        "scores": {
+          "betray": "1/4",
+          "sacrifice": "3/40"
+        }
+      }
+    },
+    {
+      "id": "append_preserves_prefix",
+      "kernel": "append_events",
+      "inputs": {
+        "previous": [
+          {
+            "id": "a",
+            "time": "1"
+          }
+        ],
+        "incoming": [
+          {
+            "id": "b",
+            "time": "2"
+          }
+        ]
+      },
+      "params": {},
+      "synthetic": true,
+      "empirical_claim": false,
+      "expected": [
+        {
+          "id": "a",
+          "time": "1"
+        },
+        {
+          "id": "b",
+          "time": "2"
+        }
+      ]
+    },
+    {
+      "id": "duplicate_event_rejected",
+      "kernel": "append_events",
+      "inputs": {
+        "previous": [
+          {
+            "id": "a",
+            "time": "1"
+          }
+        ],
+        "incoming": [
+          {
+            "id": "a",
+            "time": "2"
+          }
+        ]
+      },
+      "params": {},
+      "synthetic": true,
+      "empirical_claim": false,
+      "expected_error": "DUPLICATE_ID"
+    },
+    {
+      "id": "transaction_version",
+      "kernel": "registry_transaction",
+      "inputs": {
+        "state": {
+          "r": {
+            "version": 0,
+            "value": "old"
+          }
+        },
+        "operations": [
+          {
+            "op": "replace",
+            "id": "r",
+            "expected_version": 0,
+            "value": {
+              "version": 1,
+              "value": "new"
+            }
+          }
+        ]
+      },
+      "params": {},
+      "synthetic": true,
+      "empirical_claim": false,
+      "expected": {
+        "r": {
+          "version": 1,
+          "value": "new"
+        }
+      }
+    },
+    {
+      "id": "stale_transaction_rejected",
+      "kernel": "registry_transaction",
+      "inputs": {
+        "state": {
+          "r": {
+            "version": 1,
+            "value": "current"
+          }
+        },
+        "operations": [
+          {
+            "op": "remove",
+            "id": "r",
+            "expected_version": 0
+          }
+        ]
+      },
+      "params": {},
+      "synthetic": true,
+      "empirical_claim": false,
+      "expected_error": "CONFLICT"
+    },
+    {
+      "id": "conditional_bayes",
+      "kernel": "bayes_update",
+      "inputs": {
+        "prior": {
+          "a": "1/2",
+          "b": "1/2"
+        },
+        "likelihood": {
+          "a": "3/4",
+          "b": "1/4"
+        }
+      },
+      "params": {},
+      "synthetic": true,
+      "empirical_claim": false,
+      "expected": {
+        "a": "3/4",
+        "b": "1/4"
+      }
+    },
+    {
+      "id": "float_rejected",
+      "kernel": "flow_integral",
+      "inputs": {
+        "previous": 0.1,
+        "rate": "1",
+        "dt": "1"
+      },
+      "params": {
+        "sampling_contract": "constant_on_interval"
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "expected_error": "INEXACT_NUMBER"
+    },
+    {
+      "id": "missing_criterion_not_zero",
+      "kernel": "weighted_choice",
+      "inputs": {
+        "weights": {
+          "survival": "1",
+          "attachment": "3"
+        },
+        "candidates": [
+          {
+            "id": "a",
+            "criteria": {
+              "survival": "1"
+            },
+            "switch_cost": "0"
+          }
+        ]
+      },
+      "params": {
+        "tie_policy": "return_ties"
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "expected_error": "MISSING_CRITERION"
+    },
+    {
+      "id": "ties_not_arbitrary_choice",
+      "kernel": "weighted_choice",
+      "inputs": {
+        "weights": {
+          "criterion": "1"
+        },
+        "candidates": [
+          {
+            "id": "a",
+            "criteria": {
+              "criterion": "1"
+            },
+            "switch_cost": "0"
+          },
+          {
+            "id": "b",
+            "criteria": {
+              "criterion": "1"
+            },
+            "switch_cost": "0"
+          }
+        ]
+      },
+      "params": {
+        "tie_policy": "return_ties"
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "expected": {
+        "selected": null,
+        "ties": [
+          "a",
+          "b"
+        ],
+        "scores": {
+          "a": "1",
+          "b": "1"
+        }
+      }
+    },
+    {
+      "id": "item_actions_connues",
+      "kernel": "relational_query",
+      "inputs": {
+        "tables": {
+          "procedures": [
+            {
+              "id": "match",
+              "subject": "p",
+              "object": "target",
+              "kind": "known_action_model",
+              "start": "0",
+              "end": "10",
+              "condition": {
+                "const": true
+              },
+              "data": {
+                "action": "test_action",
+                "model_version": "v_test",
+                "preconditions": []
+              }
+            },
+            {
+              "id": "other",
+              "subject": "q",
+              "object": "target",
+              "kind": "known_action_model",
+              "start": "0",
+              "end": "10",
+              "condition": {
+                "const": true
+              },
+              "data": {}
+            }
+          ],
+          "memories": [],
+          "beliefs": []
+        },
+        "context": {
+          "person": "p",
+          "now": "5"
+        }
+      },
+      "params": {
+        "sources": [
+          "procedures",
+          "memories",
+          "beliefs"
+        ],
+        "active_at_now": false,
+        "joins": [],
+        "where": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "ref": "row.subject"
+                },
+                {
+                  "ref": "context.person"
+                }
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "ref": "row.kind"
+                },
+                {
+                  "const": "known_action_model"
+                }
+              ]
+            }
+          ]
+        },
+        "evaluate_record_condition": false,
+        "select": "record",
+        "distinct_on": [
+          "id"
+        ]
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "item_id": "individu.actions_connues",
+      "expected": [
+        {
+          "id": "match",
+          "subject": "p",
+          "object": "target",
+          "kind": "known_action_model",
+          "start": "0",
+          "end": "10",
+          "condition": {
+            "const": true
+          },
+          "data": {
+            "action": "test_action",
+            "model_version": "v_test",
+            "preconditions": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "item_contacts_physiques",
+      "kernel": "relational_query",
+      "inputs": {
+        "tables": {
+          "contacts": [
+            {
+              "id": "match",
+              "subject": "p",
+              "object": "target",
+              "kind": "physical_contact",
+              "start": "0",
+              "end": "10",
+              "condition": {
+                "const": true
+              },
+              "data": {}
+            },
+            {
+              "id": "other",
+              "subject": "q",
+              "object": "z",
+              "kind": "physical_contact",
+              "start": "0",
+              "end": "10",
+              "condition": {
+                "const": true
+              },
+              "data": {}
+            }
+          ],
+          "durations": [
+            {
+              "id": "d",
+              "contact_id": "match",
+              "duration": "2",
+              "unit": "test_time"
+            }
+          ],
+          "intensities": [
+            {
+              "id": "e",
+              "contact_id": "match",
+              "intensity": "3",
+              "unit": "test_exposure_per_time"
+            }
+          ]
+        },
+        "context": {
+          "person": "p",
+          "now": "5"
+        }
+      },
+      "params": {
+        "sources": [
+          "contacts"
+        ],
+        "active_at_now": true,
+        "joins": [
+          {
+            "table": "durations",
+            "left_key": {
+              "ref": "row.id"
+            },
+            "right_key": "contact_id",
+            "cardinality": "one",
+            "as": "duration"
+          },
+          {
+            "table": "intensities",
+            "left_key": {
+              "ref": "row.id"
+            },
+            "right_key": "contact_id",
+            "cardinality": "one",
+            "as": "intensity"
+          }
+        ],
+        "where": {
+          "const": true
+        },
+        "evaluate_record_condition": false,
+        "select": "record",
+        "distinct_on": [
+          "id"
+        ],
+        "base_where": {
+          "op": "and",
+          "args": [
+            {
+              "op": "or",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "ref": "row.subject"
+                    },
+                    {
+                      "ref": "context.person"
+                    }
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "ref": "row.object"
+                    },
+                    {
+                      "ref": "context.person"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "ref": "row.kind"
+                },
+                {
+                  "const": "physical_contact"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "item_id": "individu.contacts_physiques",
+      "expected": [
+        {
+          "id": "match",
+          "subject": "p",
+          "object": "target",
+          "kind": "physical_contact",
+          "start": "0",
+          "end": "10",
+          "condition": {
+            "const": true
+          },
+          "data": {},
+          "duration": {
+            "id": "d",
+            "contact_id": "match",
+            "duration": "2",
+            "unit": "test_time"
+          },
+          "intensity": {
+            "id": "e",
+            "contact_id": "match",
+            "intensity": "3",
+            "unit": "test_exposure_per_time"
+          }
+        }
+      ]
+    },
+    {
+      "id": "item_contacts_informationnels",
+      "kernel": "relational_query",
+      "inputs": {
+        "tables": {
+          "contacts": [
+            {
+              "id": "match",
+              "subject": "p",
+              "object": "target",
+              "kind": "information_contact",
+              "start": "0",
+              "end": "10",
+              "condition": {
+                "const": true
+              },
+              "data": {
+                "channel": "ch"
+              }
+            }
+          ],
+          "channels": [
+            {
+              "id": "ch",
+              "capacity": "2",
+              "unit": "test_messages_per_time"
+            }
+          ],
+          "messages": [
+            {
+              "id": "m",
+              "channel_id": "ch",
+              "payload_ref": "opaque"
+            }
+          ]
+        },
+        "context": {
+          "person": "p",
+          "now": "5"
+        }
+      },
+      "params": {
+        "sources": [
+          "contacts"
+        ],
+        "active_at_now": true,
+        "joins": [
+          {
+            "table": "channels",
+            "left_key": {
+              "ref": "row.data.channel"
+            },
+            "right_key": "id",
+            "cardinality": "one",
+            "as": "channel"
+          },
+          {
+            "table": "messages",
+            "left_key": {
+              "ref": "row.data.channel"
+            },
+            "right_key": "channel_id",
+            "cardinality": "many",
+            "as": "messages"
+          }
+        ],
+        "where": {
+          "const": true
+        },
+        "evaluate_record_condition": false,
+        "select": "record",
+        "distinct_on": [
+          "id"
+        ],
+        "base_where": {
+          "op": "and",
+          "args": [
+            {
+              "op": "or",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "ref": "row.subject"
+                    },
+                    {
+                      "ref": "context.person"
+                    }
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "ref": "row.object"
+                    },
+                    {
+                      "ref": "context.person"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "ref": "row.kind"
+                },
+                {
+                  "const": "information_contact"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "item_id": "individu.contacts_informationnels",
+      "expected": [
+        {
+          "id": "match",
+          "subject": "p",
+          "object": "target",
+          "kind": "information_contact",
+          "start": "0",
+          "end": "10",
+          "condition": {
+            "const": true
+          },
+          "data": {
+            "channel": "ch"
+          },
+          "channel": {
+            "id": "ch",
+            "capacity": "2",
+            "unit": "test_messages_per_time"
+          },
+          "messages": [
+            {
+              "id": "m",
+              "channel_id": "ch",
+              "payload_ref": "opaque"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "item_droits_acces[objet]",
+      "kernel": "relational_query",
+      "inputs": {
+        "tables": {
+          "rights": [
+            {
+              "id": "match",
+              "subject": "p",
+              "object": "target",
+              "kind": "access_right",
+              "start": "0",
+              "end": "10",
+              "condition": {
+                "op": "eq",
+                "args": [
+                  {
+                    "ref": "context.eligible"
+                  },
+                  {
+                    "const": true
+                  }
+                ]
+              },
+              "data": {}
+            },
+            {
+              "id": "not_applicable",
+              "subject": "p",
+              "object": "target",
+              "kind": "access_right",
+              "start": "0",
+              "end": "10",
+              "condition": {
+                "const": false
+              },
+              "data": {}
+            }
+          ],
+          "titles": [],
+          "rules": []
+        },
+        "context": {
+          "person": "p",
+          "now": "5",
+          "eligible": true,
+          "object": "target"
+        }
+      },
+      "params": {
+        "sources": [
+          "rights",
+          "titles",
+          "rules"
+        ],
+        "active_at_now": true,
+        "joins": [],
+        "where": {
+          "op": "and",
+          "args": [
+            {
+              "op": "or",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "ref": "row.subject"
+                    },
+                    {
+                      "ref": "context.person"
+                    }
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "ref": "row.subject"
+                    },
+                    {
+                      "const": "*"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "in",
+              "args": [
+                {
+                  "ref": "row.kind"
+                },
+                {
+                  "const": [
+                    "access_right",
+                    "access_right_template"
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "or",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "ref": "row.object"
+                    },
+                    {
+                      "ref": "context.object"
+                    }
+                  ]
+                },
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "ref": "row.kind"
+                        },
+                        {
+                          "const": "access_right_template"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "in",
+                      "args": [
+                        {
+                          "ref": "context.object"
+                        },
+                        {
+                          "ref": "row.data.scope_objects"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "evaluate_record_condition": true,
+        "select": "record",
+        "distinct_on": [
+          "id"
+        ]
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "item_id": "individu.droits_acces[objet]",
+      "expected": [
+        {
+          "id": "match",
+          "subject": "p",
+          "object": "target",
+          "kind": "access_right",
+          "start": "0",
+          "end": "10",
+          "condition": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "context.eligible"
+              },
+              {
+                "const": true
+              }
+            ]
+          },
+          "data": {}
+        }
+      ]
+    },
+    {
+      "id": "missing_case_fact_droits_acces[objet]",
+      "kernel": "relational_query",
+      "inputs": {
+        "tables": {
+          "rights": [
+            {
+              "id": "match",
+              "subject": "p",
+              "object": "target",
+              "kind": "access_right",
+              "start": "0",
+              "end": "10",
+              "condition": {
+                "op": "eq",
+                "args": [
+                  {
+                    "ref": "context.eligible"
+                  },
+                  {
+                    "const": true
+                  }
+                ]
+              },
+              "data": {}
+            },
+            {
+              "id": "not_applicable",
+              "subject": "p",
+              "object": "target",
+              "kind": "access_right",
+              "start": "0",
+              "end": "10",
+              "condition": {
+                "const": false
+              },
+              "data": {}
+            }
+          ],
+          "titles": [],
+          "rules": []
+        },
+        "context": {
+          "person": "p",
+          "now": "5",
+          "object": "target"
+        }
+      },
+      "params": {
+        "sources": [
+          "rights",
+          "titles",
+          "rules"
+        ],
+        "active_at_now": true,
+        "joins": [],
+        "where": {
+          "op": "and",
+          "args": [
+            {
+              "op": "or",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "ref": "row.subject"
+                    },
+                    {
+                      "ref": "context.person"
+                    }
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "ref": "row.subject"
+                    },
+                    {
+                      "const": "*"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "in",
+              "args": [
+                {
+                  "ref": "row.kind"
+                },
+                {
+                  "const": [
+                    "access_right",
+                    "access_right_template"
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "or",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "ref": "row.object"
+                    },
+                    {
+                      "ref": "context.object"
+                    }
+                  ]
+                },
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "ref": "row.kind"
+                        },
+                        {
+                          "const": "access_right_template"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "in",
+                      "args": [
+                        {
+                          "ref": "context.object"
+                        },
+                        {
+                          "ref": "row.data.scope_objects"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "evaluate_record_condition": true,
+        "select": "record",
+        "distinct_on": [
+          "id"
+        ]
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "item_id": "individu.droits_acces[objet]",
+      "expected_error": "MISSING_INPUT"
+    },
+    {
+      "id": "item_obligations",
+      "kernel": "relational_query",
+      "inputs": {
+        "tables": {
+          "contracts": [
+            {
+              "id": "match",
+              "subject": "p",
+              "object": "target",
+              "kind": "obligation",
+              "start": "0",
+              "end": "10",
+              "condition": {
+                "op": "eq",
+                "args": [
+                  {
+                    "ref": "context.eligible"
+                  },
+                  {
+                    "const": true
+                  }
+                ]
+              },
+              "data": {}
+            },
+            {
+              "id": "not_applicable",
+              "subject": "p",
+              "object": "target",
+              "kind": "obligation",
+              "start": "0",
+              "end": "10",
+              "condition": {
+                "const": false
+              },
+              "data": {}
+            }
+          ],
+          "care": [],
+          "rules": []
+        },
+        "context": {
+          "person": "p",
+          "now": "5",
+          "eligible": true
+        }
+      },
+      "params": {
+        "sources": [
+          "contracts",
+          "care",
+          "rules"
+        ],
+        "active_at_now": true,
+        "joins": [],
+        "where": {
+          "op": "and",
+          "args": [
+            {
+              "op": "or",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "ref": "row.subject"
+                    },
+                    {
+                      "ref": "context.person"
+                    }
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "ref": "row.subject"
+                    },
+                    {
+                      "const": "*"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "in",
+              "args": [
+                {
+                  "ref": "row.kind"
+                },
+                {
+                  "const": [
+                    "obligation",
+                    "obligation_template"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "evaluate_record_condition": true,
+        "select": "record",
+        "distinct_on": [
+          "id"
+        ]
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "item_id": "individu.obligations",
+      "expected": [
+        {
+          "id": "match",
+          "subject": "p",
+          "object": "target",
+          "kind": "obligation",
+          "start": "0",
+          "end": "10",
+          "condition": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "context.eligible"
+              },
+              {
+                "const": true
+              }
+            ]
+          },
+          "data": {}
+        }
+      ]
+    },
+    {
+      "id": "missing_case_fact_obligations",
+      "kernel": "relational_query",
+      "inputs": {
+        "tables": {
+          "contracts": [
+            {
+              "id": "match",
+              "subject": "p",
+              "object": "target",
+              "kind": "obligation",
+              "start": "0",
+              "end": "10",
+              "condition": {
+                "op": "eq",
+                "args": [
+                  {
+                    "ref": "context.eligible"
+                  },
+                  {
+                    "const": true
+                  }
+                ]
+              },
+              "data": {}
+            },
+            {
+              "id": "not_applicable",
+              "subject": "p",
+              "object": "target",
+              "kind": "obligation",
+              "start": "0",
+              "end": "10",
+              "condition": {
+                "const": false
+              },
+              "data": {}
+            }
+          ],
+          "care": [],
+          "rules": []
+        },
+        "context": {
+          "person": "p",
+          "now": "5"
+        }
+      },
+      "params": {
+        "sources": [
+          "contracts",
+          "care",
+          "rules"
+        ],
+        "active_at_now": true,
+        "joins": [],
+        "where": {
+          "op": "and",
+          "args": [
+            {
+              "op": "or",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "ref": "row.subject"
+                    },
+                    {
+                      "ref": "context.person"
+                    }
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "ref": "row.subject"
+                    },
+                    {
+                      "const": "*"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "in",
+              "args": [
+                {
+                  "ref": "row.kind"
+                },
+                {
+                  "const": [
+                    "obligation",
+                    "obligation_template"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "evaluate_record_condition": true,
+        "select": "record",
+        "distinct_on": [
+          "id"
+        ]
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "item_id": "individu.obligations",
+      "expected_error": "MISSING_INPUT"
+    },
+    {
+      "id": "item_liens_dependance",
+      "kernel": "relational_query",
+      "inputs": {
+        "tables": {
+          "care_edges": [
+            {
+              "id": "match",
+              "subject": "p",
+              "object": "target",
+              "kind": "care_dependency",
+              "start": "0",
+              "end": "10",
+              "condition": {
+                "const": true
+              },
+              "data": {}
+            }
+          ],
+          "care_duties": [],
+          "contracts": [],
+          "parental_responsibilities": [
+            {
+              "id": "biology",
+              "subject": "p",
+              "object": "target",
+              "kind": "biological_filiation",
+              "start": "0",
+              "end": "10",
+              "condition": {
+                "const": true
+              },
+              "data": {}
+            }
+          ]
+        },
+        "context": {
+          "person": "p",
+          "now": "5"
+        }
+      },
+      "params": {
+        "sources": [
+          "care_edges",
+          "care_duties",
+          "contracts",
+          "parental_responsibilities"
+        ],
+        "active_at_now": true,
+        "joins": [],
+        "where": {
+          "op": "and",
+          "args": [
+            {
+              "op": "or",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "ref": "row.subject"
+                    },
+                    {
+                      "ref": "context.person"
+                    }
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "ref": "row.object"
+                    },
+                    {
+                      "ref": "context.person"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "in",
+              "args": [
+                {
+                  "ref": "row.kind"
+                },
+                {
+                  "const": [
+                    "care_dependency",
+                    "material_dependency",
+                    "legal_dependency"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "evaluate_record_condition": false,
+        "select": "record",
+        "distinct_on": [
+          "id"
+        ]
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "item_id": "individu.liens_dependance",
+      "expected": [
+        {
+          "id": "match",
+          "subject": "p",
+          "object": "target",
+          "kind": "care_dependency",
+          "start": "0",
+          "end": "10",
+          "condition": {
+            "const": true
+          },
+          "data": {}
+        }
+      ]
+    },
+    {
+      "id": "item_creances_detenues",
+      "kernel": "relational_query",
+      "inputs": {
+        "tables": {
+          "positions": [
+            {
+              "id": "match",
+              "subject": "p",
+              "object": "contract",
+              "kind": "credit_position",
+              "start": "0",
+              "end": "10",
+              "condition": {
+                "const": true
+              },
+              "data": {}
+            }
+          ],
+          "contracts": [
+            {
+              "id": "contract",
+              "creditor": "p",
+              "debtor": "q",
+              "unit": "test_currency"
+            }
+          ]
+        },
+        "context": {
+          "person": "p",
+          "now": "5"
+        }
+      },
+      "params": {
+        "sources": [
+          "positions"
+        ],
+        "active_at_now": true,
+        "joins": [
+          {
+            "table": "contracts",
+            "left_key": {
+              "ref": "row.object"
+            },
+            "right_key": "id",
+            "cardinality": "one",
+            "as": "contract"
+          }
+        ],
+        "where": {
+          "const": true
+        },
+        "evaluate_record_condition": false,
+        "select": {
+          "$value": {
+            "ref": "row.object"
+          }
+        },
+        "distinct_on": [
+          "@value"
+        ],
+        "base_where": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "ref": "row.subject"
+                },
+                {
+                  "ref": "context.person"
+                }
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "ref": "row.kind"
+                },
+                {
+                  "const": "credit_position"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "item_id": "individu.creances_detenues",
+      "expected": [
+        "contract"
+      ]
+    },
+    {
+      "id": "item_dettes_contractees",
+      "kernel": "relational_query",
+      "inputs": {
+        "tables": {
+          "positions": [
+            {
+              "id": "match",
+              "subject": "p",
+              "object": "contract",
+              "kind": "debt_position",
+              "start": "0",
+              "end": "10",
+              "condition": {
+                "const": true
+              },
+              "data": {}
+            }
+          ],
+          "contracts": [
+            {
+              "id": "contract",
+              "creditor": "p",
+              "debtor": "q",
+              "unit": "test_currency"
+            }
+          ]
+        },
+        "context": {
+          "person": "p",
+          "now": "5"
+        }
+      },
+      "params": {
+        "sources": [
+          "positions"
+        ],
+        "active_at_now": true,
+        "joins": [
+          {
+            "table": "contracts",
+            "left_key": {
+              "ref": "row.object"
+            },
+            "right_key": "id",
+            "cardinality": "one",
+            "as": "contract"
+          }
+        ],
+        "where": {
+          "const": true
+        },
+        "evaluate_record_condition": false,
+        "select": {
+          "$value": {
+            "ref": "row.object"
+          }
+        },
+        "distinct_on": [
+          "@value"
+        ],
+        "base_where": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "ref": "row.subject"
+                },
+                {
+                  "ref": "context.person"
+                }
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "ref": "row.kind"
+                },
+                {
+                  "const": "debt_position"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "item_id": "individu.dettes_contractees",
+      "expected": [
+        "contract"
+      ]
+    },
+    {
+      "id": "item_preuves_disponibles",
+      "kernel": "relational_query",
+      "inputs": {
+        "tables": {
+          "observations": [],
+          "artifacts": [
+            {
+              "id": "match",
+              "subject": "p",
+              "object": "target",
+              "kind": "evidence_artifact",
+              "start": "0",
+              "end": "10",
+              "condition": {
+                "const": true
+              },
+              "data": {
+                "available": true,
+                "provenance": [
+                  "source"
+                ]
+              }
+            },
+            {
+              "id": "locked",
+              "subject": "p",
+              "object": "target",
+              "kind": "evidence_artifact",
+              "start": "0",
+              "end": "10",
+              "condition": {
+                "const": true
+              },
+              "data": {
+                "available": false
+              }
+            }
+          ],
+          "backups": []
+        },
+        "context": {
+          "person": "p",
+          "now": "5"
+        }
+      },
+      "params": {
+        "sources": [
+          "observations",
+          "artifacts",
+          "backups"
+        ],
+        "active_at_now": false,
+        "joins": [],
+        "where": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "ref": "row.subject"
+                },
+                {
+                  "ref": "context.person"
+                }
+              ]
+            },
+            {
+              "op": "in",
+              "args": [
+                {
+                  "ref": "row.kind"
+                },
+                {
+                  "const": [
+                    "observation",
+                    "evidence_artifact",
+                    "verified_backup"
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "ref": "row.data.available"
+                },
+                {
+                  "const": true
+                }
+              ]
+            }
+          ]
+        },
+        "evaluate_record_condition": false,
+        "select": "record",
+        "distinct_on": [
+          "id"
+        ]
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "item_id": "individu.preuves_disponibles",
+      "expected": [
+        {
+          "id": "match",
+          "subject": "p",
+          "object": "target",
+          "kind": "evidence_artifact",
+          "start": "0",
+          "end": "10",
+          "condition": {
+            "const": true
+          },
+          "data": {
+            "available": true,
+            "provenance": [
+              "source"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "item_menaces_recues",
+      "kernel": "relational_query",
+      "inputs": {
+        "tables": {
+          "observations": [
+            {
+              "id": "match",
+              "subject": "p",
+              "object": "target",
+              "kind": "interpreted_threat",
+              "start": "0",
+              "end": "10",
+              "condition": {
+                "const": true
+              },
+              "data": {
+                "attributed_sender": "q",
+                "condition": "explicit_test_condition",
+                "provenance": [
+                  "report"
+                ]
+              }
+            },
+            {
+              "id": "fear",
+              "subject": "p",
+              "object": "target",
+              "kind": "affect_report",
+              "start": "0",
+              "end": "10",
+              "condition": {
+                "const": true
+              },
+              "data": {}
+            }
+          ]
+        },
+        "context": {
+          "person": "p",
+          "now": "5"
+        }
+      },
+      "params": {
+        "sources": [
+          "observations"
+        ],
+        "active_at_now": false,
+        "joins": [],
+        "where": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "ref": "row.subject"
+                },
+                {
+                  "ref": "context.person"
+                }
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "ref": "row.kind"
+                },
+                {
+                  "const": "interpreted_threat"
+                }
+              ]
+            }
+          ]
+        },
+        "evaluate_record_condition": false,
+        "select": "record",
+        "distinct_on": [
+          "id"
+        ]
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "item_id": "individu.menaces_recues",
+      "expected": [
+        {
+          "id": "match",
+          "subject": "p",
+          "object": "target",
+          "kind": "interpreted_threat",
+          "start": "0",
+          "end": "10",
+          "condition": {
+            "const": true
+          },
+          "data": {
+            "attributed_sender": "q",
+            "condition": "explicit_test_condition",
+            "provenance": [
+              "report"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "item_secrets_connus[proposition]",
+      "kernel": "relational_query",
+      "inputs": {
+        "tables": {
+          "known_content": [
+            {
+              "id": "match",
+              "subject": "p",
+              "object": "target",
+              "kind": "known_proposition",
+              "start": "0",
+              "end": "10",
+              "condition": {
+                "const": true
+              },
+              "data": {}
+            }
+          ],
+          "disclosure_claims": [
+            {
+              "id": "secret_rule",
+              "subject": "p",
+              "object": "target",
+              "kind": "notified_disclosure_restriction",
+              "start": "0",
+              "end": "10",
+              "condition": {
+                "const": true
+              },
+              "data": {}
+            }
+          ]
+        },
+        "context": {
+          "person": "p",
+          "now": "5"
+        }
+      },
+      "params": {
+        "sources": [
+          "known_content"
+        ],
+        "active_at_now": false,
+        "joins": [
+          {
+            "table": "disclosure_claims",
+            "left_key": {
+              "ref": "row.object"
+            },
+            "right_key": "object",
+            "cardinality": "many",
+            "as": "disclosure_claims",
+            "where": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "ref": "row.subject"
+                    },
+                    {
+                      "ref": "context.person"
+                    }
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "ref": "row.kind"
+                    },
+                    {
+                      "const": "notified_disclosure_restriction"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "where": {
+          "op": "nonempty",
+          "args": [
+            {
+              "ref": "row.disclosure_claims"
+            }
+          ]
+        },
+        "evaluate_record_condition": false,
+        "select": "record",
+        "distinct_on": [
+          "id"
+        ],
+        "base_where": {
+          "op": "eq",
+          "args": [
+            {
+              "ref": "row.subject"
+            },
+            {
+              "ref": "context.person"
+            }
+          ]
+        }
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "item_id": "individu.secrets_connus[proposition]",
+      "expected": [
+        {
+          "id": "match",
+          "subject": "p",
+          "object": "target",
+          "kind": "known_proposition",
+          "start": "0",
+          "end": "10",
+          "condition": {
+            "const": true
+          },
+          "data": {},
+          "disclosure_claims": [
+            {
+              "id": "secret_rule",
+              "subject": "p",
+              "object": "target",
+              "kind": "notified_disclosure_restriction",
+              "start": "0",
+              "end": "10",
+              "condition": {
+                "const": true
+              },
+              "data": {}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "item_restrictions_mouvement",
+      "kernel": "relational_query",
+      "inputs": {
+        "tables": {
+          "restrictions": [
+            {
+              "id": "match",
+              "subject": "p",
+              "object": "target",
+              "kind": "movement_restriction",
+              "start": "0",
+              "end": "10",
+              "condition": {
+                "const": true
+              },
+              "data": {}
+            }
+          ],
+          "means": [
+            {
+              "id": "means",
+              "restriction_id": "match",
+              "operational": true
+            }
+          ],
+          "executions": [
+            {
+              "id": "event",
+              "restriction_id": "match",
+              "kind": "executed_closure"
+            }
+          ]
+        },
+        "context": {
+          "person": "p",
+          "now": "5"
+        }
+      },
+      "params": {
+        "sources": [
+          "restrictions"
+        ],
+        "active_at_now": true,
+        "joins": [
+          {
+            "table": "means",
+            "left_key": {
+              "ref": "row.id"
+            },
+            "right_key": "restriction_id",
+            "cardinality": "many",
+            "as": "means",
+            "where": {
+              "op": "eq",
+              "args": [
+                {
+                  "ref": "row.operational"
+                },
+                {
+                  "const": true
+                }
+              ]
+            }
+          },
+          {
+            "table": "executions",
+            "left_key": {
+              "ref": "row.id"
+            },
+            "right_key": "restriction_id",
+            "cardinality": "many",
+            "as": "executions"
+          }
+        ],
+        "where": {
+          "op": "and",
+          "args": [
+            {
+              "op": "nonempty",
+              "args": [
+                {
+                  "ref": "row.means"
+                }
+              ]
+            },
+            {
+              "op": "nonempty",
+              "args": [
+                {
+                  "ref": "row.executions"
+                }
+              ]
+            }
+          ]
+        },
+        "evaluate_record_condition": false,
+        "select": "record",
+        "distinct_on": [
+          "id"
+        ],
+        "base_where": {
+          "op": "or",
+          "args": [
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "ref": "row.subject"
+                },
+                {
+                  "ref": "context.person"
+                }
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "ref": "row.subject"
+                },
+                {
+                  "const": "*"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "item_id": "individu.restrictions_mouvement",
+      "expected": [
+        {
+          "id": "match",
+          "subject": "p",
+          "object": "target",
+          "kind": "movement_restriction",
+          "start": "0",
+          "end": "10",
+          "condition": {
+            "const": true
+          },
+          "data": {},
+          "means": [
+            {
+              "id": "means",
+              "restriction_id": "match",
+              "operational": true
+            }
+          ],
+          "executions": [
+            {
+              "id": "event",
+              "restriction_id": "match",
+              "kind": "executed_closure"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "item_provenance_croyance[proposition]",
+      "kernel": "relational_query",
+      "inputs": {
+        "tables": {
+          "observed_edges": [],
+          "perceived_sources": [
+            {
+              "id": "match",
+              "subject": "p",
+              "object": "target",
+              "kind": "source_hypothesis",
+              "start": "0",
+              "end": "10",
+              "condition": {
+                "const": true
+              },
+              "data": {
+                "from": "claim",
+                "to": "hypothesized_source",
+                "certainty": "unknown"
+              }
+            }
+          ],
+          "received_message_edges": []
+        },
+        "context": {
+          "person": "p",
+          "now": "5"
+        }
+      },
+      "params": {
+        "sources": [
+          "observed_edges",
+          "perceived_sources",
+          "received_message_edges"
+        ],
+        "active_at_now": false,
+        "joins": [],
+        "where": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "ref": "row.subject"
+                },
+                {
+                  "ref": "context.person"
+                }
+              ]
+            },
+            {
+              "op": "in",
+              "args": [
+                {
+                  "ref": "row.kind"
+                },
+                {
+                  "const": [
+                    "observed_derivation",
+                    "source_hypothesis",
+                    "received_copy"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "evaluate_record_condition": false,
+        "select": "record",
+        "distinct_on": [
+          "id"
+        ]
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "item_id": "individu.provenance_croyance[proposition]",
+      "expected": [
+        {
+          "id": "match",
+          "subject": "p",
+          "object": "target",
+          "kind": "source_hypothesis",
+          "start": "0",
+          "end": "10",
+          "condition": {
+            "const": true
+          },
+          "data": {
+            "from": "claim",
+            "to": "hypothesized_source",
+            "certainty": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "item_stock_personnel[ressource]",
+      "kernel": "relational_sum",
+      "inputs": {
+        "tables": {
+          "quantities": [
+            {
+              "id": "match",
+              "subject": "p",
+              "object": "lot",
+              "kind": "relation",
+              "start": "0",
+              "end": "10",
+              "condition": {
+                "const": true
+              },
+              "data": {
+                "resource": "r"
+              },
+              "quantity": "3",
+              "unit": "test_mass"
+            }
+          ],
+          "custody": [
+            {
+              "id": "custody",
+              "subject": "p",
+              "object": "lot",
+              "kind": "relation",
+              "start": "0",
+              "end": "10",
+              "condition": {
+                "const": true
+              },
+              "data": {
+                "carried": true
+              }
+            }
+          ]
+        },
+        "context": {
+          "person": "p",
+          "now": "5",
+          "resource": "r",
+          "unit": "test_mass"
+        }
+      },
+      "params": {
+        "query": {
+          "sources": [
+            "quantities"
+          ],
+          "active_at_now": false,
+          "joins": [
+            {
+              "table": "custody",
+              "left_key": {
+                "ref": "row.object"
+              },
+              "right_key": "object",
+              "cardinality": "zero_or_one",
+              "as": "custody",
+              "where": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "ref": "row.subject"
+                      },
+                      {
+                        "ref": "context.person"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "valid_at",
+                    "args": [
+                      {
+                        "ref": "row.start"
+                      },
+                      {
+                        "ref": "row.end"
+                      },
+                      {
+                        "ref": "context.now"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "where": {
+            "op": "ne",
+            "args": [
+              {
+                "ref": "row.custody"
+              },
+              {
+                "const": null
+              }
+            ]
+          },
+          "evaluate_record_condition": false,
+          "select": "record",
+          "distinct_on": [
+            "id"
+          ],
+          "base_where": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "row.data.resource"
+              },
+              {
+                "ref": "context.resource"
+              }
+            ]
+          }
+        },
+        "value_field": "quantity",
+        "unit_field": "unit",
+        "unit": "test_mass",
+        "signed": false
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "item_id": "individu.stock_personnel[ressource]",
+      "expected": "3"
+    },
+    {
+      "id": "item_charge_portee",
+      "kernel": "relational_sum",
+      "inputs": {
+        "tables": {
+          "quantities": [
+            {
+              "id": "match",
+              "subject": "p",
+              "object": "lot",
+              "kind": "relation",
+              "start": "0",
+              "end": "10",
+              "condition": {
+                "const": true
+              },
+              "data": {
+                "resource": "r"
+              },
+              "quantity": "3",
+              "unit": "kg"
+            }
+          ],
+          "custody": [
+            {
+              "id": "custody",
+              "subject": "p",
+              "object": "lot",
+              "kind": "relation",
+              "start": "0",
+              "end": "10",
+              "condition": {
+                "const": true
+              },
+              "data": {
+                "carried": true
+              }
+            }
+          ]
+        },
+        "context": {
+          "person": "p",
+          "now": "5",
+          "resource": "r"
+        }
+      },
+      "params": {
+        "query": {
+          "sources": [
+            "quantities"
+          ],
+          "active_at_now": false,
+          "joins": [
+            {
+              "table": "custody",
+              "left_key": {
+                "ref": "row.object"
+              },
+              "right_key": "object",
+              "cardinality": "zero_or_one",
+              "as": "custody",
+              "where": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "ref": "row.subject"
+                      },
+                      {
+                        "ref": "context.person"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "valid_at",
+                    "args": [
+                      {
+                        "ref": "row.start"
+                      },
+                      {
+                        "ref": "row.end"
+                      },
+                      {
+                        "ref": "context.now"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "ref": "row.data.carried"
+                      },
+                      {
+                        "const": true
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "where": {
+            "op": "ne",
+            "args": [
+              {
+                "ref": "row.custody"
+              },
+              {
+                "const": null
+              }
+            ]
+          },
+          "evaluate_record_condition": false,
+          "select": "record",
+          "distinct_on": [
+            "id"
+          ],
+          "base_where": {
+            "const": true
+          }
+        },
+        "value_field": "quantity",
+        "unit_field": "unit",
+        "unit": "kg",
+        "signed": false
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "item_id": "individu.charge_portee",
+      "expected": "3"
+    },
+    {
+      "id": "item_debit_depenses[devise]",
+      "kernel": "ledger_flow",
+      "inputs": {
+        "postings": [
+          {
+            "id": "a",
+            "transaction": "t1",
+            "currency": "c",
+            "account": "p1",
+            "amount": "-3",
+            "time": "1"
+          },
+          {
+            "id": "b",
+            "transaction": "t1",
+            "currency": "c",
+            "account": "q",
+            "amount": "3",
+            "time": "1"
+          },
+          {
+            "id": "c",
+            "transaction": "t2",
+            "currency": "c",
+            "account": "p1",
+            "amount": "2",
+            "time": "2"
+          },
+          {
+            "id": "d",
+            "transaction": "t2",
+            "currency": "c",
+            "account": "q",
+            "amount": "-2",
+            "time": "2"
+          },
+          {
+            "id": "e",
+            "transaction": "t3",
+            "currency": "c",
+            "account": "p1",
+            "amount": "-4",
+            "time": "3"
+          },
+          {
+            "id": "f",
+            "transaction": "t3",
+            "currency": "c",
+            "account": "p2",
+            "amount": "4",
+            "time": "3"
+          }
+        ],
+        "context": {
+          "accounts": [
+            "p1",
+            "p2"
+          ],
+          "currency": "c",
+          "window_start": "0",
+          "window_end": "10"
+        }
+      },
+      "params": {
+        "direction": "outflow"
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "item_id": "individu.debit_depenses[devise]",
+      "expected": "3/10"
+    },
+    {
+      "id": "item_debit_gains[devise]",
+      "kernel": "ledger_flow",
+      "inputs": {
+        "postings": [
+          {
+            "id": "a",
+            "transaction": "t1",
+            "currency": "c",
+            "account": "p1",
+            "amount": "-3",
+            "time": "1"
+          },
+          {
+            "id": "b",
+            "transaction": "t1",
+            "currency": "c",
+            "account": "q",
+            "amount": "3",
+            "time": "1"
+          },
+          {
+            "id": "c",
+            "transaction": "t2",
+            "currency": "c",
+            "account": "p1",
+            "amount": "2",
+            "time": "2"
+          },
+          {
+            "id": "d",
+            "transaction": "t2",
+            "currency": "c",
+            "account": "q",
+            "amount": "-2",
+            "time": "2"
+          },
+          {
+            "id": "e",
+            "transaction": "t3",
+            "currency": "c",
+            "account": "p1",
+            "amount": "-4",
+            "time": "3"
+          },
+          {
+            "id": "f",
+            "transaction": "t3",
+            "currency": "c",
+            "account": "p2",
+            "amount": "4",
+            "time": "3"
+          }
+        ],
+        "context": {
+          "accounts": [
+            "p1",
+            "p2"
+          ],
+          "currency": "c",
+          "window_start": "0",
+          "window_end": "10"
+        }
+      },
+      "params": {
+        "direction": "inflow"
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "item_id": "individu.debit_gains[devise]",
+      "expected": "1/5"
+    },
+    {
+      "id": "item_debit_messages[canal]",
+      "kernel": "relational_rate",
+      "inputs": {
+        "tables": {
+          "episodes": [
+            {
+              "id": "match",
+              "subject": "p",
+              "object": "target",
+              "kind": "message_emitted",
+              "start": "0",
+              "end": "10",
+              "condition": {
+                "const": true
+              },
+              "data": {
+                "channel": "ch",
+                "resource": "r"
+              },
+              "time": "1",
+              "quantity": "6",
+              "unit": "test_mass"
+            }
+          ]
+        },
+        "context": {
+          "person": "p",
+          "now": "5",
+          "channel": "ch",
+          "resource": "r",
+          "unit": "test_mass",
+          "window_start": "0",
+          "window_end": "2"
+        }
+      },
+      "params": {
+        "query": {
+          "sources": [
+            "episodes"
+          ],
+          "active_at_now": false,
+          "joins": [],
+          "where": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "ref": "row.subject"
+                      },
+                      {
+                        "ref": "context.person"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "ref": "row.kind"
+                      },
+                      {
+                        "const": "message_emitted"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "ge",
+                    "args": [
+                      {
+                        "ref": "row.time"
+                      },
+                      {
+                        "ref": "context.window_start"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "lt",
+                    "args": [
+                      {
+                        "ref": "row.time"
+                      },
+                      {
+                        "ref": "context.window_end"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "ref": "row.data.channel"
+                  },
+                  {
+                    "ref": "context.channel"
+                  }
+                ]
+              }
+            ]
+          },
+          "evaluate_record_condition": false,
+          "select": "record",
+          "distinct_on": [
+            "id"
+          ]
+        },
+        "mode": "count"
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "item_id": "individu.debit_messages[canal]",
+      "expected": "1/2"
+    },
+    {
+      "id": "item_ingestion[ressource]",
+      "kernel": "relational_rate",
+      "inputs": {
+        "tables": {
+          "episodes": [
+            {
+              "id": "match",
+              "subject": "p",
+              "object": "target",
+              "kind": "ingestion_executed",
+              "start": "0",
+              "end": "10",
+              "condition": {
+                "const": true
+              },
+              "data": {
+                "channel": "ch",
+                "resource": "r"
+              },
+              "time": "1",
+              "quantity": "6",
+              "unit": "test_mass"
+            }
+          ]
+        },
+        "context": {
+          "person": "p",
+          "now": "5",
+          "channel": "ch",
+          "resource": "r",
+          "unit": "test_mass",
+          "window_start": "0",
+          "window_end": "2"
+        }
+      },
+      "params": {
+        "query": {
+          "sources": [
+            "episodes"
+          ],
+          "active_at_now": false,
+          "joins": [],
+          "where": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "ref": "row.subject"
+                      },
+                      {
+                        "ref": "context.person"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "ref": "row.kind"
+                      },
+                      {
+                        "const": "ingestion_executed"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "ge",
+                    "args": [
+                      {
+                        "ref": "row.time"
+                      },
+                      {
+                        "ref": "context.window_start"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "lt",
+                    "args": [
+                      {
+                        "ref": "row.time"
+                      },
+                      {
+                        "ref": "context.window_end"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "ref": "row.data.resource"
+                  },
+                  {
+                    "ref": "context.resource"
+                  }
+                ]
+              }
+            ]
+          },
+          "evaluate_record_condition": false,
+          "select": "record",
+          "distinct_on": [
+            "id"
+          ]
+        },
+        "mode": "sum",
+        "value_field": "quantity",
+        "unit_field": "unit",
+        "unit": "test_mass",
+        "signed": false
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "item_id": "individu.ingestion[ressource]",
+      "expected": "3"
+    },
+    {
+      "id": "item_temps_disponible",
+      "kernel": "available_duration",
+      "inputs": {
+        "records": [
+          {
+            "id": "r",
+            "actor": "p",
+            "blocks_resource": "personal_action_time",
+            "start": "1",
+            "end": "3"
+          }
+        ],
+        "window_start": "0",
+        "window_end": "5",
+        "context": {
+          "person": "p"
+        }
+      },
+      "params": {
+        "where": {
+          "actor": "p",
+          "blocks_resource": "personal_action_time"
+        },
+        "id_field": "id",
+        "start_field": "start",
+        "end_field": "end"
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "item_id": "individu.temps_disponible",
+      "expected": "3"
+    },
+    {
+      "id": "item_temps_deliberation",
+      "kernel": "duration_since",
+      "inputs": {
+        "then": "2",
+        "now": "5"
+      },
+      "params": {},
+      "synthetic": true,
+      "empirical_claim": false,
+      "item_id": "individu.temps_deliberation",
+      "expected": "3"
+    },
+    {
+      "id": "item_consentement[partenaire,acte]",
+      "kernel": "scoped_event_transaction",
+      "inputs": {
+        "state": {
+          "record": {
+            "version": 0,
+            "value": {
+              "partner": "q",
+              "act": "synthetic_act",
+              "decision": "refuse",
+              "scope": "synthetic_scope",
+              "issued_at": "0",
+              "expires_at": null,
+              "revocable": true
+            }
+          }
+        },
+        "events": [
+          {
+            "id": "e",
+            "subject": "p",
+            "property": "individu.consentement[partenaire,acte]",
+            "kind": "consent_granted",
+            "issuer": "p",
+            "time": "1",
+            "sequence": "1",
+            "operation": {
+              "op": "replace",
+              "id": "record",
+              "expected_version": 0,
+              "value": {
+                "version": 1,
+                "value": {
+                  "partner": "q",
+                  "act": "synthetic_act",
+                  "decision": "agree",
+                  "scope": "synthetic_scope",
+                  "issued_at": "1",
+                  "expires_at": null,
+                  "revocable": true
+                }
+              }
+            }
+          }
+        ],
+        "context": {
+          "person": "p",
+          "now": "2",
+          "record_id": "record",
+          "authorized_issuers": [
+            "registry"
+          ],
+          "partner": "q",
+          "act": "synthetic_act"
+        }
+      },
+      "params": {
+        "property": "individu.consentement[partenaire,acte]",
+        "event_kinds": [
+          "consent_granted",
+          "consent_refused",
+          "consent_revoked"
+        ],
+        "guard": {
+          "op": "eq",
+          "args": [
+            {
+              "ref": "row.issuer"
+            },
+            {
+              "ref": "context.person"
+            }
+          ]
+        },
+        "allowed_operations": [
+          "add",
+          "replace"
+        ],
+        "value_schema": {
+          "type": "object",
+          "required": [
+            "partner",
+            "act",
+            "decision",
+            "scope",
+            "issued_at",
+            "expires_at",
+            "revocable"
+          ],
+          "properties": {
+            "partner": {
+              "type": "string",
+              "nonempty": true
+            },
+            "act": {
+              "type": "string",
+              "nonempty": true
+            },
+            "decision": {
+              "type": "string",
+              "enum": [
+                "agree",
+                "refuse",
+                "revoked"
+              ]
+            },
+            "scope": {
+              "type": "string",
+              "nonempty": true
+            },
+            "issued_at": {
+              "type": "exact_number"
+            },
+            "expires_at": {
+              "type": "nullable_exact_number"
+            },
+            "revocable": {
+              "type": "boolean"
+            }
+          }
+        },
+        "value_semantics": "consent",
+        "event_decisions": {
+          "consent_granted": "agree",
+          "consent_refused": "refuse",
+          "consent_revoked": "revoked"
+        }
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "item_id": "individu.consentement[partenaire,acte]",
+      "expected": {
+        "record": {
+          "version": 1,
+          "value": {
+            "partner": "q",
+            "act": "synthetic_act",
+            "decision": "agree",
+            "scope": "synthetic_scope",
+            "issued_at": "1",
+            "expires_at": null,
+            "revocable": true
+          }
+        }
+      }
+    },
+    {
+      "id": "unauthorized_consentement[partenaire,acte]",
+      "kernel": "scoped_event_transaction",
+      "inputs": {
+        "state": {
+          "record": {
+            "version": 0,
+            "value": {
+              "partner": "q",
+              "act": "synthetic_act",
+              "decision": "refuse",
+              "scope": "synthetic_scope",
+              "issued_at": "0",
+              "expires_at": null,
+              "revocable": true
+            }
+          }
+        },
+        "events": [
+          {
+            "id": "e",
+            "subject": "p",
+            "property": "individu.consentement[partenaire,acte]",
+            "kind": "consent_granted",
+            "issuer": "intruder",
+            "time": "1",
+            "sequence": "1",
+            "operation": {
+              "op": "replace",
+              "id": "record",
+              "expected_version": 0,
+              "value": {
+                "version": 1,
+                "value": {
+                  "partner": "q",
+                  "act": "synthetic_act",
+                  "decision": "agree",
+                  "scope": "synthetic_scope",
+                  "issued_at": "1",
+                  "expires_at": null,
+                  "revocable": true
+                }
+              }
+            }
+          }
+        ],
+        "context": {
+          "person": "p",
+          "now": "2",
+          "record_id": "record",
+          "authorized_issuers": [
+            "registry"
+          ],
+          "partner": "q",
+          "act": "synthetic_act"
+        }
+      },
+      "params": {
+        "property": "individu.consentement[partenaire,acte]",
+        "event_kinds": [
+          "consent_granted",
+          "consent_refused",
+          "consent_revoked"
+        ],
+        "guard": {
+          "op": "eq",
+          "args": [
+            {
+              "ref": "row.issuer"
+            },
+            {
+              "ref": "context.person"
+            }
+          ]
+        },
+        "allowed_operations": [
+          "add",
+          "replace"
+        ],
+        "value_schema": {
+          "type": "object",
+          "required": [
+            "partner",
+            "act",
+            "decision",
+            "scope",
+            "issued_at",
+            "expires_at",
+            "revocable"
+          ],
+          "properties": {
+            "partner": {
+              "type": "string",
+              "nonempty": true
+            },
+            "act": {
+              "type": "string",
+              "nonempty": true
+            },
+            "decision": {
+              "type": "string",
+              "enum": [
+                "agree",
+                "refuse",
+                "revoked"
+              ]
+            },
+            "scope": {
+              "type": "string",
+              "nonempty": true
+            },
+            "issued_at": {
+              "type": "exact_number"
+            },
+            "expires_at": {
+              "type": "nullable_exact_number"
+            },
+            "revocable": {
+              "type": "boolean"
+            }
+          }
+        },
+        "value_semantics": "consent",
+        "event_decisions": {
+          "consent_granted": "agree",
+          "consent_refused": "refuse",
+          "consent_revoked": "revoked"
+        }
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "item_id": "individu.consentement[partenaire,acte]",
+      "expected_error": "UNAUTHORIZED_EVENT"
+    },
+    {
+      "id": "item_identites_declarees",
+      "kernel": "scoped_event_transaction",
+      "inputs": {
+        "state": {
+          "record": {
+            "version": 0,
+            "value": []
+          }
+        },
+        "events": [
+          {
+            "id": "e",
+            "subject": "p",
+            "property": "individu.identites_declarees",
+            "kind": "self_identification_declared",
+            "issuer": "p",
+            "time": "1",
+            "sequence": "1",
+            "operation": {
+              "op": "replace",
+              "id": "record",
+              "expected_version": 0,
+              "value": {
+                "version": 1,
+                "value": [
+                  {
+                    "id": "synthetic_identity",
+                    "label": "Synthetic label",
+                    "scope": "self_declaration"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "context": {
+          "person": "p",
+          "now": "2",
+          "record_id": "record",
+          "authorized_issuers": [
+            "registry"
+          ]
+        }
+      },
+      "params": {
+        "property": "individu.identites_declarees",
+        "event_kinds": [
+          "self_identification_declared",
+          "self_identification_withdrawn"
+        ],
+        "guard": {
+          "op": "eq",
+          "args": [
+            {
+              "ref": "row.issuer"
+            },
+            {
+              "ref": "context.person"
+            }
+          ]
+        },
+        "allowed_operations": [
+          "add",
+          "replace"
+        ],
+        "value_schema": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "label",
+              "scope"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "nonempty": true
+              },
+              "label": {
+                "type": "string",
+                "nonempty": true
+              },
+              "scope": {
+                "type": "string",
+                "nonempty": true
+              }
+            }
+          }
+        },
+        "value_semantics": "self_identification"
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "item_id": "individu.identites_declarees",
+      "expected": {
+        "record": {
+          "version": 1,
+          "value": [
+            {
+              "id": "synthetic_identity",
+              "label": "Synthetic label",
+              "scope": "self_declaration"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "unauthorized_identites_declarees",
+      "kernel": "scoped_event_transaction",
+      "inputs": {
+        "state": {
+          "record": {
+            "version": 0,
+            "value": []
+          }
+        },
+        "events": [
+          {
+            "id": "e",
+            "subject": "p",
+            "property": "individu.identites_declarees",
+            "kind": "self_identification_declared",
+            "issuer": "intruder",
+            "time": "1",
+            "sequence": "1",
+            "operation": {
+              "op": "replace",
+              "id": "record",
+              "expected_version": 0,
+              "value": {
+                "version": 1,
+                "value": [
+                  {
+                    "id": "synthetic_identity",
+                    "label": "Synthetic label",
+                    "scope": "self_declaration"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "context": {
+          "person": "p",
+          "now": "2",
+          "record_id": "record",
+          "authorized_issuers": [
+            "registry"
+          ]
+        }
+      },
+      "params": {
+        "property": "individu.identites_declarees",
+        "event_kinds": [
+          "self_identification_declared",
+          "self_identification_withdrawn"
+        ],
+        "guard": {
+          "op": "eq",
+          "args": [
+            {
+              "ref": "row.issuer"
+            },
+            {
+              "ref": "context.person"
+            }
+          ]
+        },
+        "allowed_operations": [
+          "add",
+          "replace"
+        ],
+        "value_schema": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "label",
+              "scope"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "nonempty": true
+              },
+              "label": {
+                "type": "string",
+                "nonempty": true
+              },
+              "scope": {
+                "type": "string",
+                "nonempty": true
+              }
+            }
+          }
+        },
+        "value_semantics": "self_identification"
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "item_id": "individu.identites_declarees",
+      "expected_error": "UNAUTHORIZED_EVENT"
+    },
+    {
+      "id": "item_nom_civil",
+      "kernel": "scoped_event_transaction",
+      "inputs": {
+        "state": {
+          "record": {
+            "version": 0,
+            "value": "Synthetic old name"
+          }
+        },
+        "events": [
+          {
+            "id": "e",
+            "subject": "p",
+            "property": "individu.nom_civil",
+            "kind": "civil_name_change_registered",
+            "issuer": "registry",
+            "time": "1",
+            "sequence": "1",
+            "operation": {
+              "op": "replace",
+              "id": "record",
+              "expected_version": 0,
+              "value": {
+                "version": 1,
+                "value": "Synthetic new name"
+              }
+            }
+          }
+        ],
+        "context": {
+          "person": "p",
+          "now": "2",
+          "record_id": "record",
+          "authorized_issuers": [
+            "registry"
+          ]
+        }
+      },
+      "params": {
+        "property": "individu.nom_civil",
+        "event_kinds": [
+          "civil_name_change_registered"
+        ],
+        "guard": {
+          "op": "in",
+          "args": [
+            {
+              "ref": "row.issuer"
+            },
+            {
+              "ref": "context.authorized_issuers"
+            }
+          ]
+        },
+        "allowed_operations": [
+          "add",
+          "replace"
+        ],
+        "value_schema": {
+          "type": "string",
+          "nonempty": true
+        },
+        "value_semantics": "civil_name"
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "item_id": "individu.nom_civil",
+      "expected": {
+        "record": {
+          "version": 1,
+          "value": "Synthetic new name"
+        }
+      }
+    },
+    {
+      "id": "unauthorized_nom_civil",
+      "kernel": "scoped_event_transaction",
+      "inputs": {
+        "state": {
+          "record": {
+            "version": 0,
+            "value": "Synthetic old name"
+          }
+        },
+        "events": [
+          {
+            "id": "e",
+            "subject": "p",
+            "property": "individu.nom_civil",
+            "kind": "civil_name_change_registered",
+            "issuer": "intruder",
+            "time": "1",
+            "sequence": "1",
+            "operation": {
+              "op": "replace",
+              "id": "record",
+              "expected_version": 0,
+              "value": {
+                "version": 1,
+                "value": "Synthetic new name"
+              }
+            }
+          }
+        ],
+        "context": {
+          "person": "p",
+          "now": "2",
+          "record_id": "record",
+          "authorized_issuers": [
+            "registry"
+          ]
+        }
+      },
+      "params": {
+        "property": "individu.nom_civil",
+        "event_kinds": [
+          "civil_name_change_registered"
+        ],
+        "guard": {
+          "op": "in",
+          "args": [
+            {
+              "ref": "row.issuer"
+            },
+            {
+              "ref": "context.authorized_issuers"
+            }
+          ]
+        },
+        "allowed_operations": [
+          "add",
+          "replace"
+        ],
+        "value_schema": {
+          "type": "string",
+          "nonempty": true
+        },
+        "value_semantics": "civil_name"
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "item_id": "individu.nom_civil",
+      "expected_error": "UNAUTHORIZED_EVENT"
+    },
+    {
+      "id": "item_statut_juridique",
+      "kernel": "scoped_event_transaction",
+      "inputs": {
+        "state": {
+          "record": {
+            "version": 0,
+            "value": {
+              "jurisdiction": "j",
+              "qualities": [],
+              "restrictions": []
+            }
+          }
+        },
+        "events": [
+          {
+            "id": "e",
+            "subject": "p",
+            "property": "individu.statut_juridique",
+            "kind": "legal_status_decision_effective",
+            "issuer": "registry",
+            "time": "1",
+            "sequence": "1",
+            "operation": {
+              "op": "replace",
+              "id": "record",
+              "expected_version": 0,
+              "value": {
+                "version": 1,
+                "value": {
+                  "jurisdiction": "j",
+                  "qualities": [
+                    "synthetic_quality"
+                  ],
+                  "restrictions": []
+                }
+              }
+            }
+          }
+        ],
+        "context": {
+          "person": "p",
+          "now": "2",
+          "record_id": "record",
+          "authorized_issuers": [
+            "registry"
+          ],
+          "jurisdiction": "j"
+        }
+      },
+      "params": {
+        "property": "individu.statut_juridique",
+        "event_kinds": [
+          "legal_status_decision_effective"
+        ],
+        "guard": {
+          "op": "in",
+          "args": [
+            {
+              "ref": "row.issuer"
+            },
+            {
+              "ref": "context.authorized_issuers"
+            }
+          ]
+        },
+        "allowed_operations": [
+          "add",
+          "replace"
+        ],
+        "value_schema": {
+          "type": "object",
+          "required": [
+            "jurisdiction",
+            "qualities",
+            "restrictions"
+          ],
+          "properties": {
+            "jurisdiction": {
+              "type": "string",
+              "nonempty": true
+            },
+            "qualities": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "nonempty": true
+              }
+            },
+            "restrictions": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "nonempty": true
+              }
+            }
+          }
+        },
+        "value_semantics": "legal_status"
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "item_id": "individu.statut_juridique",
+      "expected": {
+        "record": {
+          "version": 1,
+          "value": {
+            "jurisdiction": "j",
+            "qualities": [
+              "synthetic_quality"
+            ],
+            "restrictions": []
+          }
+        }
+      }
+    },
+    {
+      "id": "unauthorized_statut_juridique",
+      "kernel": "scoped_event_transaction",
+      "inputs": {
+        "state": {
+          "record": {
+            "version": 0,
+            "value": {
+              "jurisdiction": "j",
+              "qualities": [],
+              "restrictions": []
+            }
+          }
+        },
+        "events": [
+          {
+            "id": "e",
+            "subject": "p",
+            "property": "individu.statut_juridique",
+            "kind": "legal_status_decision_effective",
+            "issuer": "intruder",
+            "time": "1",
+            "sequence": "1",
+            "operation": {
+              "op": "replace",
+              "id": "record",
+              "expected_version": 0,
+              "value": {
+                "version": 1,
+                "value": {
+                  "jurisdiction": "j",
+                  "qualities": [
+                    "synthetic_quality"
+                  ],
+                  "restrictions": []
+                }
+              }
+            }
+          }
+        ],
+        "context": {
+          "person": "p",
+          "now": "2",
+          "record_id": "record",
+          "authorized_issuers": [
+            "registry"
+          ],
+          "jurisdiction": "j"
+        }
+      },
+      "params": {
+        "property": "individu.statut_juridique",
+        "event_kinds": [
+          "legal_status_decision_effective"
+        ],
+        "guard": {
+          "op": "in",
+          "args": [
+            {
+              "ref": "row.issuer"
+            },
+            {
+              "ref": "context.authorized_issuers"
+            }
+          ]
+        },
+        "allowed_operations": [
+          "add",
+          "replace"
+        ],
+        "value_schema": {
+          "type": "object",
+          "required": [
+            "jurisdiction",
+            "qualities",
+            "restrictions"
+          ],
+          "properties": {
+            "jurisdiction": {
+              "type": "string",
+              "nonempty": true
+            },
+            "qualities": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "nonempty": true
+              }
+            },
+            "restrictions": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "nonempty": true
+              }
+            }
+          }
+        },
+        "value_semantics": "legal_status"
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "item_id": "individu.statut_juridique",
+      "expected_error": "UNAUTHORIZED_EVENT"
+    },
+    {
+      "id": "project_identifier_set",
+      "kernel": "project_values",
+      "inputs": {
+        "records": [
+          {
+            "id": "r",
+            "person": "p",
+            "current": true,
+            "object_id": "object"
+          }
+        ]
+      },
+      "params": {
+        "where": {
+          "person": "p",
+          "current": true
+        },
+        "id_field": "id",
+        "value_field": "object_id"
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "expected": [
+        "object"
+      ]
+    },
+    {
+      "id": "query_missing_join_rejected",
+      "kernel": "relational_query",
+      "inputs": {
+        "tables": {
+          "contacts": [
+            {
+              "id": "match",
+              "subject": "p",
+              "object": "target",
+              "kind": "physical_contact",
+              "start": "0",
+              "end": "10",
+              "condition": {
+                "const": true
+              },
+              "data": {}
+            }
+          ],
+          "durations": [],
+          "intensities": []
+        },
+        "context": {
+          "person": "p",
+          "now": "5"
+        }
+      },
+      "params": {
+        "sources": [
+          "contacts"
+        ],
+        "active_at_now": true,
+        "joins": [
+          {
+            "table": "durations",
+            "left_key": {
+              "ref": "row.id"
+            },
+            "right_key": "contact_id",
+            "cardinality": "one",
+            "as": "duration"
+          },
+          {
+            "table": "intensities",
+            "left_key": {
+              "ref": "row.id"
+            },
+            "right_key": "contact_id",
+            "cardinality": "one",
+            "as": "intensity"
+          }
+        ],
+        "where": {
+          "const": true
+        },
+        "evaluate_record_condition": false,
+        "select": "record",
+        "distinct_on": [
+          "id"
+        ],
+        "base_where": {
+          "op": "and",
+          "args": [
+            {
+              "op": "or",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "ref": "row.subject"
+                    },
+                    {
+                      "ref": "context.person"
+                    }
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "ref": "row.object"
+                    },
+                    {
+                      "ref": "context.person"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "ref": "row.kind"
+                },
+                {
+                  "const": "physical_contact"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "expected_error": "JOIN_CARDINALITY"
+    },
+    {
+      "id": "invalid_payload_consentement[partenaire,acte]",
+      "kernel": "scoped_event_transaction",
+      "inputs": {
+        "state": {
+          "record": {
+            "version": 0,
+            "value": {
+              "partner": "q",
+              "act": "synthetic_act",
+              "decision": "refuse",
+              "scope": "synthetic_scope",
+              "issued_at": "0",
+              "expires_at": null,
+              "revocable": true
+            }
+          }
+        },
+        "events": [
+          {
+            "id": "e",
+            "subject": "p",
+            "property": "individu.consentement[partenaire,acte]",
+            "kind": "consent_granted",
+            "issuer": "p",
+            "time": "1",
+            "sequence": "1",
+            "operation": {
+              "op": "replace",
+              "id": "record",
+              "expected_version": 0,
+              "value": {
+                "version": 1,
+                "value": "invalid_payload"
+              }
+            }
+          }
+        ],
+        "context": {
+          "person": "p",
+          "now": "2",
+          "record_id": "record",
+          "authorized_issuers": [
+            "registry"
+          ],
+          "partner": "q",
+          "act": "synthetic_act"
+        }
+      },
+      "params": {
+        "property": "individu.consentement[partenaire,acte]",
+        "event_kinds": [
+          "consent_granted",
+          "consent_refused",
+          "consent_revoked"
+        ],
+        "guard": {
+          "op": "eq",
+          "args": [
+            {
+              "ref": "row.issuer"
+            },
+            {
+              "ref": "context.person"
+            }
+          ]
+        },
+        "allowed_operations": [
+          "add",
+          "replace"
+        ],
+        "value_schema": {
+          "type": "object",
+          "required": [
+            "partner",
+            "act",
+            "decision",
+            "scope",
+            "issued_at",
+            "expires_at",
+            "revocable"
+          ],
+          "properties": {
+            "partner": {
+              "type": "string",
+              "nonempty": true
+            },
+            "act": {
+              "type": "string",
+              "nonempty": true
+            },
+            "decision": {
+              "type": "string",
+              "enum": [
+                "agree",
+                "refuse",
+                "revoked"
+              ]
+            },
+            "scope": {
+              "type": "string",
+              "nonempty": true
+            },
+            "issued_at": {
+              "type": "exact_number"
+            },
+            "expires_at": {
+              "type": "nullable_exact_number"
+            },
+            "revocable": {
+              "type": "boolean"
+            }
+          }
+        },
+        "value_semantics": "consent",
+        "event_decisions": {
+          "consent_granted": "agree",
+          "consent_refused": "refuse",
+          "consent_revoked": "revoked"
+        }
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "item_id": "individu.consentement[partenaire,acte]",
+      "expected_error": "PAYLOAD_TYPE"
+    },
+    {
+      "id": "invalid_payload_identites_declarees",
+      "kernel": "scoped_event_transaction",
+      "inputs": {
+        "state": {
+          "record": {
+            "version": 0,
+            "value": []
+          }
+        },
+        "events": [
+          {
+            "id": "e",
+            "subject": "p",
+            "property": "individu.identites_declarees",
+            "kind": "self_identification_declared",
+            "issuer": "p",
+            "time": "1",
+            "sequence": "1",
+            "operation": {
+              "op": "replace",
+              "id": "record",
+              "expected_version": 0,
+              "value": {
+                "version": 1,
+                "value": "invalid_payload"
+              }
+            }
+          }
+        ],
+        "context": {
+          "person": "p",
+          "now": "2",
+          "record_id": "record",
+          "authorized_issuers": [
+            "registry"
+          ]
+        }
+      },
+      "params": {
+        "property": "individu.identites_declarees",
+        "event_kinds": [
+          "self_identification_declared",
+          "self_identification_withdrawn"
+        ],
+        "guard": {
+          "op": "eq",
+          "args": [
+            {
+              "ref": "row.issuer"
+            },
+            {
+              "ref": "context.person"
+            }
+          ]
+        },
+        "allowed_operations": [
+          "add",
+          "replace"
+        ],
+        "value_schema": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "label",
+              "scope"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "nonempty": true
+              },
+              "label": {
+                "type": "string",
+                "nonempty": true
+              },
+              "scope": {
+                "type": "string",
+                "nonempty": true
+              }
+            }
+          }
+        },
+        "value_semantics": "self_identification"
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "item_id": "individu.identites_declarees",
+      "expected_error": "PAYLOAD_TYPE"
+    },
+    {
+      "id": "invalid_payload_nom_civil",
+      "kernel": "scoped_event_transaction",
+      "inputs": {
+        "state": {
+          "record": {
+            "version": 0,
+            "value": "Synthetic old name"
+          }
+        },
+        "events": [
+          {
+            "id": "e",
+            "subject": "p",
+            "property": "individu.nom_civil",
+            "kind": "civil_name_change_registered",
+            "issuer": "registry",
+            "time": "1",
+            "sequence": "1",
+            "operation": {
+              "op": "replace",
+              "id": "record",
+              "expected_version": 0,
+              "value": {
+                "version": 1,
+                "value": 17
+              }
+            }
+          }
+        ],
+        "context": {
+          "person": "p",
+          "now": "2",
+          "record_id": "record",
+          "authorized_issuers": [
+            "registry"
+          ]
+        }
+      },
+      "params": {
+        "property": "individu.nom_civil",
+        "event_kinds": [
+          "civil_name_change_registered"
+        ],
+        "guard": {
+          "op": "in",
+          "args": [
+            {
+              "ref": "row.issuer"
+            },
+            {
+              "ref": "context.authorized_issuers"
+            }
+          ]
+        },
+        "allowed_operations": [
+          "add",
+          "replace"
+        ],
+        "value_schema": {
+          "type": "string",
+          "nonempty": true
+        },
+        "value_semantics": "civil_name"
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "item_id": "individu.nom_civil",
+      "expected_error": "PAYLOAD_TYPE"
+    },
+    {
+      "id": "invalid_payload_statut_juridique",
+      "kernel": "scoped_event_transaction",
+      "inputs": {
+        "state": {
+          "record": {
+            "version": 0,
+            "value": {
+              "jurisdiction": "j",
+              "qualities": [],
+              "restrictions": []
+            }
+          }
+        },
+        "events": [
+          {
+            "id": "e",
+            "subject": "p",
+            "property": "individu.statut_juridique",
+            "kind": "legal_status_decision_effective",
+            "issuer": "registry",
+            "time": "1",
+            "sequence": "1",
+            "operation": {
+              "op": "replace",
+              "id": "record",
+              "expected_version": 0,
+              "value": {
+                "version": 1,
+                "value": "invalid_payload"
+              }
+            }
+          }
+        ],
+        "context": {
+          "person": "p",
+          "now": "2",
+          "record_id": "record",
+          "authorized_issuers": [
+            "registry"
+          ],
+          "jurisdiction": "j"
+        }
+      },
+      "params": {
+        "property": "individu.statut_juridique",
+        "event_kinds": [
+          "legal_status_decision_effective"
+        ],
+        "guard": {
+          "op": "in",
+          "args": [
+            {
+              "ref": "row.issuer"
+            },
+            {
+              "ref": "context.authorized_issuers"
+            }
+          ]
+        },
+        "allowed_operations": [
+          "add",
+          "replace"
+        ],
+        "value_schema": {
+          "type": "object",
+          "required": [
+            "jurisdiction",
+            "qualities",
+            "restrictions"
+          ],
+          "properties": {
+            "jurisdiction": {
+              "type": "string",
+              "nonempty": true
+            },
+            "qualities": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "nonempty": true
+              }
+            },
+            "restrictions": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "nonempty": true
+              }
+            }
+          }
+        },
+        "value_semantics": "legal_status"
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "item_id": "individu.statut_juridique",
+      "expected_error": "PAYLOAD_TYPE"
+    },
+    {
+      "id": "rights_other_object_does_not_leak",
+      "kernel": "relational_query",
+      "inputs": {
+        "tables": {
+          "rights": [
+            {
+              "id": "match",
+              "subject": "p",
+              "object": "another_object",
+              "kind": "access_right",
+              "start": "0",
+              "end": "10",
+              "condition": {
+                "const": true
+              },
+              "data": {}
+            }
+          ],
+          "titles": [],
+          "rules": []
+        },
+        "context": {
+          "person": "p",
+          "now": "5",
+          "eligible": true,
+          "object": "target"
+        }
+      },
+      "params": {
+        "sources": [
+          "rights",
+          "titles",
+          "rules"
+        ],
+        "active_at_now": true,
+        "joins": [],
+        "where": {
+          "op": "and",
+          "args": [
+            {
+              "op": "or",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "ref": "row.subject"
+                    },
+                    {
+                      "ref": "context.person"
+                    }
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "ref": "row.subject"
+                    },
+                    {
+                      "const": "*"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "in",
+              "args": [
+                {
+                  "ref": "row.kind"
+                },
+                {
+                  "const": [
+                    "access_right",
+                    "access_right_template"
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "or",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "ref": "row.object"
+                    },
+                    {
+                      "ref": "context.object"
+                    }
+                  ]
+                },
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "ref": "row.kind"
+                        },
+                        {
+                          "const": "access_right_template"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "in",
+                      "args": [
+                        {
+                          "ref": "context.object"
+                        },
+                        {
+                          "ref": "row.data.scope_objects"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "evaluate_record_condition": true,
+        "select": "record",
+        "distinct_on": [
+          "id"
+        ]
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "item_id": "individu.droits_acces[objet]",
+      "expected": []
+    },
+    {
+      "id": "rights_explicit_template_scope_matches",
+      "kernel": "relational_query",
+      "inputs": {
+        "tables": {
+          "rights": [],
+          "titles": [],
+          "rules": [
+            {
+              "id": "match",
+              "subject": "p",
+              "object": "scope_marker",
+              "kind": "access_right_template",
+              "start": "0",
+              "end": "10",
+              "condition": {
+                "const": true
+              },
+              "data": {
+                "scope_objects": [
+                  "target"
+                ]
+              }
+            }
+          ]
+        },
+        "context": {
+          "person": "p",
+          "now": "5",
+          "eligible": true,
+          "object": "target"
+        }
+      },
+      "params": {
+        "sources": [
+          "rights",
+          "titles",
+          "rules"
+        ],
+        "active_at_now": true,
+        "joins": [],
+        "where": {
+          "op": "and",
+          "args": [
+            {
+              "op": "or",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "ref": "row.subject"
+                    },
+                    {
+                      "ref": "context.person"
+                    }
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "ref": "row.subject"
+                    },
+                    {
+                      "const": "*"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "in",
+              "args": [
+                {
+                  "ref": "row.kind"
+                },
+                {
+                  "const": [
+                    "access_right",
+                    "access_right_template"
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "or",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "ref": "row.object"
+                    },
+                    {
+                      "ref": "context.object"
+                    }
+                  ]
+                },
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "ref": "row.kind"
+                        },
+                        {
+                          "const": "access_right_template"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "in",
+                      "args": [
+                        {
+                          "ref": "context.object"
+                        },
+                        {
+                          "ref": "row.data.scope_objects"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "evaluate_record_condition": true,
+        "select": "record",
+        "distinct_on": [
+          "id"
+        ]
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "item_id": "individu.droits_acces[objet]",
+      "expected": [
+        {
+          "id": "match",
+          "subject": "p",
+          "object": "scope_marker",
+          "kind": "access_right_template",
+          "start": "0",
+          "end": "10",
+          "condition": {
+            "const": true
+          },
+          "data": {
+            "scope_objects": [
+              "target"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "rights_explicit_template_scope_does_not_leak",
+      "kernel": "relational_query",
+      "inputs": {
+        "tables": {
+          "rights": [],
+          "titles": [],
+          "rules": [
+            {
+              "id": "match",
+              "subject": "p",
+              "object": "scope_marker",
+              "kind": "access_right_template",
+              "start": "0",
+              "end": "10",
+              "condition": {
+                "const": true
+              },
+              "data": {
+                "scope_objects": [
+                  "another_object"
+                ]
+              }
+            }
+          ]
+        },
+        "context": {
+          "person": "p",
+          "now": "5",
+          "eligible": true,
+          "object": "target"
+        }
+      },
+      "params": {
+        "sources": [
+          "rights",
+          "titles",
+          "rules"
+        ],
+        "active_at_now": true,
+        "joins": [],
+        "where": {
+          "op": "and",
+          "args": [
+            {
+              "op": "or",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "ref": "row.subject"
+                    },
+                    {
+                      "ref": "context.person"
+                    }
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "ref": "row.subject"
+                    },
+                    {
+                      "const": "*"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "in",
+              "args": [
+                {
+                  "ref": "row.kind"
+                },
+                {
+                  "const": [
+                    "access_right",
+                    "access_right_template"
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "or",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "ref": "row.object"
+                    },
+                    {
+                      "ref": "context.object"
+                    }
+                  ]
+                },
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "ref": "row.kind"
+                        },
+                        {
+                          "const": "access_right_template"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "in",
+                      "args": [
+                        {
+                          "ref": "context.object"
+                        },
+                        {
+                          "ref": "row.data.scope_objects"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "evaluate_record_condition": true,
+        "select": "record",
+        "distinct_on": [
+          "id"
+        ]
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "item_id": "individu.droits_acces[objet]",
+      "expected": []
+    },
+    {
+      "id": "carried_volume_is_not_mass",
+      "kernel": "relational_sum",
+      "inputs": {
+        "tables": {
+          "quantities": [
+            {
+              "id": "match",
+              "subject": "p",
+              "object": "lot",
+              "kind": "relation",
+              "start": "0",
+              "end": "10",
+              "condition": {
+                "const": true
+              },
+              "data": {
+                "resource": "r"
+              },
+              "quantity": "3",
+              "unit": "L"
+            }
+          ],
+          "custody": [
+            {
+              "id": "custody",
+              "subject": "p",
+              "object": "lot",
+              "kind": "relation",
+              "start": "0",
+              "end": "10",
+              "condition": {
+                "const": true
+              },
+              "data": {
+                "carried": true
+              }
+            }
+          ]
+        },
+        "context": {
+          "person": "p",
+          "now": "5",
+          "resource": "r"
+        }
+      },
+      "params": {
+        "query": {
+          "sources": [
+            "quantities"
+          ],
+          "active_at_now": false,
+          "joins": [
+            {
+              "table": "custody",
+              "left_key": {
+                "ref": "row.object"
+              },
+              "right_key": "object",
+              "cardinality": "zero_or_one",
+              "as": "custody",
+              "where": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "ref": "row.subject"
+                      },
+                      {
+                        "ref": "context.person"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "valid_at",
+                    "args": [
+                      {
+                        "ref": "row.start"
+                      },
+                      {
+                        "ref": "row.end"
+                      },
+                      {
+                        "ref": "context.now"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "ref": "row.data.carried"
+                      },
+                      {
+                        "const": true
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "where": {
+            "op": "ne",
+            "args": [
+              {
+                "ref": "row.custody"
+              },
+              {
+                "const": null
+              }
+            ]
+          },
+          "evaluate_record_condition": false,
+          "select": "record",
+          "distinct_on": [
+            "id"
+          ],
+          "base_where": {
+            "const": true
+          }
+        },
+        "value_field": "quantity",
+        "unit_field": "unit",
+        "unit": "kg",
+        "signed": false
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "item_id": "individu.charge_portee",
+      "expected_error": "UNIT_MISMATCH"
+    },
+    {
+      "id": "item_intrinsic_unit_override_rejected",
+      "kernel": "relational_sum",
+      "inputs": {
+        "tables": {
+          "quantities": [
+            {
+              "id": "match",
+              "subject": "p",
+              "object": "lot",
+              "kind": "relation",
+              "start": "0",
+              "end": "10",
+              "condition": {
+                "const": true
+              },
+              "data": {
+                "resource": "r"
+              },
+              "quantity": "3",
+              "unit": "kg"
+            }
+          ],
+          "custody": [
+            {
+              "id": "custody",
+              "subject": "p",
+              "object": "lot",
+              "kind": "relation",
+              "start": "0",
+              "end": "10",
+              "condition": {
+                "const": true
+              },
+              "data": {
+                "carried": true
+              }
+            }
+          ]
+        },
+        "context": {
+          "person": "p",
+          "now": "5",
+          "resource": "r"
+        }
+      },
+      "params": {
+        "query": {
+          "sources": [
+            "quantities"
+          ],
+          "active_at_now": false,
+          "joins": [
+            {
+              "table": "custody",
+              "left_key": {
+                "ref": "row.object"
+              },
+              "right_key": "object",
+              "cardinality": "zero_or_one",
+              "as": "custody",
+              "where": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "ref": "row.subject"
+                      },
+                      {
+                        "ref": "context.person"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "valid_at",
+                    "args": [
+                      {
+                        "ref": "row.start"
+                      },
+                      {
+                        "ref": "row.end"
+                      },
+                      {
+                        "ref": "context.now"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "ref": "row.data.carried"
+                      },
+                      {
+                        "const": true
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "where": {
+            "op": "ne",
+            "args": [
+              {
+                "ref": "row.custody"
+              },
+              {
+                "const": null
+              }
+            ]
+          },
+          "evaluate_record_condition": false,
+          "select": "record",
+          "distinct_on": [
+            "id"
+          ],
+          "base_where": {
+            "const": true
+          }
+        },
+        "value_field": "quantity",
+        "unit_field": "unit",
+        "unit": "kg",
+        "signed": false
+      },
+      "synthetic": true,
+      "empirical_claim": false,
+      "item_id": "individu.charge_portee",
+      "parameter_overrides": {
+        "unit": "L"
+      },
+      "expected_error": "INTRINSIC_OVERRIDE",
+      "requires_item_binding": true
+    }
+  ],
+  "version": "fixtures-v2",
+  "scope": "Synthetic operator and item-binding fixtures. No empirical constants, world simulation or causal evidence. Independent expected outputs are not generated by the compiler."
+}

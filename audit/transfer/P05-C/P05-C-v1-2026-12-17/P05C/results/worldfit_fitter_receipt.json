@@ -1,0 +1,93 @@
+{
+  "candidate_coefficients": [
+    0.29999999750000006
+  ],
+  "certificate": {
+    "active_inequality_count": 0,
+    "complementarity_inf_norm": 0.0,
+    "complementarity_tolerance": 2e-07,
+    "dual_feasible": true,
+    "dual_solver": {
+      "message": "no active constraints",
+      "name": "none",
+      "success": true
+    },
+    "equality_count": 0,
+    "gradient_scale": 1.0,
+    "interpretation": "Numerical first-order optimality check for this convex problem; not empirical, causal, or statistical validation.",
+    "is_exact_proof": false,
+    "kind": "numerical_KKT",
+    "multipliers": [],
+    "objective_data_fit": 7.499999575771034e-18,
+    "objective_regularization": 8.999999850000004e-10,
+    "passed": true,
+    "primal_feasible": true,
+    "stationarity_inf_norm": 1.1969159037907359e-16,
+    "stationarity_tolerance": 2e-07,
+    "strict_convexity_parameter": 2e-08
+  },
+  "coefficients": [
+    0.29999999750000006
+  ],
+  "diagnostics": {
+    "causal_identification_performed": false,
+    "empirical_validation_performed": false,
+    "parameters": 1,
+    "positive_weight_rows": 4,
+    "regularization": 1e-08,
+    "rows": 4,
+    "weighted_design_rank": 1
+  },
+  "feasibility": {
+    "absolute_tolerance": 1e-08,
+    "constraints": [
+      {
+        "bound": "lower",
+        "input_index": 0,
+        "label": "constraint_0",
+        "normalization_scale": 1.0,
+        "normalized_activity": -0.29999999750000006,
+        "normalized_bound": -0.0,
+        "tolerance": 1.02999999975e-08,
+        "violation": 0.0,
+        "violation_to_tolerance": 0.0
+      },
+      {
+        "bound": "upper",
+        "input_index": 0,
+        "label": "constraint_0",
+        "normalization_scale": 1.0,
+        "normalized_activity": 0.29999999750000006,
+        "normalized_bound": 1.0,
+        "tolerance": 1.1000000000000001e-08,
+        "violation": 0.0,
+        "violation_to_tolerance": 0.0
+      }
+    ],
+    "max_violation": 0.0,
+    "max_violation_to_tolerance": 0.0,
+    "normalization": "each nonzero constraint row divided by its maximum absolute coefficient",
+    "passed": true,
+    "relative_tolerance": 1e-09
+  },
+  "message": "Accepted by independent numerical KKT checks",
+  "objective": 8.999999925e-10,
+  "solver": {
+    "augmented_rank": 1,
+    "feasibility_solver": {
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "name": "scipy.optimize.linprog/highs",
+      "status": 0,
+      "success": true
+    },
+    "iterations": 0,
+    "name": "numpy.linalg.lstsq/augmented_ridge",
+    "success": true,
+    "versions": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0"
+    }
+  },
+  "status": "optimal_within_tolerance",
+  "success": true
+}

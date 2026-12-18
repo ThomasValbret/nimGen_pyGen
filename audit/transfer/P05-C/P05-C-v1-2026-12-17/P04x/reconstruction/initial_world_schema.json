@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:lost-humanity:p04x:initial-world:reconstruction-1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "world_uid",
+    "snapshot_date",
+    "manifest",
+    "constraints",
+    "synthetic_entities",
+    "unresolved"
+  ],
+  "properties": {
+    "world_uid": {
+      "type": "string",
+      "minLength": 1
+    },
+    "snapshot_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "manifest": {
+      "type": "object",
+      "required": [
+        "g2_commit",
+        "g1r_commit",
+        "resolution_policy_uid",
+        "rng_profile_uid",
+        "time_profile_uid",
+        "initialization_method",
+        "source_manifest_sha256"
+      ],
+      "properties": {
+        "g2_commit": {
+          "const": "94fd654febe73f0c54c094fbd17e37aec80f8662"
+        },
+        "g1r_commit": {
+          "const": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa"
+        },
+        "resolution_policy_uid": {
+          "type": "string"
+        },
+        "rng_profile_uid": {
+          "type": "string"
+        },
+        "time_profile_uid": {
+          "type": "string"
+        },
+        "initialization_method": {
+          "enum": [
+            "bottom_up",
+            "top_down",
+            "mixed",
+            "other_versioned"
+          ]
+        },
+        "source_manifest_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "constraint_uid",
+          "source_uid",
+          "reference_date",
+          "unit_uid",
+          "population_scope",
+          "kind",
+          "value",
+          "epistemic_status"
+        ],
+        "properties": {
+          "constraint_uid": {
+            "type": "string"
+          },
+          "source_uid": {
+            "type": "string"
+          },
+          "reference_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "unit_uid": {
+            "type": "string"
+          },
+          "population_scope": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "hard",
+              "soft",
+              "structural_zero"
+            ]
+          },
+          "value": {},
+          "epistemic_status": {
+            "enum": [
+              "observed",
+              "estimated",
+              "extrapolated",
+              "synthetic",
+              "assumption"
+            ]
+          },
+          "uncertainty": {},
+          "license": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "synthetic_entities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "uid",
+          "ontology_type",
+          "schema_uid",
+          "authority_key",
+          "provenance",
+          "status"
+        ],
+        "properties": {
+          "uid": {
+            "type": "string"
+          },
+          "ontology_type": {
+            "type": "string"
+          },
+          "schema_uid": {
+            "type": "string"
+          },
+          "authority_key": {
+            "type": "string"
+          },
+          "provenance": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "enum": [
+              "fact",
+              "belief",
+              "forecast",
+              "latent"
+            ]
+          },
+          "attributes": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "unresolved": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  },
+  "$comment": "Uniqueness, feasible integer constraints, versioned authority intervals, typed balances, no hidden target joint, synthetic privacy and G1R semantic checks are external validation requirements. This schema is only a candidate, no actual data ingestion."
+}

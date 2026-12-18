@@ -1,0 +1,13 @@
+{
+  "lot": "P05-F",
+  "qualification": "Pre-execution protocol for a bounded synthetic composition witness.",
+  "question": "Can the hardened M16 fixture consume a P05-G grant and mandate at the time of reservation without treating a prior admissibility flag as current authority?",
+  "profile": "One addressed lot, one seller, one buyer, one order, one currency. The fixture requires a recognized transfer right and a competent mandate at reservation. It does not adjudicate title or override any institutional decision.",
+  "intervention": "At fixed price, stock, buyer, time and proposal, vary the institution's right or mandate. A declined reservation must preserve the economic book and the institutional records.",
+  "ablation": "Commit through the unchanged hardened market using only the cached true flag from the original proposal. Record the divergence for each refused case.",
+  "positive": ["unchanged", "unrelated_right_added", "revocation_not_yet_effective"],
+  "negative": ["claim_only", "use_only", "wrong_object_right", "wrong_subject_right", "wrong_jurisdiction_right", "transfer_expired", "mandate_revoked_at_commit", "mandate_expired", "wrong_mandate_target"],
+  "accepted_state": "One unit reserved, no movement or settlement at reservation. Explicit dispatch and later delivery move one unit and settle exactly two monetary quanta.",
+  "non_regression": "Execute the 20 parent Python unit tests, with no modification to the parent fixture or P05-G. Require byte-identical JSON from a second orchestrator run.",
+  "limitations": "No empirical target or numerical fit in this exact gate. No runtime binding, transmission timing law, physical transport minimum or human playtest."
+}

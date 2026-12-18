@@ -1,0 +1,33 @@
+{
+  "checks": [
+    "changed_price",
+    "expired_horizon",
+    "changed_permission",
+    "valid_bound_order",
+    "stale_snapshot",
+    "permutation_invariant",
+    "changed_priority",
+    "closed_instrument",
+    "live_instrument"
+  ],
+  "counterexamples": {
+    "post_closure_accrual": {
+      "after": 1,
+      "before": 0,
+      "qualification": "old fixture admits externally authorized accrual; narrower closed-instrument policy rejects"
+    },
+    "unbound_price": {
+      "committed_price": 2,
+      "original_price": 1,
+      "same_legacy_proposal": true
+    }
+  },
+  "limits": [
+    "not a runtime G1R adapter",
+    "whole-book snapshot and synthetic labels",
+    "validity horizon and closed-instrument policy supplied by fixture, not law",
+    "no transport minimum duration inferred"
+  ],
+  "passed": 9,
+  "qualification": "SYNTHETIC_CONDITIONAL_ONLY"
+}

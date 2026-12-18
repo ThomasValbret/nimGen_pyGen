@@ -1,0 +1,145 @@
+{
+  "job": "P06",
+  "version": "v1",
+  "date": "2026-12-18",
+  "destination": "audit/transfer/P06/P06-v1-2026-12-17/",
+  "branch": "audit/lh-run-P06-v1-2026-12-17",
+  "preparation": "PREPARED",
+  "status": "INPUTS_UNVERIFIED",
+  "ready_for_research": false,
+  "bootstrap": "5da4f35eb87cd9b96a2a8b29f97def93e92b687c",
+  "orchestrator": "ba70ba3ffc697fbdaaebcec69f54d598b99a8665",
+  "verified_source_commit": "c361647f4e06089d81879bf336c021dc2f910ad3",
+  "source_files": 1339,
+  "source_bytes": 128595421,
+  "source_oid_and_size_matches": 1339,
+  "source_mismatch_count": 0,
+  "sha256_available_with_provenance": 922,
+  "sha256_oid_only": 417,
+  "flat_annexes": 52,
+  "flat_annex_bytes": 46483466,
+  "flat_oid_and_size_matches": 52,
+  "sha256_sample_recomputed": [
+    {
+      "path": "LH_P06_annexe019_p05j_relais_p06_v1.json",
+      "bytes": 852,
+      "sha256": "263959bd17febdb5e49602d8a9be07c0a6e7ba6a3498314e967223122f50e756",
+      "match": true
+    },
+    {
+      "path": "LH_P06_annexe017_p05j_recu_composition_v1.json",
+      "bytes": 2307,
+      "sha256": "1eb4271420d15433f27dd93787ee6373fed6c65b90896cb77d3d491115566810",
+      "match": true
+    },
+    {
+      "path": "LH_P06_annexe051_p05a_restaure_raw_results_v1.json",
+      "bytes": 263357,
+      "sha256": "81c115ec9899096c3593c36e01c379c1d162ccedde5e37ffc532cffa249a9330",
+      "match": true
+    },
+    {
+      "path": "LH_P06_annexe052_p05a_restaure_model_receipts_v1.txt",
+      "bytes": 25086,
+      "sha256": "728741946f8c0255082a04530dd10bab9a72a378438bbbab52c448761c99134a",
+      "match": true
+    }
+  ],
+  "sha256_known_answer_test": "PASS abc",
+  "excluded_archives_in_transfer": [],
+  "paths_changed_outside_transfer": [],
+  "main_head_observed": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29",
+  "archive_checks": [
+    {
+      "name": "G2_v2_nimGen_pyGen_94fd654.zip",
+      "bytes": 8207473,
+      "sha256": "89a923a97fb6a51ef62c071b4a46555bb935918a4ad85628f069825953941f91",
+      "git_blob_oid": "97defbf6581c72787c2a9180c8444ded107c39ee",
+      "members": 332,
+      "crc_pass": true,
+      "matching_published_excluded_archive": true
+    },
+    {
+      "name": "Lost_Humanity_P02_complement_historique_2026-12-15.zip",
+      "bytes": 1218709,
+      "sha256": "170321cf0e9fffeda22ad3184d883de3aaad1405e69fc7cb7584709eae668a33",
+      "git_blob_oid": "23e6338e1daa2e8290f11cce0956ff6a090330f9",
+      "members": 25,
+      "crc_pass": true,
+      "matching_published_excluded_archive": true
+    },
+    {
+      "name": "LH_P04_inputs_2026-12-16.zip",
+      "bytes": 3773955,
+      "sha256": "3202a2afd465f50184c57ed2280fd14e698ac674633d47e2bebc47f0c23ca",
+      "git_blob_oid": "a13feadd9e416dc44c54343bdcea1ba39b5b2239",
+      "members": 195,
+      "crc_pass": true,
+      "matching_published_excluded_archive": true
+    },
+    {
+      "name": "LH_P04_pass2_2026-12-16.zip",
+      "bytes": 73822,
+      "sha256": "07b012ab6c33f35370c45d112c14ff2cc9d1048a504fd8596f506b88807a0498",
+      "git_blob_oid": "b76c2d3e85e57bf4daa5e75c89abb68f2de2c27e",
+      "members": 34,
+      "crc_pass": true,
+      "matching_published_excluded_archive": true
+    },
+    {
+      "name": "Lost_Humanity_P04x_G1R_reconstruction_2026-12-15.zip",
+      "bytes": 9812118,
+      "sha256": "6690eb4e81c3b85cfbb9e4fb3de36df2068aa488e2b069fe95cac897462d60f6",
+      "git_blob_oid": "8919d3e0c61a33d697d4a87943a9b63887b84882",
+      "members": 33,
+      "crc_pass": true,
+      "matching_published_excluded_archive": true
+    },
+    {
+      "name": "Lost_Humanity_P05-E_v1_2026-12-16.zip",
+      "bytes": 8525433,
+      "sha256": "4914678734560b7a6c953ad7fe8b85ad57e7b3863109869076fa984035166aef",
+      "git_blob_oid": "9375fe990045259ac6e0fdf3647f3fac316e0124",
+      "members": 75,
+      "crc_pass": true,
+      "matching_published_excluded_archive": true
+    }
+  ],
+  "orchestrator_native": {
+    "executed": false,
+    "failed_prerequisite": {
+      "command": "git ls-remote --heads",
+      "exit": 128,
+      "error": "Could not resolve host: github.com"
+    },
+    "fallback": "GitHub MCP tree copies and verifiable flat manifest",
+    "catalog_required_fields_verified": [
+      "attachment_name",
+      "source",
+      "producer",
+      "source_path",
+      "source_commit_or_version",
+      "git_transfer_path",
+      "size_bytes",
+      "sha256",
+      "coverage",
+      "directly_readable",
+      "delivery_status"
+    ],
+    "catalog_P06_input_keys": [
+      "G2",
+      "G1R",
+      "P04v2",
+      "I",
+      "A",
+      "E",
+      "F",
+      "G",
+      "H",
+      "J"
+    ]
+  },
+  "manifest_sha256": "234f957f1ac307996c37a5aa555ff84ccc0d37bed788e6de88c3ca0f3d6d228e",
+  "lock_sha256": "c25102c1eb07cb33fbdcc16d8c143d7ef36253df74b4343aa8e4a668259cdd2a",
+  "limitations": "No new research, no simulation, no automatic P06 pass 2. Source SHA256 inherited where possible; tree identity verified. Final publication readback still separate."
+}

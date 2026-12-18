@@ -1,0 +1,7 @@
+# Composition P05-E v1
+
+- M20 émet naissance/filiation et décès; M40 consomme l'identité et les relations sans seconde création; M04 gère le trajet et M21 l'installation, un engagement par clé. Les tests de groupe rendent visible le cas naissance en transit; appartenance juridique et soin ne sont pas déduits de la position.
+- Population et résidence: partition exacte par UID ou résidu disjoint; ne pas mélanger vue physique et résidence. Mort, sortie et retour distingués. Les cohortes fixes du test ne sont pas des tranches d'âge dynamiques.
+- M08 consomme graphe/contacts/protection/état hôte. Les quatre entrées de charge pathogène restent à lier; un bilan exact n'est pas une loi biologique. Les projections production/clairance et l'état de charge constituent une SCC candidate de 4 nœuds; les chemins d'entrée doivent être qualifiés par temps et unité avant de choisir un solveur. Pas de résolution implicite ni de score arbitraire.
+- E05/E06 ne sont pas validation d'un pathogène. Interventions aux coûts différents: aucun classement d'efficacité. La réduction homogène n'est pas garantie par l'égalité de l'incidence initiale. La date de mobilité importe dans la fixture; préserver le calendrier et les groupes pertinents.
+- P05-J doit consommer les fonctions exactes conditionnelles et la liste OPEN, non les coefficients de fixtures comme lois du jeu. R2, D3, intégration et jouabilité restent ouvertes.

@@ -1,0 +1,217 @@
+{
+  "composition": {
+    "cases": 64,
+    "observations_neutral": 64,
+    "paired_interventions": [
+      {
+        "factor": "delay",
+        "high": 3,
+        "low": 1,
+        "max_delta": 0,
+        "min_delta": -2,
+        "pairs": 32,
+        "sold_decrease": 1,
+        "sold_increase": 0,
+        "unchanged": 31
+      },
+      {
+        "factor": "initial_cash",
+        "high": 12,
+        "low": 4,
+        "max_delta": 4,
+        "min_delta": 0,
+        "pairs": 32,
+        "sold_decrease": 0,
+        "sold_increase": 3,
+        "unchanged": 29
+      },
+      {
+        "factor": "bank_reserves",
+        "high": 16,
+        "low": 4,
+        "max_delta": 6,
+        "min_delta": 0,
+        "pairs": 32,
+        "sold_decrease": 0,
+        "sold_increase": 6,
+        "unchanged": 26
+      },
+      {
+        "factor": "loan",
+        "high": 8,
+        "low": 0,
+        "max_delta": 4,
+        "min_delta": 0,
+        "pairs": 32,
+        "sold_decrease": 0,
+        "sold_increase": 3,
+        "unchanged": 29
+      },
+      {
+        "factor": "transport_permission",
+        "high": true,
+        "low": false,
+        "max_delta": 8,
+        "min_delta": 0,
+        "pairs": 32,
+        "sold_decrease": 0,
+        "sold_increase": 16,
+        "unchanged": 16
+      },
+      {
+        "factor": "buyer_permission",
+        "high": true,
+        "low": false,
+        "max_delta": 8,
+        "min_delta": 0,
+        "pairs": 32,
+        "sold_decrease": 0,
+        "sold_increase": 16,
+        "unchanged": 16
+      }
+    ],
+    "qualification": "synthetic only; delayed material, bank payment single authority, consumption sink; not G1R binding; no legal or human validation",
+    "refused_full_offers": 99,
+    "ticks": 384
+  },
+  "empirical": {
+    "holdout_targets": 27,
+    "identification": "Three quantiles do not identify distribution tails, covariance or firm-level behavior. Temporal split exploratory; group-out drift uses observed baseline of target group, not cold start.",
+    "metrics": {
+      "half_shrink_drift": {
+        "all": {
+          "MAE_pp": 3.088889,
+          "RMSE_pp": 4.599954,
+          "n": 27
+        },
+        "crossing_sectors": 0,
+        "negative_q1_missed": 3,
+        "per_output": {
+          "median": {
+            "MAE_pp": 1.526389,
+            "RMSE_pp": 1.910897,
+            "n": 9
+          },
+          "q1": {
+            "MAE_pp": 3.444444,
+            "RMSE_pp": 5.438878,
+            "n": 9
+          },
+          "q3": {
+            "MAE_pp": 4.295833,
+            "RMSE_pp": 5.499619,
+            "n": 9
+          }
+        }
+      },
+      "local_linear": {
+        "all": {
+          "MAE_pp": 3.103704,
+          "RMSE_pp": 4.597503,
+          "n": 27
+        },
+        "crossing_sectors": 0,
+        "negative_q1_missed": 2,
+        "per_output": {
+          "median": {
+            "MAE_pp": 1.388889,
+            "RMSE_pp": 1.868154,
+            "n": 9
+          },
+          "q1": {
+            "MAE_pp": 3.644444,
+            "RMSE_pp": 5.548173,
+            "n": 9
+          },
+          "q3": {
+            "MAE_pp": 4.277778,
+            "RMSE_pp": 5.398045,
+            "n": 9
+          }
+        }
+      },
+      "loo_shared_drift": {
+        "all": {
+          "MAE_pp": 3.22963,
+          "RMSE_pp": 4.695868,
+          "n": 27
+        },
+        "crossing_sectors": 0,
+        "negative_q1_missed": 4,
+        "per_output": {
+          "median": {
+            "MAE_pp": 1.797222,
+            "RMSE_pp": 2.095962,
+            "n": 9
+          },
+          "q1": {
+            "MAE_pp": 3.444444,
+            "RMSE_pp": 5.414285,
+            "n": 9
+          },
+          "q3": {
+            "MAE_pp": 4.447222,
+            "RMSE_pp": 5.69614,
+            "n": 9
+          }
+        }
+      },
+      "persistence": {
+        "all": {
+          "MAE_pp": 3.411111,
+          "RMSE_pp": 4.915998,
+          "n": 27
+        },
+        "crossing_sectors": 0,
+        "negative_q1_missed": 4,
+        "per_output": {
+          "median": {
+            "MAE_pp": 1.9,
+            "RMSE_pp": 2.129945,
+            "n": 9
+          },
+          "q1": {
+            "MAE_pp": 3.044444,
+            "RMSE_pp": 5.140904,
+            "n": 9
+          },
+          "q3": {
+            "MAE_pp": 5.288889,
+            "RMSE_pp": 6.444808,
+            "n": 9
+          }
+        }
+      },
+      "pooled_2019_other_sectors": {
+        "all": {
+          "MAE_pp": 4.243519,
+          "RMSE_pp": 6.445936,
+          "n": 27
+        },
+        "crossing_sectors": 0,
+        "negative_q1_missed": 4,
+        "per_output": {
+          "median": {
+            "MAE_pp": 2.052778,
+            "RMSE_pp": 2.829323,
+            "n": 9
+          },
+          "q1": {
+            "MAE_pp": 4.163889,
+            "RMSE_pp": 5.407097,
+            "n": 9
+          },
+          "q3": {
+            "MAE_pp": 6.513889,
+            "RMSE_pp": 9.349252,
+            "n": 9
+          }
+        }
+      }
+    },
+    "observed_quantiles": 81,
+    "predictions": 135,
+    "profiles": 27,
+    "source_sha256": "f5bb2f87a17c1f35a73ba56b1ac359c328268be96debff674142801d6efcec9a"
+  }
+}

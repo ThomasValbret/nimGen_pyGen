@@ -1,0 +1,48 @@
+{
+  "commands": [
+    "python -B -m unittest discover -s tests -v",
+    "python -B scripts/calibrate.py G2_ROOT",
+    "python -B scripts/credit_calibrate.py",
+    "python -B scripts/witnesses.py",
+    "python -B scripts/journal_witness.py",
+    "python -B scripts/scope.py G2_ROOT P04X_DIR D_DIR E_DIR",
+    "cd G2_ROOT && python -B -m pytest -q -p no:cacheprovider"
+  ],
+  "evidence_class": "local synthetic + descriptive; not real-world causal, full integration or human playtest",
+  "initial_error": "worldfit regularization=0 invalid; initial source and receipt preserved; actual positive L2 constraints accepted",
+  "nim": "NOT_AVAILABLE",
+  "numpy": "2.3.5",
+  "orchestrator": "README read; CLI not executed; local Git DNS failure; direct authenticated GitHub connector fallback",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "replay": {
+    "calibration": {
+      "first": "23998919f33a00127a8a558eba1a9392aa04182c37ec565220f29c5c26e7aae8",
+      "identical": true,
+      "second": "23998919f33a00127a8a558eba1a9392aa04182c37ec565220f29c5c26e7aae8"
+    },
+    "credit_calibration": {
+      "first": "6865b39731966b0a98488e44cef6853cd56ae6e0a6fe6f75b764fa1dcd5e804d",
+      "identical": true,
+      "second": "6865b39731966b0a98488e44cef6853cd56ae6e0a6fe6f75b764fa1dcd5e804d"
+    },
+    "journal_witnesses": {
+      "first": "f20bb159ffb95baa9db9cf9940bb89e882d1f3c510f1805b264633484d4ef933",
+      "identical": true,
+      "second": "f20bb159ffb95baa9db9cf9940bb89e882d1f3c510f1805b264633484d4ef933"
+    },
+    "witnesses": {
+      "first": "42d8ec15551370b64256a6cb59add63149065e4022ba537d76fa34d7309ea8f3",
+      "identical": true,
+      "second": "42d8ec15551370b64256a6cb59add63149065e4022ba537d76fa34d7309ea8f3"
+    }
+  },
+  "scipy": "1.17.0",
+  "tests": {
+    "bank_lifecycles": 50,
+    "base": 135,
+    "base_subtests": 140,
+    "new": 20,
+    "production_grid": 630
+  }
+}

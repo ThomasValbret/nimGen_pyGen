@@ -1,0 +1,308 @@
+{
+  "empirical_proxy": {
+    "models": {
+      "AR1": {
+        "test": {
+          "mae": 17.543648331439584,
+          "n": 7,
+          "rmse": 20.439722732762373
+        },
+        "validation": {
+          "mae": 16.545368186519507,
+          "n": 8,
+          "rmse": 19.283322457731863
+        }
+      },
+      "persistence": {
+        "test": {
+          "mae": 17.900000000000002,
+          "n": 7,
+          "rmse": 20.146924614654502
+        },
+        "validation": {
+          "mae": 15.762499999999996,
+          "n": 8,
+          "rmse": 19.307284894567637
+        }
+      },
+      "trend": {
+        "test": {
+          "mae": 13.694820548909226,
+          "n": 7,
+          "rmse": 18.773773339701023
+        },
+        "validation": {
+          "mae": 9.438793103448287,
+          "n": 8,
+          "rmse": 10.740205301809487
+        }
+      }
+    },
+    "parameters": {
+      "AR1": [
+        14.274378399371646,
+        0.9109605690139929
+      ],
+      "trend": [
+        98.82536945812802,
+        2.822216748768474
+      ]
+    },
+    "qualification": "descriptive one-step-ahead conditional on observed lag, not causal or free-run; no UID binding",
+    "test_actual": [
+      222.3,
+      207.9,
+      208.4,
+      226.6,
+      259.7,
+      234.8,
+      216.7
+    ],
+    "test_n": 7,
+    "test_predictions": {
+      "AR1": [
+        202.11444773005698,
+        216.78091289118228,
+        203.66308069738076,
+        204.11856098188778,
+        220.69804333794244,
+        250.8508381723056,
+        228.16792000385718
+      ],
+      "persistence": [
+        206.2,
+        222.3,
+        207.9,
+        208.4,
+        226.6,
+        259.7,
+        234.8
+      ],
+      "trend": [
+        206.06960591133003,
+        208.8918226600985,
+        211.714039408867,
+        214.53625615763545,
+        217.35847290640393,
+        220.1806896551724,
+        223.00290640394087
+      ]
+    },
+    "test_years": [
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+    ],
+    "train_n": 29,
+    "validation_n": 8
+  },
+  "production": {
+    "ablation": {
+      "0": {
+        "bound_violations": 76,
+        "mae": 0.8796296296296297,
+        "n": 324,
+        "rmse": 2.4400212506664163
+      },
+      "1": {
+        "bound_violations": 76,
+        "mae": 0.8796296296296297,
+        "n": 324,
+        "rmse": 2.4400212506664163
+      },
+      "2": {
+        "bound_violations": 36,
+        "mae": 0.5370370370370371,
+        "n": 324,
+        "rmse": 1.9261039803733018
+      },
+      "3": {
+        "bound_violations": 36,
+        "mae": 0.5370370370370371,
+        "n": 324,
+        "rmse": 1.9261039803733018
+      }
+    },
+    "affine": {
+      "bound_violations": 288,
+      "mae": 2.3110425240054875,
+      "n": 324,
+      "parameters": [
+        0.37037037037037096,
+        0.11111111111111108,
+        0.11111111111111108,
+        0.11111111111111109,
+        0.11111111111111115
+      ],
+      "rmse": 2.6499605297679145
+    },
+    "cobb_douglas": {
+      "bound_violations": 194,
+      "mae": 0.9981873274788446,
+      "n": 324,
+      "parameters": [
+        -0.6894805647437323,
+        0.2750772552897908,
+        0.27507725595364824,
+        0.2750772565221054,
+        0.27507725710548686
+      ],
+      "rmse": 1.4707150641902864
+    },
+    "min": {
+      "bound_violations": 0,
+      "gain": 1.0,
+      "mae": 0.0,
+      "n": 324,
+      "rmse": 0.0
+    },
+    "qualification": "synthetic only",
+    "test_n": 324,
+    "train_n": 81
+  },
+  "worldfit_holdout": {
+    "bound_violations": 288,
+    "mae": 2.311042534869343,
+    "n": 324,
+    "rmse": 2.649960550082502
+  },
+  "worldfit_raw": {
+    "candidate_coefficients": [
+      0.37037030589850195,
+      0.11111111432000731,
+      0.11111111432000734,
+      0.11111111432000721,
+      0.11111111432000723
+    ],
+    "certificate": {
+      "active_inequality_count": 0,
+      "complementarity_inf_norm": 0.0,
+      "complementarity_tolerance": 5.6111111297668015e-06,
+      "dual_feasible": true,
+      "dual_solver": {
+        "message": "no active constraints",
+        "name": "none",
+        "success": true
+      },
+      "equality_count": 0,
+      "gradient_scale": 1.0,
+      "interpretation": "Numerical first-order optimality check for this convex problem; not empirical, causal, or statistical validation.",
+      "is_exact_proof": false,
+      "kind": "numerical_KKT",
+      "multipliers": [],
+      "objective_data_fit": 55.111111111111136,
+      "objective_regularization": 1.8655688239308482e-07,
+      "passed": true,
+      "primal_feasible": true,
+      "stationarity_inf_norm": 5.235597266685599e-13,
+      "stationarity_tolerance": 2e-07,
+      "strict_convexity_parameter": 2e-06
+    },
+    "coefficients": [
+      0.37037030589850195,
+      0.11111111432000731,
+      0.11111111432000734,
+      0.11111111432000721,
+      0.11111111432000723
+    ],
+    "diagnostics": {
+      "causal_identification_performed": false,
+      "empirical_validation_performed": false,
+      "parameters": 5,
+      "positive_weight_rows": 81,
+      "regularization": 1e-06,
+      "rows": 81,
+      "weighted_design_rank": 5
+    },
+    "feasibility": {
+      "absolute_tolerance": 1e-08,
+      "constraints": [
+        {
+          "bound": "lower",
+          "input_index": 0,
+          "label": "nonnegative_0",
+          "normalization_scale": 1.0,
+          "normalized_activity": -0.37037030589850195,
+          "normalized_bound": -0.0,
+          "tolerance": 1.0370370305898503e-08,
+          "violation": 0.0,
+          "violation_to_tolerance": 0.0
+        },
+        {
+          "bound": "lower",
+          "input_index": 1,
+          "label": "nonnegative_1",
+          "normalization_scale": 1.0,
+          "normalized_activity": -0.11111111432000731,
+          "normalized_bound": -0.0,
+          "tolerance": 1.0111111114320008e-08,
+          "violation": 0.0,
+          "violation_to_tolerance": 0.0
+        },
+        {
+          "bound": "lower",
+          "input_index": 2,
+          "label": "nonnegative_2",
+          "normalization_scale": 1.0,
+          "normalized_activity": -0.11111111432000734,
+          "normalized_bound": -0.0,
+          "tolerance": 1.0111111114320008e-08,
+          "violation": 0.0,
+          "violation_to_tolerance": 0.0
+        },
+        {
+          "bound": "lower",
+          "input_index": 3,
+          "label": "nonnegative_3",
+          "normalization_scale": 1.0,
+          "normalized_activity": -0.11111111432000721,
+          "normalized_bound": -0.0,
+          "tolerance": 1.0111111114320008e-08,
+          "violation": 0.0,
+          "violation_to_tolerance": 0.0
+        },
+        {
+          "bound": "lower",
+          "input_index": 4,
+          "label": "nonnegative_4",
+          "normalization_scale": 1.0,
+          "normalized_activity": -0.11111111432000723,
+          "normalized_bound": -0.0,
+          "tolerance": 1.0111111114320008e-08,
+          "violation": 0.0,
+          "violation_to_tolerance": 0.0
+        }
+      ],
+      "max_violation": 0.0,
+      "max_violation_to_tolerance": 0.0,
+      "normalization": "each nonzero constraint row divided by its maximum absolute coefficient",
+      "passed": true,
+      "relative_tolerance": 1e-09
+    },
+    "message": "Accepted by independent numerical KKT checks",
+    "objective": 55.11111129766802,
+    "solver": {
+      "augmented_rank": 5,
+      "feasibility_solver": {
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "name": "scipy.optimize.linprog/highs",
+        "status": 0,
+        "success": true
+      },
+      "iterations": 0,
+      "name": "numpy.linalg.lstsq/augmented_ridge",
+      "success": true,
+      "versions": {
+        "numpy": "2.3.5",
+        "scipy": "1.17.0"
+      }
+    },
+    "status": "optimal_within_tolerance",
+    "success": true
+  },
+  "worldfit_signature": "(design, targets, weights=None, *, regularization: 'float', reference=None, constraints=None) -> 'dict'"
+}

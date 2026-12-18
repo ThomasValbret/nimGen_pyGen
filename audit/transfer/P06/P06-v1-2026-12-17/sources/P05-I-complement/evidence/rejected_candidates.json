@@ -1,0 +1,95 @@
+{
+  "count": 2,
+  "candidates": [
+    {
+      "output": "team_development",
+      "form": "affine",
+      "reason": "numerical KKT certificate not passed",
+      "certificate": {
+        "active_inequality_count": 1,
+        "complementarity_inf_norm": 5.435321542000104e-16,
+        "complementarity_tolerance": 2e-07,
+        "dual_feasible": true,
+        "dual_solver": {
+          "message": "The unconstrained solution is optimal.",
+          "name": "scipy.optimize.lsq_linear/bvls",
+          "status": 3,
+          "success": true
+        },
+        "equality_count": 0,
+        "gradient_scale": 2.5975005176945394,
+        "interpretation": "Numerical first-order optimality check for this convex problem; not empirical, causal, or statistical validation.",
+        "is_exact_proof": false,
+        "kind": "numerical_KKT",
+        "multipliers": [
+          {
+            "bound": "lower",
+            "input_index": 0,
+            "label": "bounded_fixture_observable",
+            "normalization_scale": 1.0,
+            "original_multiplier_ratio": {
+              "denominator": 1.0,
+              "numerator": 2.5975005176945394
+            },
+            "original_multiplier_representable_in_float64": true,
+            "value_for_normalized_constraint": 2.5975005176945394,
+            "value_for_original_constraint": 2.5975005176945394
+          }
+        ],
+        "objective_data_fit": 0.5089906250000029,
+        "objective_regularization": 1.1811367830745876e-11,
+        "passed": false,
+        "primal_feasible": true,
+        "stationarity_inf_norm": 4.0247700222303724e-07,
+        "stationarity_tolerance": 3.5975005176945394e-07,
+        "strict_convexity_parameter": 2e-10
+      }
+    },
+    {
+      "output": "discovery_rate",
+      "form": "affine",
+      "reason": "numerical KKT certificate not passed",
+      "certificate": {
+        "active_inequality_count": 1,
+        "complementarity_inf_norm": 0.0,
+        "complementarity_tolerance": 2e-07,
+        "dual_feasible": true,
+        "dual_solver": {
+          "message": "The unconstrained solution is optimal.",
+          "name": "scipy.optimize.lsq_linear/bvls",
+          "status": 3,
+          "success": true
+        },
+        "equality_count": 0,
+        "gradient_scale": 1.0,
+        "interpretation": "Numerical first-order optimality check for this convex problem; not empirical, causal, or statistical validation.",
+        "is_exact_proof": false,
+        "kind": "numerical_KKT",
+        "multipliers": [
+          {
+            "bound": "lower",
+            "input_index": 41,
+            "label": "bounded_fixture_observable",
+            "normalization_scale": 1.0,
+            "original_multiplier_ratio": {
+              "denominator": 1.0,
+              "numerator": 0.15198337982736493
+            },
+            "original_multiplier_representable_in_float64": true,
+            "value_for_normalized_constraint": 0.15198337982736493,
+            "value_for_original_constraint": 0.15198337982736493
+          }
+        ],
+        "objective_data_fit": 0.047321654523726234,
+        "objective_regularization": 8.606968330916121e-13,
+        "passed": false,
+        "primal_feasible": true,
+        "stationarity_inf_norm": 2.254191714817777e-06,
+        "stationarity_tolerance": 2e-07,
+        "strict_convexity_parameter": 2e-10
+      }
+    }
+  ],
+  "interpretation": "numerical certificate failure, not scientific falsification; coefficients null and not exported",
+  "tolerances_not_relaxed": true
+}

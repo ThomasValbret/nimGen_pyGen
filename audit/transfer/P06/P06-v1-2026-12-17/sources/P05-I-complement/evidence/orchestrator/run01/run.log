@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/workspace/work/p05i/p3/run01/work/./campaign.py", line 242, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/workspace/work/p05i/p3/run01/work/./campaign.py", line 190, in main
+    models,receipts=fit_complement(root,fit_constrained)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/p05i/p3/run01/work/scripts/calibrate_complement.py", line 43, in run
+    fit=fit_constrained(A,y,regularization=0.,constraints=constraints)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/p05i/p3/run01/inputs/BASE/worldfit/fitter.py", line 267, in fit_constrained
+    raise ValueError("regularization must be a finite strictly positive number")
+ValueError: regularization must be a finite strictly positive number

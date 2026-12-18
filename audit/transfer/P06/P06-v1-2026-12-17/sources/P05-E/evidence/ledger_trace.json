@@ -1,0 +1,331 @@
+[
+  {
+    "event": {
+      "id": "e1",
+      "kind": "entry",
+      "uid": "a",
+      "tick": 0,
+      "residence": "A"
+    },
+    "world": 1,
+    "A": {
+      "births": 0,
+      "deaths": 0,
+      "entries": 1,
+      "exits": 0,
+      "residents": 1,
+      "residual": 0
+    },
+    "B": {
+      "births": 0,
+      "deaths": 0,
+      "entries": 0,
+      "exits": 0,
+      "residents": 0,
+      "residual": 0
+    },
+    "physical": {
+      "A": 1,
+      "B": 0,
+      "TRANSIT:e5": 0,
+      "TRANSIT:e6": 0
+    }
+  },
+  {
+    "event": {
+      "id": "e2",
+      "kind": "entry",
+      "uid": "b",
+      "tick": 0,
+      "residence": "A"
+    },
+    "world": 2,
+    "A": {
+      "births": 0,
+      "deaths": 0,
+      "entries": 2,
+      "exits": 0,
+      "residents": 2,
+      "residual": 0
+    },
+    "B": {
+      "births": 0,
+      "deaths": 0,
+      "entries": 0,
+      "exits": 0,
+      "residents": 0,
+      "residual": 0
+    },
+    "physical": {
+      "A": 2,
+      "B": 0,
+      "TRANSIT:e5": 0,
+      "TRANSIT:e6": 0
+    }
+  },
+  {
+    "event": {
+      "id": "e3",
+      "kind": "entry",
+      "uid": "c",
+      "tick": 0,
+      "residence": "A"
+    },
+    "world": 3,
+    "A": {
+      "births": 0,
+      "deaths": 0,
+      "entries": 3,
+      "exits": 0,
+      "residents": 3,
+      "residual": 0
+    },
+    "B": {
+      "births": 0,
+      "deaths": 0,
+      "entries": 0,
+      "exits": 0,
+      "residents": 0,
+      "residual": 0
+    },
+    "physical": {
+      "A": 3,
+      "B": 0,
+      "TRANSIT:e5": 0,
+      "TRANSIT:e6": 0
+    }
+  },
+  {
+    "event": {
+      "id": "e4",
+      "kind": "conception",
+      "uid": "a",
+      "tick": 86400000000,
+      "other_parent": "b",
+      "due": 432000000000,
+      "consent": true,
+      "eligible": true
+    },
+    "world": 3,
+    "A": {
+      "births": 0,
+      "deaths": 0,
+      "entries": 3,
+      "exits": 0,
+      "residents": 3,
+      "residual": 0
+    },
+    "B": {
+      "births": 0,
+      "deaths": 0,
+      "entries": 0,
+      "exits": 0,
+      "residents": 0,
+      "residual": 0
+    },
+    "physical": {
+      "A": 3,
+      "B": 0,
+      "TRANSIT:e5": 0,
+      "TRANSIT:e6": 0
+    }
+  },
+  {
+    "event": {
+      "id": "e5",
+      "kind": "depart",
+      "uid": "a",
+      "tick": 172800000000,
+      "destination": "B",
+      "arrival": 518400000000,
+      "authorized": true
+    },
+    "world": 3,
+    "A": {
+      "births": 0,
+      "deaths": 0,
+      "entries": 3,
+      "exits": 0,
+      "residents": 3,
+      "residual": 0
+    },
+    "B": {
+      "births": 0,
+      "deaths": 0,
+      "entries": 0,
+      "exits": 0,
+      "residents": 0,
+      "residual": 0
+    },
+    "physical": {
+      "A": 2,
+      "B": 0,
+      "TRANSIT:e5": 1,
+      "TRANSIT:e6": 0
+    }
+  },
+  {
+    "event": {
+      "id": "e6",
+      "kind": "depart",
+      "uid": "c",
+      "tick": 172800000000,
+      "destination": "B",
+      "arrival": 518400000000,
+      "authorized": true
+    },
+    "world": 3,
+    "A": {
+      "births": 0,
+      "deaths": 0,
+      "entries": 3,
+      "exits": 0,
+      "residents": 3,
+      "residual": 0
+    },
+    "B": {
+      "births": 0,
+      "deaths": 0,
+      "entries": 0,
+      "exits": 0,
+      "residents": 0,
+      "residual": 0
+    },
+    "physical": {
+      "A": 1,
+      "B": 0,
+      "TRANSIT:e5": 1,
+      "TRANSIT:e6": 1
+    }
+  },
+  {
+    "event": {
+      "id": "e7",
+      "kind": "birth",
+      "uid": "d",
+      "tick": 432000000000,
+      "parent": "a",
+      "other_parent": "b",
+      "gestation_id": "e4"
+    },
+    "world": 4,
+    "A": {
+      "births": 1,
+      "deaths": 0,
+      "entries": 3,
+      "exits": 0,
+      "residents": 4,
+      "residual": 0
+    },
+    "B": {
+      "births": 0,
+      "deaths": 0,
+      "entries": 0,
+      "exits": 0,
+      "residents": 0,
+      "residual": 0
+    },
+    "physical": {
+      "A": 1,
+      "B": 0,
+      "TRANSIT:e5": 2,
+      "TRANSIT:e6": 1
+    }
+  },
+  {
+    "event": {
+      "id": "e8",
+      "kind": "death",
+      "uid": "c",
+      "tick": 432000000000
+    },
+    "world": 3,
+    "A": {
+      "births": 1,
+      "deaths": 1,
+      "entries": 3,
+      "exits": 0,
+      "residents": 3,
+      "residual": 0
+    },
+    "B": {
+      "births": 0,
+      "deaths": 0,
+      "entries": 0,
+      "exits": 0,
+      "residents": 0,
+      "residual": 0
+    },
+    "physical": {
+      "A": 1,
+      "B": 0,
+      "TRANSIT:e5": 2,
+      "TRANSIT:e6": 0
+    }
+  },
+  {
+    "event": {
+      "id": "e9",
+      "kind": "arrive",
+      "uid": "a",
+      "tick": 518400000000,
+      "journey_id": "e5"
+    },
+    "world": 3,
+    "A": {
+      "births": 1,
+      "deaths": 1,
+      "entries": 3,
+      "exits": 0,
+      "residents": 3,
+      "residual": 0
+    },
+    "B": {
+      "births": 0,
+      "deaths": 0,
+      "entries": 0,
+      "exits": 0,
+      "residents": 0,
+      "residual": 0
+    },
+    "physical": {
+      "A": 1,
+      "B": 1,
+      "TRANSIT:e5": 1,
+      "TRANSIT:e6": 0
+    }
+  },
+  {
+    "event": {
+      "id": "e10",
+      "kind": "settle",
+      "uid": "a",
+      "tick": 518400000000,
+      "destination": "B",
+      "authorized": true
+    },
+    "world": 3,
+    "A": {
+      "births": 1,
+      "deaths": 1,
+      "entries": 3,
+      "exits": 1,
+      "residents": 2,
+      "residual": 0
+    },
+    "B": {
+      "births": 0,
+      "deaths": 0,
+      "entries": 1,
+      "exits": 0,
+      "residents": 1,
+      "residual": 0
+    },
+    "physical": {
+      "A": 1,
+      "B": 1,
+      "TRANSIT:e5": 1,
+      "TRANSIT:e6": 0
+    }
+  }
+]

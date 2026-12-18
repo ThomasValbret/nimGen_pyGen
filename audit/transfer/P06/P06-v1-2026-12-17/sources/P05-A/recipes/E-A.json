@@ -1,0 +1,18 @@
+{
+  "empirical_next": "individual energy/composition/activity longitudinal data; FAO BMR keep",
+  "experiment": "E-A",
+  "fixed_params": "fixtures/parameters.json",
+  "generator": "src/campaign.py",
+  "models": [
+    "P05A.fixture.E-A.scalar",
+    "P05A.fixture.E-A.affine_plus_context",
+    "P05A.fixture.E-A.two_pools"
+  ],
+  "partition": "whole context groups, train 0..2 validation 3 test 4..5",
+  "protocol": "preregistration.json",
+  "raw": "results/raw_results.json",
+  "selection": "no production selection; compare within family only",
+  "status": "SYNTHETIC_ONLY",
+  "test": "results/checks.json",
+  "version": "v1"
+}

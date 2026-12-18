@@ -1,0 +1,113 @@
+{
+  "G2_delta": "empty",
+  "KEEP": "all prior files and decisions",
+  "OPEN": [
+    "21 specializations",
+    "instance authorities and typed ports",
+    "SCC",
+    "R2",
+    "D3",
+    "Nim",
+    "causal empirical calibration",
+    "human playability",
+    "full-world composition"
+  ],
+  "composition": {
+    "cases": 64,
+    "observations_neutral": 64,
+    "paired_interventions": [
+      {
+        "factor": "delay",
+        "high": 3,
+        "low": 1,
+        "max_delta": 0,
+        "min_delta": -2,
+        "pairs": 32,
+        "sold_decrease": 1,
+        "sold_increase": 0,
+        "unchanged": 31
+      },
+      {
+        "factor": "initial_cash",
+        "high": 12,
+        "low": 4,
+        "max_delta": 4,
+        "min_delta": 0,
+        "pairs": 32,
+        "sold_decrease": 0,
+        "sold_increase": 3,
+        "unchanged": 29
+      },
+      {
+        "factor": "bank_reserves",
+        "high": 16,
+        "low": 4,
+        "max_delta": 6,
+        "min_delta": 0,
+        "pairs": 32,
+        "sold_decrease": 0,
+        "sold_increase": 6,
+        "unchanged": 26
+      },
+      {
+        "factor": "loan",
+        "high": 8,
+        "low": 0,
+        "max_delta": 4,
+        "min_delta": 0,
+        "pairs": 32,
+        "sold_decrease": 0,
+        "sold_increase": 3,
+        "unchanged": 29
+      },
+      {
+        "factor": "transport_permission",
+        "high": true,
+        "low": false,
+        "max_delta": 8,
+        "min_delta": 0,
+        "pairs": 32,
+        "sold_decrease": 0,
+        "sold_increase": 16,
+        "unchanged": 16
+      },
+      {
+        "factor": "buyer_permission",
+        "high": true,
+        "low": false,
+        "max_delta": 8,
+        "min_delta": 0,
+        "pairs": 32,
+        "sold_decrease": 0,
+        "sold_increase": 16,
+        "unchanged": 16
+      }
+    ],
+    "qualification": "synthetic only; delayed material, bank payment single authority, consumption sink; not G1R binding; no legal or human validation",
+    "refused_full_offers": 99,
+    "ticks": 384
+  },
+  "empirical": {
+    "holdout_targets": 27,
+    "observations": 81,
+    "predictions": 135,
+    "qualification": "descriptive; not causal"
+  },
+  "flexible": {
+    "continuous_exceeds_feasible": 1644,
+    "exact_oracle_equivalence": 5670,
+    "grid": 5670,
+    "holdout": 5478,
+    "nnls_exceeds_feasible": {
+      "affine": 2869,
+      "hinges": 3088
+    },
+    "train": 192,
+    "worldfit_rejected": 2
+  },
+  "kind": "ADDITIVE_EXTENSION",
+  "lot": "P05-F",
+  "replay": "seven files identical, hashes run_receipt.json",
+  "status": "PARTIAL",
+  "version": "v1"
+}

@@ -1,0 +1,220 @@
+{
+  "accepted": 3,
+  "cached_flag_ablation": 9,
+  "non_regression": {
+    "errors": 0,
+    "failures": 0,
+    "parent_f_unittest": 20
+  },
+  "positive_trace": {
+    "delivery": {
+      "goods_total": {
+        "food": 1,
+        "tool": 1
+      },
+      "money": {
+        "b|X": 2,
+        "b|Y": 9,
+        "c|X": 4,
+        "s|X": 2
+      },
+      "money_total": {
+        "X": 8,
+        "Y": 9
+      },
+      "orders": {
+        "food-order": {
+          "buyer": "b",
+          "currency": "X",
+          "good": "food",
+          "id": "food-order",
+          "price": 2,
+          "qty": 1,
+          "seller": "s",
+          "state": "delivered"
+        }
+      },
+      "seen": [
+        "reserve",
+        "dispatch",
+        "deliver"
+      ],
+      "stock": {
+        "b|food": 1,
+        "c|food": 0,
+        "s|food": 0,
+        "s|tool": 1
+      },
+      "tick": 4,
+      "version": 3
+    },
+    "dispatch": {
+      "goods_total": {
+        "food": 1,
+        "tool": 1
+      },
+      "money": {
+        "b|X": 4,
+        "b|Y": 9,
+        "c|X": 4,
+        "s|X": 0
+      },
+      "money_total": {
+        "X": 8,
+        "Y": 9
+      },
+      "orders": {
+        "food-order": {
+          "buyer": "b",
+          "currency": "X",
+          "good": "food",
+          "id": "food-order",
+          "price": 2,
+          "qty": 1,
+          "seller": "s",
+          "state": "transit"
+        }
+      },
+      "seen": [
+        "reserve",
+        "dispatch"
+      ],
+      "stock": {
+        "b|food": 0,
+        "c|food": 0,
+        "s|food": 0,
+        "s|tool": 1
+      },
+      "tick": 3,
+      "version": 2
+    },
+    "reservation": {
+      "goods_total": {
+        "food": 1,
+        "tool": 1
+      },
+      "money": {
+        "b|X": 4,
+        "b|Y": 9,
+        "c|X": 4,
+        "s|X": 0
+      },
+      "money_total": {
+        "X": 8,
+        "Y": 9
+      },
+      "orders": {
+        "food-order": {
+          "buyer": "b",
+          "currency": "X",
+          "good": "food",
+          "id": "food-order",
+          "price": 2,
+          "qty": 1,
+          "seller": "s",
+          "state": "reserved"
+        }
+      },
+      "seen": [
+        "reserve"
+      ],
+      "stock": {
+        "b|food": 0,
+        "c|food": 0,
+        "s|food": 1,
+        "s|tool": 1
+      },
+      "tick": 2,
+      "version": 1
+    }
+  },
+  "profile": "one individually addressed lot and order; execution-time grant and mandate required",
+  "qualification": "SYNTHETIC_CONDITIONAL_ONLY",
+  "rejected": 9,
+  "scenarios": [
+    {
+      "case": "unchanged",
+      "expected": true,
+      "inputs_preserved": true,
+      "reservation_with_cached_flag": true,
+      "reserved": true
+    },
+    {
+      "case": "unrelated_right_added",
+      "expected": true,
+      "inputs_preserved": true,
+      "reservation_with_cached_flag": true,
+      "reserved": true
+    },
+    {
+      "case": "revocation_not_yet_effective",
+      "expected": true,
+      "inputs_preserved": true,
+      "reservation_with_cached_flag": true,
+      "reserved": true
+    },
+    {
+      "case": "claim_only",
+      "expected": false,
+      "inputs_preserved": true,
+      "reservation_with_cached_flag": true,
+      "reserved": false
+    },
+    {
+      "case": "use_only",
+      "expected": false,
+      "inputs_preserved": true,
+      "reservation_with_cached_flag": true,
+      "reserved": false
+    },
+    {
+      "case": "wrong_object_right",
+      "expected": false,
+      "inputs_preserved": true,
+      "reservation_with_cached_flag": true,
+      "reserved": false
+    },
+    {
+      "case": "wrong_subject_right",
+      "expected": false,
+      "inputs_preserved": true,
+      "reservation_with_cached_flag": true,
+      "reserved": false
+    },
+    {
+      "case": "wrong_jurisdiction_right",
+      "expected": false,
+      "inputs_preserved": true,
+      "reservation_with_cached_flag": true,
+      "reserved": false
+    },
+    {
+      "case": "transfer_expired",
+      "expected": false,
+      "inputs_preserved": true,
+      "reservation_with_cached_flag": true,
+      "reserved": false
+    },
+    {
+      "case": "mandate_revoked_at_commit",
+      "expected": false,
+      "inputs_preserved": true,
+      "reservation_with_cached_flag": true,
+      "reserved": false
+    },
+    {
+      "case": "mandate_expired",
+      "expected": false,
+      "inputs_preserved": true,
+      "reservation_with_cached_flag": true,
+      "reserved": false
+    },
+    {
+      "case": "wrong_mandate_target",
+      "expected": false,
+      "inputs_preserved": true,
+      "reservation_with_cached_flag": true,
+      "reserved": false
+    }
+  ]
+}

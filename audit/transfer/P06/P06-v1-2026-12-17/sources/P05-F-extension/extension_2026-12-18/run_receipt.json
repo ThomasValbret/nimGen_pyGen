@@ -1,0 +1,68 @@
+{
+  "authorization": "user explicit Prompt 3; local reviewed code and hashes; no separately signed approval token for lh.py",
+  "commands": [
+    "python -B run.py --parent /tmp/lh-p05f-recheck/completion_2026-12-18 --out evidence",
+    "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -B fit_flexible.py --base /tmp/lh-p05f-recheck/g2 --out evidence",
+    "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -B fit_diagnostics.py --base /tmp/lh-p05f-recheck/g2 --out evidence/fit_diagnostics.json",
+    "repeat with replay; diff -rq evidence replay"
+  ],
+  "exit_codes": "all listed commands exited 0; fitter result status uncertified preserved",
+  "nim": false,
+  "numpy": "2.3.5",
+  "orchestrator_cli": false,
+  "prior_base_nonregression": "135 tests/140 subtests from parent; no new run",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "replay": [
+    {
+      "bytes": 6478,
+      "identical": true,
+      "path": "evidence/composition_cases.csv",
+      "replay": "replay/composition_cases.csv",
+      "sha256": "51fadc4b755a78a52b56ddece01b7d71dbdaec61d15792b2ac2bc05e09445e6e"
+    },
+    {
+      "bytes": 15147,
+      "identical": true,
+      "path": "evidence/composition_ticks.csv",
+      "replay": "replay/composition_ticks.csv",
+      "sha256": "8253aed0c5e42fe3115e7a0c1c795c2ab0d54a51cb1f9b67e00c277d4cf11a1f"
+    },
+    {
+      "bytes": 7088,
+      "identical": true,
+      "path": "evidence/empirical_predictions.csv",
+      "replay": "replay/empirical_predictions.csv",
+      "sha256": "f7132fd81a8eff8900756769c6b4a5f861a18cf3c63fa53352042de7d7684763"
+    },
+    {
+      "bytes": 15950,
+      "identical": true,
+      "path": "evidence/fit_diagnostics.json",
+      "replay": "replay/fit_diagnostics.json",
+      "sha256": "900f997ee22cb6ea4ebd22053826b91b9c6d9c4de63215bcb57ebe6cca455bbd"
+    },
+    {
+      "bytes": 655751,
+      "identical": true,
+      "path": "evidence/flexible_predictions.csv",
+      "replay": "replay/flexible_predictions.csv",
+      "sha256": "438e582098df15ffb234a28aaf66a090c13f36c7f0025e88f04f3cf46dc26043"
+    },
+    {
+      "bytes": 1586,
+      "identical": true,
+      "path": "evidence/flexible_summary.json",
+      "replay": "replay/flexible_summary.json",
+      "sha256": "13bd1e3b0032be842c35f14ac13cd7be780ad9a7c567d6005a04d0e849ef1790"
+    },
+    {
+      "bytes": 5142,
+      "identical": true,
+      "path": "evidence/summary.json",
+      "replay": "replay/summary.json",
+      "sha256": "9551e7dda96c6574de6ca226b5f17d87fb1b8f70413d79b2773155a08b00555c"
+    }
+  ],
+  "scipy": "1.17.0",
+  "status": "EXECUTED_LOCAL_REPLAY_PASS"
+}

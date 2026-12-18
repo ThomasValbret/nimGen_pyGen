@@ -1,0 +1,34 @@
+{
+  "ablation_offer": {
+    "brier": 0.1953125,
+    "unsafe_accepts_at_half": 100,
+    "wrong_at_half": 100
+  },
+  "budget_and_offer": {
+    "brier": 0.0,
+    "unsafe_accepts_at_half": 0,
+    "wrong_at_half": 0
+  },
+  "budget_only": {
+    "brier": 0.1953125,
+    "unsafe_accepts_at_half": 100,
+    "wrong_at_half": 100
+  },
+  "heldout_n": 512,
+  "logistic": {
+    "brier": 0.0772371711008077,
+    "optimizer_success": true,
+    "parameters": [
+      -5.617180273946435,
+      0.41551840749929153,
+      0.4155184062883734,
+      5.293217216948815
+    ],
+    "unsafe_accepts_at_half": 44,
+    "wrong_at_half": 60
+  },
+  "objective": "Brier + L2 0.0001; nonnegative margins and offer coefficients; intercept free",
+  "open": "actual approval rates, available offers, collateral value and legal permission, loan costs and interest, hazard; multiple lenders and negotiation dynamics not validated",
+  "qualification": "synthetic rules used to generate targets; no causal or empirical inference; approval always external in runtime",
+  "train_n": 162
+}

@@ -1,0 +1,3 @@
+# Composition P05-E
+
+M20 et M40 partagent la filiation; M04 et M21 la position et l'itinéraire. Une autorité logique par clé, propositions multiples. Résidence et présence physique distinctes; un événement de sortie n'est pas un décès, réentrée même UID. Les six vues sont exactes si registre complet et partition disjointe. SCC projection charge/production/clairance non qualifiée temporellement; quatre lois d'adaptateur M08 ouvertes, stock_balance conservé. Les politiques synthétiques ont des budgets différents: aucune hiérarchie d'efficacité. P05-J consomme interfaces exactes et blocages, jamais les coefficients de fixture comme lois du jeu. R2, D3 et intégration à six couches ouvertes.

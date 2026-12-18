@@ -1,0 +1,52 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "/workspace/scratch/lh-runtime/python/bin/python",
+        "-B",
+        "tests/run_reference.py"
+      ],
+      "exit_code": 0,
+      "log": "previous_run_reference.log"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/lh-runtime/python/bin/python",
+        "-B",
+        "scripts/discriminate.py"
+      ],
+      "exit_code": 0,
+      "log": "previous_discriminate.log"
+    }
+  ],
+  "discrimination_checks": 21,
+  "files": [
+    {
+      "byte_identical": true,
+      "path": "evidence/reference_raw.json",
+      "sha256_expected": "bfb3b9ff10953e0539d8a5c336be581fccdb5b4eae70915536bc7228e5369da3",
+      "sha256_replayed": "bfb3b9ff10953e0539d8a5c336be581fccdb5b4eae70915536bc7228e5369da3"
+    },
+    {
+      "byte_identical": true,
+      "path": "evidence/reference_receipt.json",
+      "sha256_expected": "91a7e552eaab28e59fdfcc81a2fb8e97e0a31fbe43fd324a3762ddcc9e13d066",
+      "sha256_replayed": "91a7e552eaab28e59fdfcc81a2fb8e97e0a31fbe43fd324a3762ddcc9e13d066"
+    },
+    {
+      "byte_identical": true,
+      "path": "evidence/discrimination_raw.json",
+      "sha256_expected": "bfde84a6f2e9158780010c2161dc002b4a76805fff7192523dbaf8e357d7fdef",
+      "sha256_replayed": "bfde84a6f2e9158780010c2161dc002b4a76805fff7192523dbaf8e357d7fdef"
+    }
+  ],
+  "models_unchanged": {
+    "active_discovery_rate.json": "fbcf8dfa6b93e70d1ba665ed40e4c25e3208c0633b36ac01a4f87b654816b23e",
+    "execution_fidelity.json": "22778bc6a80dfb207763c5965b5a8c81bf5d9348ea75277a8bc3aee14d2a9746",
+    "local_access.json": "2351359b24f7c4dbc8c4a2ba87341ee3fe615de69d1f85090b6695217515d175",
+    "team_quality.json": "6f7369b8bac588f4e55e51e1d69d6958b6b1f0c1f0a3c576edb9d399c486ee95"
+  },
+  "previous_fits": "KEEP, not rerun or replaced",
+  "reference_checks": 484,
+  "status": "PASS_BYTEWISE_SCOPED_REFERENCE"
+}

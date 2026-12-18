@@ -1,0 +1,123 @@
+{
+  "counts": {
+    "duplicate_refused": 1,
+    "early_default_rejected": 1,
+    "implicit_fx_refused": 1,
+    "mixed_strictly_better": 36,
+    "multiple_maximizers_no_implicit_tie_break": 116,
+    "overflow_refused": 1,
+    "recipe_profiles": 980,
+    "settlement_accepted": 14,
+    "settlement_refused": 50,
+    "stale_refused": 1,
+    "truthy_authorization_refused": 1,
+    "two_instrument_lifecycle": 1
+  },
+  "limitations": [
+    "no real economic coefficients",
+    "one bullet maturity; no civil calendar or interest law",
+    "closed reserves per currency; no central bank operations, FX, reserve requirements, fees or clearing policy",
+    "assignment at nominal carrying amount and explicit price, no valuation law",
+    "whole-book version witness, not G1R scheduler or instance authority",
+    "two recipes in a bounded integer fixture; no real material/energy coefficients or capacity calibration"
+  ],
+  "qualification": "SYNTHETIC_CONDITIONAL_ONLY",
+  "witnesses": {
+    "after_assignment": {
+      "equity": {
+        "A|X": 9,
+        "A|Y": 21,
+        "B|X": 24
+      },
+      "loans": {
+        "loan1": {
+          "arrears": 15,
+          "creditor": "B|X",
+          "debtor": "buyer",
+          "defaulted": false,
+          "nominal": 15
+        },
+        "loan2": {
+          "arrears": 0,
+          "creditor": "B|X",
+          "debtor": "seller",
+          "defaulted": false,
+          "nominal": 7
+        }
+      },
+      "reserves": {
+        "A|X": 31,
+        "A|Y": 30,
+        "B|X": 9
+      }
+    },
+    "after_remission": {
+      "deposits": {
+        "buyer|A|X": 15,
+        "buyer|A|Y": 9,
+        "seller|B|X": 7
+      },
+      "equity": {
+        "A|X": 9,
+        "A|Y": 21,
+        "B|X": 16
+      },
+      "loans": {
+        "loan1": {
+          "arrears": 0,
+          "creditor": "B|X",
+          "debtor": "buyer",
+          "defaulted": true,
+          "nominal": 0
+        },
+        "loan2": {
+          "arrears": 0,
+          "creditor": "B|X",
+          "debtor": "seller",
+          "defaulted": false,
+          "nominal": 7
+        }
+      },
+      "reserves": {
+        "A|X": 24,
+        "A|Y": 30,
+        "B|X": 16
+      }
+    },
+    "before_assignment": {
+      "loan1": {
+        "arrears": 15,
+        "creditor": "A|X",
+        "debtor": "buyer",
+        "defaulted": false,
+        "nominal": 15
+      },
+      "loan2": {
+        "arrears": 0,
+        "creditor": "B|X",
+        "debtor": "seller",
+        "defaulted": false,
+        "nominal": 7
+      }
+    },
+    "mixed_recipe": {
+      "budgets": [
+        2,
+        3,
+        3,
+        2
+      ],
+      "fixed": [
+        2,
+        2
+      ],
+      "max_output": 4,
+      "winners": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  }
+}

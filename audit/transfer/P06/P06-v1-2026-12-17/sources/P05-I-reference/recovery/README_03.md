@@ -1,0 +1,3 @@
+# Récupération documentaire P05-I — complément n°3 — 18 décembre 2026
+
+76/80 fichiers originaux de la campagne indépendante sont présents à l'identique (+17 depuis le commit parent). Les quatre fichiers restants et leurs empreintes sont listés dans `receipt_2026-12-18_03.json`. Les traces brutes de référence, de discrimination et leurs preuves pilotes, les 125 fonctions candidates, les contrats et leurs représentations, les 158 fiches protégées, les reçus de calibration et les trois archives d'entrée sont désormais disponibles. Les traces brutes de la grille de calibration, le CSV intégral de périmètre et le script build_scope restent à transférer. Le shell Git demeure bloqué par DNS. Porte scientifique PARTIAL inchangée, pas de rejeu ni fusion.

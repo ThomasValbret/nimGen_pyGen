@@ -1,0 +1,50 @@
+{
+  "existing_rows_only": [
+    {
+      "P04x_status": "OPEN_INSTANCE_BINDING",
+      "authority_candidate": "canonique",
+      "dimension_candidate": "typed_non_scalar",
+      "domain": "Ensemble de contrats",
+      "mechanism_id": "M16",
+      "mechanism_uid": "p02:d4359d7a55df0c1d",
+      "read_versions": "OPEN",
+      "role": "writes",
+      "selection_final": false,
+      "source_id": "35a:variables:commun.engagements",
+      "status": "OPEN_INSTANCE_BINDING",
+      "temporal_binding": "OPEN",
+      "uid": "p02:0e51afcfd1890036"
+    },
+    {
+      "P04x_status": "OPEN_INSTANCE_BINDING",
+      "authority_candidate": "vue",
+      "dimension_candidate": "currency",
+      "domain": "Quantite signee de devise; derive des ecritures comptables",
+      "mechanism_id": "M16",
+      "mechanism_uid": "p02:d4359d7a55df0c1d",
+      "read_versions": "OPEN",
+      "role": "reads",
+      "selection_final": false,
+      "source_id": "35a:variables:commun.budget_liquide[compte,devise]",
+      "status": "OPEN_INSTANCE_BINDING",
+      "temporal_binding": "OPEN",
+      "uid": "p02:9ae39f1d252496e9"
+    },
+    {
+      "P04x_status": "OPEN_INSTANCE_BINDING",
+      "authority_candidate": "vue",
+      "dimension_candidate": "unit_unbound",
+      "domain": "Quantite non negative dans l'unite du bien",
+      "mechanism_id": "M16",
+      "mechanism_uid": "p02:d4359d7a55df0c1d",
+      "read_versions": "OPEN",
+      "role": "reads",
+      "selection_final": false,
+      "source_id": "35a:variables:commun.inventaire_physique[bien,lieu]",
+      "status": "OPEN_INSTANCE_BINDING",
+      "temporal_binding": "OPEN",
+      "uid": "p02:e93b5540afe68eb5"
+    }
+  ],
+  "qualification": "Structural reference only, no instance authority, G→F contract remains OPEN."
+}

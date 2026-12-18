@@ -1,0 +1,4520 @@
+[
+  {
+    "coefficient_max_delta": 2.7705393534915856e-11,
+    "fit": {
+      "candidate_coefficients": [
+        0.9999999999999998
+      ],
+      "certificate": {
+        "active_inequality_count": 1,
+        "complementarity_inf_norm": 1.6295391596581638e-18,
+        "complementarity_tolerance": 2e-07,
+        "dual_feasible": true,
+        "dual_solver": {
+          "message": "The unconstrained solution is optimal.",
+          "name": "scipy.optimize.lsq_linear/bvls",
+          "status": 3,
+          "success": true
+        },
+        "equality_count": 0,
+        "gradient_scale": 1.0,
+        "interpretation": "Numerical first-order optimality check for this convex problem; not empirical, causal, or statistical validation.",
+        "is_exact_proof": false,
+        "kind": "numerical_KKT",
+        "multipliers": [
+          {
+            "bound": "upper",
+            "input_index": 26,
+            "label": "constraint_26",
+            "normalization_scale": 1.0,
+            "original_multiplier_ratio": {
+              "denominator": 1.0,
+              "numerator": 0.007338791952222138
+            },
+            "original_multiplier_representable_in_float64": true,
+            "value_for_normalized_constraint": 0.007338791952222138,
+            "value_for_original_constraint": 0.007338791952222138
+          }
+        ],
+        "objective_data_fit": 0.0003885566770538642,
+        "objective_regularization": 9.999999999999996e-11,
+        "passed": true,
+        "primal_feasible": true,
+        "stationarity_inf_norm": 0.0,
+        "stationarity_tolerance": 2e-07,
+        "strict_convexity_parameter": 2e-10
+      },
+      "coefficients": [
+        0.9999999999999998
+      ],
+      "diagnostics": {
+        "causal_identification_performed": false,
+        "empirical_validation_performed": false,
+        "parameters": 1,
+        "positive_weight_rows": 44,
+        "regularization": 1e-10,
+        "rows": 44,
+        "weighted_design_rank": 1
+      },
+      "feasibility": {
+        "absolute_tolerance": 1e-08,
+        "constraints": [
+          {
+            "bound": "lower",
+            "input_index": 13,
+            "label": "constraint_13",
+            "normalization_scale": 0.25,
+            "normalized_activity": -0.9999999999999998,
+            "normalized_bound": -0.0,
+            "tolerance": 1.1e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 13,
+            "label": "constraint_13",
+            "normalization_scale": 0.25,
+            "normalized_activity": 0.9999999999999998,
+            "normalized_bound": 4.0,
+            "tolerance": 1.4e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 14,
+            "label": "constraint_14",
+            "normalization_scale": 0.5,
+            "normalized_activity": -0.9999999999999998,
+            "normalized_bound": -0.0,
+            "tolerance": 1.1e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 14,
+            "label": "constraint_14",
+            "normalization_scale": 0.5,
+            "normalized_activity": 0.9999999999999998,
+            "normalized_bound": 2.0,
+            "tolerance": 1.2e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 16,
+            "label": "constraint_16",
+            "normalization_scale": 0.25,
+            "normalized_activity": -0.9999999999999998,
+            "normalized_bound": -0.0,
+            "tolerance": 1.1e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 16,
+            "label": "constraint_16",
+            "normalization_scale": 0.25,
+            "normalized_activity": 0.9999999999999998,
+            "normalized_bound": 4.0,
+            "tolerance": 1.4e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 17,
+            "label": "constraint_17",
+            "normalization_scale": 0.5,
+            "normalized_activity": -0.9999999999999998,
+            "normalized_bound": -0.0,
+            "tolerance": 1.1e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 17,
+            "label": "constraint_17",
+            "normalization_scale": 0.5,
+            "normalized_activity": 0.9999999999999998,
+            "normalized_bound": 2.0,
+            "tolerance": 1.2e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 22,
+            "label": "constraint_22",
+            "normalization_scale": 0.25,
+            "normalized_activity": -0.9999999999999998,
+            "normalized_bound": -0.0,
+            "tolerance": 1.1e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 22,
+            "label": "constraint_22",
+            "normalization_scale": 0.25,
+            "normalized_activity": 0.9999999999999998,
+            "normalized_bound": 4.0,
+            "tolerance": 1.4e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 23,
+            "label": "constraint_23",
+            "normalization_scale": 0.5,
+            "normalized_activity": -0.9999999999999998,
+            "normalized_bound": -0.0,
+            "tolerance": 1.1e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 23,
+            "label": "constraint_23",
+            "normalization_scale": 0.5,
+            "normalized_activity": 0.9999999999999998,
+            "normalized_bound": 2.0,
+            "tolerance": 1.2e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 25,
+            "label": "constraint_25",
+            "normalization_scale": 0.5,
+            "normalized_activity": -0.9999999999999998,
+            "normalized_bound": -0.0,
+            "tolerance": 1.1e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 25,
+            "label": "constraint_25",
+            "normalization_scale": 0.5,
+            "normalized_activity": 0.9999999999999998,
+            "normalized_bound": 2.0,
+            "tolerance": 1.2e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 26,
+            "label": "constraint_26",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.9999999999999998,
+            "normalized_bound": -0.0,
+            "tolerance": 1.1e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 26,
+            "label": "constraint_26",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.9999999999999998,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          }
+        ],
+        "max_violation": 0.0,
+        "max_violation_to_tolerance": 0.0,
+        "normalization": "each nonzero constraint row divided by its maximum absolute coefficient",
+        "passed": true,
+        "relative_tolerance": 1e-09
+      },
+      "message": "Accepted by independent numerical KKT checks",
+      "objective": 0.0003885567770538642,
+      "solver": {
+        "feasibility_solver": {
+          "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "name": "scipy.optimize.linprog/highs",
+          "status": 0,
+          "success": true
+        },
+        "iterations": 2,
+        "message": "Optimization terminated successfully",
+        "name": "scipy.optimize.minimize/SLSQP",
+        "objective_scale": 3.6171023488292744,
+        "status": 0,
+        "success": true,
+        "versions": {
+          "numpy": "2.3.5",
+          "scipy": "1.17.0"
+        }
+      },
+      "status": "optimal_within_tolerance",
+      "success": true
+    },
+    "interpretation": "synthetic perturbation sensitivity, not an empirical uncertainty interval",
+    "output": "access_ratio",
+    "target_perturbation": -0.005
+  },
+  {
+    "coefficient_max_delta": 0.0010166292158637624,
+    "fit": {
+      "candidate_coefficients": [
+        0.9989833707564306
+      ],
+      "certificate": {
+        "active_inequality_count": 0,
+        "complementarity_inf_norm": 0.0,
+        "complementarity_tolerance": 2e-07,
+        "dual_feasible": true,
+        "dual_solver": {
+          "message": "no active constraints",
+          "name": "none",
+          "success": true
+        },
+        "equality_count": 0,
+        "gradient_scale": 1.0,
+        "interpretation": "Numerical first-order optimality check for this convex problem; not empirical, causal, or statistical validation.",
+        "is_exact_proof": false,
+        "kind": "numerical_KKT",
+        "multipliers": [],
+        "objective_data_fit": 0.0003949613942772597,
+        "objective_regularization": 9.979677750478802e-11,
+        "passed": true,
+        "primal_feasible": true,
+        "stationarity_inf_norm": 1.3286068837949928e-16,
+        "stationarity_tolerance": 2e-07,
+        "strict_convexity_parameter": 2e-10
+      },
+      "coefficients": [
+        0.9989833707564306
+      ],
+      "diagnostics": {
+        "causal_identification_performed": false,
+        "empirical_validation_performed": false,
+        "parameters": 1,
+        "positive_weight_rows": 44,
+        "regularization": 1e-10,
+        "rows": 44,
+        "weighted_design_rank": 1
+      },
+      "feasibility": {
+        "absolute_tolerance": 1e-08,
+        "constraints": [
+          {
+            "bound": "lower",
+            "input_index": 13,
+            "label": "constraint_13",
+            "normalization_scale": 0.25,
+            "normalized_activity": -0.9989833707564306,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0998983370756432e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 13,
+            "label": "constraint_13",
+            "normalization_scale": 0.25,
+            "normalized_activity": 0.9989833707564306,
+            "normalized_bound": 4.0,
+            "tolerance": 1.4e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 14,
+            "label": "constraint_14",
+            "normalization_scale": 0.5,
+            "normalized_activity": -0.9989833707564306,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0998983370756432e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 14,
+            "label": "constraint_14",
+            "normalization_scale": 0.5,
+            "normalized_activity": 0.9989833707564306,
+            "normalized_bound": 2.0,
+            "tolerance": 1.2e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 16,
+            "label": "constraint_16",
+            "normalization_scale": 0.25,
+            "normalized_activity": -0.9989833707564306,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0998983370756432e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 16,
+            "label": "constraint_16",
+            "normalization_scale": 0.25,
+            "normalized_activity": 0.9989833707564306,
+            "normalized_bound": 4.0,
+            "tolerance": 1.4e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 17,
+            "label": "constraint_17",
+            "normalization_scale": 0.5,
+            "normalized_activity": -0.9989833707564306,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0998983370756432e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 17,
+            "label": "constraint_17",
+            "normalization_scale": 0.5,
+            "normalized_activity": 0.9989833707564306,
+            "normalized_bound": 2.0,
+            "tolerance": 1.2e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 22,
+            "label": "constraint_22",
+            "normalization_scale": 0.25,
+            "normalized_activity": -0.9989833707564306,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0998983370756432e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 22,
+            "label": "constraint_22",
+            "normalization_scale": 0.25,
+            "normalized_activity": 0.9989833707564306,
+            "normalized_bound": 4.0,
+            "tolerance": 1.4e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 23,
+            "label": "constraint_23",
+            "normalization_scale": 0.5,
+            "normalized_activity": -0.9989833707564306,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0998983370756432e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 23,
+            "label": "constraint_23",
+            "normalization_scale": 0.5,
+            "normalized_activity": 0.9989833707564306,
+            "normalized_bound": 2.0,
+            "tolerance": 1.2e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 25,
+            "label": "constraint_25",
+            "normalization_scale": 0.5,
+            "normalized_activity": -0.9989833707564306,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0998983370756432e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 25,
+            "label": "constraint_25",
+            "normalization_scale": 0.5,
+            "normalized_activity": 0.9989833707564306,
+            "normalized_bound": 2.0,
+            "tolerance": 1.2e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 26,
+            "label": "constraint_26",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.9989833707564306,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0998983370756432e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 26,
+            "label": "constraint_26",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.9989833707564306,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          }
+        ],
+        "max_violation": 0.0,
+        "max_violation_to_tolerance": 0.0,
+        "normalization": "each nonzero constraint row divided by its maximum absolute coefficient",
+        "passed": true,
+        "relative_tolerance": 1e-09
+      },
+      "message": "Accepted by independent numerical KKT checks",
+      "objective": 0.0003949614940740372,
+      "solver": {
+        "augmented_rank": 1,
+        "feasibility_solver": {
+          "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "name": "scipy.optimize.linprog/highs",
+          "status": 0,
+          "success": true
+        },
+        "iterations": 0,
+        "name": "numpy.linalg.lstsq/augmented_ridge",
+        "success": true,
+        "versions": {
+          "numpy": "2.3.5",
+          "scipy": "1.17.0"
+        }
+      },
+      "status": "optimal_within_tolerance",
+      "success": true
+    },
+    "interpretation": "synthetic perturbation sensitivity, not an empirical uncertainty interval",
+    "output": "access_ratio",
+    "target_perturbation": 0.005
+  },
+  {
+    "coefficient_max_delta": 0.0019467265285634417,
+    "fit": {
+      "candidate_coefficients": [
+        0.0008574826931807368,
+        0.0016613933122477977,
+        -0.0005721492059877646,
+        -0.0019467267994407698,
+        0.19810985451011023,
+        -0.13105100953192025,
+        0.6018343296739804,
+        -0.38829416187546806
+      ],
+      "certificate": {
+        "active_inequality_count": 1,
+        "complementarity_inf_norm": 0.0,
+        "complementarity_tolerance": 2e-07,
+        "dual_feasible": true,
+        "dual_solver": {
+          "message": "The unconstrained solution is optimal.",
+          "name": "scipy.optimize.lsq_linear/bvls",
+          "status": 3,
+          "success": true
+        },
+        "equality_count": 0,
+        "gradient_scale": 1.0,
+        "interpretation": "Numerical first-order optimality check for this convex problem; not empirical, causal, or statistical validation.",
+        "is_exact_proof": false,
+        "kind": "numerical_KKT",
+        "multipliers": [
+          {
+            "bound": "lower",
+            "input_index": 24,
+            "label": "constraint_24",
+            "normalization_scale": 1.0,
+            "original_multiplier_ratio": {
+              "denominator": 1.0,
+              "numerator": 0.0006366679778404021
+            },
+            "original_multiplier_representable_in_float64": true,
+            "value_for_normalized_constraint": 0.0006366679778404021,
+            "value_for_original_constraint": 0.0006366679778404021
+          }
+        ],
+        "objective_data_fit": 0.00045653522983741515,
+        "objective_regularization": 5.6940641067830666e-11,
+        "passed": true,
+        "primal_feasible": true,
+        "stationarity_inf_norm": 1.9961300157888583e-07,
+        "stationarity_tolerance": 2e-07,
+        "strict_convexity_parameter": 2e-10
+      },
+      "coefficients": [
+        0.0008574826931807368,
+        0.0016613933122477977,
+        -0.0005721492059877646,
+        -0.0019467267994407698,
+        0.19810985451011023,
+        -0.13105100953192025,
+        0.6018343296739804,
+        -0.38829416187546806
+      ],
+      "diagnostics": {
+        "causal_identification_performed": false,
+        "empirical_validation_performed": false,
+        "parameters": 8,
+        "positive_weight_rows": 44,
+        "regularization": 1e-10,
+        "rows": 44,
+        "weighted_design_rank": 8
+      },
+      "feasibility": {
+        "absolute_tolerance": 1e-08,
+        "constraints": [
+          {
+            "bound": "lower",
+            "input_index": 0,
+            "label": "constraint_0",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.0008574826931807368,
+            "normalized_bound": -0.0,
+            "tolerance": 1.000085748269318e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 0,
+            "label": "constraint_0",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.0008574826931807368,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 1,
+            "label": "constraint_1",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.09991240994823586,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0099912409948236e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 1,
+            "label": "constraint_1",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.09991240994823586,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 2,
+            "label": "constraint_2",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.19896733720329096,
+            "normalized_bound": -0.0,
+            "tolerance": 1.019896733720329e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 2,
+            "label": "constraint_2",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.19896733720329096,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 3,
+            "label": "constraint_3",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.0005714080901868545,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0000571408090187e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 3,
+            "label": "constraint_3",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.0005714080901868545,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 4,
+            "label": "constraint_4",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.2500849177637371,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0250084917763738e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 4,
+            "label": "constraint_4",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.2500849177637371,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 5,
+            "label": "constraint_5",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.4995984274372873,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0499598427437287e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 5,
+            "label": "constraint_5",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.4995984274372873,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 6,
+            "label": "constraint_6",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.0002853334871929722,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0000285333487193e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 6,
+            "label": "constraint_6",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.0002853334871929722,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 7,
+            "label": "constraint_7",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.4002574255792383,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0400257425579238e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 7,
+            "label": "constraint_7",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.4002574255792383,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 8,
+            "label": "constraint_8",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.8002295176712836,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0800229517671284e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 8,
+            "label": "constraint_8",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.8002295176712836,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 9,
+            "label": "constraint_9",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.0016881793493046357,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0001688179349304e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 9,
+            "label": "constraint_9",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.0016881793493046357,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 10,
+            "label": "constraint_10",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.06798035422137969,
+            "normalized_bound": -0.0,
+            "tolerance": 1.006798035422138e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 10,
+            "label": "constraint_10",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.06798035422137969,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 11,
+            "label": "constraint_11",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.13427252909345472,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0134272529093455e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 11,
+            "label": "constraint_11",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.13427252909345472,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 12,
+            "label": "constraint_12",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.0009154230464505609,
+            "normalized_bound": -0.0,
+            "tolerance": 1.000091542304645e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 12,
+            "label": "constraint_12",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.0009154230464505609,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 13,
+            "label": "constraint_13",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.16912941010258722,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0169129410102588e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 13,
+            "label": "constraint_13",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.16912941010258722,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 14,
+            "label": "constraint_14",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.33734339715872386,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0337343397158724e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 14,
+            "label": "constraint_14",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.33734339715872386,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 15,
+            "label": "constraint_15",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.0001426667435964861,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0000142666743597e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 15,
+            "label": "constraint_15",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.0001426667435964861,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 16,
+            "label": "constraint_16",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.2702784659837948,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0270278465983795e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 16,
+            "label": "constraint_16",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.2702784659837948,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 17,
+            "label": "constraint_17",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.5404142652239929,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0540414265223994e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 17,
+            "label": "constraint_17",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.5404142652239929,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 18,
+            "label": "constraint_18",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.0025188760054285345,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0002518876005428e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 18,
+            "label": "constraint_18",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.0025188760054285345,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 19,
+            "label": "constraint_19",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.036048298494523526,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0036048298494523e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 19,
+            "label": "constraint_19",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.036048298494523526,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 20,
+            "label": "constraint_20",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.0695777209836185,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0069577720983618e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 20,
+            "label": "constraint_20",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.0695777209836185,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 21,
+            "label": "constraint_21",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.0012594380027142673,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0001259438002715e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 21,
+            "label": "constraint_21",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.0012594380027142673,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 22,
+            "label": "constraint_22",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.08817390244143736,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0088173902441438e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 22,
+            "label": "constraint_22",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.08817390244143736,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 23,
+            "label": "constraint_23",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.17508836688016044,
+            "normalized_bound": -0.0,
+            "tolerance": 1.017508836688016e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 23,
+            "label": "constraint_23",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.17508836688016044,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 24,
+            "label": "constraint_24",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.0,
+            "normalized_bound": -0.0,
+            "tolerance": 1e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 24,
+            "label": "constraint_24",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.0,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 25,
+            "label": "constraint_25",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.1402995063883512,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0140299506388352e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 25,
+            "label": "constraint_25",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.1402995063883512,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 26,
+            "label": "constraint_26",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.2805990127767024,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0280599012776702e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 26,
+            "label": "constraint_26",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.2805990127767024,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          }
+        ],
+        "max_violation": 0.0,
+        "max_violation_to_tolerance": 0.0,
+        "normalization": "each nonzero constraint row divided by its maximum absolute coefficient",
+        "passed": true,
+        "relative_tolerance": 1e-09
+      },
+      "message": "Accepted by independent numerical KKT checks",
+      "objective": 0.0004565352867780562,
+      "solver": {
+        "feasibility_solver": {
+          "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "name": "scipy.optimize.linprog/highs",
+          "status": 0,
+          "success": true
+        },
+        "iterations": 18,
+        "message": "Optimization terminated successfully",
+        "name": "scipy.optimize.minimize/SLSQP",
+        "objective_scale": 2.6774549594616484,
+        "status": 0,
+        "success": true,
+        "versions": {
+          "numpy": "2.3.5",
+          "scipy": "1.17.0"
+        }
+      },
+      "status": "optimal_within_tolerance",
+      "success": true
+    },
+    "interpretation": "synthetic perturbation sensitivity, not an empirical uncertainty interval",
+    "output": "team_exploration",
+    "target_perturbation": -0.005
+  },
+  {
+    "coefficient_max_delta": null,
+    "fit": {
+      "candidate_coefficients": [
+        0.0010492009136742041,
+        -0.0010492009136742041,
+        0.0006603348890271306,
+        0.0008877782698058269,
+        0.19951881987123146,
+        -0.12982784954198492,
+        0.5979628912483825,
+        -0.39009996901197397
+      ],
+      "certificate": {
+        "active_inequality_count": 1,
+        "complementarity_inf_norm": 0.0,
+        "complementarity_tolerance": 2e-07,
+        "dual_feasible": true,
+        "dual_solver": {
+          "message": "The unconstrained solution is optimal.",
+          "name": "scipy.optimize.lsq_linear/bvls",
+          "status": 3,
+          "success": true
+        },
+        "equality_count": 0,
+        "gradient_scale": 1.0,
+        "interpretation": "Numerical first-order optimality check for this convex problem; not empirical, causal, or statistical validation.",
+        "is_exact_proof": false,
+        "kind": "numerical_KKT",
+        "multipliers": [
+          {
+            "bound": "lower",
+            "input_index": 18,
+            "label": "constraint_18",
+            "normalization_scale": 1.0,
+            "original_multiplier_ratio": {
+              "denominator": 1.0,
+              "numerator": 0.003970763440245688
+            },
+            "original_multiplier_representable_in_float64": true,
+            "value_for_normalized_constraint": 0.003970763440245688,
+            "value_for_original_constraint": 0.003970763440245688
+          }
+        ],
+        "objective_data_fit": 0.0004750593658142843,
+        "objective_regularization": 5.6640406097030974e-11,
+        "passed": false,
+        "primal_feasible": true,
+        "stationarity_inf_norm": 4.559162398683763e-07,
+        "stationarity_tolerance": 2e-07,
+        "strict_convexity_parameter": 2e-10
+      },
+      "coefficients": null,
+      "diagnostics": {
+        "causal_identification_performed": false,
+        "empirical_validation_performed": false,
+        "parameters": 8,
+        "positive_weight_rows": 44,
+        "regularization": 1e-10,
+        "rows": 44,
+        "weighted_design_rank": 8
+      },
+      "feasibility": {
+        "absolute_tolerance": 1e-08,
+        "constraints": [
+          {
+            "bound": "lower",
+            "input_index": 0,
+            "label": "constraint_0",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.0010492009136742041,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0001049200913674e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 0,
+            "label": "constraint_0",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.0010492009136742041,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 1,
+            "label": "constraint_1",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.10080861084928994,
+            "normalized_bound": -0.0,
+            "tolerance": 1.010080861084929e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 1,
+            "label": "constraint_1",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.10080861084928994,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 2,
+            "label": "constraint_2",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.20056802078490565,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0200568020784906e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 2,
+            "label": "constraint_2",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.20056802078490565,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 3,
+            "label": "constraint_3",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.0013793683581877695,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0001379368358187e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 3,
+            "label": "constraint_3",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.0013793683581877695,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 4,
+            "label": "constraint_4",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.2506295011058991,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0250629501105899e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 4,
+            "label": "constraint_4",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.2506295011058991,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 5,
+            "label": "constraint_5",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.4998796338536105,
+            "normalized_bound": -0.0,
+            "tolerance": 1.049987963385361e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 5,
+            "label": "constraint_5",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.4998796338536105,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 6,
+            "label": "constraint_6",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.0017095358027013347,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0001709535802702e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 6,
+            "label": "constraint_6",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.0017095358027013347,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 7,
+            "label": "constraint_7",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.4004503913625083,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0400450391362509e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 7,
+            "label": "constraint_7",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.4004503913625083,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 8,
+            "label": "constraint_8",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.7991912469223154,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0799191246922316e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 8,
+            "label": "constraint_8",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.7991912469223154,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 9,
+            "label": "constraint_9",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.0005246004568371021,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0000524600456837e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 9,
+            "label": "constraint_9",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.0005246004568371021,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 10,
+            "label": "constraint_10",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.0678270480069566,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0067827048006956e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 10,
+            "label": "constraint_10",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.0678270480069566,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 11,
+            "label": "constraint_11",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.1351294955570761,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0135129495557077e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 11,
+            "label": "constraint_11",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.1351294955570761,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 12,
+            "label": "constraint_12",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.0010767124688021241,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0001076712468802e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 12,
+            "label": "constraint_12",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.0010767124688021241,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 13,
+            "label": "constraint_13",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.16910738670452047,
+            "normalized_bound": -0.0,
+            "tolerance": 1.016910738670452e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 13,
+            "label": "constraint_13",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.16910738670452047,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 14,
+            "label": "constraint_14",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.3371380609402389,
+            "normalized_bound": -0.0,
+            "tolerance": 1.033713806094024e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 14,
+            "label": "constraint_14",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.3371380609402389,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 15,
+            "label": "constraint_15",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.0016288244807671462,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0001628824480768e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 15,
+            "label": "constraint_15",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.0016288244807671462,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 16,
+            "label": "constraint_16",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.2703877254020844,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0270387725402084e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 16,
+            "label": "constraint_16",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.2703877254020844,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 17,
+            "label": "constraint_17",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.5391466263234017,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0539146626323401e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 17,
+            "label": "constraint_17",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.5391466263234017,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 18,
+            "label": "constraint_18",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.0,
+            "normalized_bound": -0.0,
+            "tolerance": 1e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 18,
+            "label": "constraint_18",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.0,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 19,
+            "label": "constraint_19",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.03484548516462327,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0034845485164624e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 19,
+            "label": "constraint_19",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.03484548516462327,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 20,
+            "label": "constraint_20",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.06969097032924654,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0069690970329247e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 20,
+            "label": "constraint_20",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.06969097032924654,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 21,
+            "label": "constraint_21",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.0007740565794164788,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0000774056579417e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 21,
+            "label": "constraint_21",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.0007740565794164788,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 22,
+            "label": "constraint_22",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.08758527230314184,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0087585272303142e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 22,
+            "label": "constraint_22",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.08758527230314184,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 23,
+            "label": "constraint_23",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.1743964880268673,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0174396488026868e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 23,
+            "label": "constraint_23",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.1743964880268673,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 24,
+            "label": "constraint_24",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.0015481131588329575,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0001548113158833e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 24,
+            "label": "constraint_24",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.0015481131588329575,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 25,
+            "label": "constraint_25",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.14032505944166046,
+            "normalized_bound": -0.0,
+            "tolerance": 1.014032505944166e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 25,
+            "label": "constraint_25",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.14032505944166046,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 26,
+            "label": "constraint_26",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.27910200572448807,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0279102005724489e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 26,
+            "label": "constraint_26",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.27910200572448807,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          }
+        ],
+        "max_violation": 0.0,
+        "max_violation_to_tolerance": 0.0,
+        "normalization": "each nonzero constraint row divided by its maximum absolute coefficient",
+        "passed": true,
+        "relative_tolerance": 1e-09
+      },
+      "message": "Candidate rejected by independent primal/KKT checks",
+      "objective": 0.00047505942245469043,
+      "solver": {
+        "feasibility_solver": {
+          "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "name": "scipy.optimize.linprog/highs",
+          "status": 0,
+          "success": true
+        },
+        "iterations": 18,
+        "message": "Optimization terminated successfully",
+        "name": "scipy.optimize.minimize/SLSQP",
+        "objective_scale": 2.67413589377423,
+        "status": 0,
+        "success": true,
+        "versions": {
+          "numpy": "2.3.5",
+          "scipy": "1.17.0"
+        }
+      },
+      "status": "uncertified",
+      "success": false
+    },
+    "interpretation": "synthetic perturbation sensitivity, not an empirical uncertainty interval",
+    "output": "team_exploration",
+    "target_perturbation": 0.005
+  },
+  {
+    "coefficient_max_delta": null,
+    "fit": {
+      "candidate_coefficients": [
+        0.000857356715660979,
+        0.0016615109604594587,
+        -0.0005720316256708698,
+        -0.0019468360504495679,
+        0.11811004402456693,
+        0.35894883280093465,
+        0.08183420029436145,
+        0.24170598972325713
+      ],
+      "certificate": {
+        "active_inequality_count": 1,
+        "complementarity_inf_norm": 0.0,
+        "complementarity_tolerance": 2e-07,
+        "dual_feasible": true,
+        "dual_solver": {
+          "message": "The unconstrained solution is optimal.",
+          "name": "scipy.optimize.lsq_linear/bvls",
+          "status": 3,
+          "success": true
+        },
+        "equality_count": 0,
+        "gradient_scale": 1.0,
+        "interpretation": "Numerical first-order optimality check for this convex problem; not empirical, causal, or statistical validation.",
+        "is_exact_proof": false,
+        "kind": "numerical_KKT",
+        "multipliers": [
+          {
+            "bound": "lower",
+            "input_index": 24,
+            "label": "constraint_24",
+            "normalization_scale": 1.0,
+            "original_multiplier_ratio": {
+              "denominator": 1.0,
+              "numerator": 0.0006372525201946512
+            },
+            "original_multiplier_representable_in_float64": true,
+            "value_for_normalized_constraint": 0.0006372525201946512,
+            "value_for_original_constraint": 0.0006372525201946512
+          }
+        ],
+        "objective_data_fit": 0.00045653522990973875,
+        "objective_regularization": 2.0792048194455314e-11,
+        "passed": false,
+        "primal_feasible": true,
+        "stationarity_inf_norm": 1.2236759188883592e-06,
+        "stationarity_tolerance": 2e-07,
+        "strict_convexity_parameter": 2e-10
+      },
+      "coefficients": null,
+      "diagnostics": {
+        "causal_identification_performed": false,
+        "empirical_validation_performed": false,
+        "parameters": 8,
+        "positive_weight_rows": 44,
+        "regularization": 1e-10,
+        "rows": 44,
+        "weighted_design_rank": 8
+      },
+      "feasibility": {
+        "absolute_tolerance": 1e-08,
+        "constraints": [
+          {
+            "bound": "lower",
+            "input_index": 0,
+            "label": "constraint_0",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.000857356715660979,
+            "normalized_bound": -0.0,
+            "tolerance": 1.000085735671566e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 0,
+            "label": "constraint_0",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.000857356715660979,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 1,
+            "label": "constraint_1",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.05991237872794444,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0059912378727944e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 1,
+            "label": "constraint_1",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.05991237872794444,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 2,
+            "label": "constraint_2",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.11896740074022791,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0118967400740228e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 2,
+            "label": "constraint_2",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.11896740074022791,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 3,
+            "label": "constraint_3",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.0005713409028255442,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0000571340902826e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 3,
+            "label": "constraint_3",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.0005713409028255442,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 4,
+            "label": "constraint_4",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.08008491298869937,
+            "normalized_bound": -0.0,
+            "tolerance": 1.00800849129887e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 4,
+            "label": "constraint_4",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.08008491298869937,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 5,
+            "label": "constraint_5",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.1595984850745732,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0159598485074574e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 5,
+            "label": "constraint_5",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.1595984850745732,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 6,
+            "label": "constraint_6",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.00028532508999010923,
+            "normalized_bound": -0.0,
+            "tolerance": 1.000028532508999e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 6,
+            "label": "constraint_6",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.00028532508999010923,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 7,
+            "label": "constraint_7",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.10025744724945429,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0100257447249454e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 7,
+            "label": "constraint_7",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.10025744724945429,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 8,
+            "label": "constraint_8",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.2002295694089185,
+            "normalized_bound": -0.0,
+            "tolerance": 1.020022956940892e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 8,
+            "label": "constraint_8",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.2002295694089185,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 9,
+            "label": "constraint_9",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.0016881121958907085,
+            "normalized_bound": -0.0,
+            "tolerance": 1.000168811219589e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 9,
+            "label": "constraint_9",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.0016881121958907085,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 10,
+            "label": "constraint_10",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.15048034240840785,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0150480342408408e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 10,
+            "label": "constraint_10",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.15048034240840785,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 11,
+            "label": "constraint_11",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.299272572620925,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0299272572620925e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 11,
+            "label": "constraint_11",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.299272572620925,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 12,
+            "label": "constraint_12",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.0009153873704428816,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0000915387370443e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 12,
+            "label": "constraint_12",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.0009153873704428816,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 13,
+            "label": "constraint_13",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.2003794163719575,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0200379416371958e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 13,
+            "label": "constraint_13",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.2003794163719575,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 14,
+            "label": "constraint_14",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.39984344537347216,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0399843445373472e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 14,
+            "label": "constraint_14",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.39984344537347216,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 15,
+            "label": "constraint_15",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.00014266254499505462,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0000142662544995e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 15,
+            "label": "constraint_15",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.00014266254499505462,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 16,
+            "label": "constraint_16",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.2502784903355072,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0250278490335508e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 16,
+            "label": "constraint_16",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.2502784903355072,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 17,
+            "label": "constraint_17",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.5004143181260193,
+            "normalized_bound": -0.0,
+            "tolerance": 1.050041431812602e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 17,
+            "label": "constraint_17",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.5004143181260193,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 18,
+            "label": "constraint_18",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.0025188676761204376,
+            "normalized_bound": -0.0,
+            "tolerance": 1.000251886767612e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 18,
+            "label": "constraint_18",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.0025188676761204376,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 19,
+            "label": "constraint_19",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.24104830608887123,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0241048306088871e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 19,
+            "label": "constraint_19",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.24104830608887123,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 20,
+            "label": "constraint_20",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.47957774450162205,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0479577744501622e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 20,
+            "label": "constraint_20",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.47957774450162205,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 21,
+            "label": "constraint_21",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.0012594338380602188,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0001259433838061e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 21,
+            "label": "constraint_21",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.0012594338380602188,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 22,
+            "label": "constraint_22",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.32067391975521564,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0320673919755216e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 22,
+            "label": "constraint_22",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.32067391975521564,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 23,
+            "label": "constraint_23",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.640088405672371,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0640088405672371e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 23,
+            "label": "constraint_23",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.640088405672371,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 24,
+            "label": "constraint_24",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.0,
+            "normalized_bound": -0.0,
+            "tolerance": 1e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 24,
+            "label": "constraint_24",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.0,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 25,
+            "label": "constraint_25",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.4002995334215601,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0400299533421561e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 25,
+            "label": "constraint_25",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.4002995334215601,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 26,
+            "label": "constraint_26",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.8005990668431202,
+            "normalized_bound": -0.0,
+            "tolerance": 1.080059906684312e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 26,
+            "label": "constraint_26",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.8005990668431202,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          }
+        ],
+        "max_violation": 0.0,
+        "max_violation_to_tolerance": 0.0,
+        "normalization": "each nonzero constraint row divided by its maximum absolute coefficient",
+        "passed": true,
+        "relative_tolerance": 1e-09
+      },
+      "message": "Candidate rejected by independent primal/KKT checks",
+      "objective": 0.00045653525070178696,
+      "solver": {
+        "feasibility_solver": {
+          "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "name": "scipy.optimize.linprog/highs",
+          "status": 0,
+          "success": true
+        },
+        "iterations": 20,
+        "message": "Optimization terminated successfully",
+        "name": "scipy.optimize.minimize/SLSQP",
+        "objective_scale": 3.7167874473091054,
+        "status": 0,
+        "success": true,
+        "versions": {
+          "numpy": "2.3.5",
+          "scipy": "1.17.0"
+        }
+      },
+      "status": "uncertified",
+      "success": false
+    },
+    "interpretation": "synthetic perturbation sensitivity, not an empirical uncertainty interval",
+    "output": "team_development",
+    "target_perturbation": -0.005
+  },
+  {
+    "coefficient_max_delta": null,
+    "fit": {
+      "candidate_coefficients": [
+        0.0010492119140514012,
+        -0.0010492119140514012,
+        0.0006602974707376001,
+        0.0008877706224065827,
+        0.11951873289526865,
+        0.36017212486967537,
+        0.0779629437718582,
+        0.23990026787121763
+      ],
+      "certificate": {
+        "active_inequality_count": 1,
+        "complementarity_inf_norm": 0.0,
+        "complementarity_tolerance": 2e-07,
+        "dual_feasible": true,
+        "dual_solver": {
+          "message": "The unconstrained solution is optimal.",
+          "name": "scipy.optimize.lsq_linear/bvls",
+          "status": 3,
+          "success": true
+        },
+        "equality_count": 0,
+        "gradient_scale": 1.0,
+        "interpretation": "Numerical first-order optimality check for this convex problem; not empirical, causal, or statistical validation.",
+        "is_exact_proof": false,
+        "kind": "numerical_KKT",
+        "multipliers": [
+          {
+            "bound": "lower",
+            "input_index": 18,
+            "label": "constraint_18",
+            "normalization_scale": 1.0,
+            "original_multiplier_ratio": {
+              "denominator": 1.0,
+              "numerator": 0.003969662166068833
+            },
+            "original_multiplier_representable_in_float64": true,
+            "value_for_normalized_constraint": 0.003969662166068833,
+            "value_for_original_constraint": 0.003969662166068833
+          }
+        ],
+        "objective_data_fit": 0.00047505936583401375,
+        "objective_regularization": 2.0764247199299256e-11,
+        "passed": false,
+        "primal_feasible": true,
+        "stationarity_inf_norm": 1.0420376802132844e-06,
+        "stationarity_tolerance": 2e-07,
+        "strict_convexity_parameter": 2e-10
+      },
+      "coefficients": null,
+      "diagnostics": {
+        "causal_identification_performed": false,
+        "empirical_validation_performed": false,
+        "parameters": 8,
+        "positive_weight_rows": 44,
+        "regularization": 1e-10,
+        "rows": 44,
+        "weighted_design_rank": 8
+      },
+      "feasibility": {
+        "absolute_tolerance": 1e-08,
+        "constraints": [
+          {
+            "bound": "lower",
+            "input_index": 0,
+            "label": "constraint_0",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.0010492119140514012,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0001049211914052e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 0,
+            "label": "constraint_0",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.0010492119140514012,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 1,
+            "label": "constraint_1",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.060808578361685725,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0060808578361686e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 1,
+            "label": "constraint_1",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.060808578361685725,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 2,
+            "label": "constraint_2",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.12056794480932005,
+            "normalized_bound": -0.0,
+            "tolerance": 1.012056794480932e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 2,
+            "label": "constraint_2",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.12056794480932005,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 3,
+            "label": "constraint_3",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.0013793606494202013,
+            "normalized_bound": -0.0,
+            "tolerance": 1.000137936064942e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 3,
+            "label": "constraint_3",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.0013793606494202013,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 4,
+            "label": "constraint_4",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.08062946304001907,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0080629463040019e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 4,
+            "label": "constraint_4",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.08062946304001907,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 5,
+            "label": "constraint_5",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.15987956543061796,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0159879565430618e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 5,
+            "label": "constraint_5",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.15987956543061796,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 6,
+            "label": "constraint_6",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.0017095093847890011,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0001709509384788e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 6,
+            "label": "constraint_6",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.0017095093847890011,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 7,
+            "label": "constraint_7",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.10045034771835243,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0100450347718353e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 7,
+            "label": "constraint_7",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.10045034771835243,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 8,
+            "label": "constraint_8",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.19919118605191585,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0199191186051916e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 8,
+            "label": "constraint_8",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.19919118605191585,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 9,
+            "label": "constraint_9",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.0005246059570257006,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0000524605957026e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 9,
+            "label": "constraint_9",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.0005246059570257006,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 10,
+            "label": "constraint_10",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.15032700362207885,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0150327003622078e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 10,
+            "label": "constraint_10",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.15032700362207885,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 11,
+            "label": "constraint_11",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.30012940128713206,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0300129401287132e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 11,
+            "label": "constraint_11",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.30012940128713206,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 12,
+            "label": "constraint_12",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.0010766973479961464,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0001076697347997e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 12,
+            "label": "constraint_12",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.0010766973479961464,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 13,
+            "label": "constraint_13",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.20035736443991606,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0200357364439916e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 13,
+            "label": "constraint_13",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.20035736443991606,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 14,
+            "label": "constraint_14",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.39963803153183597,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0399638031531836e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 14,
+            "label": "constraint_14",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.39963803153183597,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 15,
+            "label": "constraint_15",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.0016287887389665918,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0001628788738967e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 15,
+            "label": "constraint_15",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.0016287887389665918,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 16,
+            "label": "constraint_16",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.25038772525775327,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0250387725257754e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 16,
+            "label": "constraint_16",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.25038772525775327,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 17,
+            "label": "constraint_17",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.49914666177654,
+            "normalized_bound": -0.0,
+            "tolerance": 1.049914666177654e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 17,
+            "label": "constraint_17",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.49914666177654,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 18,
+            "label": "constraint_18",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.0,
+            "normalized_bound": -0.0,
+            "tolerance": 1e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 18,
+            "label": "constraint_18",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.0,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 19,
+            "label": "constraint_19",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.239845428882472,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0239845428882472e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 19,
+            "label": "constraint_19",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.239845428882472,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 20,
+            "label": "constraint_20",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.479690857764944,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0479690857764945e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 20,
+            "label": "constraint_20",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.479690857764944,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 21,
+            "label": "constraint_21",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.0007740340465720915,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0000774034046572e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 21,
+            "label": "constraint_21",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.0007740340465720915,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 22,
+            "label": "constraint_22",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.32008526583981306,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0320085265839813e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 22,
+            "label": "constraint_22",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.32008526583981306,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 23,
+            "label": "constraint_23",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.6393964976330541,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0639396497633055e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 23,
+            "label": "constraint_23",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.6393964976330541,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 24,
+            "label": "constraint_24",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.0015480680931441826,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0001548068093145e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 24,
+            "label": "constraint_24",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.0015480680931441826,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 25,
+            "label": "constraint_25",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.4003251027971541,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0400325102797154e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 25,
+            "label": "constraint_25",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.4003251027971541,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 26,
+            "label": "constraint_26",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.7991021375011641,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0799102137501164e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 26,
+            "label": "constraint_26",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.7991021375011641,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          }
+        ],
+        "max_violation": 0.0,
+        "max_violation_to_tolerance": 0.0,
+        "normalization": "each nonzero constraint row divided by its maximum absolute coefficient",
+        "passed": true,
+        "relative_tolerance": 1e-09
+      },
+      "message": "Candidate rejected by independent primal/KKT checks",
+      "objective": 0.00047505938659826095,
+      "solver": {
+        "feasibility_solver": {
+          "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "name": "scipy.optimize.linprog/highs",
+          "status": 0,
+          "success": true
+        },
+        "iterations": 19,
+        "message": "Optimization terminated successfully",
+        "name": "scipy.optimize.minimize/SLSQP",
+        "objective_scale": 3.709268640301773,
+        "status": 0,
+        "success": true,
+        "versions": {
+          "numpy": "2.3.5",
+          "scipy": "1.17.0"
+        }
+      },
+      "status": "uncertified",
+      "success": false
+    },
+    "interpretation": "synthetic perturbation sensitivity, not an empirical uncertainty interval",
+    "output": "team_development",
+    "target_perturbation": 0.005
+  },
+  {
+    "coefficient_max_delta": 0.0008276426328669151,
+    "fit": {
+      "candidate_coefficients": [
+        0.20023249390930448,
+        -0.1608276426239866
+      ],
+      "certificate": {
+        "active_inequality_count": 0,
+        "complementarity_inf_norm": 0.0,
+        "complementarity_tolerance": 2e-07,
+        "dual_feasible": true,
+        "dual_solver": {
+          "message": "no active constraints",
+          "name": "none",
+          "success": true
+        },
+        "equality_count": 0,
+        "gradient_scale": 1.0,
+        "interpretation": "Numerical first-order optimality check for this convex problem; not empirical, causal, or statistical validation.",
+        "is_exact_proof": false,
+        "kind": "numerical_KKT",
+        "multipliers": [],
+        "objective_data_fit": 0.0016606252107799976,
+        "objective_regularization": 6.595858224912842e-12,
+        "passed": true,
+        "primal_feasible": true,
+        "stationarity_inf_norm": 1.2094233433085158e-15,
+        "stationarity_tolerance": 2e-07,
+        "strict_convexity_parameter": 2e-10
+      },
+      "coefficients": [
+        0.20023249390930448,
+        -0.1608276426239866
+      ],
+      "diagnostics": {
+        "causal_identification_performed": false,
+        "empirical_validation_performed": false,
+        "parameters": 2,
+        "positive_weight_rows": 184,
+        "regularization": 1e-10,
+        "rows": 184,
+        "weighted_design_rank": 2
+      },
+      "feasibility": {
+        "absolute_tolerance": 1e-08,
+        "constraints": [
+          {
+            "bound": "lower",
+            "input_index": 39,
+            "label": "constraint_39",
+            "normalization_scale": 0.5,
+            "normalized_activity": -0.20023249390930448,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0200232493909305e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 39,
+            "label": "constraint_39",
+            "normalization_scale": 0.5,
+            "normalized_activity": 0.20023249390930448,
+            "normalized_bound": 2.0,
+            "tolerance": 1.2e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 40,
+            "label": "constraint_40",
+            "normalization_scale": 0.5,
+            "normalized_activity": -0.11981867259731117,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0119818672597312e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 40,
+            "label": "constraint_40",
+            "normalization_scale": 0.5,
+            "normalized_activity": 0.11981867259731117,
+            "normalized_bound": 2.0,
+            "tolerance": 1.2e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 41,
+            "label": "constraint_41",
+            "normalization_scale": 0.5,
+            "normalized_activity": -0.03940485128531787,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0039404851285319e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 41,
+            "label": "constraint_41",
+            "normalization_scale": 0.5,
+            "normalized_activity": 0.03940485128531787,
+            "normalized_bound": 2.0,
+            "tolerance": 1.2e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 42,
+            "label": "constraint_42",
+            "normalization_scale": 0.5,
+            "normalized_activity": -0.20023249390930448,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0200232493909305e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 42,
+            "label": "constraint_42",
+            "normalization_scale": 0.5,
+            "normalized_activity": 0.20023249390930448,
+            "normalized_bound": 2.0,
+            "tolerance": 1.2e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 43,
+            "label": "constraint_43",
+            "normalization_scale": 0.5,
+            "normalized_activity": -0.11981867259731117,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0119818672597312e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 43,
+            "label": "constraint_43",
+            "normalization_scale": 0.5,
+            "normalized_activity": 0.11981867259731117,
+            "normalized_bound": 2.0,
+            "tolerance": 1.2e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 44,
+            "label": "constraint_44",
+            "normalization_scale": 0.5,
+            "normalized_activity": -0.03940485128531787,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0039404851285319e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 44,
+            "label": "constraint_44",
+            "normalization_scale": 0.5,
+            "normalized_activity": 0.03940485128531787,
+            "normalized_bound": 2.0,
+            "tolerance": 1.2e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 48,
+            "label": "constraint_48",
+            "normalization_scale": 0.5,
+            "normalized_activity": -0.20023249390930448,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0200232493909305e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 48,
+            "label": "constraint_48",
+            "normalization_scale": 0.5,
+            "normalized_activity": 0.20023249390930448,
+            "normalized_bound": 2.0,
+            "tolerance": 1.2e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 49,
+            "label": "constraint_49",
+            "normalization_scale": 0.5,
+            "normalized_activity": -0.11981867259731117,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0119818672597312e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 49,
+            "label": "constraint_49",
+            "normalization_scale": 0.5,
+            "normalized_activity": 0.11981867259731117,
+            "normalized_bound": 2.0,
+            "tolerance": 1.2e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 50,
+            "label": "constraint_50",
+            "normalization_scale": 0.5,
+            "normalized_activity": -0.03940485128531787,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0039404851285319e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 50,
+            "label": "constraint_50",
+            "normalization_scale": 0.5,
+            "normalized_activity": 0.03940485128531787,
+            "normalized_bound": 2.0,
+            "tolerance": 1.2e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 51,
+            "label": "constraint_51",
+            "normalization_scale": 0.5,
+            "normalized_activity": -0.20023249390930448,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0200232493909305e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 51,
+            "label": "constraint_51",
+            "normalization_scale": 0.5,
+            "normalized_activity": 0.20023249390930448,
+            "normalized_bound": 2.0,
+            "tolerance": 1.2e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 52,
+            "label": "constraint_52",
+            "normalization_scale": 0.5,
+            "normalized_activity": -0.11981867259731117,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0119818672597312e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 52,
+            "label": "constraint_52",
+            "normalization_scale": 0.5,
+            "normalized_activity": 0.11981867259731117,
+            "normalized_bound": 2.0,
+            "tolerance": 1.2e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 53,
+            "label": "constraint_53",
+            "normalization_scale": 0.5,
+            "normalized_activity": -0.03940485128531787,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0039404851285319e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 53,
+            "label": "constraint_53",
+            "normalization_scale": 0.5,
+            "normalized_activity": 0.03940485128531787,
+            "normalized_bound": 2.0,
+            "tolerance": 1.2e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 66,
+            "label": "constraint_66",
+            "normalization_scale": 0.5,
+            "normalized_activity": -0.20023249390930448,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0200232493909305e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 66,
+            "label": "constraint_66",
+            "normalization_scale": 0.5,
+            "normalized_activity": 0.20023249390930448,
+            "normalized_bound": 2.0,
+            "tolerance": 1.2e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 67,
+            "label": "constraint_67",
+            "normalization_scale": 0.5,
+            "normalized_activity": -0.11981867259731117,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0119818672597312e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 67,
+            "label": "constraint_67",
+            "normalization_scale": 0.5,
+            "normalized_activity": 0.11981867259731117,
+            "normalized_bound": 2.0,
+            "tolerance": 1.2e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 68,
+            "label": "constraint_68",
+            "normalization_scale": 0.5,
+            "normalized_activity": -0.03940485128531787,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0039404851285319e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 68,
+            "label": "constraint_68",
+            "normalization_scale": 0.5,
+            "normalized_activity": 0.03940485128531787,
+            "normalized_bound": 2.0,
+            "tolerance": 1.2e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 69,
+            "label": "constraint_69",
+            "normalization_scale": 0.5,
+            "normalized_activity": -0.20023249390930448,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0200232493909305e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 69,
+            "label": "constraint_69",
+            "normalization_scale": 0.5,
+            "normalized_activity": 0.20023249390930448,
+            "normalized_bound": 2.0,
+            "tolerance": 1.2e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 70,
+            "label": "constraint_70",
+            "normalization_scale": 0.5,
+            "normalized_activity": -0.11981867259731117,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0119818672597312e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 70,
+            "label": "constraint_70",
+            "normalization_scale": 0.5,
+            "normalized_activity": 0.11981867259731117,
+            "normalized_bound": 2.0,
+            "tolerance": 1.2e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 71,
+            "label": "constraint_71",
+            "normalization_scale": 0.5,
+            "normalized_activity": -0.03940485128531787,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0039404851285319e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 71,
+            "label": "constraint_71",
+            "normalization_scale": 0.5,
+            "normalized_activity": 0.03940485128531787,
+            "normalized_bound": 2.0,
+            "tolerance": 1.2e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 75,
+            "label": "constraint_75",
+            "normalization_scale": 0.5,
+            "normalized_activity": -0.20023249390930448,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0200232493909305e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 75,
+            "label": "constraint_75",
+            "normalization_scale": 0.5,
+            "normalized_activity": 0.20023249390930448,
+            "normalized_bound": 2.0,
+            "tolerance": 1.2e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 76,
+            "label": "constraint_76",
+            "normalization_scale": 0.5,
+            "normalized_activity": -0.11981867259731117,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0119818672597312e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 76,
+            "label": "constraint_76",
+            "normalization_scale": 0.5,
+            "normalized_activity": 0.11981867259731117,
+            "normalized_bound": 2.0,
+            "tolerance": 1.2e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 77,
+            "label": "constraint_77",
+            "normalization_scale": 0.5,
+            "normalized_activity": -0.03940485128531787,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0039404851285319e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 77,
+            "label": "constraint_77",
+            "normalization_scale": 0.5,
+            "normalized_activity": 0.03940485128531787,
+            "normalized_bound": 2.0,
+            "tolerance": 1.2e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 78,
+            "label": "constraint_78",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.20023249390930448,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0200232493909305e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 78,
+            "label": "constraint_78",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.20023249390930448,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 79,
+            "label": "constraint_79",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.11981867259731117,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0119818672597312e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 79,
+            "label": "constraint_79",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.11981867259731117,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 80,
+            "label": "constraint_80",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.03940485128531787,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0039404851285319e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 80,
+            "label": "constraint_80",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.03940485128531787,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          }
+        ],
+        "max_violation": 0.0,
+        "max_violation_to_tolerance": 0.0,
+        "normalization": "each nonzero constraint row divided by its maximum absolute coefficient",
+        "passed": true,
+        "relative_tolerance": 1e-09
+      },
+      "message": "Accepted by independent numerical KKT checks",
+      "objective": 0.0016606252173758558,
+      "solver": {
+        "augmented_rank": 2,
+        "feasibility_solver": {
+          "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "name": "scipy.optimize.linprog/highs",
+          "status": 0,
+          "success": true
+        },
+        "iterations": 0,
+        "name": "numpy.linalg.lstsq/augmented_ridge",
+        "success": true,
+        "versions": {
+          "numpy": "2.3.5",
+          "scipy": "1.17.0"
+        }
+      },
+      "status": "optimal_within_tolerance",
+      "success": true
+    },
+    "interpretation": "synthetic perturbation sensitivity, not an empirical uncertainty interval",
+    "output": "discovery_rate",
+    "target_perturbation": -0.005
+  },
+  {
+    "coefficient_max_delta": 0.0008276426328669984,
+    "fit": {
+      "candidate_coefficients": [
+        0.19976750607946073,
+        -0.1591723573582527
+      ],
+      "certificate": {
+        "active_inequality_count": 0,
+        "complementarity_inf_norm": 0.0,
+        "complementarity_tolerance": 2e-07,
+        "dual_feasible": true,
+        "dual_solver": {
+          "message": "no active constraints",
+          "name": "none",
+          "success": true
+        },
+        "equality_count": 0,
+        "gradient_scale": 1.0,
+        "interpretation": "Numerical first-order optimality check for this convex problem; not empirical, causal, or statistical validation.",
+        "is_exact_proof": false,
+        "kind": "numerical_KKT",
+        "multipliers": [],
+        "objective_data_fit": 0.0016886281727881642,
+        "objective_regularization": 6.524289583219068e-12,
+        "passed": true,
+        "primal_feasible": true,
+        "stationarity_inf_norm": 4.811569006652731e-16,
+        "stationarity_tolerance": 2e-07,
+        "strict_convexity_parameter": 2e-10
+      },
+      "coefficients": [
+        0.19976750607946073,
+        -0.1591723573582527
+      ],
+      "diagnostics": {
+        "causal_identification_performed": false,
+        "empirical_validation_performed": false,
+        "parameters": 2,
+        "positive_weight_rows": 184,
+        "regularization": 1e-10,
+        "rows": 184,
+        "weighted_design_rank": 2
+      },
+      "feasibility": {
+        "absolute_tolerance": 1e-08,
+        "constraints": [
+          {
+            "bound": "lower",
+            "input_index": 39,
+            "label": "constraint_39",
+            "normalization_scale": 0.5,
+            "normalized_activity": -0.19976750607946073,
+            "normalized_bound": -0.0,
+            "tolerance": 1.019976750607946e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 39,
+            "label": "constraint_39",
+            "normalization_scale": 0.5,
+            "normalized_activity": 0.19976750607946073,
+            "normalized_bound": 2.0,
+            "tolerance": 1.2e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 40,
+            "label": "constraint_40",
+            "normalization_scale": 0.5,
+            "normalized_activity": -0.12018132740033438,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0120181327400335e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 40,
+            "label": "constraint_40",
+            "normalization_scale": 0.5,
+            "normalized_activity": 0.12018132740033438,
+            "normalized_bound": 2.0,
+            "tolerance": 1.2e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 41,
+            "label": "constraint_41",
+            "normalization_scale": 0.5,
+            "normalized_activity": -0.040595148721208035,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0040595148721208e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 41,
+            "label": "constraint_41",
+            "normalization_scale": 0.5,
+            "normalized_activity": 0.040595148721208035,
+            "normalized_bound": 2.0,
+            "tolerance": 1.2e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 42,
+            "label": "constraint_42",
+            "normalization_scale": 0.5,
+            "normalized_activity": -0.19976750607946073,
+            "normalized_bound": -0.0,
+            "tolerance": 1.019976750607946e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 42,
+            "label": "constraint_42",
+            "normalization_scale": 0.5,
+            "normalized_activity": 0.19976750607946073,
+            "normalized_bound": 2.0,
+            "tolerance": 1.2e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 43,
+            "label": "constraint_43",
+            "normalization_scale": 0.5,
+            "normalized_activity": -0.12018132740033438,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0120181327400335e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 43,
+            "label": "constraint_43",
+            "normalization_scale": 0.5,
+            "normalized_activity": 0.12018132740033438,
+            "normalized_bound": 2.0,
+            "tolerance": 1.2e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 44,
+            "label": "constraint_44",
+            "normalization_scale": 0.5,
+            "normalized_activity": -0.040595148721208035,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0040595148721208e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 44,
+            "label": "constraint_44",
+            "normalization_scale": 0.5,
+            "normalized_activity": 0.040595148721208035,
+            "normalized_bound": 2.0,
+            "tolerance": 1.2e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 48,
+            "label": "constraint_48",
+            "normalization_scale": 0.5,
+            "normalized_activity": -0.19976750607946073,
+            "normalized_bound": -0.0,
+            "tolerance": 1.019976750607946e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 48,
+            "label": "constraint_48",
+            "normalization_scale": 0.5,
+            "normalized_activity": 0.19976750607946073,
+            "normalized_bound": 2.0,
+            "tolerance": 1.2e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 49,
+            "label": "constraint_49",
+            "normalization_scale": 0.5,
+            "normalized_activity": -0.12018132740033438,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0120181327400335e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 49,
+            "label": "constraint_49",
+            "normalization_scale": 0.5,
+            "normalized_activity": 0.12018132740033438,
+            "normalized_bound": 2.0,
+            "tolerance": 1.2e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 50,
+            "label": "constraint_50",
+            "normalization_scale": 0.5,
+            "normalized_activity": -0.040595148721208035,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0040595148721208e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 50,
+            "label": "constraint_50",
+            "normalization_scale": 0.5,
+            "normalized_activity": 0.040595148721208035,
+            "normalized_bound": 2.0,
+            "tolerance": 1.2e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 51,
+            "label": "constraint_51",
+            "normalization_scale": 0.5,
+            "normalized_activity": -0.19976750607946073,
+            "normalized_bound": -0.0,
+            "tolerance": 1.019976750607946e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 51,
+            "label": "constraint_51",
+            "normalization_scale": 0.5,
+            "normalized_activity": 0.19976750607946073,
+            "normalized_bound": 2.0,
+            "tolerance": 1.2e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 52,
+            "label": "constraint_52",
+            "normalization_scale": 0.5,
+            "normalized_activity": -0.12018132740033438,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0120181327400335e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 52,
+            "label": "constraint_52",
+            "normalization_scale": 0.5,
+            "normalized_activity": 0.12018132740033438,
+            "normalized_bound": 2.0,
+            "tolerance": 1.2e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 53,
+            "label": "constraint_53",
+            "normalization_scale": 0.5,
+            "normalized_activity": -0.040595148721208035,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0040595148721208e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 53,
+            "label": "constraint_53",
+            "normalization_scale": 0.5,
+            "normalized_activity": 0.040595148721208035,
+            "normalized_bound": 2.0,
+            "tolerance": 1.2e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 66,
+            "label": "constraint_66",
+            "normalization_scale": 0.5,
+            "normalized_activity": -0.19976750607946073,
+            "normalized_bound": -0.0,
+            "tolerance": 1.019976750607946e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 66,
+            "label": "constraint_66",
+            "normalization_scale": 0.5,
+            "normalized_activity": 0.19976750607946073,
+            "normalized_bound": 2.0,
+            "tolerance": 1.2e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 67,
+            "label": "constraint_67",
+            "normalization_scale": 0.5,
+            "normalized_activity": -0.12018132740033438,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0120181327400335e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 67,
+            "label": "constraint_67",
+            "normalization_scale": 0.5,
+            "normalized_activity": 0.12018132740033438,
+            "normalized_bound": 2.0,
+            "tolerance": 1.2e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 68,
+            "label": "constraint_68",
+            "normalization_scale": 0.5,
+            "normalized_activity": -0.040595148721208035,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0040595148721208e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 68,
+            "label": "constraint_68",
+            "normalization_scale": 0.5,
+            "normalized_activity": 0.040595148721208035,
+            "normalized_bound": 2.0,
+            "tolerance": 1.2e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 69,
+            "label": "constraint_69",
+            "normalization_scale": 0.5,
+            "normalized_activity": -0.19976750607946073,
+            "normalized_bound": -0.0,
+            "tolerance": 1.019976750607946e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 69,
+            "label": "constraint_69",
+            "normalization_scale": 0.5,
+            "normalized_activity": 0.19976750607946073,
+            "normalized_bound": 2.0,
+            "tolerance": 1.2e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 70,
+            "label": "constraint_70",
+            "normalization_scale": 0.5,
+            "normalized_activity": -0.12018132740033438,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0120181327400335e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 70,
+            "label": "constraint_70",
+            "normalization_scale": 0.5,
+            "normalized_activity": 0.12018132740033438,
+            "normalized_bound": 2.0,
+            "tolerance": 1.2e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 71,
+            "label": "constraint_71",
+            "normalization_scale": 0.5,
+            "normalized_activity": -0.040595148721208035,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0040595148721208e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 71,
+            "label": "constraint_71",
+            "normalization_scale": 0.5,
+            "normalized_activity": 0.040595148721208035,
+            "normalized_bound": 2.0,
+            "tolerance": 1.2e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 75,
+            "label": "constraint_75",
+            "normalization_scale": 0.5,
+            "normalized_activity": -0.19976750607946073,
+            "normalized_bound": -0.0,
+            "tolerance": 1.019976750607946e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 75,
+            "label": "constraint_75",
+            "normalization_scale": 0.5,
+            "normalized_activity": 0.19976750607946073,
+            "normalized_bound": 2.0,
+            "tolerance": 1.2e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 76,
+            "label": "constraint_76",
+            "normalization_scale": 0.5,
+            "normalized_activity": -0.12018132740033438,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0120181327400335e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 76,
+            "label": "constraint_76",
+            "normalization_scale": 0.5,
+            "normalized_activity": 0.12018132740033438,
+            "normalized_bound": 2.0,
+            "tolerance": 1.2e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 77,
+            "label": "constraint_77",
+            "normalization_scale": 0.5,
+            "normalized_activity": -0.040595148721208035,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0040595148721208e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 77,
+            "label": "constraint_77",
+            "normalization_scale": 0.5,
+            "normalized_activity": 0.040595148721208035,
+            "normalized_bound": 2.0,
+            "tolerance": 1.2e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 78,
+            "label": "constraint_78",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.19976750607946073,
+            "normalized_bound": -0.0,
+            "tolerance": 1.019976750607946e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 78,
+            "label": "constraint_78",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.19976750607946073,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 79,
+            "label": "constraint_79",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.12018132740033438,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0120181327400335e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 79,
+            "label": "constraint_79",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.12018132740033438,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 80,
+            "label": "constraint_80",
+            "normalization_scale": 1.0,
+            "normalized_activity": -0.040595148721208035,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0040595148721208e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 80,
+            "label": "constraint_80",
+            "normalization_scale": 1.0,
+            "normalized_activity": 0.040595148721208035,
+            "normalized_bound": 1.0,
+            "tolerance": 1.1000000000000001e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          }
+        ],
+        "max_violation": 0.0,
+        "max_violation_to_tolerance": 0.0,
+        "normalization": "each nonzero constraint row divided by its maximum absolute coefficient",
+        "passed": true,
+        "relative_tolerance": 1e-09
+      },
+      "message": "Accepted by independent numerical KKT checks",
+      "objective": 0.0016886281793124537,
+      "solver": {
+        "augmented_rank": 2,
+        "feasibility_solver": {
+          "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "name": "scipy.optimize.linprog/highs",
+          "status": 0,
+          "success": true
+        },
+        "iterations": 0,
+        "name": "numpy.linalg.lstsq/augmented_ridge",
+        "success": true,
+        "versions": {
+          "numpy": "2.3.5",
+          "scipy": "1.17.0"
+        }
+      },
+      "status": "optimal_within_tolerance",
+      "success": true
+    },
+    "interpretation": "synthetic perturbation sensitivity, not an empirical uncertainty interval",
+    "output": "discovery_rate",
+    "target_perturbation": 0.005
+  }
+]

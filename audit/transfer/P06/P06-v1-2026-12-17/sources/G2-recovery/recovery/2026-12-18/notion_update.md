@@ -1,0 +1,5 @@
+## Récupération des preuves P02 v2 — 18 décembre 2026
+
+Le complément historique original du 15 décembre est publié avec ses 25 fichiers. Les SHA-256 et CRC de l’archive du complément et du snapshot G2 v2 concordent. Les 332 fichiers du snapshot correspondent aux blobs Git de référence, les 158 fiches individuelles protégées concordent champ par champ et les 47 fichiers du manifeste G1R sont vérifiés. [Dossier de récupération et reçu de publication](https://github.com/ThomasValbret/nimGen_pyGen/tree/audit/p02-v2-recovery-2026-12-18/audit/P02/v2/recovery/2026-12-18)
+
+Le rapport de couverture v2 reste accessible. L’export distinct de passe 1 demeure non identifié dans les sources accessibles. G2 reste **PARTIAL** pour la fermeture sémantique et les producteurs et ports d’instance. Les preuves existantes de simulation et de jeu gardent leur portée historique. [Dossier de référence G2 v2](https://github.com/ThomasValbret/nimGen_pyGen/tree/94fd654febe73f0c54c094fbd17e37aec80f8662/audit/P02/v2)

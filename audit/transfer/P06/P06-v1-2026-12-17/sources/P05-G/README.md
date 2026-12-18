@@ -1,0 +1,15 @@
+# Lost Humanity — P05-G v1 — récupération du 18 décembre 2026
+
+Le dossier [historique](audit/P05/P05-G/v1/) restitue les 54 membres du [ZIP fourni](archives/Lost_Humanity_P05-G_v1_2026-12-17.zip), aux chemins d’origine et octet pour octet. Son manifeste historique vérifie 52 membres. Le reçu historique dans ce dossier documente le dépôt partiel du 17 décembre. Le reçu de cette récupération est externe au paquet scellé.
+
+La [copie complète du rapport](audit/P05/P05-G/v1/analysis_pass1.md) et le fichier sous son nom canonique ont le même SHA-256 que la pièce jointe. Son titre historique ne satisfait pas le parseur d’import du lanceur v2. La [provenance](audit/P05/P05-G/v1/analysis_pass1.provenance.json) qualifie les octets de copie du texte intégral visible du fil. L’export natif n’a pas été vérifié.
+
+Le [rejeu par l’orchestrateur](recovery/replay/run.log) a reproduit 224 assertions, huit ajustements synthétiques répartis sur deux sorties, ainsi que les neuf empreintes du reçu historique. Les sorties, les jeux de calibration générés et les journaux du rejeu figurent dans [recovery/replay](recovery/replay/). Le [contrôle d’intégrité](recovery/integrity.json) couvre les 14 blobs de l’ancien dépôt, 29 blobs G2 v2, 24 autres blobs épinglés et 198 occurrences de ports, avec leurs séquences d’UID. Les tests de l’orchestrateur couvrent Python, Nim et le dépôt sur des fixtures techniques.
+
+Les trois décisions bornées D01–D03 sont reconduites dans leur portée historique. Huit arbitrages restent ouverts. Le statut scientifique demeure **PARTIAL**. Les ajustements n’utilisent que les données synthétiques de deux sorties. Les tests causaux sont des interventions sur fixtures. Les contrastes de jeu sont des témoins de mécanismes. Les données empiriques, les effets causaux sur une population, les liaisons productrices au moteur, D3/R2 et les essais de jouabilité humaine restent ouverts. Voir le [relais P05-J](handoff.json) et le [registre historique](audit/P05/P05-G/v1/decision_register.jsonl).
+
+## Vérifier et reproduire
+
+Depuis un clone du dépôt privé, exécuter `lh.py verify-publication` de l’orchestrateur au SHA indiqué dans `input_lock.json`, avec le reçu externe. Le script `recovery/scripts/verify_recovery.py` peut aussi vérifier les sources Git du lot et les résultats de la récupération. Il accepte le chemin du clone, du lot extrait, du ZIP, son empreinte et le chemin du rejeu. Les six pièces séparées ont été comparées à leurs membres du ZIP lors de la récupération.
+
+La recette exécutée, son SHA approuvé, son enveloppe et son verrou sont dans `recovery/replay/`, `input_lock.json` et `recovery/scripts/`. Le commit local de la recette est une référence de travail. Le test et le calibrateur sont au commit historique distant. Pour refaire un rejeu, réutiliser l’enveloppe versionnée dans un commit local isolé, adapter uniquement sa référence dans la recette, revoir son empreinte et utiliser un dossier de run neuf. Le paquet historique décrit aussi la reproduction directe. Le rejeu documenté ici utilise Python 3.13.5, NumPy 2.3.5, SciPy 1.17.0, et un thread OpenBLAS.

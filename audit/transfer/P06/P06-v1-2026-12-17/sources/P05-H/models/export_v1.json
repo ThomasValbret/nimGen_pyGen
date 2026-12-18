@@ -1,0 +1,84 @@
+{
+  "models": {
+    "ecology": {
+      "family": "minimum",
+      "parameters": {
+        "growth_per_tick": 0.4032810572636639
+      },
+      "applicability": "fixture"
+    },
+    "maintenance": {
+      "family": "weibull_hazard",
+      "parameters": {
+        "scale_ticks": 9.828147744356876,
+        "shape": 2.070142413155993
+      },
+      "applicability": "fixture"
+    },
+    "one_box": {
+      "parameters": {
+        "surface_coefficients": [
+          0.08346346944522401,
+          0.14331219492830963
+        ],
+        "shared_exchange": 0.0,
+        "deep_exchange_per_year": 0.0,
+        "design_singular_values": [
+          28.00808594753646,
+          1.8812847367646028
+        ],
+        "surface_local_train_rmse": 0.013040403632755977
+      },
+      "applicability": "dimensionless fixture / annual step"
+    },
+    "two_layer": {
+      "parameters": {
+        "surface_coefficients": [
+          0.11674621685454435,
+          0.1515320605333719
+        ],
+        "shared_exchange": 0.7503117730488797,
+        "deep_exchange_per_year": 0.008336797478320886,
+        "design_singular_values": [
+          22.967174774060016,
+          1.8322259875019304
+        ],
+        "surface_local_train_rmse": 7.805042763314008e-05
+      },
+      "applicability": "dimensionless fixture / annual step"
+    },
+    "USW00094728": {
+      "family": "harmonic_1",
+      "coef_celsius": [
+        13.555663928815875,
+        -4.605123220664288,
+        -11.466047228779772
+      ],
+      "applicability": "historical station seasonal midrange"
+    },
+    "USW00023174": {
+      "family": "harmonic_2",
+      "coef_celsius": [
+        17.8190986790804,
+        -2.334495421345268,
+        -2.6642348779421585,
+        0.39355118311090126,
+        -0.8027079812623251
+      ],
+      "applicability": "historical station seasonal midrange"
+    },
+    "USW00023234": {
+      "family": "harmonic_2",
+      "coef_celsius": [
+        15.084599589322366,
+        -1.9326046659793406,
+        -3.1048472506415115,
+        0.3082643732017093,
+        -1.2800413794411043
+      ],
+      "applicability": "historical station seasonal midrange"
+    }
+  },
+  "version": "v1",
+  "runtime_integration": "OPEN"
+}

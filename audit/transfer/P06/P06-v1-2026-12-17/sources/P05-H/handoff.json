@@ -1,0 +1,28 @@
+{
+  "job": "P05-H",
+  "version": "v1",
+  "instructions_version": "0.0.6",
+  "subject": "Environnement, géographie, énergie, transport et infrastructures",
+  "scope": "Transport M04/M05, entretien M06, écologie M23, climat M24, construction M25 et réseaux M39",
+  "technical": "PASS_SCOPED_CAMPAIGN",
+  "scientific": "PARTIAL",
+  "expected_publication": {
+    "repository": "ThomasValbret/nimGen_pyGen",
+    "branch": "audit/lh-run-P05-H-v1-2026-12-18-production",
+    "orchestrator_path": "audit/evidence/lh-run-P05-H-v1-2026-12-18-production",
+    "publication_receipt": "audit/orchestrator-receipts/p05-h-v1/publication_receipt.json",
+    "receipt_scope": "Le reçu extérieur identifie le commit immuable de l'enveloppe scellée et sa relecture GitHub."
+  },
+  "consumers": ["P05-D", "P05-E", "P05-F", "P05-J"],
+  "deliverables": ["scope.json", "input_lock.json", "source_manifest.json",
+                   "function_registry.jsonl", "port_bindings.jsonl", "decision_register.jsonl",
+                   "dependencies_and_handoffs.json", "research_P05.md", "composition_report.md",
+                   "analysis_pass1.md", "gate_receipt.json", "notion_update.md", "manifest.json"],
+  "next": [
+    "Résoudre un producteur unique par clé et intervalle, en particulier M04/M21 et M24/M39",
+    "Renseigner typed_inputs, sufficient_statistics, authority_key, numeric_profile_uid, error_budget et causal_witness des instances",
+    "Vérifier R2 par régime et valider l'initialisation spatiale",
+    "Évaluer D3 et la jouabilité avec des scénarios participatifs",
+    "Consommer les fonctions propriétaires à leurs frontières et garder G1R et G2"
+  ]
+}

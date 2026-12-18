@@ -1,0 +1,55 @@
+{
+  "G1R_open": {
+    "adapter_inputs": 14,
+    "adapter_targets_in_scope": 2,
+    "owned_target_temporal_rows": 28,
+    "status": "OPEN",
+    "targets": [
+      "p02:b94e1062e6acf647",
+      "p02:44721b1a41fffcf8"
+    ]
+  },
+  "P04_route_notes": "38 structural routes read; ledger route on nonconserved symptom/integrity remains candidate and needs semantic qualification, not an instruction to treat symptom as conserved stock.",
+  "authority": "body bearer commits; provider proposes; separate resource owner approvals; no real instance binding",
+  "boundary": [
+    {
+      "lot": "P05-B/C",
+      "ports": "fatigue, stress, pain, sleep pressure, perception; physiological signals only"
+    },
+    {
+      "lot": "P05-D/F/G",
+      "ports": "time, resources, consent, care mandates/availability; no economic or social law changes"
+    },
+    {
+      "lot": "P05-E",
+      "ports": "received infectious exposure; infection, intra-host handoff, immunity/reproduction OPEN"
+    },
+    {
+      "lot": "P05-H",
+      "ports": "environment, thermal field, protection and route exposure; no climate law changes"
+    }
+  ],
+  "consumer": "P05-J / P07 / P08 / P09",
+  "decisions": "decision_register.jsonl",
+  "functions": "function_registry.jsonl",
+  "g2_delta": "empty by design; no item or authority changes; scoped decisions are overlay only",
+  "numeric": "exact Fraction/integer fixture vs local binary64 approximation; quantized commits unresolved",
+  "open": [
+    "full P04x proofs",
+    "remaining variant review",
+    "actual engine and instance authority",
+    "empirical calibration",
+    "R2",
+    "D3",
+    "human gameplay"
+  ],
+  "parents": {
+    "G1R": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+    "G2": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+    "P04": "2e7a104349191e543ad5aaa5e89c81e4b0774319",
+    "P04x": "d3c89f733f34b146bc9c8cc07e311892833206f0"
+  },
+  "ports": "port_bindings.jsonl",
+  "rng": "synthetic offline RNG only; no causal RNG changes; do not claim new RNG profile",
+  "scope": "scope.json + scope_items.csv"
+}

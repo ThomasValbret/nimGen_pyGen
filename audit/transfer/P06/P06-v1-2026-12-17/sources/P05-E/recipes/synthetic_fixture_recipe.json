@@ -1,0 +1,18 @@
+{
+  "version": "v1",
+  "status": "SYNTHETIC_ONLY",
+  "seeds": [
+    17,
+    101,
+    1009,
+    65537,
+    999983
+  ],
+  "holdout": {
+    "E03": "context 3",
+    "E04": "origins 3 and 4"
+  },
+  "method": "local scipy BFGS logistic/choice, historical constrained fitter on bounded linear model",
+  "warning": "generated construction favors state gate and full choice; no empirical validation",
+  "reproduce": "python src/campaign.py (local archive)"
+}

@@ -40,7 +40,7 @@ def run(root,fit_constrained,only=None):
             A=np.array([features(name,form,x) for x in train]);C=np.array([features(name,form,x) for x in cal]);G=np.array([features(name,form,x) for x in grid])
             k=A.shape[1];rank=int(np.linalg.matrix_rank(A));sv=np.linalg.svd(A,compute_uv=False)
             constraints=[dict(coefficients=g.tolist(),lower=0,upper=1,label='bounded_fixture_observable') for g in G]
-            fit=fit_constrained(A,y,regularization=0.,constraints=constraints)
+            fit=fit_constrained(A,y,regularization=1e-10,constraints=constraints)
             r=dict(output=name,uid=spec['uid'],form=form,parameters=k,rank=rank,condition_number=float(sv[0]/sv[-1]) if sv[-1]>0 else None,
                    train_count=len(train),selection_count=len(cal),final_test_count=len(test),fit=fit,proof='SYNTHETIC_DESIGN_ONLY',
                    scientific_transferability='OPEN',production_binding='OPEN',selected=False)
@@ -69,7 +69,7 @@ def run(root,fit_constrained,only=None):
         recipe=dict(output=name,uid=spec['uid'],inputs=spec['inputs'],domain=f'[0,1]^{n}',target_origin='explicit conventional target function in scripts/calibrate_complement.py',
                     alternatives=['scalar','affine','structured'],train=train,selection_profiles=cal,final_test=test,
                     selection='minimum selection RMSE among full-rank bounded models, tolerance 1e-7 then fewest parameters; final test excluded from selection',
-                    constraints='0<=prediction<=1 at fixed domain grid; post-fit 7^n audit; discovery zero reserved resource gate, no assumed empirical monotonicity of team size',regularization=0.,
+                    constraints='0<=prediction<=1 at fixed domain grid; post-fit 7^n audit; discovery zero reserved resource gate, no assumed empirical monotonicity of team size',regularization=1e-10,
                     empirical_calibration=False,refit_scope='only this output; previous model artifacts untouched')
         write(root/'recipes'/f'{name}.json',recipe)
         for split,xs in [('train',train),('selection',cal),('final_test',test)]:
@@ -83,7 +83,7 @@ def run(root,fit_constrained,only=None):
         A=np.array([features(name,model['form'],x) for x in train]);G=np.array([features(name,model['form'],x) for x in grid])
         for sign in (-1,1):
             yp=np.clip(y+sign*.005*np.cos(np.arange(len(y))),0,1)
-            fit=fit_constrained(A,yp,regularization=0.,constraints=[dict(coefficients=g.tolist(),lower=0,upper=1) for g in G])
+            fit=fit_constrained(A,yp,regularization=1e-10,constraints=[dict(coefficients=g.tolist(),lower=0,upper=1) for g in G])
             sensitivity.append(dict(output=name,target_perturbation=sign*.005,fit=fit,
                 coefficient_max_delta=float(np.max(np.abs(np.array(fit['coefficients'])-model['coefficients']))) if fit['success'] else None,
                 interpretation='synthetic perturbation sensitivity, not an empirical uncertainty interval'))

@@ -87,6 +87,7 @@ def scope_and_registers(I,root,models,receipts,contracts):
  byuid={r['uid']:r for r in candidates};assert len(byuid)==3632
  previous=rows(I/'Previous/function_registry.jsonl');assert len(previous)==125 and all(r['uid'] in byuid for r in previous)
  original={r['uid']:r for r in previous};protected=rows(I/'Previous/inputs/protected_individual_baseline.jsonl');assert len(protected)==158
+ protected_uids={r['uid'] for r in protected};assert len(protected_uids)==158 and protected_uids<=byuid.keys()
  protected_blob=(I/'Previous/inputs/protected_individual_baseline.jsonl').read_bytes()
  (root/'sources/protected_individual_baseline.jsonl').write_bytes(protected_blob)
  annotations=collections.defaultdict(list)
@@ -108,7 +109,7 @@ def scope_and_registers(I,root,models,receipts,contracts):
   out=csv.DictWriter(f,fieldnames=fieldnames);out.writeheader()
   for uid,c in sorted(byuid.items()):
    old=original.get(uid);out.writerow(dict(uid=uid,label=old['label'] if old else c.get('label',''),scope=old['scope'] if old else 'OUT_OF_THIS_COMPLEMENT',
-    historical_reuse='KEEP_158_PROTECTED_GLOBAL' if c.get('protected_baseline') else ('KEEP_PREVIOUS' if old else 'PRESERVED_G2'),
+    historical_reuse='KEEP_158_PROTECTED_GLOBAL' if uid in protected_uids else ('KEEP_PREVIOUS' if old else 'PRESERVED_G2'),
     declared_candidate_parents=json.dumps(old.get('parents_declared',[]) if old else []),mechanisms=json.dumps(old.get('mechanisms',[]) if old else []),
     time_contract='G1R contracts/time_contract.json; actual instance binding OPEN',representation='P04 contract and joint residual required; R2/D3 OPEN',authority_binding='OPEN'))
  oldscope=load(I/'Previous/scope.json');write(root/'sources/previous_scope.json',oldscope)
@@ -140,6 +141,7 @@ def scope_and_registers(I,root,models,receipts,contracts):
  with (root/'keep_or_delta.csv').open('w',newline='') as f:
   writer=csv.writer(f);writer.writerow(['uid','disposition','scope','evidence'])
   for r in previous:writer.writerow([r['uid'],'KEEP_PREVIOUS_PLUS_SCOPED_FIXTURE' if annotations[r['uid']] else 'KEEP',r['scope'],'source_manifest.json; evidence/previous_nonregression.json'])
+  for uid in sorted(protected_uids-original.keys()):writer.writerow([uid,'KEEP_PROTECTED_GLOBAL','OUT_OF_COMPLEMENT','sources/protected_individual_baseline.jsonl'])
  (root/'g2_delta.jsonl').write_bytes(b'')
  (root/'g2_delta_explanation.md').write_text('# G2 delta\n\nEmpty intentionally: no new model UID, deletion, alias, port or source-register mutation. Fixture DTOs, protocol names and evidence identifiers are local labels, not G2 identities.\n')
  shutil.copyfile(I/'Previous/empirical_gaps.csv',root/'empirical_gaps.csv')

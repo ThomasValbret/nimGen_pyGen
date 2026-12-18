@@ -1,0 +1,3987 @@
+# base_recettes_donnees
+
+Prototype conservé comme référence ; aucune validation P05-I déduite des preuves historiques
+Copies documentaires exactes. Les statuts des originaux sont historiques.
+Les offsets du catalogue sont des octets UTF-8, borne finale exclue.
+
+
+===== DOCUMENT =====
+{"origin": "GitHub privé", "source": "BASE", "commit": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29", "source_path": "data/social/README.md", "git_blob_sha": "00cb7c07eaeea99ce470005dc9b69c256b96a096", "sha256": "ae8ed60d54d93e81219a572445d4b310a297dd97a4972408015f1e325f808094", "bytes": 10468}
+===== CONTENU EXACT =====
+# Données sociales primaires exécutables — INSEE Analyses 73
+
+## Livré et contrôlé
+
+Les données proviennent de **Hicham Abbas et Michaël Sicsic, « Une nouvelle mesure de la mobilité intergénérationnelle des revenus en France », Insee Analyses n° 73, publié le 18 mai 2022**. La source statistique est l'Échantillon démographique permanent 2019, Insee–DGFiP–Cnaf–Cnav–CCMSA.
+
+- [Publication et tableaux HTML](https://www.insee.fr/fr/statistiques/6441712)
+- [Classeur officiel effectivement téléchargé](https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx)
+- [Publication PDF ouverte pour les méthodes](https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.pdf)
+
+Le classeur exact est conservé dans `ia73_official.xlsx`. Son SHA-256 est `f01129027970e024aa04530607be5cd0b16392882ef305e2c46a4b026e5dc435`. Les **222 cellules numériques** des quatre figures extraites du HTML ont été comparées au classeur : toutes concordent. Les lignes brutes HTML sont conservées dans `source_tables_insee_ia73.json` ; les deux scripts permettent de régénérer les exports et contrôles sans réseau.
+
+Ces relations sont **observationnelles**. Elles peuvent contraindre une initialisation ou servir de cibles de calibration descriptive. Elles ne constituent pas des effets causaux de changer le revenu parental, le diplôme, la situation familiale ou la région.
+
+## Fichiers directement utilisables
+
+| Fichier CSV | Lignes | Contenu et unité | Usage de calibration |
+|---|---:|---|---|
+| `insee_ia73_complement1_rank_by_parent_ventile.csv` | 20 | Moyenne et quantiles du rang de revenu de l'enfant, par ventile parental ; rang sur l'échelle 0–100 | **Entrée recommandée pour une première relation conditionnelle** : moyenne au dixième, quantiles 10 %, 20 %, 25 %, 50 %, 75 %, 80 %, 90 % |
+| `insee_ia73_complement2_rank_by_parent_centile.csv` | 100 | Même structure par centile parental, pour des cohortes regroupées | Variante plus détaillée ; bruit d'échantillonnage non quantifié par cellule dans cette publication |
+| `insee_ia73_fig1_income_rank_by_parent_ventile.csv` | 20 | Moyenne arrondie à l'entier et trois quartiles par ventile parental | Reproduction de la figure HTML ; n'est pas un échantillon indépendant du complément 1 |
+| `insee_ia73_fig2_income_mobility_quintiles.csv` | 25 | Probabilité du quintile de l'enfant conditionnelle au quintile parental, pourcentages bruts et conversion en probabilité | Matrice catégorielle ; le contexte parental Q4 est signalé et ne doit pas être échantillonné sans transformation explicite |
+| `insee_ia73_fig3_adjusted_relative_risks.csv` | 35 | Risques relatifs ajustés, sans dimension, et IC à 95 % ; huit variables de contexte | Cibles associatives relatives ; insuffisant pour un modèle de probabilités absolues |
+| `insee_ia73_fig4_upward_mobility_by_region.csv` | 13 | Probabilité conditionnelle régionale de passer de parents Q1 à enfant Q5 ; pourcentage et probabilité | Douze contextes observés ; Corse conservée comme valeur manquante |
+| `insee_ia73_complement3_mobility_by_social_context.csv` | 36 | Indicateurs de mobilité par catégorie sociale observée, dont une ligne d'ensemble | Contraintes descriptives séparées selon sexe, revenus du capital, logement, mobilité, migration, diplôme, profession et structure familiale |
+| `insee_ia73_complement4_mobility_by_region.csv` | 12 | Plusieurs indicateurs par région de 2010 | Contraintes descriptives régionales ; ne pas moyenner sans poids de population adéquats |
+
+Chaque CSV donne la provenance par URL, figure ou feuille et ligne/cellules. `extraction_line` désigne une ligne de la restitution HTML de l'outil ; les identifiants stables de la source sont le numéro de figure et le libellé original de ligne. Pour les compléments, `source_cells` identifie directement la plage du classeur.
+
+### Relation conditionnelle directement ajustable
+
+Le complément 1 fournit, pour chacun des vingt ventiles parentaux, des observations de :
+
+\[
+E[R_{enfant,2018}\mid V_{parent,2010}=v,\;\text{champ de l'étude}]
+\]
+
+et sept quantiles conditionnels de ce même rang. Les colonnes sont `parent_income_ventile`, `child_income_mean_rank`, puis `child_income_q10_rank`, `child_income_q20_rank`, `child_income_q25_rank`, `child_income_median_rank`, `child_income_q75_rank`, `child_income_q80_rank`, `child_income_q90_rank`, suivies du champ temporel et de la provenance.
+
+Une fonction de moyenne conditionnelle peut être ajustée sur les vingt contextes ; une famille de distributions peut être contrainte par les quantiles. Le choix de famille, de lissage, de régularisation, de partition de validation et de pondération constitue une **convention de modèle à déclarer**, pas une mesure apportée par la source. Les quantiles et la moyenne ne déterminent pas une distribution unique. Un milieu de ventile construit pour représenter l'axe parental n'est pas une moyenne de rang parental mesurée dans chaque cellule.
+
+La figure 2 offre une autre relation, discrète, avec cinq contextes parentaux et cinq issues. La figure 4 fournit une probabilité binaire conditionnelle à la région de 2010 et au quintile parental inférieur. Les résumés sociaux du complément 3 sont des conditionnements séparés, non une table jointe de tous les attributs.
+
+## Champs et définitions indispensables
+
+Les figures 1 et 2 ainsi que le complément 1 concernent les **personnes nées en 1990**. Les figures 3 et 4 et les compléments 2 à 4 concernent les personnes **nées de 1989 à 1992**. Tous couvrent la France métropolitaine, les enfants rattachés fiscalement à leurs parents en 2010, 2011 ou 2012 et des revenus individuels positifs ou nuls en 2018.
+
+Le rang de l'enfant utilise le revenu individuel net imposable de 2018 ; le rang parental porte sur 2010. Ce n'est pas une distribution du revenu disponible des ménages ni une distribution en euros. Les revenus de classement comprennent les revenus d'activité, allocations chômage et pensions. Les revenus parentaux sont la moyenne des revenus individuels des deux parents pour les parents mariés ou pacsés imposés ensemble ; sinon, le revenu du parent de rattachement. Les rangs sont relatifs aux générations de référence définies dans l'étude.
+
+La mobilité ascendante standard est le passage du cinquième inférieur parental au cinquième supérieur de l'enfant. La mobilité ascendante **élargie**, utilisée comme résultat dans la figure 3, relie les 40 % inférieurs parentaux aux 40 % supérieurs des enfants. Ces deux résultats ne doivent pas être confondus.
+
+Le titre « rapport de chance » de la figure 3 peut induire en erreur. La section Méthodes décrit une régression de Poisson modifiée avec variance robuste : les nombres sont des **risques relatifs**, et non des odds ratios. Les catégories de référence égales à 1 et leurs bornes égales à 1 sont une normalisation du modèle. La publication ne livre ni intercept, ni probabilité de référence ajustée, ni matrice de covariance permettant de reconstruire entièrement ce modèle.
+
+Dans les compléments 3 et 4, `expected_child_rank_if_parent_rank25` correspond au rang moyen prédit pour des parents au 25e centième. Malgré le libellé de mobilité absolue dans le classeur, ce nombre est un **rang prévu**, pas une probabilité de transition. `rank_rank_slope` est une pente estimée ; les cinq premières mesures de ces exports sont des pourcentages. Le classeur actuel signale une correction du 5 octobre 2023 : la colonne F signifie « Différent cinquième », et non « Même cinquième ».
+
+## Anomalie contrôlée et traitement explicite
+
+Le quintile parental Q4 de la figure 2 totalise **99,6 %**. Le classeur officiel contient exactement les mêmes valeurs que le HTML, en feuille `Figure 2`, cellules `E6:E10` : **14,8 ; 18,5 ; 20,1 ; 23,1 ; 23,1**. Le problème n'est donc pas une erreur de transcription de notre extraction.
+
+Le CSV conserve ces cinq valeurs. `quality_status` signale le défaut de somme ; `ready_for_categorical_sampling` vaut `false` pour ce contexte. Une éventuelle projection sur le simplexe, normalisation ou autre réparation doit être enregistrée dans un produit dérivé, avec sa règle et sa déviation. Elle ne modifie pas les données sources et n'est pas présentée comme une correction empirique identifiée.
+
+Les marques `///` de la figure d'origine désignent des combinaisons de déplacement/quintile impossibles. Elles ne sont pas des observations manquantes dans la matrice parent/enfant complète. À l'inverse, « données insuffisantes » pour la Corse est un vrai manque de mesure, conservé vide et accompagné de sa raison.
+
+## Incertitude et limites
+
+Les figures 1, 2 et 4 et les tableaux complémentaires ne fournissent pas, dans ces cellules, d'intervalle de confiance, d'erreur standard ou de taille d'échantillon. Aucune incertitude chiffrée n'a été fabriquée. Les tailles globales de l'étude ne peuvent pas être substituées à l'effectif de chaque cellule. La précision publiée est une précision d'affichage, pas une précision statistique.
+
+Les IC de la figure 3 décrivent l'incertitude d'un modèle ajusté donné, sans résoudre la confusion causale ni l'incertitude de transport à une autre population. Les probabilités de catégories du complément 3 sont non ajustées : elles ne fournissent pas le niveau de base manquant du modèle ajusté. Une même personne peut appartenir à plusieurs de ces catégories ; multiplier leurs probabilités ne constitue pas un modèle joint défendable.
+
+Ces données décrivent des cohortes historiques. Une projection vers 2030 ou sur plusieurs générations requiert d'autres données ou des hypothèses explicites ; aucun changement de politique n'a ici un effet causal chiffré identifié.
+
+## Reproduction locale
+
+```bash
+python /workspace/scratch/e831bf22a892/automation_work/evidence_social/extract_insee_ia73.py
+python /workspace/scratch/e831bf22a892/automation_work/evidence_social/extract_insee_workbook.py
+```
+
+Le premier script utilise uniquement la bibliothèque standard Python et l'extraction HTML archivée. Le second utilise `openpyxl` et le classeur officiel archivé. Les rapports `validation_insee_ia73.json` et `validation_workbook_insee_ia73.json` documentent les contrôles effectivement exécutés ; `metadata_insee_ia73.json` explicite définitions, provenance et limites.
+
+===== FIN DOCUMENT =====
+
+===== DOCUMENT =====
+{"origin": "GitHub privé", "source": "BASE", "commit": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29", "source_path": "data/social/extract_insee_ia73.py", "git_blob_sha": "215aae9160871de4d7fed5bbb0edee2493bd26bd", "sha256": "f1485623c6e04964c4e9ce1c92cc93d19b15b7b6ac12a2ceaa0c624bbc4a3f2a", "bytes": 13208}
+===== CONTENU EXACT =====
+#!/usr/bin/env python3
+"""Rebuild auditable fixtures from the primary INSEE HTML table extraction.
+
+No observations are generated. Decimal strings preserve source precision.
+Run: python extract_insee_ia73.py
+"""
+from __future__ import annotations
+
+import csv
+import hashlib
+import json
+from decimal import Decimal
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+SOURCE = ROOT / "source_tables_insee_ia73.json"
+RAW = json.loads(SOURCE.read_text(encoding="utf-8"))
+TABLES = {table["figure"]: table for table in RAW["tables"]}
+URL = RAW["source_url"]
+
+
+def dec(value: str) -> Decimal:
+    return Decimal(value.strip().replace(",", "."))
+
+
+def cells(row: dict) -> list[str]:
+    return [cell.strip() for cell in row["text"].split("|")]
+
+
+def source_fields(figure: int, row: dict, label: str) -> dict:
+    return {
+        "source_url": URL,
+        "source_figure": str(figure),
+        "source_row_label": label,
+        "extraction_line": str(row["line"]),
+    }
+
+
+def save_csv(filename: str, rows: list[dict]) -> None:
+    assert rows, filename
+    with (ROOT / filename).open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+rank_rows = []
+for row in TABLES[1]["rows"]:
+    cs = cells(row)
+    if len(cs) != 5 or not cs[0].isdigit():
+        continue
+    parent, mean, q25, median, q75 = cs
+    rank_rows.append({
+        "parent_income_ventile": parent,
+        "child_income_mean_rank": mean,
+        "child_income_q25_rank": q25,
+        "child_income_median_rank": median,
+        "child_income_q75_rank": q75,
+        "rank_unit": "percentile_rank_0_to_100",
+        "child_birth_year": "1990",
+        "child_income_year": "2018",
+        "parent_income_year": "2010",
+        "evidence_type": "observational_conditional_summary",
+        **source_fields(1, row, parent),
+    })
+
+mobility_rows = []
+movement_rows = [row for row in TABLES[2]["rows"]
+                 if cells(row)[0].startswith(("descend", "reste", "monte"))]
+assert len(movement_rows) == 9
+for delta, row in zip(range(-4, 5), movement_rows):
+    cs = cells(row)
+    assert len(cs) == 6
+    for parent, value in enumerate(cs[1:], 1):
+        child = parent + delta
+        if value == "///":
+            assert child < 1 or child > 5
+            continue
+        assert 1 <= child <= 5
+        pct = dec(value)
+        mobility_rows.append({
+            "parent_income_quintile": str(parent),
+            "child_income_quintile": str(child),
+            "quintile_change": str(delta),
+            "percentage_as_published": str(pct),
+            "probability_as_published": str(pct / Decimal(100)),
+            "parent_context_sum_pct": "",
+            "quality_status": "",
+            "ready_for_categorical_sampling": "",
+            "child_birth_year": "1990",
+            "child_income_year": "2018",
+            "parent_income_year": "2010",
+            "evidence_type": "observational_conditional_probability",
+            **source_fields(2, row, cs[0]),
+        })
+mobility_rows.sort(key=lambda row: (int(row["parent_income_quintile"]),
+                                   int(row["child_income_quintile"])))
+context_sums = {
+    str(parent): sum((dec(row["percentage_as_published"])
+                     for row in mobility_rows
+                     if row["parent_income_quintile"] == str(parent)), Decimal(0))
+    for parent in range(1, 6)
+}
+for row in mobility_rows:
+    total = context_sums[row["parent_income_quintile"]]
+    row["parent_context_sum_pct"] = str(total)
+    valid = total == Decimal(100)
+    row["quality_status"] = ("published_context_sum_100" if valid else
+                             "published_context_sum_inconsistent")
+    row["ready_for_categorical_sampling"] = "true" if valid else "false"
+
+risk_rows = []
+group = None
+for row in TABLES[3]["rows"]:
+    cs = cells(row)
+    if cs[0] and len(cs) > 1 and not any(cs[1:]):
+        group = cs[0]
+        continue
+    if len(cs) != 4 or "," not in cs[1]:
+        continue
+    assert group
+    label, rr, low, high = cs
+    risk_rows.append({
+        "context_variable_as_published": group,
+        "category_as_published": label,
+        "is_reference_category": "true" if "(Réf.)" in label else "false",
+        "risk_ratio": str(dec(rr)),
+        "ci95_low": str(dec(low)),
+        "ci95_high": str(dec(high)),
+        "effect_measure": "adjusted_relative_risk_modified_poisson",
+        "outcome": "child_top40_given_parent_bottom40",
+        "child_birth_year_min": "1989",
+        "child_birth_year_max": "1992",
+        "child_income_year": "2018",
+        "parent_income_year": "2010",
+        "evidence_type": "observational_adjusted_association",
+        **source_fields(3, row, label),
+    })
+
+region_rows = []
+for row in TABLES[4]["rows"]:
+    cs = cells(row)
+    if len(cs) != 2 or cs[0] in {"Région", "---"}:
+        continue
+    region, value = cs
+    missing = value == "données insuffisantes"
+    pct = None if missing else dec(value)
+    region_rows.append({
+        "region_2010_as_published": region,
+        "upward_mobility_pct": "" if missing else str(pct),
+        "upward_mobility_probability": "" if missing else str(pct / Decimal(100)),
+        "missing_reason": value if missing else "",
+        "outcome": "child_quintile5_given_parent_quintile1",
+        "child_birth_year_min": "1989",
+        "child_birth_year_max": "1992",
+        "child_income_year": "2018",
+        "parent_income_year": "2010",
+        "region_year": "2010",
+        "evidence_type": "observational_conditional_probability",
+        **source_fields(4, row, region),
+    })
+
+# Only structural and source-consistency checks: no invented sampling errors.
+assert len(rank_rows) == 20
+assert sorted(int(row["parent_income_ventile"]) for row in rank_rows) == list(range(1, 21))
+for row in rank_rows:
+    qs = [int(row[name]) for name in ("child_income_q25_rank", "child_income_median_rank", "child_income_q75_rank")]
+    assert 0 <= qs[0] <= qs[1] <= qs[2] <= 100
+    assert 0 <= int(row["child_income_mean_rank"]) <= 100
+assert len(mobility_rows) == 25
+assert len({(row["parent_income_quintile"], row["child_income_quintile"]) for row in mobility_rows}) == 25
+assert all(Decimal(0) <= dec(row["probability_as_published"]) <= Decimal(1) for row in mobility_rows)
+assert len(risk_rows) == 35
+assert len({row["context_variable_as_published"] for row in risk_rows}) == 8
+assert sum(row["is_reference_category"] == "true" for row in risk_rows) == 8
+for row in risk_rows:
+    assert Decimal(0) < dec(row["ci95_low"]) <= dec(row["risk_ratio"]) <= dec(row["ci95_high"])
+assert len(region_rows) == 13
+assert sum(bool(row["missing_reason"]) for row in region_rows) == 1
+assert all(Decimal(0) <= dec(row["upward_mobility_probability"]) <= Decimal(1)
+           for row in region_rows if not row["missing_reason"])
+
+datasets = {
+    "insee_ia73_fig1_income_rank_by_parent_ventile.csv": rank_rows,
+    "insee_ia73_fig2_income_mobility_quintiles.csv": mobility_rows,
+    "insee_ia73_fig3_adjusted_relative_risks.csv": risk_rows,
+    "insee_ia73_fig4_upward_mobility_by_region.csv": region_rows,
+}
+for filename, rows in datasets.items():
+    save_csv(filename, rows)
+
+metadata = {
+    "source": {key: value for key, value in RAW.items() if key != "tables"},
+    "scope": {
+        "geography": "France métropolitaine",
+        "fiscal_attachment": "Children fiscally attached to a parent in 2010, 2011 or 2012",
+        "income_restriction": "Individual income nonnegative in 2018",
+        "figures_1_2_birth_cohort": [1990],
+        "figures_3_4_birth_cohorts": [1989, 1990, 1991, 1992],
+        "child_income_year": 2018,
+        "parent_income_year": 2010,
+        "region_year_figures_3_4": 2010,
+        "income_definition": "Net taxable individual employment and self-employment income plus unemployment benefits and pensions; not household disposable income; capital income is not included in this ranking measure.",
+        "parent_measure": "Mean of the two parents' individual incomes for jointly taxed married/PACS parents, otherwise the individual income of the parent of fiscal attachment.",
+        "ranks": "Children ranked within their same-age generation; parents ranked among parents of the corresponding child generation.",
+        "parent_covariates_fig3": "Migration background, education and occupational class of the highest-income parent, observed 1999–2012. Family situation and capital-income grouping observed in 2010; geographical mobility between birth and adulthood.",
+    },
+    "tables": {
+        "figure_1": {"rows": len(rank_rows), "unit": "percentile rank on published 0–100 scale", "fit_use": "Conditional mean and three conditional quantiles by parent income ventile. These summaries do not identify a full conditional distribution.", "sampling_uncertainty": "No confidence intervals, standard errors or cell sample sizes supplied in this table."},
+        "figure_2": {"rows": len(mobility_rows), "unit": "percent; probability obtained only by division by 100", "fit_use": "Conditional categorical income-rank mobility matrix. Parent context Q4 is flagged and excluded from direct sampling until an explicit coherence policy is applied.", "sampling_uncertainty": "No confidence intervals, standard errors or cell sample sizes supplied in this table.", "structural_marker": "The published /// entries represent impossible movement/parent combinations; they are not observed zero probabilities or missing cells of the complete 5×5 parent/child matrix."},
+        "figure_3": {"rows": len(risk_rows), "unit": "relative risk, dimensionless", "fit_use": "Adjusted relative-risk targets with 95% confidence intervals; not absolute event probabilities and not odds ratios.", "outcome": "Expanded upward mobility: parent bottom 40%, child top 40%", "method": "Modified Poisson regression robust to variance misspecification, according to the source methods section.", "unavailable": ["Intercept or reference-group absolute risk", "Coefficient covariance", "Individual microdata", "A causal identification strategy"], "reference_rows": "1.00 and [1.00,1.00] are normalisation of reference categories, not empirical certainty."},
+        "figure_4": {"rows": len(region_rows), "numeric_rows": 12, "missing_rows": 1, "unit": "percent; probability obtained only by division by 100", "fit_use": "Conditional Bernoulli event probability by 2010 region, among children whose parents were in the first income quintile.", "sampling_uncertainty": "No confidence intervals, standard errors or cell sample sizes supplied in this table.", "missing": "Corse: données insuffisantes; keep null, never convert to zero."},
+    },
+    "integrity": {
+        "source_extraction_sha256": hashlib.sha256(SOURCE.read_bytes()).hexdigest(),
+        "csv_sha256": {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name in datasets},
+        "source_row_identity": "Figure number and original row label are publisher-facing identifiers; extraction_line is a retrieval-tool line locator, not a row number in the workbook.",
+    },
+    "restrictions": [
+        "These are descriptive or adjusted observational associations, never identified causal laws.",
+        "No portability to another country, cohort, 2030, or later simulated centuries is established by these tables.",
+        "Do not combine figures 1/2 and 3/4 as if they were the same birth-cohort sample.",
+        "Do not combine the standard upward-mobility outcome with the expanded outcome of figure 3.",
+        "Do not turn parent-ventile indices into measured parent-income amounts or within-bin empirical means.",
+        "Do not treat the overall study sample size as the sample size or effective sample size of every cell.",
+        "Do not average regional probabilities without the relevant conditional population weights.",
+        "Neither uncertainty from rounding nor missing sampling uncertainty should be replaced by invented confidence intervals.",
+    ],
+}
+(ROOT / "metadata_insee_ia73.json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+validation = {
+    "structural_checks": "passed",
+    "files_and_rows": {name: len(rows) for name, rows in datasets.items()},
+    "figure2_parent_context_sums_pct": {key: str(value) for key, value in context_sums.items()},
+    "figure2_flagged_parent_contexts": [key for key, value in context_sums.items() if value != Decimal(100)],
+    "figure2_contexts_ready_for_categorical_sampling": [key for key, value in context_sums.items() if value == Decimal(100)],
+    "figure3_effect_measure_verified_from_methods": "relative_risk_not_odds_ratio",
+    "figure4_missing_regions": [row["region_2010_as_published"] for row in region_rows if row["missing_reason"]],
+    "warnings": ["Figure 2 parent quintile 4 sums to 99.6% in the extracted publisher HTML. Raw values are preserved; no automatic renormalisation or guessed correction has been applied."],
+}
+(ROOT / "validation_insee_ia73.json").write_text(json.dumps(validation, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+print(json.dumps(validation, ensure_ascii=False, indent=2))
+
+===== FIN DOCUMENT =====
+
+===== DOCUMENT =====
+{"origin": "GitHub privé", "source": "BASE", "commit": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29", "source_path": "data/social/extract_insee_workbook.py", "git_blob_sha": "3cab96929b407aa97f12521bcd208eb2a16df73e", "sha256": "733514c979001375712f057aafa7a44a769c4e8d70b3af3447f4e321e4376321", "bytes": 10087}
+===== CONTENU EXACT =====
+#!/usr/bin/env python3
+"""Check HTML fixtures against the official workbook and export extra tables.
+
+Dependency: openpyxl. Run after extract_insee_ia73.py.
+The workbook is the exact downloaded publisher file; it is never modified.
+"""
+from __future__ import annotations
+
+import csv
+import hashlib
+import json
+from decimal import Decimal
+from pathlib import Path
+import openpyxl
+
+ROOT = Path(__file__).resolve().parent
+BOOK = ROOT / "ia73_official.xlsx"
+URL = "https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx"
+wb = openpyxl.load_workbook(BOOK, data_only=True, read_only=True)
+
+
+def load_csv(name):
+    with (ROOT / name).open(encoding="utf-8", newline="") as handle:
+        return list(csv.DictReader(handle))
+
+
+def save_csv(name, rows):
+    with (ROOT / name).open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def ds(value):
+    return str(Decimal(str(value)))
+
+
+def provenance(sheet, row, last_column):
+    return {
+        "source_url": URL,
+        "source_sheet": sheet,
+        "source_cells": f"A{row}:{last_column}{row}",
+    }
+
+
+checks = []
+for row in load_csv("insee_ia73_fig1_income_rank_by_parent_ventile.csv"):
+    source_row = int(row["parent_income_ventile"]) + 3
+    keys = ["child_income_mean_rank", "child_income_q25_rank", "child_income_median_rank", "child_income_q75_rank"]
+    for column, key in enumerate(keys, 2):
+        observed = wb["Figure 1"].cell(source_row, column)
+        assert Decimal(row[key]) == Decimal(str(observed.value))
+        checks.append({"sheet": "Figure 1", "cell": observed.coordinate, "value": ds(observed.value), "match": True})
+
+for row in load_csv("insee_ia73_fig2_income_mobility_quintiles.csv"):
+    source_row = int(row["quintile_change"]) + 9
+    source_column = int(row["parent_income_quintile"]) + 1
+    observed = wb["Figure 2"].cell(source_row, source_column)
+    assert Decimal(row["percentage_as_published"]) == Decimal(str(observed.value))
+    checks.append({"sheet": "Figure 2", "cell": observed.coordinate, "value": ds(observed.value), "match": True})
+
+fig3_lookup = {}
+group = None
+for source_row, values in enumerate(wb["Figure 3"].iter_rows(min_row=5, max_row=47, max_col=4, values_only=True), 5):
+    label, rr, low, high = values
+    if rr is None:
+        group = label
+    else:
+        fig3_lookup[(group, label)] = (source_row, rr, low, high)
+for row in load_csv("insee_ia73_fig3_adjusted_relative_risks.csv"):
+    source_row, *values = fig3_lookup[(row["context_variable_as_published"], row["category_as_published"])]
+    for column, key, value in zip(["B", "C", "D"], ["risk_ratio", "ci95_low", "ci95_high"], values):
+        assert Decimal(row[key]) == Decimal(str(value))
+        checks.append({"sheet": "Figure 3", "cell": f"{column}{source_row}", "value": ds(value), "match": True})
+for source_row, row in enumerate(load_csv("insee_ia73_fig4_upward_mobility_by_region.csv"), 4):
+    observed = wb["Figure 4"].cell(source_row, 2)
+    if row["missing_reason"]:
+        assert row["missing_reason"] == observed.value
+    else:
+        assert Decimal(row["upward_mobility_pct"]) == Decimal(str(observed.value))
+        checks.append({"sheet": "Figure 4", "cell": observed.coordinate, "value": ds(observed.value), "match": True})
+
+rank_columns = ["child_income_mean_rank", "child_income_q10_rank", "child_income_q20_rank",
+                "child_income_q25_rank", "child_income_median_rank", "child_income_q75_rank",
+                "child_income_q80_rank", "child_income_q90_rank"]
+exports = {}
+for number, count, grouping, birth_min, birth_max in [(1, 20, "ventile", 1990, 1990), (2, 100, "centile", 1989, 1992)]:
+    sheet_name = f"Tableau complémentaire {number}"
+    rows = []
+    for source_row, values in enumerate(wb[sheet_name].iter_rows(min_row=4, max_row=count + 3, max_col=9, values_only=True), 4):
+        index, *statistics = values
+        quantiles = [Decimal(str(value)) for value in statistics[1:]]
+        assert all(Decimal(0) <= value <= Decimal(100) for value in quantiles)
+        assert quantiles == sorted(quantiles)
+        rows.append({
+            f"parent_income_{grouping}": str(index),
+            **{name: ds(value) for name, value in zip(rank_columns, statistics)},
+            "rank_unit": "percentile_rank_0_to_100",
+            "child_birth_year_min": str(birth_min),
+            "child_birth_year_max": str(birth_max),
+            "child_income_year": "2018",
+            "parent_income_year": "2010",
+            "evidence_type": "observational_conditional_summary",
+            **provenance(sheet_name, source_row, "I"),
+        })
+    assert len(rows) == count
+    name = f"insee_ia73_complement{number}_rank_by_parent_{grouping}.csv"
+    save_csv(name, rows)
+    exports[name] = len(rows)
+
+indicator_columns = ["upward_mobility_pct", "expanded_upward_mobility_pct",
+                     "downward_mobility_pct", "sticky_floor_pct", "different_quintile_pct",
+                     "rank_rank_slope", "expected_child_rank_if_parent_rank25"]
+indicator_definitions = {
+    "upward_mobility_pct": "P(child top20 | parent bottom20, subgroup), percent",
+    "expanded_upward_mobility_pct": "P(child top40 | parent bottom40, subgroup), percent",
+    "downward_mobility_pct": "P(child bottom20 | parent top20, subgroup), percent",
+    "sticky_floor_pct": "P(child bottom20 | parent bottom20, subgroup), percent",
+    "different_quintile_pct": "P(child quintile differs from parent quintile | subgroup), percent",
+    "rank_rank_slope": "Estimated linear rank-rank slope beta within subgroup; dimensionless",
+    "expected_child_rank_if_parent_rank25": "Regression-predicted mean child rank for parent rank25, on the 0–100 rank scale; this is not a transition probability",
+}
+social_rows = []
+group = None
+for source_row, values in enumerate(wb["Tableau complémentaire 3"].iter_rows(min_row=4, max_row=48, max_col=8, values_only=True), 4):
+    label, *statistics = values
+    if statistics[0] is None:
+        group = label
+        continue
+    social_rows.append({
+        "context_variable_as_published": "population_ensemble" if label == "Ensemble" else group,
+        "category_as_published": label,
+        **{name: ds(value) for name, value in zip(indicator_columns, statistics)},
+        "child_birth_year_min": "1989",
+        "child_birth_year_max": "1992",
+        "child_income_year": "2018",
+        "parent_income_year": "2010",
+        "evidence_type": "observational_subgroup_summary_not_joint_adjusted_risk",
+        **provenance("Tableau complémentaire 3", source_row, "H"),
+    })
+name = "insee_ia73_complement3_mobility_by_social_context.csv"
+save_csv(name, social_rows)
+exports[name] = len(social_rows)
+
+regional_rows = []
+for source_row, values in enumerate(wb["Tableau complémentaire 4"].iter_rows(min_row=4, max_row=15, max_col=8, values_only=True), 4):
+    label, *statistics = values
+    regional_rows.append({
+        "region_2010_as_published": label,
+        **{name: ds(value) for name, value in zip(indicator_columns, statistics)},
+        "child_birth_year_min": "1989",
+        "child_birth_year_max": "1992",
+        "child_income_year": "2018",
+        "parent_income_year": "2010",
+        "region_year": "2010",
+        "evidence_type": "observational_regional_summary",
+        **provenance("Tableau complémentaire 4", source_row, "H"),
+    })
+name = "insee_ia73_complement4_mobility_by_region.csv"
+save_csv(name, regional_rows)
+exports[name] = len(regional_rows)
+
+q4 = [Decimal(str(wb["Figure 2"].cell(row, 5).value)) for row in range(6, 11)]
+report = {
+    "source_url": URL,
+    "workbook_sha256": hashlib.sha256(BOOK.read_bytes()).hexdigest(),
+    "workbook_bytes": BOOK.stat().st_size,
+    "html_numeric_cells_checked": len(checks),
+    "all_checked_numeric_cells_match_official_workbook": True,
+    "figure2_parent_quintile4": {
+        "sheet": "Figure 2", "cells": "E6:E10",
+        "percentage_values": [str(value) for value in q4],
+        "sum_pct": str(sum(q4)),
+        "diagnostic": "The 99.6% sum is present in the official workbook as well as the publisher HTML; it is not an HTML extraction error.",
+        "policy": "Raw observations preserved. Any normalisation must be stored as a separate modelling transformation, not a corrected empirical measurement.",
+    },
+    "additional_exports_rows": exports,
+    "indicator_definitions": indicator_definitions,
+    "published_correction": {
+        "date": "2023-10-05",
+        "scope": "Complementary tables 3 and 4, column F",
+        "correction": "Different quintile replaces Same quintile; the current workbook is already corrected.",
+    },
+    "limitations": [
+        "Complement1 extends Figure1 and must not be treated as an independent sample. It reports means with one decimal place rather than integer rounding, plus additional quantiles.",
+        "Complement2 pools cohorts 1989–1992 and has 100 parent-income centile contexts; it must not be merged as if identical to the single-cohort20-context figure1.",
+        "Complement3 gives separate subgroup summaries, not a joint conditional table. It cannot identify P(outcome | all covariates jointly) and cannot provide the baseline for the adjusted Figure3 model.",
+        "Published conditional means and quantiles do not uniquely identify full conditional distributions.",
+        "No standard errors, confidence intervals, or cell sample sizes are supplied for these complementary tables.",
+        "No causal intervention effect is identified by these descriptive relationships.",
+        "The workbook complementary table2 illustrative prose does not match all displayed row values; fixtures preserve numeric cells rather than repairing them from the prose.",
+    ],
+    "checked_cells": checks,
+}
+(ROOT / "validation_workbook_insee_ia73.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+print(json.dumps({key: value for key, value in report.items() if key != "checked_cells"}, ensure_ascii=False, indent=2))
+
+===== FIN DOCUMENT =====
+
+===== DOCUMENT =====
+{"origin": "GitHub privé", "source": "BASE", "commit": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29", "source_path": "data/social/insee_ia73_complement1_rank_by_parent_ventile.csv", "git_blob_sha": "0cb4777044c242c8342e9f3f68e3117755abcfed", "sha256": "d3f7c1b4621a55e31b7c6d60f315aeb484d4b7b846a8fbd07e3f795a7a9338a6", "bytes": 4436}
+===== CONTENU EXACT =====
+parent_income_ventile,child_income_mean_rank,child_income_q10_rank,child_income_q20_rank,child_income_q25_rank,child_income_median_rank,child_income_q75_rank,child_income_q80_rank,child_income_q90_rank,rank_unit,child_birth_year_min,child_birth_year_max,child_income_year,parent_income_year,evidence_type,source_url,source_sheet,source_cells
+1,37.6,5,8,11,31,61,68,83,percentile_rank_0_to_100,1990,1990,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 1,A4:I4
+2,40.9,7,14,18,38,63,69,80,percentile_rank_0_to_100,1990,1990,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 1,A5:I5
+3,43.1,7,16,19,40,66,72,84,percentile_rank_0_to_100,1990,1990,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 1,A6:I6
+4,42.8,8,15,18,40,66,72,86,percentile_rank_0_to_100,1990,1990,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 1,A7:I7
+5,44.8,11,17,22,43,66,71,85,percentile_rank_0_to_100,1990,1990,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 1,A8:I8
+6,45.8,8,17,22,43,69,74,85,percentile_rank_0_to_100,1990,1990,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 1,A9:I9
+7,44.4,11,20,24,42,65,70,81,percentile_rank_0_to_100,1990,1990,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 1,A10:I10
+8,45.2,10,19,23,42,67,73,85,percentile_rank_0_to_100,1990,1990,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 1,A11:I11
+9,49.9,12,23,28,49,71,76,89,percentile_rank_0_to_100,1990,1990,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 1,A12:I12
+10,49.3,13,25,29,48,69,76,87,percentile_rank_0_to_100,1990,1990,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 1,A13:I13
+11,51.6,12,23,28,53,76,80,90,percentile_rank_0_to_100,1990,1990,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 1,A14:I14
+12,52.8,14,27,33,52,74,79,90,percentile_rank_0_to_100,1990,1990,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 1,A15:I15
+13,54.8,14,27,31,58,77,82,93,percentile_rank_0_to_100,1990,1990,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 1,A16:I16
+14,54.8,14,27,32,57,78,83,91,percentile_rank_0_to_100,1990,1990,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 1,A17:I17
+15,54.6,15,26,31,57,80,84,91,percentile_rank_0_to_100,1990,1990,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 1,A18:I18
+16,55.6,14,26,32,58,81,85,92,percentile_rank_0_to_100,1990,1990,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 1,A19:I19
+17,56.8,12,26,34,61,82,86,93,percentile_rank_0_to_100,1990,1990,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 1,A20:I20
+18,59.2,15,28,37,65,85,88,95,percentile_rank_0_to_100,1990,1990,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 1,A21:I21
+19,62.8,15,30,38,72,89,92,96,percentile_rank_0_to_100,1990,1990,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 1,A22:I22
+20,63.3,11,26,37,74,91,93,97,percentile_rank_0_to_100,1990,1990,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 1,A23:I23
+
+===== FIN DOCUMENT =====
+
+===== DOCUMENT =====
+{"origin": "GitHub privé", "source": "BASE", "commit": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29", "source_path": "data/social/insee_ia73_complement2_rank_by_parent_centile.csv", "git_blob_sha": "f58e1bd43732062efe410ef14c973626cfcead94", "sha256": "245963455e890c57a115f5cf1ed85adcae1253da561f31448d33f2bb0220896e", "bytes": 20883}
+===== CONTENU EXACT =====
+parent_income_centile,child_income_mean_rank,child_income_q10_rank,child_income_q20_rank,child_income_q25_rank,child_income_median_rank,child_income_q75_rank,child_income_q80_rank,child_income_q90_rank,rank_unit,child_birth_year_min,child_birth_year_max,child_income_year,parent_income_year,evidence_type,source_url,source_sheet,source_cells
+1,38,2,9,12,30,60,69,85,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A4:I4
+2,34.9,5,6,8,25,57,65,83,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A5:I5
+3,36,6,8,11,30,55,63,82,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A6:I6
+4,40.4,5,11,14,35,63,69,83,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A7:I7
+5,39.9,5,12,15,32,62,69,87,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A8:I8
+6,40.7,6,12,17,37,61,70,83,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A9:I9
+7,36.7,5,10,14,31,58,65,76,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A10:I10
+8,39.7,7,13,17,36,60,66,81,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A11:I11
+9,39,5,11,14,34,62,67,82,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A12:I12
+10,40.3,6,12,17,38,59,66,80,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A13:I13
+11,40.4,7,14,18,35,63,69,81,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A14:I14
+12,43.6,7,14,19,42,64,71,83,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A15:I15
+13,41,7,14,18,37,62,69,82,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A16:I16
+14,42.2,8,18,21,39,61,69,84,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A17:I17
+15,43.4,7,16,19,40,67,72,84,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A18:I18
+16,41.9,8,15,18,40,63,68,82,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A19:I19
+17,44.1,8,18,22,42,67,72,81,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A20:I20
+18,44.5,7,15,20,43,67,73,87,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A21:I21
+19,43.8,10,17,21,42,63,69,84,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A22:I22
+20,43.2,9,18,20,38,64,71,84,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A23:I23
+21,46.8,11,22,26,44,66,74,88,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A24:I24
+22,44.9,8,18,23,43,65,70,83,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A25:I25
+23,46.2,12,18,23,45,68,73,85,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A26:I26
+24,46.6,10,19,24,46,68,72,84,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A27:I27
+25,43.9,7,17,20,42,67,72,83,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A28:I28
+26,45.5,11,19,24,43,66,71,83,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A29:I29
+27,46.1,11,20,24,45,67,71,83,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A30:I30
+28,47.1,10,20,25,46,67,75,86,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A31:I31
+29,45.8,10,19,23,44,68,72,84,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A32:I32
+30,45.7,9,19,24,44,67,73,84,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A33:I33
+31,47.5,11,20,25,46,69,74,85,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A34:I34
+32,46.5,12,22,26,44,66,73,83,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A35:I35
+33,47.8,9,19,25,46,71,76,88,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A36:I36
+34,45.7,8,20,25,44,67,71,85,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A37:I37
+35,47.6,10,20,25,48,70,75,84,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A38:I38
+36,46.2,11,22,25,46,65,71,83,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A39:I39
+37,49.3,9,21,25,50,75,79,88,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A40:I40
+38,45.7,11,20,23,45,66,73,82,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A41:I41
+39,48.8,12,23,27,46,70,76,86,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A42:I42
+40,47.3,13,20,26,47,68,74,86,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A43:I43
+41,49.2,14,24,27,48,70,76,89,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A44:I44
+42,48.7,14,23,28,48,69,73,86,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A45:I45
+43,50.1,14,23,27,50,72,77,88,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A46:I46
+44,50.4,10,23,28,51,74,80,88,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A47:I47
+45,47.5,11,22,26,46,68,73,88,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A48:I48
+46,49.9,14,21,26,50,74,78,89,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A49:I49
+47,51.2,14,26,29,50,74,79,89,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A50:I50
+48,51.4,16,29,33,52,72,76,86,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A51:I51
+49,50.1,14,24,29,49,71,77,87,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A52:I52
+50,52.5,14,26,32,54,74,78,89,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A53:I53
+51,50.1,11,22,27,50,72,79,89,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A54:I54
+52,50.9,11,24,29,53,73,78,89,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A55:I55
+53,52.4,15,23,29,54,77,80,88,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A56:I56
+54,52.5,17,27,31,53,75,79,87,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A57:I57
+55,52.1,14,25,29,53,75,80,89,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A58:I58
+56,53.4,18,27,33,53,75,80,89,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A59:I59
+57,51.7,15,26,30,53,72,79,88,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A60:I60
+58,50.6,13,24,29,50,73,77,87,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A61:I61
+59,52.2,14,25,32,54,74,78,87,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A62:I62
+60,53.8,14,27,32,54,78,82,92,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A63:I63
+61,54.1,13,27,34,54,77,80,89,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A64:I64
+62,52.7,14,27,30,55,75,79,89,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A65:I65
+63,52,12,23,27,53,74,78,90,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A66:I66
+64,55.5,16,28,32,58,77,83,91,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A67:I67
+65,55.7,16,28,35,59,78,83,92,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A68:I68
+66,54.2,14,26,31,55,79,83,91,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A69:I69
+67,54.5,13,27,32,58,78,82,90,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A70:I70
+68,54.8,15,26,31,57,80,84,92,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A71:I71
+69,55.2,13,26,31,58,80,83,91,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A72:I72
+70,55.1,14,25,30,58,81,84,91,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A73:I73
+71,56.3,14,27,33,58,81,84,93,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A74:I74
+72,55,15,26,31,58,79,83,91,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A75:I75
+73,54.2,13,25,31,56,79,83,91,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A76:I76
+74,56,17,28,32,58,81,84,92,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A77:I77
+75,56,13,27,34,58,80,83,92,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A78:I78
+76,55.7,14,23,30,61,80,84,92,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A79:I79
+77,56.4,13,28,33,61,80,84,92,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A80:I80
+78,56.1,13,23,27,61,82,87,94,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A81:I81
+79,55.9,14,26,32,57,82,85,93,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A82:I82
+80,55,12,24,31,57,82,86,93,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A83:I83
+81,56.2,12,23,32,59,82,85,92,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A84:I84
+82,56.4,13,24,30,60,84,87,95,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A85:I85
+83,57.8,13,26,31,63,85,89,95,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A86:I86
+84,58.4,11,27,34,64,84,87,93,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A87:I87
+85,57.3,12,24,32,61,84,87,94,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A88:I88
+86,57.9,13,24,33,64,85,87,94,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A89:I89
+87,58.7,14,30,36,63,84,88,94,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A90:I90
+88,56.4,11,20,27,61,84,88,94,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A91:I91
+89,58.7,12,25,31,65,87,90,95,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A92:I92
+90,57.5,15,23,29,63,85,88,94,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A93:I93
+91,57.8,10,23,30,64,84,88,94,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A94:I94
+92,59.9,13,23,31,69,87,91,96,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A95:I95
+93,63.3,16,33,40,72,90,92,97,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A96:I96
+94,58.8,11,26,33,64,87,91,97,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A97:I97
+95,61.9,14,27,34,70,90,92,96,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A98:I98
+96,60.4,11,23,33,70,88,91,96,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A99:I99
+97,58.7,9,19,26,66,88,91,97,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A100:I100
+98,61.8,10,24,34,70,91,93,98,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A101:I101
+99,62.8,13,23,31,74,91,93,97,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A102:I102
+100,63.2,11,21,32,76,92,95,98,percentile_rank_0_to_100,1989,1992,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 2,A103:I103
+
+===== FIN DOCUMENT =====
+
+===== DOCUMENT =====
+{"origin": "GitHub privé", "source": "BASE", "commit": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29", "source_path": "data/social/insee_ia73_complement3_mobility_by_social_context.csv", "git_blob_sha": "b902f08336f46169c96e456b531f913c3f6cb194", "sha256": "a18b0fb2ca18494b1d696621940d028e4c08b49c2305900b5aea2d719fcf2f33", "bytes": 9171}
+===== CONTENU EXACT =====
+context_variable_as_published,category_as_published,upward_mobility_pct,expanded_upward_mobility_pct,downward_mobility_pct,sticky_floor_pct,different_quintile_pct,rank_rank_slope,expected_child_rank_if_parent_rank25,child_birth_year_min,child_birth_year_max,child_income_year,parent_income_year,evidence_type,source_url,source_sheet,source_cells
+Sexe (enfant),Homme,15,36,18,27,74,0.2,48.2,1989,1992,2018,2010,observational_subgroup_summary_not_joint_adjusted_risk,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 3,A5:H5
+Sexe (enfant),Femme,8,24,17,34,72,0.25,41.2,1989,1992,2018,2010,observational_subgroup_summary_not_joint_adjusted_risk,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 3,A6:H6
+Revenus du capital (parent),Inférieur à D5,10,27,18,33,73,0.23,42.5,1989,1992,2018,2010,observational_subgroup_summary_not_joint_adjusted_risk,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 3,A8:H8
+Revenus du capital (parent),D5-D9,15,36,17,24,74,0.16,49,1989,1992,2018,2010,observational_subgroup_summary_not_joint_adjusted_risk,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 3,A9:H9
+Revenus du capital (parent),Supérieur à D9,24,42,17,25,69,0.14,52.1,1989,1992,2018,2010,observational_subgroup_summary_not_joint_adjusted_risk,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 3,A10:H10
+Statut d'occupation du logement (parent),Propriétaire,15,34,17,24,74,0.18,47.6,1989,1992,2018,2010,observational_subgroup_summary_not_joint_adjusted_risk,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 3,A12:H12
+Statut d'occupation du logement (parent),Locataire secteur social,8,23,19,38,71,0.26,39.6,1989,1992,2018,2010,observational_subgroup_summary_not_joint_adjusted_risk,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 3,A13:H13
+Statut d'occupation du logement (parent),Locataire secteur privé,10,26,20,34,72,0.22,42,1989,1992,2018,2010,observational_subgroup_summary_not_joint_adjusted_risk,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 3,A14:H14
+Mobilié géographique (enfant),Immobile,12,31,17,29,73,0.22,45.6,1989,1992,2018,2010,observational_subgroup_summary_not_joint_adjusted_risk,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 3,A16:H16
+Mobilié géographique (enfant),Mobile,16,34,18,29,73,0.19,46.4,1989,1992,2018,2010,observational_subgroup_summary_not_joint_adjusted_risk,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 3,A17:H17
+Statut migratoire (parent),Non immigré,10,30,17,27,73,0.22,45.6,1989,1992,2018,2010,observational_subgroup_summary_not_joint_adjusted_risk,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 3,A19:H19
+Statut migratoire (parent),Immigré,15,33,24,33,73,0.18,45.4,1989,1992,2018,2010,observational_subgroup_summary_not_joint_adjusted_risk,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 3,A20:H20
+Statut migratoire (parent),Non renseigné,12,29,17,32,73,0.24,43.7,1989,1992,2018,2010,observational_subgroup_summary_not_joint_adjusted_risk,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 3,A21:H21
+Continent de naissance du parent immigré,Afrique du Nord,14,30,32,39,69,0.2,42.7,1989,1992,2018,2010,observational_subgroup_summary_not_joint_adjusted_risk,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 3,A23:H23
+Continent de naissance du parent immigré,Afrique subsaharienne,13,27,32,34,74,0.1,39.3,1989,1992,2018,2010,observational_subgroup_summary_not_joint_adjusted_risk,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 3,A24:H24
+Continent de naissance du parent immigré,Asie,16,38,27,30,72,0.17,46.9,1989,1992,2018,2010,observational_subgroup_summary_not_joint_adjusted_risk,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 3,A25:H25
+Continent de naissance du parent immigré,Europe & Amérique,15,38,24,22,78,0.1,48.8,1989,1992,2018,2010,observational_subgroup_summary_not_joint_adjusted_risk,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 3,A26:H26
+Continent de naissance du parent immigré,Autre immigré (Océanie),16,34,19,31,74,0.19,47.5,1989,1992,2018,2010,observational_subgroup_summary_not_joint_adjusted_risk,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 3,A27:H27
+Diplôme (parent),Sans diplôme,10,26,15,34,72,0.22,42,1989,1992,2018,2010,observational_subgroup_summary_not_joint_adjusted_risk,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 3,A29:H29
+Diplôme (parent),Inférieur au baccalauréat,11,30,15,26,74,0.2,46.2,1989,1992,2018,2010,observational_subgroup_summary_not_joint_adjusted_risk,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 3,A30:H30
+Diplôme (parent),Baccalauréat ou équivalent,17,38,16,23,75,0.13,49.7,1989,1992,2018,2010,observational_subgroup_summary_not_joint_adjusted_risk,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 3,A31:H31
+Diplôme (parent),Supérieur au baccalauréat,17,38,18,29,71,0.19,47.6,1989,1992,2018,2010,observational_subgroup_summary_not_joint_adjusted_risk,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 3,A32:H32
+Diplôme (parent),Non renseigné,12,28,17,32,73,0.24,43.6,1989,1992,2018,2010,observational_subgroup_summary_not_joint_adjusted_risk,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 3,A33:H33
+Catégorie socioprofessionnelle (parent),Agriculteur,14,36,13,18,79,0.16,51.3,1989,1992,2018,2010,observational_subgroup_summary_not_joint_adjusted_risk,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 3,A35:H35
+Catégorie socioprofessionnelle (parent),Indépendant,16,35,15,23,74,0.15,48.4,1989,1992,2018,2010,observational_subgroup_summary_not_joint_adjusted_risk,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 3,A36:H36
+Catégorie socioprofessionnelle (parent),Cadre,23,41,18,22,69,0.15,50.1,1989,1992,2018,2010,observational_subgroup_summary_not_joint_adjusted_risk,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 3,A37:H37
+Catégorie socioprofessionnelle (parent),Profession intermédiaire,12,33,18,24,75,0.18,47.6,1989,1992,2018,2010,observational_subgroup_summary_not_joint_adjusted_risk,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 3,A38:H38
+Catégorie socioprofessionnelle (parent),Employé,12,29,18,29,74,0.17,45.3,1989,1992,2018,2010,observational_subgroup_summary_not_joint_adjusted_risk,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 3,A39:H39
+Catégorie socioprofessionnelle (parent),Ouvrier,10,29,14,31,73,0.26,44.2,1989,1992,2018,2010,observational_subgroup_summary_not_joint_adjusted_risk,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 3,A40:H40
+Catégorie socioprofessionnelle (parent),Autre,10,28,18,38,73,0.22,40.3,1989,1992,2018,2010,observational_subgroup_summary_not_joint_adjusted_risk,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 3,A41:H41
+Catégorie socioprofessionnelle (parent),Non renseigné,12,28,17,32,73,0.24,43.6,1989,1992,2018,2010,observational_subgroup_summary_not_joint_adjusted_risk,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 3,A42:H42
+Situation familiale (parent),Couple avec 1 ou 2 enfants,13,32,17,27,73,0.21,46.6,1989,1992,2018,2010,observational_subgroup_summary_not_joint_adjusted_risk,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 3,A44:H44
+Situation familiale (parent),Couple avec 3 enfants ou plus,12,31,16,29,72,0.25,45.5,1989,1992,2018,2010,observational_subgroup_summary_not_joint_adjusted_risk,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 3,A45:H45
+Situation familiale (parent),Famille monoparentale,10,25,21,35,74,0.21,41.1,1989,1992,2018,2010,observational_subgroup_summary_not_joint_adjusted_risk,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 3,A46:H46
+Situation familiale (parent),Ménages complexes,11,25,19,37,73,0.21,41.9,1989,1992,2018,2010,observational_subgroup_summary_not_joint_adjusted_risk,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 3,A47:H47
+population_ensemble,Ensemble,12,30,17,31,73,0.23,44.6,1989,1992,2018,2010,observational_subgroup_summary_not_joint_adjusted_risk,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 3,A48:H48
+
+===== FIN DOCUMENT =====
+
+===== DOCUMENT =====
+{"origin": "GitHub privé", "source": "BASE", "commit": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29", "source_path": "data/social/insee_ia73_complement4_mobility_by_region.csv", "git_blob_sha": "83384f9a98d6225e41311459fc6f88bab5b484cd", "sha256": "b3d2659e5666a4217f2487485e10d3a0f5f5a6b549bfe0475800a01f3de4e08f", "bytes": 2657}
+===== CONTENU EXACT =====
+region_2010_as_published,upward_mobility_pct,expanded_upward_mobility_pct,downward_mobility_pct,sticky_floor_pct,different_quintile_pct,rank_rank_slope,expected_child_rank_if_parent_rank25,child_birth_year_min,child_birth_year_max,child_income_year,parent_income_year,region_year,evidence_type,source_url,source_sheet,source_cells
+Auvergne-Rhone-Alpes,11,32,16,30,73,0.23,46,1989,1992,2018,2010,2010,observational_regional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 4,A4:H4
+Bourgogne-Franche-Comte,11,33,15,28,74,0.21,47.8,1989,1992,2018,2010,2010,observational_regional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 4,A5:H5
+Bretagne,10,29,17,23,72,0.2,46.3,1989,1992,2018,2010,2010,observational_regional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 4,A6:H6
+Centre-Val de Loire,10,29,14,28,75,0.22,45.1,1989,1992,2018,2010,2010,observational_regional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 4,A7:H7
+Grand Est,9,27,18,35,72,0.27,42,1989,1992,2018,2010,2010,observational_regional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 4,A8:H8
+Hauts-de-France,7,24,16,35,71,0.28,41.2,1989,1992,2018,2010,2010,observational_regional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 4,A9:H9
+Ile-de-France,21,38,17,30,72,0.19,48.5,1989,1992,2018,2010,2010,observational_regional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 4,A10:H10
+Normandie,8,29,18,30,75,0.25,44.1,1989,1992,2018,2010,2010,observational_regional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 4,A11:H11
+Nouvelle-Aquitaine,10,27,20,27,75,0.15,44.5,1989,1992,2018,2010,2010,observational_regional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 4,A12:H12
+Occitanie,10,26,20,32,73,0.22,42.3,1989,1992,2018,2010,2010,observational_regional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 4,A13:H13
+Pays de la Loire,12,33,15,18,75,0.16,47.9,1989,1992,2018,2010,2010,observational_regional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 4,A14:H14
+Provence-Alpes-Cote d'Azur,11,27,19,35,74,0.24,42.7,1989,1992,2018,2010,2010,observational_regional_summary,https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx,Tableau complémentaire 4,A15:H15
+
+===== FIN DOCUMENT =====
+
+===== DOCUMENT =====
+{"origin": "GitHub privé", "source": "BASE", "commit": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29", "source_path": "data/social/insee_ia73_fig1_income_rank_by_parent_ventile.csv", "git_blob_sha": "57842b3f7e4a9a543f03b38e2497bdab84a234c2", "sha256": "960ad324ac6cdb366ddc7a02449592d73d4d4e470013a6e15deadef222ad95f2", "bytes": 3097}
+===== CONTENU EXACT =====
+parent_income_ventile,child_income_mean_rank,child_income_q25_rank,child_income_median_rank,child_income_q75_rank,rank_unit,child_birth_year,child_income_year,parent_income_year,evidence_type,source_url,source_figure,source_row_label,extraction_line
+1,38,11,31,61,percentile_rank_0_to_100,1990,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/6441712,1,1,84
+2,41,18,38,63,percentile_rank_0_to_100,1990,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/6441712,1,2,85
+3,43,19,40,66,percentile_rank_0_to_100,1990,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/6441712,1,3,86
+4,43,18,40,66,percentile_rank_0_to_100,1990,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/6441712,1,4,87
+5,45,22,43,66,percentile_rank_0_to_100,1990,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/6441712,1,5,88
+6,46,22,43,69,percentile_rank_0_to_100,1990,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/6441712,1,6,89
+7,44,24,42,65,percentile_rank_0_to_100,1990,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/6441712,1,7,90
+8,45,23,42,67,percentile_rank_0_to_100,1990,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/6441712,1,8,91
+9,50,28,49,71,percentile_rank_0_to_100,1990,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/6441712,1,9,92
+10,49,29,48,69,percentile_rank_0_to_100,1990,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/6441712,1,10,93
+11,52,28,53,76,percentile_rank_0_to_100,1990,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/6441712,1,11,94
+12,53,33,52,74,percentile_rank_0_to_100,1990,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/6441712,1,12,95
+13,55,31,58,77,percentile_rank_0_to_100,1990,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/6441712,1,13,96
+14,55,32,57,78,percentile_rank_0_to_100,1990,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/6441712,1,14,97
+15,55,31,57,80,percentile_rank_0_to_100,1990,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/6441712,1,15,98
+16,56,32,58,81,percentile_rank_0_to_100,1990,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/6441712,1,16,99
+17,57,34,61,82,percentile_rank_0_to_100,1990,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/6441712,1,17,100
+18,59,37,65,85,percentile_rank_0_to_100,1990,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/6441712,1,18,101
+19,63,38,72,89,percentile_rank_0_to_100,1990,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/6441712,1,19,102
+20,63,37,74,91,percentile_rank_0_to_100,1990,2018,2010,observational_conditional_summary,https://www.insee.fr/fr/statistiques/6441712,1,20,103
+
+===== FIN DOCUMENT =====
+
+===== DOCUMENT =====
+{"origin": "GitHub privé", "source": "BASE", "commit": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29", "source_path": "data/social/insee_ia73_fig2_income_mobility_quintiles.csv", "git_blob_sha": "caf9a73bac232f57c28509488981eab0f1859b13", "sha256": "995c49f1a68409d8de4c01ec4630e438ea69c8d9eb6974be91eef1427afccef5", "bytes": 4962}
+===== CONTENU EXACT =====
+parent_income_quintile,child_income_quintile,quintile_change,percentage_as_published,probability_as_published,parent_context_sum_pct,quality_status,ready_for_categorical_sampling,child_birth_year,child_income_year,parent_income_year,evidence_type,source_url,source_figure,source_row_label,extraction_line
+1,1,0,31.1,0.311,100.0,published_context_sum_100,true,1990,2018,2010,observational_conditional_probability,https://www.insee.fr/fr/statistiques/6441712,2,reste dans le même cinquième,137
+1,2,1,22.4,0.224,100.0,published_context_sum_100,true,1990,2018,2010,observational_conditional_probability,https://www.insee.fr/fr/statistiques/6441712,2,monte d'un cinquième,138
+1,3,2,18.8,0.188,100.0,published_context_sum_100,true,1990,2018,2010,observational_conditional_probability,https://www.insee.fr/fr/statistiques/6441712,2,monte de 2 cinquièmes,139
+1,4,3,15.4,0.154,100.0,published_context_sum_100,true,1990,2018,2010,observational_conditional_probability,https://www.insee.fr/fr/statistiques/6441712,2,monte de 3 cinquièmes,140
+1,5,4,12.3,0.123,100.0,published_context_sum_100,true,1990,2018,2010,observational_conditional_probability,https://www.insee.fr/fr/statistiques/6441712,2,monte de 4 cinquièmes,141
+2,1,-1,22.7,0.227,100.0,published_context_sum_100,true,1990,2018,2010,observational_conditional_probability,https://www.insee.fr/fr/statistiques/6441712,2,descend de 1 cinquième,136
+2,2,0,25.0,0.25,100.0,published_context_sum_100,true,1990,2018,2010,observational_conditional_probability,https://www.insee.fr/fr/statistiques/6441712,2,reste dans le même cinquième,137
+2,3,1,21.8,0.218,100.0,published_context_sum_100,true,1990,2018,2010,observational_conditional_probability,https://www.insee.fr/fr/statistiques/6441712,2,monte d'un cinquième,138
+2,4,2,17.7,0.177,100.0,published_context_sum_100,true,1990,2018,2010,observational_conditional_probability,https://www.insee.fr/fr/statistiques/6441712,2,monte de 2 cinquièmes,139
+2,5,3,12.8,0.128,100.0,published_context_sum_100,true,1990,2018,2010,observational_conditional_probability,https://www.insee.fr/fr/statistiques/6441712,2,monte de 3 cinquièmes,140
+3,1,-2,15.9,0.159,100.0,published_context_sum_100,true,1990,2018,2010,observational_conditional_probability,https://www.insee.fr/fr/statistiques/6441712,2,descend de 2 cinquièmes,135
+3,2,-1,21.5,0.215,100.0,published_context_sum_100,true,1990,2018,2010,observational_conditional_probability,https://www.insee.fr/fr/statistiques/6441712,2,descend de 1 cinquième,136
+3,3,0,24.1,0.241,100.0,published_context_sum_100,true,1990,2018,2010,observational_conditional_probability,https://www.insee.fr/fr/statistiques/6441712,2,reste dans le même cinquième,137
+3,4,1,21.3,0.213,100.0,published_context_sum_100,true,1990,2018,2010,observational_conditional_probability,https://www.insee.fr/fr/statistiques/6441712,2,monte d'un cinquième,138
+3,5,2,17.2,0.172,100.0,published_context_sum_100,true,1990,2018,2010,observational_conditional_probability,https://www.insee.fr/fr/statistiques/6441712,2,monte de 2 cinquièmes,139
+4,1,-3,14.8,0.148,99.6,published_context_sum_inconsistent,false,1990,2018,2010,observational_conditional_probability,https://www.insee.fr/fr/statistiques/6441712,2,descend de 3 cinquièmes,134
+4,2,-2,18.5,0.185,99.6,published_context_sum_inconsistent,false,1990,2018,2010,observational_conditional_probability,https://www.insee.fr/fr/statistiques/6441712,2,descend de 2 cinquièmes,135
+4,3,-1,20.1,0.201,99.6,published_context_sum_inconsistent,false,1990,2018,2010,observational_conditional_probability,https://www.insee.fr/fr/statistiques/6441712,2,descend de 1 cinquième,136
+4,4,0,23.1,0.231,99.6,published_context_sum_inconsistent,false,1990,2018,2010,observational_conditional_probability,https://www.insee.fr/fr/statistiques/6441712,2,reste dans le même cinquième,137
+4,5,1,23.1,0.231,99.6,published_context_sum_inconsistent,false,1990,2018,2010,observational_conditional_probability,https://www.insee.fr/fr/statistiques/6441712,2,monte d'un cinquième,138
+5,1,-4,15.5,0.155,100.0,published_context_sum_100,true,1990,2018,2010,observational_conditional_probability,https://www.insee.fr/fr/statistiques/6441712,2,descend de 4 cinquièmes,133
+5,2,-3,12.6,0.126,100.0,published_context_sum_100,true,1990,2018,2010,observational_conditional_probability,https://www.insee.fr/fr/statistiques/6441712,2,descend de 3 cinquièmes,134
+5,3,-2,15.2,0.152,100.0,published_context_sum_100,true,1990,2018,2010,observational_conditional_probability,https://www.insee.fr/fr/statistiques/6441712,2,descend de 2 cinquièmes,135
+5,4,-1,22.5,0.225,100.0,published_context_sum_100,true,1990,2018,2010,observational_conditional_probability,https://www.insee.fr/fr/statistiques/6441712,2,descend de 1 cinquième,136
+5,5,0,34.2,0.342,100.0,published_context_sum_100,true,1990,2018,2010,observational_conditional_probability,https://www.insee.fr/fr/statistiques/6441712,2,reste dans le même cinquième,137
+
+===== FIN DOCUMENT =====
+
+===== DOCUMENT =====
+{"origin": "GitHub privé", "source": "BASE", "commit": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29", "source_path": "data/social/insee_ia73_fig3_adjusted_relative_risks.csv", "git_blob_sha": "fe53ecc1179ad9d536ac401c7f9dde02101aa374", "sha256": "29532b0de7e2573b2d1ac2b2dbf1471d8f10e82d01a0f0ea425128347cc83d15", "bytes": 9511}
+===== CONTENU EXACT =====
+context_variable_as_published,category_as_published,is_reference_category,risk_ratio,ci95_low,ci95_high,effect_measure,outcome,child_birth_year_min,child_birth_year_max,child_income_year,parent_income_year,evidence_type,source_url,source_figure,source_row_label,extraction_line
+Sexe (enfant),Homme (Réf.),true,1.00,1.00,1.00,adjusted_relative_risk_modified_poisson,child_top40_given_parent_bottom40,1989,1992,2018,2010,observational_adjusted_association,https://www.insee.fr/fr/statistiques/6441712,3,Homme (Réf.),169
+Sexe (enfant),Femme,false,0.68,0.63,0.74,adjusted_relative_risk_modified_poisson,child_top40_given_parent_bottom40,1989,1992,2018,2010,observational_adjusted_association,https://www.insee.fr/fr/statistiques/6441712,3,Femme,170
+Situation familiale (parent),Couple avec 1 ou 2 enfants (Réf.),true,1.00,1.00,1.00,adjusted_relative_risk_modified_poisson,child_top40_given_parent_bottom40,1989,1992,2018,2010,observational_adjusted_association,https://www.insee.fr/fr/statistiques/6441712,3,Couple avec 1 ou 2 enfants (Réf.),173
+Situation familiale (parent),Couple 3 enfants ou plus,false,0.91,0.83,0.99,adjusted_relative_risk_modified_poisson,child_top40_given_parent_bottom40,1989,1992,2018,2010,observational_adjusted_association,https://www.insee.fr/fr/statistiques/6441712,3,Couple 3 enfants ou plus,174
+Situation familiale (parent),Famille monoparentale,false,0.81,0.71,0.92,adjusted_relative_risk_modified_poisson,child_top40_given_parent_bottom40,1989,1992,2018,2010,observational_adjusted_association,https://www.insee.fr/fr/statistiques/6441712,3,Famille monoparentale,175
+Situation familiale (parent),Ménage complexe,false,0.71,0.59,0.86,adjusted_relative_risk_modified_poisson,child_top40_given_parent_bottom40,1989,1992,2018,2010,observational_adjusted_association,https://www.insee.fr/fr/statistiques/6441712,3,Ménage complexe,176
+Dixième de revenus du capital (parent),Inférieur à D5 (Réf.),true,1.00,1.00,1.00,adjusted_relative_risk_modified_poisson,child_top40_given_parent_bottom40,1989,1992,2018,2010,observational_adjusted_association,https://www.insee.fr/fr/statistiques/6441712,3,Inférieur à D5 (Réf.),179
+Dixième de revenus du capital (parent),De D5 à D9,false,1.25,1.15,1.36,adjusted_relative_risk_modified_poisson,child_top40_given_parent_bottom40,1989,1992,2018,2010,observational_adjusted_association,https://www.insee.fr/fr/statistiques/6441712,3,De D5 à D9,180
+Dixième de revenus du capital (parent),Supérieur à D9,false,1.24,1.07,1.43,adjusted_relative_risk_modified_poisson,child_top40_given_parent_bottom40,1989,1992,2018,2010,observational_adjusted_association,https://www.insee.fr/fr/statistiques/6441712,3,Supérieur à D9,181
+Mobilité géographique (enfant),Immobile (Réf.),true,1.00,1.00,1.00,adjusted_relative_risk_modified_poisson,child_top40_given_parent_bottom40,1989,1992,2018,2010,observational_adjusted_association,https://www.insee.fr/fr/statistiques/6441712,3,Immobile (Réf.),184
+Mobilité géographique (enfant),Mobile,false,1.08,0.99,1.18,adjusted_relative_risk_modified_poisson,child_top40_given_parent_bottom40,1989,1992,2018,2010,observational_adjusted_association,https://www.insee.fr/fr/statistiques/6441712,3,Mobile,185
+Ascendance migratoire (parent),Non immigré (Réf.),true,1.00,1.00,1.00,adjusted_relative_risk_modified_poisson,child_top40_given_parent_bottom40,1989,1992,2018,2010,observational_adjusted_association,https://www.insee.fr/fr/statistiques/6441712,3,Non immigré (Réf.),188
+Ascendance migratoire (parent),Immigré,false,1.16,1.03,1.30,adjusted_relative_risk_modified_poisson,child_top40_given_parent_bottom40,1989,1992,2018,2010,observational_adjusted_association,https://www.insee.fr/fr/statistiques/6441712,3,Immigré,189
+Diplôme (parent),Pas de diplome (Réf.),true,1.00,1.00,1.00,adjusted_relative_risk_modified_poisson,child_top40_given_parent_bottom40,1989,1992,2018,2010,observational_adjusted_association,https://www.insee.fr/fr/statistiques/6441712,3,Pas de diplome (Réf.),192
+Diplôme (parent),Inférieur au baccalauréat,false,1.14,1.02,1.27,adjusted_relative_risk_modified_poisson,child_top40_given_parent_bottom40,1989,1992,2018,2010,observational_adjusted_association,https://www.insee.fr/fr/statistiques/6441712,3,Inférieur au baccalauréat,193
+Diplôme (parent),Baccalauréat ou équivalent,false,1.34,1.17,1.54,adjusted_relative_risk_modified_poisson,child_top40_given_parent_bottom40,1989,1992,2018,2010,observational_adjusted_association,https://www.insee.fr/fr/statistiques/6441712,3,Baccalauréat ou équivalent,194
+Diplôme (parent),Supérieur au baccalauréat,false,1.35,1.17,1.55,adjusted_relative_risk_modified_poisson,child_top40_given_parent_bottom40,1989,1992,2018,2010,observational_adjusted_association,https://www.insee.fr/fr/statistiques/6441712,3,Supérieur au baccalauréat,195
+Catégorie socioprofessionnelle (parent),Profession intermédiaire (Réf.),true,1.00,1.00,1.00,adjusted_relative_risk_modified_poisson,child_top40_given_parent_bottom40,1989,1992,2018,2010,observational_adjusted_association,https://www.insee.fr/fr/statistiques/6441712,3,Profession intermédiaire (Réf.),198
+Catégorie socioprofessionnelle (parent),Agriculteur,false,0.88,0.71,1.08,adjusted_relative_risk_modified_poisson,child_top40_given_parent_bottom40,1989,1992,2018,2010,observational_adjusted_association,https://www.insee.fr/fr/statistiques/6441712,3,Agriculteur,199
+Catégorie socioprofessionnelle (parent),Indépendant,false,1.08,0.94,1.24,adjusted_relative_risk_modified_poisson,child_top40_given_parent_bottom40,1989,1992,2018,2010,observational_adjusted_association,https://www.insee.fr/fr/statistiques/6441712,3,Indépendant,200
+Catégorie socioprofessionnelle (parent),Cadre,false,1.00,0.86,1.18,adjusted_relative_risk_modified_poisson,child_top40_given_parent_bottom40,1989,1992,2018,2010,observational_adjusted_association,https://www.insee.fr/fr/statistiques/6441712,3,Cadre,201
+Catégorie socioprofessionnelle (parent),Employé,false,0.82,0.72,0.93,adjusted_relative_risk_modified_poisson,child_top40_given_parent_bottom40,1989,1992,2018,2010,observational_adjusted_association,https://www.insee.fr/fr/statistiques/6441712,3,Employé,202
+Catégorie socioprofessionnelle (parent),Ouvrier,false,0.83,0.74,0.93,adjusted_relative_risk_modified_poisson,child_top40_given_parent_bottom40,1989,1992,2018,2010,observational_adjusted_association,https://www.insee.fr/fr/statistiques/6441712,3,Ouvrier,203
+Région (enfant),Auvergne-Rhône-Alpes (Réf.),true,1.00,1.00,1.00,adjusted_relative_risk_modified_poisson,child_top40_given_parent_bottom40,1989,1992,2018,2010,observational_adjusted_association,https://www.insee.fr/fr/statistiques/6441712,3,Auvergne-Rhône-Alpes (Réf.),206
+Région (enfant),Bourgogne-Franche-Comté,false,1.04,0.86,1.27,adjusted_relative_risk_modified_poisson,child_top40_given_parent_bottom40,1989,1992,2018,2010,observational_adjusted_association,https://www.insee.fr/fr/statistiques/6441712,3,Bourgogne-Franche-Comté,207
+Région (enfant),Bretagne,false,0.85,0.70,1.03,adjusted_relative_risk_modified_poisson,child_top40_given_parent_bottom40,1989,1992,2018,2010,observational_adjusted_association,https://www.insee.fr/fr/statistiques/6441712,3,Bretagne,208
+Région (enfant),Centre-Val de Loire,false,1.01,0.81,1.26,adjusted_relative_risk_modified_poisson,child_top40_given_parent_bottom40,1989,1992,2018,2010,observational_adjusted_association,https://www.insee.fr/fr/statistiques/6441712,3,Centre-Val de Loire,209
+Région (enfant),Grand Est,false,0.92,0.77,1.08,adjusted_relative_risk_modified_poisson,child_top40_given_parent_bottom40,1989,1992,2018,2010,observational_adjusted_association,https://www.insee.fr/fr/statistiques/6441712,3,Grand Est,210
+Région (enfant),Hauts-de-France,false,0.73,0.61,0.86,adjusted_relative_risk_modified_poisson,child_top40_given_parent_bottom40,1989,1992,2018,2010,observational_adjusted_association,https://www.insee.fr/fr/statistiques/6441712,3,Hauts-de-France,211
+Région (enfant),Île-de-France,false,1.15,0.99,1.34,adjusted_relative_risk_modified_poisson,child_top40_given_parent_bottom40,1989,1992,2018,2010,observational_adjusted_association,https://www.insee.fr/fr/statistiques/6441712,3,Île-de-France,212
+Région (enfant),Normandie,false,0.96,0.79,1.16,adjusted_relative_risk_modified_poisson,child_top40_given_parent_bottom40,1989,1992,2018,2010,observational_adjusted_association,https://www.insee.fr/fr/statistiques/6441712,3,Normandie,213
+Région (enfant),Nouvelle-Aquitaine,false,0.89,0.75,1.06,adjusted_relative_risk_modified_poisson,child_top40_given_parent_bottom40,1989,1992,2018,2010,observational_adjusted_association,https://www.insee.fr/fr/statistiques/6441712,3,Nouvelle-Aquitaine,214
+Région (enfant),Occitanie,false,0.82,0.68,0.98,adjusted_relative_risk_modified_poisson,child_top40_given_parent_bottom40,1989,1992,2018,2010,observational_adjusted_association,https://www.insee.fr/fr/statistiques/6441712,3,Occitanie,215
+Région (enfant),Pays de la Loire,false,0.93,0.77,1.11,adjusted_relative_risk_modified_poisson,child_top40_given_parent_bottom40,1989,1992,2018,2010,observational_adjusted_association,https://www.insee.fr/fr/statistiques/6441712,3,Pays de la Loire,216
+Région (enfant),Provence-Alpes-Côte d’Azur,false,0.92,0.76,1.11,adjusted_relative_risk_modified_poisson,child_top40_given_parent_bottom40,1989,1992,2018,2010,observational_adjusted_association,https://www.insee.fr/fr/statistiques/6441712,3,Provence-Alpes-Côte d’Azur,217
+
+===== FIN DOCUMENT =====
+
+===== DOCUMENT =====
+{"origin": "GitHub privé", "source": "BASE", "commit": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29", "source_path": "data/social/insee_ia73_fig4_upward_mobility_by_region.csv", "git_blob_sha": "e6654a824f0dfcb8d10df2bc138a73b4e12aa336", "sha256": "1b20e3f81da364957aed739a9e7d5396dd6538cceb47f9df7014b8d505c026d8", "bytes": 2834}
+===== CONTENU EXACT =====
+region_2010_as_published,upward_mobility_pct,upward_mobility_probability,missing_reason,outcome,child_birth_year_min,child_birth_year_max,child_income_year,parent_income_year,region_year,evidence_type,source_url,source_figure,source_row_label,extraction_line
+Auvergne-Rhône-Alpes,10.8,0.108,,child_quintile5_given_parent_quintile1,1989,1992,2018,2010,2010,observational_conditional_probability,https://www.insee.fr/fr/statistiques/6441712,4,Auvergne-Rhône-Alpes,248
+Bourgogne-Franche-Comte,11.1,0.111,,child_quintile5_given_parent_quintile1,1989,1992,2018,2010,2010,observational_conditional_probability,https://www.insee.fr/fr/statistiques/6441712,4,Bourgogne-Franche-Comte,249
+Bretagne,10.4,0.104,,child_quintile5_given_parent_quintile1,1989,1992,2018,2010,2010,observational_conditional_probability,https://www.insee.fr/fr/statistiques/6441712,4,Bretagne,250
+Centre-Val de Loire,9.9,0.099,,child_quintile5_given_parent_quintile1,1989,1992,2018,2010,2010,observational_conditional_probability,https://www.insee.fr/fr/statistiques/6441712,4,Centre-Val de Loire,251
+Grand Est,8.8,0.088,,child_quintile5_given_parent_quintile1,1989,1992,2018,2010,2010,observational_conditional_probability,https://www.insee.fr/fr/statistiques/6441712,4,Grand Est,252
+Hauts-de-France,7.3,0.073,,child_quintile5_given_parent_quintile1,1989,1992,2018,2010,2010,observational_conditional_probability,https://www.insee.fr/fr/statistiques/6441712,4,Hauts-de-France,253
+Île-de-France,20.8,0.208,,child_quintile5_given_parent_quintile1,1989,1992,2018,2010,2010,observational_conditional_probability,https://www.insee.fr/fr/statistiques/6441712,4,Île-de-France,254
+Normandie,8.4,0.084,,child_quintile5_given_parent_quintile1,1989,1992,2018,2010,2010,observational_conditional_probability,https://www.insee.fr/fr/statistiques/6441712,4,Normandie,255
+Nouvelle-Aquitaine,9.9,0.099,,child_quintile5_given_parent_quintile1,1989,1992,2018,2010,2010,observational_conditional_probability,https://www.insee.fr/fr/statistiques/6441712,4,Nouvelle-Aquitaine,256
+Occitanie,9.9,0.099,,child_quintile5_given_parent_quintile1,1989,1992,2018,2010,2010,observational_conditional_probability,https://www.insee.fr/fr/statistiques/6441712,4,Occitanie,257
+Pays de la Loire,12.4,0.124,,child_quintile5_given_parent_quintile1,1989,1992,2018,2010,2010,observational_conditional_probability,https://www.insee.fr/fr/statistiques/6441712,4,Pays de la Loire,258
+Provence-Alpes-Cote d'Azur,11.0,0.11,,child_quintile5_given_parent_quintile1,1989,1992,2018,2010,2010,observational_conditional_probability,https://www.insee.fr/fr/statistiques/6441712,4,Provence-Alpes-Cote d'Azur,259
+Corse,,,données insuffisantes,child_quintile5_given_parent_quintile1,1989,1992,2018,2010,2010,observational_conditional_probability,https://www.insee.fr/fr/statistiques/6441712,4,Corse,260
+
+===== FIN DOCUMENT =====
+
+===== DOCUMENT =====
+{"origin": "GitHub privé", "source": "BASE", "commit": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29", "source_path": "data/social/manifest_evidence.json", "git_blob_sha": "4b4453b2f9f6525318e808ecee79a1adbe4d1112", "sha256": "bf21bbe180aa581e478363054119a6c5785fa36c8902443f84649da4b99cb1e5", "bytes": 7276}
+===== CONTENU EXACT =====
+{
+  "source_publication": "https://www.insee.fr/fr/statistiques/6441712",
+  "source_workbook": "https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx",
+  "observational_not_causal": true,
+  "files": [
+    {
+      "filename": "README.md",
+      "bytes": 10468,
+      "sha256": "ae8ed60d54d93e81219a572445d4b310a297dd97a4972408015f1e325f808094"
+    },
+    {
+      "filename": "extract_insee_ia73.py",
+      "bytes": 13208,
+      "sha256": "f1485623c6e04964c4e9ce1c92cc93d19b15b7b6ac12a2ceaa0c624bbc4a3f2a"
+    },
+    {
+      "filename": "extract_insee_workbook.py",
+      "bytes": 10087,
+      "sha256": "733514c979001375712f057aafa7a44a769c4e8d70b3af3447f4e321e4376321"
+    },
+    {
+      "filename": "ia73_official.xlsx",
+      "bytes": 37276,
+      "sha256": "f01129027970e024aa04530607be5cd0b16392882ef305e2c46a4b026e5dc435"
+    },
+    {
+      "filename": "insee_ia73_complement1_rank_by_parent_ventile.csv",
+      "bytes": 4436,
+      "sha256": "d3f7c1b4621a55e31b7c6d60f315aeb484d4b7b846a8fbd07e3f795a7a9338a6",
+      "columns": [
+        "parent_income_ventile",
+        "child_income_mean_rank",
+        "child_income_q10_rank",
+        "child_income_q20_rank",
+        "child_income_q25_rank",
+        "child_income_median_rank",
+        "child_income_q75_rank",
+        "child_income_q80_rank",
+        "child_income_q90_rank",
+        "rank_unit",
+        "child_birth_year_min",
+        "child_birth_year_max",
+        "child_income_year",
+        "parent_income_year",
+        "evidence_type",
+        "source_url",
+        "source_sheet",
+        "source_cells"
+      ],
+      "rows": 20
+    },
+    {
+      "filename": "insee_ia73_complement2_rank_by_parent_centile.csv",
+      "bytes": 20883,
+      "sha256": "245963455e890c57a115f5cf1ed85adcae1253da561f31448d33f2bb0220896e",
+      "columns": [
+        "parent_income_centile",
+        "child_income_mean_rank",
+        "child_income_q10_rank",
+        "child_income_q20_rank",
+        "child_income_q25_rank",
+        "child_income_median_rank",
+        "child_income_q75_rank",
+        "child_income_q80_rank",
+        "child_income_q90_rank",
+        "rank_unit",
+        "child_birth_year_min",
+        "child_birth_year_max",
+        "child_income_year",
+        "parent_income_year",
+        "evidence_type",
+        "source_url",
+        "source_sheet",
+        "source_cells"
+      ],
+      "rows": 100
+    },
+    {
+      "filename": "insee_ia73_complement3_mobility_by_social_context.csv",
+      "bytes": 9171,
+      "sha256": "a18b0fb2ca18494b1d696621940d028e4c08b49c2305900b5aea2d719fcf2f33",
+      "columns": [
+        "context_variable_as_published",
+        "category_as_published",
+        "upward_mobility_pct",
+        "expanded_upward_mobility_pct",
+        "downward_mobility_pct",
+        "sticky_floor_pct",
+        "different_quintile_pct",
+        "rank_rank_slope",
+        "expected_child_rank_if_parent_rank25",
+        "child_birth_year_min",
+        "child_birth_year_max",
+        "child_income_year",
+        "parent_income_year",
+        "evidence_type",
+        "source_url",
+        "source_sheet",
+        "source_cells"
+      ],
+      "rows": 36
+    },
+    {
+      "filename": "insee_ia73_complement4_mobility_by_region.csv",
+      "bytes": 2657,
+      "sha256": "b3d2659e5666a4217f2487485e10d3a0f5f5a6b549bfe0475800a01f3de4e08f",
+      "columns": [
+        "region_2010_as_published",
+        "upward_mobility_pct",
+        "expanded_upward_mobility_pct",
+        "downward_mobility_pct",
+        "sticky_floor_pct",
+        "different_quintile_pct",
+        "rank_rank_slope",
+        "expected_child_rank_if_parent_rank25",
+        "child_birth_year_min",
+        "child_birth_year_max",
+        "child_income_year",
+        "parent_income_year",
+        "region_year",
+        "evidence_type",
+        "source_url",
+        "source_sheet",
+        "source_cells"
+      ],
+      "rows": 12
+    },
+    {
+      "filename": "insee_ia73_fig1_income_rank_by_parent_ventile.csv",
+      "bytes": 3097,
+      "sha256": "960ad324ac6cdb366ddc7a02449592d73d4d4e470013a6e15deadef222ad95f2",
+      "columns": [
+        "parent_income_ventile",
+        "child_income_mean_rank",
+        "child_income_q25_rank",
+        "child_income_median_rank",
+        "child_income_q75_rank",
+        "rank_unit",
+        "child_birth_year",
+        "child_income_year",
+        "parent_income_year",
+        "evidence_type",
+        "source_url",
+        "source_figure",
+        "source_row_label",
+        "extraction_line"
+      ],
+      "rows": 20
+    },
+    {
+      "filename": "insee_ia73_fig2_income_mobility_quintiles.csv",
+      "bytes": 4962,
+      "sha256": "995c49f1a68409d8de4c01ec4630e438ea69c8d9eb6974be91eef1427afccef5",
+      "columns": [
+        "parent_income_quintile",
+        "child_income_quintile",
+        "quintile_change",
+        "percentage_as_published",
+        "probability_as_published",
+        "parent_context_sum_pct",
+        "quality_status",
+        "ready_for_categorical_sampling",
+        "child_birth_year",
+        "child_income_year",
+        "parent_income_year",
+        "evidence_type",
+        "source_url",
+        "source_figure",
+        "source_row_label",
+        "extraction_line"
+      ],
+      "rows": 25
+    },
+    {
+      "filename": "insee_ia73_fig3_adjusted_relative_risks.csv",
+      "bytes": 9511,
+      "sha256": "29532b0de7e2573b2d1ac2b2dbf1471d8f10e82d01a0f0ea425128347cc83d15",
+      "columns": [
+        "context_variable_as_published",
+        "category_as_published",
+        "is_reference_category",
+        "risk_ratio",
+        "ci95_low",
+        "ci95_high",
+        "effect_measure",
+        "outcome",
+        "child_birth_year_min",
+        "child_birth_year_max",
+        "child_income_year",
+        "parent_income_year",
+        "evidence_type",
+        "source_url",
+        "source_figure",
+        "source_row_label",
+        "extraction_line"
+      ],
+      "rows": 35
+    },
+    {
+      "filename": "insee_ia73_fig4_upward_mobility_by_region.csv",
+      "bytes": 2834,
+      "sha256": "1b20e3f81da364957aed739a9e7d5396dd6538cceb47f9df7014b8d505c026d8",
+      "columns": [
+        "region_2010_as_published",
+        "upward_mobility_pct",
+        "upward_mobility_probability",
+        "missing_reason",
+        "outcome",
+        "child_birth_year_min",
+        "child_birth_year_max",
+        "child_income_year",
+        "parent_income_year",
+        "region_year",
+        "evidence_type",
+        "source_url",
+        "source_figure",
+        "source_row_label",
+        "extraction_line"
+      ],
+      "rows": 13
+    },
+    {
+      "filename": "metadata_insee_ia73.json",
+      "bytes": 5927,
+      "sha256": "b7b67fab60ddbc126e4e271fa494057e39b19900a2552698da4a1348909ae76d"
+    },
+    {
+      "filename": "source_tables_insee_ia73.json",
+      "bytes": 11907,
+      "sha256": "bf9cb341a14fd523d140522037703b0e5d5856efc9785d26c88ae5cc9de2f905"
+    },
+    {
+      "filename": "validation_insee_ia73.json",
+      "bytes": 897,
+      "sha256": "f8bbfc642ff5971cc9ad1550d35397b435ede58dd3baf5e80bd2db2358b0d544"
+    },
+    {
+      "filename": "validation_workbook_insee_ia73.json",
+      "bytes": 25910,
+      "sha256": "b65061854bb90fb3e490c03a587fd18df12057e1b76286c55a933c8a806efbfd"
+    }
+  ]
+}
+
+===== FIN DOCUMENT =====
+
+===== DOCUMENT =====
+{"origin": "GitHub privé", "source": "BASE", "commit": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29", "source_path": "data/social/metadata_insee_ia73.json", "git_blob_sha": "440b80395b86f33e5d5685ee8351c28296690d28", "sha256": "b7b67fab60ddbc126e4e271fa494057e39b19900a2552698da4a1348909ae76d", "bytes": 5927}
+===== CONTENU EXACT =====
+{
+  "source": {
+    "source_url": "https://www.insee.fr/fr/statistiques/6441712",
+    "xlsx_url": "https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx",
+    "pdf_url": "https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.pdf",
+    "source_ref": "turn714805687view0",
+    "publication_date": "2022-05-18",
+    "authors": [
+      "Hicham Abbas",
+      "Michaël Sicsic"
+    ],
+    "source_series": "Insee Analyses 73",
+    "source_dataset": "Insee-DGFiP-Cnaf-Cnav-CCMSA, échantillon démographique permanent 2019",
+    "extraction_method": "Exact numerical table rows extracted from the primary publisher's HTML page returned by the web retrieval tool; no OCR; workbook retrieval by web tool failed."
+  },
+  "scope": {
+    "geography": "France métropolitaine",
+    "fiscal_attachment": "Children fiscally attached to a parent in 2010, 2011 or 2012",
+    "income_restriction": "Individual income nonnegative in 2018",
+    "figures_1_2_birth_cohort": [
+      1990
+    ],
+    "figures_3_4_birth_cohorts": [
+      1989,
+      1990,
+      1991,
+      1992
+    ],
+    "child_income_year": 2018,
+    "parent_income_year": 2010,
+    "region_year_figures_3_4": 2010,
+    "income_definition": "Net taxable individual employment and self-employment income plus unemployment benefits and pensions; not household disposable income; capital income is not included in this ranking measure.",
+    "parent_measure": "Mean of the two parents' individual incomes for jointly taxed married/PACS parents, otherwise the individual income of the parent of fiscal attachment.",
+    "ranks": "Children ranked within their same-age generation; parents ranked among parents of the corresponding child generation.",
+    "parent_covariates_fig3": "Migration background, education and occupational class of the highest-income parent, observed 1999–2012. Family situation and capital-income grouping observed in 2010; geographical mobility between birth and adulthood."
+  },
+  "tables": {
+    "figure_1": {
+      "rows": 20,
+      "unit": "percentile rank on published 0–100 scale",
+      "fit_use": "Conditional mean and three conditional quantiles by parent income ventile. These summaries do not identify a full conditional distribution.",
+      "sampling_uncertainty": "No confidence intervals, standard errors or cell sample sizes supplied in this table."
+    },
+    "figure_2": {
+      "rows": 25,
+      "unit": "percent; probability obtained only by division by 100",
+      "fit_use": "Conditional categorical income-rank mobility matrix. Parent context Q4 is flagged and excluded from direct sampling until an explicit coherence policy is applied.",
+      "sampling_uncertainty": "No confidence intervals, standard errors or cell sample sizes supplied in this table.",
+      "structural_marker": "The published /// entries represent impossible movement/parent combinations; they are not observed zero probabilities or missing cells of the complete 5×5 parent/child matrix."
+    },
+    "figure_3": {
+      "rows": 35,
+      "unit": "relative risk, dimensionless",
+      "fit_use": "Adjusted relative-risk targets with 95% confidence intervals; not absolute event probabilities and not odds ratios.",
+      "outcome": "Expanded upward mobility: parent bottom 40%, child top 40%",
+      "method": "Modified Poisson regression robust to variance misspecification, according to the source methods section.",
+      "unavailable": [
+        "Intercept or reference-group absolute risk",
+        "Coefficient covariance",
+        "Individual microdata",
+        "A causal identification strategy"
+      ],
+      "reference_rows": "1.00 and [1.00,1.00] are normalisation of reference categories, not empirical certainty."
+    },
+    "figure_4": {
+      "rows": 13,
+      "numeric_rows": 12,
+      "missing_rows": 1,
+      "unit": "percent; probability obtained only by division by 100",
+      "fit_use": "Conditional Bernoulli event probability by 2010 region, among children whose parents were in the first income quintile.",
+      "sampling_uncertainty": "No confidence intervals, standard errors or cell sample sizes supplied in this table.",
+      "missing": "Corse: données insuffisantes; keep null, never convert to zero."
+    }
+  },
+  "integrity": {
+    "source_extraction_sha256": "bf9cb341a14fd523d140522037703b0e5d5856efc9785d26c88ae5cc9de2f905",
+    "csv_sha256": {
+      "insee_ia73_fig1_income_rank_by_parent_ventile.csv": "960ad324ac6cdb366ddc7a02449592d73d4d4e470013a6e15deadef222ad95f2",
+      "insee_ia73_fig2_income_mobility_quintiles.csv": "995c49f1a68409d8de4c01ec4630e438ea69c8d9eb6974be91eef1427afccef5",
+      "insee_ia73_fig3_adjusted_relative_risks.csv": "29532b0de7e2573b2d1ac2b2dbf1471d8f10e82d01a0f0ea425128347cc83d15",
+      "insee_ia73_fig4_upward_mobility_by_region.csv": "1b20e3f81da364957aed739a9e7d5396dd6538cceb47f9df7014b8d505c026d8"
+    },
+    "source_row_identity": "Figure number and original row label are publisher-facing identifiers; extraction_line is a retrieval-tool line locator, not a row number in the workbook."
+  },
+  "restrictions": [
+    "These are descriptive or adjusted observational associations, never identified causal laws.",
+    "No portability to another country, cohort, 2030, or later simulated centuries is established by these tables.",
+    "Do not combine figures 1/2 and 3/4 as if they were the same birth-cohort sample.",
+    "Do not combine the standard upward-mobility outcome with the expanded outcome of figure 3.",
+    "Do not turn parent-ventile indices into measured parent-income amounts or within-bin empirical means.",
+    "Do not treat the overall study sample size as the sample size or effective sample size of every cell.",
+    "Do not average regional probabilities without the relevant conditional population weights.",
+    "Neither uncertainty from rounding nor missing sampling uncertainty should be replaced by invented confidence intervals."
+  ]
+}
+
+===== FIN DOCUMENT =====
+
+===== DOCUMENT =====
+{"origin": "GitHub privé", "source": "BASE", "commit": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29", "source_path": "data/social/source_tables_insee_ia73.json", "git_blob_sha": "db9eb86a1202df97c607cfac0b53f10eed29aa06", "sha256": "bf9cb341a14fd523d140522037703b0e5d5856efc9785d26c88ae5cc9de2f905", "bytes": 11907}
+===== CONTENU EXACT =====
+{
+  "source_url": "https://www.insee.fr/fr/statistiques/6441712",
+  "xlsx_url": "https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx",
+  "pdf_url": "https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.pdf",
+  "source_ref": "turn714805687view0",
+  "publication_date": "2022-05-18",
+  "authors": [
+    "Hicham Abbas",
+    "Michaël Sicsic"
+  ],
+  "source_series": "Insee Analyses 73",
+  "source_dataset": "Insee-DGFiP-Cnaf-Cnav-CCMSA, échantillon démographique permanent 2019",
+  "extraction_method": "Exact numerical table rows extracted from the primary publisher's HTML page returned by the web retrieval tool; no OCR; workbook retrieval by web tool failed.",
+  "tables": [
+    {
+      "figure": 1,
+      "title": "Position des enfants à 28 ans dans l'échelle des revenus en fonction de celle de leurs parents",
+      "rows": [
+        {
+          "line": 81,
+          "text": "Vingtième"
+        },
+        {
+          "line": 82,
+          "text": "de revenu des parents  | Moyenne  | 1^{er} quartile  | Médiane  | 3^{e} quartile"
+        },
+        {
+          "line": 83,
+          "text": "--- | --- | --- | --- | ---"
+        },
+        {
+          "line": 84,
+          "text": "1  | 38  | 11  | 31  | 61"
+        },
+        {
+          "line": 85,
+          "text": "2  | 41  | 18  | 38  | 63"
+        },
+        {
+          "line": 86,
+          "text": "3  | 43  | 19  | 40  | 66"
+        },
+        {
+          "line": 87,
+          "text": "4  | 43  | 18  | 40  | 66"
+        },
+        {
+          "line": 88,
+          "text": "5  | 45  | 22  | 43  | 66"
+        },
+        {
+          "line": 89,
+          "text": "6  | 46  | 22  | 43  | 69"
+        },
+        {
+          "line": 90,
+          "text": "7  | 44  | 24  | 42  | 65"
+        },
+        {
+          "line": 91,
+          "text": "8  | 45  | 23  | 42  | 67"
+        },
+        {
+          "line": 92,
+          "text": "9  | 50  | 28  | 49  | 71"
+        },
+        {
+          "line": 93,
+          "text": "10  | 49  | 29  | 48  | 69"
+        },
+        {
+          "line": 94,
+          "text": "11  | 52  | 28  | 53  | 76"
+        },
+        {
+          "line": 95,
+          "text": "12  | 53  | 33  | 52  | 74"
+        },
+        {
+          "line": 96,
+          "text": "13  | 55  | 31  | 58  | 77"
+        },
+        {
+          "line": 97,
+          "text": "14  | 55  | 32  | 57  | 78"
+        },
+        {
+          "line": 98,
+          "text": "15  | 55  | 31  | 57  | 80"
+        },
+        {
+          "line": 99,
+          "text": "16  | 56  | 32  | 58  | 81"
+        },
+        {
+          "line": 100,
+          "text": "17  | 57  | 34  | 61  | 82"
+        },
+        {
+          "line": 101,
+          "text": "18  | 59  | 37  | 65  | 85"
+        },
+        {
+          "line": 102,
+          "text": "19  | 63  | 38  | 72  | 89"
+        },
+        {
+          "line": 103,
+          "text": "20  | 63  | 37  | 74  | 91"
+        }
+      ]
+    },
+    {
+      "figure": 2,
+      "title": "Mobilité entre cinquièmes de revenu des parents et cinquièmes de revenu des enfants",
+      "rows": [
+        {
+          "line": 129,
+          "text": " | Cinquième de revenus des parents  |||||"
+        },
+        {
+          "line": 130,
+          "text": "--- | --- | --- | --- | --- | ---"
+        },
+        {
+          "line": 131,
+          "text": "^  | 1^{er}  | 2^{e}  | 3^{e}  | 4^{e}  | 5^{e}"
+        },
+        {
+          "line": 132,
+          "text": "--- | --- | --- | --- | --- | ---"
+        },
+        {
+          "line": 133,
+          "text": "descend de 4 cinquièmes  | ///  | ///  | ///  | ///  | 15,5"
+        },
+        {
+          "line": 134,
+          "text": "descend de 3 cinquièmes  | ///  | ///  | ///  | 14,8  | 12,6"
+        },
+        {
+          "line": 135,
+          "text": "descend de 2 cinquièmes  | ///  | ///  | 15,9  | 18,5  | 15,2"
+        },
+        {
+          "line": 136,
+          "text": "descend de 1 cinquième  | ///  | 22,7  | 21,5  | 20,1  | 22,5"
+        },
+        {
+          "line": 137,
+          "text": "reste dans le même cinquième  | 31,1  | 25,0  | 24,1  | 23,1  | 34,2"
+        },
+        {
+          "line": 138,
+          "text": "monte d'un cinquième  | 22,4  | 21,8  | 21,3  | 23,1  | ///"
+        },
+        {
+          "line": 139,
+          "text": "monte de 2 cinquièmes  | 18,8  | 17,7  | 17,2  | ///  | ///"
+        },
+        {
+          "line": 140,
+          "text": "monte de 3 cinquièmes  | 15,4  | 12,8  | ///  | ///  | ///"
+        },
+        {
+          "line": 141,
+          "text": "monte de 4 cinquièmes  | 12,3  | ///  | ///  | ///  | ///"
+        }
+      ]
+    },
+    {
+      "figure": 3,
+      "title": "Effets de différentes caractéristiques des enfants ou des parents sur la mobilité ascendante élargie",
+      "rows": [
+        {
+          "line": 163,
+          "text": " | Rapport de chance  | Intervalle de confiance à 95 %  ||"
+        },
+        {
+          "line": 164,
+          "text": "--- | --- | --- | ---"
+        },
+        {
+          "line": 165,
+          "text": "^  | ^  | Borne inférieure  | Borne supérieure"
+        },
+        {
+          "line": 166,
+          "text": "--- | --- | --- | ---"
+        },
+        {
+          "line": 167,
+          "text": "Sexe (enfant)  ||||"
+        },
+        {
+          "line": 168,
+          "text": "--- | --- | --- | ---"
+        },
+        {
+          "line": 169,
+          "text": "Homme (Réf.)  | 1,00  | 1,00  | 1,00"
+        },
+        {
+          "line": 170,
+          "text": "Femme  | 0,68  | 0,63  | 0,74"
+        },
+        {
+          "line": 171,
+          "text": "Situation familiale (parent)  ||||"
+        },
+        {
+          "line": 172,
+          "text": "--- | --- | --- | ---"
+        },
+        {
+          "line": 173,
+          "text": "Couple avec 1 ou 2 enfants (Réf.)  | 1,00  | 1,00  | 1,00"
+        },
+        {
+          "line": 174,
+          "text": "Couple 3 enfants ou plus  | 0,91  | 0,83  | 0,99"
+        },
+        {
+          "line": 175,
+          "text": "Famille monoparentale  | 0,81  | 0,71  | 0,92"
+        },
+        {
+          "line": 176,
+          "text": "Ménage complexe  | 0,71  | 0,59  | 0,86"
+        },
+        {
+          "line": 177,
+          "text": "Dixième de revenus du capital (parent)  ||||"
+        },
+        {
+          "line": 178,
+          "text": "--- | --- | --- | ---"
+        },
+        {
+          "line": 179,
+          "text": "Inférieur à D5 (Réf.)  | 1,00  | 1,00  | 1,00"
+        },
+        {
+          "line": 180,
+          "text": "De D5 à D9  | 1,25  | 1,15  | 1,36"
+        },
+        {
+          "line": 181,
+          "text": "Supérieur à D9  | 1,24  | 1,07  | 1,43"
+        },
+        {
+          "line": 182,
+          "text": "Mobilité géographique (enfant)  ||||"
+        },
+        {
+          "line": 183,
+          "text": "--- | --- | --- | ---"
+        },
+        {
+          "line": 184,
+          "text": "Immobile (Réf.)  | 1,00  | 1,00  | 1,00"
+        },
+        {
+          "line": 185,
+          "text": "Mobile  | 1,08  | 0,99  | 1,18"
+        },
+        {
+          "line": 186,
+          "text": "Ascendance migratoire (parent)  ||||"
+        },
+        {
+          "line": 187,
+          "text": "--- | --- | --- | ---"
+        },
+        {
+          "line": 188,
+          "text": "Non immigré (Réf.)  | 1,00  | 1,00  | 1,00"
+        },
+        {
+          "line": 189,
+          "text": "Immigré  | 1,16  | 1,03  | 1,30"
+        },
+        {
+          "line": 190,
+          "text": "Diplôme (parent)  ||||"
+        },
+        {
+          "line": 191,
+          "text": "--- | --- | --- | ---"
+        },
+        {
+          "line": 192,
+          "text": "Pas de diplome (Réf.)  | 1,00  | 1,00  | 1,00"
+        },
+        {
+          "line": 193,
+          "text": "Inférieur au baccalauréat  | 1,14  | 1,02  | 1,27"
+        },
+        {
+          "line": 194,
+          "text": "Baccalauréat ou équivalent  | 1,34  | 1,17  | 1,54"
+        },
+        {
+          "line": 195,
+          "text": "Supérieur au baccalauréat  | 1,35  | 1,17  | 1,55"
+        },
+        {
+          "line": 196,
+          "text": "Catégorie socioprofessionnelle (parent)  ||||"
+        },
+        {
+          "line": 197,
+          "text": "--- | --- | --- | ---"
+        },
+        {
+          "line": 198,
+          "text": "Profession intermédiaire (Réf.)  | 1,00  | 1,00  | 1,00"
+        },
+        {
+          "line": 199,
+          "text": "Agriculteur  | 0,88  | 0,71  | 1,08"
+        },
+        {
+          "line": 200,
+          "text": "Indépendant  | 1,08  | 0,94  | 1,24"
+        },
+        {
+          "line": 201,
+          "text": "Cadre  | 1,00  | 0,86  | 1,18"
+        },
+        {
+          "line": 202,
+          "text": "Employé  | 0,82  | 0,72  | 0,93"
+        },
+        {
+          "line": 203,
+          "text": "Ouvrier  | 0,83  | 0,74  | 0,93"
+        },
+        {
+          "line": 204,
+          "text": "Région (enfant)  ||||"
+        },
+        {
+          "line": 205,
+          "text": "--- | --- | --- | ---"
+        },
+        {
+          "line": 206,
+          "text": "Auvergne-Rhône-Alpes (Réf.)  | 1,00  | 1,00  | 1,00"
+        },
+        {
+          "line": 207,
+          "text": "Bourgogne-Franche-Comté  | 1,04  | 0,86  | 1,27"
+        },
+        {
+          "line": 208,
+          "text": "Bretagne  | 0,85  | 0,70  | 1,03"
+        },
+        {
+          "line": 209,
+          "text": "Centre-Val de Loire  | 1,01  | 0,81  | 1,26"
+        },
+        {
+          "line": 210,
+          "text": "Grand Est  | 0,92  | 0,77  | 1,08"
+        },
+        {
+          "line": 211,
+          "text": "Hauts-de-France  | 0,73  | 0,61  | 0,86"
+        },
+        {
+          "line": 212,
+          "text": "Île-de-France  | 1,15  | 0,99  | 1,34"
+        },
+        {
+          "line": 213,
+          "text": "Normandie  | 0,96  | 0,79  | 1,16"
+        },
+        {
+          "line": 214,
+          "text": "Nouvelle-Aquitaine  | 0,89  | 0,75  | 1,06"
+        },
+        {
+          "line": 215,
+          "text": "Occitanie  | 0,82  | 0,68  | 0,98"
+        },
+        {
+          "line": 216,
+          "text": "Pays de la Loire  | 0,93  | 0,77  | 1,11"
+        },
+        {
+          "line": 217,
+          "text": "Provence-Alpes-Côte d’Azur  | 0,92  | 0,76  | 1,11"
+        }
+      ]
+    },
+    {
+      "figure": 4,
+      "title": "Mobilité ascendante selon la région des enfants en 2010",
+      "rows": [
+        {
+          "line": 246,
+          "text": "Région  | Mobilité ascendante"
+        },
+        {
+          "line": 247,
+          "text": "--- | ---"
+        },
+        {
+          "line": 248,
+          "text": "Auvergne-Rhône-Alpes  | 10,8"
+        },
+        {
+          "line": 249,
+          "text": "Bourgogne-Franche-Comte  | 11,1"
+        },
+        {
+          "line": 250,
+          "text": "Bretagne  | 10,4"
+        },
+        {
+          "line": 251,
+          "text": "Centre-Val de Loire  | 9,9"
+        },
+        {
+          "line": 252,
+          "text": "Grand Est  | 8,8"
+        },
+        {
+          "line": 253,
+          "text": "Hauts-de-France  | 7,3"
+        },
+        {
+          "line": 254,
+          "text": "Île-de-France  | 20,8"
+        },
+        {
+          "line": 255,
+          "text": "Normandie  | 8,4"
+        },
+        {
+          "line": 256,
+          "text": "Nouvelle-Aquitaine  | 9,9"
+        },
+        {
+          "line": 257,
+          "text": "Occitanie  | 9,9"
+        },
+        {
+          "line": 258,
+          "text": "Pays de la Loire  | 12,4"
+        },
+        {
+          "line": 259,
+          "text": "Provence-Alpes-Cote d'Azur  | 11,0"
+        },
+        {
+          "line": 260,
+          "text": "Corse  | données insuffisantes"
+        }
+      ]
+    }
+  ]
+}
+
+===== FIN DOCUMENT =====
+
+===== DOCUMENT =====
+{"origin": "GitHub privé", "source": "BASE", "commit": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29", "source_path": "data/social/validation_insee_ia73.json", "git_blob_sha": "2a3ce8656f9b696c5995ab4c85dd4cd0205df648", "sha256": "f8bbfc642ff5971cc9ad1550d35397b435ede58dd3baf5e80bd2db2358b0d544", "bytes": 897}
+===== CONTENU EXACT =====
+{
+  "structural_checks": "passed",
+  "files_and_rows": {
+    "insee_ia73_fig1_income_rank_by_parent_ventile.csv": 20,
+    "insee_ia73_fig2_income_mobility_quintiles.csv": 25,
+    "insee_ia73_fig3_adjusted_relative_risks.csv": 35,
+    "insee_ia73_fig4_upward_mobility_by_region.csv": 13
+  },
+  "figure2_parent_context_sums_pct": {
+    "1": "100.0",
+    "2": "100.0",
+    "3": "100.0",
+    "4": "99.6",
+    "5": "100.0"
+  },
+  "figure2_flagged_parent_contexts": [
+    "4"
+  ],
+  "figure2_contexts_ready_for_categorical_sampling": [
+    "1",
+    "2",
+    "3",
+    "5"
+  ],
+  "figure3_effect_measure_verified_from_methods": "relative_risk_not_odds_ratio",
+  "figure4_missing_regions": [
+    "Corse"
+  ],
+  "warnings": [
+    "Figure 2 parent quintile 4 sums to 99.6% in the extracted publisher HTML. Raw values are preserved; no automatic renormalisation or guessed correction has been applied."
+  ]
+}
+
+===== FIN DOCUMENT =====
+
+===== DOCUMENT =====
+{"origin": "GitHub privé", "source": "BASE", "commit": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29", "source_path": "data/social/validation_workbook_insee_ia73.json", "git_blob_sha": "a17812c28cc36f42d9111f313929627a66c3cf0b", "sha256": "b65061854bb90fb3e490c03a587fd18df12057e1b76286c55a933c8a806efbfd", "bytes": 25910}
+===== CONTENU EXACT =====
+{
+  "source_url": "https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx",
+  "workbook_sha256": "f01129027970e024aa04530607be5cd0b16392882ef305e2c46a4b026e5dc435",
+  "workbook_bytes": 37276,
+  "html_numeric_cells_checked": 222,
+  "all_checked_numeric_cells_match_official_workbook": true,
+  "figure2_parent_quintile4": {
+    "sheet": "Figure 2",
+    "cells": "E6:E10",
+    "percentage_values": [
+      "14.8",
+      "18.5",
+      "20.1",
+      "23.1",
+      "23.1"
+    ],
+    "sum_pct": "99.6",
+    "diagnostic": "The 99.6% sum is present in the official workbook as well as the publisher HTML; it is not an HTML extraction error.",
+    "policy": "Raw observations preserved. Any normalisation must be stored as a separate modelling transformation, not a corrected empirical measurement."
+  },
+  "additional_exports_rows": {
+    "insee_ia73_complement1_rank_by_parent_ventile.csv": 20,
+    "insee_ia73_complement2_rank_by_parent_centile.csv": 100,
+    "insee_ia73_complement3_mobility_by_social_context.csv": 36,
+    "insee_ia73_complement4_mobility_by_region.csv": 12
+  },
+  "indicator_definitions": {
+    "upward_mobility_pct": "P(child top20 | parent bottom20, subgroup), percent",
+    "expanded_upward_mobility_pct": "P(child top40 | parent bottom40, subgroup), percent",
+    "downward_mobility_pct": "P(child bottom20 | parent top20, subgroup), percent",
+    "sticky_floor_pct": "P(child bottom20 | parent bottom20, subgroup), percent",
+    "different_quintile_pct": "P(child quintile differs from parent quintile | subgroup), percent",
+    "rank_rank_slope": "Estimated linear rank-rank slope beta within subgroup; dimensionless",
+    "expected_child_rank_if_parent_rank25": "Regression-predicted mean child rank for parent rank25, on the 0–100 rank scale; this is not a transition probability"
+  },
+  "published_correction": {
+    "date": "2023-10-05",
+    "scope": "Complementary tables 3 and 4, column F",
+    "correction": "Different quintile replaces Same quintile; the current workbook is already corrected."
+  },
+  "limitations": [
+    "Complement1 extends Figure1 and must not be treated as an independent sample. It reports means with one decimal place rather than integer rounding, plus additional quantiles.",
+    "Complement2 pools cohorts 1989–1992 and has 100 parent-income centile contexts; it must not be merged as if identical to the single-cohort20-context figure1.",
+    "Complement3 gives separate subgroup summaries, not a joint conditional table. It cannot identify P(outcome | all covariates jointly) and cannot provide the baseline for the adjusted Figure3 model.",
+    "Published conditional means and quantiles do not uniquely identify full conditional distributions.",
+    "No standard errors, confidence intervals, or cell sample sizes are supplied for these complementary tables.",
+    "No causal intervention effect is identified by these descriptive relationships.",
+    "The workbook complementary table2 illustrative prose does not match all displayed row values; fixtures preserve numeric cells rather than repairing them from the prose."
+  ],
+  "checked_cells": [
+    {
+      "sheet": "Figure 1",
+      "cell": "B4",
+      "value": "38",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "C4",
+      "value": "11",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "D4",
+      "value": "31",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "E4",
+      "value": "61",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "B5",
+      "value": "41",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "C5",
+      "value": "18",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "D5",
+      "value": "38",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "E5",
+      "value": "63",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "B6",
+      "value": "43",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "C6",
+      "value": "19",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "D6",
+      "value": "40",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "E6",
+      "value": "66",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "B7",
+      "value": "43",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "C7",
+      "value": "18",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "D7",
+      "value": "40",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "E7",
+      "value": "66",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "B8",
+      "value": "45",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "C8",
+      "value": "22",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "D8",
+      "value": "43",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "E8",
+      "value": "66",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "B9",
+      "value": "46",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "C9",
+      "value": "22",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "D9",
+      "value": "43",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "E9",
+      "value": "69",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "B10",
+      "value": "44",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "C10",
+      "value": "24",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "D10",
+      "value": "42",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "E10",
+      "value": "65",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "B11",
+      "value": "45",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "C11",
+      "value": "23",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "D11",
+      "value": "42",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "E11",
+      "value": "67",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "B12",
+      "value": "50",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "C12",
+      "value": "28",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "D12",
+      "value": "49",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "E12",
+      "value": "71",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "B13",
+      "value": "49",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "C13",
+      "value": "29",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "D13",
+      "value": "48",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "E13",
+      "value": "69",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "B14",
+      "value": "52",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "C14",
+      "value": "28",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "D14",
+      "value": "53",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "E14",
+      "value": "76",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "B15",
+      "value": "53",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "C15",
+      "value": "33",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "D15",
+      "value": "52",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "E15",
+      "value": "74",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "B16",
+      "value": "55",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "C16",
+      "value": "31",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "D16",
+      "value": "58",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "E16",
+      "value": "77",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "B17",
+      "value": "55",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "C17",
+      "value": "32",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "D17",
+      "value": "57",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "E17",
+      "value": "78",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "B18",
+      "value": "55",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "C18",
+      "value": "31",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "D18",
+      "value": "57",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "E18",
+      "value": "80",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "B19",
+      "value": "56",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "C19",
+      "value": "32",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "D19",
+      "value": "58",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "E19",
+      "value": "81",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "B20",
+      "value": "57",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "C20",
+      "value": "34",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "D20",
+      "value": "61",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "E20",
+      "value": "82",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "B21",
+      "value": "59",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "C21",
+      "value": "37",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "D21",
+      "value": "65",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "E21",
+      "value": "85",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "B22",
+      "value": "63",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "C22",
+      "value": "38",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "D22",
+      "value": "72",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "E22",
+      "value": "89",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "B23",
+      "value": "63",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "C23",
+      "value": "37",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "D23",
+      "value": "74",
+      "match": true
+    },
+    {
+      "sheet": "Figure 1",
+      "cell": "E23",
+      "value": "91",
+      "match": true
+    },
+    {
+      "sheet": "Figure 2",
+      "cell": "B9",
+      "value": "31.1",
+      "match": true
+    },
+    {
+      "sheet": "Figure 2",
+      "cell": "B10",
+      "value": "22.4",
+      "match": true
+    },
+    {
+      "sheet": "Figure 2",
+      "cell": "B11",
+      "value": "18.8",
+      "match": true
+    },
+    {
+      "sheet": "Figure 2",
+      "cell": "B12",
+      "value": "15.4",
+      "match": true
+    },
+    {
+      "sheet": "Figure 2",
+      "cell": "B13",
+      "value": "12.3",
+      "match": true
+    },
+    {
+      "sheet": "Figure 2",
+      "cell": "C8",
+      "value": "22.7",
+      "match": true
+    },
+    {
+      "sheet": "Figure 2",
+      "cell": "C9",
+      "value": "25",
+      "match": true
+    },
+    {
+      "sheet": "Figure 2",
+      "cell": "C10",
+      "value": "21.8",
+      "match": true
+    },
+    {
+      "sheet": "Figure 2",
+      "cell": "C11",
+      "value": "17.7",
+      "match": true
+    },
+    {
+      "sheet": "Figure 2",
+      "cell": "C12",
+      "value": "12.8",
+      "match": true
+    },
+    {
+      "sheet": "Figure 2",
+      "cell": "D7",
+      "value": "15.9",
+      "match": true
+    },
+    {
+      "sheet": "Figure 2",
+      "cell": "D8",
+      "value": "21.5",
+      "match": true
+    },
+    {
+      "sheet": "Figure 2",
+      "cell": "D9",
+      "value": "24.1",
+      "match": true
+    },
+    {
+      "sheet": "Figure 2",
+      "cell": "D10",
+      "value": "21.3",
+      "match": true
+    },
+    {
+      "sheet": "Figure 2",
+      "cell": "D11",
+      "value": "17.2",
+      "match": true
+    },
+    {
+      "sheet": "Figure 2",
+      "cell": "E6",
+      "value": "14.8",
+      "match": true
+    },
+    {
+      "sheet": "Figure 2",
+      "cell": "E7",
+      "value": "18.5",
+      "match": true
+    },
+    {
+      "sheet": "Figure 2",
+      "cell": "E8",
+      "value": "20.1",
+      "match": true
+    },
+    {
+      "sheet": "Figure 2",
+      "cell": "E9",
+      "value": "23.1",
+      "match": true
+    },
+    {
+      "sheet": "Figure 2",
+      "cell": "E10",
+      "value": "23.1",
+      "match": true
+    },
+    {
+      "sheet": "Figure 2",
+      "cell": "F5",
+      "value": "15.5",
+      "match": true
+    },
+    {
+      "sheet": "Figure 2",
+      "cell": "F6",
+      "value": "12.6",
+      "match": true
+    },
+    {
+      "sheet": "Figure 2",
+      "cell": "F7",
+      "value": "15.2",
+      "match": true
+    },
+    {
+      "sheet": "Figure 2",
+      "cell": "F8",
+      "value": "22.5",
+      "match": true
+    },
+    {
+      "sheet": "Figure 2",
+      "cell": "F9",
+      "value": "34.2",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B6",
+      "value": "1",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C6",
+      "value": "1",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D6",
+      "value": "1",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B7",
+      "value": "0.68",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C7",
+      "value": "0.63",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D7",
+      "value": "0.74",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B9",
+      "value": "1",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C9",
+      "value": "1",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D9",
+      "value": "1",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B10",
+      "value": "0.91",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C10",
+      "value": "0.83",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D10",
+      "value": "0.99",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B11",
+      "value": "0.81",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C11",
+      "value": "0.71",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D11",
+      "value": "0.92",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B12",
+      "value": "0.71",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C12",
+      "value": "0.59",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D12",
+      "value": "0.86",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B14",
+      "value": "1",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C14",
+      "value": "1",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D14",
+      "value": "1",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B15",
+      "value": "1.25",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C15",
+      "value": "1.15",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D15",
+      "value": "1.36",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B16",
+      "value": "1.24",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C16",
+      "value": "1.07",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D16",
+      "value": "1.43",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B18",
+      "value": "1",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C18",
+      "value": "1",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D18",
+      "value": "1",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B19",
+      "value": "1.08",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C19",
+      "value": "0.99",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D19",
+      "value": "1.18",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B21",
+      "value": "1",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C21",
+      "value": "1",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D21",
+      "value": "1",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B22",
+      "value": "1.16",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C22",
+      "value": "1.03",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D22",
+      "value": "1.3",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B24",
+      "value": "1",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C24",
+      "value": "1",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D24",
+      "value": "1",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B25",
+      "value": "1.14",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C25",
+      "value": "1.02",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D25",
+      "value": "1.27",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B26",
+      "value": "1.34",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C26",
+      "value": "1.17",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D26",
+      "value": "1.54",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B27",
+      "value": "1.35",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C27",
+      "value": "1.17",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D27",
+      "value": "1.55",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B29",
+      "value": "1",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C29",
+      "value": "1",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D29",
+      "value": "1",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B30",
+      "value": "0.88",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C30",
+      "value": "0.71",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D30",
+      "value": "1.08",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B31",
+      "value": "1.08",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C31",
+      "value": "0.94",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D31",
+      "value": "1.24",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B32",
+      "value": "1",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C32",
+      "value": "0.86",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D32",
+      "value": "1.18",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B33",
+      "value": "0.82",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C33",
+      "value": "0.72",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D33",
+      "value": "0.93",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B34",
+      "value": "0.83",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C34",
+      "value": "0.74",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D34",
+      "value": "0.93",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B36",
+      "value": "1",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C36",
+      "value": "1",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D36",
+      "value": "1",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B37",
+      "value": "1.04",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C37",
+      "value": "0.86",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D37",
+      "value": "1.27",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B38",
+      "value": "0.85",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C38",
+      "value": "0.7",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D38",
+      "value": "1.03",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B39",
+      "value": "1.01",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C39",
+      "value": "0.81",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D39",
+      "value": "1.26",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B40",
+      "value": "0.92",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C40",
+      "value": "0.77",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D40",
+      "value": "1.08",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B41",
+      "value": "0.73",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C41",
+      "value": "0.61",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D41",
+      "value": "0.86",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B42",
+      "value": "1.15",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C42",
+      "value": "0.99",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D42",
+      "value": "1.34",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B43",
+      "value": "0.96",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C43",
+      "value": "0.79",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D43",
+      "value": "1.16",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B44",
+      "value": "0.89",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C44",
+      "value": "0.75",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D44",
+      "value": "1.06",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B45",
+      "value": "0.82",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C45",
+      "value": "0.68",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D45",
+      "value": "0.98",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B46",
+      "value": "0.93",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C46",
+      "value": "0.77",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D46",
+      "value": "1.11",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "B47",
+      "value": "0.92",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "C47",
+      "value": "0.76",
+      "match": true
+    },
+    {
+      "sheet": "Figure 3",
+      "cell": "D47",
+      "value": "1.11",
+      "match": true
+    },
+    {
+      "sheet": "Figure 4",
+      "cell": "B4",
+      "value": "10.8",
+      "match": true
+    },
+    {
+      "sheet": "Figure 4",
+      "cell": "B5",
+      "value": "11.1",
+      "match": true
+    },
+    {
+      "sheet": "Figure 4",
+      "cell": "B6",
+      "value": "10.4",
+      "match": true
+    },
+    {
+      "sheet": "Figure 4",
+      "cell": "B7",
+      "value": "9.9",
+      "match": true
+    },
+    {
+      "sheet": "Figure 4",
+      "cell": "B8",
+      "value": "8.8",
+      "match": true
+    },
+    {
+      "sheet": "Figure 4",
+      "cell": "B9",
+      "value": "7.3",
+      "match": true
+    },
+    {
+      "sheet": "Figure 4",
+      "cell": "B10",
+      "value": "20.8",
+      "match": true
+    },
+    {
+      "sheet": "Figure 4",
+      "cell": "B11",
+      "value": "8.4",
+      "match": true
+    },
+    {
+      "sheet": "Figure 4",
+      "cell": "B12",
+      "value": "9.9",
+      "match": true
+    },
+    {
+      "sheet": "Figure 4",
+      "cell": "B13",
+      "value": "9.9",
+      "match": true
+    },
+    {
+      "sheet": "Figure 4",
+      "cell": "B14",
+      "value": "12.4",
+      "match": true
+    },
+    {
+      "sheet": "Figure 4",
+      "cell": "B15",
+      "value": "11",
+      "match": true
+    }
+  ]
+}
+
+===== FIN DOCUMENT =====
+
+===== DOCUMENT =====
+{"origin": "GitHub privé", "source": "BASE", "commit": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29", "source_path": "recipes/empirical/insee1989_1992_mean.json", "git_blob_sha": "23975ac8bd9dcfeb2cf52538dabf5901571380c2", "sha256": "db2e5367fa02999ded4b5ead203ce854982327e80649d5b7f073ba7114ef3113", "bytes": 1277}
+===== CONTENU EXACT =====
+{
+  "cohort": "1989–1992",
+  "data_file": "social/insee_ia73_complement2_rank_by_parent_centile.csv",
+  "domain": [
+    "1",
+    "100"
+  ],
+  "evidence_kind": "observational_conditional_summary",
+  "families": [
+    {
+      "kind": "linear"
+    },
+    {
+      "kind": "hinges",
+      "knots": [
+        "25.75",
+        "50.5",
+        "75.25"
+      ]
+    }
+  ],
+  "feature": "parent_rank",
+  "forbidden_claims": [
+    "causal_effect_of_parent_income",
+    "deterministic_individual_future_income",
+    "validated_transfer_to_other_cohort_or_century"
+  ],
+  "group_field": "parent_income_centile",
+  "hyperparameter_status": "numerical model-selection settings; not empirical world coefficients",
+  "id": "insee1989_1992_mean",
+  "input_unit": "parent_income_centile",
+  "lower_quantile_model": null,
+  "output_bounds": [
+    "0",
+    "100"
+  ],
+  "output_unit": "percentile_rank",
+  "regularizations": [
+    "0.00000001",
+    "0.000001",
+    "0.0001"
+  ],
+  "source_feature": "parent_income_centile",
+  "source_sheet": "Tableau complémentaire 2",
+  "source_url": "https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx",
+  "target": "child_income_mean_rank",
+  "target_scale": "100",
+  "usage": "initial_population_conditional_summary_or_calibration_target_only"
+}
+
+===== FIN DOCUMENT =====
+
+===== DOCUMENT =====
+{"origin": "GitHub privé", "source": "BASE", "commit": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29", "source_path": "recipes/empirical/insee1989_1992_median.json", "git_blob_sha": "4f3137794ef884655b0e120974d1039bdffdf07d", "sha256": "f2b14d9cb593931e9eac6266cd9307c2e82adde64ca52f6c6f755e965c401389", "bytes": 1297}
+===== CONTENU EXACT =====
+{
+  "cohort": "1989–1992",
+  "data_file": "social/insee_ia73_complement2_rank_by_parent_centile.csv",
+  "domain": [
+    "1",
+    "100"
+  ],
+  "evidence_kind": "observational_conditional_summary",
+  "families": [
+    {
+      "kind": "linear"
+    },
+    {
+      "kind": "hinges",
+      "knots": [
+        "25.75",
+        "50.5",
+        "75.25"
+      ]
+    }
+  ],
+  "feature": "parent_rank",
+  "forbidden_claims": [
+    "causal_effect_of_parent_income",
+    "deterministic_individual_future_income",
+    "validated_transfer_to_other_cohort_or_century"
+  ],
+  "group_field": "parent_income_centile",
+  "hyperparameter_status": "numerical model-selection settings; not empirical world coefficients",
+  "id": "insee1989_1992_median",
+  "input_unit": "parent_income_centile",
+  "lower_quantile_model": "insee1989_1992_q25",
+  "output_bounds": [
+    "0",
+    "100"
+  ],
+  "output_unit": "percentile_rank",
+  "regularizations": [
+    "0.00000001",
+    "0.000001",
+    "0.0001"
+  ],
+  "source_feature": "parent_income_centile",
+  "source_sheet": "Tableau complémentaire 2",
+  "source_url": "https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx",
+  "target": "child_income_median_rank",
+  "target_scale": "100",
+  "usage": "initial_population_conditional_summary_or_calibration_target_only"
+}
+
+===== FIN DOCUMENT =====
+
+===== DOCUMENT =====
+{"origin": "GitHub privé", "source": "BASE", "commit": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29", "source_path": "recipes/empirical/insee1989_1992_q10.json", "git_blob_sha": "322647e04ecd64a3c85e42c763ab78e46a3e175a", "sha256": "be2fc20f2cf3a939660633f1c0a52ca2560f89098d9ae4c5444184f37705af03", "bytes": 1275}
+===== CONTENU EXACT =====
+{
+  "cohort": "1989–1992",
+  "data_file": "social/insee_ia73_complement2_rank_by_parent_centile.csv",
+  "domain": [
+    "1",
+    "100"
+  ],
+  "evidence_kind": "observational_conditional_summary",
+  "families": [
+    {
+      "kind": "linear"
+    },
+    {
+      "kind": "hinges",
+      "knots": [
+        "25.75",
+        "50.5",
+        "75.25"
+      ]
+    }
+  ],
+  "feature": "parent_rank",
+  "forbidden_claims": [
+    "causal_effect_of_parent_income",
+    "deterministic_individual_future_income",
+    "validated_transfer_to_other_cohort_or_century"
+  ],
+  "group_field": "parent_income_centile",
+  "hyperparameter_status": "numerical model-selection settings; not empirical world coefficients",
+  "id": "insee1989_1992_q10",
+  "input_unit": "parent_income_centile",
+  "lower_quantile_model": null,
+  "output_bounds": [
+    "0",
+    "100"
+  ],
+  "output_unit": "percentile_rank",
+  "regularizations": [
+    "0.00000001",
+    "0.000001",
+    "0.0001"
+  ],
+  "source_feature": "parent_income_centile",
+  "source_sheet": "Tableau complémentaire 2",
+  "source_url": "https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx",
+  "target": "child_income_q10_rank",
+  "target_scale": "100",
+  "usage": "initial_population_conditional_summary_or_calibration_target_only"
+}
+
+===== FIN DOCUMENT =====
+
+===== DOCUMENT =====
+{"origin": "GitHub privé", "source": "BASE", "commit": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29", "source_path": "recipes/empirical/insee1989_1992_q20.json", "git_blob_sha": "eaef515c93a17a2bd42225b5b33219b22729265a", "sha256": "7b991bfde0af723fae9df8c8913f0fed86f16c14921355099bc01778f579c5fb", "bytes": 1291}
+===== CONTENU EXACT =====
+{
+  "cohort": "1989–1992",
+  "data_file": "social/insee_ia73_complement2_rank_by_parent_centile.csv",
+  "domain": [
+    "1",
+    "100"
+  ],
+  "evidence_kind": "observational_conditional_summary",
+  "families": [
+    {
+      "kind": "linear"
+    },
+    {
+      "kind": "hinges",
+      "knots": [
+        "25.75",
+        "50.5",
+        "75.25"
+      ]
+    }
+  ],
+  "feature": "parent_rank",
+  "forbidden_claims": [
+    "causal_effect_of_parent_income",
+    "deterministic_individual_future_income",
+    "validated_transfer_to_other_cohort_or_century"
+  ],
+  "group_field": "parent_income_centile",
+  "hyperparameter_status": "numerical model-selection settings; not empirical world coefficients",
+  "id": "insee1989_1992_q20",
+  "input_unit": "parent_income_centile",
+  "lower_quantile_model": "insee1989_1992_q10",
+  "output_bounds": [
+    "0",
+    "100"
+  ],
+  "output_unit": "percentile_rank",
+  "regularizations": [
+    "0.00000001",
+    "0.000001",
+    "0.0001"
+  ],
+  "source_feature": "parent_income_centile",
+  "source_sheet": "Tableau complémentaire 2",
+  "source_url": "https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx",
+  "target": "child_income_q20_rank",
+  "target_scale": "100",
+  "usage": "initial_population_conditional_summary_or_calibration_target_only"
+}
+
+===== FIN DOCUMENT =====
+
+===== DOCUMENT =====
+{"origin": "GitHub privé", "source": "BASE", "commit": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29", "source_path": "recipes/empirical/insee1989_1992_q25.json", "git_blob_sha": "bbfb7df1797d6826ad3eb74bcdf65a9008cc2ec0", "sha256": "a5fb45954c2a7bbd512e382f58a7e528f2aa8af7d02a67c34ecd73afbf90736b", "bytes": 1291}
+===== CONTENU EXACT =====
+{
+  "cohort": "1989–1992",
+  "data_file": "social/insee_ia73_complement2_rank_by_parent_centile.csv",
+  "domain": [
+    "1",
+    "100"
+  ],
+  "evidence_kind": "observational_conditional_summary",
+  "families": [
+    {
+      "kind": "linear"
+    },
+    {
+      "kind": "hinges",
+      "knots": [
+        "25.75",
+        "50.5",
+        "75.25"
+      ]
+    }
+  ],
+  "feature": "parent_rank",
+  "forbidden_claims": [
+    "causal_effect_of_parent_income",
+    "deterministic_individual_future_income",
+    "validated_transfer_to_other_cohort_or_century"
+  ],
+  "group_field": "parent_income_centile",
+  "hyperparameter_status": "numerical model-selection settings; not empirical world coefficients",
+  "id": "insee1989_1992_q25",
+  "input_unit": "parent_income_centile",
+  "lower_quantile_model": "insee1989_1992_q20",
+  "output_bounds": [
+    "0",
+    "100"
+  ],
+  "output_unit": "percentile_rank",
+  "regularizations": [
+    "0.00000001",
+    "0.000001",
+    "0.0001"
+  ],
+  "source_feature": "parent_income_centile",
+  "source_sheet": "Tableau complémentaire 2",
+  "source_url": "https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx",
+  "target": "child_income_q25_rank",
+  "target_scale": "100",
+  "usage": "initial_population_conditional_summary_or_calibration_target_only"
+}
+
+===== FIN DOCUMENT =====
+
+===== DOCUMENT =====
+{"origin": "GitHub privé", "source": "BASE", "commit": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29", "source_path": "recipes/empirical/insee1989_1992_q75.json", "git_blob_sha": "61fa81852fdebb87a92586227c7d6287bf1c37b7", "sha256": "70b40634c92870025b7eeb66ff7145346e40526a5a42d0759b13eba1de2a614c", "bytes": 1294}
+===== CONTENU EXACT =====
+{
+  "cohort": "1989–1992",
+  "data_file": "social/insee_ia73_complement2_rank_by_parent_centile.csv",
+  "domain": [
+    "1",
+    "100"
+  ],
+  "evidence_kind": "observational_conditional_summary",
+  "families": [
+    {
+      "kind": "linear"
+    },
+    {
+      "kind": "hinges",
+      "knots": [
+        "25.75",
+        "50.5",
+        "75.25"
+      ]
+    }
+  ],
+  "feature": "parent_rank",
+  "forbidden_claims": [
+    "causal_effect_of_parent_income",
+    "deterministic_individual_future_income",
+    "validated_transfer_to_other_cohort_or_century"
+  ],
+  "group_field": "parent_income_centile",
+  "hyperparameter_status": "numerical model-selection settings; not empirical world coefficients",
+  "id": "insee1989_1992_q75",
+  "input_unit": "parent_income_centile",
+  "lower_quantile_model": "insee1989_1992_median",
+  "output_bounds": [
+    "0",
+    "100"
+  ],
+  "output_unit": "percentile_rank",
+  "regularizations": [
+    "0.00000001",
+    "0.000001",
+    "0.0001"
+  ],
+  "source_feature": "parent_income_centile",
+  "source_sheet": "Tableau complémentaire 2",
+  "source_url": "https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx",
+  "target": "child_income_q75_rank",
+  "target_scale": "100",
+  "usage": "initial_population_conditional_summary_or_calibration_target_only"
+}
+
+===== FIN DOCUMENT =====
+
+===== DOCUMENT =====
+{"origin": "GitHub privé", "source": "BASE", "commit": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29", "source_path": "recipes/empirical/insee1989_1992_q80.json", "git_blob_sha": "9cb43187ea676df669a87a9e9f061a73808be0e8", "sha256": "2a8bc27688f0fae1ae6ae295fa60246a80ef7f9fa1e00afbadbb873714c1b906", "bytes": 1291}
+===== CONTENU EXACT =====
+{
+  "cohort": "1989–1992",
+  "data_file": "social/insee_ia73_complement2_rank_by_parent_centile.csv",
+  "domain": [
+    "1",
+    "100"
+  ],
+  "evidence_kind": "observational_conditional_summary",
+  "families": [
+    {
+      "kind": "linear"
+    },
+    {
+      "kind": "hinges",
+      "knots": [
+        "25.75",
+        "50.5",
+        "75.25"
+      ]
+    }
+  ],
+  "feature": "parent_rank",
+  "forbidden_claims": [
+    "causal_effect_of_parent_income",
+    "deterministic_individual_future_income",
+    "validated_transfer_to_other_cohort_or_century"
+  ],
+  "group_field": "parent_income_centile",
+  "hyperparameter_status": "numerical model-selection settings; not empirical world coefficients",
+  "id": "insee1989_1992_q80",
+  "input_unit": "parent_income_centile",
+  "lower_quantile_model": "insee1989_1992_q75",
+  "output_bounds": [
+    "0",
+    "100"
+  ],
+  "output_unit": "percentile_rank",
+  "regularizations": [
+    "0.00000001",
+    "0.000001",
+    "0.0001"
+  ],
+  "source_feature": "parent_income_centile",
+  "source_sheet": "Tableau complémentaire 2",
+  "source_url": "https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx",
+  "target": "child_income_q80_rank",
+  "target_scale": "100",
+  "usage": "initial_population_conditional_summary_or_calibration_target_only"
+}
+
+===== FIN DOCUMENT =====
+
+===== DOCUMENT =====
+{"origin": "GitHub privé", "source": "BASE", "commit": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29", "source_path": "recipes/empirical/insee1989_1992_q90.json", "git_blob_sha": "2bffce04158b47f11e41b991e7261edeeb6f6d10", "sha256": "bc969e654659c7b9cc18930a72039bd43ed5b6d59bd2adf318ce985bc6693658", "bytes": 1291}
+===== CONTENU EXACT =====
+{
+  "cohort": "1989–1992",
+  "data_file": "social/insee_ia73_complement2_rank_by_parent_centile.csv",
+  "domain": [
+    "1",
+    "100"
+  ],
+  "evidence_kind": "observational_conditional_summary",
+  "families": [
+    {
+      "kind": "linear"
+    },
+    {
+      "kind": "hinges",
+      "knots": [
+        "25.75",
+        "50.5",
+        "75.25"
+      ]
+    }
+  ],
+  "feature": "parent_rank",
+  "forbidden_claims": [
+    "causal_effect_of_parent_income",
+    "deterministic_individual_future_income",
+    "validated_transfer_to_other_cohort_or_century"
+  ],
+  "group_field": "parent_income_centile",
+  "hyperparameter_status": "numerical model-selection settings; not empirical world coefficients",
+  "id": "insee1989_1992_q90",
+  "input_unit": "parent_income_centile",
+  "lower_quantile_model": "insee1989_1992_q80",
+  "output_bounds": [
+    "0",
+    "100"
+  ],
+  "output_unit": "percentile_rank",
+  "regularizations": [
+    "0.00000001",
+    "0.000001",
+    "0.0001"
+  ],
+  "source_feature": "parent_income_centile",
+  "source_sheet": "Tableau complémentaire 2",
+  "source_url": "https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx",
+  "target": "child_income_q90_rank",
+  "target_scale": "100",
+  "usage": "initial_population_conditional_summary_or_calibration_target_only"
+}
+
+===== FIN DOCUMENT =====
+
+===== DOCUMENT =====
+{"origin": "GitHub privé", "source": "BASE", "commit": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29", "source_path": "recipes/empirical/insee1990_mean.json", "git_blob_sha": "0c326d707591ee8faae8ab317290b63b351aa263", "sha256": "1ecf1c2ca155e26d4acdb6285dc60d095d2b9d798422688dd55c090b50f4e7a5", "bytes": 1263}
+===== CONTENU EXACT =====
+{
+  "cohort": "1990",
+  "data_file": "social/insee_ia73_complement1_rank_by_parent_ventile.csv",
+  "domain": [
+    "1",
+    "20"
+  ],
+  "evidence_kind": "observational_conditional_summary",
+  "families": [
+    {
+      "kind": "linear"
+    },
+    {
+      "kind": "hinges",
+      "knots": [
+        "5.75",
+        "10.5",
+        "15.25"
+      ]
+    }
+  ],
+  "feature": "parent_rank",
+  "forbidden_claims": [
+    "causal_effect_of_parent_income",
+    "deterministic_individual_future_income",
+    "validated_transfer_to_other_cohort_or_century"
+  ],
+  "group_field": "parent_income_ventile",
+  "hyperparameter_status": "numerical model-selection settings; not empirical world coefficients",
+  "id": "insee1990_mean",
+  "input_unit": "parent_income_ventile",
+  "lower_quantile_model": null,
+  "output_bounds": [
+    "0",
+    "100"
+  ],
+  "output_unit": "percentile_rank",
+  "regularizations": [
+    "0.00000001",
+    "0.000001",
+    "0.0001"
+  ],
+  "source_feature": "parent_income_ventile",
+  "source_sheet": "Tableau complémentaire 1",
+  "source_url": "https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx",
+  "target": "child_income_mean_rank",
+  "target_scale": "100",
+  "usage": "initial_population_conditional_summary_or_calibration_target_only"
+}
+
+===== FIN DOCUMENT =====
+
+===== DOCUMENT =====
+{"origin": "GitHub privé", "source": "BASE", "commit": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29", "source_path": "recipes/empirical/insee1990_median.json", "git_blob_sha": "8aa129320489d64762d694e4f47a3edf69befaeb", "sha256": "0e320db01fa41cae87764338b236a108c82308101a346b9eaf3d0dd227ff8ea1", "bytes": 1278}
+===== CONTENU EXACT =====
+{
+  "cohort": "1990",
+  "data_file": "social/insee_ia73_complement1_rank_by_parent_ventile.csv",
+  "domain": [
+    "1",
+    "20"
+  ],
+  "evidence_kind": "observational_conditional_summary",
+  "families": [
+    {
+      "kind": "linear"
+    },
+    {
+      "kind": "hinges",
+      "knots": [
+        "5.75",
+        "10.5",
+        "15.25"
+      ]
+    }
+  ],
+  "feature": "parent_rank",
+  "forbidden_claims": [
+    "causal_effect_of_parent_income",
+    "deterministic_individual_future_income",
+    "validated_transfer_to_other_cohort_or_century"
+  ],
+  "group_field": "parent_income_ventile",
+  "hyperparameter_status": "numerical model-selection settings; not empirical world coefficients",
+  "id": "insee1990_median",
+  "input_unit": "parent_income_ventile",
+  "lower_quantile_model": "insee1990_q25",
+  "output_bounds": [
+    "0",
+    "100"
+  ],
+  "output_unit": "percentile_rank",
+  "regularizations": [
+    "0.00000001",
+    "0.000001",
+    "0.0001"
+  ],
+  "source_feature": "parent_income_ventile",
+  "source_sheet": "Tableau complémentaire 1",
+  "source_url": "https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx",
+  "target": "child_income_median_rank",
+  "target_scale": "100",
+  "usage": "initial_population_conditional_summary_or_calibration_target_only"
+}
+
+===== FIN DOCUMENT =====
+
+===== DOCUMENT =====
+{"origin": "GitHub privé", "source": "BASE", "commit": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29", "source_path": "recipes/empirical/insee1990_q10.json", "git_blob_sha": "de6ea1a8afd4602ff7137f113069e7d0aa3f8110", "sha256": "c07f64b1f86e3c967f1f7554012f1958d5b8835469b175c16606849418fae7b4", "bytes": 1261}
+===== CONTENU EXACT =====
+{
+  "cohort": "1990",
+  "data_file": "social/insee_ia73_complement1_rank_by_parent_ventile.csv",
+  "domain": [
+    "1",
+    "20"
+  ],
+  "evidence_kind": "observational_conditional_summary",
+  "families": [
+    {
+      "kind": "linear"
+    },
+    {
+      "kind": "hinges",
+      "knots": [
+        "5.75",
+        "10.5",
+        "15.25"
+      ]
+    }
+  ],
+  "feature": "parent_rank",
+  "forbidden_claims": [
+    "causal_effect_of_parent_income",
+    "deterministic_individual_future_income",
+    "validated_transfer_to_other_cohort_or_century"
+  ],
+  "group_field": "parent_income_ventile",
+  "hyperparameter_status": "numerical model-selection settings; not empirical world coefficients",
+  "id": "insee1990_q10",
+  "input_unit": "parent_income_ventile",
+  "lower_quantile_model": null,
+  "output_bounds": [
+    "0",
+    "100"
+  ],
+  "output_unit": "percentile_rank",
+  "regularizations": [
+    "0.00000001",
+    "0.000001",
+    "0.0001"
+  ],
+  "source_feature": "parent_income_ventile",
+  "source_sheet": "Tableau complémentaire 1",
+  "source_url": "https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx",
+  "target": "child_income_q10_rank",
+  "target_scale": "100",
+  "usage": "initial_population_conditional_summary_or_calibration_target_only"
+}
+
+===== FIN DOCUMENT =====
+
+===== DOCUMENT =====
+{"origin": "GitHub privé", "source": "BASE", "commit": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29", "source_path": "recipes/empirical/insee1990_q20.json", "git_blob_sha": "d6d2564aaf26f9785f20c881cd8af6ee8c5120c3", "sha256": "ff61787553efb5ff4e123dd39c37a77fc7db60738d8ed0c804dc044069f02e6c", "bytes": 1272}
+===== CONTENU EXACT =====
+{
+  "cohort": "1990",
+  "data_file": "social/insee_ia73_complement1_rank_by_parent_ventile.csv",
+  "domain": [
+    "1",
+    "20"
+  ],
+  "evidence_kind": "observational_conditional_summary",
+  "families": [
+    {
+      "kind": "linear"
+    },
+    {
+      "kind": "hinges",
+      "knots": [
+        "5.75",
+        "10.5",
+        "15.25"
+      ]
+    }
+  ],
+  "feature": "parent_rank",
+  "forbidden_claims": [
+    "causal_effect_of_parent_income",
+    "deterministic_individual_future_income",
+    "validated_transfer_to_other_cohort_or_century"
+  ],
+  "group_field": "parent_income_ventile",
+  "hyperparameter_status": "numerical model-selection settings; not empirical world coefficients",
+  "id": "insee1990_q20",
+  "input_unit": "parent_income_ventile",
+  "lower_quantile_model": "insee1990_q10",
+  "output_bounds": [
+    "0",
+    "100"
+  ],
+  "output_unit": "percentile_rank",
+  "regularizations": [
+    "0.00000001",
+    "0.000001",
+    "0.0001"
+  ],
+  "source_feature": "parent_income_ventile",
+  "source_sheet": "Tableau complémentaire 1",
+  "source_url": "https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx",
+  "target": "child_income_q20_rank",
+  "target_scale": "100",
+  "usage": "initial_population_conditional_summary_or_calibration_target_only"
+}
+
+===== FIN DOCUMENT =====
+
+===== DOCUMENT =====
+{"origin": "GitHub privé", "source": "BASE", "commit": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29", "source_path": "recipes/empirical/insee1990_q25.json", "git_blob_sha": "b20ec7a81b5c8a80cc1a51cff15d8c97e005161f", "sha256": "efed643976e37929d0b53e9e4ee0487a65ac5f258c75ac6b38ef9e6df3b41e06", "bytes": 1272}
+===== CONTENU EXACT =====
+{
+  "cohort": "1990",
+  "data_file": "social/insee_ia73_complement1_rank_by_parent_ventile.csv",
+  "domain": [
+    "1",
+    "20"
+  ],
+  "evidence_kind": "observational_conditional_summary",
+  "families": [
+    {
+      "kind": "linear"
+    },
+    {
+      "kind": "hinges",
+      "knots": [
+        "5.75",
+        "10.5",
+        "15.25"
+      ]
+    }
+  ],
+  "feature": "parent_rank",
+  "forbidden_claims": [
+    "causal_effect_of_parent_income",
+    "deterministic_individual_future_income",
+    "validated_transfer_to_other_cohort_or_century"
+  ],
+  "group_field": "parent_income_ventile",
+  "hyperparameter_status": "numerical model-selection settings; not empirical world coefficients",
+  "id": "insee1990_q25",
+  "input_unit": "parent_income_ventile",
+  "lower_quantile_model": "insee1990_q20",
+  "output_bounds": [
+    "0",
+    "100"
+  ],
+  "output_unit": "percentile_rank",
+  "regularizations": [
+    "0.00000001",
+    "0.000001",
+    "0.0001"
+  ],
+  "source_feature": "parent_income_ventile",
+  "source_sheet": "Tableau complémentaire 1",
+  "source_url": "https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx",
+  "target": "child_income_q25_rank",
+  "target_scale": "100",
+  "usage": "initial_population_conditional_summary_or_calibration_target_only"
+}
+
+===== FIN DOCUMENT =====
+
+===== DOCUMENT =====
+{"origin": "GitHub privé", "source": "BASE", "commit": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29", "source_path": "recipes/empirical/insee1990_q75.json", "git_blob_sha": "66a328cbd8723bafe243208155e1c4c0cb16f4b1", "sha256": "47d023ea5583c24e7cc5a76f7938fabc83e54fed4acdf241b55aacdf6dc0f58e", "bytes": 1275}
+===== CONTENU EXACT =====
+{
+  "cohort": "1990",
+  "data_file": "social/insee_ia73_complement1_rank_by_parent_ventile.csv",
+  "domain": [
+    "1",
+    "20"
+  ],
+  "evidence_kind": "observational_conditional_summary",
+  "families": [
+    {
+      "kind": "linear"
+    },
+    {
+      "kind": "hinges",
+      "knots": [
+        "5.75",
+        "10.5",
+        "15.25"
+      ]
+    }
+  ],
+  "feature": "parent_rank",
+  "forbidden_claims": [
+    "causal_effect_of_parent_income",
+    "deterministic_individual_future_income",
+    "validated_transfer_to_other_cohort_or_century"
+  ],
+  "group_field": "parent_income_ventile",
+  "hyperparameter_status": "numerical model-selection settings; not empirical world coefficients",
+  "id": "insee1990_q75",
+  "input_unit": "parent_income_ventile",
+  "lower_quantile_model": "insee1990_median",
+  "output_bounds": [
+    "0",
+    "100"
+  ],
+  "output_unit": "percentile_rank",
+  "regularizations": [
+    "0.00000001",
+    "0.000001",
+    "0.0001"
+  ],
+  "source_feature": "parent_income_ventile",
+  "source_sheet": "Tableau complémentaire 1",
+  "source_url": "https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx",
+  "target": "child_income_q75_rank",
+  "target_scale": "100",
+  "usage": "initial_population_conditional_summary_or_calibration_target_only"
+}
+
+===== FIN DOCUMENT =====
+
+===== DOCUMENT =====
+{"origin": "GitHub privé", "source": "BASE", "commit": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29", "source_path": "recipes/empirical/insee1990_q80.json", "git_blob_sha": "11c76f4cf68a8b2e9cb6d225f5be5d9c1a2f7e91", "sha256": "738d89e7f06487b90b79b551c8d9595a47bf6be7f9520e0c1ae5698bff4668e9", "bytes": 1272}
+===== CONTENU EXACT =====
+{
+  "cohort": "1990",
+  "data_file": "social/insee_ia73_complement1_rank_by_parent_ventile.csv",
+  "domain": [
+    "1",
+    "20"
+  ],
+  "evidence_kind": "observational_conditional_summary",
+  "families": [
+    {
+      "kind": "linear"
+    },
+    {
+      "kind": "hinges",
+      "knots": [
+        "5.75",
+        "10.5",
+        "15.25"
+      ]
+    }
+  ],
+  "feature": "parent_rank",
+  "forbidden_claims": [
+    "causal_effect_of_parent_income",
+    "deterministic_individual_future_income",
+    "validated_transfer_to_other_cohort_or_century"
+  ],
+  "group_field": "parent_income_ventile",
+  "hyperparameter_status": "numerical model-selection settings; not empirical world coefficients",
+  "id": "insee1990_q80",
+  "input_unit": "parent_income_ventile",
+  "lower_quantile_model": "insee1990_q75",
+  "output_bounds": [
+    "0",
+    "100"
+  ],
+  "output_unit": "percentile_rank",
+  "regularizations": [
+    "0.00000001",
+    "0.000001",
+    "0.0001"
+  ],
+  "source_feature": "parent_income_ventile",
+  "source_sheet": "Tableau complémentaire 1",
+  "source_url": "https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx",
+  "target": "child_income_q80_rank",
+  "target_scale": "100",
+  "usage": "initial_population_conditional_summary_or_calibration_target_only"
+}
+
+===== FIN DOCUMENT =====
+
+===== DOCUMENT =====
+{"origin": "GitHub privé", "source": "BASE", "commit": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29", "source_path": "recipes/empirical/insee1990_q90.json", "git_blob_sha": "97d86413ca924679da33fc6265b973f28a76f732", "sha256": "883380cf85e0f17818d20da533208f90e92ee267eedd26a35c00b41f3709a5f0", "bytes": 1272}
+===== CONTENU EXACT =====
+{
+  "cohort": "1990",
+  "data_file": "social/insee_ia73_complement1_rank_by_parent_ventile.csv",
+  "domain": [
+    "1",
+    "20"
+  ],
+  "evidence_kind": "observational_conditional_summary",
+  "families": [
+    {
+      "kind": "linear"
+    },
+    {
+      "kind": "hinges",
+      "knots": [
+        "5.75",
+        "10.5",
+        "15.25"
+      ]
+    }
+  ],
+  "feature": "parent_rank",
+  "forbidden_claims": [
+    "causal_effect_of_parent_income",
+    "deterministic_individual_future_income",
+    "validated_transfer_to_other_cohort_or_century"
+  ],
+  "group_field": "parent_income_ventile",
+  "hyperparameter_status": "numerical model-selection settings; not empirical world coefficients",
+  "id": "insee1990_q90",
+  "input_unit": "parent_income_ventile",
+  "lower_quantile_model": "insee1990_q80",
+  "output_bounds": [
+    "0",
+    "100"
+  ],
+  "output_unit": "percentile_rank",
+  "regularizations": [
+    "0.00000001",
+    "0.000001",
+    "0.0001"
+  ],
+  "source_feature": "parent_income_ventile",
+  "source_sheet": "Tableau complémentaire 1",
+  "source_url": "https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx",
+  "target": "child_income_q90_rank",
+  "target_scale": "100",
+  "usage": "initial_population_conditional_summary_or_calibration_target_only"
+}
+
+===== FIN DOCUMENT =====

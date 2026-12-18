@@ -1,0 +1,110 @@
+# interfaces_p05_b
+
+Consommation documentaire des sorties autoritatives déjà livrées ; pertinence exacte des ports à confirmer par la recherche, aucun autre lot relancé
+Copies documentaires exactes. Les statuts des originaux sont historiques.
+Les offsets du catalogue sont des octets UTF-8, borne finale exclue.
+
+
+===== DOCUMENT =====
+{"origin": "GitHub privé", "source": "B", "commit": "6bb99dd662c003e080084f1197375a1c941e0c56", "source_path": "audit/P05/P05-B/v1/README.md", "git_blob_sha": "20f0808b2b4c99c647028ebe7b23df6b5f7dad30", "sha256": "52bf12554eca041abc57e95b2fb5c8680b8b6101274c6c3ded354cd2e2114e53", "bytes": 658}
+===== CONTENU EXACT =====
+# P05-B v1 — dépôt partiel
+
+Index de résultats réels, uniquement. Les fichiers sources, rapport original, recettes, modèles, traces et code restent dans le paquet local remis à Quentin. Les SHA-256 de quelques fichiers centraux figurent dans publication_receipt.json. Ne pas interpréter ce répertoire distant comme la livraison intégrale, ni utiliser les paramètres synthétiques comme lois humaines. La branche est créée depuis G2 v2, sans fusion ni modification de main. Une publication complète nécessite le paquet local exact et un shell Git authentifié, avec vérification de chaque fichier. Voir notion_update.md et gate_receipt.json.
+
+===== FIN DOCUMENT =====
+
+===== DOCUMENT =====
+{"origin": "GitHub privé", "source": "B", "commit": "6bb99dd662c003e080084f1197375a1c941e0c56", "source_path": "audit/P05/P05-B/v1/gate_receipt.json", "git_blob_sha": "d4e2d16d95dfca90383044cce80d08566d21dad2", "sha256": "eb2752f7117b0500a1b4d6cb35eef2932c5a71fb848150964372ce6e3d5c317a", "bytes": 1052}
+===== CONTENU EXACT =====
+{
+  "D3_R2": "OPEN",
+  "G1R": "15_targets_72_open_adapters",
+  "G2": "PASS_3632_UID_158_KEEP_STRUCTURAL_SLICE",
+  "P04v2": "PASS_33_OF_33_LOCAL_MANIFEST_ONLY",
+  "P04x": "PASS_32_OF_32_RECONSTRUCTION_MANIFEST_ONLY",
+  "campaign": "PASS_FIXTURE_ONLY_548_OF_548",
+  "decisions": {
+    "A": 5,
+    "D": 4,
+    "R": 3
+  },
+  "delta": "PASS_FIXTURE_ONLY_21_OF_21",
+  "empirical_calibration": "BLOCKED_NO_TRIAL_DATA_INGESTED",
+  "full_runtime": "OPEN",
+  "function_status": {
+    "EXACT_CONDITIONAL_SUBOPERATOR": 1,
+    "KEEP_AUDIT_ONLY": 1,
+    "KEEP_EXECUTABLE": 2,
+    "OPEN_NO_LAW": 20,
+    "PARTIAL_FIXTURE": 8
+  },
+  "g2_delta": "empty intentionally",
+  "lot": "P05-B",
+  "models": 26,
+  "orchestrator": "NOT_EXECUTED_NO_AUTHENTICATED_SHELL; old title incompatible with import-report v2; no approved recipe digest",
+  "pass1": "PASS_BYTEWISE",
+  "playability": "OPEN",
+  "ports": "PASS_97_SCHEMA_OCCURRENCES_ONLY",
+  "publication": "PARTIAL_OR_PENDING_SEPARATE_RECEIPT",
+  "replay": "PASS_44_OF_44_BYTEWISE",
+  "status": "PARTIAL",
+  "version": "v1"
+}
+
+===== FIN DOCUMENT =====
+
+===== DOCUMENT =====
+{"origin": "GitHub privé", "source": "B", "commit": "6bb99dd662c003e080084f1197375a1c941e0c56", "source_path": "audit/P05/P05-B/v1/handoff.json", "git_blob_sha": "49eb8e3b4e7fdd91895583c45c4b656b57645906", "sha256": "73e4b87e46bb4868de06ea085a060763a206a558ab0a02743c4eed43652bc347", "bytes": 486}
+===== CONTENU EXACT =====
+{
+  "destination": "audit/P05/P05-B/v1/",
+  "do_not_promote": "Synthetic coefficients, fixture replay, local scope cannot certify world law",
+  "gate": "gate_receipt.json",
+  "input_lock": "input_lock.json",
+  "lot": "P05-B",
+  "next_consumers": [
+    "P05-J",
+    "P07"
+  ],
+  "required_open": [
+    "72 adapter inputs",
+    "instance bindings",
+    "human data and licenses",
+    "choice/RT model recovery",
+    "R2/D3 and playability"
+  ],
+  "status": "PARTIAL",
+  "version": "v1"
+}
+
+===== FIN DOCUMENT =====
+
+===== DOCUMENT =====
+{"origin": "GitHub privé", "source": "B", "commit": "6bb99dd662c003e080084f1197375a1c941e0c56", "source_path": "audit/P05/P05-B/v1/publication_receipt.json", "git_blob_sha": "69e770eba928221750e70cb6611ffd965ef13c4e", "sha256": "e2a3f44260a79e52ed6ea5402cb0646c9a212975438b196b19b495c4c5422ac2", "bytes": 1101}
+===== CONTENU EXACT =====
+{
+  "status": "PARTIAL_TEXT_INDEX_ONLY",
+  "lot": "P05-B",
+  "version": "v1",
+  "base": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+  "branch": "audit/p05-b-2026-12-17",
+  "reason": "Local Python execution available; shell cannot resolve github.com; GitHub connector can transfer small text records but cannot directly read local evidence files. Original and complete proofs remain in local package. No full publication claimed.",
+  "local_hashes": {
+    "analysis_pass1.md": "ec02b0973d83bb1ad6ddd4e76724b61bf6662cad8bc44b60a7df2938462fbbf2",
+    "research_P05.md": "c31e3a4fd5d364a9678c61e035fac87d07cbb5770a9e56fd74719373f55aa5fc",
+    "function_registry.jsonl": "4f4ec24cb46e1619a74aa78e90a462dbd186dcc1c0edafd8f071773ff1aef3ef",
+    "model_receipts.jsonl": "d9fd7468c14aecf7a38b13ac4653f4f5952c6cace0b937516e38904a48ffde58",
+    "scripts/campaign.py": "5d668fbe8c528f399cc9709c5950a9857f436a5b7aa971f972a50502369d4057"
+  },
+  "remote_files": [
+    "gate_receipt.json",
+    "handoff.json",
+    "notion_update.md",
+    "publication_receipt.json",
+    "README.md"
+  ],
+  "orchestrator": "not run"
+}
+
+===== FIN DOCUMENT =====

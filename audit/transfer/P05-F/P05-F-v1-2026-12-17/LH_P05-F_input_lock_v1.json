@@ -1,0 +1,927 @@
+{
+  "bootstrap": "5da4f35eb87cd9b96a2a8b29f97def93e92b687c",
+  "job": "P05-F",
+  "scope": "Économie, production, marchés, monnaie, dette, droits de propriété",
+  "version": "v1",
+  "instructions_version": "0.0.6",
+  "inputs": [
+    {
+      "source": "BASE",
+      "path": "data/SOURCES.md",
+      "revision": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29",
+      "sha256": "5e39b3ddce870c65c305fecdb5a2c96ecdaf2ea536a03208a62468cfcc4d9f44",
+      "producer": "Prototype worldfit",
+      "label": "annexe001_sources",
+      "bytes": 13784,
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "G2",
+      "path": "audit/P02/v2/gate_receipt.json",
+      "revision": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "sha256": "506b3b76acdf4995e0722904b3fbe16ae013948cd1265181585841bef4488b96",
+      "producer": "P02 v2",
+      "label": "annexe002_gate-receipt",
+      "bytes": 4491,
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "G1R",
+      "path": "audit/P03_reconciliation/v1/G1R/KEEP.json",
+      "revision": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+      "sha256": "c9af3cc3309a457c86957710d8dbc465257c7921d271dfdde7813aa3c0ca6038",
+      "producer": "P03-R",
+      "label": "annexe003_keep",
+      "bytes": 1759,
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "P04v1",
+      "path": "audit/P04/routing_receipt.json",
+      "revision": "2e7a104349191e543ad5aaa5e89c81e4b0774319",
+      "sha256": "46fca5bc9e5c2f4297e55926cd637ef64b64cb20a396fe2a3dd6546ffa8aba8e",
+      "producer": "P04 transfert/routage",
+      "label": "annexe004_routing-receipt",
+      "bytes": 2463,
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "P04v2",
+      "path": "audit/P04/v2/analysis_pass1.md",
+      "revision": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "sha256": "274411bd342c632522c170233896892fd66cbb73a3bf50016239ecc6fef7e043",
+      "producer": "P04 v2",
+      "label": "annexe005_analysis-pass1",
+      "bytes": 49047,
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "P04x",
+      "path": "audit/P04x/delivery_receipt.json",
+      "revision": "d3c89f733f34b146bc9c8cc07e311892833206f0",
+      "sha256": "047e3e0aac4847a82317bd8e3f27f91a2784f96ab11292c3505f06d98b1b303f",
+      "producer": "P04x / reconstruction G1R",
+      "label": "annexe006_delivery-receipt",
+      "bytes": 1888,
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "export-documentaire/base_catalogue",
+      "path": "base_catalogue.txt",
+      "revision": "33cccb00dda0e54f88eda3b37f6506e595bd892c2e77fb2dd2f7d9d35abc7076",
+      "sha256": "33cccb00dda0e54f88eda3b37f6506e595bd892c2e77fb2dd2f7d9d35abc7076",
+      "producer": "Codex : copies documentaires, origines détaillées dans le catalogue",
+      "label": "annexe011_base-catalogue",
+      "bytes": 2646316,
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "export-documentaire/base_jeu_et_methode",
+      "path": "base_jeu_et_methode.txt",
+      "revision": "73b71e8ea67f579d31658aa6bc3706b3a85b20a5f4ce958306bbd02e7b8d29f2",
+      "sha256": "73b71e8ea67f579d31658aa6bc3706b3a85b20a5f4ce958306bbd02e7b8d29f2",
+      "producer": "Codex : copies documentaires, origines détaillées dans le catalogue",
+      "label": "annexe012_base-jeu-et-methode",
+      "bytes": 979478,
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "export-documentaire/base_recettes_donnees",
+      "path": "base_recettes_donnees.txt",
+      "revision": "bbd92b65837ce05a940fb0a229a27623b286daa859428ca5fd246b51caaaf0c4",
+      "sha256": "bbd92b65837ce05a940fb0a229a27623b286daa859428ca5fd246b51caaaf0c4",
+      "producer": "Codex : copies documentaires, origines détaillées dans le catalogue",
+      "label": "annexe013_base-recettes-donnees",
+      "bytes": 176431,
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "export-documentaire/base_modeles_fits",
+      "path": "base_modeles_fits.txt",
+      "revision": "1ab3d214d16ac061beb6388ec4fc04e9426fd3cd5121477117adcb683e7d9d90",
+      "sha256": "1ab3d214d16ac061beb6388ec4fc04e9426fd3cd5121477117adcb683e7d9d90",
+      "producer": "Codex : copies documentaires, origines détaillées dans le catalogue",
+      "label": "annexe014_base-modeles-fits",
+      "bytes": 1946528,
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "export-documentaire/base_tests_et_preuves_jeu",
+      "path": "base_tests_et_preuves_jeu.txt",
+      "revision": "a7e0d4f4b7cc023535c62609fbe4138ca6593d043567c7440479dad5a066d476",
+      "sha256": "a7e0d4f4b7cc023535c62609fbe4138ca6593d043567c7440479dad5a066d476",
+      "producer": "Codex : copies documentaires, origines détaillées dans le catalogue",
+      "label": "annexe015_base-tests-et-preuves-jeu",
+      "bytes": 377265,
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "export-documentaire/g2_registres_identites",
+      "path": "g2_registres_identites.txt",
+      "revision": "7df18f3a3631982aaff7b11f254e2305e35e599b7b93179c710083d09bb340ec",
+      "sha256": "7df18f3a3631982aaff7b11f254e2305e35e599b7b93179c710083d09bb340ec",
+      "producer": "Codex : copies documentaires, origines détaillées dans le catalogue",
+      "label": "annexe016_g2-registres-identites",
+      "bytes": 2106016,
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "export-documentaire/g2_contrats_individus_communs",
+      "path": "g2_contrats_individus_communs.txt",
+      "revision": "2e9f667eb9f69c02c5fc912c916deaf6b96fb77d9696cb4e4a22135a4977038e",
+      "sha256": "2e9f667eb9f69c02c5fc912c916deaf6b96fb77d9696cb4e4a22135a4977038e",
+      "producer": "Codex : copies documentaires, origines détaillées dans le catalogue",
+      "label": "annexe017_g2-contrats-individus-communs",
+      "bytes": 2623381,
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "export-documentaire/g2_contrats_collectifs",
+      "path": "g2_contrats_collectifs.txt",
+      "revision": "db2d3a01cddc0a387c0b576c63cf55038c13e2136e916814ec963a1bfe7a6982",
+      "sha256": "db2d3a01cddc0a387c0b576c63cf55038c13e2136e916814ec963a1bfe7a6982",
+      "producer": "Codex : copies documentaires, origines détaillées dans le catalogue",
+      "label": "annexe018_g2-contrats-collectifs",
+      "bytes": 3751639,
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "export-documentaire/g2_mecanismes_producteurs",
+      "path": "g2_mecanismes_producteurs.txt",
+      "revision": "a4c537acdf9473e2951c4832f2160dac1323bd42b878ccad9aedf72d00caca45",
+      "sha256": "a4c537acdf9473e2951c4832f2160dac1323bd42b878ccad9aedf72d00caca45",
+      "producer": "Codex : copies documentaires, origines détaillées dans le catalogue",
+      "label": "annexe019_g2-mecanismes-producteurs",
+      "bytes": 3633505,
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "export-documentaire/g2_dependances_scc_lacunes",
+      "path": "g2_dependances_scc_lacunes.txt",
+      "revision": "501fefca067fa709ab44cd623682d79edc994ea233cffd92ef167f955ce54274",
+      "sha256": "501fefca067fa709ab44cd623682d79edc994ea233cffd92ef167f955ce54274",
+      "producer": "Codex : copies documentaires, origines détaillées dans le catalogue",
+      "label": "annexe020_g2-dependances-scc-lacunes",
+      "bytes": 2377680,
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "export-documentaire/g2_revues_sources_reproduction",
+      "path": "g2_revues_sources_reproduction.txt",
+      "revision": "269c27966e19f7f7f2a1e25dd3d473e38e7ee8cc10260325364d4b43652d8ebd",
+      "sha256": "269c27966e19f7f7f2a1e25dd3d473e38e7ee8cc10260325364d4b43652d8ebd",
+      "producer": "Codex : copies documentaires, origines détaillées dans le catalogue",
+      "label": "annexe021_g2-revues-sources-reproduction",
+      "bytes": 5076789,
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "export-documentaire/g2_contexte_historique",
+      "path": "g2_contexte_historique.txt",
+      "revision": "7a74500e7c0b398a155c3586d6f3d0aa80c587c4b89e856000cb1c5f4319433c",
+      "sha256": "7a74500e7c0b398a155c3586d6f3d0aa80c587c4b89e856000cb1c5f4319433c",
+      "producer": "Codex : copies documentaires, origines détaillées dans le catalogue",
+      "label": "annexe022_g2-contexte-historique",
+      "bytes": 1531139,
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "transformation-source/G2-source_transfer",
+      "path": "g2_champs_historiques_decompresses.json",
+      "revision": "f299c7d12bc38c8ad3805c140945b085e11e03f80f470ca03933c0c24bd168cb",
+      "sha256": "f299c7d12bc38c8ad3805c140945b085e11e03f80f470ca03933c0c24bd168cb",
+      "producer": "G2 v2 : base64 puis zlib, sans modification JSON",
+      "label": "annexe023_g2-champs-historiques-decompresses",
+      "bytes": 121404,
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "export-documentaire/g1r_contrats_et_decisions",
+      "path": "g1r_contrats_et_decisions.txt",
+      "revision": "0b5c912ff090b0c72512181eb519748d88848959430ca52513f94549bd1b2569",
+      "sha256": "0b5c912ff090b0c72512181eb519748d88848959430ca52513f94549bd1b2569",
+      "producer": "Codex : copies documentaires, origines détaillées dans le catalogue",
+      "label": "annexe024_g1r-contrats-et-decisions",
+      "bytes": 1513220,
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "export-documentaire/p04v1_routes",
+      "path": "p04v1_routes.txt",
+      "revision": "6e6bac1aafaec745d057640649a41b472e94197a4d0a9be2fb2cb5e467fca921",
+      "sha256": "6e6bac1aafaec745d057640649a41b472e94197a4d0a9be2fb2cb5e467fca921",
+      "producer": "Codex : copies documentaires, origines détaillées dans le catalogue",
+      "label": "annexe025_p04v1-routes",
+      "bytes": 1664398,
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "export-documentaire/p04v2_contrats_preuves_recuperation",
+      "path": "p04v2_contrats_preuves_recuperation.txt",
+      "revision": "26a9e9ba94999beeaf86246fc6f4ea9b0d680ca4d4a8c6be4a732606be67172c",
+      "sha256": "26a9e9ba94999beeaf86246fc6f4ea9b0d680ca4d4a8c6be4a732606be67172c",
+      "producer": "Codex : copies documentaires, origines détaillées dans le catalogue",
+      "label": "annexe026_p04v2-contrats-preuves-recuperation",
+      "bytes": 1100780,
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "export-documentaire/p04x_notice",
+      "path": "p04x_notice.txt",
+      "revision": "83265889e5f64de0acd5fd7da10930d5b0046c129f5779e75d81bed9c83f34ac",
+      "sha256": "83265889e5f64de0acd5fd7da10930d5b0046c129f5779e75d81bed9c83f34ac",
+      "producer": "Codex : copies documentaires, origines détaillées dans le catalogue",
+      "label": "annexe027_p04x-notice",
+      "bytes": 3371,
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "export-documentaire/g1r_interfaces_heritees",
+      "path": "g1r_interfaces_heritees.txt",
+      "revision": "a2021c275dde238b33138698a9824675349096a1d4886f852445cc3a2ef215e0",
+      "sha256": "a2021c275dde238b33138698a9824675349096a1d4886f852445cc3a2ef215e0",
+      "producer": "Codex : copies documentaires, origines détaillées dans le catalogue",
+      "label": "annexe028_g1r-interfaces-heritees",
+      "bytes": 43536,
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "export-documentaire/interfaces_p05_a",
+      "path": "interfaces_p05_a.txt",
+      "revision": "e6562743bbcf8ad524bc0bfc321f852b8002c041329212bb8b6223d9fcd7d20f",
+      "sha256": "e6562743bbcf8ad524bc0bfc321f852b8002c041329212bb8b6223d9fcd7d20f",
+      "producer": "Codex : copies documentaires, origines détaillées dans le catalogue",
+      "label": "annexe029_interfaces-p05-a",
+      "bytes": 224032,
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "export-documentaire/interfaces_p05_c",
+      "path": "interfaces_p05_c.txt",
+      "revision": "1128cf8f896c2ce2899f68010db08ec59e39156ff226da0e8bff58220f02aac2",
+      "sha256": "1128cf8f896c2ce2899f68010db08ec59e39156ff226da0e8bff58220f02aac2",
+      "producer": "Codex : copies documentaires, origines détaillées dans le catalogue",
+      "label": "annexe030_interfaces-p05-c",
+      "bytes": 11327,
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "export-documentaire/interfaces_p05_d",
+      "path": "interfaces_p05_d.txt",
+      "revision": "1b32f408dc231259942164ee77d7ffc5a838823bab31c6d38dea76348da0cec3",
+      "sha256": "1b32f408dc231259942164ee77d7ffc5a838823bab31c6d38dea76348da0cec3",
+      "producer": "Codex : copies documentaires, origines détaillées dans le catalogue",
+      "label": "annexe031_interfaces-p05-d",
+      "bytes": 12685,
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "export-documentaire/interfaces_p05_e",
+      "path": "interfaces_p05_e.txt",
+      "revision": "004d932f9730245e068501121379ab88af80e13a007c9fd762b40dd362731be0",
+      "sha256": "004d932f9730245e068501121379ab88af80e13a007c9fd762b40dd362731be0",
+      "producer": "Codex : copies documentaires, origines détaillées dans le catalogue",
+      "label": "annexe032_interfaces-p05-e",
+      "bytes": 100971,
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "export-documentaire/interfaces_p05_b",
+      "path": "interfaces_p05_b.txt",
+      "revision": "d4e15d604736bbc55a13a6f6d65830eb1d51617298af133e00df49c72758b94d",
+      "sha256": "d4e15d604736bbc55a13a6f6d65830eb1d51617298af133e00df49c72758b94d",
+      "producer": "Codex : copies documentaires, origines détaillées dans le catalogue",
+      "label": "annexe033_interfaces-p05-b",
+      "bytes": 5123,
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "complément-documentaire/P04v2-11a87803",
+      "path": "p04v2-complement-notion-actualise.json",
+      "revision": "d892da71273ee90c1d321019a27aa27a6f1cb299667a082043d53bfc85089202",
+      "sha256": "d892da71273ee90c1d321019a27aa27a6f1cb299667a082043d53bfc85089202",
+      "producer": "Codex : copies documentaires exactes",
+      "label": "annexe040_p04v2-complement-notion-actualise",
+      "bytes": 152966,
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "P04x reconstruction G1R",
+      "path": "audit/P04x/reconstruction_G1R_2026-12-15/README.md",
+      "revision": "a7d5b12b72bb53c68e1a1887867cbc756284ca93",
+      "sha256": "5917fabb38117a11c819f8582f8f040ccfa930a007cbfc05bed736b912235be3",
+      "producer": "P04x reconstruction G1R",
+      "label": "LH_P05-F_annexe041_p04x-readme_v1_part001.md",
+      "bytes": 1343,
+      "git_blob_sha": "62a2686f9178e39e3492177b4b0fd472f0da995c",
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "P04x reconstruction G1R",
+      "path": "audit/P04x/reconstruction_G1R_2026-12-15/benchmark_P04x.csv",
+      "revision": "a7d5b12b72bb53c68e1a1887867cbc756284ca93",
+      "sha256": "f6cc32828cd5f9aff4b75f3978c93a0a308e4a46d5f03d3441dde6896f3d0197",
+      "producer": "P04x reconstruction G1R",
+      "label": "LH_P05-F_annexe042_p04x-benchmark-p04x_v1_part001.csv",
+      "bytes": 10745,
+      "git_blob_sha": "0b55b79f87c76ec94603cea4ce20c1bee6075793",
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "P04x reconstruction G1R",
+      "path": "audit/P04x/reconstruction_G1R_2026-12-15/boundary_ports.json",
+      "revision": "a7d5b12b72bb53c68e1a1887867cbc756284ca93",
+      "sha256": "f4fe6bc27a9c64a6883a548ce27498b6cb02acbbe9fb06353c1ac532365e0864",
+      "producer": "P04x reconstruction G1R",
+      "label": "LH_P05-F_annexe043_p04x-boundary-ports_v1_part001.txt",
+      "bytes": 1531294,
+      "git_blob_sha": "5afe8c2f08f9c60f9406303fbeb5b3f4ee99820b",
+      "source_line_range": [
+        1,
+        45000
+      ],
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "P04x reconstruction G1R",
+      "path": "audit/P04x/reconstruction_G1R_2026-12-15/boundary_ports.json",
+      "revision": "a7d5b12b72bb53c68e1a1887867cbc756284ca93",
+      "sha256": "738cd563b89be34164dfb10a05340e2e707626222c0ced5369bdd5f17fa2114c",
+      "producer": "P04x reconstruction G1R",
+      "label": "LH_P05-F_annexe043_p04x-boundary-ports_v1_part002.txt",
+      "bytes": 1553563,
+      "git_blob_sha": "24e6cc498bddb0c1686b6537e241adc942dd3007",
+      "source_line_range": [
+        45001,
+        90000
+      ],
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "P04x reconstruction G1R",
+      "path": "audit/P04x/reconstruction_G1R_2026-12-15/boundary_ports.json",
+      "revision": "a7d5b12b72bb53c68e1a1887867cbc756284ca93",
+      "sha256": "3483be9b78a3c9f9514f0eb69b9a475dd41fe33d34bf295d120ab1c7b97b85e1",
+      "producer": "P04x reconstruction G1R",
+      "label": "LH_P05-F_annexe043_p04x-boundary-ports_v1_part003.txt",
+      "bytes": 200779,
+      "git_blob_sha": "651962baf3bc93126ec84447adc1ae033f9d0d95",
+      "source_line_range": [
+        90001,
+        95530
+      ],
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "P04x reconstruction G1R",
+      "path": "audit/P04x/reconstruction_G1R_2026-12-15/data_inventory.csv",
+      "revision": "a7d5b12b72bb53c68e1a1887867cbc756284ca93",
+      "sha256": "c40bd96046ca85819c987e08312e53045c22cb064458381fe79661c4b9ae7ac6",
+      "producer": "P04x reconstruction G1R",
+      "label": "LH_P05-F_annexe044_p04x-data-inventory_v1_part001.csv",
+      "bytes": 1485,
+      "git_blob_sha": "d69252969a4eadc4312fe51cbda8e4f29f710d5b",
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "P04x reconstruction G1R",
+      "path": "audit/P04x/reconstruction_G1R_2026-12-15/decision_P04x.md",
+      "revision": "a7d5b12b72bb53c68e1a1887867cbc756284ca93",
+      "sha256": "743acf9310952c25ac5067391d84f187d17b84d30cd947b152092c5c7b5e6655",
+      "producer": "P04x reconstruction G1R",
+      "label": "LH_P05-F_annexe045_p04x-decision-p04x_v1_part001.md",
+      "bytes": 1296,
+      "git_blob_sha": "a00dde46dd7930737bc088d2a3a14df0f7eff7a0",
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "P04x reconstruction G1R",
+      "path": "audit/P04x/reconstruction_G1R_2026-12-15/evidence/G2_binding_receipt.json",
+      "revision": "a7d5b12b72bb53c68e1a1887867cbc756284ca93",
+      "sha256": "5d94d03f624cc47da546f9a6e988476c2cc3be29ed2020cf28d276b097c6c6c2",
+      "producer": "P04x reconstruction G1R",
+      "label": "LH_P05-F_annexe046_p04x-evidence-g2-binding-receipt_v1_part001.json",
+      "bytes": 2512,
+      "git_blob_sha": "069f640de35f3354ac6bc1f89dafb63f06d593db",
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "P04x reconstruction G1R",
+      "path": "audit/P04x/reconstruction_G1R_2026-12-15/evidence/archive_verification.json",
+      "revision": "a7d5b12b72bb53c68e1a1887867cbc756284ca93",
+      "sha256": "ddc92c9b81279f3c5c8969300b562747879b5a70c3c6a87d2eb46635fde9984e",
+      "producer": "P04x reconstruction G1R",
+      "label": "LH_P05-F_annexe047_p04x-evidence-archive-verification_v1_part001.json",
+      "bytes": 1787,
+      "git_blob_sha": "a8bf961583f28fffe595b9aaf7f2f9d8cf68ef16",
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "P04x reconstruction G1R",
+      "path": "audit/P04x/reconstruction_G1R_2026-12-15/evidence/execution_receipt.json",
+      "revision": "a7d5b12b72bb53c68e1a1887867cbc756284ca93",
+      "sha256": "4881ee48d019e7cd6affbe61a11a3bb11d3abdcd8659f664297d8ebb91bf7fb4",
+      "producer": "P04x reconstruction G1R",
+      "label": "LH_P05-F_annexe048_p04x-evidence-execution-receipt_v1_part001.json",
+      "bytes": 1109,
+      "git_blob_sha": "c42b5d6788bf026f2e76578a969a4bdf584cda02",
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "P04x reconstruction G1R",
+      "path": "audit/P04x/reconstruction_G1R_2026-12-15/evidence/execution_receipt_first_success.json",
+      "revision": "a7d5b12b72bb53c68e1a1887867cbc756284ca93",
+      "sha256": "4e0f8dac3a367bbd262ba271d2e931f328adec4f5f9a6876685aaf45e95d781e",
+      "producer": "P04x reconstruction G1R",
+      "label": "LH_P05-F_annexe049_p04x-evidence-execution-receipt-first-success_v1_part001.json",
+      "bytes": 1109,
+      "git_blob_sha": "af39f8b743974ea120e3c198a7f7d8f6dfaec19d",
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "P04x reconstruction G1R",
+      "path": "audit/P04x/reconstruction_G1R_2026-12-15/evidence/raw/all_results_reconstruction.json",
+      "revision": "a7d5b12b72bb53c68e1a1887867cbc756284ca93",
+      "sha256": "89cff64e907ea25094298667ece97a08f26269cbae997f6fba46dfb2c97ba3fb",
+      "producer": "P04x reconstruction G1R",
+      "label": "LH_P05-F_annexe050_p04x-evidence-raw-all-results-reconstruction_v1_part001.json",
+      "bytes": 171263,
+      "git_blob_sha": "8a35a706d30fa3662f7a903316dbcf4d4b3869d4",
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "P04x reconstruction G1R",
+      "path": "audit/P04x/reconstruction_G1R_2026-12-15/evidence/replay_receipt.json",
+      "revision": "a7d5b12b72bb53c68e1a1887867cbc756284ca93",
+      "sha256": "008494719cb29f9091f2b427d68e1c0d79bcccc7490f9e12e0ed37ea5772929c",
+      "producer": "P04x reconstruction G1R",
+      "label": "LH_P05-F_annexe051_p04x-evidence-replay-receipt_v1_part001.json",
+      "bytes": 721,
+      "git_blob_sha": "14c65edf27fb14d6922e77ec8a048007559aaa76",
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "P04x reconstruction G1R",
+      "path": "audit/P04x/reconstruction_G1R_2026-12-15/evidence/run_campaign_initial_failed.py",
+      "revision": "a7d5b12b72bb53c68e1a1887867cbc756284ca93",
+      "sha256": "f799a7ef628354e0e0f17fd99812e44523cc9802c1ec489e9b002def45cd7a7b",
+      "producer": "P04x reconstruction G1R",
+      "label": "LH_P05-F_annexe052_p04x-evidence-run-campaign-initial-failed_v1_part001.txt",
+      "bytes": 29006,
+      "git_blob_sha": "d0a6a3f8f5d476abbfe93b459a2d11116323f611",
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "P04x reconstruction G1R",
+      "path": "audit/P04x/reconstruction_G1R_2026-12-15/evidence/schema_receipt.json",
+      "revision": "a7d5b12b72bb53c68e1a1887867cbc756284ca93",
+      "sha256": "80791a38332fe302e5d0b7c1879c63db94854893abc5a7462220136c0a6c20ce",
+      "producer": "P04x reconstruction G1R",
+      "label": "LH_P05-F_annexe053_p04x-evidence-schema-receipt_v1_part001.json",
+      "bytes": 221,
+      "git_blob_sha": "5e317bacd4ac524de73599ada36a166925e9b3b7",
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "P04x reconstruction G1R",
+      "path": "audit/P04x/reconstruction_G1R_2026-12-15/family_representation_policies.json",
+      "revision": "a7d5b12b72bb53c68e1a1887867cbc756284ca93",
+      "sha256": "ca83d1d2c9c08d6baa7c07a24e89aac7123362d5e6555fe3321ad67e8aed6896",
+      "producer": "P04x reconstruction G1R",
+      "label": "LH_P05-F_annexe054_p04x-family-representation-policies_v1_part001.json",
+      "bytes": 247233,
+      "git_blob_sha": "4644e0540032c1188b0a88ab279284e8ba709be9",
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "P04x reconstruction G1R",
+      "path": "audit/P04x/reconstruction_G1R_2026-12-15/initial_world_schema.json",
+      "revision": "a7d5b12b72bb53c68e1a1887867cbc756284ca93",
+      "sha256": "bbc919936e83ca4a063e102b62a9e76a2eb7acc49becebaf01261dd0b4988bb0",
+      "producer": "P04x reconstruction G1R",
+      "label": "LH_P05-F_annexe055_p04x-initial-world-schema_v1_part001.json",
+      "bytes": 4037,
+      "git_blob_sha": "6dd3783a418209e6a269ce80e587da776443e6f4",
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "P04x reconstruction G1R",
+      "path": "audit/P04x/reconstruction_G1R_2026-12-15/interfaces/P05_interface.json",
+      "revision": "a7d5b12b72bb53c68e1a1887867cbc756284ca93",
+      "sha256": "f73fff49b4792c68ece3e6fb8a8dc522d8fc6eed9c6b9b30ef6e0716fa1648f8",
+      "producer": "P04x reconstruction G1R",
+      "label": "LH_P05-F_annexe056_p04x-interfaces-p05-interface_v1_part001.json",
+      "bytes": 918,
+      "git_blob_sha": "1b0230774a83c70a500dd005fc22c1d08b415f69",
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "P04x reconstruction G1R",
+      "path": "audit/P04x/reconstruction_G1R_2026-12-15/interfaces/P06_interface.json",
+      "revision": "a7d5b12b72bb53c68e1a1887867cbc756284ca93",
+      "sha256": "b3ed98f5f9cb252b10a7baace0a3c4dd060df6967ffdcc24b5fefd8dac487c72",
+      "producer": "P04x reconstruction G1R",
+      "label": "LH_P05-F_annexe057_p04x-interfaces-p06-interface_v1_part001.json",
+      "bytes": 910,
+      "git_blob_sha": "e26e7cec8189ad1e4dbd4dcde3b3fb12ffdbca64",
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "P04x reconstruction G1R",
+      "path": "audit/P04x/reconstruction_G1R_2026-12-15/interfaces/P07_interface.json",
+      "revision": "a7d5b12b72bb53c68e1a1887867cbc756284ca93",
+      "sha256": "494325ebfeaf77de60aa48bc7b171033869f80b49d9cdf27f13d43906f3b6a77",
+      "producer": "P04x reconstruction G1R",
+      "label": "LH_P05-F_annexe058_p04x-interfaces-p07-interface_v1_part001.json",
+      "bytes": 903,
+      "git_blob_sha": "0edec79bcc83b79ea17a5dc6ae34d3a3edec487a",
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "P04x reconstruction G1R",
+      "path": "audit/P04x/reconstruction_G1R_2026-12-15/interfaces/P08_interface.json",
+      "revision": "a7d5b12b72bb53c68e1a1887867cbc756284ca93",
+      "sha256": "b67faf94c06b08195cf6d6108918d5bd35a4973bcf05037f50fd138672cd3e9d",
+      "producer": "P04x reconstruction G1R",
+      "label": "LH_P05-F_annexe059_p04x-interfaces-p08-interface_v1_part001.json",
+      "bytes": 995,
+      "git_blob_sha": "5a386fc0a0910f9b46f361d375e6b91d4169f710",
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "P04x reconstruction G1R",
+      "path": "audit/P04x/reconstruction_G1R_2026-12-15/preregistration_reconstruction.json",
+      "revision": "a7d5b12b72bb53c68e1a1887867cbc756284ca93",
+      "sha256": "e56ceaa0ff49475c42ca6fc8eb8a6a70cf244cb8da795433c669e15dd1ded1ce",
+      "producer": "P04x reconstruction G1R",
+      "label": "LH_P05-F_annexe060_p04x-preregistration-reconstruction_v1_part001.json",
+      "bytes": 6116,
+      "git_blob_sha": "ab42b79fc3919c702c1848991aba3d7a5787f9e2",
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "P04x reconstruction G1R",
+      "path": "audit/P04x/reconstruction_G1R_2026-12-15/publication_status.json",
+      "revision": "a7d5b12b72bb53c68e1a1887867cbc756284ca93",
+      "sha256": "47fff5ebb223558aed788e6e298c668eb0e5d07a680aadf172b91e4232f35771",
+      "producer": "P04x reconstruction G1R",
+      "label": "LH_P05-F_annexe061_p04x-publication-status_v1_part001.json",
+      "bytes": 423,
+      "git_blob_sha": "93351a5c96fb81bcadf0dc7d1e8ee473c4e998cb",
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "P04x reconstruction G1R",
+      "path": "audit/P04x/reconstruction_G1R_2026-12-15/refine_tests.json",
+      "revision": "a7d5b12b72bb53c68e1a1887867cbc756284ca93",
+      "sha256": "aec6d9ce4e0fb4062355e0669aa0a51f451f974045ac967183a19edfcda079ac",
+      "producer": "P04x reconstruction G1R",
+      "label": "LH_P05-F_annexe062_p04x-refine-tests_v1_part001.json",
+      "bytes": 15322,
+      "git_blob_sha": "25239043a65254e0313bd4a2d4ac581828c50f65",
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "P04x reconstruction G1R",
+      "path": "audit/P04x/reconstruction_G1R_2026-12-15/representation_contracts.jsonl",
+      "revision": "a7d5b12b72bb53c68e1a1887867cbc756284ca93",
+      "sha256": "9287586e76f25045329b749a93f7e69a4d7a453b16329157ba332738e4a5fb6b",
+      "producer": "P04x reconstruction G1R",
+      "label": "LH_P05-F_annexe063_p04x-representation-contracts_v1_part001.txt",
+      "bytes": 1742447,
+      "git_blob_sha": "9da9251cd0480f68c4e77def28f4f8085382851c",
+      "source_line_range": [
+        1,
+        1800
+      ],
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "P04x reconstruction G1R",
+      "path": "audit/P04x/reconstruction_G1R_2026-12-15/representation_contracts.jsonl",
+      "revision": "a7d5b12b72bb53c68e1a1887867cbc756284ca93",
+      "sha256": "43c4237c3009786882db924ed819e7c9c30fa854f87bd505c63f05f0b81fa4ac",
+      "producer": "P04x reconstruction G1R",
+      "label": "LH_P05-F_annexe063_p04x-representation-contracts_v1_part002.txt",
+      "bytes": 1720736,
+      "git_blob_sha": "11688d71914b17ce334c361c7a7b2222892fa401",
+      "source_line_range": [
+        1801,
+        3632
+      ],
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "P04x reconstruction G1R",
+      "path": "audit/P04x/reconstruction_G1R_2026-12-15/requirements.txt",
+      "revision": "a7d5b12b72bb53c68e1a1887867cbc756284ca93",
+      "sha256": "197482ad1f9e3446711619b81615483e60692c3d4ed4317810642f3198eadf3a",
+      "producer": "P04x reconstruction G1R",
+      "label": "LH_P05-F_annexe064_p04x-requirements_v1_part001.txt",
+      "bytes": 29,
+      "git_blob_sha": "12d4a8f22061104cf663019d146af7f29aab4111",
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "P04x reconstruction G1R",
+      "path": "audit/P04x/reconstruction_G1R_2026-12-15/research_P04x.md",
+      "revision": "a7d5b12b72bb53c68e1a1887867cbc756284ca93",
+      "sha256": "187d0ef86ec7fa0e2d4dbafa3590970db0a20f80b8f779805588631d62021c6b",
+      "producer": "P04x reconstruction G1R",
+      "label": "LH_P05-F_annexe065_p04x-research-p04x_v1_part001.md",
+      "bytes": 6830,
+      "git_blob_sha": "8a80e92fc5b83b54842be534856deec8aaf17ae2",
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "P04x reconstruction G1R",
+      "path": "audit/P04x/reconstruction_G1R_2026-12-15/run_manifest.json",
+      "revision": "a7d5b12b72bb53c68e1a1887867cbc756284ca93",
+      "sha256": "14156e5d29daecc4fbe8d55831612d5eea3dc308c2524619cffdc4adf77b7f88",
+      "producer": "P04x reconstruction G1R",
+      "label": "LH_P05-F_annexe066_p04x-run-manifest_v1_part001.json",
+      "bytes": 5028,
+      "git_blob_sha": "fc322188dfae2da7ec505c7928fd580ead8b7501",
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "P04x reconstruction G1R",
+      "path": "audit/P04x/reconstruction_G1R_2026-12-15/scripts/run_campaign.py",
+      "revision": "a7d5b12b72bb53c68e1a1887867cbc756284ca93",
+      "sha256": "b936f2690ce564f369aa3e808375f4c4cfb682f0c52528e3c8a5aede9e1f4ae8",
+      "producer": "P04x reconstruction G1R",
+      "label": "LH_P05-F_annexe067_p04x-scripts-run-campaign_v1_part001.txt",
+      "bytes": 29084,
+      "git_blob_sha": "ba0dcdc9be2b2961c30a0837d56acfe42b6907ec",
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "P04x reconstruction G1R",
+      "path": "audit/P04x/reconstruction_G1R_2026-12-15/sources/P04x_research_original_report.md",
+      "revision": "a7d5b12b72bb53c68e1a1887867cbc756284ca93",
+      "sha256": "539a719c1cf814426e707be3f0d4daf4352c64f56bdbc4ef121882e866cba491",
+      "producer": "P04x reconstruction G1R",
+      "label": "LH_P05-F_annexe068_p04x-sources-p04x-research-original-report_v1_part001.md",
+      "bytes": 19869,
+      "git_blob_sha": "d651b21c86f432ea580d1fc950d9cb8e6e0dcf16",
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "Préparation documentaire P05-I",
+      "path": "reçu de récupération 2026-12-18",
+      "revision": "P05-I v1, complément 2026-12-18 ; parent bfaf4861617e274c4c5cf6e5c765cb72017fbbb4",
+      "sha256": "a4b54fae61d7390f6369619ff13b7cfb5d22b6340604836f8e0a3e4195701d11",
+      "producer": "Préparation documentaire P05-I",
+      "label": "LH_P05-F_annexe069_catalogue-complement-p04x_v1_part001.json",
+      "bytes": 17869,
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "P05-G v1 dépôt partiel",
+      "path": "audit/P05/P05-G/v1/README_REMOTE.md",
+      "revision": "642da461572f7628398c925a966db5f451339efe",
+      "sha256": "0d89b764d159aa78dc4198a233356a5d6471423f5d3d891de2daa3f5e3c155ca",
+      "producer": "P05-G",
+      "label": "LH_P05-F_annexe070_p05g-readme-remote_v1_part001.md",
+      "bytes": 1087,
+      "git_blob_sha": "8a693cfb3c3ebaf3e00b520bb124730d71a82bfb",
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "P05-G v1 dépôt partiel",
+      "path": "audit/P05/P05-G/v1/gate_receipt.json",
+      "revision": "642da461572f7628398c925a966db5f451339efe",
+      "sha256": "b9407ab2372c1358899ec32cb53ec44451313f7f41007e31f9cca1f413ed20ec",
+      "producer": "P05-G",
+      "label": "LH_P05-F_annexe071_p05g-gate-receipt_v1_part001.json",
+      "bytes": 1165,
+      "git_blob_sha": "b039761204ae3a32a6bed42a81fb1cd7ae14b2a5",
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "P05-G v1 dépôt partiel",
+      "path": "audit/P05/P05-G/v1/scope.json",
+      "revision": "642da461572f7628398c925a966db5f451339efe",
+      "sha256": "301ac2c9479eea2b97c944cbb0185bd971b17bc2264b304e73daf2bf36bcc63b",
+      "producer": "P05-G",
+      "label": "LH_P05-F_annexe072_p05g-scope_v1_part001.json",
+      "bytes": 1173,
+      "git_blob_sha": "0884c6831fcd0cea679cf949dd4675f94b2d78a8",
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "P05-G v1 dépôt partiel",
+      "path": "audit/P05/P05-G/v1/publication_receipt.json",
+      "revision": "642da461572f7628398c925a966db5f451339efe",
+      "sha256": "5efa904993881ce3d9e60ee250eb11cf0abb663f18e9948be9a20374a73d64c8",
+      "producer": "P05-G",
+      "label": "LH_P05-F_annexe073_p05g-publication-receipt_v1_part001.json",
+      "bytes": 1789,
+      "git_blob_sha": "8ca31c8816c019901286a79c62307bf7a08d2402",
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "P05-G v1 dépôt partiel",
+      "path": "audit/P05/P05-G/v1/decision_register.jsonl",
+      "revision": "642da461572f7628398c925a966db5f451339efe",
+      "sha256": "3a5d53a57111ffebc26ddf5b27259362ff80d5f348e0635d8b7a241c8d4d5898",
+      "producer": "P05-G",
+      "label": "LH_P05-F_annexe074_p05g-decision-register_v1_part001.txt",
+      "bytes": 9625,
+      "git_blob_sha": "7e5540adec687dea8e51558dda129909e693e972",
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "P05-G v1 dépôt partiel",
+      "path": "audit/P05/P05-G/v1/inputs/scoped_historical_contracts.jsonl",
+      "revision": "642da461572f7628398c925a966db5f451339efe",
+      "sha256": "7be3fb458d85bd1a150c242b39768a051c94b133d921e3d9b5086640be3d29b8",
+      "producer": "P05-G",
+      "label": "LH_P05-F_annexe075_p05g-inputs-scoped-historical-contracts_v1_part001.txt",
+      "bytes": 28599,
+      "git_blob_sha": "c22357c926b7507f8cc24fd0f6bc21dd76301a87",
+      "reused_from_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "source": "Notion",
+      "path": "43670f92670b81f4a216ea47dc3511c3 §§0,1,2,8",
+      "revision": "consultation 2026-12-18",
+      "producer": "programme canonique",
+      "label": "annexe076_notion-programme-socle-et-mandat8",
+      "bytes": 95922,
+      "sha256": "a8f17d8d79f685f6e54c828d2aec6e9aa0f97d9eaaaf11ae4a253ee29dd8eacd"
+    },
+    {
+      "source": "Notion",
+      "path": "43570f92670b81b89a2cc27ec2afc020 §12.14",
+      "revision": "consultation 2026-12-18",
+      "producer": "35h",
+      "label": "annexe077_notion-calibration-12-14",
+      "bytes": 7430,
+      "sha256": "07bc329716f289eee14a0ef7c161140dc6c7a4a486913a2930dc223d9951c87d"
+    },
+    {
+      "source": "Notion",
+      "path": "40e70f92670b817c87fbf8eaef3d6cc1 sections opérationnelles",
+      "revision": "0.0.6 + addenda 16–17 décembre",
+      "producer": "Guide opératoire",
+      "label": "annexe078_notion-guide-projet",
+      "bytes": 6619,
+      "sha256": "b3e77e1aab11dcc1ad37a331a09239afa1ec85cdfcb99119e5fde96cf2d698f0"
+    },
+    {
+      "source": "P05-I catalogue commun filtré",
+      "path": "catalogue-sources-documentaires",
+      "revision": "1cf6a9825ff718361bcfdc7e832aa962be6b8501",
+      "producer": "préparation P05-I et reprise P05-F",
+      "label": "annexe079_catalogue-sources-documentaires",
+      "bytes": 201531,
+      "sha256": "6a4e1174138a6e2b5677c0a022d96482e8730971435ff5ef8627332fdef43ee2"
+    }
+  ],
+  "copy_receipt": {
+    "source_commit": "1cf6a9825ff718361bcfdc7e832aa962be6b8501",
+    "manifest": "audit/transfer/P05-I/P05-I-v1-2026-12-17/LH_P05-I_input_manifest_v1.json",
+    "manifest_sha256": "79b92ee2369fa6b6ba72bae9efad3ca791e3a1520eedf735bd18dd1785ee7c20",
+    "lock_sha256": "4998f46bcfdccc468e6b19a46efb34b64dc5358a81e996986780893beeb390f5",
+    "copied": 76,
+    "verification": "Exact Git blobs and byte sizes, SHA-256 from source manifest; separate local verification of P04x reconstruction 32/32"
+  },
+  "toolchain": {
+    "requested": "ba70ba3ffc697fbdaaebcec69f54d598b99a8665",
+    "reviewed_latest": "7eca9bb3508d4dae7f8d9f1c29e47ff810cb23ab",
+    "cli_executed": false,
+    "reason": "git DNS inaccessible from local runtime; GitHub MCP used for discovery and transport"
+  },
+  "archive_verification": {
+    "G2": {
+      "sha256": "89a923a97fb6a51ef62c071b4a46555bb935918a4ad85628f069825953941f91",
+      "entries": 385,
+      "crc": "PASS"
+    },
+    "P02_historical": {
+      "sha256": "170321cf0e9fffeda22ad3184d883de3aaad1405e69fc7cb7584709eae668a33",
+      "entries": 25,
+      "crc": "PASS"
+    },
+    "P04x": {
+      "sha256": "6690eb4e81c3b85cfbb9e4fb3de36df2068aa488e2b069fe95cac897462d60f6",
+      "entries": 33,
+      "crc": "PASS",
+      "manifest_entries": 32,
+      "verified": 32
+    }
+  },
+  "research_access": "INPUTS_UNVERIFIED",
+  "critical_openings": "all attached files in scope; no external opening attestation",
+  "branches_observed": [
+    {
+      "name": "audit/lh-launcher-2026-12-17",
+      "sha": "5da4f35eb87cd9b96a2a8b29f97def93e92b687c"
+    },
+    {
+      "name": "audit/lh-orchestrateur-v2-controle",
+      "sha": "7eca9bb3508d4dae7f8d9f1c29e47ff810cb23ab"
+    },
+    {
+      "name": "audit/lh-orchestrateur-v2",
+      "sha": "ba70ba3ffc697fbdaaebcec69f54d598b99a8665"
+    },
+    {
+      "name": "audit/lh-run-P05-B-v1-verification-20261217",
+      "sha": "b317b621beb06e60b2962066f753685139bfc384"
+    },
+    {
+      "name": "audit/lh-run-P05-C-v1-2026-12-17",
+      "sha": "3fda103ca604c1b1ea5d0adb6a08ad7be2981d2e"
+    },
+    {
+      "name": "audit/lh-run-P05-I-v1-2026-12-17-final",
+      "sha": "91a314a0ed1345dc034f5a58977fc84c81e29bca"
+    },
+    {
+      "name": "audit/lh-run-P05-I-v1-2026-12-17",
+      "sha": "2acf877684b0cacaa172de299826741cd260cdff"
+    },
+    {
+      "name": "audit/lh-run-P05-I-v1-2026-12-18-p04x",
+      "sha": "1cf6a9825ff718361bcfdc7e832aa962be6b8501"
+    },
+    {
+      "name": "audit/p00-2026-12-14",
+      "sha": "29e4256a43a9b78732efafb7d8b8f53d6d5627bd"
+    },
+    {
+      "name": "audit/p01-2026-12-14",
+      "sha": "0588e041a21edd2d6e39085c030ea6800ec1dd18"
+    },
+    {
+      "name": "audit/p02-2026-12-15",
+      "sha": "94fd654febe73f0c54c094fbd17e37aec80f8662"
+    },
+    {
+      "name": "audit/p03-b-2026-12-15",
+      "sha": "080ee489282d1237e1f4dea136e9004da2dd7564"
+    },
+    {
+      "name": "audit/p03-r-2026-12-15",
+      "sha": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa"
+    },
+    {
+      "name": "audit/p03-v2-2026-12-15",
+      "sha": "e0bfb5a1f76846752f42ff6610413cce8c8ea802"
+    },
+    {
+      "name": "audit/p04-2026-12-15",
+      "sha": "11a878030fc014c88da94111d4274db0ded78acf"
+    },
+    {
+      "name": "audit/p04x-2026-12-15",
+      "sha": "d3c89f733f34b146bc9c8cc07e311892833206f0"
+    },
+    {
+      "name": "audit/p04x-recovery-2026-12-17",
+      "sha": "a7d5b12b72bb53c68e1a1887867cbc756284ca93"
+    },
+    {
+      "name": "audit/p05-a-2026-12-16",
+      "sha": "3a3dff9df55066be1287bedd8a64058341e0e842"
+    },
+    {
+      "name": "audit/p05-b-2026-12-17",
+      "sha": "6bb99dd662c003e080084f1197375a1c941e0c56"
+    },
+    {
+      "name": "audit/p05-b-v1-complet",
+      "sha": "dce7aadc10dc89043c592c9ca29936463a0a53eb"
+    },
+    {
+      "name": "audit/p05-c-2026-12-16",
+      "sha": "850143a1a38ce4acaa528bff7e1c0add000d6ff0"
+    },
+    {
+      "name": "audit/p05-c-v1-recovery-2026-12-17",
+      "sha": "e4f6a61531af6940b88928f9c8a933f210c75e84"
+    },
+    {
+      "name": "audit/p05-d-2026-12-16",
+      "sha": "08c25f94904aa917fff7cb84f9eb9cfd420159fb"
+    },
+    {
+      "name": "audit/p05-e-2026-12-16",
+      "sha": "01f0bf3d47806aa5b16a3dccc0cd31b43c23d60d"
+    },
+    {
+      "name": "audit/p05-g-v1-2026-12-17",
+      "sha": "642da461572f7628398c925a966db5f451339efe"
+    },
+    {
+      "name": "main",
+      "sha": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29"
+    },
+    {
+      "name": "prototype/ville-procedurale-166",
+      "sha": "a6fd2a52bf7d727f0f4f1e5680a5f7d0d5b7b0fb"
+    }
+  ]
+}

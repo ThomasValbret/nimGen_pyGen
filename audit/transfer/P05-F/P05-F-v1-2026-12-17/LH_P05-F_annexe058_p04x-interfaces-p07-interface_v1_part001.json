@@ -1,0 +1,32 @@
+{
+  "version": "P04x-reconstruction-G1R-1",
+  "status": "R/OPEN implementation",
+  "upstream": {
+    "g2": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+    "g1r_p03r": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa"
+  },
+  "required_semantic_fields": [
+    "actor_uid",
+    "mandate_uid",
+    "target_uid",
+    "observation_kind",
+    "available_information",
+    "action_occurrence_uid",
+    "passive_no_mutation"
+  ],
+  "hard_rules": [
+    "UID and references persistent",
+    "one authority per key/interval",
+    "typed exact conservation and pending obligations",
+    "passive reads never change causal state, RNG or resolution policy"
+  ],
+  "limits": [
+    "R2 open",
+    "D3 open",
+    "no production migration or instance binding"
+  ],
+  "source_contracts": [
+    "audit/P03_reconciliation/v1/contracts/resolution_handoff.json",
+    "audit/P03_reconciliation/v1/contracts/replay_contract.json"
+  ]
+}

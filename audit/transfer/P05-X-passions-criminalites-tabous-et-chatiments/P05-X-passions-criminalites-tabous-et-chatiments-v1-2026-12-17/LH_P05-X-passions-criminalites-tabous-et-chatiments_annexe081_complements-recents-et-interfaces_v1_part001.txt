@@ -1,0 +1,292 @@
+# Compléments récents P04, P04x et P05-G
+
+Copie documentaire des entrées source, aucune ratification supplémentaire.
+
+
+--- SOURCE 11a878030fc014c88da94111d4274db0ded78acf:audit/P04/v2/completion_2026-12-17/input_compatibility_receipt.json ; blob 8e49f573e03de46029718df6d4b12e3ca3bbcc6b ; SHA256 edcfbd85576c00557df4a68e6daf8eb5121e8c182f445c97518b305cfe79f797 ---
+{
+  "scope": "input-only compatibility test against unchanged P04 v2 run_delta.py; no experiments rerun",
+  "checks": [
+    {
+      "name": "input_manifest",
+      "pass_": true,
+      "detail": []
+    },
+    {
+      "name": "archive CRC",
+      "pass_": true,
+      "detail": null
+    },
+    {
+      "name": "G2 counts and unique IDs",
+      "pass_": true,
+      "detail": null
+    },
+    {
+      "name": "pass1 preserved exact",
+      "pass_": true,
+      "detail": null
+    },
+    {
+      "name": "pass1 UIDs resolve",
+      "pass_": true,
+      "detail": []
+    },
+    {
+      "name": "Git blob candidate_items.jsonl",
+      "pass_": true,
+      "detail": null
+    },
+    {
+      "name": "Git blob mechanism_contracts_candidates.jsonl",
+      "pass_": true,
+      "detail": null
+    },
+    {
+      "name": "Git blob historical_schema_fields.json",
+      "pass_": true,
+      "detail": null
+    },
+    {
+      "name": "Git blob producer_role_rules.json",
+      "pass_": true,
+      "detail": null
+    },
+    {
+      "name": "Git blob item_contracts/commun.jsonl",
+      "pass_": true,
+      "detail": null
+    },
+    {
+      "name": "Git blob item_contracts/espece.jsonl",
+      "pass_": true,
+      "detail": null
+    },
+    {
+      "name": "Git blob item_contracts/foyer_equipage.jsonl",
+      "pass_": true,
+      "detail": null
+    },
+    {
+      "name": "Git blob item_contracts/individu.jsonl",
+      "pass_": true,
+      "detail": null
+    },
+    {
+      "name": "Git blob item_contracts/polity_colonie.jsonl",
+      "pass_": true,
+      "detail": null
+    },
+    {
+      "name": "Git blob item_contracts/unscoped.jsonl",
+      "pass_": true,
+      "detail": null
+    },
+    {
+      "name": "Git blob item_contracts/village_ilot.jsonl",
+      "pass_": true,
+      "detail": null
+    },
+    {
+      "name": "Git blob item_contracts/ville.jsonl",
+      "pass_": true,
+      "detail": null
+    }
+  ],
+  "passed": 17,
+  "total": 17,
+  "original_report_preserved": true
+}
+
+
+--- SOURCE a22de0eb6690e049ff467db19ffaed181b50a38c:audit/P04/v2/publication_2026-12-18/coverage_recheck.json ; blob 97dfa9819b129980772e83f6cd1750167b2e0209 ; SHA256 e7061ab56e37dbe02e469c512f2db55678a1c4eaadecf5dcfe5a52d9e1916c15 ---
+{
+  "date": "2026-12-18",
+  "scope": "P04 and P04x data supplied in this project, not all P05 or other project data",
+  "status_available": "PASS_ALL_AVAILABLE_P04_P04X_ARCHIVES",
+  "status_historical": "PARTIAL_UNAVAILABLE_ORIGINAL_RAW_PROOFS",
+  "scientific_status": "PARTIAL_UNCHANGED",
+  "method": "Local ZIP CRC and SHA-256 verification against embedded manifests; compute Git blob SHA-1 over exact local bytes (blob header + bytes) and compare to SHA and size in authenticated remote Git trees at immutable commits. No new experiments or remote binary download claimed. Previous authenticated clone receipts retained.",
+  "repository": "ThomasValbret/nimGen_pyGen",
+  "archives": [
+    {
+      "name": "LH_P04_pass2_2026-12-16.zip",
+      "branch": "audit/p04-v2-archives-2026-12-18",
+      "commit": "c3f43cfdfd2dd89fd1ec4604e12b6f1a4b9fcd7e",
+      "path": "audit/P04/v2/publication_2026-12-18/archives/LH_P04_pass2_2026-12-16.zip",
+      "bytes": 73822,
+      "sha256": "07b012ab6c33f35370c45d112c14ff2cc9d1048a504fd8596f506b88807a0498",
+      "git_blob_sha": "b76c2d3e85e57bf4daa5e75c89abb68f2de2c27e",
+      "crc": "PASS",
+      "manifest_entries_matched": 33,
+      "individual_members_remote_matched": 34,
+      "member_path": "audit/P04/v2/recovery/local_2026-12-16/"
+    },
+    {
+      "name": "LH_P04_inputs_2026-12-16.zip",
+      "branch": "audit/p04-v2-archives-2026-12-18",
+      "commit": "c3f43cfdfd2dd89fd1ec4604e12b6f1a4b9fcd7e",
+      "path": "audit/P04/v2/publication_2026-12-18/archives/LH_P04_inputs_2026-12-16.zip",
+      "bytes": 3773955,
+      "sha256": "3202a2afd465f50184c57ed2280fd14e698ac674633d47e77f2bebc47f0c23ca",
+      "git_blob_sha": "a13feadd9e416dc44c54343bdcea1ba39b5b2239",
+      "crc": "PASS",
+      "manifest_entries_matched": 194,
+      "individual_members_remote_matched": null,
+      "archive_members": 195
+    },
+    {
+      "name": "Lost_Humanity_P04x_G1R_reconstruction_2026-12-15.zip",
+      "branch": "audit/p04x-recovery-2026-12-17",
+      "commit": "0a90a12ec2083bba9d99c5d3d6756f91e465c884",
+      "path": "audit/P04x/archives/Lost_Humanity_P04x_G1R_reconstruction_2026-12-15.zip",
+      "bytes": 9812118,
+      "sha256": "6690eb4e81c3b85cfbb9e4fb3de36df2068aa488e2b069fe95cac897462d60f6",
+      "git_blob_sha": "8919d3e0c61a33d697d4a87943a9b63887b84882",
+      "crc": "PASS",
+      "manifest_entries_matched": 32,
+      "individual_members_remote_matched": 33,
+      "member_path": "audit/P04x/reconstruction_G1R_2026-12-15/"
+    }
+  ],
+  "reports": [
+    {
+      "commit": "c3f43cfdfd2dd89fd1ec4604e12b6f1a4b9fcd7e",
+      "path": "audit/P04/v2/sources/analysis_P04_original_2026-12-15.md",
+      "git_blob_sha": "87c3c7b6a50c67354cf328ed466998053232f671",
+      "bytes": 17456,
+      "sha256": "d2535d8815a708af284fe28aaf2c975ea14ecd001fde3f8bf9e25be96d8a62e4"
+    },
+    {
+      "commit": "c3f43cfdfd2dd89fd1ec4604e12b6f1a4b9fcd7e",
+      "path": "audit/P04/v2/analysis_pass1.md",
+      "git_blob_sha": "4be815669b135e9718b768ef40d8b35786ab46c9",
+      "bytes": 49047,
+      "sha256": "274411bd342c632522c170233896892fd66cbb73a3bf50016239ecc6fef7e043"
+    },
+    {
+      "commit": "0a90a12ec2083bba9d99c5d3d6756f91e465c884",
+      "path": "audit/P04x/analysis_pass1.md",
+      "git_blob_sha": "d651b21c86f432ea580d1fc950d9cb8e6e0dcf16",
+      "bytes": 19869,
+      "sha256": "539a719c1cf814426e707be3f0d4daf4352c64f56bdbc4ef121882e866cba491"
+    }
+  ],
+  "checks": {
+    "archives": 3,
+    "archives_matching": 3,
+    "manifest_entries": 259,
+    "manifest_entries_matching": 259,
+    "individual_remote_members": 67,
+    "individual_remote_members_matching": 67,
+    "report_blobs_matching": 3
+  },
+  "historical_unavailable": [
+    {
+      "name": "P04_proofs.zip",
+      "status": "NOT_RECOVERED",
+      "note": "Original research raw archive, not the available pass2 package"
+    },
+    {
+      "name": "Lost_Humanity_P04_campagne_independante.zip",
+      "status": "NOT_ACCESSIBLE_IN_CURRENT_FILES",
+      "sha256": "5e0a81c85e67115c05928c7e4f4cbf36248c68ac14ca6f23f9ce5dbac1722e56",
+      "library": "https://chatgpt.com/library?file_id=libfile_fde3_f-a18118c98f6c8191a1587ff9f10c27a6_bee19e2ca7c881918ee86c750baeaa41&account_id=personal"
+    },
+    {
+      "name": "Lost_Humanity_P04x_2026-12-15.zip",
+      "status": "NOT_RECOVERED",
+      "sha256": "f19d2e61a53ef0e8231a3effba56d8026e06420b63da0ae9123b0a1be3519f71",
+      "note": "Original X01–X15 raw archive; separate from published X01r–X15r reconstruction"
+    }
+  ],
+  "notion_pages": [
+    "https://app.notion.com/p/43770f92670b8174bdd2dcab7e312020",
+    "https://app.notion.com/p/43770f92670b81639a8fcbcb2dd5533f"
+  ],
+  "main_before": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29",
+  "changes": "Only additive cross-publication receipt; no modification to main, source data, decisions or historical artifacts."
+}
+
+
+--- SOURCE 863ec1b56637db68c6e3e6758bcc4c2c2b74df61:audit/P04x/verification_2026-12-18/handoff.json ; blob 6a857cdfb92dbaa78791b111d28797c080562a61 ; SHA256 d18c5ecb29072bb62ff13d6fcd29b8ea95851c4944f8aaaff85ecc0d58932fdd ---
+{
+  "instructions_version": "0.0.6",
+  "job": "P04x",
+  "branch": "audit/p04x-verification-2026-12-18",
+  "destination": "audit/P04x/verification_2026-12-18/",
+  "base_commit": "0a90a12ec2083bba9d99c5d3d6756f91e465c884",
+  "status": "VERIFIED_PUBLISHED_RECONSTRUCTION_ORIGINAL_RAW_ARCHIVE_NOT_RECOVERED",
+  "historical_scientific_status": "PARTIAL",
+  "original_report": {
+    "path": "audit/P04x/analysis_pass1.md",
+    "named_path": "audit/P04x/LH_P04x_contre-expertise-multiscalaire_analysis_pass1_v1_2026-12-15.md",
+    "bytes": 19869,
+    "sha256": "539a719c1cf814426e707be3f0d4daf4352c64f56bdbc4ef121882e866cba491"
+  },
+  "reconstruction_archive": {
+    "path": "audit/P04x/archives/Lost_Humanity_P04x_G1R_reconstruction_2026-12-15.zip",
+    "sha256": "6690eb4e81c3b85cfbb9e4fb3de36df2068aa488e2b069fe95cac897462d60f6",
+    "bytes": 9812118,
+    "zip_entries": 33,
+    "crc": "PASS",
+    "git_members_byte_identical": 33
+  },
+  "reconstruction_tree": "audit/P04x/reconstruction_G1R_2026-12-15/",
+  "original_campaign_X01_X15": {
+    "name": "Lost_Humanity_P04x_2026-12-15.zip",
+    "sha256": "f19d2e61a53ef0e8231a3effba56d8026e06420b63da0ae9123b0a1be3519f71",
+    "status": "NOT_RECOVERED",
+    "search_log": "logs/original_archive_search.json"
+  },
+  "keep": {
+    "simulation_et_jeu": true,
+    "G2_v2": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+    "G1R_P03_R": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+    "existing_valid_items_contracts_functions_and_evidence": true
+  },
+  "gate_receipt": "gate_receipt.json",
+  "publication_receipt": "publication_receipt.json",
+  "notion_update": "notion_update.md",
+  "notion_target": "https://app.notion.com/p/43770f92670b81639a8fcbcb2dd5533f"
+}
+
+
+--- SOURCE 642da461572f7628398c925a966db5f451339efe:audit/P05/P05-G/v1/decision_register.jsonl ; blob 7e5540adec687dea8e51558dda129909e693e972 ; SHA256 3a5d53a57111ffebc26ddf5b27259362ff80d5f348e0635d8b7a241c8d4d5898 ---
+{"id": "P01-D01", "note": "scope of historic D unchanged", "path": "audit/P03_reconciliation/v1/decision_register.jsonl", "source": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa", "status": "KEEP"}
+{"id": "P01-D02", "note": "scope of historic D unchanged", "path": "audit/P03_reconciliation/v1/decision_register.jsonl", "source": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa", "status": "KEEP"}
+{"id": "P01-A01", "note": "scope of historic D unchanged", "path": "audit/P03_reconciliation/v1/decision_register.jsonl", "source": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa", "status": "KEEP"}
+{"id": "P01-A02", "note": "scope of historic D unchanged", "path": "audit/P03_reconciliation/v1/decision_register.jsonl", "source": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa", "status": "KEEP"}
+{"id": "P01-A03", "note": "scope of historic D unchanged", "path": "audit/P03_reconciliation/v1/decision_register.jsonl", "source": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa", "status": "KEEP"}
+{"id": "P01-A04", "note": "scope of historic D unchanged", "path": "audit/P03_reconciliation/v1/decision_register.jsonl", "source": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa", "status": "KEEP"}
+{"id": "P01-A05", "note": "scope of historic D unchanged", "path": "audit/P03_reconciliation/v1/decision_register.jsonl", "source": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa", "status": "KEEP"}
+{"id": "P01-A06", "note": "scope of historic D unchanged", "path": "audit/P03_reconciliation/v1/decision_register.jsonl", "source": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa", "status": "KEEP"}
+{"id": "P01-A08", "note": "scope of historic D unchanged", "path": "audit/P03_reconciliation/v1/decision_register.jsonl", "source": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa", "status": "KEEP"}
+{"id": "P01-A09", "note": "scope of historic D unchanged", "path": "audit/P03_reconciliation/v1/decision_register.jsonl", "source": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa", "status": "KEEP"}
+{"id": "P01-A11", "note": "scope of historic D unchanged", "path": "audit/P03_reconciliation/v1/decision_register.jsonl", "source": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa", "status": "KEEP"}
+{"id": "P01-A13", "note": "scope of historic D unchanged", "path": "audit/P03_reconciliation/v1/decision_register.jsonl", "source": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa", "status": "KEEP"}
+{"id": "P01-A17", "note": "scope of historic D unchanged", "path": "audit/P03_reconciliation/v1/decision_register.jsonl", "source": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa", "status": "KEEP"}
+{"id": "P04-V2-D01", "note": "representation intervention class / infeasible constraints unchanged", "path": "audit/P04/v2/decision_P04.md", "source": "11a878030fc014c88da94111d4274db0ded78acf", "status": "KEEP"}
+{"id": "P04-V2-D02", "note": "representation intervention class / infeasible constraints unchanged", "path": "audit/P04/v2/decision_P04.md", "source": "11a878030fc014c88da94111d4274db0ded78acf", "status": "KEEP"}
+{"alternatives": ["explicit versioned procedure", "implicit denominator", "learned probability of adoption as legal verdict"], "compatibility": "no G2 mutation, no production authority or choice of institutional regime", "date": "2026-12-17", "decision": "A binary collective decision procedure must explicitly specify electorate, quorum, threshold, strictness and denominator (eligible or expressed for the fixture); duplicate and ineligible ballots cannot count.", "decision_mode": "LOGICAL_DELEGATION", "eliminated": ["implicit denominator", "learned probability of legal verdict"], "game": "choice of institutional procedure matters without covert rewriting of votes", "id": "P05-G-D01", "limits": "conditional semantic contract only; fixture reference is not general runtime certification", "necessity": "Identical ballot set produces different legal verdict under declared valid rules; ambiguity otherwise changes verdict without changed fact.", "parents": {"G1R": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa", "G2": "94fd654febe73f0c54c094fbd17e37aec80f8662", "P04v2": "11a878030fc014c88da94111d4274db0ded78acf"}, "parents_decisions": ["P01-A03", "P01-A05", "P01-A08"], "proof": {"path": "evidence/reference_raw.json", "script_sha256": "805f7e7d70fdae12dbd8d22ae09ea6153065abdfb0c790fbe50fd70d1f0c1883", "sha256": "a5cae7fc1271aa205f869bdc17917ff217330d1f06bc8daa7392eb0f81478a16", "test_sha256": "b224b4d5786b6563d7db3fbf554b2307528d7ac0e6efe42b7cc01369916bf1bd", "type": "synthetic_fixture"}, "revision_condition": "new type of collective procedure requires explicit inputs and proof; no default method ratified", "simulation": "deterministic audit of vote under declared rule", "status": "D"}
+{"alternatives": ["explicit versioned temporal rule", "universal emission rule", "universal receipt rule", "instant physical removal"], "compatibility": "no G2 mutation, no production authority or choice of institutional regime", "date": "2026-12-17", "decision": "For a revocation separate normative effective date, message receipt and physical execution; the legal rule determines effective date, not a universal emission or receipt policy.", "decision_mode": "LOGICAL_DELEGATION", "eliminated": ["universal emission or receipt regardless of rule", "instant physical removal"], "game": "remote actors can remain unaware and physically capable under explicit consequence rules", "id": "P05-G-D02", "limits": "conditional semantic contract only; fixture reference is not general runtime certification", "necessity": "Both explicit fixture profiles produce different legal status at t=25 with identical information and control.", "parents": {"G1R": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa", "G2": "94fd654febe73f0c54c094fbd17e37aec80f8662", "P04v2": "11a878030fc014c88da94111d4274db0ded78acf"}, "parents_decisions": ["P01-A05", "P01-A08", "P01-A11", "P01-A17"], "proof": {"path": "evidence/reference_raw.json", "script_sha256": "805f7e7d70fdae12dbd8d22ae09ea6153065abdfb0c790fbe50fd70d1f0c1883", "sha256": "a5cae7fc1271aa205f869bdc17917ff217330d1f06bc8daa7392eb0f81478a16", "test_sha256": "b224b4d5786b6563d7db3fbf554b2307528d7ac0e6efe42b7cc01369916bf1bd", "type": "synthetic_fixture"}, "revision_condition": "evidence of an additional legally constitutive condition; no universal jurisdiction selected", "simulation": "separate legal, epistemic and causal state", "status": "D"}
+{"alternatives": ["exact filter and work accounting", "fit a backlog total", "collapse decided into executed"], "compatibility": "no G2 mutation, no production authority or choice of institutional regime", "date": "2026-12-17", "decision": "For a closed registry of unique cases in a declared work unit, count unresolved records exactly; service conserves required work and capacity. Legal decision and execution are distinct.", "decision_mode": "LOGICAL_DELEGATION", "eliminated": ["fit a known total", "collapse decided into executed"], "game": "administrative delays and unapplied decisions remain meaningful", "id": "P05-G-D03", "limits": "conditional semantic contract only; fixture reference is not general runtime certification", "necessity": "Exact cardinality and remaining work can be calculated from complete canonical records. A service decision cannot substitute for execution event.", "parents": {"G1R": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa", "G2": "94fd654febe73f0c54c094fbd17e37aec80f8662", "P04v2": "11a878030fc014c88da94111d4274db0ded78acf"}, "parents_decisions": ["P01-A02", "P01-A03", "P01-A06"], "proof": {"path": "evidence/reference_raw.json", "script_sha256": "805f7e7d70fdae12dbd8d22ae09ea6153065abdfb0c790fbe50fd70d1f0c1883", "sha256": "a5cae7fc1271aa205f869bdc17917ff217330d1f06bc8daa7392eb0f81478a16", "test_sha256": "b224b4d5786b6563d7db3fbf554b2307528d7ac0e6efe42b7cc01369916bf1bd", "type": "synthetic_fixture"}, "revision_condition": "incomplete source or changed service definition requires explicit scope/port, not learned correction", "simulation": "no negative/lost work or duplicated registry", "status": "D"}
+{"blocker": "binary synthetic proxy cannot validate G2 ordinal state; independent longitudinal data and observation interface", "id": "P05-G-A01", "no_ratification": true, "status": "A", "subject": "legitimacy ordinal dynamics"}
+{"blocker": "synthetic choice not causal or temporal hazard; interventions and event-time data needed", "id": "P05-G-A02", "no_ratification": true, "status": "A", "subject": "compliance and hazard"}
+{"blocker": "toy budget contrast, actual conditional behavior and network dependence not validated", "id": "P05-G-A03", "no_ratification": true, "status": "A", "subject": "collective action/commons"}
+{"blocker": "attempts and failed attempts data absent; competing hazards/thresholds/network models open", "id": "P05-G-A04", "no_ratification": true, "status": "A", "subject": "institutional change/capture"}
+{"blocker": "FIFO fixture only; service units and actual skill/time budgets, tie-break policy and data open", "id": "P05-G-A05", "no_ratification": true, "status": "A", "subject": "administrative service granularity"}
+{"blocker": "G1R producer and typed semantic port instance binding open; no double ownership", "id": "P05-G-A06", "no_ratification": true, "status": "A", "subject": "legal and physical authority instances"}
+{"blocker": "external prevalidated adjudication, competing claims and exact F/E ports needed", "id": "P05-G-A07", "no_ratification": true, "status": "A", "subject": "succession adjudication and property"}
+{"blocker": "R2 class admission, D3, scheduler and human play tests open", "id": "P05-G-A08", "no_ratification": true, "status": "A", "subject": "representation and playability"}
+
+
+--- SOURCE 642da461572f7628398c925a966db5f451339efe:audit/P05/P05-G/v1/inputs/scoped_historical_contracts.jsonl ; blob c22357c926b7507f8cc24fd0f6bc21dd76301a87 ; SHA256 7be3fb458d85bd1a150c242b39768a051c94b133d921e3d9b5086640be3d29b8 ---
+{"contract":{"actual_empirical_values_supplied":false,"authority":"vue","blockers":[],"bound_params":{"active_at_now":true,"distinct_on":["id"],"evaluate_record_condition":true,"joins":[],"select":"record","sources":["rights","titles","rules"],"where":{"args":[{"args":[{"args":[{"ref":"row.subject"},{"ref":"context.person"}],"op":"eq"},{"args":[{"ref":"row.subject"},{"const":"*"}],"op":"eq"}],"op":"or"},{"args":[{"ref":"row.kind"},{"const":["access_right","access_right_template"]}],"op":"in"},{"args":[{"args":[{"ref":"row.object"},{"ref":"context.object"}],"op":"eq"},{"args":[{"args":[{"ref":"row.kind"},{"const":"access_right_template"}],"op":"eq"},{"args":[{"ref":"context.object"},{"ref":"row.data.scope_objects"}],"op":"in"}],"op":"and"}],"op":"or"}],"op":"and"}},"choice_provenance":{"causal_inference":false,"kind":"explicit_design_arbitrage","source_registry_item":"individu.droits_acces[objet]"},"compilation_arbitrages":[{"reason":"Object-indexed rights must not leak rights over another object. Direct target or explicit template scope membership is required in addition to holder/time/condition.","status":"chosen_contract_not_empirical_validation","version":"semantic-choices-v2"}],"compile_status":"EXECUTABLE_CONTRACT","compiler_added_dependency_ids":[],"domain":"SET[droits typés, titulaires, périmètres, échéances]","families_preserved":true,"family":"graphes_contact_contention_circulation","id":"individu.droits_acces[objet]","initialization_context_ids":[],"initialization_parent_ids":[],"initialization_status":"external_data_or_initializer_required","input_ports":{"context":{"binding":"person/object/time bindings supplied by caller, never an invented item formula.","shape":"context object specified by input_schema","source_ids":[]},"tables":{"binding":"Fields and intrinsic query selected by this compiler; supplying their values is ordinary library input.","shape":"named normalized tables specified by input_schema","source_ids":["commun.droits_reconnus","commun.titres_exclusifs[objet,droit]","commun.regles_en_vigueur"]}},"input_schema":{"context":{"eligibility":"case facts referenced by the explicit rule AST","now":"exact time","object":"queried object ID; required even when a rule condition is true","person":"individual ID"},"tables":{"rights":{"normalized_row_schema":{"condition":"explicit predicate AST when applicability is conditional; absence never assumed true","data":"Typed payload; access_right_template must declare data.scope_objects as the explicit finite object-ID extent when not addressed directly to context.object.","end":"exact physical time or null for open validity","id":"globally stable record identity or explicit source+version identity","kind":"explicit typed relation, no implicit text classifier","object":"target/resource/contract ID according to the source mapping","start":"exact physical time","subject":"actor/holder/recipient ID according to the source mapping"},"source_ids":["commun.droits_reconnus"]},"rules":{"normalized_row_schema":{"condition":"explicit predicate AST when applicability is conditional; absence never assumed true","data":"Typed payload; access_right_template must declare data.scope_objects as the explicit finite object-ID extent when not addressed directly to context.object.","end":"exact physical time or null for open validity","id":"globally stable record identity or explicit source+version identity","kind":"explicit typed relation, no implicit text classifier","object":"target/resource/contract ID according to the source mapping","start":"exact physical time","subject":"actor/holder/recipient ID according to the source mapping"},"source_ids":["commun.regles_en_vigueur"]},"titles":{"normalized_row_schema":{"condition":"explicit predicate AST when applicability is conditional; absence never assumed true","data":"Typed payload; access_right_template must declare data.scope_objects as the explicit finite object-ID extent when not addressed directly to context.object.","end":"exact physical time or null for open validity","id":"globally stable record identity or explicit source+version identity","kind":"explicit typed relation, no implicit text classifier","object":"target/resource/contract ID according to the source mapping","start":"exact physical time","subject":"actor/holder/recipient ID according to the source mapping"},"source_ids":["commun.titres_exclusifs[objet,droit]"]}}},"item_causal_validation":"not_executed","item_executable_from_supplied_ports":true,"kernel_id":"relational_query","knowledge_kind":"chosen_register_operator_not_empirical_law","layer":"individu","operations":["bind the declared typed source tables","execute the intrinsic query/reducer","preserve conditions/provenance and reject missing fields instead of inventing values"],"parameter_requirements":["Intrinsic meaning is fixed in bound_params; no client query design required."],"previous_self":false,"representation_constraints_are_empirical":false,"second_pass_decision":{"previous_status":"BLOCKED_SEMANTICS","reason":"The operator and normalized input schema are now explicitly chosen; lack of a world-engine adapter is not a missing mathematical operator."},"semantic_contract":"Return currently applicable registered rights/obligations and their conditions. Rule templates remain marked as templates; no authority conflict is silently resolved and no coercive capacity is fabricated. Only this context.object is queried. A template with another object tag must explicitly include it in data.scope_objects; no implicit wildcard/perimeter expansion. Any jurisdiction-wide expansion is an upstream typed set operation, not a presumed membership.","source_form":"VUE","source_parent_ids":["commun.droits_reconnus","commun.regles_en_vigueur","commun.titres_exclusifs[objet,droit]"]},"uid":"p02:02e799cb9d0b0862"}
+{"contract":{"actual_empirical_values_supplied":false,"authority":"vue","blockers":[],"bound_params":{"fields":null,"id_field":"id","where":{"kind":"mandate","person":{"$context":"person"}}},"choice_provenance":{"causal_inference":false,"kind":"explicit_design_arbitrage","source_registry_item":"individu.mandats"},"compile_status":"EXECUTABLE_CONTRACT","compiler_added_dependency_ids":[],"declared_dependencies_not_direct_kernel_ports":["commun.procedure_de_succession","commun.procedure_de_revocation"],"dependency_handling":"Every declared parent is retained. Non-port parents remain upstream contracts or unresolved selectors; they are not proved irrelevant or deleted.","domain":"SET[pouvoirs délégués, délégant, portée, expiration]","families_preserved":true,"family":"institutions_identite_legitimite","id":"individu.mandats","initialization_context_ids":[],"initialization_parent_ids":[],"initialization_status":"external_data_or_initializer_required","input_ports":{"records":{"binding":"Adapter must provide the explicitly scoped current records and retain conditions/provenance.","shape":"canonical record list","source_ids":["commun.mandats"],"stage":"projection"}},"input_schema":{"context_binding_note":"Only explicit $context values vary by person/object/time. Changing intrinsic fields requires a new compiled contract."},"item_causal_validation":"not_executed","item_executable_from_supplied_ports":true,"kernel_id":"project_records","knowledge_kind":"record_projection_under_declared_register_contract","layer":"individu","operations":["validate record identities","select explicit equality bindings","project declared fields","stable ordering"],"parameter_requirements":["where: explicit field/value selectors including person and object/context","id_field: stable row identity","fields: explicit projection or null to preserve complete records","current-state selection rule: time and status must be defined in the source adapter"],"previous_self":false,"representation_constraints_are_empirical":false,"semantic_contract":"Project registered current mandates and their conditions; this kernel does not enact succession or revocation.","source_form":"VUE","source_parent_ids":["commun.mandats","commun.procedure_de_revocation","commun.procedure_de_succession"]},"uid":"p02:099cd7459ab57609"}
+{"contract":{"actual_empirical_values_supplied":false,"authority":"vue","blockers":[],"bound_params":{"active_at_now":true,"distinct_on":["id"],"evaluate_record_condition":true,"joins":[],"select":"record","sources":["contracts","care","rules"],"where":{"args":[{"args":[{"args":[{"ref":"row.subject"},{"ref":"context.person"}],"op":"eq"},{"args":[{"ref":"row.subject"},{"const":"*"}],"op":"eq"}],"op":"or"},{"args":[{"ref":"row.kind"},{"const":["obligation","obligation_template"]}],"op":"in"}],"op":"and"}},"choice_provenance":{"causal_inference":false,"kind":"explicit_design_arbitrage","source_registry_item":"individu.obligations"},"compile_status":"EXECUTABLE_CONTRACT","compiler_added_dependency_ids":[],"domain":"SET[contrats et règles avec débiteur, bénéficiaire, portée]","families_preserved":true,"family":"institutions_identite_legitimite","id":"individu.obligations","initialization_context_ids":[],"initialization_parent_ids":[],"initialization_status":"external_data_or_initializer_required","input_ports":{"context":{"binding":"person/object/time bindings supplied by caller, never an invented item formula.","shape":"context object specified by input_schema","source_ids":[]},"tables":{"binding":"Fields and intrinsic query selected by this compiler; supplying their values is ordinary library input.","shape":"named normalized tables specified by input_schema","source_ids":["commun.engagements","commun.obligations_de_soin","commun.regles_en_vigueur"]}},"input_schema":{"context":{"eligibility":"case facts referenced by the explicit rule AST","now":"exact time","person":"individual ID"},"tables":{"care":{"normalized_row_schema":{"condition":"explicit predicate AST when applicability is conditional; absence never assumed true","data":"typed payload preserving original conditions, provenance, uncertainty and units","end":"exact physical time or null for open validity","id":"globally stable record identity or explicit source+version identity","kind":"explicit typed relation, no implicit text classifier","object":"target/resource/contract ID according to the source mapping","start":"exact physical time","subject":"actor/holder/recipient ID according to the source mapping"},"source_ids":["commun.obligations_de_soin"]},"contracts":{"normalized_row_schema":{"condition":"explicit predicate AST when applicability is conditional; absence never assumed true","data":"typed payload preserving original conditions, provenance, uncertainty and units","end":"exact physical time or null for open validity","id":"globally stable record identity or explicit source+version identity","kind":"explicit typed relation, no implicit text classifier","object":"target/resource/contract ID according to the source mapping","start":"exact physical time","subject":"actor/holder/recipient ID according to the source mapping"},"source_ids":["commun.engagements"]},"rules":{"normalized_row_schema":{"condition":"explicit predicate AST when applicability is conditional; absence never assumed true","data":"typed payload preserving original conditions, provenance, uncertainty and units","end":"exact physical time or null for open validity","id":"globally stable record identity or explicit source+version identity","kind":"explicit typed relation, no implicit text classifier","object":"target/resource/contract ID according to the source mapping","start":"exact physical time","subject":"actor/holder/recipient ID according to the source mapping"},"source_ids":["commun.regles_en_vigueur"]}}},"item_causal_validation":"not_executed","item_executable_from_supplied_ports":true,"kernel_id":"relational_query","knowledge_kind":"chosen_register_operator_not_empirical_law","layer":"individu","operations":["bind the declared typed source tables","execute the intrinsic query/reducer","preserve conditions/provenance and reject missing fields instead of inventing values"],"parameter_requirements":["Intrinsic meaning is fixed in bound_params; no client query design required."],"previous_self":false,"representation_constraints_are_empirical":false,"second_pass_decision":{"previous_status":"BLOCKED_SEMANTICS","reason":"The operator and normalized input schema are now explicitly chosen; lack of a world-engine adapter is not a missing mathematical operator."},"semantic_contract":"Return currently applicable registered rights/obligations and their conditions. Rule templates remain marked as templates; no authority conflict is silently resolved and no coercive capacity is fabricated.","source_form":"VUE","source_parent_ids":["commun.engagements","commun.obligations_de_soin","commun.regles_en_vigueur"]},"uid":"p02:6a29f149feb0dcca"}
+{"contract":{"actual_empirical_values_supplied":false,"authority":"vue","blockers":[],"bound_params":{},"choice_provenance":{"causal_inference":false,"kind":"explicit_design_arbitrage","source_registry_item":"individu.legitimite_procedure[institution]"},"compile_status":"EXECUTABLE_CONTRACT","compiler_added_dependency_ids":[],"declared_dependencies_not_direct_kernel_ports":[],"dependency_handling":"Every declared parent is retained. Non-port parents remain upstream contracts or unresolved selectors; they are not proved irrelevant or deleted.","domain":"S_jugement ordonné","families_preserved":true,"family":"institutions_identite_legitimite","id":"individu.legitimite_procedure[institution]","initialization_context_ids":[],"initialization_parent_ids":[],"initialization_status":"external_data_or_initializer_required","input_ports":{"value":{"binding":"public=person, institution, criterion=procedure","shape":"exact typed source value","source_ids":["commun.legitimite[institution,public,critere]"],"stage":"projection"}},"input_schema":{"context_binding_note":"Only explicit $context values vary by person/object/time. Changing intrinsic fields requires a new compiled contract."},"item_causal_validation":"not_executed","item_executable_from_supplied_ports":true,"kernel_id":"identity","knowledge_kind":"identity_projection_given_binding","layer":"individu","operations":["require explicit source value","copy without coercing an ordinal, distribution or identifier"],"parameter_requirements":["instance_key_binding: declared person/object/observer keys; never average incompatible holders"],"previous_self":false,"representation_constraints_are_empirical":false,"semantic_contract":"Copy the declared authoritative value; no extra inference or seed draw.","source_form":"VUE","source_parent_ids":["commun.legitimite[institution,public,critere]"]},"uid":"p02:a32bf249c7b75542"}
+{"contract":{"actual_empirical_values_supplied":false,"authority":"canonique","blockers":[],"bound_params":{"allowed_operations":["add","replace"],"event_kinds":["legal_status_decision_effective"],"guard":{"args":[{"ref":"row.issuer"},{"ref":"context.authorized_issuers"}],"op":"in"},"property":"individu.statut_juridique","value_schema":{"properties":{"jurisdiction":{"nonempty":true,"type":"string"},"qualities":{"items":{"nonempty":true,"type":"string"},"type":"array"},"restrictions":{"items":{"nonempty":true,"type":"string"},"type":"array"}},"required":["jurisdiction","qualities","restrictions"],"type":"object"},"value_semantics":"legal_status"},"choice_provenance":{"causal_inference":false,"kind":"explicit_design_arbitrage","source_registry_item":"individu.statut_juridique"},"compilation_arbitrages":[{"reason":"Replace obsolete unresolved adapter placeholders with exact event/state/context ports and a typed payload. A reducer is executable on supplied events without claiming that their generation has been inferred.","status":"chosen_contract_not_empirical_validation","version":"semantic-choices-v2"}],"compile_status":"EXECUTABLE_CONTRACT","compiler_added_dependency_ids":[],"declared_dependencies_not_direct_kernel_ports":["commun.regles_en_vigueur","commun.perimetre_juridique[institution]","commun.decisions_non_executees","individu.position"],"dependency_handling":"The event reducer executes storage/registration. Listed causal parents of event generation remain upstream; their biological/social mapping is not claimed solved by this reducer.","domain":"RECORD[juridiction, qualités, capacités, restrictions]","families_preserved":true,"family":"institutions_identite_legitimite","id":"individu.statut_juridique","initialization_context_ids":[],"initialization_parent_ids":["extension.evenements_monde","commun.observations_disponibles[agent]"],"initialization_status":"external_data_or_initializer_required","input_ports":{"context":{"binding":"person/index/time; institution issuer set comes from applicable rules, not an unexplained valid flag","shape":{"authorized_issuers":"issuer IDs explicitly granted registration authority in this jurisdiction/time","jurisdiction":"jurisdiction ID","now":"exact physical time","person":"subject ID","record_id":"unique scoped record ID"},"source_ids":["commun.regles_en_vigueur","commun.perimetre_juridique[institution]","commun.decisions_non_executees","individu.position","extension.evenements_monde"],"stage":"context"},"events":{"binding":"events presented in strict (time, sequence) order; filtered by person/property, checked by guard and record scope","shape":"typed events declared in input_schema","source_ids":["extension.evenements_monde"],"stage":"transition"},"state":{"binding":"previous value of this same person and indexed record","shape":"versioned map of the previous scoped value; explicit empty map for creation","source_ids":["individu.statut_juridique"],"stage":"previous_state"}},"input_schema":{"context":{"authorized_issuers":"issuer IDs explicitly granted registration authority in this jurisdiction/time","jurisdiction":"jurisdiction ID","now":"exact physical time","person":"subject ID","record_id":"unique scoped record ID"},"events":{"fields":["id","subject","property","kind","issuer","time","sequence","operation"],"operation":"add or version-checked replace of the single scoped record; typed value declared above","type":"array"},"state":{"keys":"only context.record_id, or empty before add","record":{"value":{"properties":{"jurisdiction":{"nonempty":true,"type":"string"},"qualities":{"items":{"nonempty":true,"type":"string"},"type":"array"},"restrictions":{"items":{"nonempty":true,"type":"string"},"type":"array"}},"required":["jurisdiction","qualities","restrictions"],"type":"object"},"version":"nonnegative integer version"},"type":"map"}},"item_causal_validation":"not_executed","item_executable_from_supplied_ports":true,"kernel_id":"scoped_event_transaction","knowledge_kind":"explicit_event_reducer_not_empirical_law","layer":"individu","operations":["validate scoped previous payload","filter event subject and property","validate event kind, strict time order and explicit issuer predicate","validate payload type and indexed scope","apply add or expected-version replacement; never infer a private preference or institutional decision"],"parameter_requirements":["Intrinsic property/event kinds/issuer guard/payload type fixed in bound_params. Caller supplies typed state/events/context only; event generation remains a separate process."],"previous_self":true,"representation_constraints_are_empirical":false,"semantic_contract":"Event-sourced reducer: apply only explicit scoped events, ordered in time, passing the executable issuer guard and expected-version checks. Generating the event/payload remains the actor/institution process, never an inference from attachment, mere intent or a pending judgment.","source_form":"RECORD","source_parent_ids":["commun.decisions_non_executees","commun.perimetre_juridique[institution]","commun.regles_en_vigueur","extension.evenements_monde","individu.position"],"upstream_event_generation_status":"separate process retained, not claimed solved by this reducer"},"uid":"p02:da4089ef7fd00b75"}
+{"contract":{"actual_empirical_values_supplied":false,"authority":"vue","blockers":[],"bound_params":{"fields":null,"id_field":"id","where":{"kind":"membership","person":{"$context":"person"}}},"choice_provenance":{"causal_inference":false,"kind":"explicit_design_arbitrage","source_registry_item":"individu.appartenances"},"compile_status":"EXECUTABLE_CONTRACT","compiler_added_dependency_ids":[],"declared_dependencies_not_direct_kernel_ports":["commun.engagements","commun.regles_en_vigueur"],"dependency_handling":"Every declared parent is retained. Non-port parents remain upstream contracts or unresolved selectors; they are not proved irrelevant or deleted.","domain":"SET[collectifs, statuts, droits d'entrée et de sortie]","families_preserved":true,"family":"institutions_identite_legitimite","id":"individu.appartenances","initialization_context_ids":[],"initialization_parent_ids":[],"initialization_status":"external_data_or_initializer_required","input_ports":{"records":{"binding":"Adapter must provide the explicitly scoped current records and retain conditions/provenance.","shape":"canonical record list","source_ids":["commun.membres[collectif]"],"stage":"projection"}},"input_schema":{"context_binding_note":"Only explicit $context values vary by person/object/time. Changing intrinsic fields requires a new compiled contract."},"item_causal_validation":"not_executed","item_executable_from_supplied_ports":true,"kernel_id":"project_records","knowledge_kind":"record_projection_under_declared_register_contract","layer":"individu","operations":["validate record identities","select explicit equality bindings","project declared fields","stable ordering"],"parameter_requirements":["where: explicit field/value selectors including person and object/context","id_field: stable row identity","fields: explicit projection or null to preserve complete records","current-state selection rule: time and status must be defined in the source adapter"],"previous_self":false,"representation_constraints_are_empirical":false,"semantic_contract":"Project already registered effective membership; admission rules modify the source register, not this projection.","source_form":"VUE","source_parent_ids":["commun.engagements","commun.membres[collectif]","commun.regles_en_vigueur"]},"uid":"p02:dbeaac9590e06652"}
+{"contract":{"actual_empirical_values_supplied":false,"authority":"canonique","blockers":[],"bound_params":{"allowed_operations":["add","replace"],"event_kinds":["civil_name_change_registered"],"guard":{"args":[{"ref":"row.issuer"},{"ref":"context.authorized_issuers"}],"op":"in"},"property":"individu.nom_civil","value_schema":{"nonempty":true,"type":"string"},"value_semantics":"civil_name"},"choice_provenance":{"causal_inference":false,"kind":"explicit_design_arbitrage","source_registry_item":"individu.nom_civil"},"compilation_arbitrages":[{"reason":"Replace obsolete unresolved adapter placeholders with exact event/state/context ports and a typed payload. A reducer is executable on supplied events without claiming that their generation has been inferred.","status":"chosen_contract_not_empirical_validation","version":"semantic-choices-v2"}],"compile_status":"EXECUTABLE_CONTRACT","compiler_added_dependency_ids":[],"declared_dependencies_not_direct_kernel_ports":["individu.identifiant_personne","commun.regles_en_vigueur"],"dependency_handling":"The event reducer executes storage/registration. Listed causal parents of event generation remain upstream; their biological/social mapping is not claimed solved by this reducer.","domain":"STRING[forme reconnue dans un registre]","families_preserved":true,"family":"institutions_identite_legitimite","id":"individu.nom_civil","initialization_context_ids":[],"initialization_parent_ids":["extension.evenements_monde","commun.observations_disponibles[agent]"],"initialization_status":"external_data_or_initializer_required","input_ports":{"context":{"binding":"person/index/time; institution issuer set comes from applicable rules, not an unexplained valid flag","shape":{"authorized_issuers":"issuer IDs explicitly granted registration authority in this jurisdiction/time","now":"exact physical time","person":"subject ID","record_id":"unique scoped record ID"},"source_ids":["individu.identifiant_personne","commun.regles_en_vigueur","extension.evenements_monde"],"stage":"context"},"events":{"binding":"events presented in strict (time, sequence) order; filtered by person/property, checked by guard and record scope","shape":"typed events declared in input_schema","source_ids":["extension.evenements_monde"],"stage":"transition"},"state":{"binding":"previous value of this same person and indexed record","shape":"versioned map of the previous scoped value; explicit empty map for creation","source_ids":["individu.nom_civil"],"stage":"previous_state"}},"input_schema":{"context":{"authorized_issuers":"issuer IDs explicitly granted registration authority in this jurisdiction/time","now":"exact physical time","person":"subject ID","record_id":"unique scoped record ID"},"events":{"fields":["id","subject","property","kind","issuer","time","sequence","operation"],"operation":"add or version-checked replace of the single scoped record; typed value declared above","type":"array"},"state":{"keys":"only context.record_id, or empty before add","record":{"value":{"nonempty":true,"type":"string"},"version":"nonnegative integer version"},"type":"map"}},"item_causal_validation":"not_executed","item_executable_from_supplied_ports":true,"kernel_id":"scoped_event_transaction","knowledge_kind":"explicit_event_reducer_not_empirical_law","layer":"individu","operations":["validate scoped previous payload","filter event subject and property","validate event kind, strict time order and explicit issuer predicate","validate payload type and indexed scope","apply add or expected-version replacement; never infer a private preference or institutional decision"],"parameter_requirements":["Intrinsic property/event kinds/issuer guard/payload type fixed in bound_params. Caller supplies typed state/events/context only; event generation remains a separate process."],"previous_self":true,"representation_constraints_are_empirical":false,"semantic_contract":"Event-sourced reducer: apply only explicit scoped events, ordered in time, passing the executable issuer guard and expected-version checks. Generating the event/payload remains the actor/institution process, never an inference from attachment, mere intent or a pending judgment.","source_form":"RECORD","source_parent_ids":["commun.regles_en_vigueur","extension.evenements_monde","individu.identifiant_personne"],"upstream_event_generation_status":"separate process retained, not claimed solved by this reducer"},"uid":"p02:f863cb48437e8f7d"}
+{"contract":{"actual_empirical_values_supplied":false,"authority":"vue","blockers":[],"bound_params":{},"choice_provenance":{"causal_inference":false,"kind":"explicit_design_arbitrage","source_registry_item":"individu.legitimite_resultat[institution]"},"compile_status":"EXECUTABLE_CONTRACT","compiler_added_dependency_ids":[],"declared_dependencies_not_direct_kernel_ports":[],"dependency_handling":"Every declared parent is retained. Non-port parents remain upstream contracts or unresolved selectors; they are not proved irrelevant or deleted.","domain":"S_jugement ordonné","families_preserved":true,"family":"institutions_identite_legitimite","id":"individu.legitimite_resultat[institution]","initialization_context_ids":[],"initialization_parent_ids":[],"initialization_status":"external_data_or_initializer_required","input_ports":{"value":{"binding":"public=person, institution, criterion=outcome","shape":"exact typed source value","source_ids":["commun.legitimite[institution,public,critere]"],"stage":"projection"}},"input_schema":{"context_binding_note":"Only explicit $context values vary by person/object/time. Changing intrinsic fields requires a new compiled contract."},"item_causal_validation":"not_executed","item_executable_from_supplied_ports":true,"kernel_id":"identity","knowledge_kind":"identity_projection_given_binding","layer":"individu","operations":["require explicit source value","copy without coercing an ordinal, distribution or identifier"],"parameter_requirements":["instance_key_binding: declared person/object/observer keys; never average incompatible holders"],"previous_self":false,"representation_constraints_are_empirical":false,"semantic_contract":"Copy the declared authoritative value; no extra inference or seed draw.","source_form":"VUE","source_parent_ids":["commun.legitimite[institution,public,critere]"]},"uid":"p02:fc8f33bf67ac3feb"}

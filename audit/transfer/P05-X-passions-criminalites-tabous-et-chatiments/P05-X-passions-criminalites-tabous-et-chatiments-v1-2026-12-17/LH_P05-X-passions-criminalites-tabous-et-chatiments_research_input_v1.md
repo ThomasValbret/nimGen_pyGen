@@ -85,3 +85,14 @@ PREPARED documentaire, INPUTS_UNVERIFIED dans la session native. Ne pas lancer a
 - LH_P05-X-passions-criminalites-tabous-et-chatiments_annexe070_p04x-sources-p04x-research-original-report_v1_part001.md — audit/P04x/reconstruction_G1R_2026-12-15/sources/P04x_research_original_report.md
 - LH_P05-X-passions-criminalites-tabous-et-chatiments_annexe080_p04x-run-manifest_v1_part001.json — audit/P04x/reconstruction_G1R_2026-12-15/run_manifest.json
 - LH_P05-X-passions-criminalites-tabous-et-chatiments_annexe083_recette-transfert-et-decouverte_v1_part001.json — contrôle documentaire
+
+## Complément du 18 décembre — entrées supplémentaires
+- LH_P05-X-passions-criminalites-tabous-et-chatiments_annexe040_notion-exigences_v1_part001.md — E1–E12, Q1–Q14 ; export texte, pièces jointes citées non incluses
+- LH_P05-X-passions-criminalites-tabous-et-chatiments_annexe041_notion-cadrage-monde_v1_part001.md — Cadrage du monde ; export texte, pièces jointes citées non incluses
+- LH_P05-X-passions-criminalites-tabous-et-chatiments_annexe042_notion-personnages_v1_part001.md — Personnages, santé et conversations ; export texte, pièces jointes citées non incluses
+- LH_P05-X-passions-criminalites-tabous-et-chatiments_annexe043_notion-organes-vices_v1_part001.md — Organes, vices et détresse ; export texte, pièces jointes citées non incluses
+- LH_P05-X-passions-criminalites-tabous-et-chatiments_annexe081_complements-recents-et-interfaces_v1_part001.txt — Deltas amont et contrats voisins, qualification inchangée
+- LH_P05-X-passions-criminalites-tabous-et-chatiments_annexe082_index-complements_v1_part001.json — Offsets des copies textuelles et empreintes
+- LH_P05-X-passions-criminalites-tabous-et-chatiments_annexe084_verification-archives-locales_v1_part001.json — Contrôles réels du conteneur
+
+Les pièces jointes et leur ouverture restent à vérifier. Les annexes 081–082 portent les reçus récents et les contrats de frontière nécessaires, sans nouvelle sélection des lots voisins.

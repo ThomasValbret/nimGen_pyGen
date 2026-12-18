@@ -1,0 +1,51 @@
+{
+  "command": "python3 -B audit/orchestrator/lh.py verify-publication RECEIPT",
+  "publications": {
+    "P05-X": {
+      "receipt": {
+        "role": "reçu de publication",
+        "commit": "11c1a749e99fff9d421afdd6407a245647ec676f",
+        "path": "audit/evidence/lh-run-P05-X-guerre-paix-v1-pass2-20261218/publication_receipt.json",
+        "git_blob_sha": "39d45cd2380e6c9fc12640a42cec549cf7453b85",
+        "bytes": 9300,
+        "sha256": "00197dad0a4e350db1109650299ead7c3b4b916cce75026ea73e208c7d34ce79"
+      },
+      "payload_commit": "8b355179308cb377c6a84deca7d904675cacd10a",
+      "path": "audit/evidence/lh-run-P05-X-guerre-paix-v1-pass2-20261218",
+      "verified_manifest_entries": 53
+    },
+    "P05-H": {
+      "receipt": {
+        "role": "reçu de publication",
+        "commit": "2ef54743c3007be6eef161a76249355986c44964",
+        "path": "audit/orchestrator-receipts/p05-h-v1/publication_receipt.json",
+        "git_blob_sha": "1eb8c8d6825f0503510a088e58a8c6db99b8a1de",
+        "bytes": 17781,
+        "sha256": "546955945a0d006b87e27328c1c7f147dd59742282f146c59c1a7ed6cae0e121"
+      },
+      "payload_commit": "d22c9c3d298e6fc4955fdb5f766cc3ca3c62a82f",
+      "path": "audit/evidence/lh-run-P05-H-v1-2026-12-18-production",
+      "verified_manifest_entries": 103
+    },
+    "P04x": {
+      "receipt": {
+        "role": "reçu de publication",
+        "commit": "432b6629727075314d3c171910e23dd19ebcdd40",
+        "path": "audit/P04x/validation_2026-12-18/publication_receipt.json",
+        "git_blob_sha": "7318bd72b3702b0d68586f176b84c7d816edcb4b",
+        "bytes": 2779,
+        "sha256": "c13744856ba62e07df0fc964e7a07518ab32788ebd42645c806db9ee1300a026"
+      },
+      "payload_commit": "6922ba02a1eb1e3298d7563231961206d46fe9b0",
+      "path": "audit/P04x/validation_2026-12-18",
+      "verified_manifest_entries": 4
+    }
+  },
+  "source_replay": {
+    "observed": "PASS_BYTE_VERIFICATION_IN_PASS_2",
+    "transfer_payloads": 469,
+    "source_git_blobs": 457,
+    "equals_prior_receipt": true,
+    "status_of_historical_pass_1": "INPUTS_UNVERIFIED"
+  }
+}

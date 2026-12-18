@@ -1,0 +1,15 @@
+{
+  "scope": "Projection passive d’une liaison de service civil sur deux traces synthétiques P05-H",
+  "origin": "a",
+  "destination": "c",
+  "directed_route": ["a-b", "b-c"],
+  "cargo": "load",
+  "cases": ["open", "closed_after_dispatch"],
+  "unit": "La durée d’accès est exprimée en ticks P05-H sur ce corridor de fixture. La capacité conserve l’unité fictive P05-X par période.",
+  "checks": [
+    "La coupure modifie la vue d’accès sans modifier la capacité locale.",
+    "Après réouverture, deux instantanés ayant les mêmes liens ouverts et la même vue peuvent avoir des obligations restantes différentes.",
+    "La projection conserve sa valeur à ordre de liens permuté et ne modifie aucun instantané H.",
+    "Une demande de parcours en sens inverse sort du domaine du témoin."
+  ]
+}

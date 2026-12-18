@@ -1,0 +1,106 @@
+{
+  "recipe": {
+    "job": "P05-X-guerre-et-paix-combat-et-urbanisme-armes-et-vehicules",
+    "commit": "eddafa6cf77e2ccc820b9bbf3a3368a110903386",
+    "directory": "audit/p05x-boundary-check",
+    "script": "scripts/check_boundary.py",
+    "args": [],
+    "timeout": 60,
+    "inputs": {
+      "x_models": {
+        "commit": "8b355179308cb377c6a84deca7d904675cacd10a",
+        "directory": "audit/evidence/lh-run-P05-X-guerre-paix-v1-pass2-20261218/models"
+      },
+      "x_fixtures": {
+        "commit": "8b355179308cb377c6a84deca7d904675cacd10a",
+        "directory": "audit/evidence/lh-run-P05-X-guerre-paix-v1-pass2-20261218/fixtures"
+      },
+      "x_results": {
+        "commit": "8b355179308cb377c6a84deca7d904675cacd10a",
+        "directory": "audit/evidence/lh-run-P05-X-guerre-paix-v1-pass2-20261218/results"
+      },
+      "h_results": {
+        "commit": "d22c9c3d298e6fc4955fdb5f766cc3ca3c62a82f",
+        "directory": "audit/evidence/lh-run-P05-H-v1-2026-12-18-production/results"
+      }
+    }
+  },
+  "approval": "058accd05f8b479c5755780248dca5a732d6b9c0396704c6c7f562eee6407870",
+  "files": [
+    {
+      "path": "inputs/h_results/calibration.json",
+      "bytes": 16626,
+      "sha256": "0ff851365fdfe827a72e11004ce46863eee38dcee0c19b89e4777b4904cf5ac2"
+    },
+    {
+      "path": "inputs/h_results/campaign_receipt.json",
+      "bytes": 196,
+      "sha256": "ac4e3967291c8957bcdbfe3d438861e493a8fa2716a6205bbc4729dd8c8b53b3"
+    },
+    {
+      "path": "inputs/h_results/maintenance_trace.json",
+      "bytes": 1716,
+      "sha256": "bf599850a0b7d7bf7d0a73c33b8fd0bd61aae0a2dd20b3989f7f3efdd3a2fe52"
+    },
+    {
+      "path": "inputs/h_results/network_trace.json",
+      "bytes": 2098,
+      "sha256": "9e0fdf7ff4dbe85d3e8cc8141bd1430fc1056e46daa11f95841bc0649d8cb941"
+    },
+    {
+      "path": "inputs/h_results/numeric_witness.json",
+      "bytes": 120,
+      "sha256": "97ff39bf49f70414f99644bfc68c39fca948816e9775ecdfedc05b66aee9c968"
+    },
+    {
+      "path": "inputs/h_results/thermal_traces.csv",
+      "bytes": 168572,
+      "sha256": "2c471ce39ed79246ee525c3c49e644b9b23849bcbce7a15fd75697694ed1c965"
+    },
+    {
+      "path": "inputs/h_results/transport_trace.json",
+      "bytes": 10972,
+      "sha256": "8e272abdf241be37b582fcdffc3e3110309d367eb45469a4433275793d5e9b2f"
+    },
+    {
+      "path": "inputs/h_results/weather_predictions.csv",
+      "bytes": 3311044,
+      "sha256": "8b2a0d37953a4616caf2c0d481b5737cdca5156b1dffb20cd677d9366a8e5bb9"
+    },
+    {
+      "path": "inputs/x_fixtures/calibration.json",
+      "bytes": 1565,
+      "sha256": "55a54b1ff58deb025c006f3982299bcd4fb36f97da95a58485ffe8601e2dc01b"
+    },
+    {
+      "path": "inputs/x_fixtures/composition.json",
+      "bytes": 411,
+      "sha256": "01833f67a5005e84baf38bec22c6188c47a1c2b229001728a9aa107cde9bf114"
+    },
+    {
+      "path": "inputs/x_models/pilot.py",
+      "bytes": 3928,
+      "sha256": "ff7c9c4873ae3b81cf3aa99ff364cb5172507e5a523665ccffb1666fc3d38df0"
+    },
+    {
+      "path": "inputs/x_results/replay.json",
+      "bytes": 20383,
+      "sha256": "b8b482f8a0265400983544faaa747f1b7e6ac5dbc6c79c004115b8d88142537d"
+    },
+    {
+      "path": "inputs/x_results/results.json",
+      "bytes": 20383,
+      "sha256": "b8b482f8a0265400983544faaa747f1b7e6ac5dbc6c79c004115b8d88142537d"
+    },
+    {
+      "path": "work/fixtures/protocol.json",
+      "bytes": 818,
+      "sha256": "b72c1c1bb46c4d1d5a5461fa28d26f283efa1b7c05cb6e3444ee661cb4ba4467"
+    },
+    {
+      "path": "work/scripts/check_boundary.py",
+      "bytes": 5809,
+      "sha256": "02d81227b305a1262e111bf4b6533d437f6055fd4be07cbdb6c97ca113391b1f"
+    }
+  ]
+}

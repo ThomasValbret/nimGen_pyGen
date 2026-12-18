@@ -1,0 +1,23 @@
+{
+  "function_id": "P05-D.F04",
+  "form": "reserve",
+  "status": "R_FIXTURE",
+  "uid_refs": [
+    {
+      "uid": "p02:5755b369d56cdee7",
+      "label": "foyer_equipage.reservations_partagees[ressource]",
+      "binding": "candidate mapping, not an instance binding"
+    }
+  ],
+  "unit": "resource-specific integer quantum and half-open interval",
+  "provenance": "M03 exact W schema; G1R A03/A07",
+  "validation": "D03",
+  "domain": "one resource, one capacity; actual policies/owner/clock open",
+  "alternatives": "capacity check vs overbooking; order-of-arrival not universal",
+  "authority": "proposal only",
+  "cost": "O(n log n) for interval union; bounded exponential oracle; other costs not benchmarked",
+  "runtime_binding": "OPEN",
+  "temporal": "fixture integer minutes; G1R canonical integer microseconds adapter required",
+  "game": "observable opportunity cost and admissible choices, not human-tested",
+  "refutation": "counterexample/violation of stated domain or empirical independent validation"
+}

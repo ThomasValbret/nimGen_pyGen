@@ -1,0 +1,28 @@
+{
+  "function_id": "P05-D.F02",
+  "form": "available_duration",
+  "status": "KEEP_EXACT",
+  "uid_refs": [
+    {
+      "uid": "p02:f594b2ac0c3c38c8",
+      "label": "individu.temps_disponible",
+      "binding": "candidate mapping, not an instance binding"
+    },
+    {
+      "uid": "p02:3caa814b2f224a03",
+      "label": "foyer_equipage.temps_collectif_disponible",
+      "binding": "candidate mapping, not an instance binding"
+    }
+  ],
+  "unit": "time; interval half-open",
+  "provenance": "G1R A06/A17; historical kernel",
+  "validation": "D03 + historical_crosscheck",
+  "domain": "per-person capacity; no cross-person alias",
+  "alternatives": "union vs double counted intervals",
+  "authority": "view",
+  "cost": "O(n log n) for interval union; bounded exponential oracle; other costs not benchmarked",
+  "runtime_binding": "OPEN",
+  "temporal": "fixture integer minutes; G1R canonical integer microseconds adapter required",
+  "game": "observable opportunity cost and admissible choices, not human-tested",
+  "refutation": "counterexample/violation of stated domain or empirical independent validation"
+}

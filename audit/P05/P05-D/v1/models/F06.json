@@ -1,0 +1,23 @@
+{
+  "function_id": "P05-D.F06",
+  "form": "les / ration",
+  "status": "R_FIXTURE",
+  "uid_refs": [
+    {
+      "uid": "p02:9530cfb78beceead",
+      "label": "foyer_equipage.consommation[ressource,usage]",
+      "binding": "candidate mapping, not an instance binding"
+    }
+  ],
+  "unit": "budget currency minor units; resource quanta",
+  "provenance": "pass1 Stone; G1R A06",
+  "validation": "D04",
+  "domain": "LES continuous with feasible floor, exact weights; integer rationing policies not empirical; rounding separate",
+  "alternatives": "LES, priority ration, proportional ration; no universal choice",
+  "authority": "demand proposal, not commit",
+  "cost": "O(n log n) for interval union; bounded exponential oracle; other costs not benchmarked",
+  "runtime_binding": "OPEN",
+  "temporal": "fixture integer minutes; G1R canonical integer microseconds adapter required",
+  "game": "observable opportunity cost and admissible choices, not human-tested",
+  "refutation": "counterexample/violation of stated domain or empirical independent validation"
+}

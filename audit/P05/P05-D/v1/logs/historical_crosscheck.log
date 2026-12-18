@@ -1,0 +1,83 @@
+{
+  "status": "PASS_FIXTURE_ONLY",
+  "kernel_sha256": "9ae83a235a329eaf3b1725211490d6a448b696f4ce49e3bf85b0bcb7ec60852a",
+  "checks": [
+    {
+      "id": "available_duration",
+      "pass": true,
+      "actual": "{'intervals': [], 'old': '120', 'fixture': 120}"
+    },
+    {
+      "id": "available_duration",
+      "pass": true,
+      "actual": "{'intervals': [(0, 60), (30, 90)], 'old': '30', 'fixture': 30}"
+    },
+    {
+      "id": "available_duration",
+      "pass": true,
+      "actual": "{'intervals': [(0, 60), (60, 90)], 'old': '30', 'fixture': 30}"
+    },
+    {
+      "id": "available_duration",
+      "pass": true,
+      "actual": "{'intervals': [(-20, 10), (100, 150)], 'old': '90', 'fixture': 90}"
+    },
+    {
+      "id": "available_duration",
+      "pass": true,
+      "actual": "{'intervals': [(20, 20), (90, 110)], 'old': '100', 'fixture': 100}"
+    },
+    {
+      "id": "ledger_balance",
+      "pass": true,
+      "actual": "{'account': 'a', 'legacy': '40', 'fixture': 40}"
+    },
+    {
+      "id": "ledger_balance",
+      "pass": true,
+      "actual": "{'account': 'b', 'legacy': '160', 'fixture': 160}"
+    },
+    {
+      "id": "ledger_flow",
+      "pass": true,
+      "actual": "60/10 = 6 fixture minor units/minute"
+    },
+    {
+      "id": "stock_balance",
+      "pass": true,
+      "actual": "{'policy': 'priority', 'legacy': '1', 'fixture': 1}"
+    },
+    {
+      "id": "stock_balance",
+      "pass": true,
+      "actual": "{'policy': 'priority', 'legacy': '5', 'fixture': 5}"
+    },
+    {
+      "id": "stock_balance",
+      "pass": true,
+      "actual": "{'policy': 'proportional', 'legacy': '2', 'fixture': 2}"
+    },
+    {
+      "id": "stock_balance",
+      "pass": true,
+      "actual": "{'policy': 'proportional', 'legacy': '4', 'fixture': 4}"
+    },
+    {
+      "id": "overdraw",
+      "pass": true,
+      "actual": "overdraw cannot be hidden by clipping"
+    },
+    {
+      "id": "unbalanced",
+      "pass": true,
+      "actual": "complete double-entry transactions required"
+    },
+    {
+      "id": "protected_baseline",
+      "pass": true,
+      "actual": "158"
+    }
+  ],
+  "passed": 15,
+  "total": 15
+}

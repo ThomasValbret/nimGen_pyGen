@@ -1,0 +1,28 @@
+{
+  "function_id": "P05-D.F08",
+  "form": "project_group / partition / restore",
+  "status": "R_FIXTURE",
+  "uid_refs": [
+    {
+      "uid": "p02:0ef2ef5e512d9058",
+      "label": "foyer_equipage.graphe_appartenance",
+      "binding": "candidate mapping, not an instance binding"
+    },
+    {
+      "uid": "p02:549c578e4f713767",
+      "label": "foyer_equipage.actifs_communs",
+      "binding": "candidate mapping, not an instance binding"
+    }
+  ],
+  "unit": "typed counts and fixture balances",
+  "provenance": "G1R A01/A03/A13/A16; P04 routing receipt",
+  "validation": "D08",
+  "domain": "identity-preserving partition fixture; no dynamic R2; aggregate cash is illustrative single currency only",
+  "alternatives": "copy vs disjoint partition; real lift open",
+  "authority": "read-only / test adapter",
+  "cost": "O(n log n) for interval union; bounded exponential oracle; other costs not benchmarked",
+  "runtime_binding": "OPEN",
+  "temporal": "fixture integer minutes; G1R canonical integer microseconds adapter required",
+  "game": "observable opportunity cost and admissible choices, not human-tested",
+  "refutation": "counterexample/violation of stated domain or empirical independent validation"
+}

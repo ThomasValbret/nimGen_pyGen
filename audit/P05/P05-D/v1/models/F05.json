@@ -1,0 +1,28 @@
+{
+  "function_id": "P05-D.F05",
+  "form": "stock_balance",
+  "status": "KEEP_EXACT",
+  "uid_refs": [
+    {
+      "uid": "p02:c3e7c03ba8cb55b8",
+      "label": "foyer_equipage.approvisionnement[ressource]",
+      "binding": "candidate mapping, not an instance binding"
+    },
+    {
+      "uid": "p02:9530cfb78beceead",
+      "label": "foyer_equipage.consommation[ressource,usage]",
+      "binding": "candidate mapping, not an instance binding"
+    }
+  ],
+  "unit": "resource-specific unit/time for rate",
+  "provenance": "G1R A06; historical stock kernel",
+  "validation": "D04 + historical_crosscheck",
+  "domain": "single resource ledger; distinguish physical transfer from demand policy; producer open",
+  "alternatives": "balance vs clipping; never clip conservation violation",
+  "authority": "exact definition/proposal",
+  "cost": "O(n log n) for interval union; bounded exponential oracle; other costs not benchmarked",
+  "runtime_binding": "OPEN",
+  "temporal": "fixture integer minutes; G1R canonical integer microseconds adapter required",
+  "game": "observable opportunity cost and admissible choices, not human-tested",
+  "refutation": "counterexample/violation of stated domain or empirical independent validation"
+}

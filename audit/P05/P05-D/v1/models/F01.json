@@ -1,0 +1,38 @@
+{
+  "function_id": "P05-D.F01",
+  "form": "ledger_balance / ledger_flow",
+  "status": "KEEP_EXACT",
+  "uid_refs": [
+    {
+      "uid": "p02:73269fae113d5961",
+      "label": "foyer_equipage.contribution_membre[membre,devise]",
+      "binding": "candidate mapping, not an instance binding"
+    },
+    {
+      "uid": "p02:3291609cdbb114c3",
+      "label": "foyer_equipage.paiements_exterieurs[devise]",
+      "binding": "candidate mapping, not an instance binding"
+    },
+    {
+      "uid": "p02:78b5560ee47301f7",
+      "label": "foyer_equipage.revenus_exterieurs[devise]",
+      "binding": "candidate mapping, not an instance binding"
+    },
+    {
+      "uid": "p02:873430f82b704879",
+      "label": "foyer_equipage.service_dette[contrat]",
+      "binding": "candidate mapping, not an instance binding"
+    }
+  ],
+  "unit": "minor currency units / time where a rate; currency explicitly typed",
+  "provenance": "G1R A03/A06; legacy ledger_flow/balance",
+  "validation": "D01 + historical_crosscheck",
+  "domain": "authoritative counterpart ledger; output rate and role unresolved; never direct aggregate stock",
+  "alternatives": "legacy exact; full pooling vs explicit contributions",
+  "authority": "view / proposal; not second balance",
+  "cost": "O(n log n) for interval union; bounded exponential oracle; other costs not benchmarked",
+  "runtime_binding": "OPEN",
+  "temporal": "fixture integer minutes; G1R canonical integer microseconds adapter required",
+  "game": "observable opportunity cost and admissible choices, not human-tested",
+  "refutation": "counterexample/violation of stated domain or empirical independent validation"
+}

@@ -1,0 +1,28 @@
+{
+  "function_id": "P05-D.F03",
+  "form": "allocate / allocate_exact",
+  "status": "R_FIXTURE",
+  "uid_refs": [
+    {
+      "uid": "p02:fc925fed6045319d",
+      "label": "foyer_equipage.travail_affecte[tache,membre]",
+      "binding": "candidate mapping, not an instance binding"
+    },
+    {
+      "uid": "p02:6807b2c122f58e6f",
+      "label": "foyer_equipage.soin_affecte[beneficiaire,aidant]",
+      "binding": "candidate mapping, not an instance binding"
+    }
+  ],
+  "unit": "time/person/time rate; adapter open",
+  "provenance": "M22 R/W exact schemas; G1R A03/A07/A08",
+  "validation": "D02 D03 D07",
+  "domain": "fixed intervals, individual skill and rights; exact oracle max 12 tasks 6 agents",
+  "alternatives": "priority greedy, deadline greedy, bounded lexicographic oracle; no optimality beyond domain",
+  "authority": "proposal only",
+  "cost": "O(n log n) for interval union; bounded exponential oracle; other costs not benchmarked",
+  "runtime_binding": "OPEN",
+  "temporal": "fixture integer minutes; G1R canonical integer microseconds adapter required",
+  "game": "observable opportunity cost and admissible choices, not human-tested",
+  "refutation": "counterexample/violation of stated domain or empirical independent validation"
+}

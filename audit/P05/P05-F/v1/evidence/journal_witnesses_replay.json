@@ -1,0 +1,194 @@
+{
+  "action_results": [
+    {
+      "collateral": true,
+      "receive_income": true,
+      "transfer": true,
+      "use": true
+    },
+    {
+      "collateral": false,
+      "receive_income": true,
+      "transfer": false,
+      "use": true
+    },
+    {
+      "collateral": false,
+      "receive_income": false,
+      "transfer": false,
+      "use": true
+    }
+  ],
+  "journal": [
+    {
+      "postings": [
+        [
+          "bank",
+          "X",
+          "loan_receivable",
+          20
+        ],
+        [
+          "bank",
+          "X",
+          "deposit_liability",
+          -20
+        ],
+        [
+          "b",
+          "X",
+          "deposit_asset",
+          20
+        ],
+        [
+          "b",
+          "X",
+          "loan_payable",
+          -20
+        ]
+      ],
+      "projection": {
+        "deposit": 20,
+        "equity": 0,
+        "interest": 0,
+        "principal": 20,
+        "residual": 0
+      },
+      "stage": "origin"
+    },
+    {
+      "postings": [
+        [
+          "bank",
+          "X",
+          "interest_receivable",
+          3
+        ],
+        [
+          "bank",
+          "X",
+          "interest_income",
+          -3
+        ],
+        [
+          "b",
+          "X",
+          "interest_expense",
+          3
+        ],
+        [
+          "b",
+          "X",
+          "interest_payable",
+          -3
+        ]
+      ],
+      "projection": {
+        "deposit": 20,
+        "equity": 3,
+        "interest": 3,
+        "principal": 20,
+        "residual": 0
+      },
+      "stage": "accrual"
+    },
+    {
+      "postings": [
+        [
+          "bank",
+          "X",
+          "deposit_liability",
+          20
+        ],
+        [
+          "bank",
+          "X",
+          "loan_receivable",
+          -20
+        ],
+        [
+          "b",
+          "X",
+          "loan_payable",
+          20
+        ],
+        [
+          "b",
+          "X",
+          "deposit_asset",
+          -20
+        ]
+      ],
+      "projection": {
+        "deposit": 0,
+        "equity": 3,
+        "interest": 3,
+        "principal": 0,
+        "residual": 0
+      },
+      "stage": "repay"
+    },
+    {
+      "postings": [
+        [
+          "bank",
+          "X",
+          "loss_expense",
+          3
+        ],
+        [
+          "bank",
+          "X",
+          "interest_receivable",
+          -3
+        ],
+        [
+          "b",
+          "X",
+          "interest_payable",
+          3
+        ],
+        [
+          "b",
+          "X",
+          "remission_income",
+          -3
+        ]
+      ],
+      "projection": {
+        "deposit": 0,
+        "equity": 0,
+        "interest": 0,
+        "principal": 0,
+        "residual": 0
+      },
+      "stage": "remission"
+    }
+  ],
+  "permissions_externally_supplied": [
+    {
+      "collateral": true,
+      "receive_income": true,
+      "transfer": true,
+      "use": true
+    },
+    {
+      "collateral": false,
+      "receive_income": true,
+      "transfer": false,
+      "use": true
+    },
+    {
+      "receive_income": false,
+      "use": true
+    }
+  ],
+  "qualification": "synthetic closed fixtures; no real authority",
+  "two_stage_production": {
+    "after_delivery": 2,
+    "downstream_batches_before_delivery": 0,
+    "intermediate_after_batch": 4,
+    "upstream_material": 6,
+    "waste": 2
+  }
+}

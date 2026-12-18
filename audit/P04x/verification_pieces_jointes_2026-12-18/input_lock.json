@@ -1,0 +1,87 @@
+{
+  "instructions_version": "0.0.6",
+  "operation": "RECOVERY_AND_PUBLICATION_VERIFICATION",
+  "checked_at_utc": "2026-12-18T11:38:40+00:00",
+  "repository": "ThomasValbret/nimGen_pyGen",
+  "remote_heads": {
+    "main": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29",
+    "audit/lh-launcher-2026-12-17": "5da4f35eb87cd9b96a2a8b29f97def93e92b687c",
+    "audit/lh-orchestrateur-v2": "ba70ba3ffc697fbdaaebcec69f54d598b99a8665",
+    "audit/lh-orchestrateur-v2-controle": "7eca9bb3508d4dae7f8d9f1c29e47ff810cb23ab",
+    "audit/p02-2026-12-15": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+    "audit/p02-v2-recovery-2026-12-18": "5a8e38a785671aabd915be4a15ca24a38d850f3c",
+    "audit/p03-r-2026-12-15": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+    "audit/p04-v2-archives-2026-12-18": "a22de0eb6690e049ff467db19ffaed181b50a38c",
+    "audit/p04x-2026-12-15": "d3c89f733f34b146bc9c8cc07e311892833206f0",
+    "audit/p04x-recovery-2026-12-17": "0a90a12ec2083bba9d99c5d3d6756f91e465c884",
+    "audit/p04x-verification-2026-12-18": "863ec1b56637db68c6e3e6758bcc4c2c2b74df61"
+  },
+  "total_remote_heads_observed": 48,
+  "notion": {
+    "programme": "https://app.notion.com/p/43670f92670b81f4a216ea47dc3511c3",
+    "guide": "https://app.notion.com/p/40e70f92670b817c87fbf8eaef3d6cc1",
+    "mandate_and_receipt": "https://app.notion.com/p/43770f92670b81639a8fcbcb2dd5533f"
+  },
+  "attachments": [
+    {
+      "attachment": "Lost_Humanity_P04x_G1R_reconstruction_2026-12-15 (4).zip",
+      "sha256": "6690eb4e81c3b85cfbb9e4fb3de36df2068aa488e2b069fe95cac897462d60f6",
+      "bytes": 9812118,
+      "zip_entries": 33,
+      "crc": "PASS",
+      "git_commit": "863ec1b56637db68c6e3e6758bcc4c2c2b74df61",
+      "git_path": "audit/P04x/archives/Lost_Humanity_P04x_G1R_reconstruction_2026-12-15.zip",
+      "byte_identical_to_git": true
+    },
+    {
+      "attachment": "LH_P04_inputs_2026-12-16 (5).zip",
+      "sha256": "3202a2afd465f50184c57ed2280fd14e698ac674633d47e77f2bebc47f0c23ca",
+      "bytes": 3773955,
+      "zip_entries": 195,
+      "crc": "PASS",
+      "git_commit": "a22de0eb6690e049ff467db19ffaed181b50a38c",
+      "git_path": "audit/P04/v2/publication_2026-12-18/archives/LH_P04_inputs_2026-12-16.zip",
+      "byte_identical_to_git": true
+    },
+    {
+      "attachment": "G2_v2_nimGen_pyGen_94fd654 (7).zip",
+      "sha256": "89a923a97fb6a51ef62c071b4a46555bb935918a4ad85628f069825953941f91",
+      "bytes": 8207473,
+      "zip_entries": 385,
+      "crc": "PASS",
+      "git_commit": "863ec1b56637db68c6e3e6758bcc4c2c2b74df61",
+      "git_path": "audit/P04x/reconstruction_G1R_2026-12-15/sources/inputs/G2_v2_nimGen_pyGen_94fd654.zip",
+      "byte_identical_to_git": true
+    }
+  ],
+  "p02_historical_complement": {
+    "sha256": "170321cf0e9fffeda22ad3184d883de3aaad1405e69fc7cb7584709eae668a33",
+    "bytes": 1218709,
+    "zip_entries": 25,
+    "crc": "PASS",
+    "git_commit": "5a8e38a785671aabd915be4a15ca24a38d850f3c",
+    "git_path": "audit/P02/v2/recovery/2026-12-18/archives/Lost_Humanity_P02_complement_historique_2026-12-15.zip",
+    "p04x_commit": "863ec1b56637db68c6e3e6758bcc4c2c2b74df61",
+    "p04x_git_path": "audit/P04x/reconstruction_G1R_2026-12-15/sources/inputs/Lost_Humanity_P02_complement_historique_2026-12-15.zip",
+    "byte_identical_to_p04x": true,
+    "g2_v2_tree_unchanged_outside_recovery": true
+  },
+  "verification_scripts": [
+    {
+      "commit": "863ec1b56637db68c6e3e6758bcc4c2c2b74df61",
+      "path": "audit/P04x/verification_2026-12-18/scripts/verify_p04x.py"
+    },
+    {
+      "commit": "863ec1b56637db68c6e3e6758bcc4c2c2b74df61",
+      "path": "audit/P04x/verification_2026-12-18/scripts/find_p04x_archive.py"
+    },
+    {
+      "commit": "7eca9bb3508d4dae7f8d9f1c29e47ff810cb23ab",
+      "path": "audit/orchestrator/lh.py"
+    },
+    {
+      "commit": "5a8e38a785671aabd915be4a15ca24a38d850f3c",
+      "path": "audit/P02/v2/recovery/2026-12-18/scripts/verify_recovery.py"
+    }
+  ]
+}

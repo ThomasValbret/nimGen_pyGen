@@ -1,0 +1,22 @@
+{
+  "instructions_version": "0.0.6",
+  "lot": "P05-B",
+  "status": "FROZEN_BEFORE_FIT",
+  "uid": "p02:ecd2f825472c48ee",
+  "measured_output": "P(R=1), choix déclaré de 20 GBP plus tard dans le bras contrôle monétaire",
+  "source_commit": "b20c581febce5631b6d67edc4caa99c5a5442e83",
+  "data_selection": "Tous les fichiers *-money-C-*.txt de data/discounting. Un fichier et une condition par sujet. Lecture en local des colonnes A, B, DA, DB, R.",
+  "splits": "Ordre déterministe par SHA-256 du préfixe de participant avec le sel public P05-B-temporal-2026-12-18; 30 apprentissage, 10 validation, 10 test; toutes les lignes d'une personne dans la même partition.",
+  "fit": "Brier moyen avec poids égaux par sujet, ridge strictement positif vers le vecteur uniforme, coefficients sur le simplexe des bases de probabilité fixées; aucun autre paramètre du simulateur touché.",
+  "reference": "Probabilité moyenne de l'entraînement, avec poids égaux par sujet.",
+  "families": ["exponential", "hyperbolic", "hyperboloid"],
+  "half_life_days": [1, 7, 30, 180, 730],
+  "choice_slopes": [4, 12, 32],
+  "hyperboloid_shape": 0.6,
+  "choice_link": "0.01 + 0.98 * logistic(slope * (discount(DB) - A / 20))",
+  "lambdas": [0.0001, 0.001, 0.01],
+  "selection": "Plus petit Brier de validation par famille, puis entre familles et référence, ordre lexicographique à égalité. Aucun réajustement ni changement de décision sur le test.",
+  "audit_test": "Brier et log-loss sur les sujets réservés, delta Brier de la sélection vs référence et comparaisons entre familles, bootstrap apparié par sujet (2500, graine 20261218, intervalle percentile 95 % descriptif); des intervalles recouvrant zéro n'établissent aucun avantage.",
+  "composition": "Contrôler la projection de probabilité sur une grille, l'autorisation indépendante du choix, la conservation de la probabilité et la réponse à un changement de montant ou délai explicite. Propriétés du modèle sur fixture uniquement.",
+  "limits": "Un protocole adaptatif et un bras, monnaie hypothétique, même étude, validation interne. Ni taux latent, ni effet causal réel, ni extrapolation de population, ni paramètres de jeu."
+}

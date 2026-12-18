@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/workspace/work/p05b-v1-reprise/fit_run/work/./discount_validation.py", line 246, in <module>
+    main(*(Path(value) for value in sys.argv[1:]))
+  File "/workspace/work/p05b-v1-reprise/fit_run/work/./discount_validation.py", line 154, in main
+    parts = partition(load_groups(data))
+                      ^^^^^^^^^^^^^^^^^
+  File "/workspace/work/p05b-v1-reprise/fit_run/work/./discount_validation.py", line 34, in load_groups
+    require(fingerprint not in seen_blobs, "duplicate session content")
+  File "/workspace/work/p05b-v1-reprise/fit_run/work/./discount_validation.py", line 18, in require
+    raise ValueError(message)
+ValueError: duplicate session content

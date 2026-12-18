@@ -1,0 +1,35 @@
+{
+  "instructions_version": "0.0.6",
+  "authority": "Revue Codex déléguée dans le mandat explicite de passe 2. Aucune signature humaine supplémentaire revendiquée.",
+  "recipes": [
+    {
+      "path": "recipes/run_historical_manifest.json",
+      "approved_sha256": "8abd4b35ec0077aa37538ecc125dbc0ecab37e13553281c1e12aa1f7f2ed0f5b",
+      "commit": "dce7aadc10dc89043c592c9ca29936463a0a53eb",
+      "script": "scripts/verify_manifest.py",
+      "scope_and_rights": "Contrôle historique du manifeste, lecture de fichiers sous le répertoire de travail."
+    },
+    {
+      "path": "recipes/run_historical_delta.json",
+      "approved_sha256": "ea23771829e384e393708785b2fcb9530768230f12be1b74e423661c8b2a2f3c",
+      "commit": "dce7aadc10dc89043c592c9ca29936463a0a53eb",
+      "script": "tests/test_delta.py",
+      "scope_and_rights": "Test G2 et fixtures existants. Écrit le reçu uniquement dans la copie de travail."
+    },
+    {
+      "path": "recipes/run_discount_initial.json",
+      "approved_sha256": "b3721feb86def73a339524bffcb2e0c92a6ebaf29cd7a20a254ce4d7d95a1887",
+      "commit": "84e7d5256076c6204236bc2c39229e29aef08225",
+      "script": "discount_validation.py",
+      "scope_and_rights": "Script local révisé et sources publiques. Arrêt avant fit lors du contrôle de doublon."
+    },
+    {
+      "path": "recipes/run_discount.json",
+      "approved_sha256": "42152af38e6af9f8eb64bb27c5eb5a99b29f988076c6976b07f38dd2463af785",
+      "commit": "1a2b5be88be98e95c6f0a677efc04db0dba824c8",
+      "script": "discount_validation.py",
+      "scope_and_rights": "Source publique épinglée. Ajustement local, lectures seules et sorties agrégées dans le run."
+    }
+  ],
+  "publish": "GitHub privé, répertoire de preuves neuf, sources de participants référencées. Le reçu extérieur consigne le commit relu."
+}

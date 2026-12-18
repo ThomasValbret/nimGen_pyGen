@@ -105,6 +105,18 @@ Cet index est lui-même une annexe du manifeste, identifié par son propre SHA-2
 | [LH_P05-I_annexe066_p04x-run-manifest_v1_part001.json](LH_P05-I_annexe066_p04x-run-manifest_v1_part001.json) | 5028 | `14156e5d29daecc4fbe8d55831612d5eea3dc308c2524619cffdc4adf77b7f88` |
 | [LH_P05-I_annexe067_p04x-scripts-run-campaign_v1_part001.txt](LH_P05-I_annexe067_p04x-scripts-run-campaign_v1_part001.txt) | 29084 | `b936f2690ce564f369aa3e808375f4c4cfb682f0c52528e3c8a5aede9e1f4ae8` |
 | [LH_P05-I_annexe068_p04x-sources-p04x-research-original-report_v1_part001.md](LH_P05-I_annexe068_p04x-sources-p04x-research-original-report_v1_part001.md) | 19869 | `539a719c1cf814426e707be3f0d4daf4352c64f56bdbc4ef121882e866cba491` |
-| [LH_P05-I_annexe069_catalogue-complement-p04x_v1_part001.json](LH_P05-I_annexe069_catalogue-complement-p04x_v1_part001.json) | 12742 | `0d2b1e532e59024853264ea49a7443db9e31346a93bbd942934f230fcf33b3b7` |
+| [LH_P05-I_annexe069_catalogue-complement-p04x_v1_part001.json](LH_P05-I_annexe069_catalogue-complement-p04x_v1_part001.json) | 17869 | `a4b54fae61d7390f6369619ff13b7cfb5d22b6340604836f8e0a3e4195701d11` |
 
 Les trois parties annexe043 et les deux parties annexe063 reconstituent respectivement boundary_ports.json et representation_contracts.jsonl, octet pour octet. Annexe069 décrit les origines. Aucun ZIP.
+
+
+## Complément institutionnel P05-G (PARTIAL)
+
+| Fichier distinct | Octets | SHA-256 |
+| --- | ---: | --- |
+| [LH_P05-I_annexe070_p05g-readme-remote_v1_part001.md](LH_P05-I_annexe070_p05g-readme-remote_v1_part001.md) | 1087 | `0d89b764d159aa78dc4198a233356a5d6471423f5d3d891de2daa3f5e3c155ca` |
+| [LH_P05-I_annexe071_p05g-gate-receipt_v1_part001.json](LH_P05-I_annexe071_p05g-gate-receipt_v1_part001.json) | 1165 | `b9407ab2372c1358899ec32cb53ec44451313f7f41007e31f9cca1f413ed20ec` |
+| [LH_P05-I_annexe072_p05g-scope_v1_part001.json](LH_P05-I_annexe072_p05g-scope_v1_part001.json) | 1173 | `301ac2c9479eea2b97c944cbb0185bd971b17bc2264b304e73daf2bf36bcc63b` |
+| [LH_P05-I_annexe073_p05g-publication-receipt_v1_part001.json](LH_P05-I_annexe073_p05g-publication-receipt_v1_part001.json) | 1789 | `5efa904993881ce3d9e60ee250eb11cf0abb663f18e9948be9a20374a73d64c8` |
+| [LH_P05-I_annexe074_p05g-decision-register_v1_part001.txt](LH_P05-I_annexe074_p05g-decision-register_v1_part001.txt) | 9625 | `3a5d53a57111ffebc26ddf5b27259362ff80d5f348e0635d8b7a241c8d4d5898` |
+| [LH_P05-I_annexe075_p05g-inputs-scoped-historical-contracts_v1_part001.txt](LH_P05-I_annexe075_p05g-inputs-scoped-historical-contracts_v1_part001.txt) | 28599 | `7be3fb458d85bd1a150c242b39768a051c94b133d921e3d9b5086640be3d29b8` |

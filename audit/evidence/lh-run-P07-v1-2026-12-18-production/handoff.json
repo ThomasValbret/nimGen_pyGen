@@ -1,0 +1,42 @@
+{
+  "job": "P07",
+  "version": "v1",
+  "instructions_version": "0.0.6",
+  "status": "PARTIAL_SCIENTIFIC",
+  "destination": {
+    "logical": "audit/P07/v1",
+    "effective": "audit/evidence/lh-run-P07-v1-2026-12-18-production",
+    "branch": "audit/lh-run-P07-v1-2026-12-18-production",
+    "receipt": "audit/orchestrator-receipts/P07-v1-2026-12-18-production/publication_receipt.json"
+  },
+  "preflight": {
+    "commit": "1b0eeb81c5fde8cadfc752bb0714bf683ff4a61e",
+    "path": "audit/evidence/lh-run-P07-v1-2026-12-18-preflight",
+    "status": "KEEP",
+    "clarified": "La transmission conversationnelle constitue l'entrée déclarée, sans fichier autonome."
+  },
+  "P09": {
+    "consume": [
+      "scripts/incarnation.py",
+      "scripts/play.py",
+      "scripts/campaign.py",
+      "observation_contracts.jsonl",
+      "data/worldfit_primitives.jsonl",
+      "game_world_neutrality_tests/README.md",
+      "results/checks.json",
+      "results/trajectories.json",
+      "playtest_protocol.md"
+    ],
+    "limits": [
+      "Liaisons G2 / instances autorisées de production",
+      "R2",
+      "D3",
+      "Prise abstraite de l'espèce",
+      "Seuils humains et données empiriques"
+    ]
+  },
+  "P05J_P06": {
+    "status": "KEEP_AND_EXTEND_WHEN_BOUND",
+    "boundary": "Le banc P07 laisse aux propriétaires de mécanismes les écritures, l'autorité d'instance et les engagements."
+  }
+}

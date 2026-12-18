@@ -1,0 +1,551 @@
+{
+  "observations": [
+    {
+      "output": "delai_reponse",
+      "split": "train",
+      "unit": "heure",
+      "x": 1,
+      "y": 2
+    },
+    {
+      "output": "delai_reponse",
+      "split": "train",
+      "unit": "heure",
+      "x": 2,
+      "y": 4
+    },
+    {
+      "output": "delai_reponse",
+      "split": "train",
+      "unit": "heure",
+      "x": 4,
+      "y": 8
+    },
+    {
+      "output": "delai_reponse",
+      "split": "train",
+      "unit": "heure",
+      "x": 5,
+      "y": 10
+    },
+    {
+      "output": "delai_reponse",
+      "split": "holdout",
+      "unit": "heure",
+      "x": 3,
+      "y": 6
+    },
+    {
+      "output": "delai_reponse",
+      "split": "holdout",
+      "unit": "heure",
+      "x": 6,
+      "y": 12
+    },
+    {
+      "output": "delai_reponse",
+      "split": "holdout",
+      "unit": "heure",
+      "x": 8,
+      "y": 16
+    },
+    {
+      "output": "cout_garde",
+      "split": "train",
+      "unit": "unite_comptable",
+      "x": 1,
+      "y": 15
+    },
+    {
+      "output": "cout_garde",
+      "split": "train",
+      "unit": "unite_comptable",
+      "x": 2,
+      "y": 30
+    },
+    {
+      "output": "cout_garde",
+      "split": "train",
+      "unit": "unite_comptable",
+      "x": 4,
+      "y": 60
+    },
+    {
+      "output": "cout_garde",
+      "split": "train",
+      "unit": "unite_comptable",
+      "x": 5,
+      "y": 75
+    },
+    {
+      "output": "cout_garde",
+      "split": "holdout",
+      "unit": "unite_comptable",
+      "x": 3,
+      "y": 45
+    },
+    {
+      "output": "cout_garde",
+      "split": "holdout",
+      "unit": "unite_comptable",
+      "x": 6,
+      "y": 90
+    },
+    {
+      "output": "cout_garde",
+      "split": "holdout",
+      "unit": "unite_comptable",
+      "x": 8,
+      "y": 120
+    },
+    {
+      "output": "delai_notification",
+      "split": "train",
+      "unit": "quantum_P05_J",
+      "x": 1,
+      "y": 2
+    },
+    {
+      "output": "delai_notification",
+      "split": "train",
+      "unit": "quantum_P05_J",
+      "x": 2,
+      "y": 4
+    },
+    {
+      "output": "delai_notification",
+      "split": "train",
+      "unit": "quantum_P05_J",
+      "x": 4,
+      "y": 8
+    },
+    {
+      "output": "delai_notification",
+      "split": "train",
+      "unit": "quantum_P05_J",
+      "x": 5,
+      "y": 10
+    },
+    {
+      "output": "delai_notification",
+      "split": "holdout",
+      "unit": "quantum_P05_J",
+      "x": 3,
+      "y": 6
+    },
+    {
+      "output": "delai_notification",
+      "split": "holdout",
+      "unit": "quantum_P05_J",
+      "x": 6,
+      "y": 12
+    },
+    {
+      "output": "delai_notification",
+      "split": "holdout",
+      "unit": "quantum_P05_J",
+      "x": 8,
+      "y": 16
+    }
+  ],
+  "predictions": [
+    {
+      "model": "constante",
+      "output": "delai_reponse",
+      "prediction": "6",
+      "residual": "4",
+      "split": "train",
+      "x": 1
+    },
+    {
+      "model": "constante",
+      "output": "delai_reponse",
+      "prediction": "6",
+      "residual": "2",
+      "split": "train",
+      "x": 2
+    },
+    {
+      "model": "constante",
+      "output": "delai_reponse",
+      "prediction": "6",
+      "residual": "-2",
+      "split": "train",
+      "x": 4
+    },
+    {
+      "model": "constante",
+      "output": "delai_reponse",
+      "prediction": "6",
+      "residual": "-4",
+      "split": "train",
+      "x": 5
+    },
+    {
+      "model": "proportionnel",
+      "output": "delai_reponse",
+      "prediction": "2",
+      "residual": "0",
+      "split": "train",
+      "x": 1
+    },
+    {
+      "model": "proportionnel",
+      "output": "delai_reponse",
+      "prediction": "4",
+      "residual": "0",
+      "split": "train",
+      "x": 2
+    },
+    {
+      "model": "proportionnel",
+      "output": "delai_reponse",
+      "prediction": "8",
+      "residual": "0",
+      "split": "train",
+      "x": 4
+    },
+    {
+      "model": "proportionnel",
+      "output": "delai_reponse",
+      "prediction": "10",
+      "residual": "0",
+      "split": "train",
+      "x": 5
+    },
+    {
+      "model": "constante",
+      "output": "delai_reponse",
+      "prediction": "6",
+      "residual": "0",
+      "split": "holdout",
+      "x": 3
+    },
+    {
+      "model": "constante",
+      "output": "delai_reponse",
+      "prediction": "6",
+      "residual": "-6",
+      "split": "holdout",
+      "x": 6
+    },
+    {
+      "model": "constante",
+      "output": "delai_reponse",
+      "prediction": "6",
+      "residual": "-10",
+      "split": "holdout",
+      "x": 8
+    },
+    {
+      "model": "proportionnel",
+      "output": "delai_reponse",
+      "prediction": "6",
+      "residual": "0",
+      "split": "holdout",
+      "x": 3
+    },
+    {
+      "model": "proportionnel",
+      "output": "delai_reponse",
+      "prediction": "12",
+      "residual": "0",
+      "split": "holdout",
+      "x": 6
+    },
+    {
+      "model": "proportionnel",
+      "output": "delai_reponse",
+      "prediction": "16",
+      "residual": "0",
+      "split": "holdout",
+      "x": 8
+    },
+    {
+      "model": "constante",
+      "output": "cout_garde",
+      "prediction": "45",
+      "residual": "30",
+      "split": "train",
+      "x": 1
+    },
+    {
+      "model": "constante",
+      "output": "cout_garde",
+      "prediction": "45",
+      "residual": "15",
+      "split": "train",
+      "x": 2
+    },
+    {
+      "model": "constante",
+      "output": "cout_garde",
+      "prediction": "45",
+      "residual": "-15",
+      "split": "train",
+      "x": 4
+    },
+    {
+      "model": "constante",
+      "output": "cout_garde",
+      "prediction": "45",
+      "residual": "-30",
+      "split": "train",
+      "x": 5
+    },
+    {
+      "model": "proportionnel",
+      "output": "cout_garde",
+      "prediction": "15",
+      "residual": "0",
+      "split": "train",
+      "x": 1
+    },
+    {
+      "model": "proportionnel",
+      "output": "cout_garde",
+      "prediction": "30",
+      "residual": "0",
+      "split": "train",
+      "x": 2
+    },
+    {
+      "model": "proportionnel",
+      "output": "cout_garde",
+      "prediction": "60",
+      "residual": "0",
+      "split": "train",
+      "x": 4
+    },
+    {
+      "model": "proportionnel",
+      "output": "cout_garde",
+      "prediction": "75",
+      "residual": "0",
+      "split": "train",
+      "x": 5
+    },
+    {
+      "model": "constante",
+      "output": "cout_garde",
+      "prediction": "45",
+      "residual": "0",
+      "split": "holdout",
+      "x": 3
+    },
+    {
+      "model": "constante",
+      "output": "cout_garde",
+      "prediction": "45",
+      "residual": "-45",
+      "split": "holdout",
+      "x": 6
+    },
+    {
+      "model": "constante",
+      "output": "cout_garde",
+      "prediction": "45",
+      "residual": "-75",
+      "split": "holdout",
+      "x": 8
+    },
+    {
+      "model": "proportionnel",
+      "output": "cout_garde",
+      "prediction": "45",
+      "residual": "0",
+      "split": "holdout",
+      "x": 3
+    },
+    {
+      "model": "proportionnel",
+      "output": "cout_garde",
+      "prediction": "90",
+      "residual": "0",
+      "split": "holdout",
+      "x": 6
+    },
+    {
+      "model": "proportionnel",
+      "output": "cout_garde",
+      "prediction": "120",
+      "residual": "0",
+      "split": "holdout",
+      "x": 8
+    },
+    {
+      "model": "constante",
+      "output": "delai_notification",
+      "prediction": "6",
+      "residual": "4",
+      "split": "train",
+      "x": 1
+    },
+    {
+      "model": "constante",
+      "output": "delai_notification",
+      "prediction": "6",
+      "residual": "2",
+      "split": "train",
+      "x": 2
+    },
+    {
+      "model": "constante",
+      "output": "delai_notification",
+      "prediction": "6",
+      "residual": "-2",
+      "split": "train",
+      "x": 4
+    },
+    {
+      "model": "constante",
+      "output": "delai_notification",
+      "prediction": "6",
+      "residual": "-4",
+      "split": "train",
+      "x": 5
+    },
+    {
+      "model": "proportionnel",
+      "output": "delai_notification",
+      "prediction": "2",
+      "residual": "0",
+      "split": "train",
+      "x": 1
+    },
+    {
+      "model": "proportionnel",
+      "output": "delai_notification",
+      "prediction": "4",
+      "residual": "0",
+      "split": "train",
+      "x": 2
+    },
+    {
+      "model": "proportionnel",
+      "output": "delai_notification",
+      "prediction": "8",
+      "residual": "0",
+      "split": "train",
+      "x": 4
+    },
+    {
+      "model": "proportionnel",
+      "output": "delai_notification",
+      "prediction": "10",
+      "residual": "0",
+      "split": "train",
+      "x": 5
+    },
+    {
+      "model": "constante",
+      "output": "delai_notification",
+      "prediction": "6",
+      "residual": "0",
+      "split": "holdout",
+      "x": 3
+    },
+    {
+      "model": "constante",
+      "output": "delai_notification",
+      "prediction": "6",
+      "residual": "-6",
+      "split": "holdout",
+      "x": 6
+    },
+    {
+      "model": "constante",
+      "output": "delai_notification",
+      "prediction": "6",
+      "residual": "-10",
+      "split": "holdout",
+      "x": 8
+    },
+    {
+      "model": "proportionnel",
+      "output": "delai_notification",
+      "prediction": "6",
+      "residual": "0",
+      "split": "holdout",
+      "x": 3
+    },
+    {
+      "model": "proportionnel",
+      "output": "delai_notification",
+      "prediction": "12",
+      "residual": "0",
+      "split": "holdout",
+      "x": 6
+    },
+    {
+      "model": "proportionnel",
+      "output": "delai_notification",
+      "prediction": "16",
+      "residual": "0",
+      "split": "holdout",
+      "x": 8
+    }
+  ],
+  "results": [
+    {
+      "data": "SYNTHETIC_KNOWN_FORM",
+      "empirical_status": "NOT_EXECUTED",
+      "intercept_baseline": "6",
+      "mae_exact": {
+        "holdout/constante": "16/3",
+        "holdout/proportionnel": "0",
+        "train/constante": "3",
+        "train/proportionnel": "0"
+      },
+      "models": [
+        "constante",
+        "proportionnel"
+      ],
+      "output": "delai_reponse",
+      "slope": "2",
+      "unit": "heure",
+      "used_in_simulation": false,
+      "validation": "disjoint perturbation holdout"
+    },
+    {
+      "data": "SYNTHETIC_KNOWN_FORM",
+      "empirical_status": "NOT_EXECUTED",
+      "intercept_baseline": "45",
+      "mae_exact": {
+        "holdout/constante": "40",
+        "holdout/proportionnel": "0",
+        "train/constante": "45/2",
+        "train/proportionnel": "0"
+      },
+      "models": [
+        "constante",
+        "proportionnel"
+      ],
+      "output": "cout_garde",
+      "slope": "15",
+      "unit": "unite_comptable",
+      "used_in_simulation": false,
+      "validation": "disjoint perturbation holdout"
+    },
+    {
+      "data": "SYNTHETIC_KNOWN_FORM",
+      "empirical_status": "NOT_EXECUTED",
+      "intercept_baseline": "6",
+      "mae_exact": {
+        "holdout/constante": "16/3",
+        "holdout/proportionnel": "0",
+        "train/constante": "3",
+        "train/proportionnel": "0"
+      },
+      "models": [
+        "constante",
+        "proportionnel"
+      ],
+      "output": "delai_notification",
+      "slope": "2",
+      "unit": "quantum_P05_J",
+      "used_in_simulation": false,
+      "validation": "disjoint perturbation holdout"
+    }
+  ]
+}

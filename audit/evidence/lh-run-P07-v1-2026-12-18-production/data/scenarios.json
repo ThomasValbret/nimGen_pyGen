@@ -1,0 +1,13 @@
+{
+  "profile": "SocialWorld worldfit 0.3.0 et projection de réception C.receive du banc P05-J",
+  "seeds": "foyer-p07-0 à foyer-p07-11",
+  "actors_origin": "data/game/social_household.json du prototype, sans identités nouvelles",
+  "cases": [
+    {"name":"question", "exposure":"social.ask", "comparisons":["inaction", "incarnation directe", "délégation bornée sur la même cible"], "terminal":"tick de réception + 1", "outcome":"nombre de déclarations reçues"},
+    {"name":"garde", "exposure":"social.childcare de trois heures", "comparisons":["garde", "inaction"], "terminal":"tick 1", "outcome":"débit, crédit, disponibilité de la garde, conservation"},
+    {"name":"réception composée", "exposure":"projection binaire d'une réception worldfit vers C.receive", "comparisons":["avant livraison","livraison","doublon"], "terminal":"tick de livraison", "outcome":"preuve acceptée une seule fois du côté référence, état worldfit identique"},
+    {"name":"lecture", "exposure":"fréquence et ordre de deux vues incarnées", "comparisons":["lecture", "absence de lecture"], "terminal":"après reprise et réception", "outcome":"SHA-256 du snapshot entier"}
+  ],
+  "source_data": "fixtures synthétiques autorisées et calibrations hors simulation données par results/calibration.json",
+  "human_data": "NONE"
+}

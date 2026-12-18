@@ -1,0 +1,93 @@
+{
+  "instructions_version": "0.0.6",
+  "status": "PASS",
+  "archive": {
+    "path": "audit/P04x/archives/Lost_Humanity_P04x_G1R_reconstruction_2026-12-15.zip",
+    "sha256": "6690eb4e81c3b85cfbb9e4fb3de36df2068aa488e2b069fe95cac897462d60f6",
+    "bytes": 9812118,
+    "zip_entries": 33,
+    "crc": "PASS",
+    "git_members_byte_identical": 33
+  },
+  "historical_manifest": {
+    "sha256": "14156e5d29daecc4fbe8d55831612d5eea3dc308c2524619cffdc4adf77b7f88",
+    "verified_files": 32
+  },
+  "report": {
+    "sha256": "539a719c1cf814426e707be3f0d4daf4352c64f56bdbc4ef121882e866cba491",
+    "bytes": 19869,
+    "byte_identical_in_two_git_aliases_and_both_archives": true
+  },
+  "publication_receipts_verified": [
+    {
+      "path": "audit/P04x/publication_receipt.json",
+      "payload_commit": "4f7f170d1f7805fba9704fb5ce44c3bb038db5a0",
+      "sha256": "32fe9b7e328184e3fafff1b379a93a9140a85cbb6dee0510a9df49936e2d54bd",
+      "verified_files": 15
+    },
+    {
+      "path": "audit/P04x/publication_2026-12-17/publication_receipt.json",
+      "payload_commit": "353e5946d1369ba9549b4c28fa2045f65b79fe5e",
+      "sha256": "ee7d4fd39bac293f9bc365bf9ed89aa88b300a23c7ba0d77c5159bdce9541501",
+      "verified_files": 53
+    }
+  ],
+  "nested_inputs": [
+    {
+      "path": "sources/inputs/G2_v2_nimGen_pyGen_94fd654.zip",
+      "sha256": "89a923a97fb6a51ef62c071b4a46555bb935918a4ad85628f069825953941f91",
+      "zip_entries": 385,
+      "crc": "PASS",
+      "git_files_verified": 332
+    },
+    {
+      "path": "sources/inputs/Lost_Humanity_P02_complement_historique_2026-12-15.zip",
+      "sha256": "170321cf0e9fffeda22ad3184d883de3aaad1405e69fc7cb7584709eae668a33",
+      "zip_entries": 25,
+      "crc": "PASS",
+      "manifest_entries_verified": 24,
+      "outside_inner_manifest": []
+    },
+    {
+      "path": "sources/inputs/P03_b2_2_preuves.zip",
+      "sha256": "a9bb4d06502a420f30b32fd0e87ada58ef7ad7854d1fdff74657e6fbf3943002",
+      "zip_entries": 15,
+      "crc": "PASS",
+      "manifest_entries_verified": 12,
+      "outside_inner_manifest": [
+        "historical/adressage.py",
+        "historical/besoins.py"
+      ]
+    },
+    {
+      "path": "sources/inputs/P03_b2_4_preuves_locales.zip",
+      "sha256": "c1bdf2659fc5c57c43798a8acc5f05ce2930efc5054244668a8fc670aa1b9776",
+      "zip_entries": 6,
+      "crc": "PASS",
+      "manifest_entries_verified": 4,
+      "outside_inner_manifest": [
+        "README.txt"
+      ]
+    },
+    {
+      "path": "sources/inputs/P03_b2_preuves_Python_et_rapport_b1.zip",
+      "sha256": "aee57b11d973da13d69557f2588ff719f2fde7a0effdd9f5ff506e0bdc5bde50",
+      "zip_entries": 10,
+      "crc": "PASS",
+      "manifest_entries_verified": 9,
+      "outside_inner_manifest": []
+    }
+  ],
+  "G1R": {
+    "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+    "manifest_parts_verified": 4,
+    "payloads_verified": 47
+  },
+  "P04_inputs": {
+    "path": "audit/P04/v2/publication_2026-12-18/archives/LH_P04_inputs_2026-12-16.zip",
+    "sha256": "3202a2afd465f50184c57ed2280fd14e698ac674633d47e77f2bebc47f0c23ca",
+    "crc": "PASS",
+    "zip_entries": 195,
+    "manifest_files_verified": 194
+  }
+}

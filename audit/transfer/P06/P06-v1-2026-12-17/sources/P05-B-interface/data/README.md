@@ -1,0 +1,5 @@
+# Données de choix monétaire — Skrynka et Vincent (2019)
+
+Le projet public des auteurs sur OSF porte la licence CC BY 4.0 et relie le dépôt Git des auteurs. Le dépôt Git contient un fichier MIT pour son logiciel et sa documentation. Les essais bruts sont référencés par le commit et leurs empreintes, et sont relus à la source lors du rejeu. Le complément redistribue les métriques par modèle, les agrégats de choix par délai et les prédictions générées sur une grille. Les traces individuelles et métadonnées des participants restent hors du paquet Git privé.
+
+Attribution à Julia Skrynka et Benjamin T. Vincent. Les transformations effectuées sont le filtrage sur la condition contrôle monétaire, l'exclusion de deux fichiers identiques et l'agrégation des résultats de test. [Article et protocole](https://doi.org/10.3758/s13423-019-01655-0) · [Dépôt public OSF](https://osf.io/a37wy/) · [Licence OSF](https://api.osf.io/v2/licenses/563c1cf88c5e4a3877f9e96a/) · [Empreintes des sources](source.json)

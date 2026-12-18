@@ -1,0 +1,26 @@
+{
+  "version": "v1",
+  "status": "SYNTHETIC_ONLY",
+  "generate": "python src/campaign.py",
+  "pre_registration_sha256": "d9c3cbeea1b5e47d023a535d033d6eb0e36400af6fe6391a00a88dfcf9031866",
+  "seeds": [
+    17,
+    101,
+    1009,
+    65537,
+    999983
+  ],
+  "outputs": [
+    "fixtures/reproduction.csv",
+    "fixtures/migration.csv",
+    "models/synthetic_models.json",
+    "evidence/raw_results.json"
+  ],
+  "holdout": {
+    "E03": "context 3",
+    "E04": "origins 3 and 4"
+  },
+  "license": "generated synthetic data by this campaign; no real person records",
+  "method": "scipy BFGS logistic/choice, unchanged historical constrained fitter for linear bounded example; none deployed",
+  "warning": "Construction favors state gate and full choice; tests are discriminants, not empirical fit."
+}

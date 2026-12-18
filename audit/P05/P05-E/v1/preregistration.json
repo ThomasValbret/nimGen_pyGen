@@ -1,0 +1,18 @@
+{
+  "version":"P05-E.v1.fixture.1", "date":"2026-12-16", "purpose":"targeted pass2 tests, no repeat of P04/P04x",
+  "seeds":[17,101,1009,65537,999983],
+  "hard_gates":"integer population, unique event and person UID, no second authoritative write, no birth without explicit gestation transition, no duplicate birth, no early arrival, no double residence/transit count, no hazard reset on subdivision, no event with negative rate or invalid input, no out-of-range probability; all must pass",
+  "experiments":{
+    "E01":"exact ledger and event composition incl birth/death in transit; negative witnesses; distinguish physical location/residence",
+    "E02":"constant competing hazards: analytic survival/cause distribution vs discrete probabilities and incorrect independent cause draws; exact semigroup tolerance 1e-12; no population fitting",
+    "E03":"synthetic reproductive events by age/parity/eligible state; fit age-only, age-parity, state conditional on training contexts; heldout log loss/Brier; no empirical thresholds; false exposure and double gestation guard",
+    "E04":"synthetic OD multinomial; gravity, radiation, discrete choice on training origins; heldout cross entropy and total variation; report construction bias and social-port ablation; no empirical winner",
+    "E05":"abstract contact-state toy; compare targeted vs uniform contact suppression under two group structures with equal initial prevalence; report event counts and errors of homogeneous reduction; no real pathogen calibration",
+    "E06":"couple fixed movement totals with different dates; compare cumulative contacts and synthetic outcomes, no search for maximizing infections; compare exact event ledger; report variation",
+    "E07":"exact UID/source/port qualification and historical kernels KEEP; candidate SCC only; no inferred causal closure"
+  },
+  "continuous_metrics":"report, do not invent R2 acceptance; empirical calibration and human playability OPEN",
+  "runtime":"local Python fixture, semantic SHA256 draw addresses (fixture only, no G1R byte-level certification), integer day fixture converted to canonical microseconds; not a production scheduler",
+  "holdout":"E03 context 3; E04 origins 3,4; no data from heldout used to fit",
+  "retention":"preserve pass1 exact, G2, historical 158, P04/P04x; no G2 mutation"
+}

@@ -1,0 +1,31 @@
+{
+  "instructions_version": "0.0.6",
+  "lot": "P05-E",
+  "version": "v1",
+  "mode": "RECOVERY_ONLY",
+  "scope": "Démographie, reproduction, migration et épidémiologie",
+  "destination": {
+    "repository": "ThomasValbret/nimGen_pyGen",
+    "branch": "audit/lh-run-P05-E-v1-2026-12-18-recovery",
+    "path": "audit/P05/P05-E/v1/",
+    "verified_commit_reference": "publication_receipt.json"
+  },
+  "consumers": ["simulation", "jeu", "P05-J"],
+  "keep": {
+    "G2_v2": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+    "G1R_P03_R": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+    "historical_scope_and_ports": "dependencies_and_handoffs.json",
+    "valid_items_contracts_functions_and_evidence": true
+  },
+  "original_archive": "recovery/archives/Lost_Humanity_P05-E_v1_2026-12-16.zip",
+  "version_map": "recovery/logs/integrity.json",
+  "scientific_status": "PARTIAL",
+  "scientific_gate": "gate_receipt.json",
+  "recovery_gate": "recovery/gate_receipt.json",
+  "open_recovery_evidence": ["src/finalize.py (empreinte de l’index historique)", "decision_register.jsonl (empreinte de l’index historique)"],
+  "open_scientific_evidence": ["corpus humain autorisé", "calibration empirique", "liaison des producteurs aux instances", "quatre lois d’adaptation M08", "R2/D3", "jouabilité humaine"],
+  "notion": {
+    "page": "https://app.notion.com/p/43870f92670b81908597d6f3e1171235",
+    "update": "notion_update.md"
+  }
+}

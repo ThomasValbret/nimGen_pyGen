@@ -1,0 +1,69 @@
+{
+  "parents": {
+    "G2": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+    "G1R": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+    "P04": "2e7a104349191e543ad5aaa5e89c81e4b0774319",
+    "P04x": "d3c89f733f34b146bc9c8cc07e311892833206f0"
+  },
+  "scope": {
+    "M04": "p02:d4320d7a55dbe196",
+    "M08": "p02:d432197a55dbf5fa",
+    "M20": "p02:d42b857a55d68ed0",
+    "M21": "p02:d42b867a55d69083",
+    "M40": "p02:d43f897a55e73ea6"
+  },
+  "ports": "port_bindings.jsonl",
+  "SCCs": "evidence/scc_intersections.json",
+  "G1R_temporal_rows": 11,
+  "direct_adapter_target": {
+    "uid": "p02:cf91af37c067f4f2",
+    "status": "KEEP stock_balance operator / OPEN item adapter",
+    "inputs": [
+      "p02:1fce93e8a341e1e1",
+      "p02:58eaaadb58070c8e",
+      "p02:9093cf9bd2e16473",
+      "p02:d1fec0fd6faf95c2"
+    ]
+  },
+  "shared_writes": {
+    "p02:d51686138d7fae0e": [
+      "M04",
+      "M21"
+    ],
+    "p02:1b9cf62c958846ab": [
+      "M04",
+      "M21"
+    ],
+    "p02:f4143cfb7c45721b": [
+      "M20",
+      "M40"
+    ]
+  },
+  "cross_lot_boundaries": [
+    {
+      "lot": "P05-A",
+      "consume": "organ integrity, protection, physiological care, host state; no write to their states"
+    },
+    {
+      "lot": "P05-B/C",
+      "consume": "belief, intention, informed consent and social contacts; no omniscient destination score"
+    },
+    {
+      "lot": "P05-D",
+      "consume": "residence, caregiving and household relations, work/calendar; shared proposals only"
+    },
+    {
+      "lot": "P05-F/G",
+      "consume": "employment, resources, rights, admissible migration and lawful mandates"
+    },
+    {
+      "lot": "P05-H",
+      "consume": "transport route/capacity and contact environment; M04 interface"
+    },
+    {
+      "lot": "P05-J",
+      "provide": "exact population view definitions, candidate ports, four D scoped, empirical gaps, synthetic recipes; not full functions"
+    }
+  ],
+  "g2_delta": "empty: no G2 item alteration or final selection; M21 included from existing source"
+}

@@ -1,0 +1,160 @@
+{
+  "P05-J": [
+    {
+      "prompt": 1,
+      "action": "analysis_internal",
+      "producer": "Analyste",
+      "output": "analysis_pass1.md",
+      "status": "conditionnel",
+      "human": "Autoriser la passe",
+      "sources": {
+        "G2": {
+          "producer": "P02 v2",
+          "sha": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+          "status": "PARTIAL structurel, pas de sélection finale"
+        },
+        "G1R": {
+          "producer": "P03-R",
+          "sha": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+          "status": "ratifié dans son périmètre, pas certification générale"
+        },
+        "P04v1": {
+          "producer": "P04 transfert/routage",
+          "sha": "2e7a104349191e543ad5aaa5e89c81e4b0774319",
+          "status": "PARTIAL"
+        },
+        "P04v2": {
+          "producer": "P04 v2",
+          "sha": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+          "status": "restauration vérifiée, PARTIAL"
+        },
+        "A": {
+          "producer": "P05-A v1",
+          "sha": "3a3dff9df55066be1287bedd8a64058341e0e842",
+          "status": "50/50 fichiers du manifeste historique publiés ou reconstituables ; qualification PARTIAL"
+        },
+        "B": {
+          "producer": "P05-B",
+          "sha": null,
+          "status": "sorties attendues ; chercher livraison réelle, ne pas inventer de SHA"
+        },
+        "C": {
+          "producer": "P05-C v1",
+          "sha": "850143a1a38ce4acaa528bff7e1c0add000d6ff0",
+          "status": "publication incomplète"
+        },
+        "D": {
+          "producer": "P05-D v1",
+          "sha": "08c25f94904aa917fff7cb84f9eb9cfd420159fb",
+          "status": "33 fichiers manquants selon reçu"
+        },
+        "E": {
+          "producer": "P05-E v1",
+          "sha": "01f0bf3d47806aa5b16a3dccc0cd31b43c23d60d",
+          "status": "publication incomplète"
+        },
+        "F": {
+          "producer": "P05-F",
+          "sha": null,
+          "status": "sorties attendues ; chercher livraison réelle, ne pas inventer de SHA"
+        },
+        "G": {
+          "producer": "P05-G",
+          "sha": null,
+          "status": "sorties attendues ; chercher livraison réelle, ne pas inventer de SHA"
+        },
+        "H": {
+          "producer": "P05-H",
+          "sha": null,
+          "status": "sorties attendues ; chercher livraison réelle, ne pas inventer de SHA"
+        },
+        "I": {
+          "producer": "P05-I",
+          "sha": null,
+          "status": "sorties attendues ; chercher livraison réelle, ne pas inventer de SHA"
+        }
+      },
+      "scope": "",
+      "prerequisite": "vérifier les livraisons et conversations",
+      "location": ""
+    },
+    {
+      "prompt": 2,
+      "action": "production",
+      "producer": "Codex",
+      "output": "J",
+      "status": "conditionnel",
+      "human": "Autoriser après analyse, importer si sans pont",
+      "sources": {
+        "G2": {
+          "producer": "P02 v2",
+          "sha": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+          "status": "PARTIAL structurel, pas de sélection finale"
+        },
+        "G1R": {
+          "producer": "P03-R",
+          "sha": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+          "status": "ratifié dans son périmètre, pas certification générale"
+        },
+        "P04v1": {
+          "producer": "P04 transfert/routage",
+          "sha": "2e7a104349191e543ad5aaa5e89c81e4b0774319",
+          "status": "PARTIAL"
+        },
+        "P04v2": {
+          "producer": "P04 v2",
+          "sha": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+          "status": "restauration vérifiée, PARTIAL"
+        },
+        "A": {
+          "producer": "P05-A v1",
+          "sha": "3a3dff9df55066be1287bedd8a64058341e0e842",
+          "status": "50/50 fichiers du manifeste historique publiés ou reconstituables ; qualification PARTIAL"
+        },
+        "B": {
+          "producer": "P05-B",
+          "sha": null,
+          "status": "sorties attendues ; chercher livraison réelle, ne pas inventer de SHA"
+        },
+        "C": {
+          "producer": "P05-C v1",
+          "sha": "850143a1a38ce4acaa528bff7e1c0add000d6ff0",
+          "status": "publication incomplète"
+        },
+        "D": {
+          "producer": "P05-D v1",
+          "sha": "08c25f94904aa917fff7cb84f9eb9cfd420159fb",
+          "status": "33 fichiers manquants selon reçu"
+        },
+        "E": {
+          "producer": "P05-E v1",
+          "sha": "01f0bf3d47806aa5b16a3dccc0cd31b43c23d60d",
+          "status": "publication incomplète"
+        },
+        "F": {
+          "producer": "P05-F",
+          "sha": null,
+          "status": "sorties attendues ; chercher livraison réelle, ne pas inventer de SHA"
+        },
+        "G": {
+          "producer": "P05-G",
+          "sha": null,
+          "status": "sorties attendues ; chercher livraison réelle, ne pas inventer de SHA"
+        },
+        "H": {
+          "producer": "P05-H",
+          "sha": null,
+          "status": "sorties attendues ; chercher livraison réelle, ne pas inventer de SHA"
+        },
+        "I": {
+          "producer": "P05-I",
+          "sha": null,
+          "status": "sorties attendues ; chercher livraison réelle, ne pas inventer de SHA"
+        }
+      },
+      "scope": "",
+      "prerequisite": "analysis_internal",
+      "location": ""
+    }
+  ]
+}

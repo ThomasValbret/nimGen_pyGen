@@ -1,0 +1,87 @@
+{
+  "checks": {
+    "path": "evidence/raw/checks_raw.json",
+    "sha256": "525c4402cc9d6e7f6d4c46e9a1f186ab5d76050d9efb61527ee2970a9b112f17"
+  },
+  "execution": {
+    "families": {
+      "care": 16,
+      "civil": 8,
+      "learning": 64,
+      "market": 20
+    },
+    "passed": 888,
+    "scenario_count": 108,
+    "scientific_gate": "NOT_EVALUATED_HERE",
+    "source_scope": "locked upstream pure operators, P05-J adapters",
+    "status": "PASS",
+    "total": 888
+  },
+  "game": "Actions et résultats de banc, intervention appariée, neutralité de la lecture.",
+  "graph": {
+    "adapters": 22,
+    "feedback_scc": [
+      [
+        "B.learning",
+        "I.capacity",
+        "I.practice"
+      ],
+      [
+        "B.option",
+        "C.receive",
+        "D.activity",
+        "G.notify",
+        "G.process",
+        "Xp.report"
+      ],
+      [
+        "H.advance"
+      ]
+    ],
+    "observed_edges": 358,
+    "same_time_scc": []
+  },
+  "job": "P05-J",
+  "limits": [
+    "no production scheduler certification",
+    "no external causal or gameplay validation",
+    "no R2 or D3 generalization",
+    "P05-C new empirical intake not independently located"
+  ],
+  "reference_runtime": {
+    "bytewise_replay_files": 7,
+    "comparison": {
+      "path": "evidence/comparison.json",
+      "sha256": "a57d967bc3e2bf3e58dbf39f48183f77f0b1c0c57df24241100068fe8b7cfb5d"
+    },
+    "native_integer_fields": 10,
+    "nim": "2.2.6",
+    "python": "3.12.14"
+  },
+  "registry": {
+    "G2": 3632,
+    "canonical_uids_covered": 845,
+    "evidence_classes": {
+      "BLOCKED_OR_INPUT": 955,
+      "CONDITIONAL_OR_UNQUALIFIED": 38,
+      "EMPIRICAL_SCOPED": 14,
+      "EXACT_CONDITIONAL": 33,
+      "HISTORICAL_KEEP_SCOPED": 85,
+      "SYNTHETIC": 97
+    },
+    "function_rows": 1222,
+    "multi_projection_reviewed": 8,
+    "multi_proposal_reviewed": 28,
+    "open_adapter_inputs": 175,
+    "open_rows": 1443,
+    "runtime_reference_files": 13,
+    "source_uid_rows": 1378,
+    "upstream_decision_variants": 264
+  },
+  "simulation": "R0/D1 sur les fichiers comparés, R1 sur le partitionnement exact et les observables testés. Permutations ciblées.",
+  "traces": {
+    "path": "evidence/raw/traces_raw.json",
+    "sha256": "e94294b94f640b9dae58499f113a1f7d9b4ff72a4e11e18d555867e2c321259d"
+  },
+  "version": "v1"
+}

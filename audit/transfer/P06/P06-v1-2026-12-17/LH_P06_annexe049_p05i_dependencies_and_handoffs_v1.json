@@ -1,0 +1,440 @@
+{
+  "P04_P04x_external_documents_expected": [],
+  "P04x_recovery": "CLOSED",
+  "complement_status": "conditional read-only F/G/H/B snapshots; integration OPEN",
+  "core_port_witness": "port_bindings.jsonl (46 schema/event/action occurrences; no actual authority_key, numeric_profile_uid or runtime binding)",
+  "current_inputs": {
+    "B": {
+      "commit": "dce7aadc10dc89043c592c9ca29936463a0a53eb",
+      "directory": "audit/P05/P05-B/v1"
+    },
+    "BASE": {
+      "commit": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29",
+      "directory": ""
+    },
+    "Concurrent": {
+      "commit": "f6982f8288259e5889264eb74583c90cb3e38bb4",
+      "directory": "audit/P05/P05-I/v1"
+    },
+    "F": {
+      "commit": "895f06f796bcb71010336f71b046364016ff9d23",
+      "directory": "audit/P05/P05-F/v1"
+    },
+    "G": {
+      "commit": "36b2bfec57aa605a7702c86ec8839e8310f3ce8f",
+      "directory": "audit/evidence/lh-run-P05-G-v1-2026-12-18-recovery/audit/P05/P05-G/v1"
+    },
+    "G1R": {
+      "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+      "directory": "audit/P03_reconciliation/v1"
+    },
+    "G2": {
+      "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "directory": "audit/P02/v2"
+    },
+    "H": {
+      "commit": "2ef54743c3007be6eef161a76249355986c44964",
+      "directory": "audit/evidence/lh-run-P05-H-v1-2026-12-18-production"
+    },
+    "P04v1": {
+      "commit": "2e7a104349191e543ad5aaa5e89c81e4b0774319",
+      "directory": "audit/P04"
+    },
+    "P04v2": {
+      "commit": "a22de0eb6690e049ff467db19ffaed181b50a38c",
+      "directory": "audit/P04/v2"
+    },
+    "P04x": {
+      "commit": "432b6629727075314d3c171910e23dd19ebcdd40",
+      "directory": "audit/P04x"
+    },
+    "Packet": {
+      "commit": "0ecc9a1453ae6c1da9940f48d1f9b698e945c91f",
+      "directory": "audit/transfer/P05-I/P05-I-v2-md-2026-12-18"
+    },
+    "Previous": {
+      "commit": "f8e35048ab669a07f3f57cdffb6613042b5b7d1b",
+      "directory": "audit/P05/P05-I/v1"
+    }
+  },
+  "invalidation": "only descendants of a new fixture relation require rerun; old fitted models are frozen",
+  "lot": "P05-I",
+  "next": "bind existing UID and actual typed ports, collect data, retest G1R temporal guards, intervention R2, native replay and human playability",
+  "parents": {
+    "BASE": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29",
+    "G1R": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+    "G2": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+    "P04v1": "2e7a104349191e543ad5aaa5e89c81e4b0774319",
+    "P04v2": "11a878030fc014c88da94111d4274db0ded78acf",
+    "P04v2_recovery": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+    "P04x_historical": "d3c89f733f34b146bc9c8cc07e311892833206f0",
+    "P04x_reconstruction": "a7d5b12b72bb53c68e1a1887867cbc756284ca93",
+    "P05B": "dce7aadc10dc89043c592c9ca29936463a0a53eb",
+    "P05F_documentary_only": "79e054a7fe4f1fbc63463ba7852e269330040bed",
+    "P05G": "642da461572f7628398c925a966db5f451339efe",
+    "P05I_transfer": "1cf6a9825ff718361bcfdc7e832aa962be6b8501",
+    "launcher": "5da4f35eb87cd9b96a2a8b29f97def93e92b687c",
+    "orchestrator_control": "7eca9bb3508d4dae7f8d9f1c29e47ff810cb23ab",
+    "orchestrator_reference": "ba70ba3ffc697fbdaaebcec69f54d598b99a8665"
+  },
+  "reviewed_new_deliveries": {
+    "B": {
+      "D3_R2": "OPEN",
+      "G1R": "15_targets_72_open_adapters",
+      "G2": "PASS_3632_UID_158_KEEP_STRUCTURAL_SLICE",
+      "P04v2": "PASS_33_OF_33_LOCAL_MANIFEST_ONLY",
+      "P04x": "PASS_32_OF_32_RECONSTRUCTION_MANIFEST_ONLY",
+      "campaign": "PASS_FIXTURE_ONLY_548_OF_548",
+      "decisions": {
+        "A": 5,
+        "D": 4,
+        "R": 3
+      },
+      "delta": "PASS_FIXTURE_ONLY_21_OF_21",
+      "empirical_calibration": "BLOCKED_NO_TRIAL_DATA_INGESTED",
+      "full_runtime": "OPEN",
+      "function_status": {
+        "EXACT_CONDITIONAL_SUBOPERATOR": 1,
+        "KEEP_AUDIT_ONLY": 1,
+        "KEEP_EXECUTABLE": 2,
+        "OPEN_NO_LAW": 20,
+        "PARTIAL_FIXTURE": 8
+      },
+      "g2_delta": "empty intentionally",
+      "lot": "P05-B",
+      "models": 26,
+      "orchestrator": "NOT_EXECUTED_NO_AUTHENTICATED_SHELL; old title incompatible with import-report v2; no approved recipe digest",
+      "pass1": "PASS_BYTEWISE",
+      "playability": "OPEN",
+      "ports": "PASS_97_SCHEMA_OCCURRENCES_ONLY",
+      "publication": "PARTIAL_OR_PENDING_SEPARATE_RECEIPT",
+      "replay": "PASS_44_OF_44_BYTEWISE",
+      "status": "PARTIAL",
+      "version": "v1"
+    },
+    "F": {
+      "A_open": 5,
+      "D_conditional": 6,
+      "G2_delta": "empty, no change; 158 protected retained",
+      "OPEN": [
+        "all actual instance bindings and full runtime",
+        "21 specializations + open items",
+        "actual economic behavioral coefficients",
+        "R2",
+        "D3",
+        "human playability",
+        "full-world composition",
+        "Nim",
+        "native export binary check"
+      ],
+      "analysis_pass1": "FULL_TRANSCRIPT_MARKERS_54_MATCH; native export bytes not independently compared",
+      "calibration": "1 descriptive empirical series; synthetic production/credit; no empirical causal laws",
+      "lot": "P05-F",
+      "no_main_write": true,
+      "notion": "notion_update.md; sync receipt separately",
+      "publication": "manual connector fallback; actual commit and verification recorded separately",
+      "scope": {
+        "SCC": {
+          "initialization": [],
+          "instantaneous_projection_candidate": [
+            {
+              "component_index": 3556,
+              "exact_intersection": [
+                "p02:4480fbe28c4f44fd"
+              ],
+              "size": 3
+            }
+          ],
+          "structural_candidate": [
+            {
+              "component_index": 3028,
+              "exact_intersection": [
+                "p02:06aec4ffdfcef73c",
+                "p02:0e51afcfd1890036",
+                "p02:1cec65d9d4198051",
+                "p02:3cae888a55b510aa",
+                "p02:4480fbe28c4f44fd",
+                "p02:46286c80ded5d04c",
+                "p02:52cbee2b1644bece",
+                "p02:5852ed78de58093a",
+                "p02:8fe5c801ff3065f3",
+                "p02:9ae39f1d252496e9",
+                "p02:b20e369d27257b89",
+                "p02:b3114a6095b38227",
+                "p02:cf2549895aa627f0",
+                "p02:d4320f7a55dbe4fc",
+                "p02:d4359c7a55df0a6a",
+                "p02:d4359d7a55df0c1d",
+                "p02:e93b5540afe68eb5",
+                "p02:f2dded1c8e2175cb",
+                "p02:fb958233a4dcb932",
+                "p02:fec7bcdfb6b520e5"
+              ],
+              "size": 262
+            }
+          ]
+        },
+        "core_mechanisms": {
+          "M02": "p02:d4320f7a55dbe4fc",
+          "M16": "p02:d4359d7a55df0c1d",
+          "M17": "p02:d4359c7a55df0a6a"
+        },
+        "counts": {
+          "CONTEXT": 752,
+          "KEEP": 158,
+          "OPEN": 77,
+          "OUT_OF_SCOPE": 2601,
+          "OWNED": 27,
+          "SHARED_PORT": 17
+        },
+        "exact_port_occurrences": 80,
+        "function_registry_rows": 146,
+        "function_registry_statuses": {
+          "EXACT_FIXTURE_CONDITIONAL": 2,
+          "KEEP_HISTORICAL_NO_DELTA": 25,
+          "OPEN_DEPENDENCY": 17,
+          "OPEN_NO_LAW": 86,
+          "PARTIAL_FIXTURE": 16
+        },
+        "historical_protected": 158,
+        "limitations": [
+          "working classification; no new authority or G2 mutation",
+          "documentary participants not causal",
+          "unknown historic families OPEN or outside first slice, not excluded finally",
+          "P04x reconstruction, not original"
+        ],
+        "lot": "P05-F",
+        "scoped_edges": 833,
+        "specializations_open": 21,
+        "status": "PARTIAL_WORK_SCOPE_NOT_FINAL",
+        "uids": 3632,
+        "unique_exact_boundary_uids": 69,
+        "version": "v1"
+      },
+      "source_verified_files": 48,
+      "status": "PARTIAL",
+      "tests": {
+        "base": 135,
+        "base_subtests": 140,
+        "local_new": 20,
+        "replay": {
+          "calibration": {
+            "first": "23998919f33a00127a8a558eba1a9392aa04182c37ec565220f29c5c26e7aae8",
+            "identical": true,
+            "second": "23998919f33a00127a8a558eba1a9392aa04182c37ec565220f29c5c26e7aae8"
+          },
+          "credit_calibration": {
+            "first": "6865b39731966b0a98488e44cef6853cd56ae6e0a6fe6f75b764fa1dcd5e804d",
+            "identical": true,
+            "second": "6865b39731966b0a98488e44cef6853cd56ae6e0a6fe6f75b764fa1dcd5e804d"
+          },
+          "journal_witnesses": {
+            "first": "f20bb159ffb95baa9db9cf9940bb89e882d1f3c510f1805b264633484d4ef933",
+            "identical": true,
+            "second": "f20bb159ffb95baa9db9cf9940bb89e882d1f3c510f1805b264633484d4ef933"
+          },
+          "witnesses": {
+            "first": "42d8ec15551370b64256a6cb59add63149065e4022ba537d76fa34d7309ea8f3",
+            "identical": true,
+            "second": "42d8ec15551370b64256a6cb59add63149065e4022ba537d76fa34d7309ea8f3"
+          }
+        }
+      },
+      "transfer_metadata": "82/82 size/blob; no blanket open attestation",
+      "version": "v1"
+    },
+    "G": {
+      "decisions": {
+        "A": 8,
+        "KEEP_parent_references": 15,
+        "new_D_scoped": 3
+      },
+      "functions": {
+        "KEEP_HISTORICAL_CONDITIONAL": 8,
+        "NOT_TREATED": 3265,
+        "OPEN_NO_INSTANCE_LAW": 336,
+        "PARTIAL_FIXTURE": 22,
+        "PROXY_SYNTHETIC_ONLY": 1
+      },
+      "g2_delta": "empty intentionally",
+      "gates": {
+        "D3_R2": "OPEN",
+        "calibration": "PASS_SYNTHETIC_8_OF_8",
+        "empirical": "BLOCKED_NO_LICENSED_DATA_INGESTED",
+        "full_instance_bindings": "OPEN",
+        "g2": "PASS_ARCHIVE_AND_29_CRITICAL_BLOBS",
+        "human_playability": "OPEN",
+        "native_orchestrator": "BLOCKED_GIT_DNS",
+        "p04x": "RECONSTRUCTION_ARCHIVE_CRC_AND_32_OF_32_MANIFEST_VERIFIED_ORIGINAL_MISSING",
+        "protected_D02": "158_KEEP",
+        "publication": "SEE_PUBLICATION_RECEIPT",
+        "reference": "PASS_FIXTURE_224_OF_224",
+        "replay": "PASS_LOCAL_9_OF_9",
+        "report": "FULL_CHAT_COPY_EXPORT_BYTEWISE_UNVERIFIED",
+        "schema_port_compatibility": "PASS_198_OF_198_NO_RUNTIME_BINDING",
+        "scope": "PARTIAL_367_WORK_SCOPE_3632_CANDIDATES_CLASSIFIED"
+      },
+      "lot": "P05-G",
+      "negative_rejections": 12,
+      "no_global_pass": true,
+      "status": "PARTIAL",
+      "version": "v1"
+    },
+    "H": {
+      "decisions": {
+        "D": 7,
+        "R": 2,
+        "scope": "contract invariants and owned boundaries"
+      },
+      "evidence": {
+        "causal": "interventions in reference only; real-world identification open",
+        "empirical": "descriptive seasonal station midrange, blocked transfer beyond domain",
+        "playability": "mechanical witnesses only; human D3 open",
+        "synthetic": "R0/R1 fixtures and paired interventions, exact balances for declared domains"
+      },
+      "input_provenance": "SUPPLIED_REPORT_AND_SELECTED_GIT_ARCHIVES_VERIFIED",
+      "instructions_version": "0.0.6",
+      "job": "P05-H",
+      "open": [
+        "citation provenance of native report export",
+        "instance producer bindings",
+        "composition in runtime",
+        "R2",
+        "D3 and human playability",
+        "spatial initialization",
+        "M04/M21 commit authority",
+        "M28 canonical fuel/gas stocks",
+        "transport, ecosystem, climate, maintenance calibration by actual regime"
+      ],
+      "replay": {
+        "matched_files": [
+          {
+            "name": "calibration.json",
+            "sha256": "0ff851365fdfe827a72e11004ce46863eee38dcee0c19b89e4777b4904cf5ac2"
+          },
+          {
+            "name": "campaign_receipt.json",
+            "sha256": "ac4e3967291c8957bcdbfe3d438861e493a8fa2716a6205bbc4729dd8c8b53b3"
+          },
+          {
+            "name": "maintenance_trace.json",
+            "sha256": "bf599850a0b7d7bf7d0a73c33b8fd0bd61aae0a2dd20b3989f7f3efdd3a2fe52"
+          },
+          {
+            "name": "network_trace.json",
+            "sha256": "9e0fdf7ff4dbe85d3e8cc8141bd1430fc1056e46daa11f95841bc0649d8cb941"
+          },
+          {
+            "name": "numeric_witness.json",
+            "sha256": "97ff39bf49f70414f99644bfc68c39fca948816e9775ecdfedc05b66aee9c968"
+          },
+          {
+            "name": "thermal_traces.csv",
+            "sha256": "2c471ce39ed79246ee525c3c49e644b9b23849bcbce7a15fd75697694ed1c965"
+          },
+          {
+            "name": "transport_trace.json",
+            "sha256": "8e272abdf241be37b582fcdffc3e3110309d367eb45469a4433275793d5e9b2f"
+          },
+          {
+            "name": "weather_predictions.csv",
+            "sha256": "8b2a0d37953a4616caf2c0d481b5737cdca5156b1dffb20cd677d9366a8e5bb9"
+          }
+        ],
+        "status": "BYTE_IDENTICAL"
+      },
+      "scientific": "PARTIAL",
+      "scope": {
+        "G2_candidate_ports": 160,
+        "G2_delta": "EMPTY",
+        "G2_uids": 232
+      },
+      "technical": "PASS_SCOPED_CAMPAIGN",
+      "tests": {
+        "failures": 0,
+        "nim_python_equal_fields": [
+          "arrival_open",
+          "arrival_reopened",
+          "current_a",
+          "energy_j",
+          "heat_w",
+          "mass_total"
+        ],
+        "p05h": 13,
+        "worldfit": 135
+      },
+      "version": "v1"
+    }
+  },
+  "scc": "scope.json structural component 3028 and instantaneous candidates retained; not proof of algebraic loop; solve true instantaneous cycles only under G1R D04 or refuse",
+  "scientific_boundaries": "B learning, F reservations, G mandates/permissions, H resources and P06 adoption are not implemented or overwritten by this complement",
+  "shared": {
+    "P04": "representation candidates, joint sufficient statistics; R2/D3 open",
+    "P05-A": "health/attention and available effort, external",
+    "P05-B": {
+      "role": "consume cognition and competence, no new W",
+      "status": "PARTIAL; 11 G1R adapter occurrences for competence, 9 unbound/open, 2 documented temporal roles",
+      "uids": [
+        "p02:4480fbe28c4f44fd",
+        "p02:48df6d526ee93b1d",
+        "p02:205641b910130500",
+        "p02:9b0851cea754b0b1"
+      ]
+    },
+    "P05-C": "collaboration/reputation, external",
+    "P05-D": "time, contracts and work, external",
+    "P05-E": "age/mobility and cohort effects, external",
+    "P05-F": {
+      "role": "consume budget/reservations; no financial writing",
+      "commit": "895f06f796bcb71010336f71b046364016ff9d23",
+      "directory": "audit/P05/P05-F/v1",
+      "gate_reviewed": "included in reviewed_new_deliveries",
+      "binding_in_this_complement": "fixture snapshots only, production integration OPEN"
+    },
+    "P05-G": {
+      "role": "consume effective mandates/permissions; no right grant",
+      "commit": "36b2bfec57aa605a7702c86ec8839e8310f3ce8f",
+      "directory": "audit/evidence/lh-run-P05-G-v1-2026-12-18-recovery/audit/P05/P05-G/v1",
+      "gate_reviewed": "included in reviewed_new_deliveries",
+      "binding_in_this_complement": "fixture snapshots only, production integration OPEN"
+    },
+    "P05-H": {
+      "role": "consume effective instruments/resources; no infrastructure rewrite",
+      "commit": "2ef54743c3007be6eef161a76249355986c44964",
+      "directory": "audit/evidence/lh-run-P05-H-v1-2026-12-18-production",
+      "gate_reviewed": "included in reviewed_new_deliveries",
+      "binding_in_this_complement": "fixture snapshots only, production integration OPEN"
+    },
+    "P06": {
+      "interface": "inputs/P06_interface.json",
+      "role": "technology adoption and downstream capabilities external; do not generate or ratify new technologies",
+      "status": "R/OPEN implementation"
+    }
+  },
+  "status": "PARTIAL",
+  "historical_shared_descriptions": {
+    "P04": "representation candidates, joint sufficient statistics; R2/D3 open",
+    "P05-A": "health/attention and available effort, external",
+    "P05-B": {
+      "role": "consume cognition and competence, no new W",
+      "status": "PARTIAL; 11 G1R adapter occurrences for competence, 9 unbound/open, 2 documented temporal roles",
+      "uids": [
+        "p02:4480fbe28c4f44fd",
+        "p02:48df6d526ee93b1d",
+        "p02:205641b910130500",
+        "p02:9b0851cea754b0b1"
+      ]
+    },
+    "P05-C": "collaboration/reputation, external",
+    "P05-D": "time, contracts and work, external",
+    "P05-E": "age/mobility and cohort effects, external",
+    "P05-F": "budget and physical commitments; documentary transfer only seen, instance law OPEN",
+    "P05-G": "mandates, orders and rights, partial; policy fixture assumes already effective acts",
+    "P05-H": "equipment/infrastructure, actual resource ratios OPEN",
+    "P06": {
+      "interface": "inputs/P06_interface.json",
+      "role": "technology adoption and downstream capabilities external; do not generate or ratify new technologies",
+      "status": "R/OPEN implementation"
+    }
+  }
+}

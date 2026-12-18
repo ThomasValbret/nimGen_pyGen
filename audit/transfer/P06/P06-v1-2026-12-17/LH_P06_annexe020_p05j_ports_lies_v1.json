@@ -1,0 +1,332 @@
+[
+  {
+    "binding_status": "BOUNDED_INSTANCE_ADAPTER",
+    "fixture_owner": "G registry",
+    "implementation": "g.py:rights_at+competence",
+    "inputs": "recognized, mandate, effective time",
+    "lot": "G",
+    "node": "G.right",
+    "output": "permission",
+    "schema_anchors": [
+      "commun.droits_reconnus",
+      "commun.mandats"
+    ],
+    "uid_anchors": [
+      "p02:88e84635d2192ff1",
+      "p02:ae008fee71b920e4"
+    ]
+  },
+  {
+    "binding_status": "BOUNDED_INSTANCE_ADAPTER",
+    "fixture_owner": "F book",
+    "implementation": "market_fixture.py:propose+commit_batch",
+    "inputs": "permission, stock and price proposal",
+    "lot": "F",
+    "node": "F.reserve",
+    "output": "reservation",
+    "schema_anchors": [
+      "commun.engagements",
+      "commun.ecritures_comptables"
+    ],
+    "uid_anchors": [
+      "p02:0e51afcfd1890036",
+      "p02:1cec65d9d4198051"
+    ]
+  },
+  {
+    "binding_status": "BOUNDED_INSTANCE_ADAPTER",
+    "fixture_owner": "H custody",
+    "implementation": "h.py:Transport.admit",
+    "inputs": "valid obligation and typed cargo",
+    "lot": "H",
+    "node": "H.dispatch",
+    "output": "in transit",
+    "schema_anchors": [
+      "extension.registre_localisation_garde[objet]",
+      "individu.itineraire_engage"
+    ],
+    "uid_anchors": [
+      "p02:fb958233a4dcb932",
+      "p02:1b9cf62c958846ab"
+    ]
+  },
+  {
+    "binding_status": "BOUNDED_INSTANCE_ADAPTER",
+    "fixture_owner": "H custody",
+    "implementation": "h.py:Transport.advance",
+    "inputs": "prior trip plus current route",
+    "lot": "H",
+    "node": "H.advance",
+    "output": "progress/arrival",
+    "schema_anchors": [
+      "extension.registre_localisation_garde[objet]",
+      "individu.position"
+    ],
+    "uid_anchors": [
+      "p02:fb958233a4dcb932",
+      "p02:d51686138d7fae0e"
+    ]
+  },
+  {
+    "binding_status": "BOUNDED_INSTANCE_ADAPTER",
+    "fixture_owner": "F book",
+    "implementation": "market_fixture.py:step",
+    "inputs": "authenticated arrival and terms",
+    "lot": "F",
+    "node": "F.delivery",
+    "output": "settlement",
+    "schema_anchors": [
+      "commun.ecritures_comptables",
+      "commun.engagements"
+    ],
+    "uid_anchors": [
+      "p02:1cec65d9d4198051",
+      "p02:0e51afcfd1890036"
+    ]
+  },
+  {
+    "binding_status": "BOUNDED_INSTANCE_ADAPTER",
+    "fixture_owner": "D ledger",
+    "implementation": "d.py:ration+project_group",
+    "inputs": "delivered quantity and household agenda",
+    "lot": "D",
+    "node": "D.consume",
+    "output": "household result",
+    "schema_anchors": [
+      "commun.inventaire_physique[bien,lieu]"
+    ],
+    "uid_anchors": [
+      "p02:e93b5540afe68eb5"
+    ]
+  },
+  {
+    "binding_status": "BOUNDED_INSTANCE_ADAPTER",
+    "fixture_owner": "A bearer",
+    "implementation": "input datum",
+    "inputs": "declared functional deficit",
+    "lot": "A",
+    "node": "A.need",
+    "output": "need",
+    "schema_anchors": [],
+    "uid_anchors": []
+  },
+  {
+    "binding_status": "BOUNDED_INSTANCE_ADAPTER",
+    "fixture_owner": "D care",
+    "implementation": "d.py:care_tasks+allocate_exact",
+    "inputs": "need plus mandate and schedule",
+    "lot": "D",
+    "node": "D.care",
+    "output": "scheduled care or uncovered",
+    "schema_anchors": [
+      "foyer_equipage.registre_soins",
+      "extension.calendrier_operations"
+    ],
+    "uid_anchors": [
+      "p02:ede5e5ed5ccb6386",
+      "p02:e7f1ff88abbdfe9c"
+    ]
+  },
+  {
+    "binding_status": "BOUNDED_INSTANCE_ADAPTER",
+    "fixture_owner": "A bearer",
+    "implementation": "a.py:care_proposal",
+    "inputs": "scheduled care, material, consent, presence",
+    "lot": "A",
+    "node": "A.care",
+    "output": "pending effect",
+    "schema_anchors": [
+      "extension.composition_compartiment[compartiment,substance]"
+    ],
+    "uid_anchors": [
+      "p02:a39b9ae6af1d7e15"
+    ]
+  },
+  {
+    "binding_status": "BOUNDED_INSTANCE_ADAPTER",
+    "fixture_owner": "A bearer",
+    "implementation": "a.py:stock_balance+delayed_effect",
+    "inputs": "pending occurrence and elapsed tick",
+    "lot": "A",
+    "node": "A.effect",
+    "output": "effect receipt",
+    "schema_anchors": [
+      "individu.integrite_organe[organe]"
+    ],
+    "uid_anchors": [
+      "p02:99158f290e8f7625"
+    ]
+  },
+  {
+    "binding_status": "BOUNDED_INSTANCE_ADAPTER",
+    "fixture_owner": "E identity",
+    "implementation": "e.py:count_physical+count_residents+transition",
+    "inputs": "physical arrival and residence record",
+    "lot": "E",
+    "node": "E.present",
+    "output": "presence and residents",
+    "schema_anchors": [
+      "individu.position",
+      "commun.membres[collectif]"
+    ],
+    "uid_anchors": [
+      "p02:d51686138d7fae0e",
+      "p02:979224b8110e7840"
+    ]
+  },
+  {
+    "binding_status": "BOUNDED_INSTANCE_ADAPTER",
+    "fixture_owner": "I enrollment",
+    "implementation": "i.py:places+enroll",
+    "inputs": "rights, available budget and usable equipment",
+    "lot": "I",
+    "node": "I.capacity",
+    "output": "places and coverage",
+    "schema_anchors": [],
+    "uid_anchors": []
+  },
+  {
+    "binding_status": "BOUNDED_INSTANCE_ADAPTER",
+    "fixture_owner": "I practice",
+    "implementation": "i.py:eligible+i_complement.py:advance_hazard",
+    "inputs": "active reservation, actual participation",
+    "lot": "I",
+    "node": "I.practice",
+    "output": "completion receipt",
+    "schema_anchors": [
+      "extension.activites_executees[personne]"
+    ],
+    "uid_anchors": [
+      "p02:37c2eff01b3b7698"
+    ]
+  },
+  {
+    "binding_status": "BOUNDED_INSTANCE_ADAPTER",
+    "fixture_owner": "B learner",
+    "implementation": "b.py:learn",
+    "inputs": "prior score and completed practice receipt",
+    "lot": "B",
+    "node": "B.learning",
+    "output": "versioned fixture score",
+    "schema_anchors": [
+      "individu.competence_effective[competence]"
+    ],
+    "uid_anchors": [
+      "p02:4480fbe28c4f44fd"
+    ]
+  },
+  {
+    "binding_status": "BOUNDED_INSTANCE_ADAPTER",
+    "fixture_owner": "F/H consumers",
+    "implementation": "i_complement.py:local_capability",
+    "inputs": "versioned competence and local prerequisites",
+    "lot": "F/H",
+    "node": "F/H.use",
+    "output": "available operation",
+    "schema_anchors": [],
+    "uid_anchors": []
+  },
+  {
+    "binding_status": "BOUNDED_INSTANCE_ADAPTER",
+    "fixture_owner": "B actor",
+    "implementation": "xp.py:decide",
+    "inputs": "observed or perceived alternatives",
+    "lot": "B",
+    "node": "B.option",
+    "output": "choice proposal",
+    "schema_anchors": [],
+    "uid_anchors": []
+  },
+  {
+    "binding_status": "BOUNDED_INSTANCE_ADAPTER",
+    "fixture_owner": "D journal",
+    "implementation": "d.py:reserve+xp.py:permission",
+    "inputs": "choice, time and consent",
+    "lot": "D",
+    "node": "D.activity",
+    "output": "activity occurrence",
+    "schema_anchors": [
+      "extension.activites_executees[personne]"
+    ],
+    "uid_anchors": [
+      "p02:37c2eff01b3b7698"
+    ]
+  },
+  {
+    "binding_status": "BOUNDED_INSTANCE_ADAPTER",
+    "fixture_owner": "C receiver",
+    "implementation": "c.py:evidence_accept",
+    "inputs": "provenance and delivery",
+    "lot": "C",
+    "node": "C.receive",
+    "output": "accepted observation",
+    "schema_anchors": [
+      "commun.messages_en_transit",
+      "commun.observations_disponibles[agent]"
+    ],
+    "uid_anchors": [
+      "p02:b6974476840d81a4",
+      "p02:82ebeee0068e4859"
+    ]
+  },
+  {
+    "binding_status": "BOUNDED_INSTANCE_ADAPTER",
+    "fixture_owner": "XP channel",
+    "implementation": "xp.py:pending_projection (read) and typed report adapter",
+    "inputs": "activity or observation receipt",
+    "lot": "Xp",
+    "node": "Xp.report",
+    "output": "case proposal",
+    "schema_anchors": [
+      "commun.affaires_en_instance"
+    ],
+    "uid_anchors": [
+      "p02:3f39616a4b90fca7"
+    ]
+  },
+  {
+    "binding_status": "BOUNDED_INSTANCE_ADAPTER",
+    "fixture_owner": "G case register",
+    "implementation": "g.py:case_service",
+    "inputs": "case property and explicit jurisdiction",
+    "lot": "G",
+    "node": "G.process",
+    "output": "dated decision or execution",
+    "schema_anchors": [
+      "commun.affaires_en_instance"
+    ],
+    "uid_anchors": [
+      "p02:3f39616a4b90fca7"
+    ]
+  },
+  {
+    "binding_status": "BOUNDED_INSTANCE_ADAPTER",
+    "fixture_owner": "G channel",
+    "implementation": "c_delta.py:accept or c.py:evidence_accept per declared source",
+    "inputs": "decision and dated delivery",
+    "lot": "G",
+    "node": "G.notify",
+    "output": "notice receipt",
+    "schema_anchors": [
+      "commun.messages_en_transit"
+    ],
+    "uid_anchors": [
+      "p02:b6974476840d81a4"
+    ]
+  },
+  {
+    "binding_status": "BOUNDED_INSTANCE_ADAPTER",
+    "fixture_owner": "read-only",
+    "implementation": "xw.py:observe_service",
+    "inputs": "versioned H links, service facts",
+    "lot": "Xw",
+    "node": "Xw.access",
+    "output": "static civil view",
+    "schema_anchors": [
+      "ville.etat_des_reseaux"
+    ],
+    "uid_anchors": [
+      "p02:a0d471cce587ed78"
+    ]
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "lot": "P05-H",
+  "instructions_version": "0.0.6",
+  "boundary_contracts": [
+    {"with": "P05-D", "source": "evidence/upstream/P05-D_dependencies.json", "offer": "transport, installations, conditions physiques de support-vie", "retain_owner": "foyer et équipage", "open": "stocks énergétiques et gaz canoniques, raccord par instance"},
+    {"with": "P05-E", "source": "evidence/upstream/P05-E_dependencies.json", "offer": "route, capacité, disponibilité, environnement de contact et achèvement physique", "retain_owner": "migration et démographie", "open": "unicité du commit M04/M21 sur p02:d51686138d7fae0e et p02:1b9cf62c958846ab"},
+    {"with": "P05-F", "source": "evidence/upstream/P05-F_dependencies.json", "offer": "quantités physiques par unité et date, capacité, énergie et délais", "retain_owner": "écritures, prix, règlements et recettes de production", "open": "proposition M25 et conversion M02 à autorité réelle"},
+    {"with": "P05-A", "offer": "champ et durée d'exposition territoriale", "retain_owner": "effet physiologique ou sanitaire", "open": "lieu, dose, protections et validité"},
+    {"with": "P05-G", "offer": "faits et contraintes physiques consommés par les droits et mandats", "retain_owner": "droits, mandats et gouvernance", "open": "autorité et version de la permission"},
+    {"with": "P04/P04x", "source": "evidence/upstream/P04x_validation_gate.json", "offer": "témoins R0/R1 sur le sous-domaine H", "open": "suffisance statistique, raffinement avec obligations, budget R2 et D3"},
+    {"with": "P05-J", "offer": "scope, fonctions candidates, coefficients et preuves de frontière", "open": "composition réelle des lots et profile G1R validé"}
+  ],
+  "cross_lot_cycles": [
+    {"mechanisms": ["M04", "M05", "M06", "M25", "M39"], "fixture": "trajet, pièce, rétablissement, eau, habitat", "cut": "événement d'achèvement avant observation et action aval", "status": "SYNTHETIC_DELAYED_WITNESS"},
+    {"mechanisms": ["M04", "M21"], "status": "OPEN_COMMIT_AUTHORITY", "rule": "demande de migration puis proposition de déplacement et un seul effet propriétaire"},
+    {"mechanisms": ["M24", "M39"], "status": "OPEN_INSTANCE_COUPLING", "rule": "temps et autorité par clé avec solveur explicite ou délai"},
+    {"mechanisms": ["M02", "M23", "M39"], "status": "OPEN_CONSERVATION_BOUNDARY", "rule": "échanges typés et réciprocité avec compte de résidus"}
+  ],
+  "g2_delta": "Vide. Les observations et références de simulation n'ajoutent ni UID ni port, et les ouvertures sont suivies dans scope_items.csv et empirical_gaps.csv."
+}

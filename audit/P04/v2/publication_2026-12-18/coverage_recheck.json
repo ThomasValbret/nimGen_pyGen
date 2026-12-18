@@ -1,0 +1,107 @@
+{
+  "date": "2026-12-18",
+  "scope": "P04 and P04x data supplied in this project, not all P05 or other project data",
+  "status_available": "PASS_ALL_AVAILABLE_P04_P04X_ARCHIVES",
+  "status_historical": "PARTIAL_UNAVAILABLE_ORIGINAL_RAW_PROOFS",
+  "scientific_status": "PARTIAL_UNCHANGED",
+  "method": "Local ZIP CRC and SHA-256 verification against embedded manifests; compute Git blob SHA-1 over exact local bytes (blob header + bytes) and compare to SHA and size in authenticated remote Git trees at immutable commits. No new experiments or remote binary download claimed. Previous authenticated clone receipts retained.",
+  "repository": "ThomasValbret/nimGen_pyGen",
+  "archives": [
+    {
+      "name": "LH_P04_pass2_2026-12-16.zip",
+      "branch": "audit/p04-v2-archives-2026-12-18",
+      "commit": "c3f43cfdfd2dd89fd1ec4604e12b6f1a4b9fcd7e",
+      "path": "audit/P04/v2/publication_2026-12-18/archives/LH_P04_pass2_2026-12-16.zip",
+      "bytes": 73822,
+      "sha256": "07b012ab6c33f35370c45d112c14ff2cc9d1048a504fd8596f506b88807a0498",
+      "git_blob_sha": "b76c2d3e85e57bf4daa5e75c89abb68f2de2c27e",
+      "crc": "PASS",
+      "manifest_entries_matched": 33,
+      "individual_members_remote_matched": 34,
+      "member_path": "audit/P04/v2/recovery/local_2026-12-16/"
+    },
+    {
+      "name": "LH_P04_inputs_2026-12-16.zip",
+      "branch": "audit/p04-v2-archives-2026-12-18",
+      "commit": "c3f43cfdfd2dd89fd1ec4604e12b6f1a4b9fcd7e",
+      "path": "audit/P04/v2/publication_2026-12-18/archives/LH_P04_inputs_2026-12-16.zip",
+      "bytes": 3773955,
+      "sha256": "3202a2afd465f50184c57ed2280fd14e698ac674633d47e77f2bebc47f0c23ca",
+      "git_blob_sha": "a13feadd9e416dc44c54343bdcea1ba39b5b2239",
+      "crc": "PASS",
+      "manifest_entries_matched": 194,
+      "individual_members_remote_matched": null,
+      "archive_members": 195
+    },
+    {
+      "name": "Lost_Humanity_P04x_G1R_reconstruction_2026-12-15.zip",
+      "branch": "audit/p04x-recovery-2026-12-17",
+      "commit": "0a90a12ec2083bba9d99c5d3d6756f91e465c884",
+      "path": "audit/P04x/archives/Lost_Humanity_P04x_G1R_reconstruction_2026-12-15.zip",
+      "bytes": 9812118,
+      "sha256": "6690eb4e81c3b85cfbb9e4fb3de36df2068aa488e2b069fe95cac897462d60f6",
+      "git_blob_sha": "8919d3e0c61a33d697d4a87943a9b63887b84882",
+      "crc": "PASS",
+      "manifest_entries_matched": 32,
+      "individual_members_remote_matched": 33,
+      "member_path": "audit/P04x/reconstruction_G1R_2026-12-15/"
+    }
+  ],
+  "reports": [
+    {
+      "commit": "c3f43cfdfd2dd89fd1ec4604e12b6f1a4b9fcd7e",
+      "path": "audit/P04/v2/sources/analysis_P04_original_2026-12-15.md",
+      "git_blob_sha": "87c3c7b6a50c67354cf328ed466998053232f671",
+      "bytes": 17456,
+      "sha256": "d2535d8815a708af284fe28aaf2c975ea14ecd001fde3f8bf9e25be96d8a62e4"
+    },
+    {
+      "commit": "c3f43cfdfd2dd89fd1ec4604e12b6f1a4b9fcd7e",
+      "path": "audit/P04/v2/analysis_pass1.md",
+      "git_blob_sha": "4be815669b135e9718b768ef40d8b35786ab46c9",
+      "bytes": 49047,
+      "sha256": "274411bd342c632522c170233896892fd66cbb73a3bf50016239ecc6fef7e043"
+    },
+    {
+      "commit": "0a90a12ec2083bba9d99c5d3d6756f91e465c884",
+      "path": "audit/P04x/analysis_pass1.md",
+      "git_blob_sha": "d651b21c86f432ea580d1fc950d9cb8e6e0dcf16",
+      "bytes": 19869,
+      "sha256": "539a719c1cf814426e707be3f0d4daf4352c64f56bdbc4ef121882e866cba491"
+    }
+  ],
+  "checks": {
+    "archives": 3,
+    "archives_matching": 3,
+    "manifest_entries": 259,
+    "manifest_entries_matching": 259,
+    "individual_remote_members": 67,
+    "individual_remote_members_matching": 67,
+    "report_blobs_matching": 3
+  },
+  "historical_unavailable": [
+    {
+      "name": "P04_proofs.zip",
+      "status": "NOT_RECOVERED",
+      "note": "Original research raw archive, not the available pass2 package"
+    },
+    {
+      "name": "Lost_Humanity_P04_campagne_independante.zip",
+      "status": "NOT_ACCESSIBLE_IN_CURRENT_FILES",
+      "sha256": "5e0a81c85e67115c05928c7e4f4cbf36248c68ac14ca6f23f9ce5dbac1722e56",
+      "library": "https://chatgpt.com/library?file_id=libfile_fde3_f-a18118c98f6c8191a1587ff9f10c27a6_bee19e2ca7c881918ee86c750baeaa41&account_id=personal"
+    },
+    {
+      "name": "Lost_Humanity_P04x_2026-12-15.zip",
+      "status": "NOT_RECOVERED",
+      "sha256": "f19d2e61a53ef0e8231a3effba56d8026e06420b63da0ae9123b0a1be3519f71",
+      "note": "Original X01–X15 raw archive; separate from published X01r–X15r reconstruction"
+    }
+  ],
+  "notion_pages": [
+    "https://app.notion.com/p/43770f92670b8174bdd2dcab7e312020",
+    "https://app.notion.com/p/43770f92670b81639a8fcbcb2dd5533f"
+  ],
+  "main_before": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29",
+  "changes": "Only additive cross-publication receipt; no modification to main, source data, decisions or historical artifacts."
+}

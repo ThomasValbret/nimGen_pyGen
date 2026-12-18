@@ -1,0 +1,3 @@
+# P05-C — complément de passe 2 du 18 décembre 2026
+
+PARTIAL. Les pièces listées dans publication_subset_manifest.json sont exactement les objets Git des sorties locales vérifiées; le reste du dossier de production et le rapport natif exact sont remis séparément à Quentin. Le v1 historique demeure inchangé. 41/41 fixtures après correction, 3960 observations synthétiques, 54 métriques, rejeu 6/6; aucune calibration humaine ni intégration runtime. 14 cibles/66 entrées d'adaptateur restent ouvertes, 21 OWNED, 13 KEEP. Le succès local n'est ni D3/R2 ni validation causale. Aucun nouveau UID ou port.

@@ -1,0 +1,30 @@
+{
+  "restoration": {
+    "calibration": [
+      {"context":"atelier-A", "stock":2, "ceiling":12, "effort":0, "target":"0"},
+      {"context":"atelier-B", "stock":2, "ceiling":12, "effort":2, "target":"2"},
+      {"context":"atelier-C", "stock":2, "ceiling":12, "effort":4, "target":"3"},
+      {"context":"atelier-D", "stock":2, "ceiling":12, "effort":8, "target":"4"}
+    ],
+    "validation": [
+      {"context":"quartier-E", "stock":4, "ceiling":12, "effort":3, "target":"2.55"},
+      {"context":"quartier-F", "stock":3, "ceiling":12, "effort":6, "target":"3.65"},
+      {"context":"quartier-G", "stock":9, "ceiling":11, "effort":10, "target":"2"},
+      {"context":"quartier-H", "stock":11, "ceiling":11, "effort":9, "target":"0"}
+    ]
+  },
+  "confidence": {
+    "calibration": [
+      {"context":"charte-A", "previous":6, "verification":0, "breach":false, "target":"3"},
+      {"context":"charte-B", "previous":4, "verification":1, "breach":false, "target":"2.5"},
+      {"context":"charte-C", "previous":2, "verification":6, "breach":false, "target":"4"},
+      {"context":"charte-D", "previous":8, "verification":8, "breach":true, "target":"2"}
+    ],
+    "validation": [
+      {"context":"charte-E", "previous":4, "verification":5, "breach":false, "target":"4.6"},
+      {"context":"charte-F", "previous":6, "verification":8, "breach":false, "target":"6.8"},
+      {"context":"charte-G", "previous":8, "verification":4, "breach":true, "target":"2"},
+      {"context":"charte-H", "previous":10, "verification":10, "breach":false, "target":"10"}
+    ]
+  }
+}

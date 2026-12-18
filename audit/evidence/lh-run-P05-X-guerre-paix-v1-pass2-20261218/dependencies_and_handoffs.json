@@ -1,0 +1,62 @@
+{
+  "status": "PARTIAL",
+  "parents": {
+    "BASE": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29",
+    "G2": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+    "G1R": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+    "P04v1": "2e7a104349191e543ad5aaa5e89c81e4b0774319",
+    "P04v2": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+    "P04x": "863ec1b56637db68c6e3e6758bcc4c2c2b74df61",
+    "P02rec": "5a8e38a785671aabd915be4a15ca24a38d850f3c",
+    "P04rec": "a22de0eb6690e049ff467db19ffaed181b50a38c",
+    "P05G": "642da461572f7628398c925a966db5f451339efe",
+    "P05F": "895f06f796bcb71010336f71b046364016ff9d23",
+    "P05E": "01f0bf3d47806aa5b16a3dccc0cd31b43c23d60d"
+  },
+  "authority": "Aucun producteur d’instance assigné par cette livraison.",
+  "coordination": [
+    {
+      "lot": "P05-G",
+      "boundary": "droits, mandats et engagements",
+      "direction": "lecture candidate",
+      "status": "OPEN"
+    },
+    {
+      "lot": "P05-F",
+      "boundary": "ressources, entretien et coûts",
+      "direction": "lecture candidate",
+      "status": "OPEN"
+    },
+    {
+      "lot": "P05-H",
+      "boundary": "topologie, capacité, mobilité civile",
+      "direction": "lecture candidate",
+      "status": "OPEN"
+    },
+    {
+      "lot": "P05-D/E",
+      "boundary": "foyers, demande de services, logement, mobilité et déplacement",
+      "direction": "lecture/proposition à typer",
+      "status": "OPEN"
+    },
+    {
+      "lot": "P05-J",
+      "boundary": "tests et rapprochement des vues",
+      "direction": "handoff",
+      "status": "FIXTURE_DELIVERED"
+    }
+  ],
+  "scc": {
+    "production": "OPEN_INSTANCE",
+    "source": "94fd654febe73f0c54c094fbd17e37aec80f8662:audit/P02/v2/scc_plan.json",
+    "details": "evidence/dependency_details.jsonl",
+    "local_order": [
+      "stocks et parc au snapshot",
+      "capacité disponible",
+      "projection des temps d’accès"
+    ],
+    "local_agreement": "mise à jour avec mémoire de l’occurrence précédente en branche indépendante",
+    "time_policy": "Contrat int64 µs et phase/microstep à intégrer côté ordonnanceur G1R; la période fictive ne fixe aucune cadence réelle."
+  },
+  "p04_p04x": "Autorités, fenêtres, partitions, résidus et budgets restent à lier. Le pilote ne démontre ni rehaussement ni abaissement G1R/P04."
+}

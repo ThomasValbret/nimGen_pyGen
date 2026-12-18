@@ -1,0 +1,20 @@
+{
+  "status": "protocole synthétique fixé avant exécution",
+  "responses": {
+    "restoration": {
+      "validation_rmse_ceiling": 0.45,
+      "output_unit": "unités fictives de service restaurées par période",
+      "imposed_parents": ["stock", "ceiling", "effort"]
+    },
+    "confidence": {
+      "validation_rmse_ceiling": 0.50,
+      "output_unit": "points fictifs de confiance dans un accord",
+      "imposed_parents": ["previous", "verification", "breach"]
+    }
+  },
+  "forms": ["proportionnelle", "saturante", "seuil"],
+  "coefficient_grid": {"min_quarters": 0, "max_quarters": 16},
+  "selection": "Minimiser la MSE sur calibration, puis départager les formes ex aequo selon leur ordre déclaré. Vérifier ensuite le plafond RMSE de validation sans réajuster.",
+  "diagnostics": ["profil d'erreur sur la grille", "minimum unique sur la grille", "minimum avec un seul profil", "ablation coefficient nul", "intervention sur entrée", "validation contextuelle disjointe"],
+  "scope": "Aucun paramètre empirique ni export runtime. Les valeurs sont des conventions de fixtures préfixées."
+}

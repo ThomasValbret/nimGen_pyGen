@@ -1,0 +1,52 @@
+{
+  "P05-C": [
+    {
+      "prompt": 1,
+      "action": "recovery",
+      "producer": "Codex",
+      "output": "preuves + contrôle",
+      "status": "conditionnel",
+      "human": "Transférer seulement si inaccessible et nécessaire",
+      "sources": {
+        "BASE": {
+          "producer": "Prototype worldfit",
+          "sha": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29",
+          "status": "disponible Git"
+        },
+        "G2": {
+          "producer": "P02 v2",
+          "sha": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+          "status": "PARTIAL structurel, pas de sélection finale"
+        },
+        "G1R": {
+          "producer": "P03-R",
+          "sha": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+          "status": "ratifié dans son périmètre, pas certification générale"
+        },
+        "P04v1": {
+          "producer": "P04 transfert/routage",
+          "sha": "2e7a104349191e543ad5aaa5e89c81e4b0774319",
+          "status": "PARTIAL"
+        },
+        "P04v2": {
+          "producer": "P04 v2",
+          "sha": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+          "status": "restauration vérifiée, PARTIAL"
+        },
+        "P04x": {
+          "producer": "P04x / reconstruction G1R",
+          "sha": "d3c89f733f34b146bc9c8cc07e311892833206f0",
+          "status": "reçu documentaire seulement"
+        },
+        "C": {
+          "producer": "P05-C v1",
+          "sha": "850143a1a38ce4acaa528bff7e1c0add000d6ff0",
+          "status": "publication incomplète"
+        }
+      },
+      "scope": "Filtrer les UID, ports et dépendances du lot ; autres lots seulement comme ports sources si nécessaires. P04x brut seulement si effectivement requis et disponible.",
+      "prerequisite": "vérifier les livraisons et conversations",
+      "location": "Lost_Humanity_P05-C_v1.zip — chat P05-C, SHA-256 efbd12eed4cda908e6bc9855e53e7004759ae7efe2b069fbf5b88bb670410c52"
+    }
+  ]
+}

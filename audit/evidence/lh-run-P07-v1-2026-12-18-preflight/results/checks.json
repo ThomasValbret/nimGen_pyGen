@@ -1,0 +1,541 @@
+[
+  {
+    "actual": [],
+    "check": "foyer-a/lectures-et-reprise",
+    "expected": [],
+    "scope": "INVARIANT",
+    "status": "PASS"
+  },
+  {
+    "actual": [],
+    "check": "foyer-a/aucune-reception-anticipee",
+    "expected": [],
+    "scope": "INVARIANT",
+    "status": "PASS"
+  },
+  {
+    "actual": [
+      0,
+      1
+    ],
+    "check": "foyer-a/alternative-a-horizon-fixe",
+    "expected": [
+      0,
+      1
+    ],
+    "scope": "CAUSAL_MOCK",
+    "status": "PASS"
+  },
+  {
+    "actual": [
+      true,
+      true,
+      []
+    ],
+    "check": "foyer-a/public-et-provenance",
+    "expected": [
+      true,
+      true,
+      []
+    ],
+    "scope": "INVARIANT",
+    "status": "PASS"
+  },
+  {
+    "actual": [],
+    "check": "foyer-b/lectures-et-reprise",
+    "expected": [],
+    "scope": "INVARIANT",
+    "status": "PASS"
+  },
+  {
+    "actual": [],
+    "check": "foyer-b/aucune-reception-anticipee",
+    "expected": [],
+    "scope": "INVARIANT",
+    "status": "PASS"
+  },
+  {
+    "actual": [
+      0,
+      1
+    ],
+    "check": "foyer-b/alternative-a-horizon-fixe",
+    "expected": [
+      0,
+      1
+    ],
+    "scope": "CAUSAL_MOCK",
+    "status": "PASS"
+  },
+  {
+    "actual": [
+      true,
+      true,
+      []
+    ],
+    "check": "foyer-b/public-et-provenance",
+    "expected": [
+      true,
+      true,
+      []
+    ],
+    "scope": "INVARIANT",
+    "status": "PASS"
+  },
+  {
+    "actual": [],
+    "check": "foyer-c/lectures-et-reprise",
+    "expected": [],
+    "scope": "INVARIANT",
+    "status": "PASS"
+  },
+  {
+    "actual": [],
+    "check": "foyer-c/aucune-reception-anticipee",
+    "expected": [],
+    "scope": "INVARIANT",
+    "status": "PASS"
+  },
+  {
+    "actual": [
+      0,
+      1
+    ],
+    "check": "foyer-c/alternative-a-horizon-fixe",
+    "expected": [
+      0,
+      1
+    ],
+    "scope": "CAUSAL_MOCK",
+    "status": "PASS"
+  },
+  {
+    "actual": [
+      true,
+      true,
+      []
+    ],
+    "check": "foyer-c/public-et-provenance",
+    "expected": [
+      true,
+      true,
+      []
+    ],
+    "scope": "INVARIANT",
+    "status": "PASS"
+  },
+  {
+    "actual": [
+      "Social act requires a different existing target",
+      true
+    ],
+    "check": "refus-lot-atomique",
+    "expected": [
+      "Social act requires a different existing target",
+      true
+    ],
+    "scope": "INVARIANT",
+    "status": "PASS"
+  },
+  {
+    "actual": [
+      "Unknown observer",
+      true
+    ],
+    "check": "observateur-inconnu",
+    "expected": [
+      "Unknown observer",
+      true
+    ],
+    "scope": "INVARIANT",
+    "status": "PASS"
+  },
+  {
+    "actual": [
+      -45,
+      45,
+      3,
+      true
+    ],
+    "check": "garde-cout-et-echeance",
+    "expected": [
+      -45,
+      45,
+      3,
+      true
+    ],
+    "scope": "CAUSAL_MOCK",
+    "status": "PASS"
+  },
+  {
+    "actual": [
+      true,
+      [
+        "schedule-a",
+        "schedule-b"
+      ],
+      19
+    ],
+    "check": "ordre-canonique-du-conflit-prototype",
+    "expected": [
+      true,
+      [
+        "schedule-a",
+        "schedule-b"
+      ],
+      19
+    ],
+    "scope": "INVARIANT",
+    "status": "PASS"
+  },
+  {
+    "actual": [],
+    "check": "village-neutralite-des-lectures",
+    "expected": [],
+    "scope": "INVARIANT",
+    "status": "PASS"
+  },
+  {
+    "actual": [
+      1,
+      [
+        "author_intervention"
+      ]
+    ],
+    "check": "commande-auteur-admise-par-le-point-d-entree-mixte",
+    "expected": [
+      1,
+      [
+        "author_intervention"
+      ]
+    ],
+    "scope": "COUNTEREXAMPLE",
+    "status": "PASS"
+  },
+  {
+    "actual": "Unsupported game snapshot version",
+    "check": "snapshot-social-non-interchangeable-avec-le-village",
+    "expected": "Unsupported game snapshot version",
+    "scope": "COUNTEREXAMPLE",
+    "status": "PASS"
+  },
+  {
+    "actual": {
+      "choice": "wait",
+      "executions": 0
+    },
+    "check": "civil/000/lecture-neutre",
+    "expected": {
+      "choice": "wait",
+      "executions": 0
+    },
+    "scope": "P05_J_REPLAY",
+    "status": "PASS"
+  },
+  {
+    "actual": [
+      0,
+      "wait",
+      null
+    ],
+    "check": "civil/000/droit-effet-reception",
+    "expected": [
+      0,
+      "wait",
+      null
+    ],
+    "scope": "P05_J_REPLAY",
+    "status": "PASS"
+  },
+  {
+    "actual": {
+      "choice": "wait",
+      "executions": 0
+    },
+    "check": "civil/001/lecture-neutre",
+    "expected": {
+      "choice": "wait",
+      "executions": 0
+    },
+    "scope": "P05_J_REPLAY",
+    "status": "PASS"
+  },
+  {
+    "actual": [
+      0,
+      "wait",
+      null
+    ],
+    "check": "civil/001/droit-effet-reception",
+    "expected": [
+      0,
+      "wait",
+      null
+    ],
+    "scope": "P05_J_REPLAY",
+    "status": "PASS"
+  },
+  {
+    "actual": {
+      "case": {
+        "decisions": 1,
+        "executions": 1
+      },
+      "choice": "activity",
+      "executions": 1,
+      "notice_at": 5,
+      "state": {
+        "authority_transfers": [
+          {
+            "changes": {
+              "case": {
+                "new_epoch": 1,
+                "owner": "G@detail",
+                "previous_end_us": 3000000,
+                "previous_owner": "G",
+                "prior_start_us": 0
+              }
+            },
+            "time": [
+              3000000,
+              0,
+              3
+            ]
+          }
+        ],
+        "cells": {
+          "case": {
+            "epoch": 1,
+            "owner": "G@detail",
+            "since_us": 3000000,
+            "unit": "case/register",
+            "value": {
+              "decisions": 1,
+              "executions": 1
+            },
+            "version": 2
+          }
+        },
+        "committed": {
+          "case-decision": "513e4dd9c7841614dc237f06e77c4fcd845b0d8fe32a98d4057aeef292b6606f",
+          "case-execute": "7e29efcffe995545b34417196ab05a43fd53a912b9d5eadbed64929e6f5d16d0"
+        },
+        "now": [
+          3000000,
+          1,
+          3
+        ],
+        "pending": {}
+      }
+    },
+    "check": "civil/010/lecture-neutre",
+    "expected": {
+      "case": {
+        "decisions": 1,
+        "executions": 1
+      },
+      "choice": "activity",
+      "executions": 1,
+      "notice_at": 5,
+      "state": {
+        "authority_transfers": [
+          {
+            "changes": {
+              "case": {
+                "new_epoch": 1,
+                "owner": "G@detail",
+                "previous_end_us": 3000000,
+                "previous_owner": "G",
+                "prior_start_us": 0
+              }
+            },
+            "time": [
+              3000000,
+              0,
+              3
+            ]
+          }
+        ],
+        "cells": {
+          "case": {
+            "epoch": 1,
+            "owner": "G@detail",
+            "since_us": 3000000,
+            "unit": "case/register",
+            "value": {
+              "decisions": 1,
+              "executions": 1
+            },
+            "version": 2
+          }
+        },
+        "committed": {
+          "case-decision": "513e4dd9c7841614dc237f06e77c4fcd845b0d8fe32a98d4057aeef292b6606f",
+          "case-execute": "7e29efcffe995545b34417196ab05a43fd53a912b9d5eadbed64929e6f5d16d0"
+        },
+        "now": [
+          3000000,
+          1,
+          3
+        ],
+        "pending": {}
+      }
+    },
+    "scope": "P05_J_REPLAY",
+    "status": "PASS"
+  },
+  {
+    "actual": [
+      1,
+      "activity",
+      5
+    ],
+    "check": "civil/010/droit-effet-reception",
+    "expected": [
+      1,
+      "activity",
+      5
+    ],
+    "scope": "P05_J_REPLAY",
+    "status": "PASS"
+  },
+  {
+    "actual": {
+      "case": {
+        "decisions": 1,
+        "executions": 1
+      },
+      "choice": "activity",
+      "executions": 1,
+      "notice_at": 5,
+      "state": {
+        "authority_transfers": [
+          {
+            "changes": {
+              "case": {
+                "new_epoch": 1,
+                "owner": "G@detail",
+                "previous_end_us": 3000000,
+                "previous_owner": "G",
+                "prior_start_us": 0
+              }
+            },
+            "time": [
+              3000000,
+              0,
+              3
+            ]
+          }
+        ],
+        "cells": {
+          "case": {
+            "epoch": 1,
+            "owner": "G@detail",
+            "since_us": 3000000,
+            "unit": "case/register",
+            "value": {
+              "decisions": 1,
+              "executions": 1
+            },
+            "version": 2
+          }
+        },
+        "committed": {
+          "case-decision": "513e4dd9c7841614dc237f06e77c4fcd845b0d8fe32a98d4057aeef292b6606f",
+          "case-execute": "7e29efcffe995545b34417196ab05a43fd53a912b9d5eadbed64929e6f5d16d0"
+        },
+        "now": [
+          3000000,
+          1,
+          3
+        ],
+        "pending": {}
+      }
+    },
+    "check": "civil/011/lecture-neutre",
+    "expected": {
+      "case": {
+        "decisions": 1,
+        "executions": 1
+      },
+      "choice": "activity",
+      "executions": 1,
+      "notice_at": 5,
+      "state": {
+        "authority_transfers": [
+          {
+            "changes": {
+              "case": {
+                "new_epoch": 1,
+                "owner": "G@detail",
+                "previous_end_us": 3000000,
+                "previous_owner": "G",
+                "prior_start_us": 0
+              }
+            },
+            "time": [
+              3000000,
+              0,
+              3
+            ]
+          }
+        ],
+        "cells": {
+          "case": {
+            "epoch": 1,
+            "owner": "G@detail",
+            "since_us": 3000000,
+            "unit": "case/register",
+            "value": {
+              "decisions": 1,
+              "executions": 1
+            },
+            "version": 2
+          }
+        },
+        "committed": {
+          "case-decision": "513e4dd9c7841614dc237f06e77c4fcd845b0d8fe32a98d4057aeef292b6606f",
+          "case-execute": "7e29efcffe995545b34417196ab05a43fd53a912b9d5eadbed64929e6f5d16d0"
+        },
+        "now": [
+          3000000,
+          1,
+          3
+        ],
+        "pending": {}
+      }
+    },
+    "scope": "P05_J_REPLAY",
+    "status": "PASS"
+  },
+  {
+    "actual": [
+      1,
+      "activity",
+      5
+    ],
+    "check": "civil/011/droit-effet-reception",
+    "expected": [
+      1,
+      "activity",
+      5
+    ],
+    "scope": "P05_J_REPLAY",
+    "status": "PASS"
+  },
+  {
+    "actual": 46,
+    "check": "verifications-p05-j-circuit-civil",
+    "expected": 46,
+    "scope": "P05_J_REPLAY",
+    "status": "PASS"
+  },
+  {
+    "actual": 0,
+    "check": "suite-de-non-regression-worldfit",
+    "expected": 0,
+    "scope": "WORLDFIT_REGRESSION",
+    "status": "PASS"
+  }
+]

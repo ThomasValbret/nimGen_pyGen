@@ -1,0 +1,42 @@
+{
+  "job": "P07",
+  "instructions_version": "0.0.6",
+  "status": "PARTIAL",
+  "destination": {
+    "logical": "audit/P07/v1",
+    "effective": "audit/evidence/lh-run-P07-v1-2026-12-18-preflight",
+    "branch": "audit/lh-run-P07-v1-2026-12-18-preflight",
+    "external_receipt": "audit/orchestrator-receipts/P07-v1-2026-12-18-preflight/publication_receipt.json"
+  },
+  "deliverable_scope": "précontrôle indépendant; original et campagne complète attendus dans un run distinct",
+  "inputs": "input_lock.json",
+  "P09": {
+    "consume": [
+      "game_world_neutrality_tests/README.md",
+      "scripts/verify_preflight.py",
+      "results/checks.json",
+      "results/worldfit.json.gz",
+      "results/civil_p05j.json.gz",
+      "data/worldfit_action_witnesses.jsonl",
+      "observation_contracts.jsonl",
+      "action_registry_candidates.jsonl"
+    ],
+    "limits": [
+      "Témoins synthétiques à profil fixé",
+      "Candidats G2 avec UID historiques et raccord d'instance ouvert",
+      "R2, D3 et jouabilité non qualifiés"
+    ]
+  },
+  "P07_reprise": {
+    "needed": "export exact du Prompt 1 avec provenance",
+    "reuse": [
+      "input_lock.json",
+      "results/upstream_bindings.json",
+      "evidence/recipes/verification_recipe_final.json",
+      "instruments_spec.json",
+      "playtest_protocol.md",
+      "decision_P07.md"
+    ],
+    "next": "Import et contrôle des écarts de sources, puis exécution ciblée conditionnée par le rapport."
+  }
+}

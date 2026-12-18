@@ -1,0 +1,68 @@
+{
+  "job": "P07",
+  "version": "v1",
+  "instructions_version": "0.0.6",
+  "status": "PARTIAL",
+  "scope": "Contrôles indépendants et contrats bornés",
+  "pass1": {
+    "status": "BLOCKED",
+    "evidence": "input_lock.json",
+    "detail": "Original exact non retrouvé dans les sources accessibles."
+  },
+  "documentary": {
+    "status": "PASS",
+    "git_paths": 362,
+    "unique_git_blobs": 329,
+    "g2_protected": 158,
+    "p05j_manifest_files_verified_remotely": 81,
+    "p06_manifest_files_verified_remotely": 64,
+    "evidence": "results/upstream_bindings.json"
+  },
+  "synthetic": {
+    "status": "PASS_SCOPED",
+    "checks": 29,
+    "worldfit_regression": 135,
+    "p05j_civil_nested_checks": 46,
+    "counterexamples": 2,
+    "evidence": [
+      "results/checks.json",
+      "results/worldfit.json.gz",
+      "results/civil_p05j.json.gz",
+      "results/regression_worldfit.log",
+      "evidence/initial_failure/checks.json"
+    ]
+  },
+  "causal": {
+    "status": "PASS_FIXTURE_ONLY",
+    "evidence": "Comparaisons appariées question/inaction et garde/inaction; permission et réception dans P05-J."
+  },
+  "outside_fixture_causality": {
+    "status": "NOT_EXECUTED"
+  },
+  "empirical_calibration": {
+    "status": "NOT_EXECUTED",
+    "evidence": "instruments_spec.json"
+  },
+  "human_playability": {
+    "status": "NOT_EXECUTED",
+    "sessions": 0,
+    "evidence": "playtest_protocol.md"
+  },
+  "composition": {
+    "status": "PARTIAL",
+    "detail": "Rejeu ciblé P05-J et contrôle des UID. Chaîne d'autorité P04/P05/P06/P07 réelle ouverte."
+  },
+  "pending": [
+    "Sélection et campagne conditionnées par le rapport de passe 1",
+    "Autorités de production et mandats",
+    "R2",
+    "D3",
+    "Prise abstraite de l'espèce",
+    "Seuils de jouabilité"
+  ],
+  "decisions": "decision_P07.md",
+  "publication": {
+    "scope": "précontrôle",
+    "receipt": "audit/orchestrator-receipts/P07-v1-2026-12-18-preflight/publication_receipt.json"
+  }
+}

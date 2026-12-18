@@ -1,0 +1,139 @@
+{
+  "status": "PARTIAL",
+  "instructions_version": "0.0.6",
+  "sources": [
+    {
+      "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "path": "audit/P02/v2/candidate_items.jsonl"
+    },
+    {
+      "url": "https://app.notion.com/p/43570f92670b81b89a2cc27ec2afc020",
+      "sections": [
+        "9",
+        "12.5",
+        "12.6",
+        "12.8"
+      ]
+    }
+  ],
+  "instruments": [
+    {
+      "id": "I1",
+      "g2_uid": "p02:c8710fd8bfccdb1e",
+      "metric": "HASH_SNAPSHOT",
+      "protocol": "SHA-256 du snapshot entier à code, manifeste, représentation et livre fixés; état avant/après lecture et reprise.",
+      "status": "PASS_PROFILE",
+      "causal_role": "audit_only"
+    },
+    {
+      "id": "I2",
+      "g2_uid": "p02:c8710ed8bfccd96b",
+      "metric": "TYPED_BOUNDARY_RESIDUAL",
+      "protocol": "Solde final moins solde initial moins flux externes nets, y compris écritures engagées et transit. Unités natives, tolérance nulle pour les comptes entiers du témoin.",
+      "status": "PASS_CARE_FIXTURE",
+      "causal_role": "audit_only"
+    },
+    {
+      "id": "I3",
+      "g2_uid": "p02:c8710dd8bfccd7b8",
+      "metric": "DECISION_DENSITY",
+      "protocol": "Comptes distincts de tentatives, admissions, conséquences et décisions significatives, par pas de couche et seconde de session active.",
+      "status": "NOT_EXECUTED",
+      "causal_role": "audit_only"
+    },
+    {
+      "id": "I4",
+      "g2_uid": "p02:c87114d8bfcce39d",
+      "metric": "DENSITY_TARGET",
+      "protocol": "Comparer la distribution de densité significative au seuil préenregistré par couche, par graine et selon le temps réel engagé.",
+      "status": "OPEN_THRESHOLD",
+      "causal_role": "audit_only"
+    },
+    {
+      "id": "I5",
+      "g2_uid": "p02:c87113d8bfcce1ea",
+      "metric": "ENGAGEMENT",
+      "protocol": "Temps de couche divisé par temps de séance; densité significative conditionnelle aux secondes d'engagement. Dénominateur nul: non applicable.",
+      "status": "NOT_EXECUTED",
+      "causal_role": "audit_only"
+    },
+    {
+      "id": "I6",
+      "g2_uid": "p02:c87112d8bfcce037",
+      "metric": "ATTRIBUTION_AND_INFORMATION",
+      "protocol": "À horizons fixés, comparer au moins deux alternatives admissibles par paire de graines et sur observables sémantiques. Mesurer séparément la valeur de l'information et le coût de restauration. Une KL exige une distribution d'échantillonnage et un protocole de support et de lissage.",
+      "status": "PARTIAL_FIXED_HORIZON_ONLY",
+      "causal_role": "audit_only"
+    },
+    {
+      "id": "I7",
+      "g2_uid": "p02:c87111d8bfccde84",
+      "metric": "IDLE_COMPARATOR",
+      "protocol": "À droit et politique de résolution comparables, mesurer l'effet de l'intervention face à l'inaction. La fréquence de décision seule ne fixe aucun seuil.",
+      "status": "PASS_SCOPED_PAIR",
+      "causal_role": "audit_only"
+    },
+    {
+      "id": "I8",
+      "g2_uid": "p02:c87108d8bfcccf39",
+      "metric": "AUTOMATION_COMPARATOR",
+      "protocol": "À droits et informations disponibles déclarés, comparer la politique simple, la délégation et le joueur sur les conséquences et le regret, avec préférence et horizon explicites.",
+      "status": "NOT_EXECUTED",
+      "causal_role": "audit_only"
+    },
+    {
+      "id": "I9",
+      "g2_uid": "p02:c87107d8bfcccd86",
+      "metric": "ADVERSARIAL_SCENARIOS",
+      "protocol": "Prévoir recherche de dominances ennuyeuses et de témoins existentiels. La fréquence d'un témoin demande un protocole distinct. Aucun événement dramatique imposé.",
+      "status": "NOT_EXECUTED",
+      "causal_role": "audit_only"
+    },
+    {
+      "id": "I10",
+      "g2_uid": "p02:64f91b4de9186f2a",
+      "metric": "SCALE",
+      "protocol": "Séparer reprise dans le même profil, identité et bilan R1, puis commutation ou erreur R2 sous interventions. Conserver traces de frontières et obligations.",
+      "status": "PARTIAL_FIXED_PROFILE_R2_OPEN",
+      "causal_role": "audit_only"
+    }
+  ],
+  "empirical_calibration_by_output": [
+    {
+      "output": "temps de réponse",
+      "unit": "heure simulée",
+      "evidence": "paramètre de convention du foyer",
+      "calibration": "NOT_EXECUTED",
+      "missing": "observations autorisées, stratifiées par canal et contexte; population cible"
+    },
+    {
+      "output": "coût et heures de garde",
+      "unit": "unité comptable et heure de la fixture",
+      "evidence": "tarif fixe de fixture, conservation comptable vérifiée",
+      "calibration": "NOT_EXECUTED",
+      "missing": "prix, durées et disponibilité observés pour un territoire et une période définis"
+    },
+    {
+      "output": "délai de décision et réception institutionnelle",
+      "unit": "quantum P05-J",
+      "evidence": "valeurs du banc civil",
+      "calibration": "NOT_EXECUTED",
+      "missing": "actes datés, montage des cohortes, droit d'usage et information sur censure"
+    },
+    {
+      "output": "densité, engagement et attention",
+      "unit": "décisions par seconde active et part de session",
+      "evidence": "aucune session humaine",
+      "calibration": "NOT_EXECUTED",
+      "missing": "journaux humains autorisés et objectifs de jeu préenregistrés"
+    },
+    {
+      "output": "valeur d'information, attribution et regret",
+      "unit": "par observable sémantique ou échelle de réponse définie",
+      "evidence": "seulement comparaison question et garde avec inaction",
+      "calibration": "NOT_EXECUTED",
+      "missing": "protocole de préférence, politiques comparables et corpus autorisé"
+    }
+  ],
+  "holdout_rule": "Pour chaque sortie empirique future, fixer cible, unités, contexte, licence, séparations train/validation par groupe et période, incertitude et baseline avant ajustement hors simulation. Transférer au moteur uniquement après qualification explicite."
+}

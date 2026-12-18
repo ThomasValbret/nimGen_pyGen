@@ -1,0 +1,57 @@
+{
+  "instructions_version": "0.0.6",
+  "job": "P03-b2.4",
+  "version": "v1",
+  "mode": "recovery",
+  "status": "B24_ORIGINALS_VERIFIED; SCIENTIFIC_PARTIAL",
+  "publication": {
+    "branch": "audit/p03-b2-4-recovery-2026-12-18",
+    "base_commit": "080ee489282d1237e1f4dea136e9004da2dd7564",
+    "path": "audit/P03_b/b2_4/",
+    "method": "native Git, historical path, additions only",
+    "receipt": "publication_receipt.json"
+  },
+  "original_report": {
+    "path": "analysis_pass1.md",
+    "producer": "P03-b/b1 upstream",
+    "provenance": "analysis_pass1_provenance.json",
+    "distinct_b24_report": "NOT_IDENTIFIED; not an assertion of nonexistence"
+  },
+  "report": "LH_P03-b2.4_qualification-temporelle_rapport-recuperation_v1_2026-12-18.md",
+  "manifest": "recovery/2026-12-18/manifest.json",
+  "historical_manifest": "manifest.json",
+  "input_lock": "input_lock.json",
+  "gate_receipt": "gate_receipt.json",
+  "notion_update": "notion_update.md",
+  "readme": "recovery/2026-12-18/README.md",
+  "verification": "recovery/2026-12-18/scripts/verify_recovery.py",
+  "gaps": [
+    {
+      "scope": "upstream P03-b/b1 raw",
+      "status": "UNAVAILABLE",
+      "required_if_needed": "Original P03_b_proofs.zip or producer raw files; b2 archive is not a substitute"
+    },
+    {
+      "scope": "standalone P03-b2.4 pass1",
+      "status": "NOT_IDENTIFIED",
+      "required_if_exists": "Exact original Markdown from producer; no reconstruction created"
+    }
+  ],
+  "parents": [
+    {
+      "id": "G2 v2",
+      "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "disposition": "KEEP"
+    },
+    {
+      "id": "G1R",
+      "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+      "disposition": "KEEP within scope"
+    }
+  ],
+  "downstream": "P04/P05/P08 may consume existing qualified evidence within its stated limits; no downstream execution authorized by this recovery",
+  "no_overwrite": true,
+  "no_main_change": true,
+  "no_historical_merge": true,
+  "notion_target": "https://app.notion.com/p/43770f92670b81cfa5c2d21dced79693"
+}

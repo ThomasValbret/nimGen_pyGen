@@ -1,0 +1,32 @@
+{
+  "P03-b2.4": [
+    {
+      "prompt": 1,
+      "action": "recovery",
+      "producer": "Codex",
+      "output": "preuves + contrôle",
+      "status": "conditionnel",
+      "human": "Transférer seulement si inaccessible et nécessaire",
+      "sources": {
+        "BASE": {
+          "producer": "Prototype worldfit",
+          "sha": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29",
+          "status": "disponible Git"
+        },
+        "G2": {
+          "producer": "P02 v2",
+          "sha": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+          "status": "PARTIAL structurel, pas de sélection finale"
+        },
+        "P03b": {
+          "producer": "P03-b → b2.4",
+          "sha": "080ee489282d1237e1f4dea136e9004da2dd7564",
+          "status": "PARTIAL"
+        }
+      },
+      "scope": "Cibler uniquement b2.4 ; ne pas relancer la campagne entière.",
+      "prerequisite": "vérifier les livraisons et conversations",
+      "location": "P03_b2_preuves_Python_et_rapport_b1.zip ; P03_b2_2_preuves.zip ; P03_b2_4_preuves_locales.zip — sources du projet ; brut b1 non retrouvé"
+    }
+  ]
+}

@@ -1,0 +1,382 @@
+{
+  "approximations_and_boundaries": [
+    "All coefficients and synthetic initial profiles are design conventions, not real-world estimates.",
+    "Source domains are preserved as source_domain; game_domain declares substitutions in units or scope.",
+    "Body composition uses a fixed dry partition and changing energy/water reserve views; no independent growth or tissue turnover model.",
+    "One pathogen, one toxin, four skill families and a small explicit action repertoire are instantiated; adding instances requires parameters and graph bindings.",
+    "Gestation reaches a delayed birth-allocation boundary; creating a new individual belongs to the outer demographic adapter and is not implemented here.",
+    "Some extension commands are controlled scenario interventions, not a claim that every player avatar can rewrite another person or the atmosphere.",
+    "No assertion that projecting an item proves intervention incidence. The executed campaign supplies separate concrete witnesses.",
+    "No complete legal, secret-inference, accusation or century-scale social-identity model is claimed."
+  ],
+  "entry_points": {
+    "advance_links": "(world) updates last completed physical interval",
+    "apply_link_action": "(world,action)->bool after core input logging",
+    "build_links": "()->list[158 binding records]",
+    "initialize_links": "(world) creates canonical typed extension once",
+    "project_all": "(world,person_id)->dict[158 original IDs] read-only",
+    "validate_link_action": "(world,action)->bool pure pre-book validation"
+  },
+  "extension_action_registry": [
+    {
+      "effect": "route-specific exposure attenuation",
+      "kind": "extension.protection",
+      "required": [
+        "actor",
+        "exposure",
+        "value"
+      ],
+      "role": "scenario equipment affordance"
+    },
+    {
+      "effect": "scoped revocable permission",
+      "kind": "extension.consent",
+      "required": [
+        "actor",
+        "target",
+        "act",
+        "agreed"
+      ],
+      "role": "person decision"
+    },
+    {
+      "effect": "specific norm strength and subsequent decisions",
+      "kind": "extension.norm",
+      "required": [
+        "actor",
+        "norm",
+        "value"
+      ],
+      "role": "controlled preference intervention"
+    },
+    {
+      "effect": "goal, progress and activity preference",
+      "kind": "extension.project",
+      "required": [
+        "actor",
+        "activity"
+      ],
+      "role": "person decision"
+    },
+    {
+      "effect": "attention and time availability",
+      "kind": "extension.reserve_time",
+      "required": [
+        "actor",
+        "end"
+      ],
+      "role": "calendar commitment"
+    },
+    {
+      "effect": "effective movement constraint and legitimacy",
+      "kind": "extension.restrict",
+      "required": [
+        "actor",
+        "end"
+      ],
+      "role": "scenario enforcement intervention"
+    },
+    {
+      "effect": "transmission graph edge state",
+      "kind": "extension.channel",
+      "required": [
+        "actor",
+        "channel",
+        "enabled"
+      ],
+      "role": "channel equipment intervention"
+    },
+    {
+      "effect": "delayed bandwidth-limited signal; optional explicit disclosure",
+      "kind": "extension.inform",
+      "required": [
+        "actor",
+        "target",
+        "proposition",
+        "value"
+      ],
+      "role": "person message"
+    },
+    {
+      "effect": "credentials and delayed observer recognition; display text alone is inert",
+      "kind": "extension.identity",
+      "required": [
+        "actor",
+        "name"
+      ],
+      "role": "civil identity claim and registration"
+    },
+    {
+      "effect": "gestation conditional on contact and capability",
+      "kind": "extension.conception",
+      "required": [
+        "actor",
+        "target"
+      ],
+      "role": "mutually consented interaction"
+    },
+    {
+      "effect": "attachment to a specified person or object",
+      "kind": "extension.support",
+      "required": [
+        "actor",
+        "value"
+      ],
+      "role": "controlled attachment intervention"
+    },
+    {
+      "effect": "specific named local/global environment port",
+      "kind": "extension.environment",
+      "required": [
+        "actor",
+        "key",
+        "value"
+      ],
+      "role": "scenario environmental intervention"
+    },
+    {
+      "effect": "positive-delay acquisition conditional on teacher knowledge and contact",
+      "kind": "extension.teach",
+      "required": [
+        "actor",
+        "target",
+        "activity"
+      ],
+      "role": "person instruction"
+    }
+  ],
+  "forms": [
+    {
+      "id": "stock_balance",
+      "reason": "Transfers and explicit sinks keep resources unique; reserve views never mint a second resource."
+    },
+    {
+      "id": "bounded_relaxation",
+      "reason": "Finite memory and bounded states; stable first-order dynamics are cheap and tuneable."
+    },
+    {
+      "id": "bottleneck",
+      "reason": "Capacity cannot exceed a limiting organ, attention, carrying capacity or legal/material guard."
+    },
+    {
+      "id": "hysteresis",
+      "reason": "Separate suspension and resumption guards prevent chatter; previous regime is state."
+    },
+    {
+      "id": "multicourse",
+      "reason": "Stable preferences compare context-dependent consequences; beneficiary and target are distinct."
+    },
+    {
+      "id": "reliability_mixture",
+      "reason": "Partial observation, provenance and recognition alter beliefs without access to world truth."
+    },
+    {
+      "id": "temporal_graph",
+      "reason": "Connections, finite bandwidth and positive delivery delay are explicit parts of transmission."
+    },
+    {
+      "id": "practice_graph",
+      "reason": "A known instruction and practiced execution are separate; practice time unlocks effective capacity."
+    }
+  ],
+  "immutable_items": [
+    "individu.date_naissance_historique",
+    "individu.genotype_initial[marqueur]",
+    "individu.identifiant_personne"
+  ],
+  "indexed_instances": {
+    "attachment_objects": "stable person IDs, home, village; no anonymous scalar attachment",
+    "channels": [
+      "speech",
+      "radio",
+      "addressed_courier"
+    ],
+    "currency": [
+      "village_token"
+    ],
+    "genetic_markers": [
+      "motor_capacity",
+      "immune_capacity",
+      "neural_capacity"
+    ],
+    "needs": [
+      "water",
+      "energy",
+      "rest"
+    ],
+    "organs": [
+      "brain",
+      "heart",
+      "lungs",
+      "locomotor",
+      "reproductive"
+    ],
+    "pathogen": [
+      "respiratory_demo:v1"
+    ],
+    "skills": [
+      "craft",
+      "care",
+      "communication",
+      "navigation"
+    ],
+    "somatic_compartments": [
+      "lung|repair",
+      "neural|repair"
+    ],
+    "sources_and_beneficiaries": "separate IDs; an action target need not be its beneficiary",
+    "toxin": [
+      "irritant_demo"
+    ],
+    "trust_domains": [
+      "cooperation"
+    ]
+  },
+  "initial_profile_ranges": {
+    "fictional_capacity_markers": [
+      600,
+      1000
+    ],
+    "inequity_sensitivity": [
+      200,
+      900
+    ],
+    "initial_action_knowledge": [
+      300,
+      800
+    ],
+    "norm_strength": [
+      200,
+      900
+    ],
+    "place_attachment": [
+      200,
+      900
+    ],
+    "preference_signed": [
+      -250,
+      250
+    ],
+    "revision_inertia": [
+      100,
+      800
+    ],
+    "skill_offsets": [
+      -100,
+      100
+    ]
+  },
+  "instrument_items": [
+    "individu.compteur_contre_factuels_valides",
+    "individu.compteur_evaluations_decision"
+  ],
+  "numeric_encoding": {
+    "catalogue_intensities": "exact rational strings in [0,1] or [-1,1]",
+    "event_delay": "positive integer hours for message, lesson, physical transport",
+    "mutable_intensities": "integer fixed point 0..1000",
+    "physical_conversions": "declared exact unit conversion or explicitly named game conversion",
+    "time": "integer physical hours; floor quantization and explicit maximum for deliberation"
+  },
+  "original_catalogue": "data/catalogue/individual_compilation.json",
+  "parameter_authority": {
+    "core": "world.parameters and data/game/default_parameters.json",
+    "links": "world.parameters.links, defaults worldfit.game_links.DESIGN, JSON overrides merged at initialize_links",
+    "persistence": "full world.parameters included in snapshot; no hidden world.link_parameters attribute"
+  },
+  "parameters_defaults": {
+    "adult_age_years": 18,
+    "attachment_bonus": 300,
+    "attention_hours_per_tick": 1,
+    "base_deliberation_seconds": 60,
+    "base_micronutrient_mass_mg": 100,
+    "base_projection_hours": 24,
+    "birth_energy_cost_kj": 300,
+    "capacity_mass_g": 20000,
+    "channel_messages_per_hour": 4,
+    "confirmation_hours": 1,
+    "constraint_penalty": 2000,
+    "curiosity_bonus": 120,
+    "danger_entry": 250,
+    "danger_exit": 400,
+    "default_credential_reliability": 800,
+    "deliberation_attention_floor": 100,
+    "deliberation_max_hours": 2,
+    "deliberation_seconds_per_option": 120,
+    "development_step_per_hour": 1,
+    "discordant_identity_reliability": 250,
+    "emotion_relax_divisor": 12,
+    "food_energy_kj_per_kg": 15000,
+    "forgetting_step": 1,
+    "gestation_duration_hours": 6720,
+    "grief_integration_step": 1,
+    "heat_comfort_mc": 22000,
+    "hours_per_design_year": 8760,
+    "identity_revision_divisor": 48,
+    "immune_forgetting_period": 48,
+    "immune_learning_rate": 3,
+    "institution_benefit_reference": 100,
+    "knowledge_acquire_threshold": 200,
+    "knowledge_decay_period_hours": 24,
+    "knowledge_forget_threshold": 100,
+    "learning_step": 8,
+    "light_reference": 500,
+    "long_project_hours": 240,
+    "micronutrient_consumption_period": 24,
+    "mutation_dose_per_hour": 1,
+    "noise_reference": 1000,
+    "norm_penalty": 180,
+    "organ_damage_rate": 2,
+    "preference_bonus": 80,
+    "preference_initial_range": 250,
+    "preference_relax_divisor": 24,
+    "procedure_practice_hours": 4,
+    "project_bonus": 120,
+    "promise_memory_step": 10,
+    "radio_delay_hours": 1,
+    "reference_body_mass_g": 70000,
+    "refractory_hours": 2,
+    "relationship_break_threshold": 200,
+    "reproduction_min_age": 18,
+    "reproduction_upper_age": 50,
+    "sensor_learning_factor": 500,
+    "skin_renewal_period": 72,
+    "somatic_damage_threshold": 1000,
+    "speech_delay_hours": 1,
+    "substrate_energy_kj_per_kg": 17000,
+    "teaching_duration_hours": 2,
+    "teaching_gain": 300,
+    "temperature_discomfort_range_mc": 20000,
+    "toxin_absorption_rate": 8,
+    "toxin_clearance_rate": 3,
+    "trust_action_threshold": 350,
+    "trust_prior_evidence": 10,
+    "unpracticed_skill_factor": 700,
+    "unrecognized_sender_reliability": 500,
+    "water_density_g_per_ml": 1
+  },
+  "projection_count": 158,
+  "quantity_units": {
+    "carried_and_body_mass": "kg; fixed dry structural compartments plus the existing water and energy reserves, not duplicated spendable stocks",
+    "energy": "kJ",
+    "incoming_message_flux": "receipts in the last completed interval [tick-1,tick), per channel; addressed courier kept separate",
+    "light": "signal index, not lux",
+    "micronutrient": "availability index for one representative nutrient, not a measured mass",
+    "outgoing_message_capacity": "per-sender hourly quota for speech/radio extension messages",
+    "oxygen": "availability index, not moles",
+    "pathogen": "game biological-load index, not organisms or mass",
+    "pressure": "Pa",
+    "radiation": "game damage dose index, not Gy or Sv",
+    "sleep_debt": "equivalent physical hours = core index / configured hourly gain",
+    "sound": "noise index, not acoustic intensity in W/m²",
+    "temperature": "K from milli-degree Celsius",
+    "toxin": "game dose index, not a medical mass estimate",
+    "water": "kg derived from authoritative ml using explicit density convention"
+  },
+  "status": "EXPLICIT_APPROXIMATE_GAME_MODEL_NOT_EMPIRICAL_FORECAST",
+  "status_counts": {
+    "AUDIT_ONLY": 2,
+    "EXECUTED_BINDING_INCIDENCE_NOT_INDIVIDUALLY_PROVEN": 153,
+    "IMMUTABLE_HISTORY_EXEMPT_FROM_MUTATION_TEST": 3
+  },
+  "version": "individual-game-schema/1"
+}

@@ -1,0 +1,46 @@
+{
+  "age_boundaries": "half-open routing convention; not biological discontinuities",
+  "basis": [
+    {
+      "kind": "constant"
+    },
+    {
+      "feature": "body_mass_kg",
+      "kind": "linear",
+      "scale": "1"
+    }
+  ],
+  "causal_incidence_validated": false,
+  "coefficients": [
+    "2.459",
+    "0.049"
+  ],
+  "domain_warning": "positive mass is an algebraic domain, not an empirically validated mass range; source is adult basal conditions",
+  "evidence_kind": "published_empirical_predictive_equation",
+  "id": "bmr_M_60_plus",
+  "inputs": {
+    "body_mass_kg": {
+      "maximum": null,
+      "minimum": "0",
+      "strictly_positive": true,
+      "unit": "kg"
+    }
+  },
+  "kind": "rational_regression",
+  "output_unit": "MJ/day",
+  "prediction_is_event_emission": false,
+  "schema_version": "1",
+  "source_SEE": "0.686",
+  "source_n": 50,
+  "source_sha256": "cbf7e740936a1bc59b229d46f6c240ca98a6b56c24ff2adc14d167b03eae6c1b",
+  "source_stratum": {
+    "age_max_exclusive": null,
+    "age_min": "60",
+    "sex_category": "male"
+  },
+  "source_table": "5.2",
+  "source_url": "https://www.fao.org/4/y5686e/y5686e07.htm",
+  "target": "basal_energy_reference",
+  "usage": "reference basal component; not full metabolism, illness, growth, pregnancy or lactation",
+  "use_of_SEE": "descriptive prediction error; not assumed Gaussian individual randomness"
+}

@@ -1,0 +1,466 @@
+{
+  "schema": "P02.v2.functional_hierarchy",
+  "status": "R_NOT_RATIFIED",
+  "order": "Support/état → capacité/contrainte → information/appréciation → acte/interactions → engagement/organisation; retours temporisés. Hiérarchie de conception, pas ordre universel des événements.",
+  "common": "Interfaces communes transversales; instance et autorité indexées par porteur/périmètre. Ne pas ajouter une septième couche ni répliquer l'état pour un usage.",
+  "alternatives": [
+    {
+      "id": "ascending",
+      "advantage": "Émergence et suivi des porteurs",
+      "cost": "Initialisation détaillée et agrégation; coût de résolution fine et contraintes macro explicites",
+      "test": "Conserver population, ressources et faits sous agrégation; comparer coût et interventions."
+    },
+    {
+      "id": "descending",
+      "advantage": "Conditions aux limites, budgets et initialisation collective",
+      "cost": "Risque de fabriquer les effets ou d'imposer un résultat; décomposition cohérente nécessaire",
+      "test": "Changer représentation ou résolution sans modifier faits engagés; mesurer effet d'une même action incarnée."
+    },
+    {
+      "id": "mixed",
+      "status": "R candidate à comparer",
+      "advantage": "Contrats de frontière, SCC, init séparée et rôle transversal; résolution par blocs",
+      "cost": "Gestion des projections, mandats, résidus et temporalités; pas de choix d'architecture moteur",
+      "test": "Comparer R0/R1/R2, conservation, contre-exemples et coût sur mêmes circuits, mêmes données et tirages."
+    }
+  ],
+  "hierarchy": [
+    {
+      "layer": "individu",
+      "bearer": "personne identifiée; corps, temps, croyances et droits propres",
+      "stages": [
+        [
+          "support",
+          "Corps, identité, patrimoine, position, ressources biologiques et matérielles",
+          [
+            "M01",
+            "M07",
+            "M20",
+            "M33",
+            "M40"
+          ]
+        ],
+        [
+          "capacité",
+          "Compétences, santé fonctionnelle, disponibilité du temps, droits d'accès, protection",
+          [
+            "M03",
+            "M07",
+            "M12",
+            "M18",
+            "M22"
+          ]
+        ],
+        [
+          "information",
+          "Perception, mémoire, croyances, observation et confiance du sujet",
+          [
+            "M10",
+            "M11",
+            "M14",
+            "M30",
+            "M38"
+          ]
+        ],
+        [
+          "action",
+          "Choix, déplacement, travail, soin, apprentissage, jeu, amitié et consommation",
+          [
+            "M01",
+            "M04",
+            "M12",
+            "M13",
+            "M14",
+            "M22",
+            "M34"
+          ]
+        ],
+        [
+          "engagement",
+          "Promesse, obligation, contrat, affiliation, rôle parental, délégation ou dette",
+          [
+            "M15",
+            "M17",
+            "M18",
+            "M19",
+            "M20",
+            "M27",
+            "M32"
+          ]
+        ]
+      ],
+      "feedback": "Actes engagés et durée transforment santé, ressources, expérience, liens et compétences; information reçue après canal; aucune modification de fait par simple observation.",
+      "boundary": "Acteur/personne ↔ foyer, employeur, école, soin, lieu de loisir, banque, juridiction; ressource, temps, droit et événement de retour.",
+      "test": "Une personne ne peut simultanément effectuer un soin, un travail et un loisir incompatibles; varier l'accès au service et non la santé directement."
+    },
+    {
+      "layer": "foyer_equipage",
+      "bearer": "Foyer = personnes et liens/engagements de vie; équipage = organisation de mission et obligations/opérations; habitat/compartiment = porteur physique distinct; ensembles peuvent se recouper",
+      "stages": [
+        [
+          "support",
+          "Habitat, compartiments, actifs, lots, comptes et composition des membres",
+          [
+            "M01",
+            "M20",
+            "M21",
+            "M25",
+            "M28",
+            "M39"
+          ]
+        ],
+        [
+          "capacité",
+          "Places, production domestique, garde, temps, compétences, support-vie et maintenance",
+          [
+            "M02",
+            "M06",
+            "M07",
+            "M12",
+            "M22",
+            "M28",
+            "M39"
+          ]
+        ],
+        [
+          "information",
+          "Contacts, messages, alertes, état des réserves, croyances et confiance entre membres",
+          [
+            "M05",
+            "M10",
+            "M11",
+            "M14",
+            "M29"
+          ]
+        ],
+        [
+          "action",
+          "Partager, nourrir, prendre soin, travailler, entretenir, négocier, jouer, accueillir ou se retirer",
+          [
+            "M01",
+            "M06",
+            "M14",
+            "M15",
+            "M21",
+            "M22",
+            "M28",
+            "M34"
+          ]
+        ],
+        [
+          "engagement",
+          "Charte, partage, dettes, mandats, soin, parentalité, décision et succession",
+          [
+            "M15",
+            "M17",
+            "M18",
+            "M19",
+            "M20",
+            "M27",
+            "M32",
+            "M37"
+          ]
+        ]
+      ],
+      "feedback": "Un engagement crée obligations et réservations; leur exécution modifie stocks, relations et disponibilité; départ et succession ne dupliquent pas les actifs.",
+      "boundary": "Membres et horaires ↔ village/ville (services et emploi); habitat ↔ réseaux et environnement; mission ↔ polity par canaux retardés.",
+      "test": "Départ d'un membre: droits, ressources communes et obligation de soin restent distincts; la perte d'un réseau vital n'est pas effacée par la cohésion."
+    },
+    {
+      "layer": "village_ilot",
+      "bearer": "Site local, parcelles et services identifiés; institution du commun distincte de la géographie",
+      "stages": [
+        [
+          "support",
+          "Sol, eau, bâtiments, cultures, cheptel, stocks, habitats et topologie",
+          [
+            "M01",
+            "M23",
+            "M24",
+            "M25",
+            "M39"
+          ]
+        ],
+        [
+          "capacité",
+          "Atelier, abri, pompage, soin, garde, tuteurs, entraide et réseau de circulation",
+          [
+            "M02",
+            "M04",
+            "M06",
+            "M07",
+            "M12",
+            "M22",
+            "M23"
+          ]
+        ],
+        [
+          "information",
+          "Observation de disponibilité, alertes, contacts, participation, litiges et accès aux communs",
+          [
+            "M08",
+            "M10",
+            "M11",
+            "M18",
+            "M29"
+          ]
+        ],
+        [
+          "action",
+          "Cultiver, réparer, prélever, répartir, enseigner, aider, échanger et arbitrer",
+          [
+            "M01",
+            "M02",
+            "M03",
+            "M06",
+            "M12",
+            "M16",
+            "M18",
+            "M22",
+            "M23"
+          ]
+        ],
+        [
+          "engagement",
+          "Droit d'usage, corvée, rationnement, conseil, médiation, obligation de soin",
+          [
+            "M03",
+            "M15",
+            "M18",
+            "M19",
+            "M22",
+            "M27",
+            "M32"
+          ]
+        ]
+      ],
+      "feedback": "Prélèvement et renouvellement modifient eau/sol; dette de travail et refus affectent disponibilité/relations; règlement change par acte compétent.",
+      "boundary": "Site ↔ foyers et ville par flux physiques, présence, prix, services et messages; juridiction différente du périmètre de service.",
+      "test": "Même stock initial d'eau, deux règles d'usage et une panne de pompage: comparer accès, prélèvement, résidu et délai."
+    },
+    {
+      "layer": "ville",
+      "bearer": "Territoire urbain et opérateurs de services séparés; quartier ni institution ni agent unique",
+      "stages": [
+        [
+          "support",
+          "Bâti, logements, parcelles, réseaux de soins/énergie/transport, actifs et population",
+          [
+            "M04",
+            "M05",
+            "M21",
+            "M24",
+            "M25",
+            "M39"
+          ]
+        ],
+        [
+          "capacité",
+          "Logement opérationnel, lits, personnel, écoles, emplois, calcul, stockage et transports",
+          [
+            "M02",
+            "M03",
+            "M06",
+            "M07",
+            "M12",
+            "M22",
+            "M25",
+            "M39"
+          ]
+        ],
+        [
+          "information",
+          "Temps d'accès, fiabilité, pollution, précarité et médias; mesures indexées cohorte/quartier",
+          [
+            "M10",
+            "M11",
+            "M24",
+            "M29",
+            "M31"
+          ]
+        ],
+        [
+          "action",
+          "Transporter, soigner, enseigner, louer, travailler, fréquenter lieux culturels, maintenir et construire",
+          [
+            "M04",
+            "M06",
+            "M07",
+            "M12",
+            "M16",
+            "M22",
+            "M25",
+            "M34"
+          ]
+        ],
+        [
+          "engagement",
+          "Contrat de travail/logement, permis, règles d'accès, budget, conventions, juridictions",
+          [
+            "M15",
+            "M17",
+            "M18",
+            "M19",
+            "M25",
+            "M27",
+            "M32"
+          ]
+        ]
+      ],
+      "feedback": "Flux, usure et entretien transforment capacité/accès; décisions foncières changent géométrie à échéance; travail et soins reviennent aux individus et foyers.",
+      "boundary": "Ville ↔ sites, membres et polity : service effectivement rendu, lot, montant, trajet, acte, obligation et latence.",
+      "test": "Panne d'une liaison, demande de soins et horaire de personnel inchangés: mesurer accès effectif, attente, obligations et rétablissement."
+    },
+    {
+      "layer": "polity_colonie",
+      "bearer": "Autorités mandatées, institutions, juridictions, comptes, sites et véhicules; colonie géographique distincte de la forme politique",
+      "stages": [
+        [
+          "support",
+          "Sites et actifs, réserves, devises/comptes, population, véhicules et liaisons",
+          [
+            "M04",
+            "M17",
+            "M21",
+            "M25",
+            "M28",
+            "M39"
+          ]
+        ],
+        [
+          "capacité",
+          "Fabrication, recherche, autonomie locale, moyens de service, qualification et logistique",
+          [
+            "M02",
+            "M06",
+            "M12",
+            "M22",
+            "M28",
+            "M35"
+          ]
+        ],
+        [
+          "information",
+          "Messages reçus, preuves, indicateurs, exposition de change, versions de règles, dépendances",
+          [
+            "M10",
+            "M11",
+            "M16",
+            "M28",
+            "M29",
+            "M31"
+          ]
+        ],
+        [
+          "action",
+          "Régler, commercer, fiscaliser, arbitrer, coordonner, coloniser et financer recherche",
+          [
+            "M04",
+            "M15",
+            "M16",
+            "M17",
+            "M18",
+            "M21",
+            "M28",
+            "M35"
+          ]
+        ],
+        [
+          "engagement",
+          "Mandats, traités, dette, garantie, textes, procédures, règle d'urgence et succession",
+          [
+            "M15",
+            "M17",
+            "M18",
+            "M19",
+            "M27",
+            "M29",
+            "M32",
+            "M37"
+          ]
+        ]
+      ],
+      "feedback": "Actes et règlements modifient disponibilités et droits; information et ordres n'ont d'effet qu'après arrivée et contrôle du mandat; politiques révisées par autorités.",
+      "boundary": "Polity ↔ territoires et institutions; missions à distance avec messages datés, ressources, autonomie et échéances persistantes.",
+      "test": "Révocation avant exécution reçue, canal interrompu et ordre antérieur: tester plusieurs contrats temporels P01 sans écrire directement le résultat."
+    },
+    {
+      "layer": "espece",
+      "bearer": "Population/habitat, réservoir physique, archives, standards, organismes de coordination identifiés; aucune volonté ou conscience d'espèce postulée",
+      "stages": [
+        [
+          "support",
+          "Habitats, populations, filiation, cycles et ressources planétaires, objets, supports et copies",
+          [
+            "M20",
+            "M23",
+            "M24",
+            "M28",
+            "M31",
+            "M39",
+            "M40"
+          ]
+        ],
+        [
+          "capacité",
+          "Habitabilité, diversité des compétences, reproduction, soin intergénérationnel, routes et substituts",
+          [
+            "M07",
+            "M12",
+            "M20",
+            "M22",
+            "M28",
+            "M29",
+            "M35",
+            "M40"
+          ]
+        ],
+        [
+          "information",
+          "Distributions, dépendances, pertes documentées, exposition, connaissance et compatibilité",
+          [
+            "M10",
+            "M11",
+            "M24",
+            "M29",
+            "M30",
+            "M31",
+            "M35",
+            "M40"
+          ]
+        ],
+        [
+          "action",
+          "Actes situés des personnes/organisations: migration, recherche, transmission, entretien de l'habitat, coopération",
+          [
+            "M12",
+            "M15",
+            "M21",
+            "M22",
+            "M23",
+            "M25",
+            "M28",
+            "M30",
+            "M35"
+          ]
+        ],
+        [
+          "engagement",
+          "Traités, standards adoptés, mandats et engagements intergénérationnels par organismes compétents",
+          [
+            "M15",
+            "M18",
+            "M19",
+            "M27",
+            "M29",
+            "M32",
+            "M37"
+          ]
+        ]
+      ],
+      "feedback": "Naissances, décès, dispersion, transformations et pratiques changent agrégats; effets redistribués par réseaux et politiques situées, non par commande d'espèce.",
+      "boundary": "Agrégations par habitat/population et résidu explicite; port physique par astre, coordination par parties identifiées.",
+      "test": "Répartir la population entre habitats ou cohortes avec même effectif total mais dépendances communes différentes; vérifier projections, pertes et capacité de secours."
+    }
+  ]
+}

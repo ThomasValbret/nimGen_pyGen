@@ -1,0 +1,786 @@
+[
+  {
+    "cohort": "1990",
+    "data_file": "social/insee_ia73_complement1_rank_by_parent_ventile.csv",
+    "domain": [
+      "1",
+      "20"
+    ],
+    "evidence_kind": "observational_conditional_summary",
+    "families": [
+      {
+        "kind": "linear"
+      },
+      {
+        "kind": "hinges",
+        "knots": [
+          "5.75",
+          "10.5",
+          "15.25"
+        ]
+      }
+    ],
+    "feature": "parent_rank",
+    "forbidden_claims": [
+      "causal_effect_of_parent_income",
+      "deterministic_individual_future_income",
+      "validated_transfer_to_other_cohort_or_century"
+    ],
+    "group_field": "parent_income_ventile",
+    "hyperparameter_status": "numerical model-selection settings; not empirical world coefficients",
+    "id": "insee1990_q10",
+    "input_unit": "parent_income_ventile",
+    "lower_quantile_model": null,
+    "output_bounds": [
+      "0",
+      "100"
+    ],
+    "output_unit": "percentile_rank",
+    "regularizations": [
+      "0.00000001",
+      "0.000001",
+      "0.0001"
+    ],
+    "source_feature": "parent_income_ventile",
+    "source_sheet": "Tableau complémentaire 1",
+    "source_url": "https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx",
+    "target": "child_income_q10_rank",
+    "target_scale": "100",
+    "usage": "initial_population_conditional_summary_or_calibration_target_only"
+  },
+  {
+    "cohort": "1990",
+    "data_file": "social/insee_ia73_complement1_rank_by_parent_ventile.csv",
+    "domain": [
+      "1",
+      "20"
+    ],
+    "evidence_kind": "observational_conditional_summary",
+    "families": [
+      {
+        "kind": "linear"
+      },
+      {
+        "kind": "hinges",
+        "knots": [
+          "5.75",
+          "10.5",
+          "15.25"
+        ]
+      }
+    ],
+    "feature": "parent_rank",
+    "forbidden_claims": [
+      "causal_effect_of_parent_income",
+      "deterministic_individual_future_income",
+      "validated_transfer_to_other_cohort_or_century"
+    ],
+    "group_field": "parent_income_ventile",
+    "hyperparameter_status": "numerical model-selection settings; not empirical world coefficients",
+    "id": "insee1990_q20",
+    "input_unit": "parent_income_ventile",
+    "lower_quantile_model": "insee1990_q10",
+    "output_bounds": [
+      "0",
+      "100"
+    ],
+    "output_unit": "percentile_rank",
+    "regularizations": [
+      "0.00000001",
+      "0.000001",
+      "0.0001"
+    ],
+    "source_feature": "parent_income_ventile",
+    "source_sheet": "Tableau complémentaire 1",
+    "source_url": "https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx",
+    "target": "child_income_q20_rank",
+    "target_scale": "100",
+    "usage": "initial_population_conditional_summary_or_calibration_target_only"
+  },
+  {
+    "cohort": "1990",
+    "data_file": "social/insee_ia73_complement1_rank_by_parent_ventile.csv",
+    "domain": [
+      "1",
+      "20"
+    ],
+    "evidence_kind": "observational_conditional_summary",
+    "families": [
+      {
+        "kind": "linear"
+      },
+      {
+        "kind": "hinges",
+        "knots": [
+          "5.75",
+          "10.5",
+          "15.25"
+        ]
+      }
+    ],
+    "feature": "parent_rank",
+    "forbidden_claims": [
+      "causal_effect_of_parent_income",
+      "deterministic_individual_future_income",
+      "validated_transfer_to_other_cohort_or_century"
+    ],
+    "group_field": "parent_income_ventile",
+    "hyperparameter_status": "numerical model-selection settings; not empirical world coefficients",
+    "id": "insee1990_q25",
+    "input_unit": "parent_income_ventile",
+    "lower_quantile_model": "insee1990_q20",
+    "output_bounds": [
+      "0",
+      "100"
+    ],
+    "output_unit": "percentile_rank",
+    "regularizations": [
+      "0.00000001",
+      "0.000001",
+      "0.0001"
+    ],
+    "source_feature": "parent_income_ventile",
+    "source_sheet": "Tableau complémentaire 1",
+    "source_url": "https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx",
+    "target": "child_income_q25_rank",
+    "target_scale": "100",
+    "usage": "initial_population_conditional_summary_or_calibration_target_only"
+  },
+  {
+    "cohort": "1990",
+    "data_file": "social/insee_ia73_complement1_rank_by_parent_ventile.csv",
+    "domain": [
+      "1",
+      "20"
+    ],
+    "evidence_kind": "observational_conditional_summary",
+    "families": [
+      {
+        "kind": "linear"
+      },
+      {
+        "kind": "hinges",
+        "knots": [
+          "5.75",
+          "10.5",
+          "15.25"
+        ]
+      }
+    ],
+    "feature": "parent_rank",
+    "forbidden_claims": [
+      "causal_effect_of_parent_income",
+      "deterministic_individual_future_income",
+      "validated_transfer_to_other_cohort_or_century"
+    ],
+    "group_field": "parent_income_ventile",
+    "hyperparameter_status": "numerical model-selection settings; not empirical world coefficients",
+    "id": "insee1990_median",
+    "input_unit": "parent_income_ventile",
+    "lower_quantile_model": "insee1990_q25",
+    "output_bounds": [
+      "0",
+      "100"
+    ],
+    "output_unit": "percentile_rank",
+    "regularizations": [
+      "0.00000001",
+      "0.000001",
+      "0.0001"
+    ],
+    "source_feature": "parent_income_ventile",
+    "source_sheet": "Tableau complémentaire 1",
+    "source_url": "https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx",
+    "target": "child_income_median_rank",
+    "target_scale": "100",
+    "usage": "initial_population_conditional_summary_or_calibration_target_only"
+  },
+  {
+    "cohort": "1990",
+    "data_file": "social/insee_ia73_complement1_rank_by_parent_ventile.csv",
+    "domain": [
+      "1",
+      "20"
+    ],
+    "evidence_kind": "observational_conditional_summary",
+    "families": [
+      {
+        "kind": "linear"
+      },
+      {
+        "kind": "hinges",
+        "knots": [
+          "5.75",
+          "10.5",
+          "15.25"
+        ]
+      }
+    ],
+    "feature": "parent_rank",
+    "forbidden_claims": [
+      "causal_effect_of_parent_income",
+      "deterministic_individual_future_income",
+      "validated_transfer_to_other_cohort_or_century"
+    ],
+    "group_field": "parent_income_ventile",
+    "hyperparameter_status": "numerical model-selection settings; not empirical world coefficients",
+    "id": "insee1990_q75",
+    "input_unit": "parent_income_ventile",
+    "lower_quantile_model": "insee1990_median",
+    "output_bounds": [
+      "0",
+      "100"
+    ],
+    "output_unit": "percentile_rank",
+    "regularizations": [
+      "0.00000001",
+      "0.000001",
+      "0.0001"
+    ],
+    "source_feature": "parent_income_ventile",
+    "source_sheet": "Tableau complémentaire 1",
+    "source_url": "https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx",
+    "target": "child_income_q75_rank",
+    "target_scale": "100",
+    "usage": "initial_population_conditional_summary_or_calibration_target_only"
+  },
+  {
+    "cohort": "1990",
+    "data_file": "social/insee_ia73_complement1_rank_by_parent_ventile.csv",
+    "domain": [
+      "1",
+      "20"
+    ],
+    "evidence_kind": "observational_conditional_summary",
+    "families": [
+      {
+        "kind": "linear"
+      },
+      {
+        "kind": "hinges",
+        "knots": [
+          "5.75",
+          "10.5",
+          "15.25"
+        ]
+      }
+    ],
+    "feature": "parent_rank",
+    "forbidden_claims": [
+      "causal_effect_of_parent_income",
+      "deterministic_individual_future_income",
+      "validated_transfer_to_other_cohort_or_century"
+    ],
+    "group_field": "parent_income_ventile",
+    "hyperparameter_status": "numerical model-selection settings; not empirical world coefficients",
+    "id": "insee1990_q80",
+    "input_unit": "parent_income_ventile",
+    "lower_quantile_model": "insee1990_q75",
+    "output_bounds": [
+      "0",
+      "100"
+    ],
+    "output_unit": "percentile_rank",
+    "regularizations": [
+      "0.00000001",
+      "0.000001",
+      "0.0001"
+    ],
+    "source_feature": "parent_income_ventile",
+    "source_sheet": "Tableau complémentaire 1",
+    "source_url": "https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx",
+    "target": "child_income_q80_rank",
+    "target_scale": "100",
+    "usage": "initial_population_conditional_summary_or_calibration_target_only"
+  },
+  {
+    "cohort": "1990",
+    "data_file": "social/insee_ia73_complement1_rank_by_parent_ventile.csv",
+    "domain": [
+      "1",
+      "20"
+    ],
+    "evidence_kind": "observational_conditional_summary",
+    "families": [
+      {
+        "kind": "linear"
+      },
+      {
+        "kind": "hinges",
+        "knots": [
+          "5.75",
+          "10.5",
+          "15.25"
+        ]
+      }
+    ],
+    "feature": "parent_rank",
+    "forbidden_claims": [
+      "causal_effect_of_parent_income",
+      "deterministic_individual_future_income",
+      "validated_transfer_to_other_cohort_or_century"
+    ],
+    "group_field": "parent_income_ventile",
+    "hyperparameter_status": "numerical model-selection settings; not empirical world coefficients",
+    "id": "insee1990_q90",
+    "input_unit": "parent_income_ventile",
+    "lower_quantile_model": "insee1990_q80",
+    "output_bounds": [
+      "0",
+      "100"
+    ],
+    "output_unit": "percentile_rank",
+    "regularizations": [
+      "0.00000001",
+      "0.000001",
+      "0.0001"
+    ],
+    "source_feature": "parent_income_ventile",
+    "source_sheet": "Tableau complémentaire 1",
+    "source_url": "https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx",
+    "target": "child_income_q90_rank",
+    "target_scale": "100",
+    "usage": "initial_population_conditional_summary_or_calibration_target_only"
+  },
+  {
+    "cohort": "1990",
+    "data_file": "social/insee_ia73_complement1_rank_by_parent_ventile.csv",
+    "domain": [
+      "1",
+      "20"
+    ],
+    "evidence_kind": "observational_conditional_summary",
+    "families": [
+      {
+        "kind": "linear"
+      },
+      {
+        "kind": "hinges",
+        "knots": [
+          "5.75",
+          "10.5",
+          "15.25"
+        ]
+      }
+    ],
+    "feature": "parent_rank",
+    "forbidden_claims": [
+      "causal_effect_of_parent_income",
+      "deterministic_individual_future_income",
+      "validated_transfer_to_other_cohort_or_century"
+    ],
+    "group_field": "parent_income_ventile",
+    "hyperparameter_status": "numerical model-selection settings; not empirical world coefficients",
+    "id": "insee1990_mean",
+    "input_unit": "parent_income_ventile",
+    "lower_quantile_model": null,
+    "output_bounds": [
+      "0",
+      "100"
+    ],
+    "output_unit": "percentile_rank",
+    "regularizations": [
+      "0.00000001",
+      "0.000001",
+      "0.0001"
+    ],
+    "source_feature": "parent_income_ventile",
+    "source_sheet": "Tableau complémentaire 1",
+    "source_url": "https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx",
+    "target": "child_income_mean_rank",
+    "target_scale": "100",
+    "usage": "initial_population_conditional_summary_or_calibration_target_only"
+  },
+  {
+    "cohort": "1989–1992",
+    "data_file": "social/insee_ia73_complement2_rank_by_parent_centile.csv",
+    "domain": [
+      "1",
+      "100"
+    ],
+    "evidence_kind": "observational_conditional_summary",
+    "families": [
+      {
+        "kind": "linear"
+      },
+      {
+        "kind": "hinges",
+        "knots": [
+          "25.75",
+          "50.5",
+          "75.25"
+        ]
+      }
+    ],
+    "feature": "parent_rank",
+    "forbidden_claims": [
+      "causal_effect_of_parent_income",
+      "deterministic_individual_future_income",
+      "validated_transfer_to_other_cohort_or_century"
+    ],
+    "group_field": "parent_income_centile",
+    "hyperparameter_status": "numerical model-selection settings; not empirical world coefficients",
+    "id": "insee1989_1992_q10",
+    "input_unit": "parent_income_centile",
+    "lower_quantile_model": null,
+    "output_bounds": [
+      "0",
+      "100"
+    ],
+    "output_unit": "percentile_rank",
+    "regularizations": [
+      "0.00000001",
+      "0.000001",
+      "0.0001"
+    ],
+    "source_feature": "parent_income_centile",
+    "source_sheet": "Tableau complémentaire 2",
+    "source_url": "https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx",
+    "target": "child_income_q10_rank",
+    "target_scale": "100",
+    "usage": "initial_population_conditional_summary_or_calibration_target_only"
+  },
+  {
+    "cohort": "1989–1992",
+    "data_file": "social/insee_ia73_complement2_rank_by_parent_centile.csv",
+    "domain": [
+      "1",
+      "100"
+    ],
+    "evidence_kind": "observational_conditional_summary",
+    "families": [
+      {
+        "kind": "linear"
+      },
+      {
+        "kind": "hinges",
+        "knots": [
+          "25.75",
+          "50.5",
+          "75.25"
+        ]
+      }
+    ],
+    "feature": "parent_rank",
+    "forbidden_claims": [
+      "causal_effect_of_parent_income",
+      "deterministic_individual_future_income",
+      "validated_transfer_to_other_cohort_or_century"
+    ],
+    "group_field": "parent_income_centile",
+    "hyperparameter_status": "numerical model-selection settings; not empirical world coefficients",
+    "id": "insee1989_1992_q20",
+    "input_unit": "parent_income_centile",
+    "lower_quantile_model": "insee1989_1992_q10",
+    "output_bounds": [
+      "0",
+      "100"
+    ],
+    "output_unit": "percentile_rank",
+    "regularizations": [
+      "0.00000001",
+      "0.000001",
+      "0.0001"
+    ],
+    "source_feature": "parent_income_centile",
+    "source_sheet": "Tableau complémentaire 2",
+    "source_url": "https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx",
+    "target": "child_income_q20_rank",
+    "target_scale": "100",
+    "usage": "initial_population_conditional_summary_or_calibration_target_only"
+  },
+  {
+    "cohort": "1989–1992",
+    "data_file": "social/insee_ia73_complement2_rank_by_parent_centile.csv",
+    "domain": [
+      "1",
+      "100"
+    ],
+    "evidence_kind": "observational_conditional_summary",
+    "families": [
+      {
+        "kind": "linear"
+      },
+      {
+        "kind": "hinges",
+        "knots": [
+          "25.75",
+          "50.5",
+          "75.25"
+        ]
+      }
+    ],
+    "feature": "parent_rank",
+    "forbidden_claims": [
+      "causal_effect_of_parent_income",
+      "deterministic_individual_future_income",
+      "validated_transfer_to_other_cohort_or_century"
+    ],
+    "group_field": "parent_income_centile",
+    "hyperparameter_status": "numerical model-selection settings; not empirical world coefficients",
+    "id": "insee1989_1992_q25",
+    "input_unit": "parent_income_centile",
+    "lower_quantile_model": "insee1989_1992_q20",
+    "output_bounds": [
+      "0",
+      "100"
+    ],
+    "output_unit": "percentile_rank",
+    "regularizations": [
+      "0.00000001",
+      "0.000001",
+      "0.0001"
+    ],
+    "source_feature": "parent_income_centile",
+    "source_sheet": "Tableau complémentaire 2",
+    "source_url": "https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx",
+    "target": "child_income_q25_rank",
+    "target_scale": "100",
+    "usage": "initial_population_conditional_summary_or_calibration_target_only"
+  },
+  {
+    "cohort": "1989–1992",
+    "data_file": "social/insee_ia73_complement2_rank_by_parent_centile.csv",
+    "domain": [
+      "1",
+      "100"
+    ],
+    "evidence_kind": "observational_conditional_summary",
+    "families": [
+      {
+        "kind": "linear"
+      },
+      {
+        "kind": "hinges",
+        "knots": [
+          "25.75",
+          "50.5",
+          "75.25"
+        ]
+      }
+    ],
+    "feature": "parent_rank",
+    "forbidden_claims": [
+      "causal_effect_of_parent_income",
+      "deterministic_individual_future_income",
+      "validated_transfer_to_other_cohort_or_century"
+    ],
+    "group_field": "parent_income_centile",
+    "hyperparameter_status": "numerical model-selection settings; not empirical world coefficients",
+    "id": "insee1989_1992_median",
+    "input_unit": "parent_income_centile",
+    "lower_quantile_model": "insee1989_1992_q25",
+    "output_bounds": [
+      "0",
+      "100"
+    ],
+    "output_unit": "percentile_rank",
+    "regularizations": [
+      "0.00000001",
+      "0.000001",
+      "0.0001"
+    ],
+    "source_feature": "parent_income_centile",
+    "source_sheet": "Tableau complémentaire 2",
+    "source_url": "https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx",
+    "target": "child_income_median_rank",
+    "target_scale": "100",
+    "usage": "initial_population_conditional_summary_or_calibration_target_only"
+  },
+  {
+    "cohort": "1989–1992",
+    "data_file": "social/insee_ia73_complement2_rank_by_parent_centile.csv",
+    "domain": [
+      "1",
+      "100"
+    ],
+    "evidence_kind": "observational_conditional_summary",
+    "families": [
+      {
+        "kind": "linear"
+      },
+      {
+        "kind": "hinges",
+        "knots": [
+          "25.75",
+          "50.5",
+          "75.25"
+        ]
+      }
+    ],
+    "feature": "parent_rank",
+    "forbidden_claims": [
+      "causal_effect_of_parent_income",
+      "deterministic_individual_future_income",
+      "validated_transfer_to_other_cohort_or_century"
+    ],
+    "group_field": "parent_income_centile",
+    "hyperparameter_status": "numerical model-selection settings; not empirical world coefficients",
+    "id": "insee1989_1992_q75",
+    "input_unit": "parent_income_centile",
+    "lower_quantile_model": "insee1989_1992_median",
+    "output_bounds": [
+      "0",
+      "100"
+    ],
+    "output_unit": "percentile_rank",
+    "regularizations": [
+      "0.00000001",
+      "0.000001",
+      "0.0001"
+    ],
+    "source_feature": "parent_income_centile",
+    "source_sheet": "Tableau complémentaire 2",
+    "source_url": "https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx",
+    "target": "child_income_q75_rank",
+    "target_scale": "100",
+    "usage": "initial_population_conditional_summary_or_calibration_target_only"
+  },
+  {
+    "cohort": "1989–1992",
+    "data_file": "social/insee_ia73_complement2_rank_by_parent_centile.csv",
+    "domain": [
+      "1",
+      "100"
+    ],
+    "evidence_kind": "observational_conditional_summary",
+    "families": [
+      {
+        "kind": "linear"
+      },
+      {
+        "kind": "hinges",
+        "knots": [
+          "25.75",
+          "50.5",
+          "75.25"
+        ]
+      }
+    ],
+    "feature": "parent_rank",
+    "forbidden_claims": [
+      "causal_effect_of_parent_income",
+      "deterministic_individual_future_income",
+      "validated_transfer_to_other_cohort_or_century"
+    ],
+    "group_field": "parent_income_centile",
+    "hyperparameter_status": "numerical model-selection settings; not empirical world coefficients",
+    "id": "insee1989_1992_q80",
+    "input_unit": "parent_income_centile",
+    "lower_quantile_model": "insee1989_1992_q75",
+    "output_bounds": [
+      "0",
+      "100"
+    ],
+    "output_unit": "percentile_rank",
+    "regularizations": [
+      "0.00000001",
+      "0.000001",
+      "0.0001"
+    ],
+    "source_feature": "parent_income_centile",
+    "source_sheet": "Tableau complémentaire 2",
+    "source_url": "https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx",
+    "target": "child_income_q80_rank",
+    "target_scale": "100",
+    "usage": "initial_population_conditional_summary_or_calibration_target_only"
+  },
+  {
+    "cohort": "1989–1992",
+    "data_file": "social/insee_ia73_complement2_rank_by_parent_centile.csv",
+    "domain": [
+      "1",
+      "100"
+    ],
+    "evidence_kind": "observational_conditional_summary",
+    "families": [
+      {
+        "kind": "linear"
+      },
+      {
+        "kind": "hinges",
+        "knots": [
+          "25.75",
+          "50.5",
+          "75.25"
+        ]
+      }
+    ],
+    "feature": "parent_rank",
+    "forbidden_claims": [
+      "causal_effect_of_parent_income",
+      "deterministic_individual_future_income",
+      "validated_transfer_to_other_cohort_or_century"
+    ],
+    "group_field": "parent_income_centile",
+    "hyperparameter_status": "numerical model-selection settings; not empirical world coefficients",
+    "id": "insee1989_1992_q90",
+    "input_unit": "parent_income_centile",
+    "lower_quantile_model": "insee1989_1992_q80",
+    "output_bounds": [
+      "0",
+      "100"
+    ],
+    "output_unit": "percentile_rank",
+    "regularizations": [
+      "0.00000001",
+      "0.000001",
+      "0.0001"
+    ],
+    "source_feature": "parent_income_centile",
+    "source_sheet": "Tableau complémentaire 2",
+    "source_url": "https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx",
+    "target": "child_income_q90_rank",
+    "target_scale": "100",
+    "usage": "initial_population_conditional_summary_or_calibration_target_only"
+  },
+  {
+    "cohort": "1989–1992",
+    "data_file": "social/insee_ia73_complement2_rank_by_parent_centile.csv",
+    "domain": [
+      "1",
+      "100"
+    ],
+    "evidence_kind": "observational_conditional_summary",
+    "families": [
+      {
+        "kind": "linear"
+      },
+      {
+        "kind": "hinges",
+        "knots": [
+          "25.75",
+          "50.5",
+          "75.25"
+        ]
+      }
+    ],
+    "feature": "parent_rank",
+    "forbidden_claims": [
+      "causal_effect_of_parent_income",
+      "deterministic_individual_future_income",
+      "validated_transfer_to_other_cohort_or_century"
+    ],
+    "group_field": "parent_income_centile",
+    "hyperparameter_status": "numerical model-selection settings; not empirical world coefficients",
+    "id": "insee1989_1992_mean",
+    "input_unit": "parent_income_centile",
+    "lower_quantile_model": null,
+    "output_bounds": [
+      "0",
+      "100"
+    ],
+    "output_unit": "percentile_rank",
+    "regularizations": [
+      "0.00000001",
+      "0.000001",
+      "0.0001"
+    ],
+    "source_feature": "parent_income_centile",
+    "source_sheet": "Tableau complémentaire 2",
+    "source_url": "https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx",
+    "target": "child_income_mean_rank",
+    "target_scale": "100",
+    "usage": "initial_population_conditional_summary_or_calibration_target_only"
+  }
+]

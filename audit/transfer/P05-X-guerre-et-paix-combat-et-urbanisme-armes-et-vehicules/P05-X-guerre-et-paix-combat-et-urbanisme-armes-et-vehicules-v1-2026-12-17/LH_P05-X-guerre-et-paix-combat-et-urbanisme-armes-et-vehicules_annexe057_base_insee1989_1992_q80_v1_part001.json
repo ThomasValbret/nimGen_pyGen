@@ -1,0 +1,2185 @@
+{
+  "candidates": [
+    {
+      "accepted": true,
+      "export_checks": {
+        "critical_contexts": [
+          {
+            "parent_rank": "1"
+          },
+          {
+            "parent_rank": "103/4"
+          },
+          {
+            "parent_rank": "101/2"
+          },
+          {
+            "parent_rank": "301/4"
+          },
+          {
+            "parent_rank": "100"
+          }
+        ],
+        "quantile_order": true,
+        "synthetic_witnesses_are_empirical_evidence": false,
+        "whole_domain_method": "vertices of bounded cells split at every fixed knot; declared basis multi-affine within each cell",
+        "witnesses": []
+      },
+      "family": {
+        "kind": "linear"
+      },
+      "regularization": "0.00000001",
+      "solver": {
+        "candidate_coefficients": [
+          65.83379416679452,
+          25.53219222043041
+        ],
+        "certificate": {
+          "active_inequality_count": 0,
+          "complementarity_inf_norm": 0.0,
+          "complementarity_tolerance": 2e-07,
+          "dual_feasible": true,
+          "dual_solver": {
+            "message": "no active constraints",
+            "name": "none",
+            "success": true
+          },
+          "equality_count": 0,
+          "gradient_scale": 1.0,
+          "interpretation": "Numerical first-order optimality check for this convex problem; not empirical, causal, or statistical validation.",
+          "is_exact_proof": false,
+          "kind": "numerical_KKT",
+          "multipliers": [],
+          "objective_data_fit": 0.020446523516513517,
+          "objective_regularization": 4.9859812939768756e-05,
+          "passed": true,
+          "primal_feasible": true,
+          "stationarity_inf_norm": 3.2234685840709654e-17,
+          "stationarity_tolerance": 2e-07,
+          "strict_convexity_parameter": 2e-08
+        },
+        "diagnostics": {
+          "causal_identification_performed": false,
+          "empirical_validation_performed": false,
+          "parameters": 2,
+          "positive_weight_rows": 60,
+          "regularization": 1e-08,
+          "rows": 60,
+          "weighted_design_rank": 2
+        },
+        "feasibility": {
+          "absolute_tolerance": 1e-08,
+          "constraints": [
+            {
+              "bound": "lower",
+              "input_index": 0,
+              "label": "range@{\"parent_rank\": \"1\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": -65.83379416679452,
+              "normalized_bound": -0.0,
+              "tolerance": 7.583379416679452e-08,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "upper",
+              "input_index": 0,
+              "label": "range@{\"parent_rank\": \"1\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": 65.83379416679452,
+              "normalized_bound": 100.0,
+              "tolerance": 1.1e-07,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "lower",
+              "input_index": 1,
+              "label": "frozen_lower_quantile@{\"parent_rank\": \"1\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": -65.83379416679452,
+              "normalized_bound": -58.64849824915767,
+              "tolerance": 7.583379416679452e-08,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "lower",
+              "input_index": 2,
+              "label": "range@{\"parent_rank\": \"103/4\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": -72.21684222190213,
+              "normalized_bound": -0.0,
+              "tolerance": 8.221684222190213e-08,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "upper",
+              "input_index": 2,
+              "label": "range@{\"parent_rank\": \"103/4\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": 72.21684222190213,
+              "normalized_bound": 100.0,
+              "tolerance": 1.1e-07,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "lower",
+              "input_index": 3,
+              "label": "frozen_lower_quantile@{\"parent_rank\": \"103/4\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": -72.21684222190213,
+              "normalized_bound": -66.83390699781388,
+              "tolerance": 8.221684222190213e-08,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "lower",
+              "input_index": 4,
+              "label": "range@{\"parent_rank\": \"101/2\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": -78.59989027700972,
+              "normalized_bound": -0.0,
+              "tolerance": 8.859989027700972e-08,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "upper",
+              "input_index": 4,
+              "label": "range@{\"parent_rank\": \"101/2\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": 78.59989027700972,
+              "normalized_bound": 100.0,
+              "tolerance": 1.1e-07,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "lower",
+              "input_index": 5,
+              "label": "frozen_lower_quantile@{\"parent_rank\": \"101/2\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": -78.59989027700972,
+              "normalized_bound": -72.86528459559662,
+              "tolerance": 8.859989027700972e-08,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "lower",
+              "input_index": 6,
+              "label": "range@{\"parent_rank\": \"301/4\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": -84.98293833211733,
+              "normalized_bound": -0.0,
+              "tolerance": 9.498293833211733e-08,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "upper",
+              "input_index": 6,
+              "label": "range@{\"parent_rank\": \"301/4\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": 84.98293833211733,
+              "normalized_bound": 100.0,
+              "tolerance": 1.1e-07,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "lower",
+              "input_index": 7,
+              "label": "frozen_lower_quantile@{\"parent_rank\": \"301/4\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": -84.98293833211733,
+              "normalized_bound": -80.66470739471151,
+              "tolerance": 9.498293833211733e-08,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "lower",
+              "input_index": 8,
+              "label": "range@{\"parent_rank\": \"100\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": -91.36598638722492,
+              "normalized_bound": -0.0,
+              "tolerance": 1.0136598638722492e-07,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "upper",
+              "input_index": 8,
+              "label": "range@{\"parent_rank\": \"100\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": 91.36598638722492,
+              "normalized_bound": 100.0,
+              "tolerance": 1.1e-07,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "lower",
+              "input_index": 9,
+              "label": "frozen_lower_quantile@{\"parent_rank\": \"100\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": -91.36598638722492,
+              "normalized_bound": -90.68285844016037,
+              "tolerance": 1.0136598638722492e-07,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            }
+          ],
+          "max_violation": 0.0,
+          "max_violation_to_tolerance": 0.0,
+          "normalization": "each nonzero constraint row divided by its maximum absolute coefficient",
+          "passed": true,
+          "relative_tolerance": 1e-09
+        },
+        "message": "Accepted by independent numerical KKT checks",
+        "objective": 0.020496383329453288,
+        "solver": {
+          "augmented_rank": 2,
+          "feasibility_solver": {
+            "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+            "name": "scipy.optimize.linprog/highs",
+            "status": 0,
+            "success": true
+          },
+          "iterations": 0,
+          "name": "numpy.linalg.lstsq/augmented_ridge",
+          "success": true,
+          "versions": {
+            "numpy": "2.3.5",
+            "scipy": "1.17.0"
+          }
+        },
+        "status": "optimal_within_tolerance",
+        "success": true
+      },
+      "validation": {
+        "mae": 1.5354683104489453,
+        "max_abs_error": 3.8817722985035203,
+        "n_contexts": 20,
+        "rmse": 1.8145507726053176,
+        "sampling_uncertainty": "not supplied in source; not invented",
+        "unit": "percentile_rank"
+      }
+    },
+    {
+      "accepted": true,
+      "export_checks": {
+        "critical_contexts": [
+          {
+            "parent_rank": "1"
+          },
+          {
+            "parent_rank": "103/4"
+          },
+          {
+            "parent_rank": "101/2"
+          },
+          {
+            "parent_rank": "301/4"
+          },
+          {
+            "parent_rank": "100"
+          }
+        ],
+        "quantile_order": true,
+        "synthetic_witnesses_are_empirical_evidence": false,
+        "whole_domain_method": "vertices of bounded cells split at every fixed knot; declared basis multi-affine within each cell",
+        "witnesses": []
+      },
+      "family": {
+        "kind": "linear"
+      },
+      "regularization": "0.000001",
+      "solver": {
+        "candidate_coefficients": [
+          65.81579702538603,
+          25.546467350219526
+        ],
+        "certificate": {
+          "active_inequality_count": 0,
+          "complementarity_inf_norm": 0.0,
+          "complementarity_tolerance": 2e-07,
+          "dual_feasible": true,
+          "dual_solver": {
+            "message": "no active constraints",
+            "name": "none",
+            "success": true
+          },
+          "equality_count": 0,
+          "gradient_scale": 1.0,
+          "interpretation": "Numerical first-order optimality check for this convex problem; not empirical, causal, or statistical validation.",
+          "is_exact_proof": false,
+          "kind": "numerical_KKT",
+          "multipliers": [],
+          "objective_data_fit": 0.02044735153702988,
+          "objective_regularization": 0.004984341132162644,
+          "passed": true,
+          "primal_feasible": true,
+          "stationarity_inf_norm": 3.535041183388987e-16,
+          "stationarity_tolerance": 2e-07,
+          "strict_convexity_parameter": 2e-06
+        },
+        "diagnostics": {
+          "causal_identification_performed": false,
+          "empirical_validation_performed": false,
+          "parameters": 2,
+          "positive_weight_rows": 60,
+          "regularization": 1e-06,
+          "rows": 60,
+          "weighted_design_rank": 2
+        },
+        "feasibility": {
+          "absolute_tolerance": 1e-08,
+          "constraints": [
+            {
+              "bound": "lower",
+              "input_index": 0,
+              "label": "range@{\"parent_rank\": \"1\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": -65.81579702538603,
+              "normalized_bound": -0.0,
+              "tolerance": 7.581579702538603e-08,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "upper",
+              "input_index": 0,
+              "label": "range@{\"parent_rank\": \"1\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": 65.81579702538603,
+              "normalized_bound": 100.0,
+              "tolerance": 1.1e-07,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "lower",
+              "input_index": 1,
+              "label": "frozen_lower_quantile@{\"parent_rank\": \"1\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": -65.81579702538603,
+              "normalized_bound": -58.64849824915767,
+              "tolerance": 7.581579702538603e-08,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "lower",
+              "input_index": 2,
+              "label": "range@{\"parent_rank\": \"103/4\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": -72.20241386294092,
+              "normalized_bound": -0.0,
+              "tolerance": 8.220241386294091e-08,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "upper",
+              "input_index": 2,
+              "label": "range@{\"parent_rank\": \"103/4\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": 72.20241386294092,
+              "normalized_bound": 100.0,
+              "tolerance": 1.1e-07,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "lower",
+              "input_index": 3,
+              "label": "frozen_lower_quantile@{\"parent_rank\": \"103/4\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": -72.20241386294092,
+              "normalized_bound": -66.83390699781388,
+              "tolerance": 8.220241386294091e-08,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "lower",
+              "input_index": 4,
+              "label": "range@{\"parent_rank\": \"101/2\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": -78.5890307004958,
+              "normalized_bound": -0.0,
+              "tolerance": 8.85890307004958e-08,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "upper",
+              "input_index": 4,
+              "label": "range@{\"parent_rank\": \"101/2\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": 78.5890307004958,
+              "normalized_bound": 100.0,
+              "tolerance": 1.1e-07,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "lower",
+              "input_index": 5,
+              "label": "frozen_lower_quantile@{\"parent_rank\": \"101/2\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": -78.5890307004958,
+              "normalized_bound": -72.86528459559662,
+              "tolerance": 8.85890307004958e-08,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "lower",
+              "input_index": 6,
+              "label": "range@{\"parent_rank\": \"301/4\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": -84.97564753805068,
+              "normalized_bound": -0.0,
+              "tolerance": 9.497564753805069e-08,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "upper",
+              "input_index": 6,
+              "label": "range@{\"parent_rank\": \"301/4\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": 84.97564753805068,
+              "normalized_bound": 100.0,
+              "tolerance": 1.1e-07,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "lower",
+              "input_index": 7,
+              "label": "frozen_lower_quantile@{\"parent_rank\": \"301/4\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": -84.97564753805068,
+              "normalized_bound": -80.66470739471151,
+              "tolerance": 9.497564753805069e-08,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "lower",
+              "input_index": 8,
+              "label": "range@{\"parent_rank\": \"100\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": -91.36226437560556,
+              "normalized_bound": -0.0,
+              "tolerance": 1.0136226437560556e-07,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "upper",
+              "input_index": 8,
+              "label": "range@{\"parent_rank\": \"100\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": 91.36226437560556,
+              "normalized_bound": 100.0,
+              "tolerance": 1.1e-07,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "lower",
+              "input_index": 9,
+              "label": "frozen_lower_quantile@{\"parent_rank\": \"100\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": -91.36226437560556,
+              "normalized_bound": -90.68285844016037,
+              "tolerance": 1.0136226437560556e-07,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            }
+          ],
+          "max_violation": 0.0,
+          "max_violation_to_tolerance": 0.0,
+          "normalization": "each nonzero constraint row divided by its maximum absolute coefficient",
+          "passed": true,
+          "relative_tolerance": 1e-09
+        },
+        "message": "Accepted by independent numerical KKT checks",
+        "objective": 0.025431692669192527,
+        "solver": {
+          "augmented_rank": 2,
+          "feasibility_solver": {
+            "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+            "name": "scipy.optimize.linprog/highs",
+            "status": 0,
+            "success": true
+          },
+          "iterations": 0,
+          "name": "numpy.linalg.lstsq/augmented_ridge",
+          "success": true,
+          "versions": {
+            "numpy": "2.3.5",
+            "scipy": "1.17.0"
+          }
+        },
+        "status": "optimal_within_tolerance",
+        "success": true
+      },
+      "validation": {
+        "mae": 1.5316264549124867,
+        "max_abs_error": 3.894578483625054,
+        "n_contexts": 20,
+        "rmse": 1.8123849992133856,
+        "sampling_uncertainty": "not supplied in source; not invented",
+        "unit": "percentile_rank"
+      }
+    },
+    {
+      "accepted": true,
+      "export_checks": {
+        "critical_contexts": [
+          {
+            "parent_rank": "1"
+          },
+          {
+            "parent_rank": "103/4"
+          },
+          {
+            "parent_rank": "101/2"
+          },
+          {
+            "parent_rank": "301/4"
+          },
+          {
+            "parent_rank": "100"
+          }
+        ],
+        "quantile_order": true,
+        "synthetic_witnesses_are_empirical_evidence": false,
+        "whole_domain_method": "vertices of bounded cells split at every fixed knot; declared basis multi-affine within each cell",
+        "witnesses": []
+      },
+      "family": {
+        "kind": "linear"
+      },
+      "regularization": "0.0001",
+      "solver": {
+        "candidate_coefficients": [
+          64.22464828255701,
+          26.60988182546744
+        ],
+        "certificate": {
+          "active_inequality_count": 0,
+          "complementarity_inf_norm": 0.0,
+          "complementarity_tolerance": 2e-07,
+          "dual_feasible": true,
+          "dual_solver": {
+            "message": "no active constraints",
+            "name": "none",
+            "success": true
+          },
+          "equality_count": 0,
+          "gradient_scale": 1.0,
+          "interpretation": "Numerical first-order optimality check for this convex problem; not empirical, causal, or statistical validation.",
+          "is_exact_proof": false,
+          "kind": "numerical_KKT",
+          "multipliers": [],
+          "objective_data_fit": 0.02791427126211195,
+          "objective_regularization": 0.48328912577834954,
+          "passed": true,
+          "primal_feasible": true,
+          "stationarity_inf_norm": 2.1684043449710089e-16,
+          "stationarity_tolerance": 2e-07,
+          "strict_convexity_parameter": 0.0002
+        },
+        "diagnostics": {
+          "causal_identification_performed": false,
+          "empirical_validation_performed": false,
+          "parameters": 2,
+          "positive_weight_rows": 60,
+          "regularization": 0.0001,
+          "rows": 60,
+          "weighted_design_rank": 2
+        },
+        "feasibility": {
+          "absolute_tolerance": 1e-08,
+          "constraints": [
+            {
+              "bound": "lower",
+              "input_index": 0,
+              "label": "range@{\"parent_rank\": \"1\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": -64.22464828255701,
+              "normalized_bound": -0.0,
+              "tolerance": 7.422464828255701e-08,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "upper",
+              "input_index": 0,
+              "label": "range@{\"parent_rank\": \"1\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": 64.22464828255701,
+              "normalized_bound": 100.0,
+              "tolerance": 1.1e-07,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "lower",
+              "input_index": 1,
+              "label": "frozen_lower_quantile@{\"parent_rank\": \"1\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": -64.22464828255701,
+              "normalized_bound": -58.64849824915767,
+              "tolerance": 7.422464828255701e-08,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "lower",
+              "input_index": 2,
+              "label": "range@{\"parent_rank\": \"103/4\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": -70.87711873892387,
+              "normalized_bound": -0.0,
+              "tolerance": 8.087711873892386e-08,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "upper",
+              "input_index": 2,
+              "label": "range@{\"parent_rank\": \"103/4\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": 70.87711873892387,
+              "normalized_bound": 100.0,
+              "tolerance": 1.1e-07,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "lower",
+              "input_index": 3,
+              "label": "frozen_lower_quantile@{\"parent_rank\": \"103/4\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": -70.87711873892387,
+              "normalized_bound": -66.83390699781388,
+              "tolerance": 8.087711873892386e-08,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "lower",
+              "input_index": 4,
+              "label": "range@{\"parent_rank\": \"101/2\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": -77.52958919529073,
+              "normalized_bound": -0.0,
+              "tolerance": 8.752958919529073e-08,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "upper",
+              "input_index": 4,
+              "label": "range@{\"parent_rank\": \"101/2\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": 77.52958919529073,
+              "normalized_bound": 100.0,
+              "tolerance": 1.1e-07,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "lower",
+              "input_index": 5,
+              "label": "frozen_lower_quantile@{\"parent_rank\": \"101/2\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": -77.52958919529073,
+              "normalized_bound": -72.86528459559662,
+              "tolerance": 8.752958919529073e-08,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "lower",
+              "input_index": 6,
+              "label": "range@{\"parent_rank\": \"301/4\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": -84.1820596516576,
+              "normalized_bound": -0.0,
+              "tolerance": 9.41820596516576e-08,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "upper",
+              "input_index": 6,
+              "label": "range@{\"parent_rank\": \"301/4\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": 84.1820596516576,
+              "normalized_bound": 100.0,
+              "tolerance": 1.1e-07,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "lower",
+              "input_index": 7,
+              "label": "frozen_lower_quantile@{\"parent_rank\": \"301/4\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": -84.1820596516576,
+              "normalized_bound": -80.66470739471151,
+              "tolerance": 9.41820596516576e-08,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "lower",
+              "input_index": 8,
+              "label": "range@{\"parent_rank\": \"100\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": -90.83453010802445,
+              "normalized_bound": -0.0,
+              "tolerance": 1.0083453010802446e-07,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "upper",
+              "input_index": 8,
+              "label": "range@{\"parent_rank\": \"100\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": 90.83453010802445,
+              "normalized_bound": 100.0,
+              "tolerance": 1.1e-07,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "lower",
+              "input_index": 9,
+              "label": "frozen_lower_quantile@{\"parent_rank\": \"100\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": -90.83453010802445,
+              "normalized_bound": -90.68285844016037,
+              "tolerance": 1.0083453010802446e-07,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            }
+          ],
+          "max_violation": 0.0,
+          "max_violation_to_tolerance": 0.0,
+          "normalization": "each nonzero constraint row divided by its maximum absolute coefficient",
+          "passed": true,
+          "relative_tolerance": 1e-09
+        },
+        "message": "Accepted by independent numerical KKT checks",
+        "objective": 0.5112033970404615,
+        "solver": {
+          "augmented_rank": 2,
+          "feasibility_solver": {
+            "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+            "name": "scipy.optimize.linprog/highs",
+            "status": 0,
+            "success": true
+          },
+          "iterations": 0,
+          "name": "numpy.linalg.lstsq/augmented_ridge",
+          "success": true,
+          "versions": {
+            "numpy": "2.3.5",
+            "scipy": "1.17.0"
+          }
+        },
+        "status": "optimal_within_tolerance",
+        "success": true
+      },
+      "validation": {
+        "mae": 1.3545625756680664,
+        "max_abs_error": 5.099031053636651,
+        "n_contexts": 20,
+        "rmse": 1.9455813914332685,
+        "sampling_uncertainty": "not supplied in source; not invented",
+        "unit": "percentile_rank"
+      }
+    },
+    {
+      "accepted": true,
+      "export_checks": {
+        "critical_contexts": [
+          {
+            "parent_rank": "1"
+          },
+          {
+            "parent_rank": "103/4"
+          },
+          {
+            "parent_rank": "101/2"
+          },
+          {
+            "parent_rank": "301/4"
+          },
+          {
+            "parent_rank": "100"
+          }
+        ],
+        "quantile_order": true,
+        "synthetic_witnesses_are_empirical_evidence": false,
+        "whole_domain_method": "vertices of bounded cells split at every fixed knot; declared basis multi-affine within each cell",
+        "witnesses": []
+      },
+      "family": {
+        "kind": "hinges",
+        "knots": [
+          "25.75",
+          "50.5",
+          "75.25"
+        ]
+      },
+      "regularization": "0.00000001",
+      "solver": {
+        "candidate_coefficients": [
+          66.42604885966239,
+          24.809071373643388,
+          -4.913463660183372,
+          6.917000544284923,
+          8.774448251868941
+        ],
+        "certificate": {
+          "active_inequality_count": 0,
+          "complementarity_inf_norm": 0.0,
+          "complementarity_tolerance": 2e-07,
+          "dual_feasible": true,
+          "dual_solver": {
+            "message": "no active constraints",
+            "name": "none",
+            "success": true
+          },
+          "equality_count": 0,
+          "gradient_scale": 1.0,
+          "interpretation": "Numerical first-order optimality check for this convex problem; not empirical, causal, or statistical validation.",
+          "is_exact_proof": false,
+          "kind": "numerical_KKT",
+          "multipliers": [],
+          "objective_data_fit": 0.017229991068368603,
+          "objective_regularization": 5.176887953323093e-05,
+          "passed": true,
+          "primal_feasible": true,
+          "stationarity_inf_norm": 8.686284757610224e-16,
+          "stationarity_tolerance": 2e-07,
+          "strict_convexity_parameter": 2e-08
+        },
+        "diagnostics": {
+          "causal_identification_performed": false,
+          "empirical_validation_performed": false,
+          "parameters": 5,
+          "positive_weight_rows": 60,
+          "regularization": 1e-08,
+          "rows": 60,
+          "weighted_design_rank": 5
+        },
+        "feasibility": {
+          "absolute_tolerance": 1e-08,
+          "constraints": [
+            {
+              "bound": "lower",
+              "input_index": 0,
+              "label": "range@{\"parent_rank\": \"1\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": -66.42604885966239,
+              "normalized_bound": -0.0,
+              "tolerance": 7.64260488596624e-08,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "upper",
+              "input_index": 0,
+              "label": "range@{\"parent_rank\": \"1\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": 66.42604885966239,
+              "normalized_bound": 100.0,
+              "tolerance": 1.1e-07,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "lower",
+              "input_index": 1,
+              "label": "frozen_lower_quantile@{\"parent_rank\": \"1\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": -66.42604885966239,
+              "normalized_bound": -58.64849824915767,
+              "tolerance": 7.64260488596624e-08,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "lower",
+              "input_index": 2,
+              "label": "range@{\"parent_rank\": \"103/4\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": -72.62831670307324,
+              "normalized_bound": -0.0,
+              "tolerance": 8.262831670307324e-08,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "upper",
+              "input_index": 2,
+              "label": "range@{\"parent_rank\": \"103/4\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": 72.62831670307324,
+              "normalized_bound": 100.0,
+              "tolerance": 1.1e-07,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "lower",
+              "input_index": 3,
+              "label": "frozen_lower_quantile@{\"parent_rank\": \"103/4\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": -72.62831670307324,
+              "normalized_bound": -66.83390699781388,
+              "tolerance": 8.262831670307324e-08,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "lower",
+              "input_index": 4,
+              "label": "range@{\"parent_rank\": \"101/2\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": -77.60221863143823,
+              "normalized_bound": -0.0,
+              "tolerance": 8.760221863143824e-08,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "upper",
+              "input_index": 4,
+              "label": "range@{\"parent_rank\": \"101/2\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": 77.60221863143823,
+              "normalized_bound": 100.0,
+              "tolerance": 1.1e-07,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "lower",
+              "input_index": 5,
+              "label": "frozen_lower_quantile@{\"parent_rank\": \"101/2\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": -77.60221863143823,
+              "normalized_bound": -72.86528459559662,
+              "tolerance": 8.760221863143824e-08,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "lower",
+              "input_index": 6,
+              "label": "range@{\"parent_rank\": \"301/4\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": -84.30537069587447,
+              "normalized_bound": -0.0,
+              "tolerance": 9.430537069587448e-08,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "upper",
+              "input_index": 6,
+              "label": "range@{\"parent_rank\": \"301/4\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": 84.30537069587447,
+              "normalized_bound": 100.0,
+              "tolerance": 1.1e-07,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "lower",
+              "input_index": 7,
+              "label": "frozen_lower_quantile@{\"parent_rank\": \"301/4\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": -84.30537069587447,
+              "normalized_bound": -80.66470739471151,
+              "tolerance": 9.430537069587448e-08,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "lower",
+              "input_index": 8,
+              "label": "range@{\"parent_rank\": \"100\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": -93.20213482327794,
+              "normalized_bound": -0.0,
+              "tolerance": 1.0320213482327794e-07,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "upper",
+              "input_index": 8,
+              "label": "range@{\"parent_rank\": \"100\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": 93.20213482327794,
+              "normalized_bound": 100.0,
+              "tolerance": 1.1e-07,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "lower",
+              "input_index": 9,
+              "label": "frozen_lower_quantile@{\"parent_rank\": \"100\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": -93.20213482327794,
+              "normalized_bound": -90.68285844016037,
+              "tolerance": 1.0320213482327794e-07,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            }
+          ],
+          "max_violation": 0.0,
+          "max_violation_to_tolerance": 0.0,
+          "normalization": "each nonzero constraint row divided by its maximum absolute coefficient",
+          "passed": true,
+          "relative_tolerance": 1e-09
+        },
+        "message": "Accepted by independent numerical KKT checks",
+        "objective": 0.017281759947901834,
+        "solver": {
+          "augmented_rank": 5,
+          "feasibility_solver": {
+            "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+            "name": "scipy.optimize.linprog/highs",
+            "status": 0,
+            "success": true
+          },
+          "iterations": 0,
+          "name": "numpy.linalg.lstsq/augmented_ridge",
+          "success": true,
+          "versions": {
+            "numpy": "2.3.5",
+            "scipy": "1.17.0"
+          }
+        },
+        "status": "optimal_within_tolerance",
+        "success": true
+      },
+      "validation": {
+        "mae": 1.3829835883098434,
+        "max_abs_error": 4.110818784033583,
+        "n_contexts": 20,
+        "rmse": 1.735014589611048,
+        "sampling_uncertainty": "not supplied in source; not invented",
+        "unit": "percentile_rank"
+      }
+    },
+    {
+      "accepted": true,
+      "export_checks": {
+        "critical_contexts": [
+          {
+            "parent_rank": "1"
+          },
+          {
+            "parent_rank": "103/4"
+          },
+          {
+            "parent_rank": "101/2"
+          },
+          {
+            "parent_rank": "301/4"
+          },
+          {
+            "parent_rank": "100"
+          }
+        ],
+        "quantile_order": true,
+        "synthetic_witnesses_are_empirical_evidence": false,
+        "whole_domain_method": "vertices of bounded cells split at every fixed knot; declared basis multi-affine within each cell",
+        "witnesses": []
+      },
+      "family": {
+        "kind": "hinges",
+        "knots": [
+          "25.75",
+          "50.5",
+          "75.25"
+        ]
+      },
+      "regularization": "0.000001",
+      "solver": {
+        "candidate_coefficients": [
+          66.58430380914575,
+          23.414646322617763,
+          -2.522368941493712,
+          5.881156988708458,
+          8.277492974516223
+        ],
+        "certificate": {
+          "active_inequality_count": 0,
+          "complementarity_inf_norm": 0.0,
+          "complementarity_tolerance": 2e-07,
+          "dual_feasible": true,
+          "dual_solver": {
+            "message": "no active constraints",
+            "name": "none",
+            "success": true
+          },
+          "equality_count": 0,
+          "gradient_scale": 1.0,
+          "interpretation": "Numerical first-order optimality check for this convex problem; not empirical, causal, or statistical validation.",
+          "is_exact_proof": false,
+          "kind": "numerical_KKT",
+          "multipliers": [],
+          "objective_data_fit": 0.01726881402891789,
+          "objective_regularization": 0.005091182418707911,
+          "passed": true,
+          "primal_feasible": true,
+          "stationarity_inf_norm": 6.18293393914171e-16,
+          "stationarity_tolerance": 2e-07,
+          "strict_convexity_parameter": 2e-06
+        },
+        "diagnostics": {
+          "causal_identification_performed": false,
+          "empirical_validation_performed": false,
+          "parameters": 5,
+          "positive_weight_rows": 60,
+          "regularization": 1e-06,
+          "rows": 60,
+          "weighted_design_rank": 5
+        },
+        "feasibility": {
+          "absolute_tolerance": 1e-08,
+          "constraints": [
+            {
+              "bound": "lower",
+              "input_index": 0,
+              "label": "range@{\"parent_rank\": \"1\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": -66.58430380914575,
+              "normalized_bound": -0.0,
+              "tolerance": 7.658430380914575e-08,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "upper",
+              "input_index": 0,
+              "label": "range@{\"parent_rank\": \"1\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": 66.58430380914575,
+              "normalized_bound": 100.0,
+              "tolerance": 1.1e-07,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "lower",
+              "input_index": 1,
+              "label": "frozen_lower_quantile@{\"parent_rank\": \"1\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": -66.58430380914575,
+              "normalized_bound": -58.64849824915767,
+              "tolerance": 7.658430380914575e-08,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "lower",
+              "input_index": 2,
+              "label": "range@{\"parent_rank\": \"103/4\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": -72.4379653898002,
+              "normalized_bound": -0.0,
+              "tolerance": 8.24379653898002e-08,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "upper",
+              "input_index": 2,
+              "label": "range@{\"parent_rank\": \"103/4\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": 72.4379653898002,
+              "normalized_bound": 100.0,
+              "tolerance": 1.1e-07,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "lower",
+              "input_index": 3,
+              "label": "frozen_lower_quantile@{\"parent_rank\": \"103/4\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": -72.4379653898002,
+              "normalized_bound": -66.83390699781388,
+              "tolerance": 8.24379653898002e-08,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "lower",
+              "input_index": 4,
+              "label": "range@{\"parent_rank\": \"101/2\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": -77.6610347350812,
+              "normalized_bound": -0.0,
+              "tolerance": 8.766103473508121e-08,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "upper",
+              "input_index": 4,
+              "label": "range@{\"parent_rank\": \"101/2\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": 77.6610347350812,
+              "normalized_bound": 100.0,
+              "tolerance": 1.1e-07,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "lower",
+              "input_index": 5,
+              "label": "frozen_lower_quantile@{\"parent_rank\": \"101/2\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": -77.6610347350812,
+              "normalized_bound": -72.86528459559662,
+              "tolerance": 8.766103473508121e-08,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "lower",
+              "input_index": 6,
+              "label": "range@{\"parent_rank\": \"301/4\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": -84.35439332753933,
+              "normalized_bound": -0.0,
+              "tolerance": 9.435439332753932e-08,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "upper",
+              "input_index": 6,
+              "label": "range@{\"parent_rank\": \"301/4\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": 84.35439332753933,
+              "normalized_bound": 100.0,
+              "tolerance": 1.1e-07,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "lower",
+              "input_index": 7,
+              "label": "frozen_lower_quantile@{\"parent_rank\": \"301/4\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": -84.35439332753933,
+              "normalized_bound": -80.66470739471151,
+              "tolerance": 9.435439332753932e-08,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "lower",
+              "input_index": 8,
+              "label": "range@{\"parent_rank\": \"100\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": -93.11712516362653,
+              "normalized_bound": -0.0,
+              "tolerance": 1.0311712516362653e-07,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "upper",
+              "input_index": 8,
+              "label": "range@{\"parent_rank\": \"100\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": 93.11712516362653,
+              "normalized_bound": 100.0,
+              "tolerance": 1.1e-07,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "lower",
+              "input_index": 9,
+              "label": "frozen_lower_quantile@{\"parent_rank\": \"100\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": -93.11712516362653,
+              "normalized_bound": -90.68285844016037,
+              "tolerance": 1.0311712516362653e-07,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            }
+          ],
+          "max_violation": 0.0,
+          "max_violation_to_tolerance": 0.0,
+          "normalization": "each nonzero constraint row divided by its maximum absolute coefficient",
+          "passed": true,
+          "relative_tolerance": 1e-09
+        },
+        "message": "Accepted by independent numerical KKT checks",
+        "objective": 0.0223599964476258,
+        "solver": {
+          "augmented_rank": 5,
+          "feasibility_solver": {
+            "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+            "name": "scipy.optimize.linprog/highs",
+            "status": 0,
+            "success": true
+          },
+          "iterations": 0,
+          "name": "numpy.linalg.lstsq/augmented_ridge",
+          "success": true,
+          "versions": {
+            "numpy": "2.3.5",
+            "scipy": "1.17.0"
+          }
+        },
+        "status": "optimal_within_tolerance",
+        "success": true
+      },
+      "validation": {
+        "mae": 1.3891059978719646,
+        "max_abs_error": 4.187912180526624,
+        "n_contexts": 20,
+        "rmse": 1.742129146571436,
+        "sampling_uncertainty": "not supplied in source; not invented",
+        "unit": "percentile_rank"
+      }
+    },
+    {
+      "accepted": true,
+      "export_checks": {
+        "critical_contexts": [
+          {
+            "parent_rank": "1"
+          },
+          {
+            "parent_rank": "103/4"
+          },
+          {
+            "parent_rank": "101/2"
+          },
+          {
+            "parent_rank": "301/4"
+          },
+          {
+            "parent_rank": "100"
+          }
+        ],
+        "quantile_order": true,
+        "synthetic_witnesses_are_empirical_evidence": false,
+        "whole_domain_method": "vertices of bounded cells split at every fixed knot; declared basis multi-affine within each cell",
+        "witnesses": []
+      },
+      "family": {
+        "kind": "hinges",
+        "knots": [
+          "25.75",
+          "50.5",
+          "75.25"
+        ]
+      },
+      "regularization": "0.0001",
+      "solver": {
+        "candidate_coefficients": [
+          64.95684603345,
+          20.16447301002109,
+          7.475387461671312,
+          2.650783241556654,
+          1.0583858846472052
+        ],
+        "certificate": {
+          "active_inequality_count": 0,
+          "complementarity_inf_norm": 0.0,
+          "complementarity_tolerance": 2e-07,
+          "dual_feasible": true,
+          "dual_solver": {
+            "message": "no active constraints",
+            "name": "none",
+            "success": true
+          },
+          "equality_count": 0,
+          "gradient_scale": 1.0,
+          "interpretation": "Numerical first-order optimality check for this convex problem; not empirical, causal, or statistical validation.",
+          "is_exact_proof": false,
+          "kind": "numerical_KKT",
+          "multipliers": [],
+          "objective_data_fit": 0.02882915880179448,
+          "objective_regularization": 0.469002606856185,
+          "passed": true,
+          "primal_feasible": true,
+          "stationarity_inf_norm": 1.214306433183765e-16,
+          "stationarity_tolerance": 2e-07,
+          "strict_convexity_parameter": 0.0002
+        },
+        "diagnostics": {
+          "causal_identification_performed": false,
+          "empirical_validation_performed": false,
+          "parameters": 5,
+          "positive_weight_rows": 60,
+          "regularization": 0.0001,
+          "rows": 60,
+          "weighted_design_rank": 5
+        },
+        "feasibility": {
+          "absolute_tolerance": 1e-08,
+          "constraints": [
+            {
+              "bound": "lower",
+              "input_index": 0,
+              "label": "range@{\"parent_rank\": \"1\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": -64.95684603345,
+              "normalized_bound": -0.0,
+              "tolerance": 7.495684603345e-08,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "upper",
+              "input_index": 0,
+              "label": "range@{\"parent_rank\": \"1\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": 64.95684603345,
+              "normalized_bound": 100.0,
+              "tolerance": 1.1e-07,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "lower",
+              "input_index": 1,
+              "label": "frozen_lower_quantile@{\"parent_rank\": \"1\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": -64.95684603345,
+              "normalized_bound": -58.64849824915767,
+              "tolerance": 7.495684603345e-08,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "lower",
+              "input_index": 2,
+              "label": "range@{\"parent_rank\": \"103/4\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": -69.99796428595528,
+              "normalized_bound": -0.0,
+              "tolerance": 7.999796428595528e-08,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "upper",
+              "input_index": 2,
+              "label": "range@{\"parent_rank\": \"103/4\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": 69.99796428595528,
+              "normalized_bound": 100.0,
+              "tolerance": 1.1e-07,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "lower",
+              "input_index": 3,
+              "label": "frozen_lower_quantile@{\"parent_rank\": \"103/4\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": -69.99796428595528,
+              "normalized_bound": -66.83390699781388,
+              "tolerance": 7.999796428595528e-08,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "lower",
+              "input_index": 4,
+              "label": "range@{\"parent_rank\": \"101/2\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": -76.90792940387837,
+              "normalized_bound": -0.0,
+              "tolerance": 8.690792940387837e-08,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "upper",
+              "input_index": 4,
+              "label": "range@{\"parent_rank\": \"101/2\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": 76.90792940387837,
+              "normalized_bound": 100.0,
+              "tolerance": 1.1e-07,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "lower",
+              "input_index": 5,
+              "label": "frozen_lower_quantile@{\"parent_rank\": \"101/2\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": -76.90792940387837,
+              "normalized_bound": -72.86528459559662,
+              "tolerance": 8.690792940387837e-08,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "lower",
+              "input_index": 6,
+              "label": "range@{\"parent_rank\": \"301/4\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": -84.48059033219064,
+              "normalized_bound": -0.0,
+              "tolerance": 9.448059033219064e-08,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "upper",
+              "input_index": 6,
+              "label": "range@{\"parent_rank\": \"301/4\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": 84.48059033219064,
+              "normalized_bound": 100.0,
+              "tolerance": 1.1e-07,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "lower",
+              "input_index": 7,
+              "label": "frozen_lower_quantile@{\"parent_rank\": \"301/4\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": -84.48059033219064,
+              "normalized_bound": -80.66470739471151,
+              "tolerance": 9.448059033219064e-08,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "lower",
+              "input_index": 8,
+              "label": "range@{\"parent_rank\": \"100\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": -92.3178477316647,
+              "normalized_bound": -0.0,
+              "tolerance": 1.0231784773166471e-07,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "upper",
+              "input_index": 8,
+              "label": "range@{\"parent_rank\": \"100\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": 92.3178477316647,
+              "normalized_bound": 100.0,
+              "tolerance": 1.1e-07,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            },
+            {
+              "bound": "lower",
+              "input_index": 9,
+              "label": "frozen_lower_quantile@{\"parent_rank\": \"100\"}",
+              "normalization_scale": 1.0,
+              "normalized_activity": -92.3178477316647,
+              "normalized_bound": -90.68285844016037,
+              "tolerance": 1.0231784773166471e-07,
+              "violation": 0.0,
+              "violation_to_tolerance": 0.0
+            }
+          ],
+          "max_violation": 0.0,
+          "max_violation_to_tolerance": 0.0,
+          "normalization": "each nonzero constraint row divided by its maximum absolute coefficient",
+          "passed": true,
+          "relative_tolerance": 1e-09
+        },
+        "message": "Accepted by independent numerical KKT checks",
+        "objective": 0.4978317656579795,
+        "solver": {
+          "augmented_rank": 5,
+          "feasibility_solver": {
+            "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+            "name": "scipy.optimize.linprog/highs",
+            "status": 0,
+            "success": true
+          },
+          "iterations": 0,
+          "name": "numpy.linalg.lstsq/augmented_ridge",
+          "success": true,
+          "versions": {
+            "numpy": "2.3.5",
+            "scipy": "1.17.0"
+          }
+        },
+        "status": "optimal_within_tolerance",
+        "success": true
+      },
+      "validation": {
+        "mae": 1.3980817027206995,
+        "max_abs_error": 5.861142478625126,
+        "n_contexts": 20,
+        "rmse": 2.0551521849840926,
+        "sampling_uncertainty": "not supplied in source; not invented",
+        "unit": "percentile_rank"
+      }
+    }
+  ],
+  "counts": {
+    "test": 20,
+    "train": 60,
+    "validation": 20
+  },
+  "environment": {
+    "numpy": "2.3.5",
+    "python": "3.12.16",
+    "scipy": "1.17.0"
+  },
+  "id": "insee1989_1992_q80",
+  "job_digest": "2a8bc27688f0fae1ae6ae295fa60246a80ef7f9fa1e00afbadbb873714c1b906",
+  "other_outputs_retrained": false,
+  "partition_contract": {
+    "assignments": {
+      "1": "train",
+      "10": "train",
+      "100": "train",
+      "11": "train",
+      "12": "validation",
+      "13": "train",
+      "14": "test",
+      "15": "train",
+      "16": "train",
+      "17": "validation",
+      "18": "train",
+      "19": "test",
+      "2": "validation",
+      "20": "train",
+      "21": "train",
+      "22": "validation",
+      "23": "train",
+      "24": "test",
+      "25": "train",
+      "26": "train",
+      "27": "validation",
+      "28": "train",
+      "29": "test",
+      "3": "train",
+      "30": "train",
+      "31": "train",
+      "32": "validation",
+      "33": "train",
+      "34": "test",
+      "35": "train",
+      "36": "train",
+      "37": "validation",
+      "38": "train",
+      "39": "test",
+      "4": "test",
+      "40": "train",
+      "41": "train",
+      "42": "validation",
+      "43": "train",
+      "44": "test",
+      "45": "train",
+      "46": "train",
+      "47": "validation",
+      "48": "train",
+      "49": "test",
+      "5": "train",
+      "50": "train",
+      "51": "train",
+      "52": "validation",
+      "53": "train",
+      "54": "test",
+      "55": "train",
+      "56": "train",
+      "57": "validation",
+      "58": "train",
+      "59": "test",
+      "6": "train",
+      "60": "train",
+      "61": "train",
+      "62": "validation",
+      "63": "train",
+      "64": "test",
+      "65": "train",
+      "66": "train",
+      "67": "validation",
+      "68": "train",
+      "69": "test",
+      "7": "validation",
+      "70": "train",
+      "71": "train",
+      "72": "validation",
+      "73": "train",
+      "74": "test",
+      "75": "train",
+      "76": "train",
+      "77": "validation",
+      "78": "train",
+      "79": "test",
+      "8": "train",
+      "80": "train",
+      "81": "train",
+      "82": "validation",
+      "83": "train",
+      "84": "test",
+      "85": "train",
+      "86": "train",
+      "87": "validation",
+      "88": "train",
+      "89": "test",
+      "9": "test",
+      "90": "train",
+      "91": "train",
+      "92": "validation",
+      "93": "train",
+      "94": "test",
+      "95": "train",
+      "96": "train",
+      "97": "validation",
+      "98": "train",
+      "99": "test"
+    },
+    "group_field": "parent_income_centile",
+    "schema_version": "1",
+    "scope": "same-source evidence-group partition; not independent-population validation",
+    "source_sha256": "245963455e890c57a115f5cf1ed85adcae1253da561f31448d33f2bb0220896e",
+    "split_field": null
+  },
+  "partitions": {
+    "1": "train",
+    "10": "train",
+    "100": "train",
+    "11": "train",
+    "12": "validation",
+    "13": "train",
+    "14": "test",
+    "15": "train",
+    "16": "train",
+    "17": "validation",
+    "18": "train",
+    "19": "test",
+    "2": "validation",
+    "20": "train",
+    "21": "train",
+    "22": "validation",
+    "23": "train",
+    "24": "test",
+    "25": "train",
+    "26": "train",
+    "27": "validation",
+    "28": "train",
+    "29": "test",
+    "3": "train",
+    "30": "train",
+    "31": "train",
+    "32": "validation",
+    "33": "train",
+    "34": "test",
+    "35": "train",
+    "36": "train",
+    "37": "validation",
+    "38": "train",
+    "39": "test",
+    "4": "test",
+    "40": "train",
+    "41": "train",
+    "42": "validation",
+    "43": "train",
+    "44": "test",
+    "45": "train",
+    "46": "train",
+    "47": "validation",
+    "48": "train",
+    "49": "test",
+    "5": "train",
+    "50": "train",
+    "51": "train",
+    "52": "validation",
+    "53": "train",
+    "54": "test",
+    "55": "train",
+    "56": "train",
+    "57": "validation",
+    "58": "train",
+    "59": "test",
+    "6": "train",
+    "60": "train",
+    "61": "train",
+    "62": "validation",
+    "63": "train",
+    "64": "test",
+    "65": "train",
+    "66": "train",
+    "67": "validation",
+    "68": "train",
+    "69": "test",
+    "7": "validation",
+    "70": "train",
+    "71": "train",
+    "72": "validation",
+    "73": "train",
+    "74": "test",
+    "75": "train",
+    "76": "train",
+    "77": "validation",
+    "78": "train",
+    "79": "test",
+    "8": "train",
+    "80": "train",
+    "81": "train",
+    "82": "validation",
+    "83": "train",
+    "84": "test",
+    "85": "train",
+    "86": "train",
+    "87": "validation",
+    "88": "train",
+    "89": "test",
+    "9": "test",
+    "90": "train",
+    "91": "train",
+    "92": "validation",
+    "93": "train",
+    "94": "test",
+    "95": "train",
+    "96": "train",
+    "97": "validation",
+    "98": "train",
+    "99": "test"
+  },
+  "previous_model_sha256": "680d14706d481cdaa659505f4fce55b92bd4d27ba5519d37036d0b692375e3ae",
+  "selected": {
+    "accepted": true,
+    "export_checks": {
+      "critical_contexts": [
+        {
+          "parent_rank": "1"
+        },
+        {
+          "parent_rank": "103/4"
+        },
+        {
+          "parent_rank": "101/2"
+        },
+        {
+          "parent_rank": "301/4"
+        },
+        {
+          "parent_rank": "100"
+        }
+      ],
+      "quantile_order": true,
+      "synthetic_witnesses_are_empirical_evidence": false,
+      "whole_domain_method": "vertices of bounded cells split at every fixed knot; declared basis multi-affine within each cell",
+      "witnesses": []
+    },
+    "family": {
+      "kind": "hinges",
+      "knots": [
+        "25.75",
+        "50.5",
+        "75.25"
+      ]
+    },
+    "regularization": "0.00000001",
+    "solver": {
+      "candidate_coefficients": [
+        66.42604885966239,
+        24.809071373643388,
+        -4.913463660183372,
+        6.917000544284923,
+        8.774448251868941
+      ],
+      "certificate": {
+        "active_inequality_count": 0,
+        "complementarity_inf_norm": 0.0,
+        "complementarity_tolerance": 2e-07,
+        "dual_feasible": true,
+        "dual_solver": {
+          "message": "no active constraints",
+          "name": "none",
+          "success": true
+        },
+        "equality_count": 0,
+        "gradient_scale": 1.0,
+        "interpretation": "Numerical first-order optimality check for this convex problem; not empirical, causal, or statistical validation.",
+        "is_exact_proof": false,
+        "kind": "numerical_KKT",
+        "multipliers": [],
+        "objective_data_fit": 0.017229991068368603,
+        "objective_regularization": 5.176887953323093e-05,
+        "passed": true,
+        "primal_feasible": true,
+        "stationarity_inf_norm": 8.686284757610224e-16,
+        "stationarity_tolerance": 2e-07,
+        "strict_convexity_parameter": 2e-08
+      },
+      "diagnostics": {
+        "causal_identification_performed": false,
+        "empirical_validation_performed": false,
+        "parameters": 5,
+        "positive_weight_rows": 60,
+        "regularization": 1e-08,
+        "rows": 60,
+        "weighted_design_rank": 5
+      },
+      "feasibility": {
+        "absolute_tolerance": 1e-08,
+        "constraints": [
+          {
+            "bound": "lower",
+            "input_index": 0,
+            "label": "range@{\"parent_rank\": \"1\"}",
+            "normalization_scale": 1.0,
+            "normalized_activity": -66.42604885966239,
+            "normalized_bound": -0.0,
+            "tolerance": 7.64260488596624e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 0,
+            "label": "range@{\"parent_rank\": \"1\"}",
+            "normalization_scale": 1.0,
+            "normalized_activity": 66.42604885966239,
+            "normalized_bound": 100.0,
+            "tolerance": 1.1e-07,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 1,
+            "label": "frozen_lower_quantile@{\"parent_rank\": \"1\"}",
+            "normalization_scale": 1.0,
+            "normalized_activity": -66.42604885966239,
+            "normalized_bound": -58.64849824915767,
+            "tolerance": 7.64260488596624e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 2,
+            "label": "range@{\"parent_rank\": \"103/4\"}",
+            "normalization_scale": 1.0,
+            "normalized_activity": -72.62831670307324,
+            "normalized_bound": -0.0,
+            "tolerance": 8.262831670307324e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 2,
+            "label": "range@{\"parent_rank\": \"103/4\"}",
+            "normalization_scale": 1.0,
+            "normalized_activity": 72.62831670307324,
+            "normalized_bound": 100.0,
+            "tolerance": 1.1e-07,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 3,
+            "label": "frozen_lower_quantile@{\"parent_rank\": \"103/4\"}",
+            "normalization_scale": 1.0,
+            "normalized_activity": -72.62831670307324,
+            "normalized_bound": -66.83390699781388,
+            "tolerance": 8.262831670307324e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 4,
+            "label": "range@{\"parent_rank\": \"101/2\"}",
+            "normalization_scale": 1.0,
+            "normalized_activity": -77.60221863143823,
+            "normalized_bound": -0.0,
+            "tolerance": 8.760221863143824e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 4,
+            "label": "range@{\"parent_rank\": \"101/2\"}",
+            "normalization_scale": 1.0,
+            "normalized_activity": 77.60221863143823,
+            "normalized_bound": 100.0,
+            "tolerance": 1.1e-07,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 5,
+            "label": "frozen_lower_quantile@{\"parent_rank\": \"101/2\"}",
+            "normalization_scale": 1.0,
+            "normalized_activity": -77.60221863143823,
+            "normalized_bound": -72.86528459559662,
+            "tolerance": 8.760221863143824e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 6,
+            "label": "range@{\"parent_rank\": \"301/4\"}",
+            "normalization_scale": 1.0,
+            "normalized_activity": -84.30537069587447,
+            "normalized_bound": -0.0,
+            "tolerance": 9.430537069587448e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 6,
+            "label": "range@{\"parent_rank\": \"301/4\"}",
+            "normalization_scale": 1.0,
+            "normalized_activity": 84.30537069587447,
+            "normalized_bound": 100.0,
+            "tolerance": 1.1e-07,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 7,
+            "label": "frozen_lower_quantile@{\"parent_rank\": \"301/4\"}",
+            "normalization_scale": 1.0,
+            "normalized_activity": -84.30537069587447,
+            "normalized_bound": -80.66470739471151,
+            "tolerance": 9.430537069587448e-08,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 8,
+            "label": "range@{\"parent_rank\": \"100\"}",
+            "normalization_scale": 1.0,
+            "normalized_activity": -93.20213482327794,
+            "normalized_bound": -0.0,
+            "tolerance": 1.0320213482327794e-07,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "upper",
+            "input_index": 8,
+            "label": "range@{\"parent_rank\": \"100\"}",
+            "normalization_scale": 1.0,
+            "normalized_activity": 93.20213482327794,
+            "normalized_bound": 100.0,
+            "tolerance": 1.1e-07,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          },
+          {
+            "bound": "lower",
+            "input_index": 9,
+            "label": "frozen_lower_quantile@{\"parent_rank\": \"100\"}",
+            "normalization_scale": 1.0,
+            "normalized_activity": -93.20213482327794,
+            "normalized_bound": -90.68285844016037,
+            "tolerance": 1.0320213482327794e-07,
+            "violation": 0.0,
+            "violation_to_tolerance": 0.0
+          }
+        ],
+        "max_violation": 0.0,
+        "max_violation_to_tolerance": 0.0,
+        "normalization": "each nonzero constraint row divided by its maximum absolute coefficient",
+        "passed": true,
+        "relative_tolerance": 1e-09
+      },
+      "message": "Accepted by independent numerical KKT checks",
+      "objective": 0.017281759947901834,
+      "solver": {
+        "augmented_rank": 5,
+        "feasibility_solver": {
+          "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "name": "scipy.optimize.linprog/highs",
+          "status": 0,
+          "success": true
+        },
+        "iterations": 0,
+        "name": "numpy.linalg.lstsq/augmented_ridge",
+        "success": true,
+        "versions": {
+          "numpy": "2.3.5",
+          "scipy": "1.17.0"
+        }
+      },
+      "status": "optimal_within_tolerance",
+      "success": true
+    },
+    "validation": {
+      "mae": 1.3829835883098434,
+      "max_abs_error": 4.110818784033583,
+      "n_contexts": 20,
+      "rmse": 1.735014589611048,
+      "sampling_uncertainty": "not supplied in source; not invented",
+      "unit": "percentile_rank"
+    }
+  },
+  "source_file": "social/insee_ia73_complement2_rank_by_parent_centile.csv",
+  "source_sha256": "245963455e890c57a115f5cf1ed85adcae1253da561f31448d33f2bb0220896e",
+  "status": "FITTED_OBSERVATIONAL",
+  "test": {
+    "mae": 1.0959862354499463,
+    "max_abs_error": 3.704058642677822,
+    "n_contexts": 20,
+    "rmse": 1.4935225482162515,
+    "sampling_uncertainty": "not supplied in source; not invented",
+    "unit": "percentile_rank"
+  },
+  "test_kind": "held-out evidence groups in the supplied dataset; not external population or causal validation",
+  "train": {
+    "mae": 1.4411398237184243,
+    "max_abs_error": 3.927242220746095,
+    "n_contexts": 60,
+    "rmse": 1.6945988251091866,
+    "sampling_uncertainty": "not supplied in source; not invented",
+    "unit": "percentile_rank"
+  }
+}

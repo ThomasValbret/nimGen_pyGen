@@ -1,0 +1,30 @@
+{
+  "status": "PARTIAL",
+  "scope": "P03-R v1 / G1R scoped logical decision register and unified interfaces",
+  "structural": "PASS: 3632 candidates, 158 protected, 234 mechanisms, 1363 port occurrences, 234 P04 mechanism routes; zero structural errors",
+  "decisions": "20 scoped P01-A decisions + 2 KEEP + 5 P03-R decisions; residual A kept, no claim of empirical validation",
+  "boundary": {
+    "status": "PASS_FIXTURE_ONLY",
+    "passed": 54,
+    "total": 54,
+    "initial": 51,
+    "regression": "One failure found by expanded test, fixed, all 54 passed; initial receipt retained."
+  },
+  "inputs": "G2 ZIP verified bytewise via Git tree reconstruction; b2 manifest/CRC verified; archive path divergences explicitly tracked in source_manifest.json",
+  "open": {
+    "adapter_targets": 37,
+    "adapter_inputs": 175,
+    "non_M40_profiles": 194,
+    "temporal_overlay_rows": 335,
+    "authority_instance": "OPEN",
+    "runtime_integration": "OPEN",
+    "D3": "OPEN (Nim CI not probative)",
+    "R2": "OPEN",
+    "production_native_profile": "OPEN",
+    "empirical_calibration": "OPEN",
+    "human_playability": "OPEN",
+    "full_world_6layer": "OPEN"
+  },
+  "retention": "No source registers mutated; no merge to main; P04 prior lawful results KEEP; only representation protocol changes trigger scoped retest.",
+  "publication": "See manifest parts and publication verification; immutable Git refs in source_manifest.json."
+}

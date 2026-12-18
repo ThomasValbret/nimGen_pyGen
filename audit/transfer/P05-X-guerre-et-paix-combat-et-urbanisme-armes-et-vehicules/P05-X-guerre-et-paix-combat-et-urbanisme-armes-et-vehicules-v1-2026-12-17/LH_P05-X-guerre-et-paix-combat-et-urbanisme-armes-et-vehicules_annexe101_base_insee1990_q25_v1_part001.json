@@ -1,0 +1,120 @@
+{
+  "basis": [
+    {
+      "kind": "constant"
+    },
+    {
+      "feature": "parent_rank",
+      "kind": "linear",
+      "offset": "1",
+      "scale": "19"
+    },
+    {
+      "feature": "parent_rank",
+      "kind": "hinge",
+      "knot": "5.75",
+      "scale": "19"
+    },
+    {
+      "feature": "parent_rank",
+      "kind": "hinge",
+      "knot": "10.5",
+      "scale": "19"
+    },
+    {
+      "feature": "parent_rank",
+      "kind": "hinge",
+      "knot": "15.25",
+      "scale": "19"
+    }
+  ],
+  "causal_incidence_validated": false,
+  "coefficient_rounding": "17 significant decimal digits; exact rational evaluation afterwards",
+  "coefficients": [
+    "13.745309947331764",
+    "31.695272668255384",
+    "-6.3635345760354207",
+    "-8.5610452083474122",
+    "4.8786213665433316"
+  ],
+  "dependencies": {
+    "insee1990_q20": "544c32bbe6c253b870ac9433623f3998cfd7c9c74eed5d91d6a1cb9019b74917"
+  },
+  "evidence_kind": "observational_conditional_summary",
+  "family": {
+    "kind": "hinges",
+    "knots": [
+      "5.75",
+      "10.5",
+      "15.25"
+    ]
+  },
+  "fitting_code_sha256": {
+    "fitter.py": "1ae8224d742d39c808e145b956ea7c46c23f0d22de88b8f2d3623188337a1373",
+    "pipeline.py": "541249677700bba7fcb03af7c15d02403552d0c4d2557be8e3a7aedb52500ebd",
+    "runtime.py": "6e19f8311b85a8041ef33dde78fad6d70481034d6e0a95593c00a0423863b277"
+  },
+  "fitting_environment": {
+    "numpy": "2.3.5",
+    "python": "3.12.16",
+    "scipy": "1.17.0"
+  },
+  "forbidden_claims": [
+    "causal_effect_of_parent_income",
+    "deterministic_individual_future_income",
+    "validated_transfer_to_other_cohort_or_century"
+  ],
+  "id": "insee1990_q25",
+  "inputs": {
+    "parent_rank": {
+      "maximum": "20",
+      "minimum": "1",
+      "unit": "parent_income_ventile"
+    }
+  },
+  "job_digest": "efed643976e37929d0b53e9e4ee0487a65ac5f258c75ac6b38ef9e6df3b41e06",
+  "kind": "rational_regression",
+  "local_witness_contract": [],
+  "output_bounds": [
+    "0",
+    "100"
+  ],
+  "output_unit": "percentile_rank",
+  "partition_contract": {
+    "assignments": {
+      "1": "train",
+      "10": "train",
+      "11": "train",
+      "12": "validation",
+      "13": "train",
+      "14": "test",
+      "15": "train",
+      "16": "train",
+      "17": "validation",
+      "18": "train",
+      "19": "test",
+      "2": "validation",
+      "20": "train",
+      "3": "train",
+      "4": "test",
+      "5": "train",
+      "6": "train",
+      "7": "validation",
+      "8": "train",
+      "9": "test"
+    },
+    "group_field": "parent_income_ventile",
+    "schema_version": "1",
+    "scope": "same-source evidence-group partition; not independent-population validation",
+    "source_sha256": "d3f7c1b4621a55e31b7c6d60f315aeb484d4b7b846a8fbd07e3f795a7a9338a6",
+    "split_field": null
+  },
+  "prediction_is_event_emission": false,
+  "regularization": "0.000001",
+  "schema_version": "1",
+  "source_sha256": "d3f7c1b4621a55e31b7c6d60f315aeb484d4b7b846a8fbd07e3f795a7a9338a6",
+  "source_sheet": "Tableau complémentaire 1",
+  "source_url": "https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx",
+  "target": "child_income_q25_rank",
+  "usage": "initial_population_conditional_summary_or_calibration_target_only"
+}

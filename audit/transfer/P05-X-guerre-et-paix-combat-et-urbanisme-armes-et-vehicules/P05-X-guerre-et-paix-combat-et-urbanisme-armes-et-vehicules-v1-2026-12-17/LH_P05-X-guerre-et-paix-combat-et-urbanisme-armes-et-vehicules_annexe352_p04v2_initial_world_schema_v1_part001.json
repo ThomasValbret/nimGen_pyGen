@@ -1,0 +1,16 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"P04.v2 — candidat d'entrée agrégée, pas schéma de monde complet",
+  "type":"object",
+  "additionalProperties":false,
+  "required":["reference_year","geography_vintage","source","synthetic_output","constraint_policy","cells"],
+  "properties":{
+    "reference_year":{"type":"integer","minimum":1900},
+    "geography_vintage":{"type":"string","format":"date"},
+    "source":{"type":"object","required":["url","publisher","license","dataset","sha256"],"additionalProperties":false,"properties":{"url":{"type":"string","format":"uri"},"publisher":{"type":"string"},"license":{"type":"string"},"dataset":{"type":"string"},"sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"}}},
+    "synthetic_output":{"const":true},
+    "constraint_policy":{"enum":["exact_cells","explicit_rounded_cell_controls","explicit_relaxed_controls"]},
+    "cells":{"type":"array","minItems":1,"items":{"type":"object","additionalProperties":false,"required":["geo","age","hommes","femmes","epistemic_status"],"properties":{"geo":{"type":"string","minLength":1},"age":{"type":"string","minLength":1},"hommes":{"type":"integer","minimum":0},"femmes":{"type":"integer","minimum":0},"epistemic_status":{"enum":["observed_published_rounded","imputed_published","estimated","fictional"]}}}}
+  },
+  "$comment":"La cohérence de marges, unicité des clés, unités, provenance, imputation et compatibilité temporelle doit être contrôlée sémantiquement hors JSON Schema. G1R snapshot et authority bindings restent la référence pour le runtime. Ne pas générer de biographies réelles."
+}

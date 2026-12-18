@@ -1,0 +1,31 @@
+{
+  "version": "individual-game-prototype-2",
+  "status": "EXPLICIT_GAME_DESIGN_NOT_EMPIRICAL_CALIBRATION",
+  "numeric_policy": "Every coefficient in this file is a reversible prototype convention. Physical unit labels provide dimensional bookkeeping, not a claim of physiological accuracy. Integer arithmetic; division floors unless a price explicitly rounds upward.",
+  "scale": 1000,
+  "time_unit": "hour",
+  "units": {"water_ml": "ml", "food_kj": "kJ", "energy_kj": "kJ", "medicine_doses": "game dose", "money": "game token", "temperature_mc": "milli-degree Celsius", "fatigue": "index/1000", "pathogen": "index/1000"},
+  "initial": {"water_ml": 39200, "energy_kj": 18000, "inventory_water_ml": 600, "inventory_food_kj": 1200, "money": 1200, "treasury": 160000, "pool_water_ml": 150000, "pool_food_kj": 2000000, "pool_medicine_doses": 80, "water_capacity_ml": 42000, "energy_capacity_kj": 24000},
+  "body": {"basal_kj_per_hour": 260, "water_loss_ml_per_hour": 80, "effort_kj_per_hour": 160, "effort_water_ml_per_hour": 65, "fatigue_gain": 18, "rest_recovery": 90, "sleep_debt_gain": 16, "sleep_debt_recovery": 80, "integrity_recovery": 3, "need_damage": 18, "infection_damage": 10, "temperature_relaxation": 50, "temperature_target_mc": 37000, "critical_water_ml": 31000, "critical_energy_kj": 2500, "oxygen_baseline": 1000, "reference_pressure_pa": 101325, "reference_oxygen_fraction": 210, "comfortable_ambient_mc": 20000, "thermal_cost_kj_per_celsius": 3, "ambient_to_core_divisor": 20},
+  "needs": {"water": {"enter": 37500, "exit": 40000, "confirmation": 1, "refractory": 1}, "energy": {"enter": 14000, "exit": 19000, "confirmation": 1, "refractory": 1}, "rest": {"enter": 600, "exit": 250, "confirmation": 1, "refractory": 1}},
+  "consumption": {"drink_ml": 700, "eat_kj": 2400, "fetch_water_ml": 2500, "water_inventory_capacity_ml": 4000, "food_inventory_capacity_kj": 8000, "purchase_food_kj": 5000},
+  "transport": {"default_hours": 1, "water_hours": 2, "message_hours": 1, "external_delivery_hours": 2, "channel_capacity_ml": 10000, "source_flow_ml_per_hour": 6000, "source_budget_ml": 3000000, "water_buffer_target_ml": 150000},
+  "policy": {"ration_ml": 2500, "wage": 80, "water_price": 12, "food_price": 20, "care_priority": 500, "law_enforcement": 500, "institution_legitimacy": 650, "access_restriction": 0},
+  "infection": {"contact_dose": 100, "environment_dose": 20, "growth": 140, "clearance": 22, "immunity_gain": 8, "care_clearance": 220, "care_integrity": 55, "infectious_threshold": 200, "ill_threshold": 350, "dose_threshold": 45, "susceptibility_floor": 100},
+  "learning": {"practice_gain": 3, "lesson_gain": 25, "skill_forgetting": 1, "habit_gain": 20, "habit_decay": 3, "memory_limit": 96},
+  "social": {"interaction_gain": 24, "trust_gain": 35, "betrayal_loss": 180, "attachment_gain": 15, "promise_gain": 60, "promise_loss": 150, "belief_revision": 300, "stress_relaxation": 100, "affect_relaxation": 70, "care_cost_kj": 180, "theft_amount_ml": 900, "theft_amount_kj": 1400, "theft_survival_gain": 2000, "theft_comfort_gain": 100},
+  "decision": {"need_gain": 1000, "survival_gain": 1200, "comfort_gain": 350, "work_gain": 400, "attachment_gain": 1600, "duty_gain": 650, "learning_gain": 500, "habit_gain": 2, "switch_cost": 25, "projection_horizon": 24, "risk_penalty": 800, "obligation_gain": 1100, "idle_cost": 100, "emergency_weight_gain": 2},
+  "action_duration": {"rest": 1, "work": 2, "fetch_water": 1, "eat": 1, "drink": 1, "learn": 2, "socialize": 1, "care": 2, "steal": 1, "explore": 2, "wait": 1},
+  "effort": {"rest": 0, "work": 800, "fetch_water": 700, "eat": 100, "drink": 100, "learn": 250, "socialize": 250, "care": 600, "steal": 700, "explore": 850, "wait": 100},
+  "mechanisms": [
+    {"id": "balance", "form": "stock_next=stock+inflow-outflow", "reason": "Exact conserved transfers; sinks and sources are explicit."},
+    {"id": "capacity", "form": "effective=nominal*min(bottleneck_factors)/scale", "reason": "A limiting organ or exhausted body constrains the whole act; a full production network would cost more."},
+    {"id": "relaxation", "form": "x_next=x+rate*(target-x)/scale", "reason": "Bounded first-order adjustment separates memory from instantaneous stimuli."},
+    {"id": "hysteresis", "form": "enter and leave thresholds with confirmation and refractory counters", "reason": "Distinct entry/exit guards prevent threshold chatter."},
+    {"id": "decision", "form": "sum(weight[course]*expected_delta[course])/scale + habit - switching_cost - perceived_risk", "reason": "The same compensatory multicourse formula admits self-preservation, sacrifice and betrayal; weights persist, consequences depend on context."},
+    {"id": "transmission", "form": "dose=source_load*contact*unprotected_fraction/scale^2; onset compares dose*susceptibility to addressed sample", "reason": "No illness is emitted from a seed value alone; dose and host state both change the hazard."},
+    {"id": "learning", "form": "gain=practice*plasticity*(scale-skill)/scale^2", "reason": "Diminishing returns and forgetting avoid unlimited skill accumulation."},
+    {"id": "belief", "form": "posterior=prior+reliability*(message-prior)/scale", "reason": "A bounded game approximation to reliability-weighted updating; a calibrated Bayesian generative model would require more data."},
+    {"id": "contention", "form": "allocate remaining capacity by urgency, waiting time, canonical hash tie-break", "reason": "Exclusive reservations and a transport queue expose scarcity and preserve objects/stock."}
+  ]
+}

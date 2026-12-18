@@ -1,0 +1,64 @@
+{
+  "schema": "P04.routing.v1",
+  "status": "PARTIAL",
+  "parent_G2": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+  "input_git_blobs": {
+    "candidate_items.jsonl": "4ef6cdd07b46ee3219f7f72a5d8f391e43eb8b25",
+    "historical_schema_fields.json": "c05077e7df1adc4ba37cae35691f63f83305afde",
+    "mechanism_contracts_candidates.jsonl": "79c75b6cc07291c76fc6b9d29b8335f6a80baf51",
+    "producer_role_rules.json": "1ee9a213002235945ae2033adea859b855a74e5c",
+    "item_contracts/commun.jsonl": "b9ff8b5713c49e099af29b730c7bf54c0a7edf37",
+    "item_contracts/espece.jsonl": "e3d77b737f30f38da969ed7c0fb5c43947df860a",
+    "item_contracts/foyer_equipage.jsonl": "e8f272a9b85d41f51fc329fe4445a58cd9430046",
+    "item_contracts/individu.jsonl": "f7763652f2d6dba4f7841e5a0d40f8e7a239b077",
+    "item_contracts/polity_colonie.jsonl": "5f61f8199df278206aa1a21ffeae087a97632b1e",
+    "item_contracts/unscoped.jsonl": "fc9eb35a66ab5933c3f02986827b5a5882e6c4ef",
+    "item_contracts/village_ilot.jsonl": "feba8e36096da2e8a09df67c854cceb1676f6bba",
+    "item_contracts/ville.jsonl": "1ae635aaa393920bc01f14e8e48aa56fe2b5eb4c"
+  },
+  "stats": {
+    "candidates": 3632,
+    "contracts": 3632,
+    "historical": 693,
+    "historical_families": 116,
+    "protected": 158,
+    "source_family_bound": 693,
+    "source_family_absent": 2939,
+    "profiles": {
+      "graph": 364,
+      "view": 440,
+      "joint": 1193,
+      "initial": 287,
+      "field": 15,
+      "anchor": 11,
+      "flow": 75,
+      "event": 260,
+      "ledger": 207,
+      "operator": 380,
+      "open": 154,
+      "act": 246
+    },
+    "authority_open": 534,
+    "dimension_unbound": 2323,
+    "mechanisms": 234,
+    "M40": 40,
+    "mechanism_port_orphans": [],
+    "families_with_role_rule": 95
+  },
+  "checks": {
+    "unique_uids": true,
+    "all_source_ids_match": true,
+    "all_source_types_match": true,
+    "historical_family_exact": true,
+    "all_selection_final_false": true,
+    "protected_status_158": true
+  },
+  "execution": "V8 actual compilation, deterministic structural checks; no runtime validation",
+  "limits": [
+    "Type and authority routes, not semantic equivalence or final selection.",
+    "Null source families retained; no inferred families.",
+    "Counts of unbound dimensions include non-stock declarations; inspect semantic applicability.",
+    "Per-instance ownership, projection/lift and R2 open.",
+    "Original research archive unavailable; reported results unchanged."
+  ]
+}

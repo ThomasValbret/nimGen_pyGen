@@ -1,0 +1,425 @@
+{
+  "tests": [
+    {
+      "id": "T01_200_years",
+      "expected": "6307200000000000",
+      "actual": "6307200000000000",
+      "pass": true
+    },
+    {
+      "id": "T02_int64_max",
+      "expected": "9223372036854775807",
+      "actual": "9223372036854775807",
+      "pass": true
+    },
+    {
+      "id": "T03_overflow",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "error": "overflow",
+      "pass": true
+    },
+    {
+      "id": "T04_negative",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "error": "noncanonical unsigned decimal",
+      "pass": true
+    },
+    {
+      "id": "T05_leading_zero",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "error": "noncanonical unsigned decimal",
+      "pass": true
+    },
+    {
+      "id": "T06_noninteger",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "error": "noncanonical unsigned decimal",
+      "pass": true
+    },
+    {
+      "id": "T07_exact_minute_conversion",
+      "expected": "4380000000",
+      "actual": "4380000000",
+      "pass": true
+    },
+    {
+      "id": "T08_inexact_conversion",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "error": "inexact time conversion",
+      "pass": true
+    },
+    {
+      "id": "T09_phase_order",
+      "expected": -1,
+      "actual": -1,
+      "pass": true
+    },
+    {
+      "id": "T10_microstep_order",
+      "expected": -1,
+      "actual": -1,
+      "pass": true
+    },
+    {
+      "id": "T11_declared_bijection",
+      "expected": {
+        "tick": "6307200000000000",
+        "phase": "18"
+      },
+      "actual": {
+        "tick": "6307200000000000",
+        "phase": "18"
+      },
+      "pass": true
+    },
+    {
+      "id": "T12_no_inferred_bijection",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "error": "legacy phase mapping OPEN",
+      "pass": true
+    },
+    {
+      "id": "T13_unsafe_json_number",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "error": "unsafe legacy integer",
+      "pass": true
+    },
+    {
+      "id": "T14_phase_enum",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "error": "unknown phase",
+      "pass": true
+    },
+    {
+      "id": "R01_sha256_empty",
+      "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pass": true
+    },
+    {
+      "id": "R02_sha256_abc",
+      "expected": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+      "actual": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+      "pass": true
+    },
+    {
+      "id": "R03_sorted_roles",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "R04_delimiter_alias",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "R05_no_type_coercion",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "error": "noncanonical unsigned decimal",
+      "pass": true
+    },
+    {
+      "id": "R06_duplicate_role",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "error": "duplicate role",
+      "pass": true
+    },
+    {
+      "id": "R07_profile_isolation",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "error": "profile mismatch",
+      "pass": true
+    },
+    {
+      "id": "R08_invalid_unicode",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "error": "invalid unicode",
+      "pass": true
+    },
+    {
+      "id": "R09_distribution_revision",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "R10_attempt_local",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "R11_permutation_independent",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "R12_add_independent",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "R13_exact_rejection",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "R14_open_uniform",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "R15_invalid_bound",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "error": "bound outside reference profile",
+      "pass": true
+    },
+    {
+      "id": "R16_reference_limit",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "error": "bound outside reference profile",
+      "pass": true
+    },
+    {
+      "id": "S01_source_snapshot",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "S02_roundtrip_pending_hazard",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "S03_lost_deadline",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "error": "handoff lost pending_events",
+      "pass": true
+    },
+    {
+      "id": "S04_reset_hazard",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "error": "handoff lost hazards",
+      "pass": true
+    },
+    {
+      "id": "S05_lost_active_age",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "error": "noncanonical unsigned decimal",
+      "pass": true
+    },
+    {
+      "id": "S06_authority_overlap",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "error": "authority overlap",
+      "pass": true
+    },
+    {
+      "id": "S07_passive_query",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "S08_duplicate_event",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "error": "duplicate event",
+      "pass": true
+    },
+    {
+      "id": "S09_past_event",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "error": "past due",
+      "pass": true
+    },
+    {
+      "id": "C01_commit_conservation",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "C02_post_commit_snapshot_revalidates",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "C03_unflagged_stale_pending_rejects",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "error": "stale event read in fixture",
+      "pass": true
+    },
+    {
+      "id": "C04_flagged_unknown_pending_key_rejects",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "error": "unknown pending read key",
+      "pass": true
+    },
+    {
+      "id": "C_reject_missing_right",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "C_reject_missing_parent",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "C_reject_stale_read",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "C_reject_stale_write",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "C_reject_duplicate_write",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "C_reject_wrong_unit",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "C_reject_wrong_owner",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "C_reject_imbalance",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "C_reject_duplicate_commit",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "C_reject_past_commit",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "C_reject_negative_stock",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    }
+  ],
+  "summary": {
+    "passed": 54,
+    "total": 54,
+    "failed": []
+  },
+  "vectors": {
+    "addr": {
+      "protocol_uid": "P03R.rng.sha256-framed.v1",
+      "world_uid": "fixture:world",
+      "mechanism_uid": "p02:d432127a55dbea15",
+      "mechanism_revision": "1",
+      "subjects": [
+        {
+          "role_uid": "a|b",
+          "entity_uid": "c"
+        },
+        {
+          "role_uid": "é",
+          "entity_uid": "😀"
+        }
+      ],
+      "occurrence_uid": "fixture:occurrence",
+      "usage_uid": "fixture:tie",
+      "draw_index": "0",
+      "distribution_uid": "bounded-int",
+      "distribution_revision": "1",
+      "rejection_attempt": "0"
+    },
+    "seed": "fixture:seed",
+    "encoded_hex": "0000001d4c6f737448756d616e6974792f503033522f524e472f626974732f76310000000c666978747572653a7365656400000019503033522e726e672e7368613235362d6672616d65642e76310000000d666978747572653a776f726c64000000147030323a6434333231323761353564626561313500000001310000000200000003617c62000000016300000002c3a900000004f09f988000000012666978747572653a6f6363757272656e63650000000b666978747572653a74696500000001300000000b626f756e6465642d696e7400000001310000000130",
+    "sha256": "32a4246c06432e11b9180971198406cb49e776e762762320bc2f51f0132c9619",
+    "word_u64": "3649081644457078289",
+    "bounded6": {
+      "value": "5",
+      "attempt": 0
+    },
+    "openUniform": 0.12944604132780035,
+    "timeStamp": {
+      "tick": "6307200000000000",
+      "microstep": "0",
+      "phase": "commit"
+    },
+    "legacyDeclared": {
+      "tick": "6307200000000000",
+      "phase": "3"
+    }
+  },
+  "scope": "Reference boundary fixture only: no G2 runtime adapter, no distribution other than bounded/u-open, no production D3 or R2. Handoff fixture changes representation label but not actual representation.",
+  "environment": "V8 code execution; no platform portability claim",
+  "preregistration": "preregistration.json",
+  "regression": {
+    "pre_fix": {
+      "passed": 53,
+      "total": 54,
+      "failed": [
+        "C02_post_commit_snapshot_revalidates"
+      ]
+    },
+    "pre_fix_failures": [
+      {
+        "id": "C02_post_commit_snapshot_revalidates",
+        "expected": true,
+        "actual": "REJECT",
+        "error": "stale event read in fixture",
+        "pass": false
+      }
+    ],
+    "fix": "Pending obligations with changed read versions remain recorded, marked revalidation_required; unknown read keys rejected. Execution of marked obligations requires revalidation by a future scheduler, not implemented in this fixture."
+  }
+}

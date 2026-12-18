@@ -1,0 +1,50 @@
+{
+  "version": "P03R.v1",
+  "consumer": "P08",
+  "parents": {
+    "G1": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+    "G2": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+    "P03": "e0bfb5a1f76846752f42ff6610413cce8c8ea802",
+    "P03b": "080ee489282d1237e1f4dea136e9004da2dd7564",
+    "P04": "2e7a104349191e543ad5aaa5e89c81e4b0774319"
+  },
+  "imports": [
+    "../G1R/KEEP.json",
+    "../decision_register.jsonl",
+    "../G1R/invariants.json",
+    "../mechanism_scheduler_matrix.jsonl",
+    "../contracts/replay_contract.json",
+    "../contracts/time_contract.json",
+    "../contracts/rng_contract.json",
+    "../contracts/numeric_contract.json",
+    "../contracts/coupling_contract.json",
+    "../contracts/resolution_handoff.json"
+  ],
+  "legacy": [
+    {
+      "commit": "e0bfb5a1f76846752f42ff6610413cce8c8ea802",
+      "path": "audit/P03/v2/interfaces/P08_runtime_interface.json",
+      "git_blob_sha": "a05c1fd7c58be43d46b943c39d9269f4d07c56b7"
+    },
+    {
+      "commit": "080ee489282d1237e1f4dea136e9004da2dd7564",
+      "path": "audit/P03_b/contracts/scheduler_workloads_b.json",
+      "git_blob_sha": "9d9c24ce66c101beeaa864c59d8f615d02294907"
+    },
+    {
+      "commit": "080ee489282d1237e1f4dea136e9004da2dd7564",
+      "path": "audit/P03_b/contracts/replay_contract_b.json",
+      "git_blob_sha": "a50b68955807cfa39e91a99499284974ad9dfd77"
+    }
+  ],
+  "qualification": "D principles; implementation/production open",
+  "requirements": [
+    "checkpoint all stable identities, due events, hazard, residuals, versions and trace prefix",
+    "measure CPU wall RSS separately, counters of roots/guards/events/proposals/rejections/solver iterations, no inter-language extrapolation",
+    "D1/D2/D3 separate; replay old protocols, raw RNG KAT not full portability",
+    "before-commit-only rollback, shared transfer, reject late/duplicate/incomplete closure; actual crash/distributed test"
+  ],
+  "OPEN": [
+    "native RNG, compaction, persistence and distributed scheduler, Nim/ARM and transforms"
+  ]
+}

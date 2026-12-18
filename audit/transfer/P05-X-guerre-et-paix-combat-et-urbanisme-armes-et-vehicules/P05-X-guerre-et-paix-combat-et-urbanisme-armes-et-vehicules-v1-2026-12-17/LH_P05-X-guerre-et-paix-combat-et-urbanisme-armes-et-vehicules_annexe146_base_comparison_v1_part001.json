@@ -1,0 +1,1770 @@
+{
+  "status": "PASS_LOCAL_CORRECTION_NOT_CRIME_RATE_CALIBRATION",
+  "date": "2026-12-14",
+  "setup": {
+    "seeds": [
+      "village-a",
+      "village-b",
+      "village-c"
+    ],
+    "population": 40,
+    "steps_hours": 168,
+    "scenario": "village",
+    "journal": []
+  },
+  "source_hashes": {
+    "before_core": "f29512dea3dd8fcd7d18b01f5ad8e55022d19dbd2944d9f9c7dee109aa7cd3b5",
+    "before_links": "91cf92557ab4ebcb7c7cfd45d313e9d753dabba3c73791cedec643c8fe79b01c",
+    "before_parameters": "f2f99788da9739eccb78be26854dd70b109d1023d375ac10301ec85671a5e973",
+    "after_core": "7a60b66baa1816bb841e67072d6c91f7b8ce5e30ee9f53ec79f0c41fb8aeb4e5",
+    "after_links": "74ce3a7433bb50fe33f6752644d68a2c59b6e8fc6ac9173bc88e5ed30d79ab00",
+    "after_parameters": "9fe4100b0b9b14ae3009fe01b0b3157fec6e03e2d13e64a0618e85abe01497f5",
+    "tests": "bab87193e8420d366115776542ede322467c81da6db721c7e2b1be3e278f59f9"
+  },
+  "tests": {
+    "preexisting_game_tests": 35,
+    "new_theft_tests": 7,
+    "all_game_tests": 42,
+    "passed": true,
+    "preexisting_fixture_corrected": "test_same_rule_reaches_costly_help_and_betrayal_by_persistent_weights: property norm strength set to zero in common initial state before cloning; assertions unchanged; corrected accidental dependence on ordinary thirst being classified as survival_emergency",
+    "previous_model_rejected_by": [
+      "test_existing_water_changes_choice_from_theft_to_drinking (test_game_theft.ConcreteTheftContracts.test_existing_water_changes_choice_from_theft_to_drinking)",
+      "test_planned_resource_does_not_change_with_a_later_need (test_game_theft.ConcreteTheftContracts.test_planned_resource_does_not_change_with_a_later_need)",
+      "test_property_norm_exception_requires_critical_state_not_ordinary_need (test_game_theft.ConcreteTheftContracts.test_property_norm_exception_requires_critical_state_not_ordinary_need)",
+      "test_target_is_selected_for_the_needed_resource_not_mixed_units (test_game_theft.ConcreteTheftContracts.test_target_is_selected_for_the_needed_resource_not_mixed_units)",
+      "test_tiny_obtainable_amount_is_less_valuable_than_useful_amount (test_game_theft.ConcreteTheftContracts.test_tiny_obtainable_amount_is_less_valuable_than_useful_amount)"
+    ],
+    "previous_model_errors": []
+  },
+  "before": [
+    {
+      "seed": "village-a",
+      "steal_decisions": 88,
+      "steals_while_already_holding_resource": 41,
+      "steals_with_full_portion": 36,
+      "samples": [
+        {
+          "tick": 57,
+          "actor": "person-0004",
+          "target": "person-0007",
+          "resource": "water_ml",
+          "owned": 0,
+          "portion": 700,
+          "score": 564,
+          "body_water": 34642,
+          "body_energy": 17524,
+          "scores": {
+            "care": 178,
+            "eat": 383,
+            "explore": -107,
+            "fetch_water": 131,
+            "learn": 156,
+            "rest": 253,
+            "socialize": 382,
+            "steal": 564,
+            "wait": -353,
+            "work": 472
+          }
+        },
+        {
+          "tick": 58,
+          "actor": "person-0025",
+          "target": "person-0026",
+          "resource": "water_ml",
+          "owned": 0,
+          "portion": 700,
+          "score": 994,
+          "body_water": 34422,
+          "body_energy": 14664,
+          "scores": {
+            "care": -20,
+            "eat": 672,
+            "explore": -135,
+            "fetch_water": 136,
+            "learn": 123,
+            "rest": 275,
+            "socialize": 157,
+            "steal": 994,
+            "wait": -348,
+            "work": 283
+          }
+        },
+        {
+          "tick": 60,
+          "actor": "person-0025",
+          "target": "person-0027",
+          "resource": "water_ml",
+          "owned": 0,
+          "portion": 700,
+          "score": 804,
+          "body_water": 34722,
+          "body_energy": 14164,
+          "scores": {
+            "care": 14,
+            "eat": 687,
+            "explore": -127,
+            "fetch_water": 123,
+            "learn": 151,
+            "rest": 317,
+            "socialize": 164,
+            "steal": 804,
+            "wait": -323,
+            "work": 274
+          }
+        },
+        {
+          "tick": 63,
+          "actor": "person-0025",
+          "target": "person-0027",
+          "resource": "water_ml",
+          "owned": 0,
+          "portion": 700,
+          "score": 635,
+          "body_water": 34937,
+          "body_energy": 15855,
+          "scores": {
+            "care": 1,
+            "eat": 505,
+            "explore": -133,
+            "fetch_water": 113,
+            "learn": 170,
+            "rest": 411,
+            "socialize": 166,
+            "steal": 635,
+            "wait": -308,
+            "work": 311
+          }
+        },
+        {
+          "tick": 66,
+          "actor": "person-0025",
+          "target": "person-0024",
+          "resource": "water_ml",
+          "owned": 0,
+          "portion": 700,
+          "score": 500,
+          "body_water": 35145,
+          "body_energy": 17550,
+          "scores": {
+            "care": -17,
+            "eat": 315,
+            "explore": -135,
+            "fetch_water": 105,
+            "learn": 189,
+            "rest": 499,
+            "socialize": 169,
+            "steal": 500,
+            "wait": -291,
+            "work": 312
+          }
+        },
+        {
+          "tick": 77,
+          "actor": "person-0004",
+          "target": "person-0006",
+          "resource": "water_ml",
+          "owned": 0,
+          "portion": 700,
+          "score": 1387,
+          "body_water": 33461,
+          "body_energy": 15497,
+          "scores": {
+            "care": 48,
+            "eat": 677,
+            "explore": -240,
+            "fetch_water": 188,
+            "learn": 64,
+            "rest": 277,
+            "socialize": 326,
+            "steal": 1387,
+            "wait": -456,
+            "work": 382
+          }
+        },
+        {
+          "tick": 79,
+          "actor": "person-0004",
+          "target": "person-0007",
+          "resource": "water_ml",
+          "owned": 0,
+          "portion": 700,
+          "score": 1061,
+          "body_water": 33904,
+          "body_energy": 14992,
+          "scores": {
+            "care": 103,
+            "eat": 702,
+            "explore": -214,
+            "fetch_water": 165,
+            "learn": 110,
+            "rest": 333,
+            "socialize": 350,
+            "steal": 1061,
+            "wait": -414,
+            "work": 372
+          }
+        },
+        {
+          "tick": 79,
+          "actor": "person-0023",
+          "target": "person-0021",
+          "resource": "water_ml",
+          "owned": 0,
+          "portion": 700,
+          "score": 746,
+          "body_water": 35141,
+          "body_energy": 16406,
+          "scores": {
+            "care": 134,
+            "eat": 499,
+            "explore": -39,
+            "fetch_water": 324,
+            "learn": 104,
+            "rest": 278,
+            "socialize": 250,
+            "steal": 746,
+            "wait": -325,
+            "work": 416
+          }
+        }
+      ],
+      "summary": {
+        "tick": 168,
+        "population": 40,
+        "alive": 40,
+        "mean_fatigue": 467,
+        "mean_integrity": 990,
+        "mean_trust": 465,
+        "infected": 0,
+        "resources": {
+          "water_ml": 146808,
+          "food_kj": 730000,
+          "medicine_doses": 80
+        },
+        "decision_counts": {
+          "care": 0,
+          "drink": 713,
+          "eat": 742,
+          "explore": 0,
+          "fetch_water": 630,
+          "learn": 229,
+          "rest": 1100,
+          "socialize": 33,
+          "steal": 88,
+          "wait": 0,
+          "work": 29
+        },
+        "event_counts": {
+          "action_completed": 2898,
+          "action_failed": 1,
+          "allocation_failure_observed": 11,
+          "belief_updated": 32,
+          "cooperation_scope_changed": 7,
+          "decision": 3564,
+          "deliberation_started": 1082,
+          "need_transition": 119,
+          "procedure_acquired": 43,
+          "supply_arrived": 151,
+          "water_allocation": 629,
+          "water_arrived": 616,
+          "water_source_flow": 152
+        },
+        "conservation": {
+          "energy_kj": {
+            "initial": 2768000,
+            "current": 1248205,
+            "external": 0,
+            "sink": 1519795,
+            "residual": 0
+          },
+          "medicine_doses": {
+            "initial": 80,
+            "current": 80,
+            "external": 0,
+            "sink": 0,
+            "residual": 0
+          },
+          "money_tokens": {
+            "initial": 208000,
+            "current": 208000,
+            "external": 0,
+            "sink": 0,
+            "residual": 0
+          },
+          "water_ml": {
+            "initial": 1742000,
+            "current": 1688551,
+            "external": 575417,
+            "sink": 628866,
+            "residual": 0
+          },
+          "debt": {
+            "residual": 0,
+            "open_principal": 0
+          },
+          "ok": true
+        },
+        "inputs": 0,
+        "pending": 41,
+        "hash": "e5122731d8d393be66413ecbab03b5dea9e64e2b859730fef0aa263f5fdac193",
+        "status": "APPROXIMATE_GAME_NOT_EMPIRICAL_FORECAST"
+      },
+      "elapsed": 12.539451117000226,
+      "successful_thefts": 84
+    },
+    {
+      "seed": "village-b",
+      "steal_decisions": 16,
+      "steals_while_already_holding_resource": 15,
+      "steals_with_full_portion": 9,
+      "samples": [
+        {
+          "tick": 95,
+          "actor": "person-0012",
+          "target": "person-0015",
+          "resource": "water_ml",
+          "owned": 0,
+          "portion": 700,
+          "score": 1177,
+          "body_water": 33957,
+          "body_energy": 12249,
+          "scores": {
+            "care": -111,
+            "eat": 1032,
+            "explore": -140,
+            "fetch_water": 987,
+            "learn": 119,
+            "rest": 311,
+            "socialize": 196,
+            "steal": 1177,
+            "wait": -400,
+            "work": 371
+          }
+        },
+        {
+          "tick": 144,
+          "actor": "person-0014",
+          "target": "person-0013",
+          "resource": "food_kj",
+          "owned": 200,
+          "portion": 2400,
+          "score": 1144,
+          "body_water": 36044,
+          "body_energy": 9348,
+          "scores": {
+            "care": -86,
+            "drink": 1003,
+            "eat": 1143,
+            "explore": -266,
+            "fetch_water": 1102,
+            "learn": 83,
+            "rest": 463,
+            "socialize": 29,
+            "steal": 1144,
+            "wait": -284,
+            "work": 415
+          }
+        },
+        {
+          "tick": 145,
+          "actor": "person-0014",
+          "target": "person-0015",
+          "resource": "food_kj",
+          "owned": 400,
+          "portion": 2400,
+          "score": 1228,
+          "body_water": 35919,
+          "body_energy": 9164,
+          "scores": {
+            "care": -114,
+            "drink": 1021,
+            "eat": 1171,
+            "explore": -281,
+            "fetch_water": 1137,
+            "learn": 76,
+            "rest": 470,
+            "socialize": 21,
+            "steal": 1228,
+            "wait": -293,
+            "work": 411
+          }
+        },
+        {
+          "tick": 146,
+          "actor": "person-0014",
+          "target": "person-0015",
+          "resource": "food_kj",
+          "owned": 1035,
+          "portion": 2400,
+          "score": 1300,
+          "body_water": 35794,
+          "body_energy": 8981,
+          "scores": {
+            "care": -125,
+            "drink": 1034,
+            "eat": 1204,
+            "explore": -284,
+            "fetch_water": 1174,
+            "learn": 67,
+            "rest": 503,
+            "socialize": 17,
+            "steal": 1300,
+            "wait": -300,
+            "work": 422
+          }
+        },
+        {
+          "tick": 147,
+          "actor": "person-0014",
+          "target": "person-0015",
+          "resource": "food_kj",
+          "owned": 1651,
+          "portion": 2400,
+          "score": 1353,
+          "body_water": 35669,
+          "body_energy": 8798,
+          "scores": {
+            "care": -131,
+            "drink": 1069,
+            "eat": 1238,
+            "explore": -286,
+            "fetch_water": 1212,
+            "learn": 58,
+            "rest": 537,
+            "socialize": 12,
+            "steal": 1353,
+            "wait": -309,
+            "work": 434
+          }
+        },
+        {
+          "tick": 148,
+          "actor": "person-0014",
+          "target": "person-0013",
+          "resource": "food_kj",
+          "owned": 2248,
+          "portion": 2400,
+          "score": 1398,
+          "body_water": 35544,
+          "body_energy": 8616,
+          "scores": {
+            "care": -138,
+            "drink": 1101,
+            "eat": 1263,
+            "explore": -287,
+            "fetch_water": 1243,
+            "learn": 50,
+            "rest": 569,
+            "socialize": 9,
+            "steal": 1398,
+            "wait": -315,
+            "work": 422
+          }
+        },
+        {
+          "tick": 149,
+          "actor": "person-0014",
+          "target": "person-0013",
+          "resource": "food_kj",
+          "owned": 2826,
+          "portion": 2400,
+          "score": 1453,
+          "body_water": 35419,
+          "body_energy": 8435,
+          "scores": {
+            "care": -171,
+            "drink": 1137,
+            "eat": 1299,
+            "explore": -293,
+            "fetch_water": 1282,
+            "learn": 43,
+            "rest": 604,
+            "socialize": 4,
+            "steal": 1453,
+            "wait": -322,
+            "work": 415
+          }
+        },
+        {
+          "tick": 150,
+          "actor": "person-0014",
+          "target": "person-0013",
+          "resource": "food_kj",
+          "owned": 3386,
+          "portion": 2400,
+          "score": 1511,
+          "body_water": 35294,
+          "body_energy": 8254,
+          "scores": {
+            "care": -175,
+            "drink": 1172,
+            "eat": 1333,
+            "explore": -295,
+            "fetch_water": 1321,
+            "learn": 33,
+            "rest": 640,
+            "socialize": -3,
+            "steal": 1511,
+            "wait": -331,
+            "work": 421
+          }
+        }
+      ],
+      "summary": {
+        "tick": 168,
+        "population": 40,
+        "alive": 40,
+        "mean_fatigue": 470,
+        "mean_integrity": 1000,
+        "mean_trust": 468,
+        "infected": 0,
+        "resources": {
+          "water_ml": 143300,
+          "food_kj": 795000,
+          "medicine_doses": 80
+        },
+        "decision_counts": {
+          "care": 0,
+          "drink": 713,
+          "eat": 711,
+          "explore": 0,
+          "fetch_water": 695,
+          "learn": 235,
+          "rest": 1112,
+          "socialize": 23,
+          "steal": 16,
+          "wait": 0,
+          "work": 10
+        },
+        "event_counts": {
+          "action_completed": 2788,
+          "action_failed": 1,
+          "allocation_failure_observed": 5,
+          "belief_updated": 22,
+          "cooperation_scope_changed": 2,
+          "decision": 3515,
+          "deliberation_started": 1097,
+          "need_transition": 119,
+          "procedure_acquired": 40,
+          "supply_arrived": 154,
+          "water_allocation": 693,
+          "water_arrived": 685,
+          "water_source_flow": 155
+        },
+        "conservation": {
+          "energy_kj": {
+            "initial": 2768000,
+            "current": 1289413,
+            "external": 0,
+            "sink": 1478587,
+            "residual": 0
+          },
+          "medicine_doses": {
+            "initial": 80,
+            "current": 80,
+            "external": 0,
+            "sink": 0,
+            "residual": 0
+          },
+          "money_tokens": {
+            "initial": 208000,
+            "current": 208000,
+            "external": 0,
+            "sink": 0,
+            "residual": 0
+          },
+          "water_ml": {
+            "initial": 1742000,
+            "current": 1710179,
+            "external": 597072,
+            "sink": 628893,
+            "residual": 0
+          },
+          "debt": {
+            "residual": 0,
+            "open_principal": 0
+          },
+          "ok": true
+        },
+        "inputs": 0,
+        "pending": 41,
+        "hash": "f3a5c21702b93baf3a3c5959e56c7b1dea4b2f87d0c19dba3054e629f53ff82c",
+        "status": "APPROXIMATE_GAME_NOT_EMPIRICAL_FORECAST"
+      },
+      "elapsed": 12.12686975700035,
+      "successful_thefts": 15
+    },
+    {
+      "seed": "village-c",
+      "steal_decisions": 94,
+      "steals_while_already_holding_resource": 45,
+      "steals_with_full_portion": 44,
+      "samples": [
+        {
+          "tick": 43,
+          "actor": "person-0008",
+          "target": "person-0011",
+          "resource": "water_ml",
+          "owned": 0,
+          "portion": 700,
+          "score": 434,
+          "body_water": 35938,
+          "body_energy": 18515,
+          "scores": {
+            "care": 29,
+            "eat": 235,
+            "explore": 66,
+            "fetch_water": 75,
+            "learn": 210,
+            "rest": 273,
+            "socialize": 318,
+            "steal": 434,
+            "wait": -271,
+            "work": 384
+          }
+        },
+        {
+          "tick": 50,
+          "actor": "person-0002",
+          "target": "person-0006",
+          "resource": "water_ml",
+          "owned": 0,
+          "portion": 700,
+          "score": 762,
+          "body_water": 35178,
+          "body_energy": 18987,
+          "scores": {
+            "care": -206,
+            "eat": 190,
+            "explore": -62,
+            "fetch_water": 107,
+            "learn": 155,
+            "rest": 374,
+            "socialize": 102,
+            "steal": 762,
+            "wait": -296,
+            "work": 414
+          }
+        },
+        {
+          "tick": 62,
+          "actor": "person-0008",
+          "target": "person-0009",
+          "resource": "water_ml",
+          "owned": 0,
+          "portion": 700,
+          "score": 1101,
+          "body_water": 34819,
+          "body_energy": 13981,
+          "scores": {
+            "care": -24,
+            "eat": 804,
+            "explore": -36,
+            "fetch_water": 121,
+            "learn": 130,
+            "rest": 272,
+            "socialize": 281,
+            "steal": 1101,
+            "wait": -353,
+            "work": 293
+          }
+        },
+        {
+          "tick": 64,
+          "actor": "person-0008",
+          "target": "person-0009",
+          "resource": "water_ml",
+          "owned": 0,
+          "portion": 700,
+          "score": 853,
+          "body_water": 35218,
+          "body_energy": 13436,
+          "scores": {
+            "care": -14,
+            "eat": 814,
+            "explore": -19,
+            "fetch_water": 104,
+            "learn": 167,
+            "rest": 326,
+            "socialize": 292,
+            "steal": 853,
+            "wait": -322,
+            "work": 310
+          }
+        },
+        {
+          "tick": 68,
+          "actor": "person-0002",
+          "target": "person-0001",
+          "resource": "water_ml",
+          "owned": 0,
+          "portion": 700,
+          "score": 177,
+          "body_water": 33663,
+          "body_energy": 15264,
+          "scores": {
+            "care": -1993,
+            "eat": 168,
+            "fetch_water": 22,
+            "rest": 167,
+            "steal": 177,
+            "wait": -130,
+            "work": -1908
+          }
+        },
+        {
+          "tick": 68,
+          "actor": "person-0008",
+          "target": "person-0011",
+          "resource": "water_ml",
+          "owned": 0,
+          "portion": 700,
+          "score": 675,
+          "body_water": 35449,
+          "body_energy": 17229,
+          "scores": {
+            "care": -19,
+            "eat": 405,
+            "explore": -14,
+            "fetch_water": 94,
+            "learn": 184,
+            "rest": 464,
+            "socialize": 301,
+            "steal": 675,
+            "wait": -305,
+            "work": 386
+          }
+        },
+        {
+          "tick": 71,
+          "actor": "person-0032",
+          "target": "person-0035",
+          "resource": "water_ml",
+          "owned": 0,
+          "portion": 700,
+          "score": 189,
+          "body_water": 33468,
+          "body_energy": 15514,
+          "scores": {
+            "care": -2023,
+            "eat": 159,
+            "fetch_water": 38,
+            "rest": 184,
+            "steal": 189,
+            "wait": -145,
+            "work": -1928
+          }
+        },
+        {
+          "tick": 72,
+          "actor": "person-0002",
+          "target": "person-0003",
+          "resource": "water_ml",
+          "owned": 0,
+          "portion": 700,
+          "score": 1259,
+          "body_water": 33810,
+          "body_energy": 14303,
+          "scores": {
+            "care": 191,
+            "eat": 745,
+            "explore": -221,
+            "fetch_water": 167,
+            "learn": 57,
+            "rest": 273,
+            "socialize": 204,
+            "steal": 1259,
+            "wait": -406,
+            "work": 440
+          }
+        }
+      ],
+      "summary": {
+        "tick": 168,
+        "population": 40,
+        "alive": 40,
+        "mean_fatigue": 487,
+        "mean_integrity": 994,
+        "mean_trust": 464,
+        "infected": 0,
+        "resources": {
+          "water_ml": 142735,
+          "food_kj": 790000,
+          "medicine_doses": 80
+        },
+        "decision_counts": {
+          "care": 0,
+          "drink": 706,
+          "eat": 705,
+          "explore": 0,
+          "fetch_water": 684,
+          "learn": 208,
+          "rest": 1118,
+          "socialize": 8,
+          "steal": 94,
+          "wait": 0,
+          "work": 17
+        },
+        "event_counts": {
+          "action_completed": 2826,
+          "action_failed": 1,
+          "allocation_failure_observed": 14,
+          "belief_updated": 8,
+          "cooperation_scope_changed": 10,
+          "decision": 3540,
+          "deliberation_started": 1099,
+          "need_transition": 140,
+          "procedure_acquired": 41,
+          "supply_arrived": 152,
+          "water_allocation": 684,
+          "water_arrived": 663,
+          "water_source_flow": 153
+        },
+        "conservation": {
+          "energy_kj": {
+            "initial": 2768000,
+            "current": 1293866,
+            "external": 0,
+            "sink": 1474134,
+            "residual": 0
+          },
+          "medicine_doses": {
+            "initial": 80,
+            "current": 80,
+            "external": 0,
+            "sink": 0,
+            "residual": 0
+          },
+          "money_tokens": {
+            "initial": 208000,
+            "current": 208000,
+            "external": 0,
+            "sink": 0,
+            "residual": 0
+          },
+          "water_ml": {
+            "initial": 1742000,
+            "current": 1706294,
+            "external": 594443,
+            "sink": 630149,
+            "residual": 0
+          },
+          "debt": {
+            "residual": 0,
+            "open_principal": 0
+          },
+          "ok": true
+        },
+        "inputs": 0,
+        "pending": 41,
+        "hash": "e1641c478e5655a7a9f977a2fabbb70543162a5fcd023ef8ddd56b3c5837825b",
+        "status": "APPROXIMATE_GAME_NOT_EMPIRICAL_FORECAST"
+      },
+      "elapsed": 11.956694340000013,
+      "successful_thefts": 90
+    }
+  ],
+  "after": [
+    {
+      "seed": "village-a",
+      "steal_decisions": 43,
+      "steals_while_already_holding_resource": 0,
+      "steals_with_full_portion": 0,
+      "successful_thefts": 42,
+      "samples": [
+        {
+          "tick": 60,
+          "actor": "person-0025",
+          "target": "person-0027",
+          "resource": "water_ml",
+          "owned": 0,
+          "portion": 700,
+          "score": 405,
+          "body_water": 34250,
+          "body_energy": 19038,
+          "scores": {
+            "care": -31,
+            "eat": 205,
+            "explore": -135,
+            "fetch_water": 143,
+            "learn": 101,
+            "rest": 309,
+            "socialize": 157,
+            "steal": 405,
+            "wait": -363,
+            "work": 328
+          },
+          "context": {
+            "resource": "water_ml",
+            "expected_amount": 505,
+            "visible_target_stock": 4000,
+            "held_stock": 0,
+            "consumption_portion": 700,
+            "uncovered_portion": 700,
+            "useful_amount": 505,
+            "need_severity": 638,
+            "survival": 919,
+            "comfort": 72,
+            "observation": "co_present_visible_carried_stock"
+          }
+        },
+        {
+          "tick": 75,
+          "actor": "person-0025",
+          "target": "person-0027",
+          "resource": "water_ml",
+          "owned": 0,
+          "portion": 700,
+          "score": 660,
+          "body_water": 33468,
+          "body_energy": 16108,
+          "scores": {
+            "care": -110,
+            "eat": 568,
+            "explore": -253,
+            "fetch_water": 181,
+            "learn": 47,
+            "rest": 225,
+            "socialize": 104,
+            "steal": 660,
+            "wait": -431,
+            "work": 333
+          },
+          "context": {
+            "resource": "water_ml",
+            "expected_amount": 472,
+            "visible_target_stock": 4000,
+            "held_stock": 0,
+            "consumption_portion": 700,
+            "uncovered_portion": 700,
+            "useful_amount": 472,
+            "need_severity": 725,
+            "survival": 977,
+            "comfort": 67,
+            "observation": "co_present_visible_carried_stock"
+          }
+        },
+        {
+          "tick": 78,
+          "actor": "person-0004",
+          "target": "person-0006",
+          "resource": "water_ml",
+          "owned": 0,
+          "portion": 700,
+          "score": 1545,
+          "body_water": 32758,
+          "body_energy": 15414,
+          "scores": {
+            "care": -31,
+            "eat": 733,
+            "explore": -319,
+            "fetch_water": 222,
+            "learn": 0,
+            "rest": 288,
+            "socialize": 289,
+            "steal": 1545,
+            "wait": -524,
+            "work": 388
+          },
+          "context": {
+            "resource": "water_ml",
+            "expected_amount": 640,
+            "visible_target_stock": 4000,
+            "held_stock": 0,
+            "consumption_portion": 700,
+            "uncovered_portion": 700,
+            "useful_amount": 640,
+            "need_severity": 804,
+            "survival": 1469,
+            "comfort": 91,
+            "observation": "co_present_visible_carried_stock"
+          }
+        },
+        {
+          "tick": 78,
+          "actor": "person-0025",
+          "target": "person-0027",
+          "resource": "water_ml",
+          "owned": 0,
+          "portion": 700,
+          "score": 551,
+          "body_water": 33643,
+          "body_energy": 17819,
+          "scores": {
+            "care": -79,
+            "eat": 346,
+            "explore": -261,
+            "fetch_water": 171,
+            "learn": 67,
+            "rest": 304,
+            "socialize": 101,
+            "steal": 551,
+            "wait": -416,
+            "work": 404
+          },
+          "context": {
+            "resource": "water_ml",
+            "expected_amount": 471,
+            "visible_target_stock": 3528,
+            "held_stock": 0,
+            "consumption_portion": 700,
+            "uncovered_portion": 700,
+            "useful_amount": 471,
+            "need_severity": 706,
+            "survival": 948,
+            "comfort": 67,
+            "observation": "co_present_visible_carried_stock"
+          }
+        },
+        {
+          "tick": 79,
+          "actor": "person-0023",
+          "target": "person-0021",
+          "resource": "water_ml",
+          "owned": 0,
+          "portion": 700,
+          "score": 627,
+          "body_water": 35141,
+          "body_energy": 16406,
+          "scores": {
+            "care": 134,
+            "eat": 499,
+            "explore": -39,
+            "fetch_water": 324,
+            "learn": 104,
+            "rest": 278,
+            "socialize": 250,
+            "steal": 627,
+            "wait": -325,
+            "work": 416
+          },
+          "context": {
+            "resource": "water_ml",
+            "expected_amount": 688,
+            "visible_target_stock": 4000,
+            "held_stock": 0,
+            "consumption_portion": 700,
+            "uncovered_portion": 700,
+            "useful_amount": 688,
+            "need_severity": 539,
+            "survival": 1058,
+            "comfort": 98,
+            "observation": "co_present_visible_carried_stock"
+          }
+        },
+        {
+          "tick": 80,
+          "actor": "person-0004",
+          "target": "person-0006",
+          "resource": "water_ml",
+          "owned": 0,
+          "portion": 700,
+          "score": 834,
+          "body_water": 33887,
+          "body_energy": 14912,
+          "scores": {
+            "care": 106,
+            "eat": 711,
+            "explore": -209,
+            "fetch_water": 165,
+            "learn": 111,
+            "rest": 339,
+            "socialize": 372,
+            "steal": 834,
+            "wait": -414,
+            "work": 402
+          },
+          "context": {
+            "resource": "water_ml",
+            "expected_amount": 661,
+            "visible_target_stock": 3360,
+            "held_stock": 0,
+            "consumption_portion": 700,
+            "uncovered_portion": 700,
+            "useful_amount": 661,
+            "need_severity": 679,
+            "survival": 1281,
+            "comfort": 94,
+            "observation": "co_present_visible_carried_stock"
+          }
+        },
+        {
+          "tick": 80,
+          "actor": "person-0025",
+          "target": "person-0027",
+          "resource": "water_ml",
+          "owned": 0,
+          "portion": 700,
+          "score": 443,
+          "body_water": 33903,
+          "body_energy": 17337,
+          "scores": {
+            "care": -39,
+            "eat": 377,
+            "explore": -247,
+            "fetch_water": 159,
+            "learn": 95,
+            "rest": 375,
+            "socialize": 116,
+            "steal": 443,
+            "wait": -391,
+            "work": 410
+          },
+          "context": {
+            "resource": "water_ml",
+            "expected_amount": 473,
+            "visible_target_stock": 3529,
+            "held_stock": 0,
+            "consumption_portion": 700,
+            "uncovered_portion": 700,
+            "useful_amount": 473,
+            "need_severity": 677,
+            "survival": 913,
+            "comfort": 67,
+            "observation": "co_present_visible_carried_stock"
+          }
+        },
+        {
+          "tick": 83,
+          "actor": "person-0004",
+          "target": "person-0006",
+          "resource": "water_ml",
+          "owned": 0,
+          "portion": 700,
+          "score": 578,
+          "body_water": 34251,
+          "body_energy": 16589,
+          "scores": {
+            "care": 159,
+            "eat": 494,
+            "explore": -196,
+            "fetch_water": 147,
+            "learn": 147,
+            "rest": 450,
+            "socialize": 381,
+            "steal": 578,
+            "wait": -381,
+            "work": 496
+          },
+          "context": {
+            "resource": "water_ml",
+            "expected_amount": 669,
+            "visible_target_stock": 2699,
+            "held_stock": 0,
+            "consumption_portion": 700,
+            "uncovered_portion": 700,
+            "useful_amount": 669,
+            "need_severity": 638,
+            "survival": 1218,
+            "comfort": 95,
+            "observation": "co_present_visible_carried_stock"
+          }
+        }
+      ],
+      "summary": {
+        "tick": 168,
+        "population": 40,
+        "alive": 40,
+        "mean_fatigue": 471,
+        "mean_integrity": 1000,
+        "mean_trust": 467,
+        "infected": 0,
+        "resources": {
+          "water_ml": 146500,
+          "food_kj": 725000,
+          "medicine_doses": 79
+        },
+        "decision_counts": {
+          "care": 1,
+          "drink": 716,
+          "eat": 750,
+          "explore": 0,
+          "fetch_water": 645,
+          "learn": 229,
+          "rest": 1096,
+          "socialize": 33,
+          "steal": 43,
+          "wait": 0,
+          "work": 30
+        },
+        "event_counts": {
+          "action_completed": 2866,
+          "action_failed": 1,
+          "allocation_failure_observed": 11,
+          "belief_updated": 32,
+          "cooperation_scope_changed": 4,
+          "decision": 3543,
+          "deliberation_started": 1090,
+          "need_transition": 122,
+          "procedure_acquired": 43,
+          "supply_arrived": 152,
+          "water_allocation": 641,
+          "water_arrived": 627,
+          "water_source_flow": 153
+        },
+        "conservation": {
+          "energy_kj": {
+            "initial": 2768000,
+            "current": 1245657,
+            "external": 0,
+            "sink": 1522343,
+            "residual": 0
+          },
+          "medicine_doses": {
+            "initial": 80,
+            "current": 79,
+            "external": 0,
+            "sink": 1,
+            "residual": 0
+          },
+          "money_tokens": {
+            "initial": 208000,
+            "current": 208000,
+            "external": 0,
+            "sink": 0,
+            "residual": 0
+          },
+          "water_ml": {
+            "initial": 1742000,
+            "current": 1689499,
+            "external": 575826,
+            "sink": 628327,
+            "residual": 0
+          },
+          "debt": {
+            "residual": 0,
+            "open_principal": 0
+          },
+          "ok": true
+        },
+        "inputs": 0,
+        "pending": 41,
+        "hash": "b9ee3847148515175aa030010783188296913ac8a342cca5a9ff7408583364c7",
+        "status": "APPROXIMATE_GAME_NOT_EMPIRICAL_FORECAST"
+      },
+      "elapsed": 12.950008235000041
+    },
+    {
+      "seed": "village-b",
+      "steal_decisions": 1,
+      "steals_while_already_holding_resource": 0,
+      "steals_with_full_portion": 0,
+      "successful_thefts": 1,
+      "samples": [
+        {
+          "tick": 96,
+          "actor": "person-0012",
+          "target": "person-0015",
+          "resource": "water_ml",
+          "owned": 0,
+          "portion": 700,
+          "score": 1033,
+          "body_water": 33871,
+          "body_energy": 14496,
+          "scores": {
+            "care": -119,
+            "eat": 786,
+            "explore": -137,
+            "fetch_water": 1007,
+            "learn": 108,
+            "rest": 320,
+            "socialize": 198,
+            "steal": 1033,
+            "wait": -409,
+            "work": 481
+          },
+          "context": {
+            "resource": "water_ml",
+            "expected_amount": 671,
+            "visible_target_stock": 4000,
+            "held_stock": 0,
+            "consumption_portion": 700,
+            "uncovered_portion": 700,
+            "useful_amount": 671,
+            "need_severity": 681,
+            "survival": 1304,
+            "comfort": 95,
+            "observation": "co_present_visible_carried_stock"
+          }
+        }
+      ],
+      "summary": {
+        "tick": 168,
+        "population": 40,
+        "alive": 40,
+        "mean_fatigue": 461,
+        "mean_integrity": 1000,
+        "mean_trust": 469,
+        "infected": 0,
+        "resources": {
+          "water_ml": 142600,
+          "food_kj": 795000,
+          "medicine_doses": 80
+        },
+        "decision_counts": {
+          "care": 0,
+          "drink": 714,
+          "eat": 714,
+          "explore": 0,
+          "fetch_water": 698,
+          "learn": 235,
+          "rest": 1115,
+          "socialize": 23,
+          "steal": 1,
+          "wait": 0,
+          "work": 10
+        },
+        "event_counts": {
+          "action_completed": 2781,
+          "action_failed": 1,
+          "allocation_failure_observed": 5,
+          "belief_updated": 22,
+          "decision": 3510,
+          "deliberation_started": 1099,
+          "need_transition": 119,
+          "procedure_acquired": 40,
+          "supply_arrived": 154,
+          "water_allocation": 696,
+          "water_arrived": 687,
+          "water_source_flow": 155
+        },
+        "conservation": {
+          "energy_kj": {
+            "initial": 2768000,
+            "current": 1289702,
+            "external": 0,
+            "sink": 1478298,
+            "residual": 0
+          },
+          "medicine_doses": {
+            "initial": 80,
+            "current": 80,
+            "external": 0,
+            "sink": 0,
+            "residual": 0
+          },
+          "money_tokens": {
+            "initial": 208000,
+            "current": 208000,
+            "external": 0,
+            "sink": 0,
+            "residual": 0
+          },
+          "water_ml": {
+            "initial": 1742000,
+            "current": 1712647,
+            "external": 599171,
+            "sink": 628524,
+            "residual": 0
+          },
+          "debt": {
+            "residual": 0,
+            "open_principal": 0
+          },
+          "ok": true
+        },
+        "inputs": 0,
+        "pending": 41,
+        "hash": "45b2389914b7d91295cdb2214cff24832e093f5a941751098703abb059248396",
+        "status": "APPROXIMATE_GAME_NOT_EMPIRICAL_FORECAST"
+      },
+      "elapsed": 14.0977080749999
+    },
+    {
+      "seed": "village-c",
+      "steal_decisions": 47,
+      "steals_while_already_holding_resource": 0,
+      "steals_with_full_portion": 0,
+      "successful_thefts": 45,
+      "samples": [
+        {
+          "tick": 50,
+          "actor": "person-0002",
+          "target": "person-0006",
+          "resource": "water_ml",
+          "owned": 0,
+          "portion": 700,
+          "score": 459,
+          "body_water": 35178,
+          "body_energy": 18987,
+          "scores": {
+            "care": -206,
+            "eat": 190,
+            "explore": -62,
+            "fetch_water": 107,
+            "learn": 155,
+            "rest": 374,
+            "socialize": 102,
+            "steal": 459,
+            "wait": -296,
+            "work": 414
+          },
+          "context": {
+            "resource": "water_ml",
+            "expected_amount": 608,
+            "visible_target_stock": 1200,
+            "held_stock": 0,
+            "consumption_portion": 700,
+            "uncovered_portion": 700,
+            "useful_amount": 608,
+            "need_severity": 535,
+            "survival": 928,
+            "comfort": 86,
+            "observation": "co_present_visible_carried_stock"
+          }
+        },
+        {
+          "tick": 60,
+          "actor": "person-0008",
+          "target": "person-0011",
+          "resource": "water_ml",
+          "owned": 0,
+          "portion": 700,
+          "score": 953,
+          "body_water": 34386,
+          "body_energy": 14530,
+          "scores": {
+            "care": -79,
+            "eat": 767,
+            "explore": -72,
+            "fetch_water": 139,
+            "learn": 95,
+            "rest": 275,
+            "socialize": 265,
+            "steal": 953,
+            "wait": -391,
+            "work": 297
+          },
+          "context": {
+            "resource": "water_ml",
+            "expected_amount": 603,
+            "visible_target_stock": 4000,
+            "held_stock": 0,
+            "consumption_portion": 700,
+            "uncovered_portion": 700,
+            "useful_amount": 603,
+            "need_severity": 623,
+            "survival": 1072,
+            "comfort": 86,
+            "observation": "co_present_visible_carried_stock"
+          }
+        },
+        {
+          "tick": 63,
+          "actor": "person-0008",
+          "target": "person-0011",
+          "resource": "water_ml",
+          "owned": 0,
+          "portion": 700,
+          "score": 760,
+          "body_water": 34692,
+          "body_energy": 16151,
+          "scores": {
+            "care": -74,
+            "eat": 543,
+            "explore": -74,
+            "fetch_water": 126,
+            "learn": 129,
+            "rest": 364,
+            "socialize": 268,
+            "steal": 760,
+            "wait": -365,
+            "work": 380
+          },
+          "context": {
+            "resource": "water_ml",
+            "expected_amount": 606,
+            "visible_target_stock": 4000,
+            "held_stock": 0,
+            "consumption_portion": 700,
+            "uncovered_portion": 700,
+            "useful_amount": 606,
+            "need_severity": 589,
+            "survival": 1018,
+            "comfort": 86,
+            "observation": "co_present_visible_carried_stock"
+          }
+        },
+        {
+          "tick": 65,
+          "actor": "person-0008",
+          "target": "person-0011",
+          "resource": "water_ml",
+          "owned": 0,
+          "portion": 700,
+          "score": 565,
+          "body_water": 35087,
+          "body_energy": 15606,
+          "scores": {
+            "care": -59,
+            "eat": 565,
+            "explore": -55,
+            "fetch_water": 108,
+            "learn": 163,
+            "rest": 439,
+            "socialize": 284,
+            "steal": 565,
+            "wait": -332,
+            "work": 367
+          },
+          "context": {
+            "resource": "water_ml",
+            "expected_amount": 612,
+            "visible_target_stock": 2694,
+            "held_stock": 0,
+            "consumption_portion": 700,
+            "uncovered_portion": 700,
+            "useful_amount": 612,
+            "need_severity": 545,
+            "survival": 952,
+            "comfort": 87,
+            "observation": "co_present_visible_carried_stock"
+          }
+        },
+        {
+          "tick": 71,
+          "actor": "person-0002",
+          "target": "person-0003",
+          "resource": "water_ml",
+          "owned": 0,
+          "portion": 700,
+          "score": 948,
+          "body_water": 33405,
+          "body_energy": 17049,
+          "scores": {
+            "care": 133,
+            "eat": 456,
+            "explore": -259,
+            "fetch_water": 187,
+            "learn": 20,
+            "rest": 240,
+            "socialize": 179,
+            "steal": 948,
+            "wait": -445,
+            "work": 455
+          },
+          "context": {
+            "resource": "water_ml",
+            "expected_amount": 568,
+            "visible_target_stock": 4000,
+            "held_stock": 0,
+            "consumption_portion": 700,
+            "uncovered_portion": 700,
+            "useful_amount": 568,
+            "need_severity": 732,
+            "survival": 1187,
+            "comfort": 81,
+            "observation": "co_present_visible_carried_stock"
+          }
+        },
+        {
+          "tick": 73,
+          "actor": "person-0002",
+          "target": "person-0003",
+          "resource": "water_ml",
+          "owned": 0,
+          "portion": 700,
+          "score": 746,
+          "body_water": 33762,
+          "body_energy": 16567,
+          "scores": {
+            "care": 91,
+            "eat": 469,
+            "explore": -237,
+            "fetch_water": 170,
+            "learn": 53,
+            "rest": 289,
+            "socialize": 197,
+            "steal": 746,
+            "wait": -412,
+            "work": 438
+          },
+          "context": {
+            "resource": "water_ml",
+            "expected_amount": 572,
+            "visible_target_stock": 2732,
+            "held_stock": 0,
+            "consumption_portion": 700,
+            "uncovered_portion": 700,
+            "useful_amount": 572,
+            "need_severity": 693,
+            "survival": 1132,
+            "comfort": 81,
+            "observation": "co_present_visible_carried_stock"
+          }
+        },
+        {
+          "tick": 75,
+          "actor": "person-0002",
+          "target": "person-0003",
+          "resource": "water_ml",
+          "owned": 0,
+          "portion": 700,
+          "score": 532,
+          "body_water": 34123,
+          "body_energy": 16083,
+          "scores": {
+            "care": 158,
+            "eat": 508,
+            "explore": -217,
+            "fetch_water": 152,
+            "learn": 86,
+            "rest": 360,
+            "socialize": 215,
+            "steal": 532,
+            "wait": -379,
+            "work": 454
+          },
+          "context": {
+            "resource": "water_ml",
+            "expected_amount": 577,
+            "visible_target_stock": 3428,
+            "held_stock": 0,
+            "consumption_portion": 700,
+            "uncovered_portion": 700,
+            "useful_amount": 577,
+            "need_severity": 653,
+            "survival": 1076,
+            "comfort": 82,
+            "observation": "co_present_visible_carried_stock"
+          }
+        },
+        {
+          "tick": 80,
+          "actor": "person-0032",
+          "target": "person-0034",
+          "resource": "water_ml",
+          "owned": 0,
+          "portion": 700,
+          "score": 1286,
+          "body_water": 32718,
+          "body_energy": 14345,
+          "scores": {
+            "care": -92,
+            "eat": 892,
+            "explore": -320,
+            "fetch_water": 243,
+            "learn": -37,
+            "rest": 318,
+            "socialize": 273,
+            "steal": 1286,
+            "wait": -547,
+            "work": 367
+          },
+          "context": {
+            "resource": "water_ml",
+            "expected_amount": 533,
+            "visible_target_stock": 3300,
+            "held_stock": 0,
+            "consumption_portion": 700,
+            "uncovered_portion": 700,
+            "useful_amount": 533,
+            "need_severity": 809,
+            "survival": 1231,
+            "comfort": 76,
+            "observation": "co_present_visible_carried_stock"
+          }
+        }
+      ],
+      "summary": {
+        "tick": 168,
+        "population": 40,
+        "alive": 40,
+        "mean_fatigue": 436,
+        "mean_integrity": 1000,
+        "mean_trust": 467,
+        "infected": 0,
+        "resources": {
+          "water_ml": 145800,
+          "food_kj": 770000,
+          "medicine_doses": 80
+        },
+        "decision_counts": {
+          "care": 0,
+          "drink": 717,
+          "eat": 718,
+          "explore": 0,
+          "fetch_water": 671,
+          "learn": 208,
+          "rest": 1137,
+          "socialize": 8,
+          "steal": 47,
+          "wait": 0,
+          "work": 18
+        },
+        "event_counts": {
+          "action_completed": 2818,
+          "action_failed": 1,
+          "allocation_failure_observed": 14,
+          "belief_updated": 8,
+          "cooperation_scope_changed": 3,
+          "decision": 3524,
+          "deliberation_started": 1113,
+          "need_transition": 131,
+          "procedure_acquired": 41,
+          "supply_arrived": 153,
+          "water_allocation": 671,
+          "water_arrived": 655,
+          "water_source_flow": 154
+        },
+        "conservation": {
+          "energy_kj": {
+            "initial": 2768000,
+            "current": 1297527,
+            "external": 0,
+            "sink": 1470473,
+            "residual": 0
+          },
+          "medicine_doses": {
+            "initial": 80,
+            "current": 80,
+            "external": 0,
+            "sink": 0,
+            "residual": 0
+          },
+          "money_tokens": {
+            "initial": 208000,
+            "current": 208000,
+            "external": 0,
+            "sink": 0,
+            "residual": 0
+          },
+          "water_ml": {
+            "initial": 1742000,
+            "current": 1703162,
+            "external": 588551,
+            "sink": 627389,
+            "residual": 0
+          },
+          "debt": {
+            "residual": 0,
+            "open_principal": 0
+          },
+          "ok": true
+        },
+        "inputs": 0,
+        "pending": 41,
+        "hash": "f224e3a379a0d06ff5f9989bcc088551e4941854640b6ad01ac9806ac213be2d",
+        "status": "APPROXIMATE_GAME_NOT_EMPIRICAL_FORECAST"
+      },
+      "elapsed": 14.713201601000037
+    }
+  ],
+  "totals": {
+    "theft_decisions_before": 198,
+    "theft_decisions_after": 91,
+    "decisions_with_full_portion_before": 89,
+    "decisions_with_full_portion_after": 0,
+    "successful_thefts_before": 189,
+    "successful_thefts_after": 88
+  },
+  "intermediate_quantity_only": "intermediate_quantity_only.json",
+  "scope": [
+    "The comparison counts chosen actions, not inferred criminal intentions or population prevalence.",
+    "Same seeds and zero-input journals do not imply identical state paths after model changes.",
+    "Carried stock is assumed visible to co-present characters; inventories at other sites are not read.",
+    "No prohibition, global theft quota or target frequency was introduced.",
+    "Existing weights and penalties were preserved; the survival_emergency exception now uses critical body thresholds. No empirical crime rate was fitted.",
+    "Material acquisition beyond an uncovered consumption portion has no resale/hoarding goal in this prototype."
+  ]
+}

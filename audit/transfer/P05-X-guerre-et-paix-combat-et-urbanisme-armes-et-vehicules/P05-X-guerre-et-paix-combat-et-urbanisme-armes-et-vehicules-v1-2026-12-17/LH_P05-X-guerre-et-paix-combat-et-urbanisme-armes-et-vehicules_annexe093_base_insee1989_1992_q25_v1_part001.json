@@ -1,0 +1,200 @@
+{
+  "basis": [
+    {
+      "kind": "constant"
+    },
+    {
+      "feature": "parent_rank",
+      "kind": "linear",
+      "offset": "1",
+      "scale": "99"
+    },
+    {
+      "feature": "parent_rank",
+      "kind": "hinge",
+      "knot": "25.75",
+      "scale": "99"
+    },
+    {
+      "feature": "parent_rank",
+      "kind": "hinge",
+      "knot": "50.5",
+      "scale": "99"
+    },
+    {
+      "feature": "parent_rank",
+      "kind": "hinge",
+      "knot": "75.25",
+      "scale": "99"
+    }
+  ],
+  "causal_incidence_validated": false,
+  "coefficient_rounding": "17 significant decimal digits; exact rational evaluation afterwards",
+  "coefficients": [
+    "13.056064009292033",
+    "40.375282723475664",
+    "-14.212511223496803",
+    "-20.239489927035965",
+    "1.7338573841176725"
+  ],
+  "dependencies": {
+    "insee1989_1992_q20": "e00a480246cd527c71c8bfbb617420c6b8390bed41b904c558491b1d8f564df9"
+  },
+  "evidence_kind": "observational_conditional_summary",
+  "family": {
+    "kind": "hinges",
+    "knots": [
+      "25.75",
+      "50.5",
+      "75.25"
+    ]
+  },
+  "fitting_code_sha256": {
+    "fitter.py": "1ae8224d742d39c808e145b956ea7c46c23f0d22de88b8f2d3623188337a1373",
+    "pipeline.py": "541249677700bba7fcb03af7c15d02403552d0c4d2557be8e3a7aedb52500ebd",
+    "runtime.py": "6e19f8311b85a8041ef33dde78fad6d70481034d6e0a95593c00a0423863b277"
+  },
+  "fitting_environment": {
+    "numpy": "2.3.5",
+    "python": "3.12.16",
+    "scipy": "1.17.0"
+  },
+  "forbidden_claims": [
+    "causal_effect_of_parent_income",
+    "deterministic_individual_future_income",
+    "validated_transfer_to_other_cohort_or_century"
+  ],
+  "id": "insee1989_1992_q25",
+  "inputs": {
+    "parent_rank": {
+      "maximum": "100",
+      "minimum": "1",
+      "unit": "parent_income_centile"
+    }
+  },
+  "job_digest": "a5fb45954c2a7bbd512e382f58a7e528f2aa8af7d02a67c34ecd73afbf90736b",
+  "kind": "rational_regression",
+  "local_witness_contract": [],
+  "output_bounds": [
+    "0",
+    "100"
+  ],
+  "output_unit": "percentile_rank",
+  "partition_contract": {
+    "assignments": {
+      "1": "train",
+      "10": "train",
+      "100": "train",
+      "11": "train",
+      "12": "validation",
+      "13": "train",
+      "14": "test",
+      "15": "train",
+      "16": "train",
+      "17": "validation",
+      "18": "train",
+      "19": "test",
+      "2": "validation",
+      "20": "train",
+      "21": "train",
+      "22": "validation",
+      "23": "train",
+      "24": "test",
+      "25": "train",
+      "26": "train",
+      "27": "validation",
+      "28": "train",
+      "29": "test",
+      "3": "train",
+      "30": "train",
+      "31": "train",
+      "32": "validation",
+      "33": "train",
+      "34": "test",
+      "35": "train",
+      "36": "train",
+      "37": "validation",
+      "38": "train",
+      "39": "test",
+      "4": "test",
+      "40": "train",
+      "41": "train",
+      "42": "validation",
+      "43": "train",
+      "44": "test",
+      "45": "train",
+      "46": "train",
+      "47": "validation",
+      "48": "train",
+      "49": "test",
+      "5": "train",
+      "50": "train",
+      "51": "train",
+      "52": "validation",
+      "53": "train",
+      "54": "test",
+      "55": "train",
+      "56": "train",
+      "57": "validation",
+      "58": "train",
+      "59": "test",
+      "6": "train",
+      "60": "train",
+      "61": "train",
+      "62": "validation",
+      "63": "train",
+      "64": "test",
+      "65": "train",
+      "66": "train",
+      "67": "validation",
+      "68": "train",
+      "69": "test",
+      "7": "validation",
+      "70": "train",
+      "71": "train",
+      "72": "validation",
+      "73": "train",
+      "74": "test",
+      "75": "train",
+      "76": "train",
+      "77": "validation",
+      "78": "train",
+      "79": "test",
+      "8": "train",
+      "80": "train",
+      "81": "train",
+      "82": "validation",
+      "83": "train",
+      "84": "test",
+      "85": "train",
+      "86": "train",
+      "87": "validation",
+      "88": "train",
+      "89": "test",
+      "9": "test",
+      "90": "train",
+      "91": "train",
+      "92": "validation",
+      "93": "train",
+      "94": "test",
+      "95": "train",
+      "96": "train",
+      "97": "validation",
+      "98": "train",
+      "99": "test"
+    },
+    "group_field": "parent_income_centile",
+    "schema_version": "1",
+    "scope": "same-source evidence-group partition; not independent-population validation",
+    "source_sha256": "245963455e890c57a115f5cf1ed85adcae1253da561f31448d33f2bb0220896e",
+    "split_field": null
+  },
+  "prediction_is_event_emission": false,
+  "regularization": "0.00000001",
+  "schema_version": "1",
+  "source_sha256": "245963455e890c57a115f5cf1ed85adcae1253da561f31448d33f2bb0220896e",
+  "source_sheet": "Tableau complémentaire 2",
+  "source_url": "https://www.insee.fr/fr/statistiques/fichier/6441712/ia73.xlsx",
+  "target": "child_income_q25_rank",
+  "usage": "initial_population_conditional_summary_or_calibration_target_only"
+}

@@ -1,0 +1,121 @@
+{
+  "status": "LOCAL_FAULT_REINTRODUCTION_NOT_HISTORICAL_RELEASE_REPLAY",
+  "current_source_sha256": "54ff9c7ede852cfa44be870696605a38deec5e8188c5ffe3198675cd662be826",
+  "test_source_sha256": "9c24dc9be85b2170a936df2ce47bf61163b654f8da2705685b7e5e031477ccf9",
+  "mutations": [
+    {
+      "mutation": "no_rest_recovery",
+      "contract": "SocialTimeAndWorkContracts.test_a_night_of_rest_recovers_fatigue_and_sleep_debt",
+      "tests": 1,
+      "failures": 1,
+      "errors": 0,
+      "status": "REJECTED_AS_EXPECTED",
+      "failure": "AssertionError: 500 not less than 500"
+    },
+    {
+      "mutation": "income_counted_twice",
+      "contract": "SocialTimeAndWorkContracts.test_one_hour_of_wages_is_counted_once_in_the_income_flow",
+      "tests": 1,
+      "failures": 1,
+      "errors": 0,
+      "status": "REJECTED_AS_EXPECTED",
+      "failure": "AssertionError: 44 != 22"
+    },
+    {
+      "mutation": "missed_work_counted_twice",
+      "contract": "SocialTimeAndWorkContracts.test_illness_counts_each_missed_scheduled_hour_only_once",
+      "tests": 1,
+      "failures": 1,
+      "errors": 0,
+      "status": "REJECTED_AS_EXPECTED",
+      "failure": "AssertionError: 3 != 1"
+    },
+    {
+      "mutation": "physical_presence_paid_despite_rest",
+      "contract": "SocialTimeAndWorkContracts.test_resting_ill_at_the_workplace_does_not_count_as_paid_work",
+      "tests": 1,
+      "failures": 1,
+      "errors": 0,
+      "status": "REJECTED_AS_EXPECTED",
+      "failure": "AssertionError: 419 != 397"
+    },
+    {
+      "mutation": "housing_without_sufficient_funds",
+      "contract": "SocialMaterialAccessContracts.test_a_paid_housing_offer_cannot_be_taken_without_funds",
+      "tests": 1,
+      "failures": 1,
+      "errors": 0,
+      "status": "REJECTED_AS_EXPECTED",
+      "failure": ""
+    },
+    {
+      "mutation": "childcare_overwrites_paid_time",
+      "contract": "SocialMaterialAccessContracts.test_an_extra_childcare_purchase_extends_paid_time",
+      "tests": 1,
+      "failures": 1,
+      "errors": 0,
+      "status": "REJECTED_AS_EXPECTED",
+      "failure": "AssertionError: 2 != 11"
+    },
+    {
+      "mutation": "dead_target_can_be_confronted",
+      "contract": "SocialTimeAndWorkContracts.test_a_dead_copresent_person_cannot_participate_in_confrontation",
+      "tests": 1,
+      "failures": 1,
+      "errors": 0,
+      "status": "REJECTED_AS_EXPECTED",
+      "failure": "Diff is 1054 characters long. Set self.maxDiff to None to see it."
+    },
+    {
+      "mutation": "inherited_move_silently_ignored",
+      "contract": "SocialInheritedInputContracts.test_inherited_move_is_executed_or_rejected_atomically",
+      "tests": 1,
+      "failures": 1,
+      "errors": 0,
+      "status": "REJECTED_AS_EXPECTED",
+      "failure": "AssertionError: [] is not true : Accepted movement must produce a material arrival"
+    },
+    {
+      "mutation": "incoming_stock_not_deducted",
+      "contract": "SocialMaterialAccessContracts.test_incoming_provisions_are_not_ordered_and_paid_for_twice",
+      "tests": 1,
+      "failures": 1,
+      "errors": 0,
+      "status": "REJECTED_AS_EXPECTED",
+      "failure": ""
+    },
+    {
+      "mutation": "housing_capacity_not_consumed",
+      "contract": "SocialMaterialAccessContracts.test_one_vacancy_cannot_supply_two_separate_homes",
+      "tests": 1,
+      "failures": 1,
+      "errors": 0,
+      "status": "REJECTED_AS_EXPECTED",
+      "failure": ""
+    },
+    {
+      "mutation": "spouse_budget_kept_after_separation",
+      "contract": "SocialMaterialAccessContracts.test_separation_really_removes_access_to_spouses_supply_budget",
+      "tests": 1,
+      "failures": 1,
+      "errors": 0,
+      "status": "REJECTED_AS_EXPECTED",
+      "failure": "AssertionError: 3800 not greater than 3800 : water_ml"
+    },
+    {
+      "mutation": "unsupported_legacy_acts_accepted",
+      "contract": "SocialInheritedInputContracts.test_unsupported_inherited_activity_cannot_commit_a_valid_prefix",
+      "tests": 1,
+      "failures": 1,
+      "errors": 0,
+      "status": "REJECTED_AS_EXPECTED",
+      "failure": "AssertionError: ValueError not raised"
+    }
+  ],
+  "all_rejected_by_assertions": true,
+  "historical_observations": [
+    "social_material_audit_early.json",
+    "social_material_audit_extra.json"
+  ],
+  "scope": "One identified fault reintroduced at a time into an in-memory copy of current code. This is not a replay of the unretained first version. Source files and tests were not changed."
+}

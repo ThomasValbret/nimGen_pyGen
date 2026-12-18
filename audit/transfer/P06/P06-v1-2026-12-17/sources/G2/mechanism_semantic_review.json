@@ -1,0 +1,2259 @@
+{
+  "schema": "p02.v2.mechanism_crosswalk_review",
+  "scope": "157 déclarations historiques non-M, ARC séparés; pas de fusion ni sélection finale",
+  "families": {
+    "PROJ": {
+      "name": "Projection et agrégation",
+      "role": "opérateur de lecture, pas un mécanisme causal ni état",
+      "basis": "Les déclarations d'agrégation et observation grossière requièrent un port de projection distinct, P01 A02/A13; exactitude des bilans et résidus, équivalence R2 à mesurer.",
+      "test": "Répartir une population entre détail et résidu, agréger deux fois; vérifier absence de double comptage et invariance des engagements."
+    },
+    "SCHED": {
+      "name": "Horloge, calendrier, échéance",
+      "role": "service temporel et événement engagé",
+      "basis": "Une échéance est un déclencheur avec parents hérités, distincte d'une mutation ou d'une cause supplémentaire.",
+      "test": "Avancer deux intervalles de tailles différentes sous même protocole; contrôler échéance et absence de double déclenchement."
+    },
+    "ARCH": {
+      "name": "Archive et fait engagé",
+      "role": "registre immuable, persistance de contenu et provenance",
+      "basis": "L'archive conserve l'engagement; la mémoire privée est un état différent; une relecture n'est pas une transition.",
+      "test": "Supprimer représentation détaillée et restaurer l'archive; vérifier préfixe et obligation."
+    }
+  },
+  "arc_families": [
+    [
+      "ARC-01",
+      [
+        "M12",
+        "M27",
+        "M35"
+      ],
+      "savoir accumulé n'est ni compétence tacite ni capacité productive"
+    ],
+    [
+      "ARC-02",
+      [
+        "M12",
+        "M21",
+        "M22",
+        "M35"
+      ],
+      "carrière et mobilité d'un chercheur, vacance et transmission de compétence"
+    ],
+    [
+      "ARC-03",
+      [
+        "M35"
+      ],
+      "découverte candidate conditionnelle; validation/adoption non automatiques"
+    ],
+    [
+      "ARC-04",
+      [
+        "M10",
+        "M11",
+        "M35"
+      ],
+      "hypothèse, erreur, circulation, réfutation; croyance distincte du fait"
+    ],
+    [
+      "ARC-05",
+      [
+        "M11",
+        "M18",
+        "M31"
+      ],
+      "propriété, accès, secret et diffusion distincts"
+    ],
+    [
+      "ARC-06",
+      [
+        "M12",
+        "M16",
+        "M25",
+        "M35"
+      ],
+      "adoption par ressources, normes, équipements et compétence"
+    ],
+    [
+      "ARC-07",
+      [
+        "M06",
+        "M12",
+        "M27",
+        "M36"
+      ],
+      "obsolescence de support et compétence; perte de reproductibilité"
+    ],
+    [
+      "ARC-08",
+      [
+        "M18",
+        "M22",
+        "M32"
+      ],
+      "actes budgétaires/éducatifs sous mandat et capacités"
+    ],
+    [
+      "ARC-09",
+      [
+        "M12",
+        "M20",
+        "M22"
+      ],
+      "production de compétences par instruction et pratique, pas effet direct d'un décret"
+    ]
+  ],
+  "rows": [
+    {
+      "source_id": "35a:interactions:IX-01",
+      "source_uid": "p02:2bcd243643967a4a",
+      "source_label": "### IX-01 Contention sur objet rare, détaillé",
+      "targets": [
+        "M03"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35a:interactions:IX-02",
+      "source_uid": "p02:2bcd233643967897",
+      "source_label": "| IX-02 | Rupture de canal | 5 | 6 | contournement | investir la redondance, saboter, réparer, router |",
+      "targets": [
+        "M05"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35a:interactions:IX-03",
+      "source_uid": "p02:2bcd2236439676e4",
+      "source_label": "| IX-03 | Conversion de régime | 5 | 6 | contagion sociale | persuader, contraindre, exposer, protéger |",
+      "targets": [
+        "M09",
+        "M19"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35a:interactions:IX-04",
+      "source_uid": "p02:2bcd213643967531",
+      "source_label": "| IX-04 | Transmission contagieuse | 6 | 7 | incubation, réponse de soin | quarantaine, vacciner, soigner, dissimuler |",
+      "targets": [
+        "M08"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35a:interactions:IX-05",
+      "source_uid": "p02:2bcd20364396737e",
+      "source_label": "### IX-05 Transmission informationnelle, détaillé",
+      "targets": [
+        "M10",
+        "M11"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35a:interactions:IX-06",
+      "source_uid": "p02:2bcd1f36439671cb",
+      "source_label": "| IX-06 | Transmission de dette | 4 | 6 | échéancier | prêter, emprunter, faire défaut, garantir |",
+      "targets": [
+        "M17"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35a:interactions:IX-07",
+      "source_uid": "p02:2bcd1e3643967018",
+      "source_label": "| IX-07 | Négociation d'échange | 4 | 6 | tours d'offre | offre, bluff, concession, sortie |",
+      "targets": [
+        "M15"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35a:interactions:IX-08",
+      "source_uid": "p02:2bcd1d3643966e65",
+      "source_label": "| IX-08 | Alliance et périmètre | 5 | 6 | ratification | proposer, adhérer, déserter, espionner |",
+      "targets": [
+        "M15",
+        "M19"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35a:interactions:IX-09",
+      "source_uid": "p02:2bcd1c3643966cb2",
+      "source_label": "### IX-09 Sélection institutionnelle, détaillé",
+      "targets": [
+        "M19"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35a:interactions:IX-10",
+      "source_uid": "p02:2bca1f3643943bf4",
+      "source_label": "### IX-10 Décision multicours, détaillé",
+      "targets": [
+        "M13"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35a:interactions:IX-11",
+      "source_uid": "p02:2bca203643943da7",
+      "source_label": "| IX-11 | Franchissement de seuil | 4 | 5 | temps de séjour | pousser, amortir, attendre |",
+      "targets": [
+        "M09"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35a:interactions:IX-12",
+      "source_uid": "p02:2bca213643943f5a",
+      "source_label": "| IX-12 | Agrégation fin vers grossier | 3 | 3 | cycle de collecte | dissimuler, déclarer, auditer |",
+      "targets": [
+        "PROJ"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35a:interactions:IX-13",
+      "source_uid": "p02:2bca22364394410d",
+      "source_label": "| IX-13 | Apprentissage et innovation | 5 | 6 | courbe d'apprentissage | investir, enseigner, voler, réprimer |",
+      "targets": [
+        "M12",
+        "M35"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35a:interactions:IX-14",
+      "source_uid": "p02:2bca1b3643943528",
+      "source_label": "| IX-14 | Soin et dépendance | 4 | 6 | réponse de soin | soigner, délaisser, rémunérer, institutionnaliser |",
+      "targets": [
+        "M07",
+        "M22"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35a:interactions:IX-15",
+      "source_uid": "p02:2bca1c36439436db",
+      "source_label": "| IX-15 | Violence et coercition | 5 | 6 | mobilisation | armer, négocier, fuir, dénoncer |",
+      "targets": [
+        "M26"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35a:interactions:IX-16",
+      "source_uid": "p02:2bca1d364394388e",
+      "source_label": "| IX-16 | Migration | 5 | 6 | transit | partir, revenir, envoyer des remises, fermer |",
+      "targets": [
+        "M21"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35a:interactions:IX-17",
+      "source_uid": "p02:2bca1e3643943a41",
+      "source_label": "| IX-17 | Maintenance et dépréciation | 4 | 5 | retard d'entretien | maintenir, différer, cannibaliser |",
+      "targets": [
+        "M06"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35a:interactions:IX-18",
+      "source_uid": "p02:2bca173643942e5c",
+      "source_label": "| IX-18 | Marché et prix | 5 | 5 | clearing | acheter, vendre, thésauriser, spéculer |",
+      "targets": [
+        "M16"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35a:interactions:IX-19",
+      "source_uid": "p02:2bca18364394300f",
+      "source_label": "| IX-19 | Justice et répression | 5 | 5 | procédure | accuser, défendre, corrompre, faire appel |",
+      "targets": [
+        "M18"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35a:interactions:IX-20",
+      "source_uid": "p02:2bd41136439c78af",
+      "source_label": "| IX-20 | Succession et héritage | 4 | 5 | succession | tester, contester, adopter |",
+      "targets": [
+        "M27"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35a:interactions:IX-21",
+      "source_uid": "p02:2bd41036439c76fc",
+      "source_label": "| IX-21 | Calendrier et événement | 4 | 5 | planifié | assister, esquiver, saboter |",
+      "targets": [
+        "SCHED"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35a:interactions:IX-22",
+      "source_uid": "p02:2bd41336439c7c15",
+      "source_label": "| IX-22 | Surveillance et observabilité | 4 | 5 | remontée de compte rendu | se cacher, exposer, espionner, brouiller |",
+      "targets": [
+        "M10",
+        "M31"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35a:interactions:IX-23",
+      "source_uid": "p02:2bd41236439c7a62",
+      "source_label": "| IX-23 | Climat et extraction | 4 | 5 | inertie environnementale | extraire, ménager, compenser |",
+      "targets": [
+        "M23",
+        "M24"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35a:interactions:IX-24",
+      "source_uid": "p02:2bd40d36439c71e3",
+      "source_label": "| IX-24 | Mémoire et trace | 4 | 5 | générationnel | archiver, détruire, commémorer |",
+      "targets": [
+        "ARCH"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35a:interactions:IX-25",
+      "source_uid": "p02:2bd40c36439c7030",
+      "source_label": "| IX-25 | Redondance et réserve | 4 | 4 | reconstitution | stocker, partager, ponctionner |",
+      "targets": [
+        "M05",
+        "M29"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35b:interactions:I-01",
+      "source_uid": "p02:b993e2b106ac8d5b",
+      "source_label": "### I-01 — Contention (exclusion sur objet rare)",
+      "targets": [
+        "M03"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35b:interactions:I-02",
+      "source_uid": "p02:b993e3b106ac8f0e",
+      "source_label": "### I-02 — Rupture de canal",
+      "targets": [
+        "M05"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35b:interactions:I-03",
+      "source_uid": "p02:b993e4b106ac90c1",
+      "source_label": "### I-03 — Conversion entre régimes",
+      "targets": [
+        "M09",
+        "M19"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35b:interactions:I-04",
+      "source_uid": "p02:b993e5b106ac9274",
+      "source_label": "### I-04 — Contagion",
+      "targets": [
+        "M08"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35b:interactions:I-05",
+      "source_uid": "p02:b993e6b106ac9427",
+      "source_label": "### I-05 — Information et croyance",
+      "targets": [
+        "M10",
+        "M11"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35b:interactions:I-06",
+      "source_uid": "p02:b993e7b106ac95da",
+      "source_label": "### I-06 — Dette",
+      "targets": [
+        "M17"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35b:interactions:I-07",
+      "source_uid": "p02:b993e8b106ac978d",
+      "source_label": "### I-07 — Négociation et alliance",
+      "targets": [
+        "M15"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35b:interactions:I-08",
+      "source_uid": "p02:b993d9b106ac7e10",
+      "source_label": "### I-08 — Sélection entre institutions",
+      "targets": [
+        "M19"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35b:interactions:I-09",
+      "source_uid": "p02:b993dab106ac7fc3",
+      "source_label": "### I-09 — Décision multicours (sacrifice et trahison par la même formule)",
+      "targets": [
+        "M13"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35b:interactions:I-10",
+      "source_uid": "p02:b996e7b106aecbb1",
+      "source_label": "### I-10 — Franchissement de seuil",
+      "targets": [
+        "M09"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35b:interactions:I-11",
+      "source_uid": "p02:b996e6b106aec9fe",
+      "source_label": "### I-11 — Attachement",
+      "targets": [
+        "M14"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35b:interactions:I-12",
+      "source_uid": "p02:b996e5b106aec84b",
+      "source_label": "### I-12 — Réputation et identité",
+      "targets": [
+        "M11",
+        "M30"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35b:interactions:I-13",
+      "source_uid": "p02:b996e4b106aec698",
+      "source_label": "### I-13 — Droit et jugement",
+      "targets": [
+        "M18"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35b:interactions:I-14",
+      "source_uid": "p02:b996ebb106aed27d",
+      "source_label": "### I-14 — Énergie et matière",
+      "targets": [
+        "M02",
+        "M39"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35b:interactions:I-15",
+      "source_uid": "p02:b996eab106aed0ca",
+      "source_label": "### I-15 — Savoir et savoir-faire",
+      "targets": [
+        "M12",
+        "M35"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35b:interactions:I-16",
+      "source_uid": "p02:b996e9b106aecf17",
+      "source_label": "### I-16 — Climat",
+      "targets": [
+        "M24"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35b:interactions:I-17",
+      "source_uid": "p02:b996e8b106aecd64",
+      "source_label": "### I-17 — Démographie",
+      "targets": [
+        "M20",
+        "M21"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35b:interactions:I-18",
+      "source_uid": "p02:b996dfb106aebe19",
+      "source_label": "### I-18 — Agrégation et observabilité",
+      "targets": [
+        "PROJ"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35b:interactions:I-19",
+      "source_uid": "p02:b996deb106aebc66",
+      "source_label": "### I-19 — Ordonnancement, deux horloges",
+      "targets": [
+        "SCHED"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35b:interactions:I-20",
+      "source_uid": "p02:b99a6db106b1e53a",
+      "source_label": "### I-20 — Transport et latence (transversal)",
+      "targets": [
+        "M04"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35b:interactions:I-21",
+      "source_uid": "p02:b99a6eb106b1e6ed",
+      "source_label": "| I-21 Serment/otage | ● | ● | ● | ● | ● | ○ |",
+      "targets": [
+        "M15",
+        "M37"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35b:interactions:I-22",
+      "source_uid": "p02:b99a6bb106b1e1d4",
+      "source_label": "| I-22 Assurance | ● | ● | ● | ● | ● | — |",
+      "targets": [
+        "M37"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35b:interactions:I-23",
+      "source_uid": "p02:b99a6cb106b1e387",
+      "source_label": "| I-23 Preuve | ● | ○ | ● | ● | ● | ○ |",
+      "targets": [
+        "M10",
+        "M18"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35b:interactions:I-24",
+      "source_uid": "p02:b99a69b106b1de6e",
+      "source_label": "| I-24 Secret | ● | ● | ● | ● | ● | ● |",
+      "targets": [
+        "M11",
+        "M31"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35b:interactions:I-25",
+      "source_uid": "p02:b99a6ab106b1e021",
+      "source_label": "| I-25 Héritage | ● | ● | ● | ○ | ● | ○ |",
+      "targets": [
+        "M27"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35b:interactions:I-26",
+      "source_uid": "p02:b99a67b106b1db08",
+      "source_label": "| I-26 Mariage | ● | ● | ● | ○ | ○ | ○ |",
+      "targets": [
+        "M14",
+        "M15",
+        "M20"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35b:interactions:I-27",
+      "source_uid": "p02:b99a68b106b1dcbb",
+      "source_label": "| I-27 Soin | ● | ● | ● | ● | ● | ○ |",
+      "targets": [
+        "M07",
+        "M22"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35b:interactions:I-28",
+      "source_uid": "p02:b99a65b106b1d7a2",
+      "source_label": "| I-28 Deuil | ● | ● | ● | ○ | ○ | ○ |",
+      "targets": [
+        "M14"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35b:interactions:I-29",
+      "source_uid": "p02:b99a66b106b1d955",
+      "source_label": "| I-29 Sécession | ○ | — | ● | ● | ● | — |",
+      "targets": [
+        "M19",
+        "M21"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35b:interactions:I-30",
+      "source_uid": "p02:b99dd3b106b4c863",
+      "source_label": "| I-30 Contre-pouvoir | ● | ○ | ● | ● | ● | ○ |",
+      "targets": [
+        "M18",
+        "M19",
+        "M32"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35b:interactions:I-31",
+      "source_uid": "p02:b99dd2b106b4c6b0",
+      "source_label": "| I-31 Corruption | ● | ● | ● | ● | ● | ○ |",
+      "targets": [
+        "M18",
+        "M19",
+        "M32"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35b:interactions:I-32",
+      "source_uid": "p02:b99dd5b106b4cbc9",
+      "source_label": "| I-32 État d'urgence | ○ | ○ | ○ | ● | ● | ○ |",
+      "targets": [
+        "M09",
+        "M29"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35b:interactions:I-33",
+      "source_uid": "p02:b99dd4b106b4ca16",
+      "source_label": "| I-33 Monnaie | ○ | ○ | ○ | ● | ● | ○ |",
+      "targets": [
+        "M17",
+        "M16"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35b:interactions:I-34",
+      "source_uid": "p02:b99dd7b106b4cf2f",
+      "source_label": "| I-34 Fiscalité | ○ | ● | ● | ● | ● | ○ |",
+      "targets": [
+        "M17",
+        "M18",
+        "M32"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35b:interactions:I-35",
+      "source_uid": "p02:b99dd6b106b4cd7c",
+      "source_label": "| I-35 Prix/rationnement | ● | ● | ● | ● | ● | ○ |",
+      "targets": [
+        "M16"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35b:interactions:I-36",
+      "source_uid": "p02:b99dd9b106b4d295",
+      "source_label": "| I-36 Crédit informel | ● | ● | ● | ● | ○ | — |",
+      "targets": [
+        "M17"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35b:interactions:I-37",
+      "source_uid": "p02:b99dd8b106b4d0e2",
+      "source_label": "| I-37 Catastrophe | ● | ● | ● | ● | ● | ● |",
+      "targets": [
+        "M05",
+        "M07",
+        "M23",
+        "M24",
+        "M29"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35b:interactions:I-38",
+      "source_uid": "p02:b99ddbb106b4d5fb",
+      "source_label": "| I-38 Innovation | ● | ● | ● | ● | ● | ● |",
+      "targets": [
+        "M12",
+        "M35"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35b:interactions:I-39",
+      "source_uid": "p02:b99ddab106b4d448",
+      "source_label": "| I-39 Écosystème | ○ | ○ | ● | ● | ● | ● |",
+      "targets": [
+        "M23"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35b:interactions:I-40",
+      "source_uid": "p02:b9a159b106b7e1ec",
+      "source_label": "| I-40 Migration | ● | ● | ● | ● | ● | ○ |",
+      "targets": [
+        "M21"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35b:interactions:I-41",
+      "source_uid": "p02:b9a15ab106b7e39f",
+      "source_label": "| I-41 Langue | ● | ● | ● | ● | ● | ● |",
+      "targets": [
+        "M11",
+        "M30"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35b:interactions:I-42",
+      "source_uid": "p02:b9a15bb106b7e552",
+      "source_label": "| I-42 Rite/art/sacré | ● | ● | ● | ● | ● | ○ |",
+      "targets": [
+        "M30",
+        "M34"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35b:interactions:I-43",
+      "source_uid": "p02:b9a15cb106b7e705",
+      "source_label": "| I-43 Éducation | ● | ● | ● | ● | ● | ○ |",
+      "targets": [
+        "M12",
+        "M22"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35b:interactions:I-44",
+      "source_uid": "p02:b9a155b106b7db20",
+      "source_label": "| I-44 Justice transitionnelle | ○ | ● | ● | ● | ● | — |",
+      "targets": [
+        "M18",
+        "M27"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35c:interactions:I-01",
+      "source_uid": "p02:d288aef14758a5cc",
+      "source_label": "### I-01 — Contention (exclusion sur objet ou capacité rare) <code>[Recommandation]</code>",
+      "targets": [
+        "M03"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35c:interactions:I-02",
+      "source_uid": "p02:d288b1f14758aae5",
+      "source_label": "### I-02 — Rupture de canal <code>[Recommandation]</code>",
+      "targets": [
+        "M05"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35c:interactions:I-03",
+      "source_uid": "p02:d288b0f14758a932",
+      "source_label": "### I-03 — Conversion entre régimes <code>[Recommandation]</code>",
+      "targets": [
+        "M09",
+        "M19"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35c:interactions:I-04",
+      "source_uid": "p02:d288abf14758a0b3",
+      "source_label": "### I-04 — Transmission (contagion, information, dette) <code>[Recommandation]</code>",
+      "targets": [
+        "M08",
+        "M10",
+        "M11",
+        "M17"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35c:interactions:I-05",
+      "source_uid": "p02:d288aaf147589f00",
+      "source_label": "### I-05 — Négociation, échange et alliance <code>[Recommandation]</code>",
+      "targets": [
+        "M15",
+        "M16"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35c:interactions:I-06",
+      "source_uid": "p02:d288adf14758a419",
+      "source_label": "### I-06 — Sélection entre institutions (dont survie sous-optimale par doctrine) <code>[Recommandation]</code>",
+      "targets": [
+        "M19"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35c:interactions:I-07",
+      "source_uid": "p02:d288acf14758a266",
+      "source_label": "### I-07 — Décision multicours (survie, confort, attachement) <code>[Recommandation]</code>",
+      "targets": [
+        "M13"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35c:interactions:I-08",
+      "source_uid": "p02:d288b7f14758b517",
+      "source_label": "### I-08 — Franchissement de seuil et hystérésis <code>[Recommandation]</code>",
+      "targets": [
+        "M09"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35c:interactions:I-09",
+      "source_uid": "p02:d288b6f14758b364",
+      "source_label": "### I-09 — Entropie, maintenance et défaillance en cascade <code>[Recommandation]</code>",
+      "targets": [
+        "M05",
+        "M06"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35c:interactions:I-10",
+      "source_uid": "p02:d285a9f147566776",
+      "source_label": "### I-10 — Observation, opacité et révision épistémique <code>[Recommandation]</code>",
+      "targets": [
+        "M10",
+        "PROJ"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35d:interactions:INT-1",
+      "source_uid": "p02:518802a9f40fdb23",
+      "source_label": "### INT-1 — Contention : exclusion sur objet rare \\[R\\]",
+      "targets": [
+        "M03"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35d:interactions:INT-2",
+      "source_uid": "p02:518803a9f40fdcd6",
+      "source_label": "### INT-2 — Rupture de canal \\[R\\]",
+      "targets": [
+        "M05"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35d:interactions:INT-3",
+      "source_uid": "p02:518804a9f40fde89",
+      "source_label": "### INT-3 — Conversion entre régimes \\[R\\]",
+      "targets": [
+        "M09",
+        "M19"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35d:interactions:INT-4",
+      "source_uid": "p02:518805a9f40fe03c",
+      "source_label": "### INT-4 — Transmission : contagion, information, dette \\[R\\]",
+      "targets": [
+        "M08",
+        "M10",
+        "M11",
+        "M17"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35d:interactions:INT-5",
+      "source_uid": "p02:518806a9f40fe1ef",
+      "source_label": "### INT-5 — Négociation & alliance \\[R\\]",
+      "targets": [
+        "M15"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35d:interactions:INT-6",
+      "source_uid": "p02:518807a9f40fe3a2",
+      "source_label": "### INT-6 — Sélection entre institutions \\[R\\]",
+      "targets": [
+        "M19"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35d:interactions:INT-7",
+      "source_uid": "p02:518808a9f40fe555",
+      "source_label": "### INT-7 — Décision multicours : survie, confort, attachement \\[R\\]",
+      "targets": [
+        "M13"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35d:interactions:INT-8",
+      "source_uid": "p02:518809a9f40fe708",
+      "source_label": "### INT-8 — Franchissement de seuil (générateur générique) \\[R\\]",
+      "targets": [
+        "M09"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35d:interactions:INT-9",
+      "source_uid": "p02:51880aa9f40fe8bb",
+      "source_label": "- <b>INT-9 Production & allocation du temps</b> : <code>I.temps/attention</code> × <code>I.compétences</code> × <code>organes.capacité</code> × <code>I.énergie</code> → sorties ; arbitrages INT-7 à chaque couche. Délai : temps de production. Entrée joueur : allocation, formation (INT-12).",
+      "targets": [
+        "M02",
+        "M22"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35d:interactions:INT-10",
+      "source_uid": "p02:99f799c9b6f14149",
+      "source_label": "- <b>INT-10 Migration & fondation</b> : poussées (<code>seuil_*</code> franchis) × attractions (salaires DÉR, sécurité) × <code>latence(GEO)</code> → flux → fondations de <code>V/C/P</code> (une colonie naît par la même machinerie que tout le reste — aucune entité prédestinée). Entrée joueur : partir, accueillir, refouler, fonder.",
+      "targets": [
+        "M21",
+        "M25"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35d:interactions:INT-11",
+      "source_uid": "p02:99f798c9b6f13f96",
+      "source_label": "- <b>INT-11 Maintenance, usure & cascades</b> : <code>usure</code> + chocs → <code>seuil_panne</code> → INT-2/INT-11 en cascade sur <code>graphe_utilitaires</code>. Entrée joueur : budget d'entretien vs prestige — l'arbitrage le plus banal et le plus décisif.",
+      "targets": [
+        "M05",
+        "M06"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35d:interactions:INT-12",
+      "source_uid": "p02:99f797c9b6f13de3",
+      "source_label": "- <b>INT-12 Savoir : recherche, enseignement, standards</b> : <code>E.innovation</code> → <code>E.corpus</code> ; enseignement → <code>I.compétences</code> (chaîne maître-apprenti = INT-4 sur le graphe de confiance) ; <code>E.normes_techniques</code> conditionne l'interopérabilité (INT-2). <b>Régression possible</b> : le corpus se détruit (incendies, censures) — aucune diagonale protégée vers le progrès.",
+      "targets": [
+        "M12",
+        "M30",
+        "M35"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35d:interactions:INT-13",
+      "source_uid": "p02:99f796c9b6f13c30",
+      "source_label": "- <b>INT-13 Contrainte & violence</b> : <code>capacité_contrôle/militaire</code> × loyauté × légitimité × territory → occupation, coup (via <code>P.seuil_coup</code> → INT-14), répression (INT-3). La violence est une monnaie de dernier recours avec coûts d'usure — pas un bouton.",
+      "targets": [
+        "M18",
+        "M26"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35d:interactions:INT-14",
+      "source_uid": "p02:99f79dc9b6f14815",
+      "source_label": "- <b>INT-14 Bureaux, succession & sièges</b> : chaque bureau ≤ 1 titulaire ; vacance → règle de succession (<code>F.règles_succession</code>, <code>P.constitution</code>) → compétition (INT-1) → légitimité recomputée. Le joueur <b>acquiert ses sièges par ce mécanisme</b> — y compris à L5 (délégation dans un régime international).",
+      "targets": [
+        "M19",
+        "M27",
+        "M32"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35e:interactions:I1",
+      "source_uid": "p02:6e87a01448144579",
+      "source_label": "### I1 — Contention (exclusion sur objet rare)",
+      "targets": [
+        "M03"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35e:interactions:I2",
+      "source_uid": "p02:6e879d1448144060",
+      "source_label": "### I2 — Rupture de canal",
+      "targets": [
+        "M05"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35e:interactions:I3",
+      "source_uid": "p02:6e879e1448144213",
+      "source_label": "### I3 — Conversion de régime",
+      "targets": [
+        "M09",
+        "M19"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35e:interactions:I4",
+      "source_uid": "p02:6e87a31448144a92",
+      "source_label": "### I4 — Transmission : contagion",
+      "targets": [
+        "M08"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35e:interactions:I5",
+      "source_uid": "p02:6e87a41448144c45",
+      "source_label": "### I5 — Transmission : information et croyance",
+      "targets": [
+        "M10",
+        "M11"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35e:interactions:I6",
+      "source_uid": "p02:6e87a1144814472c",
+      "source_label": "### I6 — Transmission : dette",
+      "targets": [
+        "M17"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35e:interactions:I7",
+      "source_uid": "p02:6e87a214481448df",
+      "source_label": "### I7 — Négociation et alliance",
+      "targets": [
+        "M15"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35e:interactions:I8",
+      "source_uid": "p02:6e87a7144814515e",
+      "source_label": "### I8 — Sélection entre institutions",
+      "targets": [
+        "M19"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35e:interactions:I9",
+      "source_uid": "p02:6e87a81448145311",
+      "source_label": "### I9 — Décision multicours (survie, confort, attachement)",
+      "targets": [
+        "M13"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35e:interactions:I10",
+      "source_uid": "p02:e4ba4b767a71bb0b",
+      "source_label": "### I10 — Franchissement de seuil",
+      "targets": [
+        "M09"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35e:interactions:I11",
+      "source_uid": "p02:e4ba4a767a71b958",
+      "source_label": "### I11 — Migration / circulation",
+      "targets": [
+        "M04",
+        "M21"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35e:interactions:I12",
+      "source_uid": "p02:e4ba4d767a71be71",
+      "source_label": "### I12 — Innovation et adoption de savoir-faire",
+      "targets": [
+        "M12",
+        "M35"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35e:interactions:I13",
+      "source_uid": "p02:e4ba4c767a71bcbe",
+      "source_label": "### I13 — Guerre",
+      "targets": [
+        "M26"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35f:interactions:I01",
+      "source_uid": "p02:721dc7624a9a1ba6",
+      "source_label": "### <code>I01</code> — Transformation matière–énergie–savoir",
+      "targets": [
+        "M02"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35f:interactions:I02",
+      "source_uid": "p02:721dc6624a9a19f3",
+      "source_label": "### <code>I02</code> — Contention et exclusion sur objet rare",
+      "targets": [
+        "M03"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35f:interactions:I03",
+      "source_uid": "p02:721dc5624a9a1840",
+      "source_label": "### <code>I03</code> — Transport sur canal",
+      "targets": [
+        "M04"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35f:interactions:I04",
+      "source_uid": "p02:721dcc624a9a2425",
+      "source_label": "### <code>I04</code> — Rupture et reconfiguration de canal",
+      "targets": [
+        "M05"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35f:interactions:I05",
+      "source_uid": "p02:721dcb624a9a2272",
+      "source_label": "### <code>I05</code> — Contagion biologique",
+      "targets": [
+        "M08"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35f:interactions:I06",
+      "source_uid": "p02:721dca624a9a20bf",
+      "source_label": "### <code>I06</code> — Transmission d'information et de croyance",
+      "targets": [
+        "M10",
+        "M11"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35f:interactions:I07",
+      "source_uid": "p02:721dc9624a9a1f0c",
+      "source_label": "### <code>I07</code> — Création et transmission de dette",
+      "targets": [
+        "M17"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35f:interactions:I08",
+      "source_uid": "p02:721dd0624a9a2af1",
+      "source_label": "### <code>I08</code> — Formation et rupture d'attachement",
+      "targets": [
+        "M14"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35f:interactions:I09",
+      "source_uid": "p02:721dcf624a9a293e",
+      "source_label": "### <code>I09</code> — Décision multicours : sacrifice et trahison",
+      "targets": [
+        "M13"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35f:interactions:I10",
+      "source_uid": "p02:721ac2624a97dd50",
+      "source_label": "### <code>I10</code> — Franchissement de seuil et hystérésis",
+      "targets": [
+        "M09"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35f:interactions:I11",
+      "source_uid": "p02:721ac3624a97df03",
+      "source_label": "### <code>I11</code> — Conversion entre régimes",
+      "targets": [
+        "M09",
+        "M19"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35f:interactions:I12",
+      "source_uid": "p02:721ac4624a97e0b6",
+      "source_label": "### <code>I12</code> — Négociation, échange et alliance",
+      "targets": [
+        "M15"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35f:interactions:I13",
+      "source_uid": "p02:721ac5624a97e269",
+      "source_label": "### <code>I13</code> — Sélection entre institutions",
+      "targets": [
+        "M19"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35f:interactions:I14",
+      "source_uid": "p02:721ac6624a97e41c",
+      "source_label": "### <code>I14</code> — Droit, propriété et responsabilité",
+      "targets": [
+        "M18"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35f:interactions:I15",
+      "source_uid": "p02:721ac7624a97e5cf",
+      "source_label": "### <code>I15</code> — Reproduction, soin, migration et démographie",
+      "targets": [
+        "M07",
+        "M20",
+        "M21",
+        "M22"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35f:interactions:I16",
+      "source_uid": "p02:721ac8624a97e782",
+      "source_label": "### <code>I16</code> — Environnement et rétroaction climatique",
+      "targets": [
+        "M23",
+        "M24"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35f:interactions:I17",
+      "source_uid": "p02:721ac9624a97e935",
+      "source_label": "### <code>I17</code> — Recherche, apprentissage et obsolescence",
+      "targets": [
+        "M06",
+        "M12",
+        "M35"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35f:interactions:I18",
+      "source_uid": "p02:721aca624a97eae8",
+      "source_label": "### <code>I18</code> — Conflit et coercition",
+      "targets": [
+        "M26"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35f:interactions:I19",
+      "source_uid": "p02:721acb624a97ec9b",
+      "source_label": "### <code>I19</code> — Vieillissement, maintenance et perte de capacité",
+      "targets": [
+        "M06",
+        "M07",
+        "M20"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35f:interactions:I20",
+      "source_uid": "p02:7224d4624aa0506b",
+      "source_label": "### <code>I20</code> — Observation et production des observables",
+      "targets": [
+        "M10",
+        "PROJ"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35f:interactions:I21",
+      "source_uid": "p02:7224d3624aa04eb8",
+      "source_label": "### <code>I21</code> — Marché, prix et rationnement",
+      "targets": [
+        "M16"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35f:interactions:I22",
+      "source_uid": "p02:7224d6624aa053d1",
+      "source_label": "### <code>I22</code> — Agrégation et rétroaction entre couches",
+      "targets": [
+        "PROJ"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35g:interactions:IX-01",
+      "source_uid": "p02:245acf0ca22d7378",
+      "source_label": "### IX-01 — Contention (exclusion sur objet rare)",
+      "targets": [
+        "M03"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35g:interactions:IX-02",
+      "source_uid": "p02:245ad20ca22d7891",
+      "source_label": "### IX-02 — Rupture de canal",
+      "targets": [
+        "M05"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35g:interactions:IX-03",
+      "source_uid": "p02:245ad10ca22d76de",
+      "source_label": "### IX-03 — Conversion de régime",
+      "targets": [
+        "M09",
+        "M19"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35g:interactions:IX-04",
+      "source_uid": "p02:245ad40ca22d7bf7",
+      "source_label": "### IX-04 — Transmission contagieuse",
+      "targets": [
+        "M08"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35g:interactions:IX-05",
+      "source_uid": "p02:245ad30ca22d7a44",
+      "source_label": "### IX-05 — Transmission d'information",
+      "targets": [
+        "M10",
+        "M11"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35g:interactions:IX-06",
+      "source_uid": "p02:245ad60ca22d7f5d",
+      "source_label": "### IX-06 — Transmission de dette",
+      "targets": [
+        "M17"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35g:interactions:IX-07",
+      "source_uid": "p02:245ad50ca22d7daa",
+      "source_label": "### IX-07 — Négociation",
+      "targets": [
+        "M15"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35g:interactions:IX-08",
+      "source_uid": "p02:245ac80ca22d6793",
+      "source_label": "### IX-08 — Alliance",
+      "targets": [
+        "M15",
+        "M19"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35g:interactions:IX-09",
+      "source_uid": "p02:245ac70ca22d65e0",
+      "source_label": "### IX-09 — Sélection entre institutions",
+      "targets": [
+        "M19"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35g:interactions:IX-10",
+      "source_uid": "p02:24574a0ca22a5ba2",
+      "source_label": "### IX-10 — Décision multicours (survie, confort, attachement)",
+      "targets": [
+        "M13"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35g:interactions:IX-11",
+      "source_uid": "p02:24574b0ca22a5d55",
+      "source_label": "### IX-11 — Franchissement de seuil",
+      "targets": [
+        "M09"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35g:interactions:IX-12",
+      "source_uid": "p02:2457480ca22a583c",
+      "source_label": "### IX-12 — Violence physique",
+      "targets": [
+        "M07",
+        "M26"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35g:interactions:IX-13",
+      "source_uid": "p02:2457490ca22a59ef",
+      "source_label": "### IX-13 — Violence sexuelle et plaisir",
+      "targets": [
+        "M14",
+        "M18",
+        "M26"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35g:interactions:IX-14",
+      "source_uid": "p02:2457460ca22a54d6",
+      "source_label": "### IX-14 — Violence économique",
+      "targets": [
+        "M16",
+        "M17",
+        "M18",
+        "M26"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35g:interactions:IX-15",
+      "source_uid": "p02:2457470ca22a5689",
+      "source_label": "### IX-15 — Violence militaire",
+      "targets": [
+        "M26"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35g:interactions:IX-16",
+      "source_uid": "p02:2457440ca22a5170",
+      "source_label": "### IX-16 — Violence structurelle et indifférence",
+      "targets": [
+        "M18",
+        "M19",
+        "M22",
+        "M26"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35g:interactions:IX-17",
+      "source_uid": "p02:2457450ca22a5323",
+      "source_label": "### IX-17 — Crime et délit",
+      "targets": [
+        "M18",
+        "M26"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35g:interactions:IX-18",
+      "source_uid": "p02:2457520ca22a693a",
+      "source_label": "### IX-18 — Accident et aléa",
+      "targets": [
+        "M05",
+        "M07",
+        "M29"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35g:interactions:IX-19",
+      "source_uid": "p02:2457530ca22a6aed",
+      "source_label": "### IX-19 — Justice et réparation",
+      "targets": [
+        "M18"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35g:interactions:IX-20",
+      "source_uid": "p02:2453c40ca2274219",
+      "source_label": "### IX-20 — Soin et triage",
+      "targets": [
+        "M03",
+        "M07",
+        "M22"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35g:interactions:IX-21",
+      "source_uid": "p02:2453c30ca2274066",
+      "source_label": "### IX-21 — Apprentissage et oubli",
+      "targets": [
+        "M12",
+        "M38"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35g:interactions:IX-22",
+      "source_uid": "p02:2453c20ca2273eb3",
+      "source_label": "### IX-22 — Échange",
+      "targets": [
+        "M15",
+        "M16"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35g:interactions:IX-23",
+      "source_uid": "p02:2453c10ca2273d00",
+      "source_label": "### IX-23 — Migration",
+      "targets": [
+        "M21"
+      ],
+      "relation": "specialisation_or_shared_operator_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35g:interactions:IX-24",
+      "source_uid": "p02:2453c80ca22748e5",
+      "source_label": "### IX-24 — Culte et rite",
+      "targets": [
+        "M30",
+        "M34"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35g:interactions:IX-25",
+      "source_uid": "p02:2453c70ca2274732",
+      "source_label": "### IX-25 — Deuil et rupture d'attachement",
+      "targets": [
+        "M14",
+        "M27"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35g:interactions:IX-26",
+      "source_uid": "p02:2453c60ca227457f",
+      "source_label": "### IX-26 — Tabou et transgression",
+      "targets": [
+        "M18",
+        "M30"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35g:interactions:IX-27",
+      "source_uid": "p02:2453c50ca22743cc",
+      "source_label": "### IX-27 — Reproduction",
+      "targets": [
+        "M20",
+        "M40"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35g:interactions:IX-28",
+      "source_uid": "p02:2453cc0ca2274fb1",
+      "source_label": "### IX-28 — Travail et énergie",
+      "targets": [
+        "M02",
+        "M22"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35g:interactions:IX-29",
+      "source_uid": "p02:2453cb0ca2274dfe",
+      "source_label": "### IX-29 — Détection et surveillance",
+      "targets": [
+        "M10",
+        "M31"
+      ],
+      "relation": "composition_or_overlap_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "Réconciliation du sens de la déclaration source (titre et fiche conservés) avec la fonction des cibles, et non de sa numérotation. Les cas limites, périmètres, arité, ordre et autorité restent distincts.",
+      "discriminator": "Cas où une des préconditions ou un effet de la déclaration est absent de la cible. Tester indépendance des effets, délais et droits; si écart, conserver la spécialisation ou composition."
+    },
+    {
+      "source_id": "35i:candidate:line133:1",
+      "source_uid": "p02:f68410ac717cdb6f",
+      "source_label": "ARC-01",
+      "targets": [
+        "M12",
+        "M27",
+        "M35"
+      ],
+      "relation": "specialisation_or_composition_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "savoir accumulé n'est ni compétence tacite ni capacité productive",
+      "discriminator": "Distinguer découverte, compétence, validation, capacité, adoption; scénario sans réalisation garantie, fermeture des prérequis."
+    },
+    {
+      "source_id": "35i:candidate:line134:1",
+      "source_uid": "p02:11909fac811c3d9a",
+      "source_label": "ARC-02",
+      "targets": [
+        "M12",
+        "M21",
+        "M22",
+        "M35"
+      ],
+      "relation": "specialisation_or_composition_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "carrière et mobilité d'un chercheur, vacance et transmission de compétence",
+      "discriminator": "Distinguer découverte, compétence, validation, capacité, adoption; scénario sans réalisation garantie, fermeture des prérequis."
+    },
+    {
+      "source_id": "35i:candidate:line135:1",
+      "source_uid": "p02:0887deac7be33379",
+      "source_label": "ARC-03",
+      "targets": [
+        "M35"
+      ],
+      "relation": "specialisation_or_composition_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "découverte candidate conditionnelle; validation/adoption non automatiques",
+      "discriminator": "Distinguer découverte, compétence, validation, capacité, adoption; scénario sans réalisation garantie, fermeture des prérequis."
+    },
+    {
+      "source_id": "35i:candidate:line136:1",
+      "source_uid": "p02:21e0edac8a1027a4",
+      "source_label": "ARC-04",
+      "targets": [
+        "M10",
+        "M11",
+        "M35"
+      ],
+      "relation": "specialisation_or_composition_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "hypothèse, erreur, circulation, réfutation; croyance distincte du fait",
+      "discriminator": "Distinguer découverte, compétence, validation, capacité, adoption; scénario sans réalisation garantie, fermeture des prérequis."
+    },
+    {
+      "source_id": "35i:candidate:line137:1",
+      "source_uid": "p02:1a703cac8632057b",
+      "source_label": "ARC-05",
+      "targets": [
+        "M11",
+        "M18",
+        "M31"
+      ],
+      "relation": "specialisation_or_composition_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "propriété, accès, secret et diffusion distincts",
+      "discriminator": "Distinguer découverte, compétence, validation, capacité, adoption; scénario sans réalisation garantie, fermeture des prérequis."
+    },
+    {
+      "source_id": "35i:candidate:line138:1",
+      "source_uid": "p02:33c9abac945f9cc6",
+      "source_label": "ARC-06",
+      "targets": [
+        "M12",
+        "M16",
+        "M25",
+        "M35"
+      ],
+      "relation": "specialisation_or_composition_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "adoption par ressources, normes, équipements et compétence",
+      "discriminator": "Distinguer découverte, compétence, validation, capacité, adoption; scénario sans réalisation garantie, fermeture des prérequis."
+    },
+    {
+      "source_id": "35i:candidate:line139:1",
+      "source_uid": "p02:2ac10aac8f26c905",
+      "source_label": "ARC-07",
+      "targets": [
+        "M06",
+        "M12",
+        "M27",
+        "M36"
+      ],
+      "relation": "specialisation_or_composition_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "obsolescence de support et compétence; perte de reproductibilité",
+      "discriminator": "Distinguer découverte, compétence, validation, capacité, adoption; scénario sans réalisation garantie, fermeture des prérequis."
+    },
+    {
+      "source_id": "35i:candidate:line140:1",
+      "source_uid": "p02:4f64d9b2ecbe0f69",
+      "source_label": "ARC-08",
+      "targets": [
+        "M18",
+        "M22",
+        "M32"
+      ],
+      "relation": "specialisation_or_composition_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "actes budgétaires/éducatifs sous mandat et capacités",
+      "discriminator": "Distinguer découverte, compétence, validation, capacité, adoption; scénario sans réalisation garantie, fermeture des prérequis."
+    },
+    {
+      "source_id": "35i:candidate:line141:1",
+      "source_uid": "p02:56ba1ab2f084ab8a",
+      "source_label": "ARC-09",
+      "targets": [
+        "M12",
+        "M20",
+        "M22"
+      ],
+      "relation": "specialisation_or_composition_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "production de compétences par instruction et pratique, pas effet direct d'un décret",
+      "discriminator": "Distinguer découverte, compétence, validation, capacité, adoption; scénario sans réalisation garantie, fermeture des prérequis."
+    },
+    {
+      "source_id": "35i:candidate:line184:1",
+      "source_uid": "p02:1bcfb5502f1fa709",
+      "source_label": "ARC-02",
+      "targets": [
+        "M12",
+        "M21",
+        "M22",
+        "M35"
+      ],
+      "relation": "specialisation_or_composition_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "carrière et mobilité d'un chercheur, vacance et transmission de compétence",
+      "discriminator": "Distinguer découverte, compétence, validation, capacité, adoption; scénario sans réalisation garantie, fermeture des prérequis."
+    },
+    {
+      "source_id": "35i:candidate:line185:1",
+      "source_uid": "p02:24d876503458b12a",
+      "source_label": "ARC-05",
+      "targets": [
+        "M11",
+        "M18",
+        "M31"
+      ],
+      "relation": "specialisation_or_composition_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "propriété, accès, secret et diffusion distincts",
+      "discriminator": "Distinguer découverte, compétence, validation, capacité, adoption; scénario sans réalisation garantie, fermeture des prérequis."
+    },
+    {
+      "source_id": "35i:candidate:line186:1",
+      "source_uid": "p02:2db81350396e790b",
+      "source_label": "ARC-03",
+      "targets": [
+        "M35"
+      ],
+      "relation": "specialisation_or_composition_candidate",
+      "status": "R_NOT_EQUIVALENCE",
+      "basis": "découverte candidate conditionnelle; validation/adoption non automatiques",
+      "discriminator": "Distinguer découverte, compétence, validation, capacité, adoption; scénario sans réalisation garantie, fermeture des prérequis."
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "counts": {
+    "producer_routes": 399,
+    "producer_views": 118,
+    "producer_states": 281,
+    "with_source_declared_route": 388,
+    "route_options": 2157,
+    "variant_review": 1917,
+    "variants_comparison_set": 1576,
+    "variants_isolated": 341,
+    "specializations": 169,
+    "specialized_nonM": 157,
+    "special_with_explicit_arguments": 104,
+    "special_with_source_chain": 94,
+    "special_with_source_delay": 98,
+    "exact_source_local_argument_links": 178
+  },
+  "checks": {
+    "all_399_historical_gaps_reviewed": true,
+    "all_routes_M_exist": true,
+    "no_view_write_proposal": true,
+    "all_1917_variant_reviews": true,
+    "all_169_specializations": true,
+    "all_source_uids_known": true,
+    "no_authority_commit": true,
+    "no_alias_or_rejection": true
+  },
+  "limits": [
+    "Routes are manually authored role/family hypotheses; source participation is a separate column, not proof of output.",
+    "Template ports are possible inputs, not blanket inherited R/W. Exact specialized instance authority, inputs and outputs must be bound before implementation. Missing source fields are explicit; table cells remain source evidence.",
+    "Graph of declared v2 dependencies remains unchanged. The supplementary producer routes are not edges counted for structural closure.",
+    "Variants with no comparison set remain independent without asserting semantic distinctness.",
+    "This pass does not execute runtime, calibrate or ratify."
+  ],
+  "phase": "G2 candidate review; G2 global remains PARTIAL because exact producer closure, semantic equivalence and specialized port direction remain open. No need to rerun inventory to proceed with independent P03/P04 candidate tests."
+}

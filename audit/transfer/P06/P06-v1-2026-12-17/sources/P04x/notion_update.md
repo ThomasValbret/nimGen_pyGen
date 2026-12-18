@@ -1,0 +1,5 @@
+# P04x — Récupération et publication partielle
+
+Publication sous `audit/P04x/` sur la branche `audit/p04x-recovery-2026-12-17`. Cinq des 32 pièces de la reconstruction G1R et le manifeste historique ont été récupérés à l’octet près. Le ZIP G2 v2 a passé le CRC et ses 332 fichiers correspondent au commit G2 épinglé. Les 47 pièces et les quatre parties du manifeste G1R ont été vérifiées. [Dossier GitHub](https://github.com/ThomasValbret/nimGen_pyGen/tree/audit/p04x-recovery-2026-12-17/audit/P04x)
+
+Les 27 autres membres, dont le rapport de recherche exact et les preuves brutes de reconstruction, nécessitent le transfert unique de `Lost_Humanity_P04x_G1R_reconstruction_2026-12-15.zip` depuis le fil producteur. SHA-256 attendu `6690eb4e81c3b85cfbb9e4fb3de36df2068aa488e2b069fe95cac897462d60f6`. Le ZIP brut original de recherche reste introuvable. La récupération conserve le statut scientifique historique PARTIAL et les limites R2/D3. [Reçu de publication](https://github.com/ThomasValbret/nimGen_pyGen/blob/audit/p04x-recovery-2026-12-17/audit/P04x/publication_receipt.json)

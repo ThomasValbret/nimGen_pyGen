@@ -1,0 +1,48 @@
+{
+  "profile": "P03R.rng.sha256-framed.v1",
+  "source": "tests/boundary_receipt.json",
+  "vectors": {
+    "addr": {
+      "protocol_uid": "P03R.rng.sha256-framed.v1",
+      "world_uid": "fixture:world",
+      "mechanism_uid": "p02:d432127a55dbea15",
+      "mechanism_revision": "1",
+      "subjects": [
+        {
+          "role_uid": "a|b",
+          "entity_uid": "c"
+        },
+        {
+          "role_uid": "é",
+          "entity_uid": "😀"
+        }
+      ],
+      "occurrence_uid": "fixture:occurrence",
+      "usage_uid": "fixture:tie",
+      "draw_index": "0",
+      "distribution_uid": "bounded-int",
+      "distribution_revision": "1",
+      "rejection_attempt": "0"
+    },
+    "seed": "fixture:seed",
+    "encoded_hex": "0000001d4c6f737448756d616e6974792f503033522f524e472f626974732f76310000000c666978747572653a7365656400000019503033522e726e672e7368613235362d6672616d65642e76310000000d666978747572653a776f726c64000000147030323a6434333231323761353564626561313500000001310000000200000003617c62000000016300000002c3a900000004f09f988000000012666978747572653a6f6363757272656e63650000000b666978747572653a74696500000001300000000b626f756e6465642d696e7400000001310000000130",
+    "sha256": "32a4246c06432e11b9180971198406cb49e776e762762320bc2f51f0132c9619",
+    "word_u64": "3649081644457078289",
+    "bounded6": {
+      "value": "5",
+      "attempt": 0
+    },
+    "openUniform": 0.12944604132780035,
+    "timeStamp": {
+      "tick": "6307200000000000",
+      "microstep": "0",
+      "phase": "commit"
+    },
+    "legacyDeclared": {
+      "tick": "6307200000000000",
+      "phase": "3"
+    }
+  },
+  "legacy_profiles": "See P03/v2/out/vectors.json and b2_2/rng_receipt.json, no cross-profile bit identity",
+  "scope": "Reference boundary fixture only: no G2 runtime adapter, no distribution other than bounded/u-open, no production D3 or R2. Handoff fixture changes representation label but not actual representation."
+}

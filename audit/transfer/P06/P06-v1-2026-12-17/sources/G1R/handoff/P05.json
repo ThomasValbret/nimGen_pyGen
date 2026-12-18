@@ -1,0 +1,59 @@
+{
+  "version": "P03R.v1",
+  "consumer": "P05",
+  "parents": {
+    "G1": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+    "G2": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+    "P03": "e0bfb5a1f76846752f42ff6610413cce8c8ea802",
+    "P03b": "080ee489282d1237e1f4dea136e9004da2dd7564",
+    "P04": "2e7a104349191e543ad5aaa5e89c81e4b0774319"
+  },
+  "imports": [
+    "../G1R/KEEP.json",
+    "../decision_register.jsonl",
+    "../G1R/invariants.json",
+    "../mechanism_scheduler_matrix.jsonl",
+    "../contracts/execution_contract.json",
+    "../contracts/time_contract.json",
+    "../contracts/rng_contract.json",
+    "../contracts/numeric_contract.json",
+    "../contracts/coupling_contract.json"
+  ],
+  "legacy": [
+    {
+      "commit": "e0bfb5a1f76846752f42ff6610413cce8c8ea802",
+      "path": "audit/P03/v2/interfaces/P05_function_interface.json",
+      "git_blob_sha": "b056e84ae96586dc5383a71aa9995acd31ec162f"
+    },
+    {
+      "commit": "080ee489282d1237e1f4dea136e9004da2dd7564",
+      "path": "audit/P03_b/contracts/kernel_execution_b.json",
+      "git_blob_sha": "399ed5499d78b3af04eb0be43de3f8aa4b3de2c8"
+    }
+  ],
+  "qualification": "D principles; implementation/production open",
+  "signature": "propose(context, immutable versioned reads, params, now, requested_horizon, semantic draws) -> TransitionProposal + HorizonCertificate",
+  "source_worklist": {
+    "commit": "080ee489282d1237e1f4dea136e9004da2dd7564",
+    "path": "audit/P03_b/b2_4/adapter_worklist.jsonl",
+    "git_blob_sha": "07519c1320cad6394e1baaa301940efd8cd917a7"
+  },
+  "temporal_overlay": {
+    "commit": "080ee489282d1237e1f4dea136e9004da2dd7564",
+    "path": "audit/P03_b/b2_4/temporal_overlay.jsonl",
+    "git_blob_sha": "8c53b1530882c0e9e35110fac297b1ea3a245543"
+  },
+  "requirements": [
+    "37 targets remain blocked; 175 transition adapter inputs open",
+    "output-specific law, units, sampled version, prior state, validity, owner, guard/error contract",
+    "declare discrete recurrence vs ODE approximation; no generic parental scores",
+    "offline fitting only; refuse unresolved authority, units, nonconvergence and missed guard"
+  ],
+  "RETEST": [
+    "G1 structure and semantic checks",
+    "bounds, unit/authority, partition sensitivity, interventions, replay"
+  ],
+  "OPEN": [
+    "all business laws/calibration, per-quantity tolerances"
+  ]
+}

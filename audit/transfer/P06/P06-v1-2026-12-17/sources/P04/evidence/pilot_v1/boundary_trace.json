@@ -1,0 +1,866 @@
+{
+  "initial": {
+    "world_uid": "fixture-world",
+    "protocol_uid": "P03R.v1",
+    "now": {
+      "tick": "10",
+      "microstep": "2",
+      "phase": "commit"
+    },
+    "calendar_profile_uid": "fixture-physical-only",
+    "representation_uid": "fixture-cohort",
+    "resolution_policy_uid": "fixture-fixed",
+    "anchored_uids": [
+      "fixture-u"
+    ],
+    "authority_keys": [
+      "fixture-ledger"
+    ],
+    "state_ports": [
+      {
+        "schema_uid": "fixture-stock",
+        "instance_uid": "fixture-u",
+        "authority_key": "fixture-ledger",
+        "unit_uid": "units",
+        "version": "1",
+        "value": "12",
+        "status": "fact"
+      }
+    ],
+    "commit_ids": [
+      "fixture-fact"
+    ],
+    "pending_events": [
+      {
+        "event_uid": "fixture-due",
+        "mechanism_uid": "fixture-risk",
+        "mechanism_revision": "1",
+        "occurrence_uid": "fixture-due-occ",
+        "due_tick": "40",
+        "created_at": {
+          "tick": "0",
+          "microstep": "0",
+          "phase": "commit"
+        },
+        "parents": [
+          "fixture-fact"
+        ],
+        "owner_uid": "fixture-cohort",
+        "authority_key": "fixture-ledger",
+        "read_versions": [
+          {
+            "key": "fixture-ledger",
+            "version": "1"
+          }
+        ],
+        "conflict_policy_uid": "fixture-one",
+        "kind": "settlement",
+        "payload": {
+          "amount": "12"
+        },
+        "state": "planned"
+      }
+    ],
+    "hazards": [
+      {
+        "process_uid": "fixture-risk",
+        "occurrence_uid": "fixture-occ",
+        "threshold": "20",
+        "integrated_hazard": "10",
+        "residual": "10",
+        "numeric_profile_uid": "fixture-rational",
+        "last_tick": "10",
+        "rate_law_revision": "1",
+        "paused": false,
+        "rng_address": {
+          "protocol_uid": "P03.v2.0-candidate",
+          "world_uid": "fixture-world",
+          "mechanism_uid": "fixture-risk",
+          "mechanism_revision": "1",
+          "subjects": [
+            {
+              "role_uid": "subject",
+              "entity_uid": "fixture-u"
+            }
+          ],
+          "occurrence_uid": "fixture-occ",
+          "usage_uid": "hazard",
+          "draw_index": "0",
+          "distribution_uid": "fixture-fixed-threshold",
+          "distribution_revision": "1",
+          "rejection_attempt": "0"
+        },
+        "active_age_ticks": "10"
+      }
+    ],
+    "residuals": [
+      {
+        "key": "fixture-residual",
+        "unit_uid": "units",
+        "amount": "88"
+      }
+    ],
+    "ledger_head": "fixture-fact",
+    "authority_bindings": [
+      {
+        "authority_key": "fixture-ledger",
+        "owner_uid": "fixture-cohort",
+        "valid_from_tick": "0",
+        "valid_until_tick": null,
+        "version": "1",
+        "source_uid": "fixture-source"
+      }
+    ]
+  },
+  "promoted": {
+    "world_uid": "fixture-world",
+    "protocol_uid": "P03R.v1",
+    "now": {
+      "tick": "20",
+      "microstep": "0",
+      "phase": "commit"
+    },
+    "calendar_profile_uid": "fixture-physical-only",
+    "representation_uid": "fixture-micro",
+    "resolution_policy_uid": "fixture-fixed",
+    "anchored_uids": [
+      "fixture-u"
+    ],
+    "authority_keys": [
+      "fixture-ledger"
+    ],
+    "state_ports": [
+      {
+        "schema_uid": "fixture-stock",
+        "instance_uid": "fixture-u",
+        "authority_key": "fixture-ledger",
+        "unit_uid": "units",
+        "version": "1",
+        "value": "12",
+        "status": "fact"
+      }
+    ],
+    "commit_ids": [
+      "fixture-fact"
+    ],
+    "pending_events": [
+      {
+        "event_uid": "fixture-due",
+        "mechanism_uid": "fixture-risk",
+        "mechanism_revision": "1",
+        "occurrence_uid": "fixture-due-occ",
+        "due_tick": "40",
+        "created_at": {
+          "tick": "0",
+          "microstep": "0",
+          "phase": "commit"
+        },
+        "parents": [
+          "fixture-fact"
+        ],
+        "owner_uid": "fixture-micro",
+        "authority_key": "fixture-ledger",
+        "read_versions": [
+          {
+            "key": "fixture-ledger",
+            "version": "1"
+          }
+        ],
+        "conflict_policy_uid": "fixture-one",
+        "kind": "settlement",
+        "payload": {
+          "amount": "12"
+        },
+        "state": "planned"
+      }
+    ],
+    "hazards": [
+      {
+        "process_uid": "fixture-risk",
+        "occurrence_uid": "fixture-occ",
+        "threshold": "20",
+        "integrated_hazard": "20",
+        "residual": "0",
+        "numeric_profile_uid": "fixture-rational",
+        "last_tick": "20",
+        "rate_law_revision": "1",
+        "paused": false,
+        "rng_address": {
+          "protocol_uid": "P03.v2.0-candidate",
+          "world_uid": "fixture-world",
+          "mechanism_uid": "fixture-risk",
+          "mechanism_revision": "1",
+          "subjects": [
+            {
+              "role_uid": "subject",
+              "entity_uid": "fixture-u"
+            }
+          ],
+          "occurrence_uid": "fixture-occ",
+          "usage_uid": "hazard",
+          "draw_index": "0",
+          "distribution_uid": "fixture-fixed-threshold",
+          "distribution_revision": "1",
+          "rejection_attempt": "0"
+        },
+        "active_age_ticks": "15"
+      }
+    ],
+    "residuals": [
+      {
+        "key": "fixture-residual",
+        "unit_uid": "units",
+        "amount": "88"
+      }
+    ],
+    "ledger_head": "fixture-fact",
+    "authority_bindings": [
+      {
+        "authority_key": "fixture-ledger",
+        "owner_uid": "fixture-cohort",
+        "valid_from_tick": "0",
+        "valid_until_tick": "10",
+        "version": "1",
+        "source_uid": "fixture-source"
+      },
+      {
+        "authority_key": "fixture-ledger",
+        "owner_uid": "fixture-micro",
+        "valid_from_tick": "10",
+        "valid_until_tick": null,
+        "version": "2",
+        "source_uid": "fixture-source"
+      }
+    ]
+  },
+  "returned": {
+    "anchored_uids": [
+      "fixture-u"
+    ],
+    "authority_bindings": [
+      {
+        "authority_key": "fixture-ledger",
+        "owner_uid": "fixture-cohort",
+        "source_uid": "fixture-source",
+        "valid_from_tick": "0",
+        "valid_until_tick": "10",
+        "version": "1"
+      },
+      {
+        "authority_key": "fixture-ledger",
+        "owner_uid": "fixture-micro",
+        "source_uid": "fixture-source",
+        "valid_from_tick": "10",
+        "valid_until_tick": "20",
+        "version": "2"
+      },
+      {
+        "authority_key": "fixture-ledger",
+        "owner_uid": "fixture-cohort",
+        "source_uid": "fixture-source",
+        "valid_from_tick": "20",
+        "valid_until_tick": null,
+        "version": "3"
+      }
+    ],
+    "authority_keys": [
+      "fixture-ledger"
+    ],
+    "calendar_profile_uid": "fixture-physical-only",
+    "commit_ids": [
+      "fixture-fact"
+    ],
+    "hazards": [
+      {
+        "active_age_ticks": "15",
+        "integrated_hazard": "20",
+        "last_tick": "20",
+        "numeric_profile_uid": "fixture-rational",
+        "occurrence_uid": "fixture-occ",
+        "paused": false,
+        "process_uid": "fixture-risk",
+        "rate_law_revision": "1",
+        "residual": "0",
+        "rng_address": {
+          "distribution_revision": "1",
+          "distribution_uid": "fixture-fixed-threshold",
+          "draw_index": "0",
+          "mechanism_revision": "1",
+          "mechanism_uid": "fixture-risk",
+          "occurrence_uid": "fixture-occ",
+          "protocol_uid": "P03.v2.0-candidate",
+          "rejection_attempt": "0",
+          "subjects": [
+            {
+              "entity_uid": "fixture-u",
+              "role_uid": "subject"
+            }
+          ],
+          "usage_uid": "hazard",
+          "world_uid": "fixture-world"
+        },
+        "threshold": "20"
+      }
+    ],
+    "ledger_head": "fixture-fact",
+    "now": {
+      "microstep": "0",
+      "phase": "commit",
+      "tick": "20"
+    },
+    "pending_events": [
+      {
+        "authority_key": "fixture-ledger",
+        "conflict_policy_uid": "fixture-one",
+        "created_at": {
+          "microstep": "0",
+          "phase": "commit",
+          "tick": "0"
+        },
+        "due_tick": "40",
+        "event_uid": "fixture-due",
+        "kind": "settlement",
+        "mechanism_revision": "1",
+        "mechanism_uid": "fixture-risk",
+        "occurrence_uid": "fixture-due-occ",
+        "owner_uid": "fixture-cohort",
+        "parents": [
+          "fixture-fact"
+        ],
+        "payload": {
+          "amount": "12"
+        },
+        "read_versions": [
+          {
+            "key": "fixture-ledger",
+            "version": "1"
+          }
+        ],
+        "state": "planned"
+      }
+    ],
+    "protocol_uid": "P03R.v1",
+    "representation_uid": "fixture-cohort",
+    "residuals": [
+      {
+        "amount": "88",
+        "key": "fixture-residual",
+        "unit_uid": "units"
+      }
+    ],
+    "resolution_policy_uid": "fixture-fixed",
+    "state_ports": [
+      {
+        "authority_key": "fixture-ledger",
+        "instance_uid": "fixture-u",
+        "schema_uid": "fixture-stock",
+        "status": "fact",
+        "unit_uid": "units",
+        "value": "12",
+        "version": "1"
+      }
+    ],
+    "world_uid": "fixture-world"
+  },
+  "active": {
+    "anchored_uids": [
+      "fixture-u"
+    ],
+    "authority_bindings": [
+      {
+        "authority_key": "fixture-ledger",
+        "owner_uid": "fixture-cohort",
+        "source_uid": "fixture-source",
+        "valid_from_tick": "0",
+        "valid_until_tick": "10",
+        "version": "1"
+      },
+      {
+        "authority_key": "fixture-ledger",
+        "owner_uid": "fixture-micro",
+        "source_uid": "fixture-source",
+        "valid_from_tick": "10",
+        "valid_until_tick": "20",
+        "version": "2"
+      },
+      {
+        "authority_key": "fixture-ledger",
+        "owner_uid": "fixture-cohort",
+        "source_uid": "fixture-source",
+        "valid_from_tick": "20",
+        "valid_until_tick": null,
+        "version": "3"
+      }
+    ],
+    "authority_keys": [
+      "fixture-ledger"
+    ],
+    "calendar_profile_uid": "fixture-physical-only",
+    "commit_ids": [
+      "fixture-fact",
+      "fixture-active-observation"
+    ],
+    "hazards": [
+      {
+        "active_age_ticks": "15",
+        "integrated_hazard": "20",
+        "last_tick": "20",
+        "numeric_profile_uid": "fixture-rational",
+        "occurrence_uid": "fixture-occ",
+        "paused": false,
+        "process_uid": "fixture-risk",
+        "rate_law_revision": "1",
+        "residual": "0",
+        "rng_address": {
+          "distribution_revision": "1",
+          "distribution_uid": "fixture-fixed-threshold",
+          "draw_index": "0",
+          "mechanism_revision": "1",
+          "mechanism_uid": "fixture-risk",
+          "occurrence_uid": "fixture-occ",
+          "protocol_uid": "P03.v2.0-candidate",
+          "rejection_attempt": "0",
+          "subjects": [
+            {
+              "entity_uid": "fixture-u",
+              "role_uid": "subject"
+            }
+          ],
+          "usage_uid": "hazard",
+          "world_uid": "fixture-world"
+        },
+        "threshold": "20"
+      }
+    ],
+    "ledger_head": "fixture-fact",
+    "now": {
+      "microstep": "0",
+      "phase": "commit",
+      "tick": "20"
+    },
+    "pending_events": [
+      {
+        "authority_key": "fixture-ledger",
+        "conflict_policy_uid": "fixture-one",
+        "created_at": {
+          "microstep": "0",
+          "phase": "commit",
+          "tick": "0"
+        },
+        "due_tick": "40",
+        "event_uid": "fixture-due",
+        "kind": "settlement",
+        "mechanism_revision": "1",
+        "mechanism_uid": "fixture-risk",
+        "occurrence_uid": "fixture-due-occ",
+        "owner_uid": "fixture-cohort",
+        "parents": [
+          "fixture-fact"
+        ],
+        "payload": {
+          "amount": "12"
+        },
+        "read_versions": [
+          {
+            "key": "fixture-ledger",
+            "version": "1"
+          }
+        ],
+        "state": "planned"
+      }
+    ],
+    "protocol_uid": "P03R.v1",
+    "representation_uid": "fixture-cohort",
+    "residuals": [
+      {
+        "amount": "88",
+        "key": "fixture-residual",
+        "unit_uid": "units"
+      }
+    ],
+    "resolution_policy_uid": "fixture-fixed",
+    "state_ports": [
+      {
+        "authority_key": "fixture-ledger",
+        "instance_uid": "fixture-u",
+        "schema_uid": "fixture-stock",
+        "status": "fact",
+        "unit_uid": "units",
+        "value": "12",
+        "version": "1"
+      },
+      {
+        "schema_uid": "fixture-belief",
+        "instance_uid": "fixture-u",
+        "authority_key": "fixture-ledger",
+        "unit_uid": "boolean",
+        "version": "2",
+        "value": true,
+        "status": "belief"
+      }
+    ],
+    "world_uid": "fixture-world"
+  },
+  "passive": [
+    {
+      "queries": [
+        "map",
+        "character",
+        "account",
+        "second-client"
+      ],
+      "future_sha256": "24c968e11d69975bbc3d15a1c1f6db446047dabd9df8f278730f07376205224a",
+      "responses": [
+        "7d4dafaa0437dd5c5529225f93d51c6107ef7f9c8e0d4174856d03c0ee3154c0",
+        "75f90fb11ba496702cb1c7f465d8b576a63463f8a53911a14000dceb9251ddd2",
+        "8030566b4ad31ff03b157aa6c914a626150f89f28b9db6b704c7dc15bf78940a",
+        "4442ff143ff13aa762f77087893cf6780915d4b8a8734e8f5b8608459e9cfff0"
+      ]
+    },
+    {
+      "queries": [
+        "map",
+        "character",
+        "second-client",
+        "account"
+      ],
+      "future_sha256": "24c968e11d69975bbc3d15a1c1f6db446047dabd9df8f278730f07376205224a",
+      "responses": [
+        "7d4dafaa0437dd5c5529225f93d51c6107ef7f9c8e0d4174856d03c0ee3154c0",
+        "75f90fb11ba496702cb1c7f465d8b576a63463f8a53911a14000dceb9251ddd2",
+        "4442ff143ff13aa762f77087893cf6780915d4b8a8734e8f5b8608459e9cfff0",
+        "8030566b4ad31ff03b157aa6c914a626150f89f28b9db6b704c7dc15bf78940a"
+      ]
+    },
+    {
+      "queries": [
+        "map",
+        "account",
+        "character",
+        "second-client"
+      ],
+      "future_sha256": "24c968e11d69975bbc3d15a1c1f6db446047dabd9df8f278730f07376205224a",
+      "responses": [
+        "7d4dafaa0437dd5c5529225f93d51c6107ef7f9c8e0d4174856d03c0ee3154c0",
+        "8030566b4ad31ff03b157aa6c914a626150f89f28b9db6b704c7dc15bf78940a",
+        "75f90fb11ba496702cb1c7f465d8b576a63463f8a53911a14000dceb9251ddd2",
+        "4442ff143ff13aa762f77087893cf6780915d4b8a8734e8f5b8608459e9cfff0"
+      ]
+    },
+    {
+      "queries": [
+        "map",
+        "account",
+        "second-client",
+        "character"
+      ],
+      "future_sha256": "24c968e11d69975bbc3d15a1c1f6db446047dabd9df8f278730f07376205224a",
+      "responses": [
+        "7d4dafaa0437dd5c5529225f93d51c6107ef7f9c8e0d4174856d03c0ee3154c0",
+        "8030566b4ad31ff03b157aa6c914a626150f89f28b9db6b704c7dc15bf78940a",
+        "4442ff143ff13aa762f77087893cf6780915d4b8a8734e8f5b8608459e9cfff0",
+        "75f90fb11ba496702cb1c7f465d8b576a63463f8a53911a14000dceb9251ddd2"
+      ]
+    },
+    {
+      "queries": [
+        "map",
+        "second-client",
+        "character",
+        "account"
+      ],
+      "future_sha256": "24c968e11d69975bbc3d15a1c1f6db446047dabd9df8f278730f07376205224a",
+      "responses": [
+        "7d4dafaa0437dd5c5529225f93d51c6107ef7f9c8e0d4174856d03c0ee3154c0",
+        "4442ff143ff13aa762f77087893cf6780915d4b8a8734e8f5b8608459e9cfff0",
+        "75f90fb11ba496702cb1c7f465d8b576a63463f8a53911a14000dceb9251ddd2",
+        "8030566b4ad31ff03b157aa6c914a626150f89f28b9db6b704c7dc15bf78940a"
+      ]
+    },
+    {
+      "queries": [
+        "map",
+        "second-client",
+        "account",
+        "character"
+      ],
+      "future_sha256": "24c968e11d69975bbc3d15a1c1f6db446047dabd9df8f278730f07376205224a",
+      "responses": [
+        "7d4dafaa0437dd5c5529225f93d51c6107ef7f9c8e0d4174856d03c0ee3154c0",
+        "4442ff143ff13aa762f77087893cf6780915d4b8a8734e8f5b8608459e9cfff0",
+        "8030566b4ad31ff03b157aa6c914a626150f89f28b9db6b704c7dc15bf78940a",
+        "75f90fb11ba496702cb1c7f465d8b576a63463f8a53911a14000dceb9251ddd2"
+      ]
+    },
+    {
+      "queries": [
+        "character",
+        "map",
+        "account",
+        "second-client"
+      ],
+      "future_sha256": "24c968e11d69975bbc3d15a1c1f6db446047dabd9df8f278730f07376205224a",
+      "responses": [
+        "75f90fb11ba496702cb1c7f465d8b576a63463f8a53911a14000dceb9251ddd2",
+        "7d4dafaa0437dd5c5529225f93d51c6107ef7f9c8e0d4174856d03c0ee3154c0",
+        "8030566b4ad31ff03b157aa6c914a626150f89f28b9db6b704c7dc15bf78940a",
+        "4442ff143ff13aa762f77087893cf6780915d4b8a8734e8f5b8608459e9cfff0"
+      ]
+    },
+    {
+      "queries": [
+        "character",
+        "map",
+        "second-client",
+        "account"
+      ],
+      "future_sha256": "24c968e11d69975bbc3d15a1c1f6db446047dabd9df8f278730f07376205224a",
+      "responses": [
+        "75f90fb11ba496702cb1c7f465d8b576a63463f8a53911a14000dceb9251ddd2",
+        "7d4dafaa0437dd5c5529225f93d51c6107ef7f9c8e0d4174856d03c0ee3154c0",
+        "4442ff143ff13aa762f77087893cf6780915d4b8a8734e8f5b8608459e9cfff0",
+        "8030566b4ad31ff03b157aa6c914a626150f89f28b9db6b704c7dc15bf78940a"
+      ]
+    },
+    {
+      "queries": [
+        "character",
+        "account",
+        "map",
+        "second-client"
+      ],
+      "future_sha256": "24c968e11d69975bbc3d15a1c1f6db446047dabd9df8f278730f07376205224a",
+      "responses": [
+        "75f90fb11ba496702cb1c7f465d8b576a63463f8a53911a14000dceb9251ddd2",
+        "8030566b4ad31ff03b157aa6c914a626150f89f28b9db6b704c7dc15bf78940a",
+        "7d4dafaa0437dd5c5529225f93d51c6107ef7f9c8e0d4174856d03c0ee3154c0",
+        "4442ff143ff13aa762f77087893cf6780915d4b8a8734e8f5b8608459e9cfff0"
+      ]
+    },
+    {
+      "queries": [
+        "character",
+        "account",
+        "second-client",
+        "map"
+      ],
+      "future_sha256": "24c968e11d69975bbc3d15a1c1f6db446047dabd9df8f278730f07376205224a",
+      "responses": [
+        "75f90fb11ba496702cb1c7f465d8b576a63463f8a53911a14000dceb9251ddd2",
+        "8030566b4ad31ff03b157aa6c914a626150f89f28b9db6b704c7dc15bf78940a",
+        "4442ff143ff13aa762f77087893cf6780915d4b8a8734e8f5b8608459e9cfff0",
+        "7d4dafaa0437dd5c5529225f93d51c6107ef7f9c8e0d4174856d03c0ee3154c0"
+      ]
+    },
+    {
+      "queries": [
+        "character",
+        "second-client",
+        "map",
+        "account"
+      ],
+      "future_sha256": "24c968e11d69975bbc3d15a1c1f6db446047dabd9df8f278730f07376205224a",
+      "responses": [
+        "75f90fb11ba496702cb1c7f465d8b576a63463f8a53911a14000dceb9251ddd2",
+        "4442ff143ff13aa762f77087893cf6780915d4b8a8734e8f5b8608459e9cfff0",
+        "7d4dafaa0437dd5c5529225f93d51c6107ef7f9c8e0d4174856d03c0ee3154c0",
+        "8030566b4ad31ff03b157aa6c914a626150f89f28b9db6b704c7dc15bf78940a"
+      ]
+    },
+    {
+      "queries": [
+        "character",
+        "second-client",
+        "account",
+        "map"
+      ],
+      "future_sha256": "24c968e11d69975bbc3d15a1c1f6db446047dabd9df8f278730f07376205224a",
+      "responses": [
+        "75f90fb11ba496702cb1c7f465d8b576a63463f8a53911a14000dceb9251ddd2",
+        "4442ff143ff13aa762f77087893cf6780915d4b8a8734e8f5b8608459e9cfff0",
+        "8030566b4ad31ff03b157aa6c914a626150f89f28b9db6b704c7dc15bf78940a",
+        "7d4dafaa0437dd5c5529225f93d51c6107ef7f9c8e0d4174856d03c0ee3154c0"
+      ]
+    },
+    {
+      "queries": [
+        "account",
+        "map",
+        "character",
+        "second-client"
+      ],
+      "future_sha256": "24c968e11d69975bbc3d15a1c1f6db446047dabd9df8f278730f07376205224a",
+      "responses": [
+        "8030566b4ad31ff03b157aa6c914a626150f89f28b9db6b704c7dc15bf78940a",
+        "7d4dafaa0437dd5c5529225f93d51c6107ef7f9c8e0d4174856d03c0ee3154c0",
+        "75f90fb11ba496702cb1c7f465d8b576a63463f8a53911a14000dceb9251ddd2",
+        "4442ff143ff13aa762f77087893cf6780915d4b8a8734e8f5b8608459e9cfff0"
+      ]
+    },
+    {
+      "queries": [
+        "account",
+        "map",
+        "second-client",
+        "character"
+      ],
+      "future_sha256": "24c968e11d69975bbc3d15a1c1f6db446047dabd9df8f278730f07376205224a",
+      "responses": [
+        "8030566b4ad31ff03b157aa6c914a626150f89f28b9db6b704c7dc15bf78940a",
+        "7d4dafaa0437dd5c5529225f93d51c6107ef7f9c8e0d4174856d03c0ee3154c0",
+        "4442ff143ff13aa762f77087893cf6780915d4b8a8734e8f5b8608459e9cfff0",
+        "75f90fb11ba496702cb1c7f465d8b576a63463f8a53911a14000dceb9251ddd2"
+      ]
+    },
+    {
+      "queries": [
+        "account",
+        "character",
+        "map",
+        "second-client"
+      ],
+      "future_sha256": "24c968e11d69975bbc3d15a1c1f6db446047dabd9df8f278730f07376205224a",
+      "responses": [
+        "8030566b4ad31ff03b157aa6c914a626150f89f28b9db6b704c7dc15bf78940a",
+        "75f90fb11ba496702cb1c7f465d8b576a63463f8a53911a14000dceb9251ddd2",
+        "7d4dafaa0437dd5c5529225f93d51c6107ef7f9c8e0d4174856d03c0ee3154c0",
+        "4442ff143ff13aa762f77087893cf6780915d4b8a8734e8f5b8608459e9cfff0"
+      ]
+    },
+    {
+      "queries": [
+        "account",
+        "character",
+        "second-client",
+        "map"
+      ],
+      "future_sha256": "24c968e11d69975bbc3d15a1c1f6db446047dabd9df8f278730f07376205224a",
+      "responses": [
+        "8030566b4ad31ff03b157aa6c914a626150f89f28b9db6b704c7dc15bf78940a",
+        "75f90fb11ba496702cb1c7f465d8b576a63463f8a53911a14000dceb9251ddd2",
+        "4442ff143ff13aa762f77087893cf6780915d4b8a8734e8f5b8608459e9cfff0",
+        "7d4dafaa0437dd5c5529225f93d51c6107ef7f9c8e0d4174856d03c0ee3154c0"
+      ]
+    },
+    {
+      "queries": [
+        "account",
+        "second-client",
+        "map",
+        "character"
+      ],
+      "future_sha256": "24c968e11d69975bbc3d15a1c1f6db446047dabd9df8f278730f07376205224a",
+      "responses": [
+        "8030566b4ad31ff03b157aa6c914a626150f89f28b9db6b704c7dc15bf78940a",
+        "4442ff143ff13aa762f77087893cf6780915d4b8a8734e8f5b8608459e9cfff0",
+        "7d4dafaa0437dd5c5529225f93d51c6107ef7f9c8e0d4174856d03c0ee3154c0",
+        "75f90fb11ba496702cb1c7f465d8b576a63463f8a53911a14000dceb9251ddd2"
+      ]
+    },
+    {
+      "queries": [
+        "account",
+        "second-client",
+        "character",
+        "map"
+      ],
+      "future_sha256": "24c968e11d69975bbc3d15a1c1f6db446047dabd9df8f278730f07376205224a",
+      "responses": [
+        "8030566b4ad31ff03b157aa6c914a626150f89f28b9db6b704c7dc15bf78940a",
+        "4442ff143ff13aa762f77087893cf6780915d4b8a8734e8f5b8608459e9cfff0",
+        "75f90fb11ba496702cb1c7f465d8b576a63463f8a53911a14000dceb9251ddd2",
+        "7d4dafaa0437dd5c5529225f93d51c6107ef7f9c8e0d4174856d03c0ee3154c0"
+      ]
+    },
+    {
+      "queries": [
+        "second-client",
+        "map",
+        "character",
+        "account"
+      ],
+      "future_sha256": "24c968e11d69975bbc3d15a1c1f6db446047dabd9df8f278730f07376205224a",
+      "responses": [
+        "4442ff143ff13aa762f77087893cf6780915d4b8a8734e8f5b8608459e9cfff0",
+        "7d4dafaa0437dd5c5529225f93d51c6107ef7f9c8e0d4174856d03c0ee3154c0",
+        "75f90fb11ba496702cb1c7f465d8b576a63463f8a53911a14000dceb9251ddd2",
+        "8030566b4ad31ff03b157aa6c914a626150f89f28b9db6b704c7dc15bf78940a"
+      ]
+    },
+    {
+      "queries": [
+        "second-client",
+        "map",
+        "account",
+        "character"
+      ],
+      "future_sha256": "24c968e11d69975bbc3d15a1c1f6db446047dabd9df8f278730f07376205224a",
+      "responses": [
+        "4442ff143ff13aa762f77087893cf6780915d4b8a8734e8f5b8608459e9cfff0",
+        "7d4dafaa0437dd5c5529225f93d51c6107ef7f9c8e0d4174856d03c0ee3154c0",
+        "8030566b4ad31ff03b157aa6c914a626150f89f28b9db6b704c7dc15bf78940a",
+        "75f90fb11ba496702cb1c7f465d8b576a63463f8a53911a14000dceb9251ddd2"
+      ]
+    },
+    {
+      "queries": [
+        "second-client",
+        "character",
+        "map",
+        "account"
+      ],
+      "future_sha256": "24c968e11d69975bbc3d15a1c1f6db446047dabd9df8f278730f07376205224a",
+      "responses": [
+        "4442ff143ff13aa762f77087893cf6780915d4b8a8734e8f5b8608459e9cfff0",
+        "75f90fb11ba496702cb1c7f465d8b576a63463f8a53911a14000dceb9251ddd2",
+        "7d4dafaa0437dd5c5529225f93d51c6107ef7f9c8e0d4174856d03c0ee3154c0",
+        "8030566b4ad31ff03b157aa6c914a626150f89f28b9db6b704c7dc15bf78940a"
+      ]
+    },
+    {
+      "queries": [
+        "second-client",
+        "character",
+        "account",
+        "map"
+      ],
+      "future_sha256": "24c968e11d69975bbc3d15a1c1f6db446047dabd9df8f278730f07376205224a",
+      "responses": [
+        "4442ff143ff13aa762f77087893cf6780915d4b8a8734e8f5b8608459e9cfff0",
+        "75f90fb11ba496702cb1c7f465d8b576a63463f8a53911a14000dceb9251ddd2",
+        "8030566b4ad31ff03b157aa6c914a626150f89f28b9db6b704c7dc15bf78940a",
+        "7d4dafaa0437dd5c5529225f93d51c6107ef7f9c8e0d4174856d03c0ee3154c0"
+      ]
+    },
+    {
+      "queries": [
+        "second-client",
+        "account",
+        "map",
+        "character"
+      ],
+      "future_sha256": "24c968e11d69975bbc3d15a1c1f6db446047dabd9df8f278730f07376205224a",
+      "responses": [
+        "4442ff143ff13aa762f77087893cf6780915d4b8a8734e8f5b8608459e9cfff0",
+        "8030566b4ad31ff03b157aa6c914a626150f89f28b9db6b704c7dc15bf78940a",
+        "7d4dafaa0437dd5c5529225f93d51c6107ef7f9c8e0d4174856d03c0ee3154c0",
+        "75f90fb11ba496702cb1c7f465d8b576a63463f8a53911a14000dceb9251ddd2"
+      ]
+    },
+    {
+      "queries": [
+        "second-client",
+        "account",
+        "character",
+        "map"
+      ],
+      "future_sha256": "24c968e11d69975bbc3d15a1c1f6db446047dabd9df8f278730f07376205224a",
+      "responses": [
+        "4442ff143ff13aa762f77087893cf6780915d4b8a8734e8f5b8608459e9cfff0",
+        "8030566b4ad31ff03b157aa6c914a626150f89f28b9db6b704c7dc15bf78940a",
+        "75f90fb11ba496702cb1c7f465d8b576a63463f8a53911a14000dceb9251ddd2",
+        "7d4dafaa0437dd5c5529225f93d51c6107ef7f9c8e0d4174856d03c0ee3154c0"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "version": "P03R.v1",
+  "consumer": "P04",
+  "parents": {
+    "G1": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+    "G2": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+    "P03": "e0bfb5a1f76846752f42ff6610413cce8c8ea802",
+    "P03b": "080ee489282d1237e1f4dea136e9004da2dd7564",
+    "P04": "2e7a104349191e543ad5aaa5e89c81e4b0774319"
+  },
+  "imports": [
+    "../G1R/KEEP.json",
+    "../decision_register.jsonl",
+    "../G1R/invariants.json",
+    "../mechanism_scheduler_matrix.jsonl",
+    "../contracts/time_contract.json",
+    "../contracts/rng_contract.json",
+    "../contracts/numeric_contract.json",
+    "../contracts/resolution_handoff.json",
+    "../contracts/coupling_contract.json",
+    "../contracts/replay_contract.json",
+    "../contracts/execution_contract.json"
+  ],
+  "legacy": [
+    {
+      "commit": "e0bfb5a1f76846752f42ff6610413cce8c8ea802",
+      "path": "audit/P03/v2/interfaces/P04_time_rng_interface.json",
+      "git_blob_sha": "d97c59ddc4e905576b6a731b0850bd9fa9d0bb14"
+    },
+    {
+      "commit": "080ee489282d1237e1f4dea136e9004da2dd7564",
+      "path": "audit/P03_b/contracts/resolution_handoff_b.json",
+      "git_blob_sha": "84ed342dfb0e0baa1b6bdf097b1dfb698d689d7c"
+    }
+  ],
+  "qualification": "D principles; implementation/production open",
+  "KEEP": [
+    "G2/representation_routes and boundary_routes at P04 commit; representation profiles as R",
+    "anchors, disjoint residual, project/lift/transfer semantics, versioned pending events and hazard"
+  ],
+  "ADAPTER": [
+    "legacy at.tick/phase to canonical tick/microstep/phase under declared map",
+    "legacy RNG remains same profile, strict codec only new branch",
+    "attach last-update prior state and interval validity; exact ownership transfers"
+  ],
+  "RETEST": [
+    "cross-boundary integer time and phase mapping",
+    "if new RNG profile, paired R0/R1; do not compare bit identity across RNG algorithms",
+    "snapshot round trip pending/hazard and no passive side effects",
+    "R2 only when policy/representation changes"
+  ],
+  "OPEN": [
+    "P04 original raw archive",
+    "R2 thresholds, per-instance bindings; P04x independent experiments not consumed without published SHA"
+  ]
+}

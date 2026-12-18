@@ -1,0 +1,225 @@
+{
+  "version": "P03R.v1",
+  "parents": {
+    "G1": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+    "G2": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+    "P03": "e0bfb5a1f76846752f42ff6610413cce8c8ea802",
+    "P03b": "080ee489282d1237e1f4dea136e9004da2dd7564",
+    "P04": "2e7a104349191e543ad5aaa5e89c81e4b0774319"
+  },
+  "qualification": "Normative boundary contract; source schema fixtures KEEP; no production certification",
+  "decisions": "../decision_register.jsonl",
+  "decision_ids": [
+    "P01-A09",
+    "P03R-D02"
+  ],
+  "schemas": {
+    "address": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "protocol_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "world_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mechanism_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mechanism_revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "subjects": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "role_uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "entity_uid": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "role_uid",
+              "entity_uid"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "occurrence_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "usage_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "draw_index": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)$"
+        },
+        "distribution_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "distribution_revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rejection_attempt": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)$"
+        }
+      },
+      "required": [
+        "protocol_uid",
+        "world_uid",
+        "mechanism_uid",
+        "mechanism_revision",
+        "subjects",
+        "occurrence_uid",
+        "usage_uid",
+        "draw_index",
+        "distribution_uid",
+        "distribution_revision",
+        "rejection_attempt"
+      ],
+      "additionalProperties": false
+    },
+    "rngProfile": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "profile_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "algorithm_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "algorithm_revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "world_key_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "address_encoding_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "word_bits": {
+          "enum": [
+            32,
+            64,
+            128,
+            256
+          ]
+        },
+        "distribution_profile_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "collision_policy_uid": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "profile_uid",
+        "algorithm_uid",
+        "algorithm_revision",
+        "world_key_ref",
+        "address_encoding_uid",
+        "word_bits",
+        "distribution_profile_uid",
+        "collision_policy_uid"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "source_rules": [
+    "Adresse sémantique structurée à types fixes : mécanisme/révision, participants par rôle canonique, occurrence stable indépendante du compteur global, usage, index, distribution/révision, tentative de rejet. Les UID sont des identités, jamais des sorties RNG 32 bits.",
+    "La clé monde est fixée par profil, non dérivée d'un nom mutable. Domaines séparés. Encoder un tuple typé sans ambiguïté ; canoniser l'ordre des rôles et définir doublons. Ne pas convertir arbitrairement int en str dans le codec général.",
+    "Séparer adresse, PRNG/PRF, distribution. Une collision de mot aléatoire n'est pas forcément erreur ; collision de namespace/compteur qui couple involontairement les descendants doit être évitée ou détectée. SHA256/HMAC, Philox et Threefry restent candidats. Threefry2x32 tronqué n'est pas preuve d'adressage injectif à grande échelle.",
+    "Uniforme discret sur n : rejection sampling sur le plus grand multiple de n inférieur à 2^w ; si n>2^w, concaténer mots de manière spécifiée. Tentatives adressées par index local. U ouvert pour log : profil candidat k/2^53 avec k dans 1..2^53-1, rejet de zéro, conversion exact binary64. Ne pas arrondir un U à 1.",
+    "Catégorielle sur poids entiers/rationnels : somme exacte et tirage discret ; normales/lois continues doivent versionner transformations, précision, conventions et vecteurs de bord. Pas de flux global consommé selon le parcours."
+  ],
+  "legacy_v2": {
+    "default_test_profile": "sha256-addressed fixture v2 (not production migration)",
+    "alternatives": [
+      "BLAKE2b-64 address digest",
+      "Philox4x32-10",
+      "Threefry2x64-20",
+      "keyed PRF HMAC for security-sensitive separable use; not benchmarked",
+      "stateful independent streams only for isolated reversible solver internals, never authoritative cross-component draw"
+    ],
+    "seed_type": "canonical nonempty string, reject implicit coercion at public port; fixture still uses str(seed)",
+    "address_fields": [
+      "domain/version",
+      "world_id",
+      "canonical_seed",
+      "mechanism_id",
+      "mechanism_revision",
+      "sorted distinct semantic roles (role,uid)",
+      "stable occurrence_id",
+      "purpose",
+      "draw_index",
+      "distribution_revision"
+    ],
+    "branch_policy": "same inherited identity + protocol + same inputs gives common random numbers; new semantic occurrence gets new identity, fork id not implicit salt; explicit resampling is new recorded protocol/domain",
+    "occurrence": "derive from semantic parent IDs + occurrence kind + stable participant/episode local index or calendar rule instance; never global event sequence, tick alone, insertion index, name, or resolution level",
+    "byte_mapping": "fixture canonical ASCII JSON list; SHA-256 of canonical [P03.bits.v2, address ASCII JSON string, rejection attempt]; SHA first 8 bytes big endian; BLAKE2b digest_size=8 of same bytes; Philox maps first six SHA little-endian uint32 words ctr/key, output word0 + word1<<32; Threefry first four SHA little-endian uint64 words ctr/key output word0",
+    "distribution": "bounded exact unbiased via rejection x < floor(2^64/n)*n then x mod n; attempt within draw, abort on budget. Bernoulli rational via bounded denominator; categorical cumulative integer weights; open uniform midpoint of top 52 bits for fixture hazard only",
+    "hazard": "persist one target/budget per episode, H(t)=integral lambda, root at first crossing, update remaining hazard under changed rate; fixture uses one constant rate/episode and ceil(-log1p(-u)*1e6), libm not D3; never sample again solely from step/promotion",
+    "collision": "address schema and typed validation; reject duplicate roles; compare input tuple, distinguish address alias/digest collision/output tie; 100k diagnostic only",
+    "D1": "same protocol/data/commands/environment; 4 algorithms replay tests pass scoped",
+    "D2": "same semantic inputs permutation/name/worker counts 1/2/4/8 passes immutable proposals; no full shared writes/distributed certification",
+    "D3": "OPEN; known-answer core matches 6 official vectors, independent machine/compiler/transform/serialization not certified"
+  },
+  "reference_profiles": [
+    {
+      "uid": "P03.v2.0-candidate",
+      "mode": "KEEP exact legacy bytes and distribution",
+      "source": {
+        "commit": "e0bfb5a1f76846752f42ff6610413cce8c8ea802",
+        "path": "audit/P03/v2/numeric_rng_protocol.json",
+        "git_blob_sha": "eac04ca608b3b0bf74a1030a876a03bb3e481cc1"
+      }
+    },
+    {
+      "uid": "P03R.rng.sha256-framed.v1",
+      "mode": "reference boundary tests only; new namespace not legacy migration",
+      "codec": "strict typed schema; UTF-8 length-prefixed fields and role count; roles unique and sorted by UTF-8 bytes; no normalization/coercion, reject malformed Unicode; world seed resolved from versioned manifest",
+      "bits": "SHA256 domain + seed + framed address, first 64 bits big-endian",
+      "distribution": "bounded exact rejection on 64-bit words; rejection attempt local and budgeted; open uniform k/2^53 for 1<=k<2^53 only; no implied continuous law identity",
+      "collision": "logical duplicate detection; digest/counter alias requires detection or proof, output ties legitimate"
+    }
+  ],
+  "native_candidates": [
+    "SHA256",
+    "BLAKE2b-64",
+    "Philox4x32-10 (Python/C KAT b2.2 and v2)",
+    "Philox4x64 (NumPy b2)",
+    "Threefry2x32-20 (Python/C b2.2)",
+    "Threefry2x64-20 (v2)"
+  ],
+  "open": [
+    "native production profile",
+    "continuous distribution versions",
+    "full D2",
+    "D3"
+  ],
+  "migration": "freeze legacy RNG, bridge new address only under new protocol. Preserve committed events, occurrence identities and world keys; never require identical bits between algorithms."
+}

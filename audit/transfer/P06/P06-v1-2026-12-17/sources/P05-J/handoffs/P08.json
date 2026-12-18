@@ -1,0 +1,33 @@
+{
+  "consumer": "P08",
+  "scope": "Persistance, ordonnancement et résolution",
+  "profile": "P05-J.reference.v1",
+  "stage": "HANDOFF_NOT_EXECUTED_IN_P05_J",
+  "adapters": [
+    "H.dispatch",
+    "H.advance",
+    "F.delivery",
+    "A.care",
+    "A.effect",
+    "I.practice",
+    "G.process",
+    "G.notify"
+  ],
+  "requirements": [
+    "Persister owner, epoch, version, ancre, résidu, obligation et échéance. Rejouer lecture et permutation admissible.",
+    "Utiliser les temps entiers et comparer les dix vecteurs numériques exacts dans les limites déclarées."
+  ],
+  "open": [
+    "Protocole runtime et coûts réels, budgets R2/D3 ouverts",
+    "SCC physiques ouvertes à qualifier sur les ports effectivement liés."
+  ],
+  "files": [
+    "bound_ports.json",
+    "authority_matrix.jsonl",
+    "uid_reconciliation.jsonl",
+    "open_ports.jsonl",
+    "evidence/raw/dependency_graph.json",
+    "evidence/raw/checks_raw.json",
+    "composition_receipt.json"
+  ]
+}

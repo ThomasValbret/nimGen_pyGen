@@ -1,0 +1,74 @@
+{
+  "instructions_version": "0.0.6",
+  "stage": "préenregistrement du prototype P06",
+  "domain": "fixture fictionnelle, années relatives, ratios adimensionnels, crédits fictifs entiers",
+  "horizons_years": [100, 150, 200],
+  "seeds": {"first": 24001, "count": 16},
+  "prototype_nodes": {
+    "ARC-T-001": {"domain":"industrie","difficulty":1,"capacity_groups":[["réseau"]]},
+    "ARC-T-010": {"domain":"industrie","difficulty":2,"capacity_groups":[["ARC-T-001","alimentation locale"]]},
+    "ARC-T-011": {"domain":"industrie","difficulty":2,"capacity_groups":[["ARC-T-010","calcul partenaire"],["données autorisées"]]},
+    "ARC-T-012": {"domain":"industrie","difficulty":2,"capacity_groups":[["réseau"],["atelier"]]},
+    "ARC-T-016": {"domain":"industrie","difficulty":2,"capacity_groups":[["terminal"]]},
+    "ARC-T-014": {"domain":"science","difficulty":1,"capacity_groups":[["équipement"]]},
+    "ARC-T-015": {"domain":"science","difficulty":2,"capacity_groups":[["ARC-T-014","preuve externe"]]},
+    "ARC-T-006": {"domain":"biologie","difficulty":8,"capacity_groups":[["équipement"],["autorisation"]]}
+  },
+  "external_fixture_capabilities":["réseau","alimentation locale","calcul partenaire","données autorisées","atelier","terminal","équipement","preuve externe","autorisation"],
+  "scenarios": {
+    "baseline": {},
+    "education_large": {"education":"large"},
+    "education_elite": {"education":"elite"},
+    "budget_biologie": {"biology_transfer":2},
+    "expert_absent": {"expert":"absent"},
+    "perte_expert": {"expert":"lost"},
+    "perte_transmise": {"expert":"mentored_loss"},
+    "clandestin": {"secret":true},
+    "stagnation": {"slow":true},
+    "acces_inegal": {"unequal":true},
+    "abandon": {"abandon":true},
+    "interruption": {"pause":true},
+    "sans_prerequis": {"missing_all":true},
+    "rivalite": {"rival":true},
+    "arbre_ablation": {"architecture":"tree"},
+    "libre_ablation": {"architecture":"free"}
+  },
+  "synthetic_parameters": {
+    "budget_year":32,"initial_competence":4,"maximum_competence":10,
+    "education_start":4,"elite_delay":3,"large_delay":8,"loss_year":16,"abandon_year":35,
+    "pause_years":[10,25],"expert_bonus":3,"mentoring_bonus":2,
+    "stagnation_divisor":100,"prototype_credits":16,"reserve_year":2,
+    "local_capacity":8,"remote_capacity":8,"constrained_remote_capacity":2,
+    "maintenance_local":8,"maintenance_remote":6,
+    "corroboration_positive_percent":75,"rng_threshold_precision":1000000,
+    "hazard_rate_divisor":3,"adoption_denominator":8
+  },
+  "metrics": ["résultats par graine et horizon", "trajectoires d’état", "recherches en pause et abandons", "périodes sans résultat", "découvertes non adoptées", "effets de disponibilité par site", "coût en temps et ressources de calcul"],
+  "hard_criteria": [
+    "partitionnement rationnel exact ancré aux frontières d’actes",
+    "conservation du budget et contrainte d’adoption locale",
+    "une lecture passive et une permutation conservent les traces",
+    "absence du prérequis complet bloque la trajectoire concernée",
+    "droit inconnu, preuve non indépendante et archive sans praticien refusent la capacité locale",
+    "le refus d’un acte conserve l’état; la reprise conserve le seuil et son résidu",
+    "validité G2 et références d’autorité exactes; aucun ajout UID ni écriture P05"
+  ],
+  "discriminants": [
+    "large: répartition moins concentrée après latence; élite: spécialisation plus précoce",
+    "ciblage: budget biologique accru et somme annuelle inchangée",
+    "expert: départ baisse la compétence opérationnelle, la transmission amortit la perte",
+    "secret: la réplication locale reste possible et la diffusion publique décroît",
+    "stagnation: des graines restent sans découverte à 200 ans",
+    "adoption: l’effet opérationnel local persiste là où le site distant est contraint",
+    "abandon: un projet arrêté n’engage plus de nouveaux crédits et conserve son journal",
+    "ablation: arbre monoprédécesseur et exploration sans garde échouent aux témoins"
+  ],
+  "fits": {
+    "training_rows":96,"holdout_rows":32,"rng_seed":71291,"selection":"MAE holdout, départage par nombre de paramètres",
+    "forms":["constante","affine","forme structurée bornée"],"outputs":{
+      "research_intensity":"inverse année","replication_latency":"année",
+      "local_adoption":"fraction","maintenance_availability":"fraction"
+    },
+    "note":"Cibles analytiques fabriquées pour discrimination, tenir hors simulation. Fit circonscrit aux fixtures et sans transfert de paramètre P05."
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "job": "P06",
+  "version": "v1",
+  "instructions_version": "0.0.6",
+  "status": "PARTIAL",
+  "destination": {
+    "branch": "audit/lh-run-P06-v1-2026-12-18-production",
+    "path": "audit/evidence/lh-run-P06-v1-2026-12-18-production",
+    "verified_commit_receipt": "audit/evidence/lh-run-P06-v1-2026-12-18-production-publication/publication_receipt.json"
+  },
+  "downstream": [
+    {
+      "consumer": "P05-J",
+      "inputs": [
+        "technology_candidates.jsonl",
+        "prerequisites_edges.csv",
+        "adoption_effects.jsonl"
+      ],
+      "requested": "Vérifier propriétaires réels, révocations, réservations, unité d’activité et déploiement, sans fusion par libellé."
+    },
+    {
+      "consumer": "P07",
+      "inputs": [
+        "policy_acts.jsonl",
+        "research_actor_contracts.jsonl",
+        "decision_register.jsonl"
+      ],
+      "requested": "Raccorder acte incarné, droit effectif et exécution sous version aux mécanismes du lot propriétaire."
+    },
+    {
+      "consumer": "P09",
+      "inputs": [
+        "tech_campaign_specs/preregistration.json",
+        "evidence/python/summary.json",
+        "evidence/python/trajectories.jsonl.gz",
+        "evidence/python/composition.json",
+        "evidence/nim/run.log",
+        "evidence/failed-02/summary.json",
+        "data/empirical_gaps.json"
+      ],
+      "requested": "Consommer en référence seulement. Ajouter témoins de chaîne P04/P05, contrôle de cohorte et jeu humain quand leurs entrées sont disponibles."
+    },
+    {
+      "consumer": "P10/P11",
+      "inputs": [
+        "tech_crosswalk.csv",
+        "decision_register.jsonl",
+        "g2_delta.jsonl"
+      ],
+      "requested": "Préserver l’identité G2 et les 158 KEEP; auditer les D bornées et les A en vue de sélection."
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "status": "PASS_SCOPED_INDEPENDENT_REPLAY",
+  "production_commit": "67754e5ec315bcc160043956ded2169b82761628",
+  "destination": "audit/evidence/lh-run-P06-v1-2026-12-18-production",
+  "n_remote_inventory": 65,
+  "n_remote_manifest": 64,
+  "method": "fresh shallow Git init/fetch, orchestrator verify-publication, recipes pointing to remote production commit",
+  "compared_python": [
+    {
+      "file": "evidence/python/calibration_data.csv",
+      "bytes": 27852,
+      "sha256": "8ef03f14385d59259ad9548a06c46a287083e8e9024be026a7f1e4251c35d5a5"
+    },
+    {
+      "file": "evidence/python/calibration_predictions.csv",
+      "bytes": 115716,
+      "sha256": "48db58f1b35290db20b6a1f3e5c3d9580dca91425b30728182ca40cf4e464449"
+    },
+    {
+      "file": "evidence/python/calibration_receipts.json",
+      "bytes": 6697,
+      "sha256": "9a43e8f5b20754522a6b42e606d497981e49bd48b789fa7099f141e6d10c6e02"
+    },
+    {
+      "file": "evidence/python/checks.json",
+      "bytes": 2912142,
+      "sha256": "633c436d34344aea39681df7c72d687041ee404d318df85a25e68e860cc99e27"
+    },
+    {
+      "file": "evidence/python/composition.json",
+      "bytes": 19533,
+      "sha256": "9012181c1874276942a5c9e58dfeef85f08b9fcd702e01ef6c118d0a88b8db71"
+    },
+    {
+      "file": "evidence/python/summary.json",
+      "bytes": 25563,
+      "sha256": "6efb4a8352fd81e61498691eb5a753b8dd07b301d2a3f2d20f16ca10d7b987b8"
+    },
+    {
+      "file": "evidence/python/trajectories.jsonl.gz",
+      "bytes": 1743024,
+      "sha256": "006e3fb2df282b08510dac0eaee459d53d49f53281982f9125b332b971c362ff"
+    }
+  ],
+  "native_vectors_and_status": [
+    "1,1,2",
+    "4,4,2",
+    "5,21,4",
+    "6,22,4",
+    "20,36,4",
+    "52,68,4",
+    "53,-1,1",
+    "PASS 7 partitions et 3 valeurs témoins"
+  ],
+  "added_paths": 65,
+  "preexisting_refs_verified": 61,
+  "main": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29",
+  "gates": {
+    "python": {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "./scripts/experiment.py",
+        "--reference",
+        "../inputs/p05j",
+        "--spec",
+        "tech_campaign_specs/preregistration.json",
+        "--identities",
+        "data/fixture_identities.json",
+        "--output",
+        "../raw"
+      ],
+      "runtime": "3.12.14",
+      "exit_code": 0,
+      "job": "P06",
+      "execution": "PASS",
+      "scientific_gate": "NOT_EVALUATED"
+    },
+    "nim": {
+      "argv": [
+        "nim",
+        "c",
+        "-r",
+        "--nimcache:../cache",
+        "--out:../simulation",
+        "./scripts/hazard_vectors.nim"
+      ],
+      "runtime": "Nim Compiler Version 2.2.6 [Linux: amd64]\nCompiled at 2025-10-31\nCopyright (c) 2006-2025 by Andreas Rumpf\n\ngit hash: ab00c56904e3126ad826bb520d243513a139436a\nactive boot switches: -d:release\n",
+      "exit_code": 0,
+      "job": "P06",
+      "execution": "PASS",
+      "scientific_gate": "NOT_EVALUATED"
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "counts": {
+    "completed_lifecycles": 315,
+    "explicit_priority": 315,
+    "negative_checks": 94,
+    "nonunique_refused": 89,
+    "profiles": 315,
+    "replay_order_invariant": 315,
+    "returned_lifecycles": 315,
+    "unique_optimum": 226
+  },
+  "limits": [
+    "one good per batch, full orders, small exhaustive oracle",
+    "explicit external priority or no commitment",
+    "one issuer per currency; no fees or credit funding",
+    "delivery/return externally authorized, no endogenous transport",
+    "global snapshot/version witness only; no G1R instance integration",
+    "not empirical and not a human playtest"
+  ],
+  "qualification": "SYNTHETIC_CONDITIONAL_ONLY",
+  "witnesses": {
+    "delayed_payment": {
+      "in_transit_stock": {
+        "b|food": 0,
+        "c|food": 0,
+        "s|food": 0,
+        "s|tool": 1
+      },
+      "reserved_money": {
+        "b|X": 4,
+        "b|Y": 9,
+        "c|X": 4,
+        "s|X": 0
+      },
+      "settled_money": {
+        "b|X": 0,
+        "b|Y": 9,
+        "c|X": 4,
+        "s|X": 4
+      },
+      "settled_stock": {
+        "b|food": 1,
+        "c|food": 0,
+        "s|food": 0,
+        "s|tool": 1
+      }
+    },
+    "same_price_shortage": {
+      "max_units": 1,
+      "price": 4,
+      "status": "nonunique",
+      "winners": [
+        [
+          "a"
+        ],
+        [
+          "b"
+        ]
+      ]
+    }
+  }
+}

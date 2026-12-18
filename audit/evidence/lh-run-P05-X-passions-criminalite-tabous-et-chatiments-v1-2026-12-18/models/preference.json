@@ -1,0 +1,34 @@
+{
+  "output": "preference",
+  "output_uid": "p02:1cecf1e9a4302b11",
+  "recipe": "recipes/preregistration.json",
+  "status": "SYNTHETIC_CANDIDATE",
+  "family": "relaxation asymétrique",
+  "fit": "Borné, sortie par sortie",
+  "expression": "y = x + a*(s-x)",
+  "parameters": {
+    "rise": 0.20444444444444443,
+    "fall": 0.10855018587360594
+  },
+  "parents": [
+    "préférence précédente",
+    "satisfaction évaluée, lue sur profil"
+  ],
+  "contract": {
+    "uid": "p02:1cecf1e9a4302b11",
+    "domain": [
+      -1,
+      1
+    ],
+    "prior": "préférence précédente",
+    "signal": "satisfaction évaluée, lue sur profil",
+    "step": "une expérience admissible"
+  },
+  "rmse": {
+    "calibration": 0.008745487221634348,
+    "validation": 0.017715641676433486
+  },
+  "source": "fixtures/profiles.csv",
+  "validation_on_held_out_profiles": true,
+  "production_binding": "OPEN"
+}

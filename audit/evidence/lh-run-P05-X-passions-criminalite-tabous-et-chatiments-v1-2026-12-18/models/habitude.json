@@ -1,0 +1,34 @@
+{
+  "output": "habitude",
+  "output_uid": "p02:f270d8c30422eb47",
+  "recipe": "recipes/preregistration.json",
+  "status": "SYNTHETIC_CANDIDATE",
+  "family": "relaxation asymétrique",
+  "fit": "Borné, sortie par sortie",
+  "expression": "y = x + a*(s-x)",
+  "parameters": {
+    "rise": 0.2189189189189189,
+    "fall": 0.04655172413793091
+  },
+  "parents": [
+    "force précédente pour la clé du contexte",
+    "répétition 0/1 dans le même contexte"
+  ],
+  "contract": {
+    "uid": "p02:f270d8c30422eb47",
+    "domain": [
+      0,
+      1
+    ],
+    "prior": "force précédente pour la clé du contexte",
+    "signal": "répétition 0/1 dans le même contexte",
+    "step": "une fenêtre admissible de la fixture"
+  },
+  "rmse": {
+    "calibration": 0.003989735198289447,
+    "validation": 0.012154022037890613
+  },
+  "source": "fixtures/profiles.csv",
+  "validation_on_held_out_profiles": true,
+  "production_binding": "OPEN"
+}

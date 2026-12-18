@@ -1,0 +1,959 @@
+{
+  "preference": {
+    "contract": {
+      "uid": "p02:1cecf1e9a4302b11",
+      "domain": [
+        -1,
+        1
+      ],
+      "prior": "préférence précédente",
+      "signal": "satisfaction évaluée, lue sur profil",
+      "step": "une expérience admissible"
+    },
+    "fit_profiles": 6,
+    "holdout_profiles": 4,
+    "models": [
+      {
+        "family": "inertie",
+        "coefficients": [
+          0.0,
+          0.0
+        ],
+        "rmse": {
+          "calibration": 0.14502873278538062,
+          "validation": 0.11335784048754634
+        },
+        "predictions": [
+          {
+            "output": "preference",
+            "partition": "calibration",
+            "profile": "ancrage",
+            "prior": "0.40",
+            "signal": "0.90",
+            "target": "0.50",
+            "prediction": 0.4,
+            "residual": -0.09999999999999998
+          },
+          {
+            "output": "preference",
+            "partition": "calibration",
+            "profile": "hausse_1",
+            "prior": "-0.60",
+            "signal": "0.40",
+            "target": "-0.38",
+            "prediction": -0.6,
+            "residual": -0.21999999999999997
+          },
+          {
+            "output": "preference",
+            "partition": "calibration",
+            "profile": "baisse_1",
+            "prior": "0.80",
+            "signal": "-0.50",
+            "target": "0.66",
+            "prediction": 0.8,
+            "residual": 0.14
+          },
+          {
+            "output": "preference",
+            "partition": "calibration",
+            "profile": "baisse_2",
+            "prior": "0.30",
+            "signal": "-0.70",
+            "target": "0.19",
+            "prediction": 0.3,
+            "residual": 0.10999999999999999
+          },
+          {
+            "output": "preference",
+            "partition": "calibration",
+            "profile": "hausse_2",
+            "prior": "0.00",
+            "signal": "1.00",
+            "target": "0.19",
+            "prediction": 0.0,
+            "residual": -0.19
+          },
+          {
+            "output": "preference",
+            "partition": "calibration",
+            "profile": "neutre",
+            "prior": "0.35",
+            "signal": "0.35",
+            "target": "0.35",
+            "prediction": 0.35,
+            "residual": 0.0
+          },
+          {
+            "output": "preference",
+            "partition": "validation",
+            "profile": "reprise",
+            "prior": "-0.25",
+            "signal": "0.50",
+            "target": "-0.11",
+            "prediction": -0.25,
+            "residual": -0.14
+          },
+          {
+            "output": "preference",
+            "partition": "validation",
+            "profile": "deception",
+            "prior": "0.70",
+            "signal": "-0.40",
+            "target": "0.59",
+            "prediction": 0.7,
+            "residual": 0.10999999999999999
+          },
+          {
+            "output": "preference",
+            "partition": "validation",
+            "profile": "saturation",
+            "prior": "0.95",
+            "signal": "1.00",
+            "target": "0.96",
+            "prediction": 0.95,
+            "residual": -0.010000000000000009
+          },
+          {
+            "output": "preference",
+            "partition": "validation",
+            "profile": "bascule",
+            "prior": "0.10",
+            "signal": "-0.90",
+            "target": "-0.04",
+            "prediction": 0.1,
+            "residual": 0.14
+          }
+        ]
+      },
+      {
+        "family": "relaxation symétrique",
+        "coefficients": [
+          0.15222672064777326,
+          0.15222672064777326
+        ],
+        "rmse": {
+          "calibration": 0.044206911361751436,
+          "validation": 0.032104586685134974
+        },
+        "predictions": [
+          {
+            "output": "preference",
+            "partition": "calibration",
+            "profile": "ancrage",
+            "prior": "0.40",
+            "signal": "0.90",
+            "target": "0.50",
+            "prediction": 0.4761133603238866,
+            "residual": -0.023886639676113375
+          },
+          {
+            "output": "preference",
+            "partition": "calibration",
+            "profile": "hausse_1",
+            "prior": "-0.60",
+            "signal": "0.40",
+            "target": "-0.38",
+            "prediction": -0.4477732793522267,
+            "residual": -0.06777327935222671
+          },
+          {
+            "output": "preference",
+            "partition": "calibration",
+            "profile": "baisse_1",
+            "prior": "0.80",
+            "signal": "-0.50",
+            "target": "0.66",
+            "prediction": 0.6021052631578948,
+            "residual": -0.05789473684210522
+          },
+          {
+            "output": "preference",
+            "partition": "calibration",
+            "profile": "baisse_2",
+            "prior": "0.30",
+            "signal": "-0.70",
+            "target": "0.19",
+            "prediction": 0.14777327935222673,
+            "residual": -0.042226720647773275
+          },
+          {
+            "output": "preference",
+            "partition": "calibration",
+            "profile": "hausse_2",
+            "prior": "0.00",
+            "signal": "1.00",
+            "target": "0.19",
+            "prediction": 0.15222672064777326,
+            "residual": -0.03777327935222674
+          },
+          {
+            "output": "preference",
+            "partition": "calibration",
+            "profile": "neutre",
+            "prior": "0.35",
+            "signal": "0.35",
+            "target": "0.35",
+            "prediction": 0.35,
+            "residual": 0.0
+          },
+          {
+            "output": "preference",
+            "partition": "validation",
+            "profile": "reprise",
+            "prior": "-0.25",
+            "signal": "0.50",
+            "target": "-0.11",
+            "prediction": -0.13582995951417004,
+            "residual": -0.02582995951417004
+          },
+          {
+            "output": "preference",
+            "partition": "validation",
+            "profile": "deception",
+            "prior": "0.70",
+            "signal": "-0.40",
+            "target": "0.59",
+            "prediction": 0.5325506072874493,
+            "residual": -0.05744939271255067
+          },
+          {
+            "output": "preference",
+            "partition": "validation",
+            "profile": "saturation",
+            "prior": "0.95",
+            "signal": "1.00",
+            "target": "0.96",
+            "prediction": 0.9576113360323886,
+            "residual": -0.002388663967611393
+          },
+          {
+            "output": "preference",
+            "partition": "validation",
+            "profile": "bascule",
+            "prior": "0.10",
+            "signal": "-0.90",
+            "target": "-0.04",
+            "prediction": -0.052226720647773256,
+            "residual": -0.012226720647773255
+          }
+        ]
+      },
+      {
+        "family": "relaxation asymétrique",
+        "coefficients": [
+          0.20444444444444443,
+          0.10855018587360594
+        ],
+        "rmse": {
+          "calibration": 0.008745487221634348,
+          "validation": 0.017715641676433486
+        },
+        "predictions": [
+          {
+            "output": "preference",
+            "partition": "calibration",
+            "profile": "ancrage",
+            "prior": "0.40",
+            "signal": "0.90",
+            "target": "0.50",
+            "prediction": 0.5022222222222222,
+            "residual": 0.0022222222222222365
+          },
+          {
+            "output": "preference",
+            "partition": "calibration",
+            "profile": "hausse_1",
+            "prior": "-0.60",
+            "signal": "0.40",
+            "target": "-0.38",
+            "prediction": -0.39555555555555555,
+            "residual": -0.015555555555555545
+          },
+          {
+            "output": "preference",
+            "partition": "calibration",
+            "profile": "baisse_1",
+            "prior": "0.80",
+            "signal": "-0.50",
+            "target": "0.66",
+            "prediction": 0.6588847583643123,
+            "residual": -0.0011152416356877692
+          },
+          {
+            "output": "preference",
+            "partition": "calibration",
+            "profile": "baisse_2",
+            "prior": "0.30",
+            "signal": "-0.70",
+            "target": "0.19",
+            "prediction": 0.19144981412639406,
+            "residual": 0.0014498141263940556
+          },
+          {
+            "output": "preference",
+            "partition": "calibration",
+            "profile": "hausse_2",
+            "prior": "0.00",
+            "signal": "1.00",
+            "target": "0.19",
+            "prediction": 0.20444444444444443,
+            "residual": 0.014444444444444426
+          },
+          {
+            "output": "preference",
+            "partition": "calibration",
+            "profile": "neutre",
+            "prior": "0.35",
+            "signal": "0.35",
+            "target": "0.35",
+            "prediction": 0.35,
+            "residual": 0.0
+          },
+          {
+            "output": "preference",
+            "partition": "validation",
+            "profile": "reprise",
+            "prior": "-0.25",
+            "signal": "0.50",
+            "target": "-0.11",
+            "prediction": -0.09666666666666668,
+            "residual": 0.013333333333333322
+          },
+          {
+            "output": "preference",
+            "partition": "validation",
+            "profile": "deception",
+            "prior": "0.70",
+            "signal": "-0.40",
+            "target": "0.59",
+            "prediction": 0.5805947955390334,
+            "residual": -0.009405204460966599
+          },
+          {
+            "output": "preference",
+            "partition": "validation",
+            "profile": "saturation",
+            "prior": "0.95",
+            "signal": "1.00",
+            "target": "0.96",
+            "prediction": 0.9602222222222222,
+            "residual": 0.00022222222222223476
+          },
+          {
+            "output": "preference",
+            "partition": "validation",
+            "profile": "bascule",
+            "prior": "0.10",
+            "signal": "-0.90",
+            "target": "-0.04",
+            "prediction": -0.00855018587360594,
+            "residual": 0.03144981412639406
+          }
+        ]
+      }
+    ],
+    "retained": "relaxation asymétrique",
+    "validation": true,
+    "single_anchor_rank": 1,
+    "asymmetric_unknowns": 2
+  },
+  "habitude": {
+    "contract": {
+      "uid": "p02:f270d8c30422eb47",
+      "domain": [
+        0,
+        1
+      ],
+      "prior": "force précédente pour la clé du contexte",
+      "signal": "répétition 0/1 dans le même contexte",
+      "step": "une fenêtre admissible de la fixture"
+    },
+    "fit_profiles": 5,
+    "holdout_profiles": 3,
+    "models": [
+      {
+        "family": "inertie",
+        "coefficients": [
+          0.0,
+          0.0
+        ],
+        "rmse": {
+          "calibration": 0.11260550608207398,
+          "validation": 0.06218252702059213
+        },
+        "predictions": [
+          {
+            "output": "habitude",
+            "partition": "calibration",
+            "profile": "ancrage",
+            "prior": "0.35",
+            "signal": "1.00",
+            "target": "0.49",
+            "prediction": 0.35,
+            "residual": -0.14
+          },
+          {
+            "output": "habitude",
+            "partition": "calibration",
+            "profile": "repetition_1",
+            "prior": "0.10",
+            "signal": "1.00",
+            "target": "0.30",
+            "prediction": 0.1,
+            "residual": -0.19999999999999998
+          },
+          {
+            "output": "habitude",
+            "partition": "calibration",
+            "profile": "repetition_2",
+            "prior": "0.75",
+            "signal": "1.00",
+            "target": "0.80",
+            "prediction": 0.75,
+            "residual": -0.050000000000000044
+          },
+          {
+            "output": "habitude",
+            "partition": "calibration",
+            "profile": "absence_1",
+            "prior": "0.70",
+            "signal": "0.00",
+            "target": "0.67",
+            "prediction": 0.7,
+            "residual": 0.029999999999999916
+          },
+          {
+            "output": "habitude",
+            "partition": "calibration",
+            "profile": "absence_2",
+            "prior": "0.30",
+            "signal": "0.00",
+            "target": "0.28",
+            "prediction": 0.3,
+            "residual": 0.019999999999999962
+          },
+          {
+            "output": "habitude",
+            "partition": "validation",
+            "profile": "reprise",
+            "prior": "0.45",
+            "signal": "1.00",
+            "target": "0.55",
+            "prediction": 0.45,
+            "residual": -0.10000000000000003
+          },
+          {
+            "output": "habitude",
+            "partition": "validation",
+            "profile": "interruption",
+            "prior": "0.80",
+            "signal": "0.00",
+            "target": "0.76",
+            "prediction": 0.8,
+            "residual": 0.040000000000000036
+          },
+          {
+            "output": "habitude",
+            "partition": "validation",
+            "profile": "plafond",
+            "prior": "0.98",
+            "signal": "1.00",
+            "target": "0.98",
+            "prediction": 0.98,
+            "residual": 0.0
+          }
+        ]
+      },
+      {
+        "family": "relaxation symétrique",
+        "coefficients": [
+          0.16559999999999997,
+          0.16559999999999997
+        ],
+        "rmse": {
+          "calibration": 0.048951404474233476,
+          "validation": 0.053675215087288286
+        },
+        "predictions": [
+          {
+            "output": "habitude",
+            "partition": "calibration",
+            "profile": "ancrage",
+            "prior": "0.35",
+            "signal": "1.00",
+            "target": "0.49",
+            "prediction": 0.45763999999999994,
+            "residual": -0.032360000000000055
+          },
+          {
+            "output": "habitude",
+            "partition": "calibration",
+            "profile": "repetition_1",
+            "prior": "0.10",
+            "signal": "1.00",
+            "target": "0.30",
+            "prediction": 0.24903999999999998,
+            "residual": -0.050960000000000005
+          },
+          {
+            "output": "habitude",
+            "partition": "calibration",
+            "profile": "repetition_2",
+            "prior": "0.75",
+            "signal": "1.00",
+            "target": "0.80",
+            "prediction": 0.7914,
+            "residual": -0.008600000000000052
+          },
+          {
+            "output": "habitude",
+            "partition": "calibration",
+            "profile": "absence_1",
+            "prior": "0.70",
+            "signal": "0.00",
+            "target": "0.67",
+            "prediction": 0.5840799999999999,
+            "residual": -0.08592000000000011
+          },
+          {
+            "output": "habitude",
+            "partition": "calibration",
+            "profile": "absence_2",
+            "prior": "0.30",
+            "signal": "0.00",
+            "target": "0.28",
+            "prediction": 0.25032,
+            "residual": -0.02968000000000004
+          },
+          {
+            "output": "habitude",
+            "partition": "validation",
+            "profile": "reprise",
+            "prior": "0.45",
+            "signal": "1.00",
+            "target": "0.55",
+            "prediction": 0.54108,
+            "residual": -0.008920000000000039
+          },
+          {
+            "output": "habitude",
+            "partition": "validation",
+            "profile": "interruption",
+            "prior": "0.80",
+            "signal": "0.00",
+            "target": "0.76",
+            "prediction": 0.6675200000000001,
+            "residual": -0.0924799999999999
+          },
+          {
+            "output": "habitude",
+            "partition": "validation",
+            "profile": "plafond",
+            "prior": "0.98",
+            "signal": "1.00",
+            "target": "0.98",
+            "prediction": 0.983312,
+            "residual": 0.0033119999999999816
+          }
+        ]
+      },
+      {
+        "family": "relaxation asymétrique",
+        "coefficients": [
+          0.2189189189189189,
+          0.04655172413793091
+        ],
+        "rmse": {
+          "calibration": 0.003989735198289447,
+          "validation": 0.012154022037890613
+        },
+        "predictions": [
+          {
+            "output": "habitude",
+            "partition": "calibration",
+            "profile": "ancrage",
+            "prior": "0.35",
+            "signal": "1.00",
+            "target": "0.49",
+            "prediction": 0.49229729729729726,
+            "residual": 0.002297297297297274
+          },
+          {
+            "output": "habitude",
+            "partition": "calibration",
+            "profile": "repetition_1",
+            "prior": "0.10",
+            "signal": "1.00",
+            "target": "0.30",
+            "prediction": 0.297027027027027,
+            "residual": -0.002972972972972998
+          },
+          {
+            "output": "habitude",
+            "partition": "calibration",
+            "profile": "repetition_2",
+            "prior": "0.75",
+            "signal": "1.00",
+            "target": "0.80",
+            "prediction": 0.8047297297297298,
+            "residual": 0.004729729729729737
+          },
+          {
+            "output": "habitude",
+            "partition": "calibration",
+            "profile": "absence_1",
+            "prior": "0.70",
+            "signal": "0.00",
+            "target": "0.67",
+            "prediction": 0.6674137931034483,
+            "residual": -0.002586206896551757
+          },
+          {
+            "output": "habitude",
+            "partition": "calibration",
+            "profile": "absence_2",
+            "prior": "0.30",
+            "signal": "0.00",
+            "target": "0.28",
+            "prediction": 0.2860344827586207,
+            "residual": 0.006034482758620674
+          },
+          {
+            "output": "habitude",
+            "partition": "validation",
+            "profile": "reprise",
+            "prior": "0.45",
+            "signal": "1.00",
+            "target": "0.55",
+            "prediction": 0.5704054054054054,
+            "residual": 0.020405405405405364
+          },
+          {
+            "output": "habitude",
+            "partition": "validation",
+            "profile": "interruption",
+            "prior": "0.80",
+            "signal": "0.00",
+            "target": "0.76",
+            "prediction": 0.7627586206896553,
+            "residual": 0.0027586206896552667
+          },
+          {
+            "output": "habitude",
+            "partition": "validation",
+            "profile": "plafond",
+            "prior": "0.98",
+            "signal": "1.00",
+            "target": "0.98",
+            "prediction": 0.9843783783783784,
+            "residual": 0.0043783783783784
+          }
+        ]
+      }
+    ],
+    "retained": "relaxation asymétrique",
+    "validation": true,
+    "single_anchor_rank": 1,
+    "asymmetric_unknowns": 2
+  },
+  "attente_descriptive": {
+    "contract": {
+      "uid": null,
+      "domain": [
+        0,
+        1
+      ],
+      "prior": "croyance antérieure du personnage",
+      "signal": "signal agrégé reçu pour son groupe",
+      "step": "une observation adressée, valeur de projection de fixture"
+    },
+    "fit_profiles": 5,
+    "holdout_profiles": 3,
+    "models": [
+      {
+        "family": "inertie",
+        "coefficients": [
+          0.0,
+          0.0
+        ],
+        "rmse": {
+          "calibration": 0.16043690348545123,
+          "validation": 0.13178264933847195
+        },
+        "predictions": [
+          {
+            "output": "attente_descriptive",
+            "partition": "calibration",
+            "profile": "ancrage",
+            "prior": "0.40",
+            "signal": "0.60",
+            "target": "0.46",
+            "prediction": 0.4,
+            "residual": -0.06
+          },
+          {
+            "output": "attente_descriptive",
+            "partition": "calibration",
+            "profile": "hausse_1",
+            "prior": "0.15",
+            "signal": "0.85",
+            "target": "0.36",
+            "prediction": 0.15,
+            "residual": -0.21
+          },
+          {
+            "output": "attente_descriptive",
+            "partition": "calibration",
+            "profile": "baisse_1",
+            "prior": "0.80",
+            "signal": "0.40",
+            "target": "0.69",
+            "prediction": 0.8,
+            "residual": 0.1100000000000001
+          },
+          {
+            "output": "attente_descriptive",
+            "partition": "calibration",
+            "profile": "baisse_2",
+            "prior": "0.85",
+            "signal": "0.15",
+            "target": "0.65",
+            "prediction": 0.85,
+            "residual": 0.19999999999999996
+          },
+          {
+            "output": "attente_descriptive",
+            "partition": "calibration",
+            "profile": "hausse_2",
+            "prior": "0.20",
+            "signal": "0.75",
+            "target": "0.37",
+            "prediction": 0.2,
+            "residual": -0.16999999999999998
+          },
+          {
+            "output": "attente_descriptive",
+            "partition": "validation",
+            "profile": "nouvelle_observation",
+            "prior": "0.30",
+            "signal": "0.70",
+            "target": "0.41",
+            "prediction": 0.3,
+            "residual": -0.10999999999999999
+          },
+          {
+            "output": "attente_descriptive",
+            "partition": "validation",
+            "profile": "information_contraire",
+            "prior": "0.75",
+            "signal": "0.15",
+            "target": "0.55",
+            "prediction": 0.75,
+            "residual": 0.19999999999999996
+          },
+          {
+            "output": "attente_descriptive",
+            "partition": "validation",
+            "profile": "confirmation",
+            "prior": "0.25",
+            "signal": "0.25",
+            "target": "0.25",
+            "prediction": 0.25,
+            "residual": 0.0
+          }
+        ]
+      },
+      {
+        "family": "relaxation symétrique",
+        "coefficients": [
+          0.29443507588532886,
+          0.29443507588532886
+        ],
+        "rmse": {
+          "calibration": 0.005984803690246854,
+          "validation": 0.014202609427423315
+        },
+        "predictions": [
+          {
+            "output": "attente_descriptive",
+            "partition": "calibration",
+            "profile": "ancrage",
+            "prior": "0.40",
+            "signal": "0.60",
+            "target": "0.46",
+            "prediction": 0.45888701517706576,
+            "residual": -0.0011129848229342598
+          },
+          {
+            "output": "attente_descriptive",
+            "partition": "calibration",
+            "profile": "hausse_1",
+            "prior": "0.15",
+            "signal": "0.85",
+            "target": "0.36",
+            "prediction": 0.3561045531197302,
+            "residual": -0.0038954468802697706
+          },
+          {
+            "output": "attente_descriptive",
+            "partition": "calibration",
+            "profile": "baisse_1",
+            "prior": "0.80",
+            "signal": "0.40",
+            "target": "0.69",
+            "prediction": 0.6822259696458685,
+            "residual": -0.007774030354131489
+          },
+          {
+            "output": "attente_descriptive",
+            "partition": "calibration",
+            "profile": "baisse_2",
+            "prior": "0.85",
+            "signal": "0.15",
+            "target": "0.65",
+            "prediction": 0.6438954468802698,
+            "residual": -0.006104553119730238
+          },
+          {
+            "output": "attente_descriptive",
+            "partition": "calibration",
+            "profile": "hausse_2",
+            "prior": "0.20",
+            "signal": "0.75",
+            "target": "0.37",
+            "prediction": 0.3619392917369309,
+            "residual": -0.008060708263069094
+          },
+          {
+            "output": "attente_descriptive",
+            "partition": "validation",
+            "profile": "nouvelle_observation",
+            "prior": "0.30",
+            "signal": "0.70",
+            "target": "0.41",
+            "prediction": 0.4177740303541315,
+            "residual": 0.007774030354131545
+          },
+          {
+            "output": "attente_descriptive",
+            "partition": "validation",
+            "profile": "information_contraire",
+            "prior": "0.75",
+            "signal": "0.15",
+            "target": "0.55",
+            "prediction": 0.5733389544688027,
+            "residual": 0.02333895446880263
+          },
+          {
+            "output": "attente_descriptive",
+            "partition": "validation",
+            "profile": "confirmation",
+            "prior": "0.25",
+            "signal": "0.25",
+            "target": "0.25",
+            "prediction": 0.25,
+            "residual": 0.0
+          }
+        ]
+      },
+      {
+        "family": "relaxation asymétrique",
+        "coefficients": [
+          0.3033033033033033,
+          0.2830769230769231
+        ],
+        "rmse": {
+          "calibration": 0.0024397569453561865,
+          "validation": 0.018595938215377594
+        },
+        "predictions": [
+          {
+            "output": "attente_descriptive",
+            "partition": "calibration",
+            "profile": "ancrage",
+            "prior": "0.40",
+            "signal": "0.60",
+            "target": "0.46",
+            "prediction": 0.4606606606606607,
+            "residual": 0.0006606606606606724
+          },
+          {
+            "output": "attente_descriptive",
+            "partition": "calibration",
+            "profile": "hausse_1",
+            "prior": "0.15",
+            "signal": "0.85",
+            "target": "0.36",
+            "prediction": 0.3623123123123123,
+            "residual": 0.0023123123123123257
+          },
+          {
+            "output": "attente_descriptive",
+            "partition": "calibration",
+            "profile": "baisse_1",
+            "prior": "0.80",
+            "signal": "0.40",
+            "target": "0.69",
+            "prediction": 0.6867692307692308,
+            "residual": -0.0032307692307691482
+          },
+          {
+            "output": "attente_descriptive",
+            "partition": "calibration",
+            "profile": "baisse_2",
+            "prior": "0.85",
+            "signal": "0.15",
+            "target": "0.65",
+            "prediction": 0.6518461538461537,
+            "residual": 0.0018461538461537197
+          },
+          {
+            "output": "attente_descriptive",
+            "partition": "calibration",
+            "profile": "hausse_2",
+            "prior": "0.20",
+            "signal": "0.75",
+            "target": "0.37",
+            "prediction": 0.3668168168168168,
+            "residual": -0.003183183183183169
+          },
+          {
+            "output": "attente_descriptive",
+            "partition": "validation",
+            "profile": "nouvelle_observation",
+            "prior": "0.30",
+            "signal": "0.70",
+            "target": "0.41",
+            "prediction": 0.4213213213213213,
+            "residual": 0.011321321321321298
+          },
+          {
+            "output": "attente_descriptive",
+            "partition": "validation",
+            "profile": "information_contraire",
+            "prior": "0.75",
+            "signal": "0.15",
+            "target": "0.55",
+            "prediction": 0.5801538461538461,
+            "residual": 0.030153846153846087
+          },
+          {
+            "output": "attente_descriptive",
+            "partition": "validation",
+            "profile": "confirmation",
+            "prior": "0.25",
+            "signal": "0.25",
+            "target": "0.25",
+            "prediction": 0.25,
+            "residual": 0.0
+          }
+        ]
+      }
+    ],
+    "retained": "relaxation symétrique",
+    "validation": true,
+    "single_anchor_rank": 1,
+    "asymmetric_unknowns": 2
+  }
+}

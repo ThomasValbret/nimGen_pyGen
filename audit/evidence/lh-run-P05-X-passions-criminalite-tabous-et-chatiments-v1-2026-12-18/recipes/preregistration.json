@@ -1,0 +1,19 @@
+{
+  "instructions_version": "0.0.6",
+  "scope": "P05-X-passions-criminalite-tabous-et-chatiments",
+  "profiles": "fixtures/profiles.csv",
+  "target_provenance": "Cibles synthétiques de conception, profils séparés par scénario, aucune donnée individuelle réelle",
+  "fit": "Moindres carrés bornés de chaque sortie isolée. Cibles et autres relations gelées. Aucun ajustement dans la simulation",
+  "families": ["inertie", "relaxation symétrique", "relaxation asymétrique"],
+  "selection": "Minimiser la RMSE de calibration, départager à 0,01 près par parcimonie. Évaluer ensuite une seule fois les profils réservés. Échec de validation si RMSE > 0,06 ou si une borne logique est violée. En cas d'échec, conserver le résultat et laisser le candidat ouvert",
+  "design_thresholds": {"tie_rmse": 0.01, "validation_rmse_max": 0.06},
+  "outputs": {
+    "preference": {"uid": "p02:1cecf1e9a4302b11", "domain": [-1, 1], "prior": "préférence précédente", "signal": "satisfaction évaluée, lue sur profil", "step": "une expérience admissible"},
+    "habitude": {"uid": "p02:f270d8c30422eb47", "domain": [0, 1], "prior": "force précédente pour la clé du contexte", "signal": "répétition 0/1 dans le même contexte", "step": "une fenêtre admissible de la fixture"},
+    "attente_descriptive": {"uid": null, "domain": [0, 1], "prior": "croyance antérieure du personnage", "signal": "signal agrégé reçu pour son groupe", "step": "une observation adressée, valeur de projection de fixture"}
+  },
+  "empirical_control": "PATH Edwards, cibles historiques agrégées et IC. Vérifier si une probabilité constante peut couvrir conjointement les trois IC publiés. Aucun ajustement de hazard, estimation causale ou validation humaine",
+  "composition": "Comparer variantes appariées et témoins négatifs, bornes du consentement/droits, horloge/bilans, permutation, sauvegarde/reprise, R1 sur observables déclarés et contre-exemple R2 à marges égales",
+  "game": "Prise située jouer/soutenir/consulter/contester avec droits, temps et visibilité. Mesurer les différences d'options et de conséquences, aucun score de plaisir",
+  "regression": "Suites épinglées admission, contrats, plasticité, vol, contrats/matérialité/révision sociale au SHA worldfit demandé"
+}

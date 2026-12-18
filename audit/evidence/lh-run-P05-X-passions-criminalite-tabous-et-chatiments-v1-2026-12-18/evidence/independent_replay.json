@@ -1,0 +1,42 @@
+{
+  "status": "PASS_BYTEWISE",
+  "source": "Clone privé indépendant, bundle restauré, lancements orchestrés séparés.",
+  "orchestrator_commit": "ba70ba3ffc697fbdaaebcec69f54d598b99a8665",
+  "recipe_sha256": "df8db3e1f9dc32375a79c78d5e6f33f01c768cfe99da9851ddf40e291ba63438",
+  "technical_receipt": {
+    "argv": [
+      "/workspace/scratch/lh-runtime/python/bin/python",
+      "-B",
+      "./scripts/campaign.py",
+      "../inputs/base",
+      "../results"
+    ],
+    "runtime": "3.12.14",
+    "exit_code": 0,
+    "job": "P05-X",
+    "execution": "PASS",
+    "scientific_gate": "NOT_EVALUATED"
+  },
+  "files": [
+    {
+      "path": "results/calibration.json",
+      "bytes": 28431,
+      "sha256": "dae7064fff22cf788da41dbe3edfe13bb36298ff64660df9cdd41760fd49e91d"
+    },
+    {
+      "path": "results/composition.json",
+      "bytes": 13448,
+      "sha256": "d09a9908636c818f3e86771e9e790bb40d76bf7555a01459649024adce43948a"
+    },
+    {
+      "path": "results/path_control.json",
+      "bytes": 4364,
+      "sha256": "a00fd9962b018285c2584aa166161c98008ba2ffbbb2cf4e73da5704d97c8f68"
+    },
+    {
+      "path": "results/environment.json",
+      "bytes": 111,
+      "sha256": "37818f46a0bb9a5c4f8c00ec297d37be9687a9d5f5625a15dcada7f808623af1"
+    }
+  ]
+}

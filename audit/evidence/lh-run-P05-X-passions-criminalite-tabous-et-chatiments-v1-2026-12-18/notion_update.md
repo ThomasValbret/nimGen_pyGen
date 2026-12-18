@@ -1,0 +1,7 @@
+# Lost Humanity — P05-X passions, criminalités, tabous et châtiments — passe 2 v1
+
+Statut scientifique **PARTIAL**. Le rapport original « Analyse passe 1 — v1 — 2026-12-18 » est conservé octet pour octet, SHA-256 `bc14bef88d24cd49289f0109ae2a4cec633758bfd3a41a17722cae7301a6ddb2`. Contrôle de 80 pièces manifestées du transfert sur 82 fichiers Git. Périmètre de 53 UID existants, G2 v2 et G1R conservés. P04 v2 et la reconstruction G1R P04x sont repris avec leur qualification PARTIAL.
+
+Trois ajustements locaux sur profils synthétiques, 21 contrôles de composition, 4 tests unitaires du banc et 88 tests ciblés de worldfit. Le contrôle PATH confirme l’absence d’intersection commune entre les intervalles de trois strates historiques de rechute. Ce résultat porte sur les observations pondérées à l’entretien suivant. Les contrôles de jeu portent sur les options et conséquences du modèle. La calibration humaine, les autorités d’instance, R2, D3 natif et les essais de jouabilité humaine restent ouverts.
+
+Décisions locales ratifiées sur la séparation des états d’activité, l’accord adressé et la provenance des statistiques administratives. Deux propositions de métadonnées sont transmises à la réconciliation. [Dossier de preuves privé](https://github.com/ThomasValbret/nimGen_pyGen/tree/audit/lh-run-P05-X-passions-criminalite-tabous-et-chatiments-v1-2026-12-18/audit/evidence/lh-run-P05-X-passions-criminalite-tabous-et-chatiments-v1-2026-12-18)

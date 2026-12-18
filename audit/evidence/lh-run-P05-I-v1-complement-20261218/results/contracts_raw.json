@@ -1,0 +1,7413 @@
+{
+  "checks": [
+    {
+      "expected": true,
+      "group": "A01",
+      "name": "baseline_exclusive",
+      "observed": true,
+      "passed": true
+    },
+    {
+      "expected": true,
+      "group": "A01",
+      "name": "extra_budget_unreserved_exclusive",
+      "observed": true,
+      "passed": true
+    },
+    {
+      "expected": true,
+      "group": "A01",
+      "name": "extra_physical_places_only_exclusive",
+      "observed": true,
+      "passed": true
+    },
+    {
+      "expected": true,
+      "group": "A01",
+      "name": "transport_access_exclusive",
+      "observed": true,
+      "passed": true
+    },
+    {
+      "expected": true,
+      "group": "A01",
+      "name": "teacher_contact_exclusive",
+      "observed": true,
+      "passed": true
+    },
+    {
+      "expected": true,
+      "group": "A01",
+      "name": "scholarship_when_reachable_exclusive",
+      "observed": true,
+      "passed": true
+    },
+    {
+      "expected": 4,
+      "group": "A01",
+      "name": "same budget different access",
+      "observed": 4,
+      "passed": true
+    },
+    {
+      "expected": {
+        "contact_hours_available": 2,
+        "enrolled": 2
+      },
+      "group": "A01",
+      "name": "budget alone changes no people",
+      "observed": {
+        "contact_hours_available": 2,
+        "enrolled": 2
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "contact_hours_available": 2,
+        "enrolled": 2
+      },
+      "group": "A01",
+      "name": "places without reachability ineffective",
+      "observed": {
+        "contact_hours_available": 2,
+        "enrolled": 2
+      },
+      "passed": true
+    },
+    {
+      "expected": 2,
+      "group": "A01",
+      "name": "teacher contact is not access",
+      "observed": 2,
+      "passed": true
+    },
+    {
+      "expected": 6,
+      "group": "A01",
+      "name": "teacher contact channel visible",
+      "observed": 6,
+      "passed": true
+    },
+    {
+      "expected": {
+        "competence": 0.5,
+        "version": 7
+      },
+      "group": "A01",
+      "name": "no competence write",
+      "observed": {
+        "competence": 0.5,
+        "version": 7
+      },
+      "passed": true
+    },
+    {
+      "expected": true,
+      "group": "A02",
+      "name": "exploration order",
+      "observed": true,
+      "passed": true
+    },
+    {
+      "expected": true,
+      "group": "A02",
+      "name": "development reverse order",
+      "observed": true,
+      "passed": true
+    },
+    {
+      "expected": true,
+      "group": "A02",
+      "name": "a single common ordering fails",
+      "observed": true,
+      "passed": true
+    },
+    {
+      "expected": true,
+      "group": "A03",
+      "name": "funding cannot bypass staff bottleneck",
+      "observed": true,
+      "passed": true
+    },
+    {
+      "expected": 0.0,
+      "group": "A03",
+      "name": "no reserved staff",
+      "observed": 0.0,
+      "passed": true
+    },
+    {
+      "expected": 0.0,
+      "group": "A03",
+      "name": "no reserved instruments",
+      "observed": 0.0,
+      "passed": true
+    },
+    {
+      "expected": true,
+      "group": "A03",
+      "name": "domain state matters",
+      "observed": true,
+      "passed": true
+    },
+    {
+      "expected": 0.0,
+      "group": "A03",
+      "name": "hard prerequisite blocks",
+      "observed": 0.0,
+      "passed": true
+    },
+    {
+      "expected": true,
+      "group": "A03",
+      "name": "soft difficulty not hard prerequisite",
+      "observed": true,
+      "passed": true
+    },
+    {
+      "expected": "UNRESOLVED",
+      "group": "A04",
+      "name": "publication only",
+      "observed": "UNRESOLVED",
+      "passed": true
+    },
+    {
+      "expected": [
+        {
+          "dataset": "",
+          "id": "pub",
+          "lab": "",
+          "outcome": "publication",
+          "tick": 1
+        }
+      ],
+      "group": "A04",
+      "name": "publication only preserves inputs",
+      "observed": [
+        {
+          "dataset": "",
+          "id": "pub",
+          "lab": "",
+          "outcome": "publication",
+          "tick": 1
+        }
+      ],
+      "passed": true
+    },
+    {
+      "expected": "CANDIDATE",
+      "group": "A04",
+      "name": "one result",
+      "observed": "CANDIDATE",
+      "passed": true
+    },
+    {
+      "expected": [
+        {
+          "dataset": "d1",
+          "id": "p1",
+          "lab": "A",
+          "outcome": "positive",
+          "tick": 0
+        },
+        {
+          "dataset": "",
+          "id": "pub",
+          "lab": "",
+          "outcome": "publication",
+          "tick": 1
+        }
+      ],
+      "group": "A04",
+      "name": "one result preserves inputs",
+      "observed": [
+        {
+          "dataset": "d1",
+          "id": "p1",
+          "lab": "A",
+          "outcome": "positive",
+          "tick": 0
+        },
+        {
+          "dataset": "",
+          "id": "pub",
+          "lab": "",
+          "outcome": "publication",
+          "tick": 1
+        }
+      ],
+      "passed": true
+    },
+    {
+      "expected": "CANDIDATE",
+      "group": "A04",
+      "name": "same laboratory",
+      "observed": "CANDIDATE",
+      "passed": true
+    },
+    {
+      "expected": [
+        {
+          "dataset": "d1",
+          "id": "p1",
+          "lab": "A",
+          "outcome": "positive",
+          "tick": 0
+        },
+        {
+          "dataset": "d2",
+          "id": "same",
+          "lab": "A",
+          "outcome": "positive",
+          "tick": 2
+        }
+      ],
+      "group": "A04",
+      "name": "same laboratory preserves inputs",
+      "observed": [
+        {
+          "dataset": "d1",
+          "id": "p1",
+          "lab": "A",
+          "outcome": "positive",
+          "tick": 0
+        },
+        {
+          "dataset": "d2",
+          "id": "same",
+          "lab": "A",
+          "outcome": "positive",
+          "tick": 2
+        }
+      ],
+      "passed": true
+    },
+    {
+      "expected": "CANDIDATE",
+      "group": "A04",
+      "name": "same data",
+      "observed": "CANDIDATE",
+      "passed": true
+    },
+    {
+      "expected": [
+        {
+          "dataset": "d1",
+          "id": "p1",
+          "lab": "A",
+          "outcome": "positive",
+          "tick": 0
+        },
+        {
+          "dataset": "d1",
+          "id": "same",
+          "lab": "B",
+          "outcome": "positive",
+          "tick": 2
+        }
+      ],
+      "group": "A04",
+      "name": "same data preserves inputs",
+      "observed": [
+        {
+          "dataset": "d1",
+          "id": "p1",
+          "lab": "A",
+          "outcome": "positive",
+          "tick": 0
+        },
+        {
+          "dataset": "d1",
+          "id": "same",
+          "lab": "B",
+          "outcome": "positive",
+          "tick": 2
+        }
+      ],
+      "passed": true
+    },
+    {
+      "expected": "SUPPORTED_UNDER_FIXTURE_POLICY",
+      "group": "A04",
+      "name": "independent corroboration",
+      "observed": "SUPPORTED_UNDER_FIXTURE_POLICY",
+      "passed": true
+    },
+    {
+      "expected": [
+        {
+          "dataset": "d1",
+          "id": "p1",
+          "lab": "A",
+          "outcome": "positive",
+          "tick": 0
+        },
+        {
+          "dataset": "",
+          "id": "pub",
+          "lab": "",
+          "outcome": "publication",
+          "tick": 1
+        },
+        {
+          "dataset": "d2",
+          "id": "p2",
+          "lab": "B",
+          "outcome": "positive",
+          "tick": 2
+        }
+      ],
+      "group": "A04",
+      "name": "independent corroboration preserves inputs",
+      "observed": [
+        {
+          "dataset": "d1",
+          "id": "p1",
+          "lab": "A",
+          "outcome": "positive",
+          "tick": 0
+        },
+        {
+          "dataset": "",
+          "id": "pub",
+          "lab": "",
+          "outcome": "publication",
+          "tick": 1
+        },
+        {
+          "dataset": "d2",
+          "id": "p2",
+          "lab": "B",
+          "outcome": "positive",
+          "tick": 2
+        }
+      ],
+      "passed": true
+    },
+    {
+      "expected": "CONTESTED",
+      "group": "A04",
+      "name": "contradiction",
+      "observed": "CONTESTED",
+      "passed": true
+    },
+    {
+      "expected": [
+        {
+          "dataset": "d1",
+          "id": "p1",
+          "lab": "A",
+          "outcome": "positive",
+          "tick": 0
+        },
+        {
+          "dataset": "",
+          "id": "pub",
+          "lab": "",
+          "outcome": "publication",
+          "tick": 1
+        },
+        {
+          "dataset": "d2",
+          "id": "p2",
+          "lab": "B",
+          "outcome": "positive",
+          "tick": 2
+        },
+        {
+          "dataset": "d3",
+          "id": "n1",
+          "lab": "C",
+          "outcome": "negative",
+          "tick": 3
+        }
+      ],
+      "group": "A04",
+      "name": "contradiction preserves inputs",
+      "observed": [
+        {
+          "dataset": "d1",
+          "id": "p1",
+          "lab": "A",
+          "outcome": "positive",
+          "tick": 0
+        },
+        {
+          "dataset": "",
+          "id": "pub",
+          "lab": "",
+          "outcome": "publication",
+          "tick": 1
+        },
+        {
+          "dataset": "d2",
+          "id": "p2",
+          "lab": "B",
+          "outcome": "positive",
+          "tick": 2
+        },
+        {
+          "dataset": "d3",
+          "id": "n1",
+          "lab": "C",
+          "outcome": "negative",
+          "tick": 3
+        }
+      ],
+      "passed": true
+    },
+    {
+      "expected": "REFUTED_UNDER_FIXTURE_POLICY",
+      "group": "A04",
+      "name": "negative corroboration",
+      "observed": "REFUTED_UNDER_FIXTURE_POLICY",
+      "passed": true
+    },
+    {
+      "expected": [
+        {
+          "dataset": "d1",
+          "id": "p1",
+          "lab": "A",
+          "outcome": "positive",
+          "tick": 0
+        },
+        {
+          "dataset": "",
+          "id": "pub",
+          "lab": "",
+          "outcome": "publication",
+          "tick": 1
+        },
+        {
+          "dataset": "d2",
+          "id": "p2",
+          "lab": "B",
+          "outcome": "positive",
+          "tick": 2
+        },
+        {
+          "dataset": "d3",
+          "id": "n1",
+          "lab": "C",
+          "outcome": "negative",
+          "tick": 3
+        },
+        {
+          "dataset": "d4",
+          "id": "n2",
+          "lab": "D",
+          "outcome": "negative",
+          "tick": 4
+        }
+      ],
+      "group": "A04",
+      "name": "negative corroboration preserves inputs",
+      "observed": [
+        {
+          "dataset": "d1",
+          "id": "p1",
+          "lab": "A",
+          "outcome": "positive",
+          "tick": 0
+        },
+        {
+          "dataset": "",
+          "id": "pub",
+          "lab": "",
+          "outcome": "publication",
+          "tick": 1
+        },
+        {
+          "dataset": "d2",
+          "id": "p2",
+          "lab": "B",
+          "outcome": "positive",
+          "tick": 2
+        },
+        {
+          "dataset": "d3",
+          "id": "n1",
+          "lab": "C",
+          "outcome": "negative",
+          "tick": 3
+        },
+        {
+          "dataset": "d4",
+          "id": "n2",
+          "lab": "D",
+          "outcome": "negative",
+          "tick": 4
+        }
+      ],
+      "passed": true
+    },
+    {
+      "expected": true,
+      "group": "A04",
+      "name": "duplicate event id",
+      "observed": true,
+      "passed": true
+    },
+    {
+      "expected": true,
+      "group": "A04",
+      "name": "one positive cannot be configured sufficient",
+      "observed": true,
+      "passed": true
+    },
+    {
+      "expected": 4,
+      "group": "A04",
+      "name": "history is retained after challenge",
+      "observed": 4,
+      "passed": true
+    },
+    {
+      "expected": {
+        "independent_negative": 0,
+        "independent_positive": 2,
+        "ledger": [
+          {
+            "dataset": "d1",
+            "id": "p1",
+            "lab": "A",
+            "outcome": "positive",
+            "tick": 0
+          },
+          {
+            "dataset": "",
+            "id": "pub",
+            "lab": "",
+            "outcome": "publication",
+            "tick": 1
+          },
+          {
+            "dataset": "d2",
+            "id": "p2",
+            "lab": "B",
+            "outcome": "positive",
+            "tick": 2
+          }
+        ],
+        "policy": "synthetic corroboration rule, not a rate or truth classifier",
+        "status": "SUPPORTED_UNDER_FIXTURE_POLICY"
+      },
+      "group": "A04",
+      "name": "input order is not authority",
+      "observed": {
+        "independent_negative": 0,
+        "independent_positive": 2,
+        "ledger": [
+          {
+            "dataset": "d1",
+            "id": "p1",
+            "lab": "A",
+            "outcome": "positive",
+            "tick": 0
+          },
+          {
+            "dataset": "",
+            "id": "pub",
+            "lab": "",
+            "outcome": "publication",
+            "tick": 1
+          },
+          {
+            "dataset": "d2",
+            "id": "p2",
+            "lab": "B",
+            "outcome": "positive",
+            "tick": 2
+          }
+        ],
+        "policy": "synthetic corroboration rule, not a rate or truth classifier",
+        "status": "SUPPORTED_UNDER_FIXTURE_POLICY"
+      },
+      "passed": true
+    },
+    {
+      "expected": [],
+      "group": "A05",
+      "name": "archive_only",
+      "observed": [],
+      "passed": true
+    },
+    {
+      "expected": true,
+      "group": "A05",
+      "name": "archive_only no skill mutation",
+      "observed": true,
+      "passed": true
+    },
+    {
+      "expected": [
+        "m"
+      ],
+      "group": "A05",
+      "name": "expert_only",
+      "observed": [
+        "m"
+      ],
+      "passed": true
+    },
+    {
+      "expected": true,
+      "group": "A05",
+      "name": "expert_only no skill mutation",
+      "observed": true,
+      "passed": true
+    },
+    {
+      "expected": [
+        "m"
+      ],
+      "group": "A05",
+      "name": "both",
+      "observed": [
+        "m"
+      ],
+      "passed": true
+    },
+    {
+      "expected": true,
+      "group": "A05",
+      "name": "both no skill mutation",
+      "observed": true,
+      "passed": true
+    },
+    {
+      "expected": [],
+      "group": "A05",
+      "name": "lost_equipment",
+      "observed": [],
+      "passed": true
+    },
+    {
+      "expected": true,
+      "group": "A05",
+      "name": "lost_equipment no skill mutation",
+      "observed": true,
+      "passed": true
+    },
+    {
+      "expected": [],
+      "group": "A05",
+      "name": "rights_denied",
+      "observed": [],
+      "passed": true
+    },
+    {
+      "expected": true,
+      "group": "A05",
+      "name": "rights_denied no skill mutation",
+      "observed": true,
+      "passed": true
+    },
+    {
+      "expected": [],
+      "group": "A05",
+      "name": "rights_unknown",
+      "observed": [],
+      "passed": true
+    },
+    {
+      "expected": true,
+      "group": "A05",
+      "name": "rights_unknown no skill mutation",
+      "observed": true,
+      "passed": true
+    },
+    {
+      "expected": [
+        true,
+        false,
+        false,
+        true
+      ],
+      "group": "A05",
+      "name": "archive loss/recovery contrast",
+      "observed": [
+        true,
+        false,
+        false,
+        true
+      ],
+      "passed": true
+    },
+    {
+      "expected": [
+        "m"
+      ],
+      "group": "A05",
+      "name": "archive persists while experts absent",
+      "observed": [
+        "m"
+      ],
+      "passed": true
+    },
+    {
+      "expected": "OPEN",
+      "group": "A05",
+      "name": "unknown rights do not default to true",
+      "observed": "OPEN",
+      "passed": true
+    },
+    {
+      "expected": true,
+      "group": "A06",
+      "name": "cumulative access contrast",
+      "observed": true,
+      "passed": true
+    },
+    {
+      "expected": true,
+      "group": "A06",
+      "name": "external funding envelope can reverse contrast",
+      "observed": true,
+      "passed": true
+    },
+    {
+      "expected": false,
+      "group": "rights",
+      "name": "read effective permission",
+      "observed": false,
+      "passed": true
+    },
+    {
+      "expected": {
+        "permission": false,
+        "source_owner": "P05-G",
+        "version": 2
+      },
+      "group": "rights",
+      "name": "no external rights write",
+      "observed": {
+        "permission": false,
+        "source_owner": "P05-G",
+        "version": 2
+      },
+      "passed": true
+    },
+    {
+      "expected": true,
+      "group": "rights",
+      "name": "stale permission version",
+      "observed": true,
+      "passed": true
+    },
+    {
+      "expected": true,
+      "group": "rights",
+      "name": "false owner",
+      "observed": true,
+      "passed": true
+    },
+    {
+      "expected": true,
+      "group": "rights",
+      "name": "string is not legal permission",
+      "observed": true,
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": "1",
+      "group": "hazard",
+      "name": "1/10:1/10:1",
+      "observed": "1",
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": "1",
+      "group": "hazard",
+      "name": "1/10:1/10:2",
+      "observed": "1",
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": "1",
+      "group": "hazard",
+      "name": "1/10:1/10:4",
+      "observed": "1",
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/2",
+        "event_time": null,
+        "remaining": "1/20"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/2",
+        "event_time": null,
+        "remaining": "1/20"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/20"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/20"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/20"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/20"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/20"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/20"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/20"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/20"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/20"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/20"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/20"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/20"
+      },
+      "passed": true
+    },
+    {
+      "expected": "1",
+      "group": "hazard",
+      "name": "1/10:1/10:8",
+      "observed": "1",
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/4",
+        "event_time": null,
+        "remaining": "3/40"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/4",
+        "event_time": null,
+        "remaining": "3/40"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/2",
+        "event_time": null,
+        "remaining": "1/20"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/2",
+        "event_time": null,
+        "remaining": "1/20"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3/4",
+        "event_time": null,
+        "remaining": "1/40"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3/4",
+        "event_time": null,
+        "remaining": "1/40"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/40"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/40"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/40"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/40"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/40"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/40"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/40"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/40"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/40"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/40"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/40"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/40"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/40"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/40"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/40"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/40"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/40"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/40"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/40"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/40"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/40"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/40"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/40"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/40"
+      },
+      "passed": true
+    },
+    {
+      "expected": "1",
+      "group": "hazard",
+      "name": "1/10:1/10:16",
+      "observed": "1",
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": null,
+      "group": "hazard",
+      "name": "1/10:1:1",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "2",
+        "event_time": null,
+        "remaining": "4/5"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "2",
+        "event_time": null,
+        "remaining": "4/5"
+      },
+      "passed": true
+    },
+    {
+      "expected": null,
+      "group": "hazard",
+      "name": "1/10:1:2",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1",
+        "event_time": null,
+        "remaining": "9/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1",
+        "event_time": null,
+        "remaining": "9/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "2",
+        "event_time": null,
+        "remaining": "4/5"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "2",
+        "event_time": null,
+        "remaining": "4/5"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3",
+        "event_time": null,
+        "remaining": "7/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3",
+        "event_time": null,
+        "remaining": "7/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": null,
+      "group": "hazard",
+      "name": "1/10:1:4",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/2",
+        "event_time": null,
+        "remaining": "19/20"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/2",
+        "event_time": null,
+        "remaining": "19/20"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1",
+        "event_time": null,
+        "remaining": "9/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1",
+        "event_time": null,
+        "remaining": "9/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3/2",
+        "event_time": null,
+        "remaining": "17/20"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3/2",
+        "event_time": null,
+        "remaining": "17/20"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "2",
+        "event_time": null,
+        "remaining": "4/5"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "2",
+        "event_time": null,
+        "remaining": "4/5"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "5/2",
+        "event_time": null,
+        "remaining": "3/4"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "5/2",
+        "event_time": null,
+        "remaining": "3/4"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3",
+        "event_time": null,
+        "remaining": "7/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3",
+        "event_time": null,
+        "remaining": "7/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "7/2",
+        "event_time": null,
+        "remaining": "13/20"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "7/2",
+        "event_time": null,
+        "remaining": "13/20"
+      },
+      "passed": true
+    },
+    {
+      "expected": null,
+      "group": "hazard",
+      "name": "1/10:1:8",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/4",
+        "event_time": null,
+        "remaining": "39/40"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/4",
+        "event_time": null,
+        "remaining": "39/40"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/2",
+        "event_time": null,
+        "remaining": "19/20"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/2",
+        "event_time": null,
+        "remaining": "19/20"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3/4",
+        "event_time": null,
+        "remaining": "37/40"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3/4",
+        "event_time": null,
+        "remaining": "37/40"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1",
+        "event_time": null,
+        "remaining": "9/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1",
+        "event_time": null,
+        "remaining": "9/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "5/4",
+        "event_time": null,
+        "remaining": "7/8"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "5/4",
+        "event_time": null,
+        "remaining": "7/8"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3/2",
+        "event_time": null,
+        "remaining": "17/20"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3/2",
+        "event_time": null,
+        "remaining": "17/20"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "7/4",
+        "event_time": null,
+        "remaining": "33/40"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "7/4",
+        "event_time": null,
+        "remaining": "33/40"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "2",
+        "event_time": null,
+        "remaining": "4/5"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "2",
+        "event_time": null,
+        "remaining": "4/5"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "9/4",
+        "event_time": null,
+        "remaining": "31/40"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "9/4",
+        "event_time": null,
+        "remaining": "31/40"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "5/2",
+        "event_time": null,
+        "remaining": "3/4"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "5/2",
+        "event_time": null,
+        "remaining": "3/4"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "11/4",
+        "event_time": null,
+        "remaining": "29/40"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "11/4",
+        "event_time": null,
+        "remaining": "29/40"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3",
+        "event_time": null,
+        "remaining": "7/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3",
+        "event_time": null,
+        "remaining": "7/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "13/4",
+        "event_time": null,
+        "remaining": "27/40"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "13/4",
+        "event_time": null,
+        "remaining": "27/40"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "7/2",
+        "event_time": null,
+        "remaining": "13/20"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "7/2",
+        "event_time": null,
+        "remaining": "13/20"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "15/4",
+        "event_time": null,
+        "remaining": "5/8"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "15/4",
+        "event_time": null,
+        "remaining": "5/8"
+      },
+      "passed": true
+    },
+    {
+      "expected": null,
+      "group": "hazard",
+      "name": "1/10:1:16",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "3"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "3"
+      },
+      "passed": true
+    },
+    {
+      "expected": null,
+      "group": "hazard",
+      "name": "1/10:3:1",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "3"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "3"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "2",
+        "event_time": null,
+        "remaining": "14/5"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "2",
+        "event_time": null,
+        "remaining": "14/5"
+      },
+      "passed": true
+    },
+    {
+      "expected": null,
+      "group": "hazard",
+      "name": "1/10:3:2",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "3"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "3"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1",
+        "event_time": null,
+        "remaining": "29/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1",
+        "event_time": null,
+        "remaining": "29/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "2",
+        "event_time": null,
+        "remaining": "14/5"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "2",
+        "event_time": null,
+        "remaining": "14/5"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3",
+        "event_time": null,
+        "remaining": "27/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3",
+        "event_time": null,
+        "remaining": "27/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": null,
+      "group": "hazard",
+      "name": "1/10:3:4",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "3"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "3"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/2",
+        "event_time": null,
+        "remaining": "59/20"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/2",
+        "event_time": null,
+        "remaining": "59/20"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1",
+        "event_time": null,
+        "remaining": "29/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1",
+        "event_time": null,
+        "remaining": "29/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3/2",
+        "event_time": null,
+        "remaining": "57/20"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3/2",
+        "event_time": null,
+        "remaining": "57/20"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "2",
+        "event_time": null,
+        "remaining": "14/5"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "2",
+        "event_time": null,
+        "remaining": "14/5"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "5/2",
+        "event_time": null,
+        "remaining": "11/4"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "5/2",
+        "event_time": null,
+        "remaining": "11/4"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3",
+        "event_time": null,
+        "remaining": "27/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3",
+        "event_time": null,
+        "remaining": "27/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "7/2",
+        "event_time": null,
+        "remaining": "53/20"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "7/2",
+        "event_time": null,
+        "remaining": "53/20"
+      },
+      "passed": true
+    },
+    {
+      "expected": null,
+      "group": "hazard",
+      "name": "1/10:3:8",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "3"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "3"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/4",
+        "event_time": null,
+        "remaining": "119/40"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/4",
+        "event_time": null,
+        "remaining": "119/40"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/2",
+        "event_time": null,
+        "remaining": "59/20"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/2",
+        "event_time": null,
+        "remaining": "59/20"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3/4",
+        "event_time": null,
+        "remaining": "117/40"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3/4",
+        "event_time": null,
+        "remaining": "117/40"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1",
+        "event_time": null,
+        "remaining": "29/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1",
+        "event_time": null,
+        "remaining": "29/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "5/4",
+        "event_time": null,
+        "remaining": "23/8"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "5/4",
+        "event_time": null,
+        "remaining": "23/8"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3/2",
+        "event_time": null,
+        "remaining": "57/20"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3/2",
+        "event_time": null,
+        "remaining": "57/20"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "7/4",
+        "event_time": null,
+        "remaining": "113/40"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "7/4",
+        "event_time": null,
+        "remaining": "113/40"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "2",
+        "event_time": null,
+        "remaining": "14/5"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "2",
+        "event_time": null,
+        "remaining": "14/5"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "9/4",
+        "event_time": null,
+        "remaining": "111/40"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "9/4",
+        "event_time": null,
+        "remaining": "111/40"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "5/2",
+        "event_time": null,
+        "remaining": "11/4"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "5/2",
+        "event_time": null,
+        "remaining": "11/4"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "11/4",
+        "event_time": null,
+        "remaining": "109/40"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "11/4",
+        "event_time": null,
+        "remaining": "109/40"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3",
+        "event_time": null,
+        "remaining": "27/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3",
+        "event_time": null,
+        "remaining": "27/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "13/4",
+        "event_time": null,
+        "remaining": "107/40"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "13/4",
+        "event_time": null,
+        "remaining": "107/40"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "7/2",
+        "event_time": null,
+        "remaining": "53/20"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "7/2",
+        "event_time": null,
+        "remaining": "53/20"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "15/4",
+        "event_time": null,
+        "remaining": "21/8"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "15/4",
+        "event_time": null,
+        "remaining": "21/8"
+      },
+      "passed": true
+    },
+    {
+      "expected": null,
+      "group": "hazard",
+      "name": "1/10:3:16",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": "3/10",
+      "group": "hazard",
+      "name": "1/3:1/10:1",
+      "observed": "3/10",
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3/10",
+        "event_time": "3/10",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3/10",
+        "event_time": "3/10",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": "3/10",
+      "group": "hazard",
+      "name": "1/3:1/10:2",
+      "observed": "3/10",
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3/10",
+        "event_time": "3/10",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3/10",
+        "event_time": "3/10",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3/10",
+        "event_time": "3/10",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3/10",
+        "event_time": "3/10",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3/10",
+        "event_time": "3/10",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3/10",
+        "event_time": "3/10",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": "3/10",
+      "group": "hazard",
+      "name": "1/3:1/10:4",
+      "observed": "3/10",
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3/10",
+        "event_time": "3/10",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3/10",
+        "event_time": "3/10",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3/10",
+        "event_time": "3/10",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3/10",
+        "event_time": "3/10",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3/10",
+        "event_time": "3/10",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3/10",
+        "event_time": "3/10",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3/10",
+        "event_time": "3/10",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3/10",
+        "event_time": "3/10",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3/10",
+        "event_time": "3/10",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3/10",
+        "event_time": "3/10",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3/10",
+        "event_time": "3/10",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3/10",
+        "event_time": "3/10",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3/10",
+        "event_time": "3/10",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3/10",
+        "event_time": "3/10",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": "3/10",
+      "group": "hazard",
+      "name": "1/3:1/10:8",
+      "observed": "3/10",
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/4",
+        "event_time": null,
+        "remaining": "1/60"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/4",
+        "event_time": null,
+        "remaining": "1/60"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3/10",
+        "event_time": "3/10",
+        "remaining": "1/60"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3/10",
+        "event_time": "3/10",
+        "remaining": "1/60"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3/10",
+        "event_time": "3/10",
+        "remaining": "1/60"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3/10",
+        "event_time": "3/10",
+        "remaining": "1/60"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3/10",
+        "event_time": "3/10",
+        "remaining": "1/60"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3/10",
+        "event_time": "3/10",
+        "remaining": "1/60"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3/10",
+        "event_time": "3/10",
+        "remaining": "1/60"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3/10",
+        "event_time": "3/10",
+        "remaining": "1/60"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3/10",
+        "event_time": "3/10",
+        "remaining": "1/60"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3/10",
+        "event_time": "3/10",
+        "remaining": "1/60"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3/10",
+        "event_time": "3/10",
+        "remaining": "1/60"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3/10",
+        "event_time": "3/10",
+        "remaining": "1/60"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3/10",
+        "event_time": "3/10",
+        "remaining": "1/60"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3/10",
+        "event_time": "3/10",
+        "remaining": "1/60"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3/10",
+        "event_time": "3/10",
+        "remaining": "1/60"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3/10",
+        "event_time": "3/10",
+        "remaining": "1/60"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3/10",
+        "event_time": "3/10",
+        "remaining": "1/60"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3/10",
+        "event_time": "3/10",
+        "remaining": "1/60"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3/10",
+        "event_time": "3/10",
+        "remaining": "1/60"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3/10",
+        "event_time": "3/10",
+        "remaining": "1/60"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3/10",
+        "event_time": "3/10",
+        "remaining": "1/60"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3/10",
+        "event_time": "3/10",
+        "remaining": "1/60"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3/10",
+        "event_time": "3/10",
+        "remaining": "1/60"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3/10",
+        "event_time": "3/10",
+        "remaining": "1/60"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3/10",
+        "event_time": "3/10",
+        "remaining": "1/60"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3/10",
+        "event_time": "3/10",
+        "remaining": "1/60"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3/10",
+        "event_time": "3/10",
+        "remaining": "1/60"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3/10",
+        "event_time": "3/10",
+        "remaining": "1/60"
+      },
+      "passed": true
+    },
+    {
+      "expected": "3/10",
+      "group": "hazard",
+      "name": "1/3:1/10:16",
+      "observed": "3/10",
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": "3",
+      "group": "hazard",
+      "name": "1/3:1:1",
+      "observed": "3",
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "2",
+        "event_time": null,
+        "remaining": "1/3"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "2",
+        "event_time": null,
+        "remaining": "1/3"
+      },
+      "passed": true
+    },
+    {
+      "expected": "3",
+      "group": "hazard",
+      "name": "1/3:1:2",
+      "observed": "3",
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1",
+        "event_time": null,
+        "remaining": "2/3"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1",
+        "event_time": null,
+        "remaining": "2/3"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "2",
+        "event_time": null,
+        "remaining": "1/3"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "2",
+        "event_time": null,
+        "remaining": "1/3"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3",
+        "event_time": "3",
+        "remaining": "1/3"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3",
+        "event_time": "3",
+        "remaining": "1/3"
+      },
+      "passed": true
+    },
+    {
+      "expected": "3",
+      "group": "hazard",
+      "name": "1/3:1:4",
+      "observed": "3",
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/2",
+        "event_time": null,
+        "remaining": "5/6"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/2",
+        "event_time": null,
+        "remaining": "5/6"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1",
+        "event_time": null,
+        "remaining": "2/3"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1",
+        "event_time": null,
+        "remaining": "2/3"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3/2",
+        "event_time": null,
+        "remaining": "1/2"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3/2",
+        "event_time": null,
+        "remaining": "1/2"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "2",
+        "event_time": null,
+        "remaining": "1/3"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "2",
+        "event_time": null,
+        "remaining": "1/3"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "5/2",
+        "event_time": null,
+        "remaining": "1/6"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "5/2",
+        "event_time": null,
+        "remaining": "1/6"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3",
+        "event_time": "3",
+        "remaining": "1/6"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3",
+        "event_time": "3",
+        "remaining": "1/6"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3",
+        "event_time": "3",
+        "remaining": "1/6"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3",
+        "event_time": "3",
+        "remaining": "1/6"
+      },
+      "passed": true
+    },
+    {
+      "expected": "3",
+      "group": "hazard",
+      "name": "1/3:1:8",
+      "observed": "3",
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/4",
+        "event_time": null,
+        "remaining": "11/12"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/4",
+        "event_time": null,
+        "remaining": "11/12"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/2",
+        "event_time": null,
+        "remaining": "5/6"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/2",
+        "event_time": null,
+        "remaining": "5/6"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3/4",
+        "event_time": null,
+        "remaining": "3/4"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3/4",
+        "event_time": null,
+        "remaining": "3/4"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1",
+        "event_time": null,
+        "remaining": "2/3"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1",
+        "event_time": null,
+        "remaining": "2/3"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "5/4",
+        "event_time": null,
+        "remaining": "7/12"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "5/4",
+        "event_time": null,
+        "remaining": "7/12"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3/2",
+        "event_time": null,
+        "remaining": "1/2"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3/2",
+        "event_time": null,
+        "remaining": "1/2"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "7/4",
+        "event_time": null,
+        "remaining": "5/12"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "7/4",
+        "event_time": null,
+        "remaining": "5/12"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "2",
+        "event_time": null,
+        "remaining": "1/3"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "2",
+        "event_time": null,
+        "remaining": "1/3"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "9/4",
+        "event_time": null,
+        "remaining": "1/4"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "9/4",
+        "event_time": null,
+        "remaining": "1/4"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "5/2",
+        "event_time": null,
+        "remaining": "1/6"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "5/2",
+        "event_time": null,
+        "remaining": "1/6"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "11/4",
+        "event_time": null,
+        "remaining": "1/12"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "11/4",
+        "event_time": null,
+        "remaining": "1/12"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3",
+        "event_time": "3",
+        "remaining": "1/12"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3",
+        "event_time": "3",
+        "remaining": "1/12"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3",
+        "event_time": "3",
+        "remaining": "1/12"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3",
+        "event_time": "3",
+        "remaining": "1/12"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3",
+        "event_time": "3",
+        "remaining": "1/12"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3",
+        "event_time": "3",
+        "remaining": "1/12"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3",
+        "event_time": "3",
+        "remaining": "1/12"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3",
+        "event_time": "3",
+        "remaining": "1/12"
+      },
+      "passed": true
+    },
+    {
+      "expected": "3",
+      "group": "hazard",
+      "name": "1/3:1:16",
+      "observed": "3",
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "3"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "3"
+      },
+      "passed": true
+    },
+    {
+      "expected": null,
+      "group": "hazard",
+      "name": "1/3:3:1",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "3"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "3"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "2",
+        "event_time": null,
+        "remaining": "7/3"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "2",
+        "event_time": null,
+        "remaining": "7/3"
+      },
+      "passed": true
+    },
+    {
+      "expected": null,
+      "group": "hazard",
+      "name": "1/3:3:2",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "3"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "3"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1",
+        "event_time": null,
+        "remaining": "8/3"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1",
+        "event_time": null,
+        "remaining": "8/3"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "2",
+        "event_time": null,
+        "remaining": "7/3"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "2",
+        "event_time": null,
+        "remaining": "7/3"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3",
+        "event_time": null,
+        "remaining": "2"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3",
+        "event_time": null,
+        "remaining": "2"
+      },
+      "passed": true
+    },
+    {
+      "expected": null,
+      "group": "hazard",
+      "name": "1/3:3:4",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "3"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "3"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/2",
+        "event_time": null,
+        "remaining": "17/6"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/2",
+        "event_time": null,
+        "remaining": "17/6"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1",
+        "event_time": null,
+        "remaining": "8/3"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1",
+        "event_time": null,
+        "remaining": "8/3"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3/2",
+        "event_time": null,
+        "remaining": "5/2"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3/2",
+        "event_time": null,
+        "remaining": "5/2"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "2",
+        "event_time": null,
+        "remaining": "7/3"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "2",
+        "event_time": null,
+        "remaining": "7/3"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "5/2",
+        "event_time": null,
+        "remaining": "13/6"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "5/2",
+        "event_time": null,
+        "remaining": "13/6"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3",
+        "event_time": null,
+        "remaining": "2"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3",
+        "event_time": null,
+        "remaining": "2"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "7/2",
+        "event_time": null,
+        "remaining": "11/6"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "7/2",
+        "event_time": null,
+        "remaining": "11/6"
+      },
+      "passed": true
+    },
+    {
+      "expected": null,
+      "group": "hazard",
+      "name": "1/3:3:8",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "3"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "3"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/4",
+        "event_time": null,
+        "remaining": "35/12"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/4",
+        "event_time": null,
+        "remaining": "35/12"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/2",
+        "event_time": null,
+        "remaining": "17/6"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/2",
+        "event_time": null,
+        "remaining": "17/6"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3/4",
+        "event_time": null,
+        "remaining": "11/4"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3/4",
+        "event_time": null,
+        "remaining": "11/4"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1",
+        "event_time": null,
+        "remaining": "8/3"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1",
+        "event_time": null,
+        "remaining": "8/3"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "5/4",
+        "event_time": null,
+        "remaining": "31/12"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "5/4",
+        "event_time": null,
+        "remaining": "31/12"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3/2",
+        "event_time": null,
+        "remaining": "5/2"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3/2",
+        "event_time": null,
+        "remaining": "5/2"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "7/4",
+        "event_time": null,
+        "remaining": "29/12"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "7/4",
+        "event_time": null,
+        "remaining": "29/12"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "2",
+        "event_time": null,
+        "remaining": "7/3"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "2",
+        "event_time": null,
+        "remaining": "7/3"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "9/4",
+        "event_time": null,
+        "remaining": "9/4"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "9/4",
+        "event_time": null,
+        "remaining": "9/4"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "5/2",
+        "event_time": null,
+        "remaining": "13/6"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "5/2",
+        "event_time": null,
+        "remaining": "13/6"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "11/4",
+        "event_time": null,
+        "remaining": "25/12"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "11/4",
+        "event_time": null,
+        "remaining": "25/12"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3",
+        "event_time": null,
+        "remaining": "2"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3",
+        "event_time": null,
+        "remaining": "2"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "13/4",
+        "event_time": null,
+        "remaining": "23/12"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "13/4",
+        "event_time": null,
+        "remaining": "23/12"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "7/2",
+        "event_time": null,
+        "remaining": "11/6"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "7/2",
+        "event_time": null,
+        "remaining": "11/6"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "15/4",
+        "event_time": null,
+        "remaining": "7/4"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "15/4",
+        "event_time": null,
+        "remaining": "7/4"
+      },
+      "passed": true
+    },
+    {
+      "expected": null,
+      "group": "hazard",
+      "name": "1/3:3:16",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": "1/10",
+      "group": "hazard",
+      "name": "1:1/10:1",
+      "observed": "1/10",
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/10",
+        "event_time": "1/10",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/10",
+        "event_time": "1/10",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": "1/10",
+      "group": "hazard",
+      "name": "1:1/10:2",
+      "observed": "1/10",
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/10",
+        "event_time": "1/10",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/10",
+        "event_time": "1/10",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/10",
+        "event_time": "1/10",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/10",
+        "event_time": "1/10",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/10",
+        "event_time": "1/10",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/10",
+        "event_time": "1/10",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": "1/10",
+      "group": "hazard",
+      "name": "1:1/10:4",
+      "observed": "1/10",
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/10",
+        "event_time": "1/10",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/10",
+        "event_time": "1/10",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/10",
+        "event_time": "1/10",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/10",
+        "event_time": "1/10",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/10",
+        "event_time": "1/10",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/10",
+        "event_time": "1/10",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/10",
+        "event_time": "1/10",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/10",
+        "event_time": "1/10",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/10",
+        "event_time": "1/10",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/10",
+        "event_time": "1/10",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/10",
+        "event_time": "1/10",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/10",
+        "event_time": "1/10",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/10",
+        "event_time": "1/10",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/10",
+        "event_time": "1/10",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": "1/10",
+      "group": "hazard",
+      "name": "1:1/10:8",
+      "observed": "1/10",
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/10",
+        "event_time": "1/10",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/10",
+        "event_time": "1/10",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/10",
+        "event_time": "1/10",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/10",
+        "event_time": "1/10",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/10",
+        "event_time": "1/10",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/10",
+        "event_time": "1/10",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/10",
+        "event_time": "1/10",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/10",
+        "event_time": "1/10",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/10",
+        "event_time": "1/10",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/10",
+        "event_time": "1/10",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/10",
+        "event_time": "1/10",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/10",
+        "event_time": "1/10",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/10",
+        "event_time": "1/10",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/10",
+        "event_time": "1/10",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/10",
+        "event_time": "1/10",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/10",
+        "event_time": "1/10",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/10",
+        "event_time": "1/10",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/10",
+        "event_time": "1/10",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/10",
+        "event_time": "1/10",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/10",
+        "event_time": "1/10",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/10",
+        "event_time": "1/10",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/10",
+        "event_time": "1/10",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/10",
+        "event_time": "1/10",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/10",
+        "event_time": "1/10",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/10",
+        "event_time": "1/10",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/10",
+        "event_time": "1/10",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/10",
+        "event_time": "1/10",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/10",
+        "event_time": "1/10",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/10",
+        "event_time": "1/10",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/10",
+        "event_time": "1/10",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": "1/10",
+      "group": "hazard",
+      "name": "1:1/10:16",
+      "observed": "1/10",
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": "1",
+      "group": "hazard",
+      "name": "1:1:1",
+      "observed": "1",
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": "1",
+      "group": "hazard",
+      "name": "1:1:2",
+      "observed": "1",
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": "1",
+      "group": "hazard",
+      "name": "1:1:4",
+      "observed": "1",
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/2",
+        "event_time": null,
+        "remaining": "1/2"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/2",
+        "event_time": null,
+        "remaining": "1/2"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/2"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/2"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/2"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/2"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/2"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/2"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/2"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/2"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/2"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/2"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/2"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/2"
+      },
+      "passed": true
+    },
+    {
+      "expected": "1",
+      "group": "hazard",
+      "name": "1:1:8",
+      "observed": "1",
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/4",
+        "event_time": null,
+        "remaining": "3/4"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/4",
+        "event_time": null,
+        "remaining": "3/4"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/2",
+        "event_time": null,
+        "remaining": "1/2"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/2",
+        "event_time": null,
+        "remaining": "1/2"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3/4",
+        "event_time": null,
+        "remaining": "1/4"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3/4",
+        "event_time": null,
+        "remaining": "1/4"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/4"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/4"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/4"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/4"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/4"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/4"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/4"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/4"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/4"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/4"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/4"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/4"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/4"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/4"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/4"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/4"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/4"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/4"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/4"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/4"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/4"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/4"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/4"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1",
+        "event_time": "1",
+        "remaining": "1/4"
+      },
+      "passed": true
+    },
+    {
+      "expected": "1",
+      "group": "hazard",
+      "name": "1:1:16",
+      "observed": "1",
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "3"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "3"
+      },
+      "passed": true
+    },
+    {
+      "expected": "3",
+      "group": "hazard",
+      "name": "1:3:1",
+      "observed": "3",
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "3"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "3"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "2",
+        "event_time": null,
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "2",
+        "event_time": null,
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": "3",
+      "group": "hazard",
+      "name": "1:3:2",
+      "observed": "3",
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "3"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "3"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1",
+        "event_time": null,
+        "remaining": "2"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1",
+        "event_time": null,
+        "remaining": "2"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "2",
+        "event_time": null,
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "2",
+        "event_time": null,
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3",
+        "event_time": "3",
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3",
+        "event_time": "3",
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": "3",
+      "group": "hazard",
+      "name": "1:3:4",
+      "observed": "3",
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "3"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "3"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/2",
+        "event_time": null,
+        "remaining": "5/2"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/2",
+        "event_time": null,
+        "remaining": "5/2"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1",
+        "event_time": null,
+        "remaining": "2"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1",
+        "event_time": null,
+        "remaining": "2"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3/2",
+        "event_time": null,
+        "remaining": "3/2"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3/2",
+        "event_time": null,
+        "remaining": "3/2"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "2",
+        "event_time": null,
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "2",
+        "event_time": null,
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "5/2",
+        "event_time": null,
+        "remaining": "1/2"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "5/2",
+        "event_time": null,
+        "remaining": "1/2"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3",
+        "event_time": "3",
+        "remaining": "1/2"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3",
+        "event_time": "3",
+        "remaining": "1/2"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3",
+        "event_time": "3",
+        "remaining": "1/2"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3",
+        "event_time": "3",
+        "remaining": "1/2"
+      },
+      "passed": true
+    },
+    {
+      "expected": "3",
+      "group": "hazard",
+      "name": "1:3:8",
+      "observed": "3",
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "3"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "3"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/4",
+        "event_time": null,
+        "remaining": "11/4"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/4",
+        "event_time": null,
+        "remaining": "11/4"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/2",
+        "event_time": null,
+        "remaining": "5/2"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/2",
+        "event_time": null,
+        "remaining": "5/2"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3/4",
+        "event_time": null,
+        "remaining": "9/4"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3/4",
+        "event_time": null,
+        "remaining": "9/4"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1",
+        "event_time": null,
+        "remaining": "2"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1",
+        "event_time": null,
+        "remaining": "2"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "5/4",
+        "event_time": null,
+        "remaining": "7/4"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "5/4",
+        "event_time": null,
+        "remaining": "7/4"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3/2",
+        "event_time": null,
+        "remaining": "3/2"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3/2",
+        "event_time": null,
+        "remaining": "3/2"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "7/4",
+        "event_time": null,
+        "remaining": "5/4"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "7/4",
+        "event_time": null,
+        "remaining": "5/4"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "2",
+        "event_time": null,
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "2",
+        "event_time": null,
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "9/4",
+        "event_time": null,
+        "remaining": "3/4"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "9/4",
+        "event_time": null,
+        "remaining": "3/4"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "5/2",
+        "event_time": null,
+        "remaining": "1/2"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "5/2",
+        "event_time": null,
+        "remaining": "1/2"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "11/4",
+        "event_time": null,
+        "remaining": "1/4"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "11/4",
+        "event_time": null,
+        "remaining": "1/4"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3",
+        "event_time": "3",
+        "remaining": "1/4"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3",
+        "event_time": "3",
+        "remaining": "1/4"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3",
+        "event_time": "3",
+        "remaining": "1/4"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3",
+        "event_time": "3",
+        "remaining": "1/4"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3",
+        "event_time": "3",
+        "remaining": "1/4"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3",
+        "event_time": "3",
+        "remaining": "1/4"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3",
+        "event_time": "3",
+        "remaining": "1/4"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3",
+        "event_time": "3",
+        "remaining": "1/4"
+      },
+      "passed": true
+    },
+    {
+      "expected": "3",
+      "group": "hazard",
+      "name": "1:3:16",
+      "observed": "3",
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": "1/40",
+      "group": "hazard",
+      "name": "4:1/10:1",
+      "observed": "1/40",
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/40",
+        "event_time": "1/40",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/40",
+        "event_time": "1/40",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": "1/40",
+      "group": "hazard",
+      "name": "4:1/10:2",
+      "observed": "1/40",
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/40",
+        "event_time": "1/40",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/40",
+        "event_time": "1/40",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/40",
+        "event_time": "1/40",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/40",
+        "event_time": "1/40",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/40",
+        "event_time": "1/40",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/40",
+        "event_time": "1/40",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": "1/40",
+      "group": "hazard",
+      "name": "4:1/10:4",
+      "observed": "1/40",
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/40",
+        "event_time": "1/40",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/40",
+        "event_time": "1/40",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/40",
+        "event_time": "1/40",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/40",
+        "event_time": "1/40",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/40",
+        "event_time": "1/40",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/40",
+        "event_time": "1/40",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/40",
+        "event_time": "1/40",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/40",
+        "event_time": "1/40",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/40",
+        "event_time": "1/40",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/40",
+        "event_time": "1/40",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/40",
+        "event_time": "1/40",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/40",
+        "event_time": "1/40",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/40",
+        "event_time": "1/40",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/40",
+        "event_time": "1/40",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": "1/40",
+      "group": "hazard",
+      "name": "4:1/10:8",
+      "observed": "1/40",
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/40",
+        "event_time": "1/40",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/40",
+        "event_time": "1/40",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/40",
+        "event_time": "1/40",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/40",
+        "event_time": "1/40",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/40",
+        "event_time": "1/40",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/40",
+        "event_time": "1/40",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/40",
+        "event_time": "1/40",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/40",
+        "event_time": "1/40",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/40",
+        "event_time": "1/40",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/40",
+        "event_time": "1/40",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/40",
+        "event_time": "1/40",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/40",
+        "event_time": "1/40",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/40",
+        "event_time": "1/40",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/40",
+        "event_time": "1/40",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/40",
+        "event_time": "1/40",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/40",
+        "event_time": "1/40",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/40",
+        "event_time": "1/40",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/40",
+        "event_time": "1/40",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/40",
+        "event_time": "1/40",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/40",
+        "event_time": "1/40",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/40",
+        "event_time": "1/40",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/40",
+        "event_time": "1/40",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/40",
+        "event_time": "1/40",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/40",
+        "event_time": "1/40",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/40",
+        "event_time": "1/40",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/40",
+        "event_time": "1/40",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/40",
+        "event_time": "1/40",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/40",
+        "event_time": "1/40",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/40",
+        "event_time": "1/40",
+        "remaining": "1/10"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/40",
+        "event_time": "1/40",
+        "remaining": "1/10"
+      },
+      "passed": true
+    },
+    {
+      "expected": "1/40",
+      "group": "hazard",
+      "name": "4:1/10:16",
+      "observed": "1/40",
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": "1/4",
+      "group": "hazard",
+      "name": "4:1:1",
+      "observed": "1/4",
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/4",
+        "event_time": "1/4",
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/4",
+        "event_time": "1/4",
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": "1/4",
+      "group": "hazard",
+      "name": "4:1:2",
+      "observed": "1/4",
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/4",
+        "event_time": "1/4",
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/4",
+        "event_time": "1/4",
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/4",
+        "event_time": "1/4",
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/4",
+        "event_time": "1/4",
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/4",
+        "event_time": "1/4",
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/4",
+        "event_time": "1/4",
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": "1/4",
+      "group": "hazard",
+      "name": "4:1:4",
+      "observed": "1/4",
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/4",
+        "event_time": "1/4",
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/4",
+        "event_time": "1/4",
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/4",
+        "event_time": "1/4",
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/4",
+        "event_time": "1/4",
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/4",
+        "event_time": "1/4",
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/4",
+        "event_time": "1/4",
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/4",
+        "event_time": "1/4",
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/4",
+        "event_time": "1/4",
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/4",
+        "event_time": "1/4",
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/4",
+        "event_time": "1/4",
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/4",
+        "event_time": "1/4",
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/4",
+        "event_time": "1/4",
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/4",
+        "event_time": "1/4",
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/4",
+        "event_time": "1/4",
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": "1/4",
+      "group": "hazard",
+      "name": "4:1:8",
+      "observed": "1/4",
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/4",
+        "event_time": "1/4",
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/4",
+        "event_time": "1/4",
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/4",
+        "event_time": "1/4",
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/4",
+        "event_time": "1/4",
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/4",
+        "event_time": "1/4",
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/4",
+        "event_time": "1/4",
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/4",
+        "event_time": "1/4",
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/4",
+        "event_time": "1/4",
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/4",
+        "event_time": "1/4",
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/4",
+        "event_time": "1/4",
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/4",
+        "event_time": "1/4",
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/4",
+        "event_time": "1/4",
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/4",
+        "event_time": "1/4",
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/4",
+        "event_time": "1/4",
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/4",
+        "event_time": "1/4",
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/4",
+        "event_time": "1/4",
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/4",
+        "event_time": "1/4",
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/4",
+        "event_time": "1/4",
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/4",
+        "event_time": "1/4",
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/4",
+        "event_time": "1/4",
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/4",
+        "event_time": "1/4",
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/4",
+        "event_time": "1/4",
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/4",
+        "event_time": "1/4",
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/4",
+        "event_time": "1/4",
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/4",
+        "event_time": "1/4",
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/4",
+        "event_time": "1/4",
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/4",
+        "event_time": "1/4",
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/4",
+        "event_time": "1/4",
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/4",
+        "event_time": "1/4",
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/4",
+        "event_time": "1/4",
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": "1/4",
+      "group": "hazard",
+      "name": "4:1:16",
+      "observed": "1/4",
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "3"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "3"
+      },
+      "passed": true
+    },
+    {
+      "expected": "3/4",
+      "group": "hazard",
+      "name": "4:3:1",
+      "observed": "3/4",
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "3"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "3"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3/4",
+        "event_time": "3/4",
+        "remaining": "3"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3/4",
+        "event_time": "3/4",
+        "remaining": "3"
+      },
+      "passed": true
+    },
+    {
+      "expected": "3/4",
+      "group": "hazard",
+      "name": "4:3:2",
+      "observed": "3/4",
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "3"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "3"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3/4",
+        "event_time": "3/4",
+        "remaining": "3"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3/4",
+        "event_time": "3/4",
+        "remaining": "3"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3/4",
+        "event_time": "3/4",
+        "remaining": "3"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3/4",
+        "event_time": "3/4",
+        "remaining": "3"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3/4",
+        "event_time": "3/4",
+        "remaining": "3"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3/4",
+        "event_time": "3/4",
+        "remaining": "3"
+      },
+      "passed": true
+    },
+    {
+      "expected": "3/4",
+      "group": "hazard",
+      "name": "4:3:4",
+      "observed": "3/4",
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "3"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "3"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/2",
+        "event_time": null,
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/2",
+        "event_time": null,
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3/4",
+        "event_time": "3/4",
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3/4",
+        "event_time": "3/4",
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3/4",
+        "event_time": "3/4",
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3/4",
+        "event_time": "3/4",
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3/4",
+        "event_time": "3/4",
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3/4",
+        "event_time": "3/4",
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3/4",
+        "event_time": "3/4",
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3/4",
+        "event_time": "3/4",
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3/4",
+        "event_time": "3/4",
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3/4",
+        "event_time": "3/4",
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3/4",
+        "event_time": "3/4",
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3/4",
+        "event_time": "3/4",
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": "3/4",
+      "group": "hazard",
+      "name": "4:3:8",
+      "observed": "3/4",
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "3"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "0",
+        "event_time": null,
+        "remaining": "3"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/4",
+        "event_time": null,
+        "remaining": "2"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/4",
+        "event_time": null,
+        "remaining": "2"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "1/2",
+        "event_time": null,
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "1/2",
+        "event_time": null,
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3/4",
+        "event_time": "3/4",
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3/4",
+        "event_time": "3/4",
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3/4",
+        "event_time": "3/4",
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3/4",
+        "event_time": "3/4",
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3/4",
+        "event_time": "3/4",
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3/4",
+        "event_time": "3/4",
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3/4",
+        "event_time": "3/4",
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3/4",
+        "event_time": "3/4",
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3/4",
+        "event_time": "3/4",
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3/4",
+        "event_time": "3/4",
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3/4",
+        "event_time": "3/4",
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3/4",
+        "event_time": "3/4",
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3/4",
+        "event_time": "3/4",
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3/4",
+        "event_time": "3/4",
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3/4",
+        "event_time": "3/4",
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3/4",
+        "event_time": "3/4",
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3/4",
+        "event_time": "3/4",
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3/4",
+        "event_time": "3/4",
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3/4",
+        "event_time": "3/4",
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3/4",
+        "event_time": "3/4",
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3/4",
+        "event_time": "3/4",
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3/4",
+        "event_time": "3/4",
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3/4",
+        "event_time": "3/4",
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3/4",
+        "event_time": "3/4",
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "elapsed": "3/4",
+        "event_time": "3/4",
+        "remaining": "1"
+      },
+      "group": "hazard",
+      "name": "passive observation",
+      "observed": {
+        "elapsed": "3/4",
+        "event_time": "3/4",
+        "remaining": "1"
+      },
+      "passed": true
+    },
+    {
+      "expected": "3/4",
+      "group": "hazard",
+      "name": "4:3:16",
+      "observed": "3/4",
+      "passed": true
+    },
+    {
+      "expected": "14",
+      "group": "hazard",
+      "name": "pause resumes stored threshold",
+      "observed": "14",
+      "passed": true
+    },
+    {
+      "expected": true,
+      "group": "hazard",
+      "name": "negative step",
+      "observed": true,
+      "passed": true
+    },
+    {
+      "expected": true,
+      "group": "hazard",
+      "name": "negative rate",
+      "observed": true,
+      "passed": true
+    },
+    {
+      "expected": [
+        1,
+        1
+      ],
+      "group": "representation",
+      "name": "same marginal counts",
+      "observed": [
+        1,
+        1
+      ],
+      "passed": true
+    },
+    {
+      "expected": [
+        1,
+        0
+      ],
+      "group": "representation",
+      "name": "joint capability differs",
+      "observed": [
+        1,
+        0
+      ],
+      "passed": true
+    },
+    {
+      "expected": true,
+      "group": "composition",
+      "name": "all conditional envelopes admissible",
+      "observed": true,
+      "passed": true
+    },
+    {
+      "expected": true,
+      "group": "composition",
+      "name": "no adoption output",
+      "observed": true,
+      "passed": true
+    },
+    {
+      "expected": true,
+      "group": "domain",
+      "name": "(-0.1, 0.5, 0.5, 0.0)",
+      "observed": true,
+      "passed": true
+    },
+    {
+      "expected": true,
+      "group": "domain",
+      "name": "(1.1, 0.5, 0.5, 0.0)",
+      "observed": true,
+      "passed": true
+    },
+    {
+      "expected": true,
+      "group": "domain",
+      "name": "(nan, 0.5, 0.5, 0.0)",
+      "observed": true,
+      "passed": true
+    },
+    {
+      "expected": true,
+      "group": "domain",
+      "name": "(True, 0.5, 0.5, 0.0)",
+      "observed": true,
+      "passed": true
+    }
+  ],
+  "composition_scenarios": 972,
+  "limits": [
+    "No empirical/causal parameter identified",
+    "No P05-B learning or F/G/H/P06 authority implemented",
+    "No canonical instance/RNG/numeric profile binding",
+    "No human playtest"
+  ],
+  "passed": 504,
+  "status": "PASS_FIXTURE_ONLY",
+  "total": 504,
+  "traces": [
+    {
+      "B_learning_binding": "OPEN; competence is supplied, not computed",
+      "B_learning_write": false,
+      "authorized_budget_tokens": 100,
+      "case": "baseline",
+      "eligible": [
+        0,
+        1
+      ],
+      "enrolled": [
+        0,
+        1
+      ],
+      "exact_capacity": 4,
+      "outcome": {
+        "contact_hours_available": 2,
+        "enrolled": 2
+      },
+      "protocol": "A01"
+    },
+    {
+      "B_learning_binding": "OPEN; competence is supplied, not computed",
+      "B_learning_write": false,
+      "authorized_budget_tokens": 100,
+      "case": "extra_budget_unreserved",
+      "eligible": [
+        0,
+        1
+      ],
+      "enrolled": [
+        0,
+        1
+      ],
+      "exact_capacity": 4,
+      "outcome": {
+        "contact_hours_available": 2,
+        "enrolled": 2
+      },
+      "protocol": "A01"
+    },
+    {
+      "B_learning_binding": "OPEN; competence is supplied, not computed",
+      "B_learning_write": false,
+      "authorized_budget_tokens": 100,
+      "case": "extra_physical_places_only",
+      "eligible": [
+        0,
+        1
+      ],
+      "enrolled": [
+        0,
+        1
+      ],
+      "exact_capacity": 4,
+      "outcome": {
+        "contact_hours_available": 2,
+        "enrolled": 2
+      },
+      "protocol": "A01"
+    },
+    {
+      "B_learning_binding": "OPEN; competence is supplied, not computed",
+      "B_learning_write": false,
+      "authorized_budget_tokens": 100,
+      "case": "transport_access",
+      "eligible": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "enrolled": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "exact_capacity": 4,
+      "outcome": {
+        "contact_hours_available": 4,
+        "enrolled": 4
+      },
+      "protocol": "A01"
+    },
+    {
+      "B_learning_binding": "OPEN; competence is supplied, not computed",
+      "B_learning_write": false,
+      "authorized_budget_tokens": 100,
+      "case": "teacher_contact",
+      "eligible": [
+        0,
+        1
+      ],
+      "enrolled": [
+        0,
+        1
+      ],
+      "exact_capacity": 4,
+      "outcome": {
+        "contact_hours_available": 6,
+        "enrolled": 2
+      },
+      "protocol": "A01"
+    },
+    {
+      "B_learning_binding": "OPEN; competence is supplied, not computed",
+      "B_learning_write": false,
+      "authorized_budget_tokens": 100,
+      "case": "scholarship_when_reachable",
+      "eligible": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "enrolled": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "exact_capacity": 4,
+      "outcome": {
+        "contact_hours_available": 4,
+        "enrolled": 4
+      },
+      "protocol": "A01"
+    },
+    {
+      "large": {
+        "development": 0.5004799999960206,
+        "exploration": 0.26112000000730295
+      },
+      "protocol": "A02",
+      "small": {
+        "development": 0.2355200000037283,
+        "exploration": 0.4732799999752234
+      },
+      "unit": "synthetic bounded scores"
+    },
+    {
+      "protocol": "A03",
+      "rates": {
+        "baseline": 0.06719999999846347,
+        "funds_above_staff": 0.06719999999846347,
+        "mature_domain": 0.02880000000059474,
+        "no_instruments": 0.0,
+        "no_staff": 0.0
+      },
+      "scale": "per active synthetic tick only"
+    },
+    {
+      "case": "publication only",
+      "protocol": "A04",
+      "result": {
+        "independent_negative": 0,
+        "independent_positive": 0,
+        "ledger": [
+          {
+            "dataset": "",
+            "id": "pub",
+            "lab": "",
+            "outcome": "publication",
+            "tick": 1
+          }
+        ],
+        "policy": "synthetic corroboration rule, not a rate or truth classifier",
+        "status": "UNRESOLVED"
+      }
+    },
+    {
+      "case": "one result",
+      "protocol": "A04",
+      "result": {
+        "independent_negative": 0,
+        "independent_positive": 1,
+        "ledger": [
+          {
+            "dataset": "d1",
+            "id": "p1",
+            "lab": "A",
+            "outcome": "positive",
+            "tick": 0
+          },
+          {
+            "dataset": "",
+            "id": "pub",
+            "lab": "",
+            "outcome": "publication",
+            "tick": 1
+          }
+        ],
+        "policy": "synthetic corroboration rule, not a rate or truth classifier",
+        "status": "CANDIDATE"
+      }
+    },
+    {
+      "case": "same laboratory",
+      "protocol": "A04",
+      "result": {
+        "independent_negative": 0,
+        "independent_positive": 1,
+        "ledger": [
+          {
+            "dataset": "d1",
+            "id": "p1",
+            "lab": "A",
+            "outcome": "positive",
+            "tick": 0
+          },
+          {
+            "dataset": "d2",
+            "id": "same",
+            "lab": "A",
+            "outcome": "positive",
+            "tick": 2
+          }
+        ],
+        "policy": "synthetic corroboration rule, not a rate or truth classifier",
+        "status": "CANDIDATE"
+      }
+    },
+    {
+      "case": "same data",
+      "protocol": "A04",
+      "result": {
+        "independent_negative": 0,
+        "independent_positive": 1,
+        "ledger": [
+          {
+            "dataset": "d1",
+            "id": "p1",
+            "lab": "A",
+            "outcome": "positive",
+            "tick": 0
+          },
+          {
+            "dataset": "d1",
+            "id": "same",
+            "lab": "B",
+            "outcome": "positive",
+            "tick": 2
+          }
+        ],
+        "policy": "synthetic corroboration rule, not a rate or truth classifier",
+        "status": "CANDIDATE"
+      }
+    },
+    {
+      "case": "independent corroboration",
+      "protocol": "A04",
+      "result": {
+        "independent_negative": 0,
+        "independent_positive": 2,
+        "ledger": [
+          {
+            "dataset": "d1",
+            "id": "p1",
+            "lab": "A",
+            "outcome": "positive",
+            "tick": 0
+          },
+          {
+            "dataset": "",
+            "id": "pub",
+            "lab": "",
+            "outcome": "publication",
+            "tick": 1
+          },
+          {
+            "dataset": "d2",
+            "id": "p2",
+            "lab": "B",
+            "outcome": "positive",
+            "tick": 2
+          }
+        ],
+        "policy": "synthetic corroboration rule, not a rate or truth classifier",
+        "status": "SUPPORTED_UNDER_FIXTURE_POLICY"
+      }
+    },
+    {
+      "case": "contradiction",
+      "protocol": "A04",
+      "result": {
+        "independent_negative": 1,
+        "independent_positive": 2,
+        "ledger": [
+          {
+            "dataset": "d1",
+            "id": "p1",
+            "lab": "A",
+            "outcome": "positive",
+            "tick": 0
+          },
+          {
+            "dataset": "",
+            "id": "pub",
+            "lab": "",
+            "outcome": "publication",
+            "tick": 1
+          },
+          {
+            "dataset": "d2",
+            "id": "p2",
+            "lab": "B",
+            "outcome": "positive",
+            "tick": 2
+          },
+          {
+            "dataset": "d3",
+            "id": "n1",
+            "lab": "C",
+            "outcome": "negative",
+            "tick": 3
+          }
+        ],
+        "policy": "synthetic corroboration rule, not a rate or truth classifier",
+        "status": "CONTESTED"
+      }
+    },
+    {
+      "case": "negative corroboration",
+      "protocol": "A04",
+      "result": {
+        "independent_negative": 2,
+        "independent_positive": 2,
+        "ledger": [
+          {
+            "dataset": "d1",
+            "id": "p1",
+            "lab": "A",
+            "outcome": "positive",
+            "tick": 0
+          },
+          {
+            "dataset": "",
+            "id": "pub",
+            "lab": "",
+            "outcome": "publication",
+            "tick": 1
+          },
+          {
+            "dataset": "d2",
+            "id": "p2",
+            "lab": "B",
+            "outcome": "positive",
+            "tick": 2
+          },
+          {
+            "dataset": "d3",
+            "id": "n1",
+            "lab": "C",
+            "outcome": "negative",
+            "tick": 3
+          },
+          {
+            "dataset": "d4",
+            "id": "n2",
+            "lab": "D",
+            "outcome": "negative",
+            "tick": 4
+          }
+        ],
+        "policy": "synthetic corroboration rule, not a rate or truth classifier",
+        "status": "REFUTED_UNDER_FIXTURE_POLICY"
+      }
+    },
+    {
+      "case": "archive_only",
+      "protocol": "A05",
+      "result": {
+        "codified": [
+          "m"
+        ],
+        "executable": [],
+        "known": [
+          "m"
+        ],
+        "practiced": [],
+        "rights_binding": "SUPPLIED",
+        "unavailable_locally": [
+          "m"
+        ]
+      }
+    },
+    {
+      "case": "expert_only",
+      "protocol": "A05",
+      "result": {
+        "codified": [],
+        "executable": [
+          "m"
+        ],
+        "known": [
+          "m"
+        ],
+        "practiced": [
+          "m"
+        ],
+        "rights_binding": "SUPPLIED",
+        "unavailable_locally": []
+      }
+    },
+    {
+      "case": "both",
+      "protocol": "A05",
+      "result": {
+        "codified": [
+          "m"
+        ],
+        "executable": [
+          "m"
+        ],
+        "known": [
+          "m"
+        ],
+        "practiced": [
+          "m"
+        ],
+        "rights_binding": "SUPPLIED",
+        "unavailable_locally": []
+      }
+    },
+    {
+      "case": "lost_equipment",
+      "protocol": "A05",
+      "result": {
+        "codified": [
+          "m"
+        ],
+        "executable": [],
+        "known": [
+          "m"
+        ],
+        "practiced": [
+          "m"
+        ],
+        "rights_binding": "SUPPLIED",
+        "unavailable_locally": [
+          "m"
+        ]
+      }
+    },
+    {
+      "case": "rights_denied",
+      "protocol": "A05",
+      "result": {
+        "codified": [
+          "m"
+        ],
+        "executable": [],
+        "known": [
+          "m"
+        ],
+        "practiced": [
+          "m"
+        ],
+        "rights_binding": "SUPPLIED",
+        "unavailable_locally": [
+          "m"
+        ]
+      }
+    },
+    {
+      "case": "rights_unknown",
+      "protocol": "A05",
+      "result": {
+        "codified": [
+          "m"
+        ],
+        "executable": [],
+        "known": [
+          "m"
+        ],
+        "practiced": [
+          "m"
+        ],
+        "rights_binding": "OPEN",
+        "unavailable_locally": [
+          "m"
+        ]
+      }
+    },
+    {
+      "case": "conditional sector contrasts",
+      "protocol": "A06",
+      "qualification": "resource and legal permissions supplied externally; no patent incentive or adoption law estimated",
+      "values": {
+        "cumulative_closed": 0,
+        "cumulative_open": 1,
+        "sponsored_licensed_staff": 1,
+        "sponsored_open_no_staff": 0
+      }
+    }
+  ]
+}

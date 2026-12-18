@@ -1,0 +1,13 @@
+# Lost Humanity — P05-I — complément de passe 2 — v1 — 18 décembre 2026
+
+instructions_version : 0.0.6. Réalisation autorisée dans le fil de Quentin, depuis le rapport joint `deep-research-report (24).md`. Original importé sans modification par `lh.py import-report` : SHA-256 bbed331230d332c8b76ada7973b6587011d1849225c86113e074d18399e97983, 45 261 octets. L’analyse antérieure 54f7198e… et les deux campagnes existantes restent séparées et conservées.
+
+Destination effective : `audit/evidence/lh-run-P05-I-v1-complement-20261218` ; branche `audit/lh-run-P05-I-v1-complement-20261218`. Le commit vérifié et les empreintes sont dans le reçu externe `audit/orchestrator-receipts/P05-I-v1-complement-20261218/publication_receipt.json`, référencé par le locator du dossier. Aucun main ni artefact historique modifié ; aucune fusion de branches.
+
+Contrôles exécutés : 135 tests BASE ; rejeu bytewise des preuves de référence antérieures (484 contrôles de référence et 21 de discrimination) ; 504/504 contrôles de nouveau contrat/fixture ; 972 scénarios de composition ; 12 formes tentées pour quatre sorties nouvelles, 10 admissibles numériquement et deux affines refusées au certificat KKT. Quatre formes structurées sont exportées comme conventions synthétiques, avec un jeu test final exclu de la sélection. Un réajustement isolé en processus neuf retrouve access_ratio à l’octet près sans toucher les autres sorties.
+
+Les 158 fiches protégées et les quatre décisions D antérieures sont KEEP. Un D supplémentaire est ratifié uniquement pour la séparation information/pratique/droits et l’interdiction d’inférer une autorisation à partir d’un document disponible. A01–A06, les autorités d’instance et le runtime complet, R2/D3 et la jouabilité restent ouverts. Aucun coefficient empirique, effet causal réel ou test humain nouveau n’est revendiqué. Statut scientifique **PARTIAL** ; l’exécution technique PASS ne vaut pas PASS global P05.
+
+L’annexe G1R/P04 signalée absente par la session de recherche est ouverte et re-hachée dans cette production, avec les 17 enveloppes Markdown et les 640 contenus. L’état d’accès antérieur du rapport n’est pas réécrit. **Aucune autre pièce P04/P04x n’est attendue de Quentin** ; la récupération P04x est close et le ZIP X01–X15 anciennement cité n’a jamais existé selon la clarification de l’auteur.
+
+Le run01 échoué avant ajustement est conservé avec ses journaux, empreintes et code. Le run02 et sa recette approuvée sont conservés. Sources autorisées, données synthétiques, scripts, modèles, alternatives refusées, résultats bruts, décisions, limites et handoff sont tous présents dans la livraison. Aucune nouvelle passe à lancer automatiquement.

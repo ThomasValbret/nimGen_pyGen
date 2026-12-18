@@ -68,3 +68,43 @@ Les parties d’un même numéro sont complémentaires ; concaténer sans modifi
 | [LH_P05-I_annexe040_p04v2-complement-notion-actualise_v1_part001.json](LH_P05-I_annexe040_p04v2-complement-notion-actualise_v1_part001.json) | 152966 | `d892da71273ee90c1d321019a27aa27a6f1cb299667a082043d53bfc85089202` |
 
 Cet index est lui-même une annexe du manifeste, identifié par son propre SHA-256. Le manifeste et le verrou complètent la liste des fichiers à remettre.
+
+
+## Complément du 18 décembre 2026
+
+| Fichier distinct | Octets | SHA-256 |
+| --- | ---: | --- |
+| [LH_P05-I_annexe041_p04x-readme_v1_part001.md](LH_P05-I_annexe041_p04x-readme_v1_part001.md) | 1343 | `5917fabb38117a11c819f8582f8f040ccfa930a007cbfc05bed736b912235be3` |
+| [LH_P05-I_annexe042_p04x-benchmark-p04x_v1_part001.csv](LH_P05-I_annexe042_p04x-benchmark-p04x_v1_part001.csv) | 10745 | `f6cc32828cd5f9aff4b75f3978c93a0a308e4a46d5f03d3441dde6896f3d0197` |
+| [LH_P05-I_annexe043_p04x-boundary-ports_v1_part001.txt](LH_P05-I_annexe043_p04x-boundary-ports_v1_part001.txt) | 1531294 | `f4fe6bc27a9c64a6883a548ce27498b6cb02acbbe9fb06353c1ac532365e0864` |
+| [LH_P05-I_annexe043_p04x-boundary-ports_v1_part002.txt](LH_P05-I_annexe043_p04x-boundary-ports_v1_part002.txt) | 1553563 | `738cd563b89be34164dfb10a05340e2e707626222c0ced5369bdd5f17fa2114c` |
+| [LH_P05-I_annexe043_p04x-boundary-ports_v1_part003.txt](LH_P05-I_annexe043_p04x-boundary-ports_v1_part003.txt) | 200779 | `3483be9b78a3c9f9514f0eb69b9a475dd41fe33d34bf295d120ab1c7b97b85e1` |
+| [LH_P05-I_annexe044_p04x-data-inventory_v1_part001.csv](LH_P05-I_annexe044_p04x-data-inventory_v1_part001.csv) | 1485 | `c40bd96046ca85819c987e08312e53045c22cb064458381fe79661c4b9ae7ac6` |
+| [LH_P05-I_annexe045_p04x-decision-p04x_v1_part001.md](LH_P05-I_annexe045_p04x-decision-p04x_v1_part001.md) | 1296 | `743acf9310952c25ac5067391d84f187d17b84d30cd947b152092c5c7b5e6655` |
+| [LH_P05-I_annexe046_p04x-evidence-g2-binding-receipt_v1_part001.json](LH_P05-I_annexe046_p04x-evidence-g2-binding-receipt_v1_part001.json) | 2512 | `5d94d03f624cc47da546f9a6e988476c2cc3be29ed2020cf28d276b097c6c6c2` |
+| [LH_P05-I_annexe047_p04x-evidence-archive-verification_v1_part001.json](LH_P05-I_annexe047_p04x-evidence-archive-verification_v1_part001.json) | 1787 | `ddc92c9b81279f3c5c8969300b562747879b5a70c3c6a87d2eb46635fde9984e` |
+| [LH_P05-I_annexe048_p04x-evidence-execution-receipt_v1_part001.json](LH_P05-I_annexe048_p04x-evidence-execution-receipt_v1_part001.json) | 1109 | `4881ee48d019e7cd6affbe61a11a3bb11d3abdcd8659f664297d8ebb91bf7fb4` |
+| [LH_P05-I_annexe049_p04x-evidence-execution-receipt-first-success_v1_part001.json](LH_P05-I_annexe049_p04x-evidence-execution-receipt-first-success_v1_part001.json) | 1109 | `4e0f8dac3a367bbd262ba271d2e931f328adec4f5f9a6876685aaf45e95d781e` |
+| [LH_P05-I_annexe050_p04x-evidence-raw-all-results-reconstruction_v1_part001.json](LH_P05-I_annexe050_p04x-evidence-raw-all-results-reconstruction_v1_part001.json) | 171263 | `89cff64e907ea25094298667ece97a08f26269cbae997f6fba46dfb2c97ba3fb` |
+| [LH_P05-I_annexe051_p04x-evidence-replay-receipt_v1_part001.json](LH_P05-I_annexe051_p04x-evidence-replay-receipt_v1_part001.json) | 721 | `008494719cb29f9091f2b427d68e1c0d79bcccc7490f9e12e0ed37ea5772929c` |
+| [LH_P05-I_annexe052_p04x-evidence-run-campaign-initial-failed_v1_part001.txt](LH_P05-I_annexe052_p04x-evidence-run-campaign-initial-failed_v1_part001.txt) | 29006 | `f799a7ef628354e0e0f17fd99812e44523cc9802c1ec489e9b002def45cd7a7b` |
+| [LH_P05-I_annexe053_p04x-evidence-schema-receipt_v1_part001.json](LH_P05-I_annexe053_p04x-evidence-schema-receipt_v1_part001.json) | 221 | `80791a38332fe302e5d0b7c1879c63db94854893abc5a7462220136c0a6c20ce` |
+| [LH_P05-I_annexe054_p04x-family-representation-policies_v1_part001.json](LH_P05-I_annexe054_p04x-family-representation-policies_v1_part001.json) | 247233 | `ca83d1d2c9c08d6baa7c07a24e89aac7123362d5e6555fe3321ad67e8aed6896` |
+| [LH_P05-I_annexe055_p04x-initial-world-schema_v1_part001.json](LH_P05-I_annexe055_p04x-initial-world-schema_v1_part001.json) | 4037 | `bbc919936e83ca4a063e102b62a9e76a2eb7acc49becebaf01261dd0b4988bb0` |
+| [LH_P05-I_annexe056_p04x-interfaces-p05-interface_v1_part001.json](LH_P05-I_annexe056_p04x-interfaces-p05-interface_v1_part001.json) | 918 | `f73fff49b4792c68ece3e6fb8a8dc522d8fc6eed9c6b9b30ef6e0716fa1648f8` |
+| [LH_P05-I_annexe057_p04x-interfaces-p06-interface_v1_part001.json](LH_P05-I_annexe057_p04x-interfaces-p06-interface_v1_part001.json) | 910 | `b3ed98f5f9cb252b10a7baace0a3c4dd060df6967ffdcc24b5fefd8dac487c72` |
+| [LH_P05-I_annexe058_p04x-interfaces-p07-interface_v1_part001.json](LH_P05-I_annexe058_p04x-interfaces-p07-interface_v1_part001.json) | 903 | `494325ebfeaf77de60aa48bc7b171033869f80b49d9cdf27f13d43906f3b6a77` |
+| [LH_P05-I_annexe059_p04x-interfaces-p08-interface_v1_part001.json](LH_P05-I_annexe059_p04x-interfaces-p08-interface_v1_part001.json) | 995 | `b67faf94c06b08195cf6d6108918d5bd35a4973bcf05037f50fd138672cd3e9d` |
+| [LH_P05-I_annexe060_p04x-preregistration-reconstruction_v1_part001.json](LH_P05-I_annexe060_p04x-preregistration-reconstruction_v1_part001.json) | 6116 | `e56ceaa0ff49475c42ca6fc8eb8a6a70cf244cb8da795433c669e15dd1ded1ce` |
+| [LH_P05-I_annexe061_p04x-publication-status_v1_part001.json](LH_P05-I_annexe061_p04x-publication-status_v1_part001.json) | 423 | `47fff5ebb223558aed788e6e298c668eb0e5d07a680aadf172b91e4232f35771` |
+| [LH_P05-I_annexe062_p04x-refine-tests_v1_part001.json](LH_P05-I_annexe062_p04x-refine-tests_v1_part001.json) | 15322 | `aec6d9ce4e0fb4062355e0669aa0a51f451f974045ac967183a19edfcda079ac` |
+| [LH_P05-I_annexe063_p04x-representation-contracts_v1_part001.txt](LH_P05-I_annexe063_p04x-representation-contracts_v1_part001.txt) | 1742447 | `9287586e76f25045329b749a93f7e69a4d7a453b16329157ba332738e4a5fb6b` |
+| [LH_P05-I_annexe063_p04x-representation-contracts_v1_part002.txt](LH_P05-I_annexe063_p04x-representation-contracts_v1_part002.txt) | 1720736 | `43c4237c3009786882db924ed819e7c9c30fa854f87bd505c63f05f0b81fa4ac` |
+| [LH_P05-I_annexe064_p04x-requirements_v1_part001.txt](LH_P05-I_annexe064_p04x-requirements_v1_part001.txt) | 29 | `197482ad1f9e3446711619b81615483e60692c3d4ed4317810642f3198eadf3a` |
+| [LH_P05-I_annexe065_p04x-research-p04x_v1_part001.md](LH_P05-I_annexe065_p04x-research-p04x_v1_part001.md) | 6830 | `187d0ef86ec7fa0e2d4dbafa3590970db0a20f80b8f779805588631d62021c6b` |
+| [LH_P05-I_annexe066_p04x-run-manifest_v1_part001.json](LH_P05-I_annexe066_p04x-run-manifest_v1_part001.json) | 5028 | `14156e5d29daecc4fbe8d55831612d5eea3dc308c2524619cffdc4adf77b7f88` |
+| [LH_P05-I_annexe067_p04x-scripts-run-campaign_v1_part001.txt](LH_P05-I_annexe067_p04x-scripts-run-campaign_v1_part001.txt) | 29084 | `b936f2690ce564f369aa3e808375f4c4cfb682f0c52528e3c8a5aede9e1f4ae8` |
+| [LH_P05-I_annexe068_p04x-sources-p04x-research-original-report_v1_part001.md](LH_P05-I_annexe068_p04x-sources-p04x-research-original-report_v1_part001.md) | 19869 | `539a719c1cf814426e707be3f0d4daf4352c64f56bdbc4ef121882e866cba491` |
+| [LH_P05-I_annexe069_catalogue-complement-p04x_v1_part001.json](LH_P05-I_annexe069_catalogue-complement-p04x_v1_part001.json) | 12742 | `0d2b1e532e59024853264ea49a7443db9e31346a93bbd942934f230fcf33b3b7` |
+
+Les trois parties annexe043 et les deux parties annexe063 reconstituent respectivement boundary_ports.json et representation_contracts.jsonl, octet pour octet. Annexe069 décrit les origines. Aucun ZIP.

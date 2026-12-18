@@ -1,0 +1,131 @@
+{
+  "version": "P04x-reconstruction-G1R-1",
+  "recorded_utc": "2026-12-15T22:38:02.082027+00:00",
+  "reason": "Original report accessible; original ZIP and script inaccessible in current runtime. New independent execution; never represent it as the original run.",
+  "parents": {
+    "G1": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+    "G2": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+    "G1R_P03R": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+    "P03b": "080ee489282d1237e1f4dea136e9004da2dd7564"
+  },
+  "seeds": [
+    17,
+    101,
+    1009,
+    65537,
+    999983
+  ],
+  "horizons_years": [
+    100,
+    200
+  ],
+  "protocol": "P03R strict SHA256 framed reference codec; legacy P04x BLAKE2b not asserted identical; local stochastic model draws are explicitly fixture-specific NumPy PCG64 independent streams. R0 fixed protocol/policy; R1 exact; R2 descriptive only; D3 not certified.",
+  "design": [
+    {
+      "id": "X01r",
+      "hypothesis": "Actual micro-to-residual partition and lift",
+      "workload": "512 UID, four homogeneous cells, 64 promotions; anchored identity ledger",
+      "metrics_and_rejection": "equality of count, typed integer balances, facts, obligations, projection",
+      "negative_control": "double-count, loss of obligation"
+    },
+    {
+      "id": "X02r",
+      "hypothesis": "Stable identity and references",
+      "workload": "UID and graph before/after roundtrip, rename/tombstone",
+      "metrics_and_rejection": "zero missing/duplicate UID or orphan references",
+      "negative_control": "UID reuse, dangling edge"
+    },
+    {
+      "id": "X03r",
+      "hypothesis": "Exclusive authority",
+      "workload": "atomic residual-to-explicit partition and interval ledger",
+      "metrics_and_rejection": "one owner per UID/time; rejected invalid transaction has unchanged state",
+      "negative_control": "overlapping ownership, copy instead of move"
+    },
+    {
+      "id": "X04r",
+      "hypothesis": "Marginal vs joint reconstruction",
+      "workload": "N=10000, 3 association regimes, all seeds",
+      "metrics_and_rejection": "TV from empirical joint, marginals exact when declared",
+      "negative_control": "independence used despite dependence"
+    },
+    {
+      "id": "X05r",
+      "hypothesis": "Targeted intervention",
+      "workload": "same X04r tables; risk reduction in cell (1,1) of 1/5",
+      "metrics_and_rejection": "signed error in expected avoided events, per seed",
+      "negative_control": "wrong joint gives wrong response"
+    },
+    {
+      "id": "X06r",
+      "hypothesis": "Passive read neutrality + reference codec",
+      "workload": "three traversal orders, 128 addresses, original G1R vector",
+      "metrics_and_rejection": "exact framed bytes, digest, uint64, bounded and U; same canonical future",
+      "negative_control": "duplicate roles, malformed types, mutable global RNG"
+    },
+    {
+      "id": "X07r",
+      "hypothesis": "Action/representation commutation",
+      "workload": "one addressed action changes cell after/before actual promotion",
+      "metrics_and_rejection": "exact authoritative projection and committed occurrence",
+      "negative_control": "double application, unauthorized/stale write"
+    },
+    {
+      "id": "X08r",
+      "hypothesis": "Time, pending events, hazard, active age",
+      "workload": "1000 deadlines, exact rational piecewise hazard, pause/restart, 100/200y ticks",
+      "metrics_and_rejection": "no resampling, exact deadlines and budget; int64 checks",
+      "negative_control": "quantization, reset, overflow"
+    },
+    {
+      "id": "X09r",
+      "hypothesis": "Split/fusion/succession",
+      "workload": "ledger transfer of integer stock, debt and references with lineage",
+      "metrics_and_rejection": "exact balance, obligation IDs and lineage",
+      "negative_control": "drop debt or omit parent"
+    },
+    {
+      "id": "X10r",
+      "hypothesis": "Network sufficiency",
+      "workload": "500 nodes, ring vs degree-preserving rewiring, five seeds, SIR fixture",
+      "metrics_and_rejection": "degree exact; final infected reported, no acceptance threshold",
+      "negative_control": "same degree not sufficient"
+    },
+    {
+      "id": "X11r",
+      "hypothesis": "Information copying",
+      "workload": "knowledge record + source + recipient",
+      "metrics_and_rejection": "original remains and provenance recorded",
+      "negative_control": "rival stock subtraction"
+    },
+    {
+      "id": "X12r",
+      "hypothesis": "Moment closure and particles",
+      "workload": "two distributions mean 0 var 1; tail 3 sigma",
+      "metrics_and_rejection": "analytical tail probability, weighted particle approximation",
+      "negative_control": "equal moments cannot certify equal tails"
+    },
+    {
+      "id": "X13r",
+      "hypothesis": "Holdout population initialization",
+      "workload": "N=10000 test; train N=400,2000; independent, positive, negative, shifted joint; 5 seeds",
+      "metrics_and_rejection": "margin L1, TV, intervention error; exact feasible integer margins; no hidden joint except oracle",
+      "negative_control": "infeasible structural zeros; oracle not a fair competitor"
+    },
+    {
+      "id": "X14r",
+      "hypothesis": "Representation storage and construction",
+      "workload": "N=1000,10000,100000; 3 repetitions, C1-C10; toy storage only",
+      "metrics_and_rejection": "CPU, peak traced allocation, deep bytes; not runtime/world comparison",
+      "negative_control": "loss of identity/constraints documented, not certified"
+    },
+    {
+      "id": "X15r",
+      "hypothesis": "Long horizon",
+      "workload": "N=10000, 100/200 years, 5 seeds; micro, joint count Markov and marginal closure; same law; independent stochastic count draws",
+      "metrics_and_rejection": "TV vs expected joint and micro; event counts; conservation/nonnegativity",
+      "negative_control": "no universal R2 tolerance"
+    }
+  ],
+  "thresholds": "Equality only for hard constraints; no arbitrary R2 pass threshold. Cost descriptive; all numerical synthetic probabilities and sizes are experimental design, not empirical or ratified."
+}

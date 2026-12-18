@@ -4,7 +4,7 @@ instructions_version : 0.0.6. Préparation PREPARED ; accès de recherche INPUTS
 
 1. État de remise : PREPARED ; INPUTS_UNVERIFIED pour la session de recherche. READY_FOR_RESEARCH ne peut être déclaré par la seule préparation.
 
-2. P04x : archive 6690eb4e81c3b85cfbb9e4fb3de36df2068aa488e2b069fe95cac897462d60f6 non localisée dans les fichiers visibles ; README et reçu seuls au SHA P04x d3c89f7 ; le complément P04 v2 11a87803 apporte désormais cinq reçus exacts supplémentaires de reconstruction (annexe040), sans archive ni brut complet. Bloque uniquement une certification ou un rejeu dépendant de ces preuves brutes, pas la recherche P05-I indépendante.
+2. P04x : archive de reconstruction désormais localisée, vérifiée et transférée sans ZIP (annexes041–068, catalogue069). Le brut ORIGINAL P04x demeure introuvable ; les preuves de reconstruction ne le remplacent pas. Bloque uniquement une certification ou un rejeu dépendant du brut original.
 
 3. P04_proofs.zip original non retrouvé ; les contrats/routages v1 et les preuves v2 récupérées sont fournis. Les affirmations nécessitant le brut historique restent non revérifiées. Aucun ZIP n’est exigé pour la suite indépendante.
 
@@ -14,9 +14,9 @@ instructions_version : 0.0.6. Préparation PREPARED ; accès de recherche INPUTS
 
 6. P05-A/C/D/E : reçus et interfaces publiées fournis. Les archives privées de C/D/E et les preuves brutes non publiées ne sont pas présentes ici ; ne bloquent que la certification/relecture exacte de leurs fonctions si une dépendance P05-I les requiert. Utiliser leurs ports sans en prendre la propriété.
 
-7. P05-F/G/H : aucune livraison distante observée. Les dépendances économie, financement, institutions, ressources et infrastructures restent des contrats/ports à qualifier ; ne pas inventer d’implémentation ni traiter ces lots dans P05-I.
+7. P05-G : livraison PARTIAL repérée, sources lues, non annexées à ce delta. Handoff complet et brut non publié restent ouverts. P05-F/H : aucune nouvelle livraison vérifiée dans cette reprise. Les dépendances restent des ports à qualifier.
 
-8. P05-I : aucune livraison distante ou analyse P05-I dans les pièces visibles. L’existence d’une étude dans un autre fil n’est pas vérifiée ; avant Prompt 2, réutiliser toute analyse exacte préexistante qui serait fournie.
+8. P05-I : livraison documentaire déjà présente et préservée ; aucune livraison métier ni analyse exacte P05-I retrouvée dans les branches examinées. Vérifier tout rapport préexistant avant Prompt 2.
 
 9. Données empiriques propres à l’éducation/recherche/innovation : aucune nouvelle recherche ni acquisition effectuée. 35i est une conception avec hypothèses, pas une publication empirique ; les données et licences utiles restent à qualifier en passe 1. Les fits INSEE historiques illustrent une méthode, sans mesurer des effets causaux de politique éducative.
 
@@ -31,3 +31,12 @@ Notion : mandat courant, guide, 35h et 35i ouverts. GitHub privé : lecture rée
 ## Dernière livraison prise en compte
 
 P04 v2 `11a878030fc014c88da94111d4274db0ded78acf` : 16 ajouts, 15 empreintes de manifeste vérifiées ; aucun original antérieur modifié. Les reçus d’intégrité d’archives ont été lus comme déclarations du producteur : ils ne signifient pas que ces archives ont été récupérées dans le runtime P05-I. Le mandat Notion a été relu avec instructions_version 0.0.6 et confirme cette mise à jour. Les manques bruts P04/P04x et les limites R2/D3 restent circonscrits à leur portée.
+
+
+## Complément documentaire du 18 décembre 2026 — prioritaire sur les constats historiques de manque
+
+Le paquet du 17 décembre est conservé au commit `91a314a0ed1345dc034f5a58977fc84c81e29bca`. La reconstruction P04x est désormais accessible et correspond à l'archive jointe SHA-256 `6690eb4e81c3b85cfbb9e4fb3de36df2068aa488e2b069fe95cac897462d60f6` : CRC PASS, 32/32 entrées du manifeste interne conformes ; 28 originaux non-ZIP comparés aux blobs Git de `a7d5b12b72bb53c68e1a1887867cbc756284ca93`, transférés en 31 pièces annexe041–068. Les cinq ZIP historiques imbriqués ne sont pas joints de nouveau. Pour les deux gros registres, concaténer exactement les parties annexe043 et annexe063 dans l'ordre. Lire l'interface P05 (annexe056), les contrats, les reçus, les résultats bruts de reconstruction (annexe050) et le manifeste (annexe066). Le brut original P04x, distinct de la reconstruction, reste absent ; R2/D3 et autorités d'instance restent ouverts. Aucun test scientifique rejoué.
+
+P05-G est désormais publié partiellement au commit `642da461572f7628398c925a966db5f451339efe` ; README, porte, périmètre, reçu et décisions lus. Le handoff complet et les preuves brutes G non publiées restent ouverts ; ces documents ne sont pas encore annexés à ce delta. Ne pas inférer de lois P05-I à partir des résultats synthétiques G. Les autres pièces historiques restent inchangées.
+
+Annexe069 = catalogue des compléments et preuve de concordance. Le paquet est PREPARED ; INPUTS_UNVERIFIED jusqu'à ouverture réelle dans la session de recherche. Cette reprise utilise les connecteurs, et non une exécution native nouvelle de lh.py ; la préparation précédente documente son propre usage de l'orchestrateur. Aucune écriture Notion, fusion ni recherche native au cours de cette reprise.

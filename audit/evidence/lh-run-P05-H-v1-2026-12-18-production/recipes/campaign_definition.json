@@ -1,0 +1,12 @@
+{
+  "lot": "P05-H",
+  "recipe_version": "v1",
+  "instructions_version": "0.0.6",
+  "inputs": ["fixtures/campaign.json", "data/daily_summaries.csv"],
+  "runtimes": {"python": "3.12", "numpy": "2.3.5", "scipy": "1.17.0", "nim": "2.2.6"},
+  "entry": "scripts/run_campaign.py",
+  "args": ["--out", "../campaign_results"],
+  "network_during_execution": false,
+  "selection": "selection locale par RMSE validation; test après sélection; frontières et invariants par interventions appariées",
+  "evidence": "synthetic plus descriptive empirical"
+}

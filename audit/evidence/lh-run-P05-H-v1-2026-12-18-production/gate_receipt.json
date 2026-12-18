@@ -1,0 +1,85 @@
+{
+  "job": "P05-H",
+  "version": "v1",
+  "instructions_version": "0.0.6",
+  "technical": "PASS_SCOPED_CAMPAIGN",
+  "scientific": "PARTIAL",
+  "input_provenance": "SUPPLIED_REPORT_AND_SELECTED_GIT_ARCHIVES_VERIFIED",
+  "tests": {
+    "p05h": 13,
+    "worldfit": 135,
+    "failures": 0,
+    "nim_python_equal_fields": [
+      "arrival_open",
+      "arrival_reopened",
+      "current_a",
+      "energy_j",
+      "heat_w",
+      "mass_total"
+    ]
+  },
+  "replay": {
+    "status": "BYTE_IDENTICAL",
+    "matched_files": [
+      {
+        "name": "calibration.json",
+        "sha256": "0ff851365fdfe827a72e11004ce46863eee38dcee0c19b89e4777b4904cf5ac2"
+      },
+      {
+        "name": "campaign_receipt.json",
+        "sha256": "ac4e3967291c8957bcdbfe3d438861e493a8fa2716a6205bbc4729dd8c8b53b3"
+      },
+      {
+        "name": "maintenance_trace.json",
+        "sha256": "bf599850a0b7d7bf7d0a73c33b8fd0bd61aae0a2dd20b3989f7f3efdd3a2fe52"
+      },
+      {
+        "name": "network_trace.json",
+        "sha256": "9e0fdf7ff4dbe85d3e8cc8141bd1430fc1056e46daa11f95841bc0649d8cb941"
+      },
+      {
+        "name": "numeric_witness.json",
+        "sha256": "97ff39bf49f70414f99644bfc68c39fca948816e9775ecdfedc05b66aee9c968"
+      },
+      {
+        "name": "thermal_traces.csv",
+        "sha256": "2c471ce39ed79246ee525c3c49e644b9b23849bcbce7a15fd75697694ed1c965"
+      },
+      {
+        "name": "transport_trace.json",
+        "sha256": "8e272abdf241be37b582fcdffc3e3110309d367eb45469a4433275793d5e9b2f"
+      },
+      {
+        "name": "weather_predictions.csv",
+        "sha256": "8b2a0d37953a4616caf2c0d481b5737cdca5156b1dffb20cd677d9366a8e5bb9"
+      }
+    ]
+  },
+  "evidence": {
+    "synthetic": "R0/R1 fixtures and paired interventions, exact balances for declared domains",
+    "empirical": "descriptive seasonal station midrange, blocked transfer beyond domain",
+    "causal": "interventions in reference only; real-world identification open",
+    "playability": "mechanical witnesses only; human D3 open"
+  },
+  "decisions": {
+    "D": 7,
+    "R": 2,
+    "scope": "contract invariants and owned boundaries"
+  },
+  "open": [
+    "citation provenance of native report export",
+    "instance producer bindings",
+    "composition in runtime",
+    "R2",
+    "D3 and human playability",
+    "spatial initialization",
+    "M04/M21 commit authority",
+    "M28 canonical fuel/gas stocks",
+    "transport, ecosystem, climate, maintenance calibration by actual regime"
+  ],
+  "scope": {
+    "G2_uids": 232,
+    "G2_candidate_ports": 160,
+    "G2_delta": "EMPTY"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "profile": "synthetic_r0_r1_p05h_v1",
+  "transport": {
+    "links": {"a-b": ["a", "b", 8, 2, 5, 1], "b-c": ["b", "c", 7, 1, 3, 0]},
+    "cargo": {"load": ["a", 6], "second": ["a", 4]},
+    "route": ["a-b", "b-c"],
+    "energy_j": 20
+  },
+  "elastic_traffic": {"duration_ticks": [3, 5], "capacity_per_tick": [3, 5], "volume": [2, 7], "grid_step": 0.001, "fixture_cost_power": 4},
+  "network": {"susceptance_pu": 10, "loads_pu": [0.2, 1.0, 1.9, 6.0, 9.0, 10.0], "dc_limits": {"angle_rad": 0.2, "relative_p_error": 0.01, "reactive_pu": 0.2}},
+  "ecology": {
+    "training": [[45, 80, 0.5, 0.3, 0.6], [60, 90, 0.9, 0.9, 0.9], [35, 90, 0.1, 0.9, 0.8], [35, 90, 0.9, 0.1, 0.8], [20, 90, 0.4, 0.6, 0.3], [50, 90, 0.8, 0.7, 0.9], [65, 92, 0.6, 0.9, 0.7]],
+    "validation": [[55, 90, 0.15, 0.5, 0.95], [66, 90, 0.4, 0.95, 0.3], [44, 99, 0.8, 0.4, 0.1]],
+    "test": [[50, 90, 0.0, 0.9, 0.8], [50, 90, 0.9, 0.0, 0.8], [50, 90, 0.9, 0.9, 0.0], [50, 90, 0.8, 0.9, 1.0], [50, 90, 0.8, 0.4, 1.0], [91, 91, 1.0, 1.0, 1.0]],
+    "growth_targets": {
+      "training": [2.67, 7.31, 1.04, 1.18, 1.64, 5.79, 5.05],
+      "validation": [1.32, 3.08, 0.97],
+      "test": [0.0, 0.0, 0.0, 6.24, 3.68, 0.0]
+    }
+  },
+  "maintenance": {
+    "ages": {"training": [1, 2, 4, 6, 8, 10], "validation": [1.5, 3, 5, 7, 9], "test": [0, 0.5, 12, 14, 16]},
+    "survival_targets": {"training": [0.99, 0.96, 0.86, 0.69, 0.53, 0.35], "validation": [0.98, 0.92, 0.76, 0.62, 0.44], "test": [1.0, 0.995, 0.23, 0.15, 0.07]},
+    "initial_wear": 5, "usage_per_tick": 2, "failure_wear": 10, "repair_ticks": 2
+  },
+  "thermal": {
+    "years": 150,
+    "carbon_fractions": [0.22, 0.28, 0.50],
+    "carbon_times_years": [null, 100.0, 12.0],
+    "teacher": {"feedback": 1.3, "surface_capacity": 7.5, "deep_capacity": 90.0, "exchange": 0.75},
+    "forcing_train": 2.0,
+    "forcing_validation": 1.2
+  },
+  "weather": {
+    "stations": ["USW00094728", "USW00023174", "USW00023234"],
+    "train": [2010, 2017],
+    "validation": [2018, 2020],
+    "test": [2021, 2024],
+    "metric": "RMSE in Celsius on midrange (TMAX+TMIN)/2",
+    "ridge": 0.001
+  }
+}

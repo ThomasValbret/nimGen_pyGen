@@ -1,0 +1,510 @@
+{
+  "status": "committed",
+  "trace": [
+    {
+      "case": "open",
+      "sample_tick": 0,
+      "state": {
+        "tick": 0,
+        "links": {
+          "a-b": {
+            "start": "a",
+            "end": "b",
+            "capacity": 8,
+            "duration": 2,
+            "energy": 5,
+            "loss": 1,
+            "available": true
+          },
+          "b-c": {
+            "start": "b",
+            "end": "c",
+            "capacity": 7,
+            "duration": 1,
+            "energy": 3,
+            "loss": 0,
+            "available": true
+          }
+        },
+        "custody": {
+          "second": [
+            "a",
+            4
+          ]
+        },
+        "trips": {
+          "load": {
+            "cargo": "load",
+            "route": [
+              "a-b",
+              "b-c"
+            ],
+            "destination": "c",
+            "quantity": 6,
+            "remaining": 3,
+            "loss": 1,
+            "admission_tick": 0
+          }
+        },
+        "energy": 12,
+        "lost": 0
+      }
+    },
+    {
+      "case": "open",
+      "sample_tick": 1,
+      "state": {
+        "tick": 1,
+        "links": {
+          "a-b": {
+            "start": "a",
+            "end": "b",
+            "capacity": 8,
+            "duration": 2,
+            "energy": 5,
+            "loss": 1,
+            "available": true
+          },
+          "b-c": {
+            "start": "b",
+            "end": "c",
+            "capacity": 7,
+            "duration": 1,
+            "energy": 3,
+            "loss": 0,
+            "available": true
+          }
+        },
+        "custody": {
+          "second": [
+            "a",
+            4
+          ]
+        },
+        "trips": {
+          "load": {
+            "cargo": "load",
+            "route": [
+              "a-b",
+              "b-c"
+            ],
+            "destination": "c",
+            "quantity": 6,
+            "remaining": 2,
+            "loss": 1,
+            "admission_tick": 0
+          }
+        },
+        "energy": 12,
+        "lost": 0
+      }
+    },
+    {
+      "case": "open",
+      "sample_tick": 2,
+      "state": {
+        "tick": 2,
+        "links": {
+          "a-b": {
+            "start": "a",
+            "end": "b",
+            "capacity": 8,
+            "duration": 2,
+            "energy": 5,
+            "loss": 1,
+            "available": true
+          },
+          "b-c": {
+            "start": "b",
+            "end": "c",
+            "capacity": 7,
+            "duration": 1,
+            "energy": 3,
+            "loss": 0,
+            "available": true
+          }
+        },
+        "custody": {
+          "second": [
+            "a",
+            4
+          ]
+        },
+        "trips": {
+          "load": {
+            "cargo": "load",
+            "route": [
+              "a-b",
+              "b-c"
+            ],
+            "destination": "c",
+            "quantity": 6,
+            "remaining": 1,
+            "loss": 1,
+            "admission_tick": 0
+          }
+        },
+        "energy": 12,
+        "lost": 0
+      }
+    },
+    {
+      "case": "open",
+      "sample_tick": 3,
+      "state": {
+        "tick": 3,
+        "links": {
+          "a-b": {
+            "start": "a",
+            "end": "b",
+            "capacity": 8,
+            "duration": 2,
+            "energy": 5,
+            "loss": 1,
+            "available": true
+          },
+          "b-c": {
+            "start": "b",
+            "end": "c",
+            "capacity": 7,
+            "duration": 1,
+            "energy": 3,
+            "loss": 0,
+            "available": true
+          }
+        },
+        "custody": {
+          "second": [
+            "a",
+            4
+          ],
+          "load": [
+            "c",
+            5
+          ]
+        },
+        "trips": {},
+        "energy": 12,
+        "lost": 1
+      }
+    },
+    {
+      "case": "open",
+      "sample_tick": 4,
+      "state": {
+        "tick": 4,
+        "links": {
+          "a-b": {
+            "start": "a",
+            "end": "b",
+            "capacity": 8,
+            "duration": 2,
+            "energy": 5,
+            "loss": 1,
+            "available": true
+          },
+          "b-c": {
+            "start": "b",
+            "end": "c",
+            "capacity": 7,
+            "duration": 1,
+            "energy": 3,
+            "loss": 0,
+            "available": true
+          }
+        },
+        "custody": {
+          "second": [
+            "a",
+            4
+          ],
+          "load": [
+            "c",
+            5
+          ]
+        },
+        "trips": {},
+        "energy": 12,
+        "lost": 1
+      }
+    },
+    {
+      "case": "closed_after_dispatch",
+      "sample_tick": 0,
+      "state": {
+        "tick": 0,
+        "links": {
+          "a-b": {
+            "start": "a",
+            "end": "b",
+            "capacity": 8,
+            "duration": 2,
+            "energy": 5,
+            "loss": 1,
+            "available": true
+          },
+          "b-c": {
+            "start": "b",
+            "end": "c",
+            "capacity": 7,
+            "duration": 1,
+            "energy": 3,
+            "loss": 0,
+            "available": true
+          }
+        },
+        "custody": {
+          "second": [
+            "a",
+            4
+          ]
+        },
+        "trips": {
+          "load": {
+            "cargo": "load",
+            "route": [
+              "a-b",
+              "b-c"
+            ],
+            "destination": "c",
+            "quantity": 6,
+            "remaining": 3,
+            "loss": 1,
+            "admission_tick": 0
+          }
+        },
+        "energy": 12,
+        "lost": 0
+      }
+    },
+    {
+      "case": "closed_after_dispatch",
+      "sample_tick": 1,
+      "state": {
+        "tick": 1,
+        "links": {
+          "a-b": {
+            "start": "a",
+            "end": "b",
+            "capacity": 8,
+            "duration": 2,
+            "energy": 5,
+            "loss": 1,
+            "available": true
+          },
+          "b-c": {
+            "start": "b",
+            "end": "c",
+            "capacity": 7,
+            "duration": 1,
+            "energy": 3,
+            "loss": 0,
+            "available": false
+          }
+        },
+        "custody": {
+          "second": [
+            "a",
+            4
+          ]
+        },
+        "trips": {
+          "load": {
+            "cargo": "load",
+            "route": [
+              "a-b",
+              "b-c"
+            ],
+            "destination": "c",
+            "quantity": 6,
+            "remaining": 2,
+            "loss": 1,
+            "admission_tick": 0
+          }
+        },
+        "energy": 12,
+        "lost": 0
+      }
+    },
+    {
+      "case": "closed_after_dispatch",
+      "sample_tick": 2,
+      "state": {
+        "tick": 2,
+        "links": {
+          "a-b": {
+            "start": "a",
+            "end": "b",
+            "capacity": 8,
+            "duration": 2,
+            "energy": 5,
+            "loss": 1,
+            "available": true
+          },
+          "b-c": {
+            "start": "b",
+            "end": "c",
+            "capacity": 7,
+            "duration": 1,
+            "energy": 3,
+            "loss": 0,
+            "available": true
+          }
+        },
+        "custody": {
+          "second": [
+            "a",
+            4
+          ]
+        },
+        "trips": {
+          "load": {
+            "cargo": "load",
+            "route": [
+              "a-b",
+              "b-c"
+            ],
+            "destination": "c",
+            "quantity": 6,
+            "remaining": 2,
+            "loss": 1,
+            "admission_tick": 0
+          }
+        },
+        "energy": 12,
+        "lost": 0
+      }
+    },
+    {
+      "case": "closed_after_dispatch",
+      "sample_tick": 3,
+      "state": {
+        "tick": 3,
+        "links": {
+          "a-b": {
+            "start": "a",
+            "end": "b",
+            "capacity": 8,
+            "duration": 2,
+            "energy": 5,
+            "loss": 1,
+            "available": true
+          },
+          "b-c": {
+            "start": "b",
+            "end": "c",
+            "capacity": 7,
+            "duration": 1,
+            "energy": 3,
+            "loss": 0,
+            "available": true
+          }
+        },
+        "custody": {
+          "second": [
+            "a",
+            4
+          ]
+        },
+        "trips": {
+          "load": {
+            "cargo": "load",
+            "route": [
+              "a-b",
+              "b-c"
+            ],
+            "destination": "c",
+            "quantity": 6,
+            "remaining": 1,
+            "loss": 1,
+            "admission_tick": 0
+          }
+        },
+        "energy": 12,
+        "lost": 0
+      }
+    },
+    {
+      "case": "closed_after_dispatch",
+      "sample_tick": 4,
+      "state": {
+        "tick": 4,
+        "links": {
+          "a-b": {
+            "start": "a",
+            "end": "b",
+            "capacity": 8,
+            "duration": 2,
+            "energy": 5,
+            "loss": 1,
+            "available": true
+          },
+          "b-c": {
+            "start": "b",
+            "end": "c",
+            "capacity": 7,
+            "duration": 1,
+            "energy": 3,
+            "loss": 0,
+            "available": true
+          }
+        },
+        "custody": {
+          "second": [
+            "a",
+            4
+          ],
+          "load": [
+            "c",
+            5
+          ]
+        },
+        "trips": {},
+        "energy": 12,
+        "lost": 1
+      }
+    }
+  ],
+  "traffic_alternatives": [
+    {
+      "volume_per_tick": 2,
+      "primary_closed": false,
+      "wardrop_new_flow_primary": 2,
+      "wardrop_new_flow_secondary": 0,
+      "logit_secondary_probability_for_new_request": 0.1966432983427895,
+      "event_first_dispatch_delay": 3,
+      "event_in_flight_policy": "advance",
+      "secondary_capacity_shortfall": 0
+    },
+    {
+      "volume_per_tick": 2,
+      "primary_closed": true,
+      "wardrop_new_flow_primary": 0.0,
+      "wardrop_new_flow_secondary": 2,
+      "logit_secondary_probability_for_new_request": 1.0,
+      "event_first_dispatch_delay": null,
+      "event_in_flight_policy": "wait_same_route",
+      "secondary_capacity_shortfall": 0
+    },
+    {
+      "volume_per_tick": 7,
+      "primary_closed": false,
+      "wardrop_new_flow_primary": 3.1670000000000003,
+      "wardrop_new_flow_secondary": 3.8329999999999997,
+      "logit_secondary_probability_for_new_request": 0.4997659929471194,
+      "event_first_dispatch_delay": 3,
+      "event_in_flight_policy": "advance",
+      "secondary_capacity_shortfall": 0
+    },
+    {
+      "volume_per_tick": 7,
+      "primary_closed": true,
+      "wardrop_new_flow_primary": 0.0,
+      "wardrop_new_flow_secondary": 7,
+      "logit_secondary_probability_for_new_request": 1.0,
+      "event_first_dispatch_delay": null,
+      "event_in_flight_policy": "wait_same_route",
+      "secondary_capacity_shortfall": 2
+    }
+  ]
+}

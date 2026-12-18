@@ -1,0 +1,1601 @@
+G1R: exact normative delta and handoff, plus selected readback of decisions and scheduler / P04 (not complete registry).
+
+# G1R — delta normatif v1
+
+2026-12-15. Les comparaisons et alternatives P01 restent intégralement consultables au commit 0588e041a21edd2d6e39085c030ea6800ec1dd18. La délégation logique du §1 et §6 bis autorise ces ratifications de portée limitée. Ne pas modifier le moteur ou les registres historiques par simple changement de statut.
+
+## P01-A01 — Identités, création, fusion, scission et extinction
+
+UID séparés, immuables, filiation, tombstones, création/extinction et transfert explicite des engagements; pas de clé naturelle ou empreinte de l'état courant.
+
+E4 et D01; renommage et homonymie réfutent clés naturelles. Maintenir UID existants.
+
+Ouvert : émission UID, continuation de fusion.
+
+## P01-A02 — Ontologie: objet, relation, processus, agrégat, vue
+
+Objet/relation/processus/agrégat/vue typés selon rôle; une vue ne détient pas une seconde valeur canonique; couche et résolution distinctes.
+
+E3/E6/E8 excluent doublon de stock et emboîtement universel; institution porteuse d'engagement autonome possible.
+
+Ouvert : stockage et matérialisation par famille.
+
+## P01-A03 — Propriétaire unique d'état, appartenances multiples et temporalité
+
+Une autorité logique de commit et une représentation comptée par clé et intervalle; propositions et appartenances multiples sous cardinalité déclarée; transfert atomique.
+
+E6/E8 et D02; deux écritures non résolues doublent les comptes; plusieurs consentements n'impliquent pas plusieurs états.
+
+Ouvert : autorités d'instance/cardinalités métier.
+
+## P01-A04 — Faits engagés, croyances, prévisions, latents
+
+Fait engagé daté, assertion/croyance, prévision et latent distincts; corrections datées ou branches, contraintes persistantes et accès/canal/réception versionnés.
+
+E7 stipule quatre catégories; les confondre rend les faits révisables par affichage.
+
+Ouvert : incertitude et matérialisation.
+
+## P01-A05 — Autorité, provenance et vérité institutionnelle
+
+Séparer vérité, émetteur/provenance, propriétaire de commit, droits/mandat/capacité et audience; valeur absente reste absente.
+
+E7/E10; sonde P01 port global auteur ne confère pas droits à l'incarné.
+
+Ouvert : émetteurs, accès et droits par mécanisme.
+
+## P01-A06 — Conservation différenciée, unités et arrondis
+
+Bilans typés exacts dans les unités déclarées, contreparties/transit/résidus explicites; population, dette, droits, savoir, attachement et énergie ont contrats distincts; aucun epsilon global pour bilan exact.
+
+E8; b2.3 frontière gelée dérive malgré solveurs locaux exacts; copier savoir ne le soustrait pas.
+
+Ouvert : quanta, conversion, domaines et modèles physiques.
+
+## P01-A07 — Ordre causal partiel et contentions simultanées
+
+Ordre causal partiel; parent avant enfant, dates locales dérivées, conflits résolus par politique sémantique ou conjointement avant commit. SCC algébriques distinctes des rétroactions retardées.
+
+E4/E9; lots v2 retardent gardes, B03 ordre naïf change gagnant, b2.3 racines multiples.
+
+Ouvert : priorités métier, égalités, politiques calendrier/solveur.
+
+## P01-A08 — Contrat des mécanismes et engagement atomique
+
+Mécanisme versionné; lectures/droits vérifiés, propositions puis commit atomique ou rejet sans mutation; échec d'une action admissible peut consommer via événement engagé. Notifications après commit.
+
+E1/E6/E10; b2.2 tests négatifs droits/parents/versions/échéances et b2.3 refus tardif.
+
+Ouvert : adaptateurs, code interne, ports d'instance.
+
+## P01-A09 — Adressage RNG sémantique et déterminisme
+
+Adresse RNG logique typée, stable, occurrence et rôles, domaines/versions séparés; bits et distribution distincts. D1/D2/D3 séparés; pas de flux global consommé selon le parcours.
+
+E4; permutations v2, KAT Python/C; noms et concaténation ambiguë réfutés; changement PRNG change trajectoire.
+
+Ouvert : algorithme natif, distributions complexes, D3.
+
+## P01-A10 — Lois du monde, politiques d'agents, paramètres ludiques, état initial
+
+Invariant, loi versionnée (même fictionnelle), politique agent, état initial, paramètre ludique non causal et audit distincts. Lore possible non garanti, aucune date scriptée comme cause suffisante.
+
+E1/E2/E5/E10/E12 excluent une loi par mode et découverte forcée.
+
+Ouvert : coefficients, règles fictives, politiques, scénarios.
+
+## P01-A11 — Action incarnée, délégation et intervention d'auteur
+
+Incarnation par défaut; action avec acteur, mandat, primitive, cible, capacité, information accessible, date et délai; délégation révocable limitée; auteur/fixture séparés; observation active causale.
+
+E3/E7/E9; port global auteur P01 ne prouve pas pouvoir joueur.
+
+Ouvert : prises abstraites, instruments, latences.
+
+## P01-A12 — Compatibilité des versions et extension
+
+Manifeste versionne données, loi, protocole, résolution, ordre, numérique, RNG et sérialisation; correction, migration et changement de loi distingués. Extension indépendante préserve hors cône déclaré. Historique/branches conservés.
+
+E4/E11; KAT ne prouve pas distributions; changement profil modifie bits.
+
+Ouvert : format, maintien versions, compaction et coûts.
+
+## P01-A13 — Neutralité, résolution et génération à la demande (Q15)
+
+Lecture passive sans effet sur futur à livre/politique fixés; R0 replay, R1 exact, R2 fort si commutation, faible seulement sous seuils joints ET interventionnels préenregistrés. Autorité/résidu transférés atomiquement.
+
+E1/E4/E6/E7 et contre-exemple analytique P04 marges égales effets 100/50/0; témoin observation rapporté.
+
+Ouvert : suffisance R2, seuils/hystérésis, lift et coûts.
+
+## P01-A14 — Axiome d'incidence: deux facteurs, graphe causal, témoins
+
+Événement endogène: émetteur/version, parents pertinents, date et cause traçable; import t0 frontière sourcée; échéance liée à engagement. Alias/références sans effet non comptés. Revendication jouable exige témoin incarné apparié; médiation exige contrôle.
+
+E5/E9/E10/E12; P01 I24/I26/I29 et sonde alias, échéance ne demande pas deux tirages.
+
+Ouvert : témoins effectifs et couverture; arité A20.
+
+## P01-A15 — Profil numérique et encodage
+
+Exactitude selon dimension/quantum pour bilans; conversions, arrondi, résidu, overflow et ordre déclarés. Approximation continue séparée avec budget justifié.
+
+E8/E10; fixe biaisé, Euler rationnel sensible subdivision, binary64 non-associatif; pas de format universel.
+
+Ouvert : format de production, précision/arrondi, accumulations, budget.
+
+## P01-A16 — Critères de promotion/démotion et équivalence faible
+
+Promotion/démotion seulement sous politique déclarée et R1 exact; R2 mesuré par famille, jamais induite par consultation passive. Marges seules insuffisantes en général.
+
+E6 I07/I28; contre-exemple analytique P04 et routage G2.
+
+Ouvert : représentations, seuils, hystérésis, coûts.
+
+## P01-A17 — Règles de contention et horloges
+
+Temps causal entier canonique avec origine/quantum versionnés; microstep et phase distincts, conflits explicites; horizon borné par garde/échéance/validité. Aucun moteur ni priorité unique.
+
+E4; v2 int64 µs tient sur horizon; B01/B06 et b2.3 seuils/clôture. Ordre mémoire éliminé.
+
+Ouvert : priorités, calendrier, granularité et moteurs.
+
+## P01-A18 — Prises abstraites et instruments de jeu
+
+Prise abstraite exige identité, mandat, porteur de conséquences, portée et accès. Décisions significatives via alternatives incarnées admissibles, temps actif distinct.
+
+E3/E9; nécessaire, pas validation humaine ni préférence ludique.
+
+Ouvert : prise abstraite, métriques, seuils et tests humains.
+
+## P01-A19 — Émission des UID et migration/compaction
+
+Émission UID sans réutilisation/alias; branche/migration explicite et journal/références lisibles. Compaction préserve engagements et rejeu requis.
+
+E4/E11 et D01; alternatives stables non départagées.
+
+Ouvert : allocateur distribué, coût, rétention, migration concrète.
+
+## P01-A20 — Portée de l'axiome à deux facteurs
+
+Minimum causal dur: cause effective traçable pour mécanisme ordinaire, héritage explicite pour échéance/copie/initialisation; deux facteurs seulement si distincts/effectifs et requis par famille. Monofactoriel justifié admissible. Aucune arité universelle artificielle.
+
+I24/I29 et sonde alias; F(x)=x et échéance engagée réfutent strict deux nouveaux facteurs. L'hybride permet seuil strict local.
+
+Ouvert : arité et témoins par mécanisme, validation effective.
+
+## P01-D01 — Clés immuables
+
+Principe UID immuable et renommage cosmétique sans changement de gagnant validé le 13/12; pas décision d'application moteur
+
+Acquis historique P01 conservé sans extension.
+
+Ouvert : aucune extension du périmètre historique.
+
+## P01-D02 — Autorités du registre individuel
+
+60 canoniques, 93 vues, 3 paramètres, 2 instruments pour les 158 fiches arbitrées; aucune extrapolation aux autres couches
+
+Acquis historique P01 conservé sans extension.
+
+Ouvert : aucune extension du périmètre historique.
+
+Critères, alternatives, contre-exemples et preuves dans ../decision_register.jsonl. G1R n'est pas validation du moteur, des modèles ou de la jouabilité humaine.
+
+
+===== exact handoff/P05.json =====
+{
+  "version": "P03R.v1",
+  "consumer": "P05",
+  "parents": {
+    "G1": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+    "G2": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+    "P03": "e0bfb5a1f76846752f42ff6610413cce8c8ea802",
+    "P03b": "080ee489282d1237e1f4dea136e9004da2dd7564",
+    "P04": "2e7a104349191e543ad5aaa5e89c81e4b0774319"
+  },
+  "imports": [
+    "../G1R/KEEP.json",
+    "../decision_register.jsonl",
+    "../G1R/invariants.json",
+    "../mechanism_scheduler_matrix.jsonl",
+    "../contracts/execution_contract.json",
+    "../contracts/time_contract.json",
+    "../contracts/rng_contract.json",
+    "../contracts/numeric_contract.json",
+    "../contracts/coupling_contract.json"
+  ],
+  "legacy": [
+    {
+      "commit": "e0bfb5a1f76846752f42ff6610413cce8c8ea802",
+      "path": "audit/P03/v2/interfaces/P05_function_interface.json",
+      "git_blob_sha": "b056e84ae96586dc5383a71aa9995acd31ec162f"
+    },
+    {
+      "commit": "080ee489282d1237e1f4dea136e9004da2dd7564",
+      "path": "audit/P03_b/contracts/kernel_execution_b.json",
+      "git_blob_sha": "399ed5499d78b3af04eb0be43de3f8aa4b3de2c8"
+    }
+  ],
+  "qualification": "D principles; implementation/production open",
+  "signature": "propose(context, immutable versioned reads, params, now, requested_horizon, semantic draws) -> TransitionProposal + HorizonCertificate",
+  "source_worklist": {
+    "commit": "080ee489282d1237e1f4dea136e9004da2dd7564",
+    "path": "audit/P03_b/b2_4/adapter_worklist.jsonl",
+    "git_blob_sha": "07519c1320cad6394e1baaa301940efd8cd917a7"
+  },
+  "temporal_overlay": {
+    "commit": "080ee489282d1237e1f4dea136e9004da2dd7564",
+    "path": "audit/P03_b/b2_4/temporal_overlay.jsonl",
+    "git_blob_sha": "8c53b1530882c0e9e35110fac297b1ea3a245543"
+  },
+  "requirements": [
+    "37 targets remain blocked; 175 transition adapter inputs open",
+    "output-specific law, units, sampled version, prior state, validity, owner, guard/error contract",
+    "declare discrete recurrence vs ODE approximation; no generic parental scores",
+    "offline fitting only; refuse unresolved authority, units, nonconvergence and missed guard"
+  ],
+  "RETEST": [
+    "G1 structure and semantic checks",
+    "bounds, unit/authority, partition sensitivity, interventions, replay"
+  ],
+  "OPEN": [
+    "all business laws/calibration, per-quantity tolerances"
+  ]
+}
+
+
+# G1R / P04 — extraits documentaires vérifiés le 17 décembre 2026
+
+Les lignes ci-dessous sont une projection documentaire des fichiers distants, non un remplacement de leurs schémas ou une ratification supplémentaire. Les contrats G2 et les interfaces P04x sont fournis séparément. Les 13 familles sont exactement celles de la présélection P05-H et de ses frontières.
+
+## Décisions complémentaires G1R
+
+Source : `6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa:audit/P03_reconciliation/v1/decision_register.jsonl` (blob `83cbfaef13ee9bc4d76572475407f249090f5ba9`). Les cinq lignes ont statut D, mode LOGICAL_DELEGATION, limite commune « Contrat de référence; production/D3/R2 non certifiées ». Révision : « Nouvelle contre-preuve dure ou profil mieux justifié; migration versionnée. »
+
+| ID | Portée exacte | Résidu A |
+|---|---|---|
+| P03R-D01 | int64 µs non négatif depuis origine physique explicite; entier décimal canonique à l'échange; séparer microstep et phase. Profil de référence réversible, pas loi de toute dynamique. | sous-µs, calendriers, granularité par domaine |
+| P03R-D02 | KEEP SHA256 v2 pour relecture historique; nouveau profil SHA256 typé séparé pour tests de frontière. Interdit de remplacer les bits historiques silencieusement. | Philox/Threefry/BLAKE2b candidats; décision native P08; distributions complexes |
+| P03R-D03 | Accepter DES, intégration/gardes, fixe/multirate, semi-Markov/hazard, bilan/solveur conjoint. Déclarer loi et limites; pas de moteur unique. | profils de production, tolérances, performances et conflits |
+| P03R-D04 | Qualifier versions et temps; préserver 335 lignes b2.4 et G2; résoudre vraie boucle sur snapshot, transfert partagé, domaine/résidu/convergence/sélection; refus sinon. | équations, autorité d'instance, résidu numérique admissible |
+| P03R-D05 | Checkpoint conserve état/journal, ancres, résidus, échéances, occurrences, hazard résiduel, âge actif et versions. Rollback avant commit, notification après. Lecture passive non causale. | crash réel, distribution, R2, autorité d'instance |
+
+## Matrice scheduler et frontières P04
+
+Sources : `6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa:audit/P03_reconciliation/v1/mechanism_scheduler_matrix.jsonl` (blob `300637ff6a483245f3f45412ab7700af698a8b7c`) et `9fb1c032d4410293086d6b88a503efb9ea2cad97:audit/P04/v2/boundary_ports.json` (blob `3dd9815c5883793d78eaa613f0ea213f19e0d5ab`). Pour chaque ligne : `R_FAMILY_PROFILE_NOT_PRODUCTION_VALIDATED`, `R_FAMILY_CANDIDATES_RETAINED_NOT_PRODUCTION_VALIDATED`, `OPEN_INSTANCE_AUTHORITY_AND_LAW`, `KEEP_G2_UID_AND_PORTS`. P04 : `R_STRUCTURAL_NOT_EXECUTED`, `authority_instance=OPEN`, `delta=KEEP_STRUCTURAL`, `legacy_time_rng=P03.v2.0-candidate`, `adapter=G1R explicit phase map, interval/prior state, preserve legacy RNG`, `resolution=OPEN`.
+
+| M | UID | Candidats scheduler (P03_b) | Discriminant | Référence synthétique |
+|---|---|---|---|---|
+| M02 | p02:d4320f7a55dbe4fc | DES, multirate, balance solver | Exact mass/energy boundary, delayed completion, reaction regime | — |
+| M03 | p02:d432107a55dbe6af | DES semantic batch, synchronous semantic batch | Same-time conflict policy, capacity, no traversal bias | B02, B03, A04 |
+| M04 | p02:d4320d7a55dbe196 | DES, hybrid trajectory | Transit ownership, interruptions, no teleportation | B04, A04 |
+| M05 | p02:d4320e7a55dbe349 | hazard inversion, DES, semi-Markov | Persist residual risk; correlated failures; repair resources | B04, A04 |
+| M06 | p02:d4320b7a55dbde30 | multirate, DES, threshold integration | Cumulative wear, inspection deadlines, threshold crossings | — |
+| M21 | p02:d42b867a55d69083 | DES, hybrid transport | Identity and residence, no double population | — |
+| M23 | p02:d42b887a55d693e9 | SSA, ODE, multirate, constrained balance | Extinction, resource regeneration and coupling | — |
+| M24 | p02:d42b897a55d6959c | multirate integration, event-aware exposure | Flux units, thresholds and coupling | — |
+| M25 | p02:d42b8a7a55d6974f | DES stages, continuous progress | Material/work budgets, obligations, failure | — |
+| M28 | p02:d42b8d7a55d69c68 | hybrid trajectory, DES, local clocks | Positive propagation delay and causality | — |
+| M29 | p02:d42b8e7a55d69e1b | hazard integration, DES, coupled threshold | Common-cause correlation and coordination | — |
+| M36 | p02:d42e8d7a55d8d23f | analytic/ODE, multirate, DES | Aging, spoilage and losses as explicit flows | — |
+| M39 | p02:d42e927a55d8dabe | algebraic balance, ODE, event-aware hybrid | SCC solve convergence, topology events and exact boundary units | — |
+
+La worklist de 37 cibles `adapter_worklist.jsonl` (blob 07519c1320cad6394e1baaa301940efd8cd917a7) a été lue : les 37 sorties sont individuelles (cognition, affects, habitudes, charge pathogène, conscience, besoins). Elles ne deviennent pas OWNED H parce qu'une exposition ou une mobilité figure parmi leurs parents. Pour les interfaces réellement partagées, appliquer le rôle temporel exact et conserver les ouvertures. Aucun refit ni résolution de ces 37 cibles ici.
+
+## P04 — profils vérifiés, non certifiés
+
+Source : `9fb1c032d4410293086d6b88a503efb9ea2cad97:audit/P04/v2/representation_contracts.jsonl` (blob `188017c7016c196190bc7b11057a2b8763c07d15`). Les 12 profils ont `R_KEEP_NOT_CERTIFIED`, `authority_instance=OPEN`, `budget_R2=null`. Colonnes tirées des profils distants.
+
+| Profil | Autorité | Résidu | Project | Lift | Invariants durs | Observables | Erreur | Latence | Hystérésis |
+|---|---|---|---|---|---|---|---|---|---|
+| anchor | source bearer/reference + validity | disjoint if partitioned | index/count as views | recover UID or reject | UID/references/commitments | reachability/churn | 0 committed; R2 open | dated link + barrier | pin live references |
+| ledger | owner/key/unit; distinguish custody/account | exact additive residual only if valid dimension | typed sums | constrained integer allocation or reject | balance/counterparty/reservation | balance, shortage, tails | 0 committed; R2 open | commit/physical arrival | pin reserved lots/accounts |
+| joint | source bearer; unresolved roles remain open | joint strata, denominator | joint distribution/path state | condition on facts and fixed realization or reject | facts/units/deadlines | joints, tails, paired interventions | R2 open | horizon/guard | guard, rare event, error; thresholds open |
+| graph | relation/record owner + interval | anchored endpoints/cross-boundary edges | typed topology/mixing | preserve edges, condition anonymous graph | committed edges/rights | path, exposure, intervention reach | 0 committed; R2 open | channel delay | pin active commitments |
+| field | cell/compartment/operator | integrated quantities and disjoint geometry | conservative integrals/flux | constrained field or reject | balance/geometry | extrema/flux/crossing | 0 committed; discretization open | physical horizon | guards/gradients; thresholds open |
+| flow | source transition/producer; not stock | integral + rounding residual | integrate by window/unit/sign | recover committed transfer; no assumed inverse | committed flows/units | peaks, delay, totals | 0 committed; rate error open | boundary/arrival | pin pending transfer |
+| view | producer; no independent write | not stock/population | pure versioned read | source reference or reject | no canonical write | denominator/coverage/error | neutrality exact; measurement R2 open | source vs receipt time | cache only |
+| initial | versioned constraint/rule/input | constraint/provenance, not runtime stock | expose revision | synthesis under constraints or reject | initial facts/hard constraints | feasibility, marginals, joints | hard exact; uncertainty open | snapshot/version | not applicable unless instantiated |
+| event | event/owning transition registry | pending IDs/parents/hazard | event summary, journal retained | restore deadline and risk budget | once-only commit and timing | frequency/rare events/replay | 0 loss; aggregate risk open | P03 next_boundary | pin pending effects |
+| act | actor proposes; owner commits | intent not stock | admissible action view | bind target and mandate or reject | rights/no rejected effects | availability and intervention | exact authority; R2 open | proposal/commit | pin active request |
+| operator | versioned contract not state authority | owned input/output | typed ports/observable | bind exact ports or reject | authority/parents/no duplicate effects | closure and differential tests | R2 open | P03 advance/boundary | per-mechanism guards open |
+| open | unresolved | unspecified | diagnostic only | blocked | UID/provenance/no unauthorized write | binding gaps | open | open | open |
+
+P04 v2 au commit 9fb1c032 est deux commits en avance sur 65716604 et aucun fichier modifié/supprimé dans le diff consulté : ajouts de récupération exacte et des reçus. Le reçu de récupération ci-joint est prioritaire sur les anciennes mentions de rapport original P04 v2 absent de Git. Aucun nouvel arbitrage D. Les preuves P04/P04x originales historiques restent non retrouvées. La reconstruction P04x n'est pas l'archive originale.
+
+
+===== P04inputs / LH_P04_inputs/G2_snapshot/audit/P01/identity_and_authority.schema.json =====
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:lost-humanity:p01:identity-authority:0.1",
+  "title": "P01 candidate logical identity and authority exchange",
+  "description": "R/A, not ratified. Logical normalized records, not storage design. Temporal ordering, uniqueness, referential integrity, conservation and cross-record consistency require semantic oracle and actual traces.",
+  "type": "object",
+  "properties": {
+    "contract_version": {
+      "const": "P01-0.1"
+    },
+    "world_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "branch_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "protocol_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "identities": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/identity"
+      }
+    },
+    "authorities": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/authority"
+      }
+    },
+    "memberships": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/membership"
+      }
+    },
+    "representations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/representation"
+      }
+    },
+    "source_mappings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/mapping"
+      }
+    }
+  },
+  "required": [
+    "contract_version",
+    "world_id",
+    "branch_id",
+    "protocol_id",
+    "identities",
+    "authorities",
+    "memberships",
+    "representations",
+    "source_mappings"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "time": {
+      "type": "object",
+      "properties": {
+        "tick": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "phase": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "tick",
+        "phase"
+      ],
+      "additionalProperties": false
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "document": {
+          "type": "string",
+          "minLength": 1
+        },
+        "snapshot": {
+          "type": "string",
+          "minLength": 1
+        },
+        "registry": {
+          "type": "string",
+          "minLength": 1
+        },
+        "local_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "document",
+        "snapshot",
+        "registry",
+        "local_id"
+      ],
+      "additionalProperties": false
+    },
+    "key": {
+      "type": "object",
+      "properties": {
+        "world_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "subject_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "schema_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "domain": {
+          "type": "string",
+          "minLength": 1
+        },
+        "indices": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "world_id",
+        "subject_id",
+        "schema_id",
+        "domain",
+        "indices"
+      ],
+      "additionalProperties": false
+    },
+    "interval": {
+      "type": "object",
+      "properties": {
+        "start": {
+          "$ref": "#/$defs/time"
+        },
+        "end": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "additionalProperties": false
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "observed",
+            "estimated",
+            "extrapolated",
+            "invented",
+            "learned",
+            "missing",
+            "derived"
+          ]
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "method": {
+          "type": "string",
+          "minLength": 1
+        },
+        "domain": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "kind",
+        "source",
+        "revision",
+        "method",
+        "domain"
+      ],
+      "additionalProperties": false
+    },
+    "identity": {
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "namespace": {
+          "type": "string",
+          "enum": [
+            "schema",
+            "instance",
+            "event",
+            "mechanism",
+            "authority",
+            "obligation"
+          ]
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "object",
+            "relation",
+            "process",
+            "aggregate",
+            "view",
+            "schema",
+            "event",
+            "mechanism",
+            "authority",
+            "obligation"
+          ]
+        },
+        "created": {
+          "$ref": "#/$defs/time"
+        },
+        "creation_evidence": {
+          "type": "string",
+          "minLength": 1
+        },
+        "retired": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "predecessors": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source"
+          }
+        }
+      },
+      "required": [
+        "uid",
+        "namespace",
+        "role",
+        "created",
+        "creation_evidence",
+        "retired",
+        "predecessors",
+        "sources"
+      ],
+      "additionalProperties": false
+    },
+    "authority": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "$ref": "#/$defs/key"
+        },
+        "owner_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "interval": {
+          "$ref": "#/$defs/interval"
+        },
+        "evidence_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "key",
+        "owner_id",
+        "interval",
+        "evidence_id"
+      ],
+      "additionalProperties": false
+    },
+    "membership": {
+      "type": "object",
+      "properties": {
+        "relation_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "subject_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "slot": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exclusive": {
+          "type": "boolean"
+        },
+        "interval": {
+          "$ref": "#/$defs/interval"
+        },
+        "evidence_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "relation_id",
+        "subject_id",
+        "target_id",
+        "slot",
+        "exclusive",
+        "interval",
+        "evidence_id"
+      ],
+      "additionalProperties": false
+    },
+    "representation": {
+      "type": "object",
+      "properties": {
+        "aggregate_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "profile": {
+          "type": "string",
+          "minLength": 1
+        },
+        "anchors": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "residual_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "total_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "residual_exclusion_evidence": {
+          "type": "string",
+          "minLength": 1
+        },
+        "commitments": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "pending": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "fact_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "evidence_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "aggregate_id",
+        "profile",
+        "anchors",
+        "residual_count",
+        "total_count",
+        "residual_exclusion_evidence",
+        "commitments",
+        "pending",
+        "fact_ids",
+        "evidence_id"
+      ],
+      "additionalProperties": false
+    },
+    "mapping": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "target": {
+          "$ref": "#/$defs/source"
+        },
+        "relation": {
+          "type": "string",
+          "enum": [
+            "candidate",
+            "alias",
+            "distinct",
+            "projection",
+            "extension",
+            "derived"
+          ]
+        },
+        "reviewed": {
+          "type": "boolean"
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "source",
+        "target",
+        "relation",
+        "reviewed",
+        "evidence"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
+
+
+===== P04inputs / LH_P04_inputs/G2_snapshot/audit/P01/transition_contract.schema.json =====
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:lost-humanity:p01:transition:0.1",
+  "title": "P01 candidate transition exchange",
+  "description": "Logical evidence contract; does not choose execution architecture, clock unit, scheduler, RNG implementation, or storage. Schema acceptance is not semantic compliance.",
+  "type": "object",
+  "properties": {
+    "contract_version": {
+      "const": "P01-0.1"
+    },
+    "world_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "branch_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "protocol_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "resolution_policy_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "transition_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "at": {
+      "$ref": "#/$defs/time"
+    },
+    "mechanism": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "uid": {
+              "type": "string",
+              "minLength": 1
+            },
+            "revision": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "uid",
+            "revision"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "trigger": {
+      "$ref": "#/$defs/trigger"
+    },
+    "action": {
+      "$ref": "#/$defs/action"
+    },
+    "reads": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/read"
+      }
+    },
+    "preconditions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/condition"
+      }
+    },
+    "rights": {
+      "$ref": "#/$defs/condition"
+    },
+    "rng": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/draw"
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "proposed",
+        "committed",
+        "rejected"
+      ]
+    },
+    "writes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/write"
+      }
+    },
+    "flows": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/flow"
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/event"
+      }
+    },
+    "pending": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/deadline"
+      }
+    },
+    "invalidates": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "provenance": {
+      "$ref": "#/$defs/provenance"
+    }
+  },
+  "required": [
+    "contract_version",
+    "world_id",
+    "branch_id",
+    "protocol_id",
+    "resolution_policy_id",
+    "transition_id",
+    "at",
+    "mechanism",
+    "trigger",
+    "action",
+    "reads",
+    "preconditions",
+    "rights",
+    "rng",
+    "status",
+    "writes",
+    "flows",
+    "events",
+    "pending",
+    "invalidates",
+    "provenance"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "rejected"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "writes": {
+            "maxItems": 0
+          },
+          "flows": {
+            "maxItems": 0
+          },
+          "events": {
+            "maxItems": 0
+          },
+          "pending": {
+            "maxItems": 0
+          },
+          "invalidates": {
+            "maxItems": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "committed"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "rights": {
+            "properties": {
+              "satisfied": {
+                "const": true
+              }
+            }
+          },
+          "preconditions": {
+            "items": {
+              "properties": {
+                "satisfied": {
+                  "const": true
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "time": {
+      "type": "object",
+      "properties": {
+        "tick": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "phase": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "tick",
+        "phase"
+      ],
+      "additionalProperties": false
+    },
+    "key": {
+      "type": "object",
+      "properties": {
+        "world_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "subject_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "schema_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "domain": {
+          "type": "string",
+          "minLength": 1
+        },
+        "indices": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "world_id",
+        "subject_id",
+        "schema_id",
+        "domain",
+        "indices"
+      ],
+      "additionalProperties": false
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "observed",
+            "estimated",
+            "extrapolated",
+            "invented",
+            "learned",
+            "missing",
+            "derived"
+          ]
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "method": {
+          "type": "string",
+          "minLength": 1
+        },
+        "domain": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "kind",
+        "source",
+        "revision",
+        "method",
+        "domain"
+      ],
+      "additionalProperties": false
+    },
+    "condition": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "satisfied": {
+          "type": "boolean"
+        },
+        "evidence_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "satisfied",
+        "evidence_id"
+      ],
+      "additionalProperties": false
+    },
+    "trigger": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "initial",
+            "external",
+            "endogenous",
+            "deadline",
+            "derived"
+          ]
+        },
+        "parent_event_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "evidence_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "schedule_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "parent_event_ids",
+        "evidence_id",
+        "schedule_id"
+      ],
+      "additionalProperties": false
+    },
+    "action": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "const": "incarnated"
+            },
+            "actor_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "mandate_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "capability_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "operation": {
+              "type": "string",
+              "minLength": 1
+            },
+            "targets": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "information_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "mode",
+            "actor_id",
+            "mandate_id",
+            "capability_id",
+            "operation",
+            "targets",
+            "information_ids"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "const": "author"
+            },
+            "author_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "operation": {
+              "type": "string",
+              "minLength": 1
+            },
+            "ledger_entry_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "targets": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "mode",
+            "author_id",
+            "operation",
+            "ledger_entry_id",
+            "targets"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "const": "system"
+            },
+            "mechanism_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "operation": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "mode",
+            "mechanism_id",
+            "operation"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "read": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "$ref": "#/$defs/key"
+        },
+        "expected_revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "actual_revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "key",
+        "expected_revision",
+        "actual_revision",
+        "evidence_id"
+      ],
+      "additionalProperties": false
+    },
+    "write": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "$ref": "#/$defs/key"
+        },
+        "authority_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "owner_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expected_revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "new_revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {},
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
+      },
+      "required": [
+        "key",
+        "authority_id",
+        "owner_id",
+        "expected_revision",
+        "new_revision",
+        "value",
+        "provenance"
+      ],
+      "additionalProperties": false
+    },
+    "flow": {
+      "type": "object",
+      "properties": {
+        "account_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dimension_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unit_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "quantity": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "internal",
+            "boundary_in",
+            "boundary_out",
+            "transform",
+            "rounding"
+          ]
+        },
+        "transfer_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "event_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "account_id",
+        "dimension_id",
+        "unit_id",
+        "quantity",
+        "kind",
+        "transfer_id",
+        "event_id"
+      ],
+      "additionalProperties": false
+    },
+    "draw": {
+      "type": "object",
+      "properties": {
+        "domain": {
+          "type": "string",
+          "minLength": 1
+        },
+        "seed": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mechanism_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "roles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "role": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uid": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "role",
+              "uid"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "occurrence_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1
+        },
+        "index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "distribution_revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "result": {}
+      },
+      "required": [
+        "domain",
+        "seed",
+        "mechanism_id",
+        "revision",
+        "roles",
+        "occurrence_id",
+        "purpose",
+        "index",
+        "distribution_revision",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "event": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "initial",
+            "external",
+            "endogenous",
+            "deadline",
+            "derived"
+          ]
+        },
+        "at": {
+          "$ref": "#/$defs/time"
+        },
+        "parents": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "mechanism_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "at",
+        "parents",
+        "mechanism_id",
+        "provenance"
+      ],
+      "additionalProperties": false
+    },
+    "deadline": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scheduled_by": {
+          "type": "string",
+          "minLength": 1
+        },
+        "due": {
+          "$ref": "#/$defs/time"
+        },
+        "target_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "condition_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "scheduled_by",
+        "due",
+        "target_id",
+        "condition_id"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
+
+
+===== P04inputs / LH_P04_inputs/G1R/handoff/P04.json =====
+{
+  "version": "P03R.v1",
+  "consumer": "P04",
+  "parents": {
+    "G1": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+    "G2": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+    "P03": "e0bfb5a1f76846752f42ff6610413cce8c8ea802",
+    "P03b": "080ee489282d1237e1f4dea136e9004da2dd7564",
+    "P04": "2e7a104349191e543ad5aaa5e89c81e4b0774319"
+  },
+  "imports": [
+    "../G1R/KEEP.json",
+    "../decision_register.jsonl",
+    "../G1R/invariants.json",
+    "../mechanism_scheduler_matrix.jsonl",
+    "../contracts/time_contract.json",
+    "../contracts/rng_contract.json",
+    "../contracts/numeric_contract.json",
+    "../contracts/resolution_handoff.json",
+    "../contracts/coupling_contract.json",
+    "../contracts/replay_contract.json",
+    "../contracts/execution_contract.json"
+  ],
+  "legacy": [
+    {
+      "commit": "e0bfb5a1f76846752f42ff6610413cce8c8ea802",
+      "path": "audit/P03/v2/interfaces/P04_time_rng_interface.json",
+      "git_blob_sha": "d97c59ddc4e905576b6a731b0850bd9fa9d0bb14"
+    },
+    {
+      "commit": "080ee489282d1237e1f4dea136e9004da2dd7564",
+      "path": "audit/P03_b/contracts/resolution_handoff_b.json",
+      "git_blob_sha": "84ed342dfb0e0baa1b6bdf097b1dfb698d689d7c"
+    }
+  ],
+  "qualification": "D principles; implementation/production open",
+  "KEEP": [
+    "G2/representation_routes and boundary_routes at P04 commit; representation profiles as R",
+    "anchors, disjoint residual, project/lift/transfer semantics, versioned pending events and hazard"
+  ],
+  "ADAPTER": [
+    "legacy at.tick/phase to canonical tick/microstep/phase under declared map",
+    "legacy RNG remains same profile, strict codec only new branch",
+    "attach last-update prior state and interval validity; exact ownership transfers"
+  ],
+  "RETEST": [
+    "cross-boundary integer time and phase mapping",
+    "if new RNG profile, paired R0/R1; do not compare bit identity across RNG algorithms",
+    "snapshot round trip pending/hazard and no passive side effects",
+    "R2 only when policy/representation changes"
+  ],
+  "OPEN": [
+    "P04 original raw archive",
+    "R2 thresholds, per-instance bindings; P04x independent experiments not consumed without published SHA"
+  ]
+}

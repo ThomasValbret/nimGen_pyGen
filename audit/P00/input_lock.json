@@ -1,0 +1,461 @@
+{
+  "schema": "p00.recovery.input_lock.v1",
+  "instructions_version": "0.0.6",
+  "operation": "RECOVERY_ONLY",
+  "refs": {
+    "BASE": {
+      "commit": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29",
+      "path": ""
+    },
+    "G0": {
+      "commit": "29e4256a43a9b78732efafb7d8b8f53d6d5627bd",
+      "path": "audit/P00/"
+    },
+    "LAUNCHER": {
+      "commit": "5da4f35eb87cd9b96a2a8b29f97def93e92b687c",
+      "path": "audit/launcher/v2/"
+    },
+    "ORCHESTRATOR_TESTED": {
+      "commit": "ba70ba3ffc697fbdaaebcec69f54d598b99a8665",
+      "path": "audit/orchestrator/"
+    },
+    "ORCHESTRATOR_USED": {
+      "commit": "7eca9bb3508d4dae7f8d9f1c29e47ff810cb23ab",
+      "path": "audit/orchestrator/"
+    },
+    "G1R": {
+      "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+      "path": "audit/P03_reconciliation/v1/"
+    },
+    "G2v2": {
+      "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "path": "audit/P02/v2/"
+    }
+  },
+  "historical_p00_files": [
+    {
+      "path": "audit/P00/baseline_receipt.json",
+      "bytes": 23758,
+      "sha256": "24ac9a2e1d21a18821bb0ebff5efa7b4839bf68d76547037f48f6ba2ce690053"
+    },
+    {
+      "path": "audit/P00/baseline_report.md",
+      "bytes": 14473,
+      "sha256": "d7d7ef1cd79996b36c11e245881337dce8f31861c7124e9725c41c38d9494f47"
+    },
+    {
+      "path": "audit/P00/contradictions.csv",
+      "bytes": 3625,
+      "sha256": "df155e7642fabc29b2c5a6ca1a8270505925c3bc28d4ea44c4cf007e0540d047"
+    },
+    {
+      "path": "audit/P00/corpus_inventory.csv",
+      "bytes": 105785,
+      "sha256": "fa3044163a1d6e6e841f37ee2617ab1f3d6504a5d0ea3fd2ead5f3906fce06c9"
+    },
+    {
+      "path": "audit/P00/git-tree-baseline.json",
+      "bytes": 87742,
+      "sha256": "80cf39a155fe3401b33444087941ffeb691cbb0bb118a8cf3af1b8616966bf42"
+    },
+    {
+      "path": "audit/P00/item_crosswalk_seed.csv",
+      "bytes": 1392313,
+      "sha256": "bb42563915e8feeb98c70a918942c351de3edcbaf991625267371798b87003a9"
+    },
+    {
+      "path": "audit/P00/missing_artifacts.csv",
+      "bytes": 2866,
+      "sha256": "70f6ff1ad5675ddf1d2178f1020f1dba30ede77dd803a6d6663167889388f33f"
+    },
+    {
+      "path": "audit/P00/notion_core_snapshots.json",
+      "bytes": 11194,
+      "sha256": "d5113900320b66574d3191f85fca4abd747afaae681f6d0232a146305b3194dd"
+    },
+    {
+      "path": "audit/P00/source_manifest.json",
+      "bytes": 31069,
+      "sha256": "7c5975cd24cf475fd3534ce4ca568301389c02ce2c0075b2e8e83f1a95a9a500"
+    },
+    {
+      "path": "audit/P00/variants_35b-d.json",
+      "bytes": 460497,
+      "sha256": "de075fd66b18576607b44a01ce8148a4a05f1cb282852cb8dc456792cd5dd509"
+    },
+    {
+      "path": "audit/P00/variants_35e-i.json",
+      "bytes": 480774,
+      "sha256": "d99e43cfe7f523f3ffc002da85de476e5c5e6cc27d066383af6415cba8770e26"
+    }
+  ],
+  "original_sources": [
+    {
+      "name": "verification_registre.json",
+      "bytes": 2344,
+      "sha256": "32cd52ba88c272b0fd7c7dcd8dbd62186f1d22230cc530780dc30459d98b544a",
+      "kind": "historical_receipt",
+      "source_page": "https://app.notion.com/p/43470f92670b8171997bd8055b3c7460",
+      "status": "RESTORED",
+      "path": "audit/P00/originals/verification_registre.json",
+      "notion_attachment": "notion-file-block://43570f92-670b-81ac-aeee-dad9c007c4ec/114d7c38-95f9-42e3-96d9-bee6c1d1e749?space_id=bb270f92-670b-815d-a0d1-0003576661c8&name=verification_registre.json"
+    },
+    {
+      "name": "verification_simulation_individuelle_2026-12-13.json",
+      "bytes": 17692,
+      "sha256": "b7b4be5124c13ae7765aef550c79b9894f1ee077e74479680cf1e249e07051c9",
+      "kind": "historical_receipt",
+      "source_page": "https://app.notion.com/p/43470f92670b8171997bd8055b3c7460",
+      "status": "RESTORED",
+      "path": "audit/P00/originals/verification_simulation_individuelle_2026-12-13.json",
+      "notion_attachment": "notion-file-block://43570f92-670b-818c-aef3-ce28f8f8e0b6/14306acd-fd8c-4703-8e3c-6d13c2391e7a?space_id=bb270f92-670b-815d-a0d1-0003576661c8&name=verification_simulation_individuelle_2026-12-13.json"
+    },
+    {
+      "name": "catalogue_variables_communes.csv",
+      "bytes": 69496,
+      "sha256": "d9c1f50fb0fedb582ab9b7732ad5b77a18d13faf020afa7a4fe10f4490203127",
+      "kind": "split_projection",
+      "source_page": "https://app.notion.com/p/43470f92670b8171997bd8055b3c7460",
+      "status": "RESTORED",
+      "path": "audit/P00/originals/catalogue_variables_communes.csv",
+      "notion_attachment": "notion-file-block://43470f92-670b-81bb-9676-c051663706b4/1633b376-29d1-4cab-bb31-be6a939dd8f6?space_id=bb270f92-670b-815d-a0d1-0003576661c8&name=catalogue_variables_communes.csv",
+      "alternate_git": {
+        "commit": "0a90a12ec2083bba9d99c5d3d6756f91e465c884",
+        "path": "audit/P04x/reconstruction_G1R_2026-12-15/sources/inputs/Lost_Humanity_P02_complement_historique_2026-12-15.zip",
+        "members": [
+          "sources/catalogue_variables_communes.csv"
+        ]
+      }
+    },
+    {
+      "name": "arbitrage_individu_relations.md",
+      "bytes": 87122,
+      "sha256": "58f6b4e1a40a7fdf81035631c10f23a6084ab72755f7d8bc8cc86aa9aa1c8a9f",
+      "kind": "adopted_design_scope",
+      "source_page": "https://app.notion.com/p/43470f92670b8171997bd8055b3c7460",
+      "status": "RESTORED",
+      "path": "audit/P00/originals/arbitrage_individu_relations.md",
+      "notion_attachment": "notion-file-block://43570f92-670b-8197-aaf5-f40b26ce1977/414057be-e35d-47d7-9318-b6b0709df331?space_id=bb270f92-670b-815d-a0d1-0003576661c8&name=arbitrage_individu_relations.md"
+    },
+    {
+      "name": "atelier_relations_verification_2026-12-13.json",
+      "bytes": 7309,
+      "sha256": "6613d246bce8965c19616b4f244e874cc5d1e15b571164a9a9888a01bdaa97be",
+      "kind": "historical_receipt",
+      "source_page": "https://app.notion.com/p/43470f92670b8171997bd8055b3c7460",
+      "status": "RESTORED",
+      "path": "audit/P00/originals/atelier_relations_verification_2026-12-13.json",
+      "notion_attachment": "notion-file-block://43570f92-670b-81c8-a7d6-f9948ef38343/6099818c-cec1-4b44-80e3-edbdb4900e4f?space_id=bb270f92-670b-815d-a0d1-0003576661c8&name=atelier_relations_verification_2026-12-13.json",
+      "alternate_git": {
+        "commit": "0a90a12ec2083bba9d99c5d3d6756f91e465c884",
+        "path": "audit/P04x/reconstruction_G1R_2026-12-15/sources/inputs/Lost_Humanity_P02_complement_historique_2026-12-15.zip",
+        "members": [
+          "sources/atelier_relations_2026-12-13.zip",
+          "atelier_relations/results/verification.json"
+        ]
+      }
+    },
+    {
+      "name": "table_passage_693.csv",
+      "bytes": 178176,
+      "sha256": "21ccac532702fd2338b513ecb2a9a17a957839fc0e5117b28b148f28cc9106e9",
+      "kind": "source_crosswalk",
+      "source_page": "https://app.notion.com/p/43470f92670b8171997bd8055b3c7460",
+      "status": "RESTORED",
+      "path": "audit/P00/originals/table_passage_693.csv",
+      "notion_attachment": "notion-file-block://43570f92-670b-81dc-942d-dd899627eedc/624660c4-3048-49b3-943e-25932423c7f2?space_id=bb270f92-670b-815d-a0d1-0003576661c8&name=table_passage_693.csv",
+      "alternate_git": {
+        "commit": "0a90a12ec2083bba9d99c5d3d6756f91e465c884",
+        "path": "audit/P04x/reconstruction_G1R_2026-12-15/sources/inputs/Lost_Humanity_P02_complement_historique_2026-12-15.zip",
+        "members": [
+          "sources/table_passage_693.csv"
+        ]
+      }
+    },
+    {
+      "name": "inventaire_interactions_sources.csv",
+      "bytes": 118590,
+      "sha256": "e42a4654c6a7787539f516c2573256d3d901958e9531997cc8e631cf2515e165",
+      "kind": "historical_source_inventory",
+      "source_page": "https://app.notion.com/p/43470f92670b8171997bd8055b3c7460",
+      "status": "RESTORED",
+      "path": "audit/P00/originals/inventaire_interactions_sources.csv",
+      "notion_attachment": "notion-file-block://43570f92-670b-81c8-9b78-ccf02e9564bc/644e7164-5661-49fa-9ea3-3293277e50b6?space_id=bb270f92-670b-815d-a0d1-0003576661c8&name=inventaire_interactions_sources.csv",
+      "alternate_git": {
+        "commit": "0a90a12ec2083bba9d99c5d3d6756f91e465c884",
+        "path": "audit/P04x/reconstruction_G1R_2026-12-15/sources/inputs/Lost_Humanity_P02_complement_historique_2026-12-15.zip",
+        "members": [
+          "sources/inventaire_interactions_sources.csv"
+        ]
+      }
+    },
+    {
+      "name": "registre_individu_partie_1.json",
+      "bytes": 182952,
+      "sha256": "7998375f8a19b76baf3014f52a2039cfe5f66ad5d951fa359315341570a160f7",
+      "kind": "compact_registry_part",
+      "source_page": "https://app.notion.com/p/43470f92670b8171997bd8055b3c7460",
+      "status": "RESTORED",
+      "path": "audit/P00/originals/registre_individu_partie_1.json",
+      "notion_attachment": "notion-file-block://43570f92-670b-816f-ad88-f2b140236748/73f370e2-0453-4b20-9899-e94b51177b2a?space_id=bb270f92-670b-815d-a0d1-0003576661c8&name=registre_individu_partie_1.json",
+      "alternate_git": {
+        "commit": "0a90a12ec2083bba9d99c5d3d6756f91e465c884",
+        "path": "audit/P04x/reconstruction_G1R_2026-12-15/sources/inputs/Lost_Humanity_P02_complement_historique_2026-12-15.zip",
+        "members": [
+          "sources/registre_individu_partie_1.json"
+        ]
+      }
+    },
+    {
+      "name": "contrat_tests.md",
+      "bytes": 22628,
+      "sha256": "8ba925860d5d7c6049502a5fb0cf67a8b98e11c89f2e6342939a5b8d91555761",
+      "kind": "proposed_contract",
+      "source_page": "https://app.notion.com/p/43470f92670b8171997bd8055b3c7460",
+      "status": "RESTORED",
+      "path": "audit/P00/originals/contrat_tests.md",
+      "notion_attachment": "notion-file-block://43470f92-670b-8171-816d-f475fa51fd46/7569dd23-efe6-41e0-bc22-d1722d5d2ca3?space_id=bb270f92-670b-815d-a0d1-0003576661c8&name=contrat_tests.md"
+    },
+    {
+      "name": "simulation_individuelle_2026-12-13.md",
+      "bytes": 15372,
+      "sha256": "a00a644a358378152f7d318d63b4ce9096ec105c2e290cb33052cc6e52c62399",
+      "kind": "historical_report",
+      "source_page": "https://app.notion.com/p/43470f92670b8171997bd8055b3c7460",
+      "status": "KEEP_GIT",
+      "commit": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29",
+      "path": "results/game/rapport_livraison_jeu.md",
+      "git_blob": "3020dec5ce3f7c4acddd48b45033cbf88dc3007b"
+    },
+    {
+      "name": "arbitrage_individu_complet.zip",
+      "bytes": 206849,
+      "sha256": "83765940d30126aaec312d6388aafc1c12f4ee7ffb4c4b776214fb79828be730",
+      "kind": "original_archive",
+      "source_page": "https://app.notion.com/p/43470f92670b8171997bd8055b3c7460",
+      "status": "MISSING",
+      "blocker": "Accès bibliothèque ou archive P00 requis"
+    },
+    {
+      "name": "atelier_relations_jeu_2026-12-13.zip",
+      "bytes": 15209464,
+      "sha256": "e74a933176be7f40dc6a15ab59eb89c82ccb4e77f5eeaa2899a879831634a2ac",
+      "kind": "historical_archive",
+      "source_page": "https://app.notion.com/p/43470f92670b8171997bd8055b3c7460",
+      "status": "MISSING",
+      "blocker": "Limite 5 Mio du connecteur Notion et téléchargement HTTP 400",
+      "notion_attachment": "notion-file-block://43570f92-670b-81e4-8efe-d0c6f3eb46ff/fc674b79-ff85-4e78-b5ff-52b70ee73938?space_id=bb270f92-670b-815d-a0d1-0003576661c8&name=atelier_relations_jeu_2026-12-13.zip"
+    },
+    {
+      "name": "atelier_relations_social_2026-12-14.zip",
+      "bytes": 4411185,
+      "sha256": "cbdbf17d5c4c0291825ab79d686dd91e12af8851fc6b905e2b7b573ccd811bc9",
+      "kind": "byte_matched_execution_archive",
+      "source_page": "https://app.notion.com/p/43470f92670b8171997bd8055b3c7460",
+      "status": "KEEP_GIT",
+      "commit": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29",
+      "path": "artifacts/releases/atelier_relations_social_2026-12-14.zip",
+      "git_blob": "6cd7e77ac1e47d8f12e0b088288140aa62baf64a"
+    },
+    {
+      "name": "catalogue_variables_monde.csv",
+      "bytes": 280799,
+      "sha256": "8a596a6f653eb046880f58a8af62a887eaa75bbd51395c6db341d1fcd8bcfdd1",
+      "kind": "historical_base_catalogue",
+      "source_page": "https://app.notion.com/p/43470f92670b8171997bd8055b3c7460",
+      "status": "MISSING",
+      "blocker": "Accès bibliothèque ou archive P00 requis"
+    },
+    {
+      "name": "interactions_causales_2026-12-14.md",
+      "bytes": 27389,
+      "sha256": "ca21929641fb1321d5fa18d157f65ba12890d276561f8961c1ac39cdb431802f",
+      "kind": "historical_report",
+      "source_page": "https://app.notion.com/p/43470f92670b8171997bd8055b3c7460",
+      "status": "KEEP_GIT",
+      "commit": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29",
+      "path": "results/social/release/rapport_livraison.md",
+      "git_blob": "706894f5dfe7a83dae9dd5303c8f1e85643a9d46"
+    },
+    {
+      "name": "note_passage_et_comptage.md",
+      "bytes": 8664,
+      "sha256": "74b90dcbc14288f71332a1be34dddf40e6f377e960df78faed928df9aab96498",
+      "kind": "historical_report",
+      "source_page": "https://app.notion.com/p/43470f92670b8171997bd8055b3c7460",
+      "status": "MISSING",
+      "blocker": "Accès bibliothèque ou archive P00 requis"
+    },
+    {
+      "name": "participations_variables_mecanismes.csv",
+      "bytes": 597033,
+      "sha256": "5acbbcf41f01c5a5a78e2753091c507b5e0f1970ce0019494a999610955d36c8",
+      "kind": "declared_participations",
+      "source_page": "https://app.notion.com/p/43470f92670b8171997bd8055b3c7460",
+      "status": "MISSING",
+      "blocker": "Accès bibliothèque ou archive P00 requis"
+    },
+    {
+      "name": "registre_individu_arbitre.json",
+      "bytes": 770908,
+      "sha256": "5a563c70b14240fc20c83612beafca8ed9dc757756d93af71f86d5ce6394381f",
+      "kind": "individual_arbitrated_registry",
+      "source_page": "https://app.notion.com/p/43470f92670b8171997bd8055b3c7460",
+      "status": "KEEP_GIT",
+      "commit": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29",
+      "path": "data/catalogue/registre_individu_arbitre.json",
+      "git_blob": "df623267fe45c1cee789dc5ea74a1651d71e5244"
+    },
+    {
+      "name": "verification_interactions_causales_2026-12-14.json",
+      "bytes": 14484,
+      "sha256": "8a7f92ce933858150cc6a6caac807fd22852b3175458844a944ea4699797b77c",
+      "kind": "historical_receipt",
+      "source_page": "https://app.notion.com/p/43470f92670b8171997bd8055b3c7460",
+      "status": "KEEP_GIT",
+      "commit": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29",
+      "path": "results/social/release/livraison_verification.json",
+      "git_blob": "382f8d804c17b16300b13d6e9d355045ae1c3e01"
+    },
+    {
+      "name": "verification_passage_693.json",
+      "bytes": 2848,
+      "sha256": "c7fcb318fc80c488248ad253c6fe8cd82d5a66a3f9b4b7010ac37f1805cf8792",
+      "kind": "historical_receipt",
+      "source_page": "https://app.notion.com/p/43470f92670b8171997bd8055b3c7460",
+      "status": "MISSING",
+      "blocker": "Accès bibliothèque ou archive P00 requis"
+    },
+    {
+      "name": "catalogue_variables_collectives.csv",
+      "bytes": 102540,
+      "sha256": "cc04611f388937acc474138d040a2912800c1767cafdc4d5a9c12084e487dd61",
+      "kind": "split_projection",
+      "source_page": "https://app.notion.com/p/43470f92670b8171997bd8055b3c7460",
+      "status": "RESTORED",
+      "path": "audit/P00/originals/catalogue_variables_collectives.csv",
+      "notion_attachment": "notion-file-block://43470f92-670b-81c2-b7cf-f8ec6f8f9f59/c7d2567e-4992-4965-91e4-26581b535cdd?space_id=bb270f92-670b-815d-a0d1-0003576661c8&name=catalogue_variables_collectives.csv",
+      "alternate_git": {
+        "commit": "0a90a12ec2083bba9d99c5d3d6756f91e465c884",
+        "path": "audit/P04x/reconstruction_G1R_2026-12-15/sources/inputs/Lost_Humanity_P02_complement_historique_2026-12-15.zip",
+        "members": [
+          "sources/catalogue_variables_collectives.csv"
+        ]
+      }
+    },
+    {
+      "name": "atelier_relations_execution_2026-12-13.md",
+      "bytes": 9423,
+      "sha256": "3bdbc6468eac7e644f73676bb4301bc4691ef8f799ad31d5d4b7d4e8de6ffc63",
+      "kind": "historical_report",
+      "source_page": "https://app.notion.com/p/43470f92670b8171997bd8055b3c7460",
+      "status": "RESTORED",
+      "path": "audit/P00/originals/atelier_relations_execution_2026-12-13.md",
+      "notion_attachment": "notion-file-block://43570f92-670b-814a-84c9-d56d9bd61e94/cca4b99d-05c9-4906-8e36-1b2736ecb144?space_id=bb270f92-670b-815d-a0d1-0003576661c8&name=atelier_relations_execution_2026-12-13.md",
+      "alternate_git": {
+        "commit": "0a90a12ec2083bba9d99c5d3d6756f91e465c884",
+        "path": "audit/P04x/reconstruction_G1R_2026-12-15/sources/inputs/Lost_Humanity_P02_complement_historique_2026-12-15.zip",
+        "members": [
+          "sources/atelier_relations_2026-12-13.zip",
+          "atelier_relations/results/rapport_livraison.md"
+        ]
+      }
+    },
+    {
+      "name": "registre_individu_partie_2.json",
+      "bytes": 186394,
+      "sha256": "136fdd5c7d95d85f37aa9564f5b689687d26ac58fb7ace9fac379d682f827359",
+      "kind": "compact_registry_part",
+      "source_page": "https://app.notion.com/p/43470f92670b8171997bd8055b3c7460",
+      "status": "RESTORED",
+      "path": "audit/P00/originals/registre_individu_partie_2.json",
+      "notion_attachment": "notion-file-block://43570f92-670b-810c-9f0e-cb22156f874a/df08aa0c-a38f-4ef2-892e-b02b63147f14?space_id=bb270f92-670b-815d-a0d1-0003576661c8&name=registre_individu_partie_2.json",
+      "alternate_git": {
+        "commit": "0a90a12ec2083bba9d99c5d3d6756f91e465c884",
+        "path": "audit/P04x/reconstruction_G1R_2026-12-15/sources/inputs/Lost_Humanity_P02_complement_historique_2026-12-15.zip",
+        "members": [
+          "sources/registre_individu_partie_2.json"
+        ]
+      }
+    },
+    {
+      "name": "catalogue_variables_micro.csv",
+      "bytes": 108337,
+      "sha256": "49db21fc15936393d64d53a58cec6b7a609031283957927b87500a6404260aa0",
+      "kind": "split_projection",
+      "source_page": "https://app.notion.com/p/43470f92670b8171997bd8055b3c7460",
+      "status": "RESTORED",
+      "path": "audit/P00/originals/catalogue_variables_micro.csv",
+      "notion_attachment": "notion-file-block://43470f92-670b-8180-998f-e4d5acc69066/f57a0cca-8a44-4bb8-a7b6-6728dcbc771c?space_id=bb270f92-670b-815d-a0d1-0003576661c8&name=catalogue_variables_micro.csv",
+      "alternate_git": {
+        "commit": "0a90a12ec2083bba9d99c5d3d6756f91e465c884",
+        "path": "audit/P04x/reconstruction_G1R_2026-12-15/sources/inputs/Lost_Humanity_P02_complement_historique_2026-12-15.zip",
+        "members": [
+          "sources/catalogue_variables_micro.csv"
+        ]
+      }
+    },
+    {
+      "name": "atelier_relations_2026-12-13.zip",
+      "bytes": 709429,
+      "sha256": "bc016aadd43b804a16279e07d6e9eec05595233ee10a828c8826365f3caab4ad",
+      "kind": "historical_execution_archive",
+      "source_page": "https://app.notion.com/p/43470f92670b8171997bd8055b3c7460",
+      "status": "RESTORED",
+      "path": "audit/P00/originals/atelier_relations_2026-12-13.zip",
+      "notion_attachment": "notion-file-block://43570f92-670b-8167-ac19-e332b89159ac/fe7bc8b2-f5ae-47cf-97a9-f9e88210db32?space_id=bb270f92-670b-815d-a0d1-0003576661c8&name=atelier_relations_2026-12-13.zip",
+      "alternate_git": {
+        "commit": "0a90a12ec2083bba9d99c5d3d6756f91e465c884",
+        "path": "audit/P04x/reconstruction_G1R_2026-12-15/sources/inputs/Lost_Humanity_P02_complement_historique_2026-12-15.zip",
+        "members": [
+          "sources/atelier_relations_2026-12-13.zip"
+        ]
+      }
+    },
+    {
+      "name": "registre_individu_arbitre.csv",
+      "bytes": 118583,
+      "sha256": "3baeb105ceaef8894d7027a09af44e454942f4bf20b4d6bc0fc9f253dc3c092f",
+      "kind": "registry_projection",
+      "source_page": "https://app.notion.com/p/43470f92670b8171997bd8055b3c7460",
+      "status": "RESTORED",
+      "path": "audit/P00/originals/registre_individu_arbitre.csv",
+      "notion_attachment": "notion-file-block://43570f92-670b-81bf-a9fd-ea3fb56c653c/ffd86cf9-907f-4c4c-8632-7e2f9b35fe4d?space_id=bb270f92-670b-815d-a0d1-0003576661c8&name=registre_individu_arbitre.csv"
+    }
+  ],
+  "supporting_evidence": {
+    "P02_COMPLEMENT": {
+      "commit": "0a90a12ec2083bba9d99c5d3d6756f91e465c884",
+      "path": "audit/P04x/reconstruction_G1R_2026-12-15/sources/inputs/Lost_Humanity_P02_complement_historique_2026-12-15.zip",
+      "sha256": "170321cf0e9fffeda22ad3184d883de3aaad1405e69fc7cb7584709eae668a33",
+      "provenance": "Reçu de vérification des archives de P04x publié dans le dépôt"
+    },
+    "REGENERATION_RECEIPT": {
+      "commit": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29",
+      "path": "data/catalogue/regeneration_verification.json",
+      "sha256": "5edf4f97ab4edd2544f447da087bdd8060a8c0b55a4c2d7466c9b3190f68957a",
+      "status": "KEEP_GIT"
+    }
+  },
+  "proof_archive": {
+    "filename": "Lost_Humanity_P00_preuves_2026-12-14.zip",
+    "bytes": 46274951,
+    "sha256": "1110523d9b72a83ba91c2c81574f866e5d41d4832b852c375e11da3fae7013a6",
+    "manifest_sha256": "5d47d5d70ed00ed2a5c86e5f8c85e81b4bcb25fb78c367fcc9ff0ada401ce841",
+    "entries_excluding_manifest": 355,
+    "status": "MISSING",
+    "source": "Fil producteur P00 / sources du projet",
+    "crc": "NOT_READ",
+    "affected": "preuves brutes P00, scripts et journaux propres à la campagne, dont les 30 comparaisons du reçu"
+  },
+  "pass1_original": {
+    "path": "audit/P00/analysis_pass1.md",
+    "status": "MISSING",
+    "reason": "Aucun original de passe 1 identifié dans les sources accessibles ; le rapport de baseline a sa provenance propre."
+  },
+  "notion": {
+    "mandate": "https://app.notion.com/p/43670f92670b81f4a216ea47dc3511c3",
+    "guide": "https://app.notion.com/p/40e70f92670b817c87fbf8eaef3d6cc1",
+    "delivery": "https://app.notion.com/p/43670f92670b813bb45af673570557f9"
+  }
+}

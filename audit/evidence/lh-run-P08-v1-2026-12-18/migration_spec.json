@@ -1,0 +1,28 @@
+{
+  "instructions_version": "0.0.6",
+  "job": "P08",
+  "status": "EXPERIMENTAL_SCOPED",
+  "source_profiles": [
+    {"name": "individual-game-prototype-2", "reader": "GameWorld.from_snapshot", "historical_codec": "worldfit.game_core.canonical_bytes"},
+    {"name": "individual-social-life-prototype-1", "reader": "SocialWorld.from_snapshot", "historical_codec": "worldfit.game_core.canonical_bytes"},
+    {"name": "P03R.v1", "reader": "Versioned contracts kept as normative reference", "historical_codec": "Pinned upstream profile"},
+    {"name": "P05-J.reference.v1", "reader": "Ledger.restore and original boundary calls", "historical_codec": "Local fixture encoding pinned to original code"}
+  ],
+  "target_wrapper": {
+    "format": "p08-experimental-json-sqlite-v1",
+    "procedure": ["Keep original input bytes and source manifest", "Resolve exactly the physical read profile", "Wrap the unchanged decoded legacy state with source digest", "Verify canonical re-encoding with the historical codec", "Restore and continue under the same world laws"],
+    "retry": "Same import occurrence with same contents is a duplicate within the test store",
+    "proofs": ["Fresh process continuation of both BASE snapshots", "Original historical canonical hash restored from carrier",
+                 "Atomic checkpoint generation and fault-injection checks in the P08 harness"]
+  },
+  "contract_alternatives": {
+    "permanent_reader": "Pin dependencies and binaries for durable old manifest execution when support is declared.",
+    "encoding_migration": "Version mapping, range/units checks, explicit calendar/phase conversion and preserved original bytes.",
+    "optimization": "Same contract requires matching observables, events, parent references, obligations and informed actor views on paired tests.",
+    "semantic_branch": "Record law/RNG/distribution change, actual cutover, parent hash, scope and handling of pre-existing pending occurrences.",
+    "endogenous_change": "Append a world event governed by the unchanged manifested laws, with time, authority and causes."
+  },
+  "required_preservation": ["stable identities and tombstones", "fact parents and references", "input prefix", "ownership intervals and version/epoch", "units and exact balances", "epoch, phase and pending due date", "hazard and active age when applicable", "audience and reception"],
+  "constraints": ["Keep BASE and P03 numerical/RNG/clock profiles unchanged", "Never assume a legacy phase mapping or infinite authority expiry", "Use a lossless parser for the chosen historical number representation", "No active world step on format conversion", "Validate replay and retain failure artifacts"],
+  "open": ["Full P03 historical runtime migration", "Support timetable for old executables", "General multi-implementation codec and distribution vectors", "Independent extension in a bound production world", "No general R2 or D3"]
+}

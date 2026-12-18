@@ -1,0 +1,21 @@
+{
+  "instructions_version": "0.0.6",
+  "job": "P08",
+  "version": "v1",
+  "scope": ["simulation", "game"],
+  "scientific_status": "PARTIAL",
+  "logical_path": "audit/P08/v1",
+  "effective_path": "audit/evidence/lh-run-P08-v1-2026-12-18",
+  "publication_receipt": "audit/orchestrator-receipts/P08-v1-2026-12-18/publication_receipt.json",
+  "profile": "p08-experimental-json-sqlite-v1",
+  "for_P09": {
+    "contracts": ["persistence_contract.md", "migration_spec.json", "decision_P08.md"],
+    "fixtures": ["storage_and_concurrency_tests/", "evidence/raw/run-02/boundary_commands.json",
+                 "evidence/raw/run-02/upstream_fixture_traces.json", "evidence/raw/run-02/persistence_raw.json"],
+    "costs": ["benchmark_P08.csv", "cost_model.json", "evidence/raw/run-02/environment.json"],
+    "verification": ["evidence/raw/replay_comparison.json", "input_lock.json", "manifest.json", "gate_receipt.json"],
+    "open": ["Full scheduler continuation under a durable checkpoint", "Production instance authorities and ports",
+             "R2 per intervention family", "D3 through transforms and integrated traces", "Multi-host and power-failure scope",
+             "Production latency and machine budgets", "Full active investigation and human play"]
+  }
+}

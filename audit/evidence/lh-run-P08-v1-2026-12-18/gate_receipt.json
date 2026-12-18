@@ -1,0 +1,31 @@
+{
+  "instructions_version": "0.0.6",
+  "job": "P08",
+  "version": "v1",
+  "date": "2026-12-18",
+  "scientific_status": "PARTIAL",
+  "technical_status": "PASS_SCOPED_SINGLE_HOST",
+  "report": {"supplied_bytes": 56389, "sha256": "2879d96dd9b2d8670f1adee4286ea78cd11f8ef03cb582f55cf5996cd332ca29", "aliases_identical": true, "source": "user-supplied pasted-text attachment"},
+  "base": {"tests_passed": 135, "fresh_process_resume": ["GameWorld", "SocialWorld"]},
+  "p05j": {"commit":"22e45f18a523d993327b9895cabb28a87eb639f4", "scenarios":108, "checks_passed":888, "byte_exact_files":7, "scope":"original Python reference fixture"},
+  "p08": {"checks_passed": 627, "sigkill_cases": 72, "benchmark_executions": 60, "benchmark_rows": 20,
+          "corruption_refusals": ["archive", "checkpoint"], "primary": "evidence/raw/run-02/campaign_receipt.json",
+          "fresh_replay": "evidence/raw/replay_comparison.json",
+          "process_failure_scope":"SQLite WAL synchronous FULL, overlayfs, local same-host"},
+  "determinism_and_resolution": {
+    "D1":"PASS_SCOPED_SAME_HOST_REFERENCE",
+    "D2":"SCOPED_UPSTREAM_PERMUTATIONS_AND_LOCAL_IDEMPOTENCE",
+    "D3":"OPEN_GENERAL_NATIVE_NIM_GCC_RAW_X86_64_DEBUG_RELEASE_10006_EACH",
+    "R0":"PASS_SCOPED_FIXTURE",
+    "R1":"UPSTREAM_FIXED_PROJECTIONS_KEPT",
+    "R2":"OPEN"
+  },
+  "evidence_class": {"synthetic": "Software fixtures and measured storage/CPU/query workloads",
+    "causal": "Reference circuits and tested history/provenance/authority invariants",
+    "empirical_world": "INHERITED_ONLY_NO_NEW_FIT",
+    "human_playability": "OPEN"},
+  "decisions": ["P08-V1-D01", "P08-V1-D02"],
+  "open": ["Clang/ARM and full D3", "Multi-host and OS/power crash", "Full active late investigation",
+           "Actual end-user latency", "Product budgets", "General R2 and real six-layer trajectory", "Production bindings"],
+  "publication": "See sibling orchestrator sidecar, separate from this scientific qualification"
+}

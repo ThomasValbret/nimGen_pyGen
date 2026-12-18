@@ -1,0 +1,1410 @@
+{
+  "care": {
+    "checks": [
+      {
+        "actual": [
+          1,
+          1
+        ],
+        "expected": [
+          1,
+          1
+        ],
+        "pass": true,
+        "test": "care/1111/residence_is_distinct"
+      },
+      {
+        "actual": true,
+        "expected": true,
+        "pass": true,
+        "test": "care/1111/care_allocation"
+      },
+      {
+        "actual": {
+          "denominator": 1,
+          "numerator": 2
+        },
+        "expected": 2,
+        "pass": true,
+        "test": "care/1111/stock_conservation"
+      },
+      {
+        "actual": [
+          true,
+          true
+        ],
+        "expected": [
+          true,
+          true
+        ],
+        "pass": true,
+        "rejection": "pending or already fulfilled",
+        "test": "care/1111/early_effect"
+      },
+      {
+        "actual": [
+          0,
+          5000000
+        ],
+        "expected": [
+          0,
+          5000000
+        ],
+        "pass": true,
+        "test": "care/1111/pending_after_change"
+      },
+      {
+        "actual": [
+          "duplicate",
+          {
+            "effects": 1,
+            "stock": 0
+          },
+          {}
+        ],
+        "expected": [
+          "duplicate",
+          {
+            "effects": 1,
+            "stock": 0
+          },
+          {}
+        ],
+        "pass": true,
+        "test": "care/1111/effect_once"
+      }
+    ],
+    "result": {
+      "body": {
+        "effects": 1,
+        "stock": 0
+      },
+      "person": {
+        "alive": true,
+        "cohort": "imported",
+        "gestation": null,
+        "in_world": true,
+        "journey": null,
+        "location": "c",
+        "residence": "a"
+      },
+      "state": {
+        "authority_transfers": [
+          {
+            "changes": {
+              "body": {
+                "new_epoch": 1,
+                "owner": "A@compact",
+                "previous_end_us": 4000000,
+                "previous_owner": "A",
+                "prior_start_us": 0
+              }
+            },
+            "time": [
+              4000000,
+              0,
+              3
+            ]
+          }
+        ],
+        "cells": {
+          "body": {
+            "epoch": 1,
+            "owner": "A@compact",
+            "since_us": 4000000,
+            "unit": "care/receipt",
+            "value": {
+              "effects": 1,
+              "stock": 0
+            },
+            "version": 2
+          }
+        },
+        "committed": {
+          "care": "09be725354cd1357d1b68421d998b7dbb812634564525113e24bd8af2bca82e4",
+          "effect": "e17449e5d1392a8083364b1f8e7a1ff5f4db21fcc6831eba3ba89e080c870797"
+        },
+        "now": [
+          5000000,
+          0,
+          3
+        ],
+        "pending": {}
+      },
+      "uncovered_effect": false
+    },
+    "scenario": "care/1111",
+    "trace": [
+      {
+        "node": "A.need",
+        "observed": {
+          "functional_deficit": "assistance",
+          "quantity": 1
+        },
+        "occurrence": "care/1111/0",
+        "reconsidered": null,
+        "time_us": 0
+      },
+      {
+        "node": "G.right",
+        "observed": true,
+        "occurrence": "care/1111/1",
+        "reconsidered": null,
+        "time_us": 0
+      },
+      {
+        "node": "D.care",
+        "observed": {
+          "assigned": [
+            {
+              "agent": "helper",
+              "authorized": true,
+              "end": 4,
+              "kind": "care",
+              "priority": 1,
+              "skill": "care",
+              "start": 3,
+              "uid": "care01"
+            }
+          ],
+          "group": "house",
+          "uncovered": []
+        },
+        "occurrence": "care/1111/2",
+        "reconsidered": null,
+        "time_us": 0
+      },
+      {
+        "node": "H.dispatch",
+        "observed": {
+          "decision": "committed"
+        },
+        "occurrence": "care/1111/3",
+        "reconsidered": null,
+        "time_us": 0
+      },
+      {
+        "node": "H.advance",
+        "observed": {
+          "at_c": false,
+          "mass": 2
+        },
+        "occurrence": "care/1111/4",
+        "reconsidered": null,
+        "time_us": 1000000
+      },
+      {
+        "node": "H.advance",
+        "observed": {
+          "at_c": false,
+          "mass": 2
+        },
+        "occurrence": "care/1111/5",
+        "reconsidered": null,
+        "time_us": 2000000
+      },
+      {
+        "node": "H.advance",
+        "observed": {
+          "at_c": true,
+          "mass": 2
+        },
+        "occurrence": "care/1111/6",
+        "reconsidered": null,
+        "time_us": 3000000
+      },
+      {
+        "node": "E.present",
+        "observed": {
+          "physical_c": 1,
+          "registered_a": 1
+        },
+        "occurrence": "care/1111/7",
+        "reconsidered": null,
+        "time_us": 3000000
+      },
+      {
+        "node": "A.care",
+        "observed": {
+          "due_us": 5000000
+        },
+        "occurrence": "care/1111/8",
+        "reconsidered": null,
+        "time_us": 3000000
+      },
+      {
+        "node": "A.effect",
+        "observed": {
+          "effects": 1,
+          "stock": 0
+        },
+        "occurrence": "care/1111/9",
+        "reconsidered": null,
+        "time_us": 5000000
+      }
+    ]
+  },
+  "civil": {
+    "checks": [
+      {
+        "actual": 4,
+        "expected": 4,
+        "pass": true,
+        "test": "civil/111/time_not_double_counted"
+      },
+      {
+        "actual": [
+          true,
+          true
+        ],
+        "expected": [
+          true,
+          true
+        ],
+        "pass": true,
+        "rejection": "premature evidence",
+        "test": "civil/111/pre_delivery"
+      },
+      {
+        "actual": [
+          1,
+          true,
+          false
+        ],
+        "expected": [
+          1,
+          true,
+          false
+        ],
+        "pass": true,
+        "test": "civil/111/same_origin"
+      },
+      {
+        "actual": [
+          true,
+          true
+        ],
+        "expected": [
+          true,
+          true
+        ],
+        "pass": true,
+        "rejection": "conflicting provenance; resolve explicitly",
+        "test": "civil/111/conflicting_content"
+      },
+      {
+        "actual": [
+          "civil-case-1"
+        ],
+        "expected": [
+          "civil-case-1"
+        ],
+        "pass": true,
+        "test": "civil/111/single_case_completion"
+      },
+      {
+        "actual": [
+          [
+            "civil-case-1",
+            3,
+            6
+          ]
+        ],
+        "expected": [
+          [
+            "civil-case-1",
+            3,
+            6
+          ]
+        ],
+        "pass": true,
+        "test": "civil/111/projection_is_pending"
+      },
+      {
+        "actual": "28b87599816e75489db38b2e37006f3fbf13d7734cfa2a6aa055886853c34272",
+        "expected": "28b87599816e75489db38b2e37006f3fbf13d7734cfa2a6aa055886853c34272",
+        "pass": true,
+        "test": "civil/111/no_active_observation"
+      },
+      {
+        "actual": "duplicate",
+        "expected": "duplicate",
+        "pass": true,
+        "test": "civil/111/execute_only_once"
+      },
+      {
+        "actual": [
+          true,
+          true
+        ],
+        "expected": [
+          true,
+          true
+        ],
+        "pass": true,
+        "rejection": "premature evidence",
+        "test": "civil/111/no_early_notification"
+      },
+      {
+        "actual": [
+          true,
+          true
+        ],
+        "expected": [
+          true,
+          true
+        ],
+        "pass": true,
+        "rejection": "invalid or premature receipt",
+        "test": "civil/111/C_complement_refuses_early"
+      },
+      {
+        "actual": [
+          true,
+          1,
+          false,
+          2,
+          false
+        ],
+        "expected": [
+          true,
+          1,
+          false,
+          2,
+          false
+        ],
+        "pass": true,
+        "test": "civil/111/C_complement_provenance"
+      },
+      {
+        "actual": [
+          1,
+          true,
+          1
+        ],
+        "expected": [
+          1,
+          true,
+          1
+        ],
+        "pass": true,
+        "test": "civil/111/normative_vs_known"
+      }
+    ],
+    "result": {
+      "case": {
+        "decisions": 1,
+        "executions": 1
+      },
+      "choice": "activity",
+      "executions": 1,
+      "notice_at": 5,
+      "state": {
+        "authority_transfers": [
+          {
+            "changes": {
+              "case": {
+                "new_epoch": 1,
+                "owner": "G@detail",
+                "previous_end_us": 3000000,
+                "previous_owner": "G",
+                "prior_start_us": 0
+              }
+            },
+            "time": [
+              3000000,
+              0,
+              3
+            ]
+          }
+        ],
+        "cells": {
+          "case": {
+            "epoch": 1,
+            "owner": "G@detail",
+            "since_us": 3000000,
+            "unit": "case/register",
+            "value": {
+              "decisions": 1,
+              "executions": 1
+            },
+            "version": 2
+          }
+        },
+        "committed": {
+          "case-decision": "513e4dd9c7841614dc237f06e77c4fcd845b0d8fe32a98d4057aeef292b6606f",
+          "case-execute": "7e29efcffe995545b34417196ab05a43fd53a912b9d5eadbed64929e6f5d16d0"
+        },
+        "now": [
+          3000000,
+          1,
+          3
+        ],
+        "pending": {}
+      }
+    },
+    "scenario": "civil/111",
+    "trace": [
+      {
+        "node": "B.option",
+        "observed": {
+          "allowed": true,
+          "options": [
+            "activity"
+          ],
+          "physical": true,
+          "selected": "activity"
+        },
+        "occurrence": "civil/111/0",
+        "reconsidered": null,
+        "time_us": 0
+      },
+      {
+        "node": "D.activity",
+        "observed": [
+          {
+            "authorized": true,
+            "end": 1,
+            "quantity": 1,
+            "start": 0,
+            "uid": "action"
+          }
+        ],
+        "occurrence": "civil/111/1",
+        "reconsidered": null,
+        "time_us": 0
+      },
+      {
+        "node": "C.receive",
+        "observed": {
+          "key": [
+            "event",
+            "g",
+            "reported-activity",
+            "civil"
+          ],
+          "new": true
+        },
+        "occurrence": "civil/111/2",
+        "reconsidered": null,
+        "time_us": 2000000
+      },
+      {
+        "node": "Xp.report",
+        "observed": {
+          "case": "civil-case-1",
+          "provenance": [
+            "event",
+            "g",
+            "reported-activity",
+            "civil"
+          ]
+        },
+        "occurrence": "civil/111/3",
+        "reconsidered": null,
+        "time_us": 2000000
+      },
+      {
+        "node": "G.process",
+        "observed": {
+          "decisions": 1,
+          "executions": 0
+        },
+        "occurrence": "civil/111/4",
+        "reconsidered": null,
+        "time_us": 2000000
+      },
+      {
+        "node": "G.notify",
+        "observed": {
+          "effective": 3,
+          "known": true
+        },
+        "occurrence": "civil/111/5",
+        "reconsidered": null,
+        "time_us": 5000000
+      },
+      {
+        "node": "C.receive",
+        "observed": {
+          "received_notice": true
+        },
+        "occurrence": "civil/111/6",
+        "reconsidered": null,
+        "time_us": 5000000
+      },
+      {
+        "node": "B.option",
+        "observed": {
+          "new_view": "notified"
+        },
+        "occurrence": "civil/111/7",
+        "reconsidered": null,
+        "time_us": 6000000
+      }
+    ]
+  },
+  "learning": {
+    "checks": [
+      {
+        "actual": [
+          true,
+          true
+        ],
+        "expected": [
+          true,
+          true
+        ],
+        "pass": true,
+        "rejection": "capacity exceeded",
+        "test": "learning/111011/double_allocation"
+      },
+      {
+        "actual": 4,
+        "expected": 4,
+        "pass": true,
+        "test": "learning/111011/same_hazard_crossing_two_parents"
+      },
+      {
+        "actual": 5,
+        "expected": 5,
+        "pass": true,
+        "test": "learning/111011/pause_preserves_crossing"
+      },
+      {
+        "actual": "8d79ca49c3688a91d210093831eba140453d22696633d98719c6a0e1f16d5bc7",
+        "expected": "8d79ca49c3688a91d210093831eba140453d22696633d98719c6a0e1f16d5bc7",
+        "pass": true,
+        "test": "learning/111011/observation_purity"
+      },
+      {
+        "actual": [
+          true,
+          true
+        ],
+        "expected": [
+          true,
+          true
+        ],
+        "pass": true,
+        "rejection": "stale version or authority",
+        "test": "learning/111011/no_stale_seat_after_handoff"
+      },
+      {
+        "actual": [
+          "method"
+        ],
+        "expected": [
+          "method"
+        ],
+        "pass": true,
+        "test": "learning/111011/downstream_typed_capability"
+      },
+      {
+        "actual": [
+          0.5,
+          "duplicate"
+        ],
+        "expected": [
+          0.5,
+          "duplicate"
+        ],
+        "pass": true,
+        "test": "learning/111011/single_feedback"
+      }
+    ],
+    "result": {
+      "completed": true,
+      "due": 5,
+      "enrolled": [
+        "learner"
+      ],
+      "score": 0.5,
+      "state": {
+        "authority_transfers": [
+          {
+            "changes": {
+              "seat": {
+                "new_epoch": 1,
+                "owner": "I@compact",
+                "previous_end_us": 5000000,
+                "previous_owner": "I",
+                "prior_start_us": 0
+              }
+            },
+            "time": [
+              5000000,
+              0,
+              3
+            ]
+          }
+        ],
+        "cells": {
+          "score": {
+            "epoch": 0,
+            "owner": "B",
+            "since_us": 0,
+            "unit": "fixture/score",
+            "value": 0.5,
+            "version": 1
+          },
+          "seat": {
+            "epoch": 1,
+            "owner": "I@compact",
+            "since_us": 5000000,
+            "unit": "reservation",
+            "value": [
+              {
+                "authorized": true,
+                "end": 5,
+                "quantity": 1,
+                "start": 1,
+                "uid": "seat1"
+              }
+            ],
+            "version": 1
+          }
+        },
+        "committed": {
+          "enroll": "e956e0ce0ae3d50b1da35975915924e72dbb93db235650beaa06c73ded2c421c",
+          "learn": "5a3ba89c817269addc850979e56f4d18c2b996bd5704813f7af7fae6a4035bb2"
+        },
+        "now": [
+          5000000,
+          1,
+          3
+        ],
+        "pending": {}
+      }
+    },
+    "scenario": "learning/111011",
+    "trace": [
+      {
+        "node": "G.right",
+        "observed": true,
+        "occurrence": "learning/111011/0",
+        "reconsidered": null,
+        "time_us": 0
+      },
+      {
+        "node": "I.capacity",
+        "observed": {
+          "enrolled": [
+            "learner"
+          ],
+          "places": 1
+        },
+        "occurrence": "learning/111011/1",
+        "reconsidered": null,
+        "time_us": 0
+      },
+      {
+        "node": "I.practice",
+        "observed": {
+          "due": 5,
+          "practice": "completed"
+        },
+        "occurrence": "learning/111011/2",
+        "reconsidered": null,
+        "time_us": 5000000
+      },
+      {
+        "node": "B.learning",
+        "observed": {
+          "score": 0.5,
+          "version": [
+            1,
+            0
+          ]
+        },
+        "occurrence": "learning/111011/3",
+        "reconsidered": null,
+        "time_us": 5000000
+      },
+      {
+        "node": "F/H.use",
+        "observed": {
+          "codified": [
+            "method"
+          ],
+          "executable": [
+            "method"
+          ],
+          "known": [
+            "method"
+          ],
+          "practiced": [
+            "method"
+          ],
+          "rights_binding": "SUPPLIED",
+          "unavailable_locally": []
+        },
+        "occurrence": "learning/111011/4",
+        "reconsidered": null,
+        "time_us": 5000000
+      },
+      {
+        "node": "I.capacity",
+        "observed": {
+          "eligible_follow_on": true
+        },
+        "occurrence": "learning/111011/5",
+        "reconsidered": null,
+        "time_us": 6000000
+      }
+    ]
+  },
+  "market": {
+    "checks": [
+      {
+        "actual": "nonunique",
+        "expected": "nonunique",
+        "pass": true,
+        "test": "market/1/0/1/1/0/tie_without_policy"
+      },
+      {
+        "actual": [
+          "o1"
+        ],
+        "expected": [
+          "o1"
+        ],
+        "pass": true,
+        "test": "market/1/0/1/1/0/priority"
+      },
+      {
+        "actual": [
+          "committed",
+          [
+            "o1"
+          ],
+          {}
+        ],
+        "expected": [
+          "committed",
+          [
+            "o1"
+          ],
+          {}
+        ],
+        "pass": true,
+        "test": "market/1/0/1/1/0/admission_and_unique_custody"
+      },
+      {
+        "actual": "custody",
+        "expected": "custody",
+        "pass": true,
+        "test": "market/1/0/1/1/0/double_admit"
+      },
+      {
+        "actual": "capacity",
+        "expected": "capacity",
+        "pass": true,
+        "test": "market/1/0/1/1/0/transport_contention"
+      },
+      {
+        "actual": "adb7be47efc80273312b9ec016e492b95363f6378b5efd7cd7ed821b5d7f197b",
+        "expected": "adb7be47efc80273312b9ec016e492b95363f6378b5efd7cd7ed821b5d7f197b",
+        "pass": true,
+        "test": "market/1/0/1/1/0/passive_1"
+      },
+      {
+        "actual": 2,
+        "expected": 2,
+        "pass": true,
+        "test": "market/1/0/1/1/0/conservation_1"
+      },
+      {
+        "actual": false,
+        "expected": false,
+        "pass": true,
+        "test": "market/1/0/1/1/0/late_right_changes_future"
+      },
+      {
+        "actual": "786c31f75b26f2efed8cce5f73010c57593191812e4c6563ed055d2e5573387f",
+        "expected": "786c31f75b26f2efed8cce5f73010c57593191812e4c6563ed055d2e5573387f",
+        "pass": true,
+        "test": "market/1/0/1/1/0/passive_2"
+      },
+      {
+        "actual": 2,
+        "expected": 2,
+        "pass": true,
+        "test": "market/1/0/1/1/0/conservation_2"
+      },
+      {
+        "actual": [
+          true,
+          true
+        ],
+        "expected": [
+          true,
+          true
+        ],
+        "pass": true,
+        "rejection": "omitted authority key",
+        "test": "market/1/0/1/1/0/partial_authority_transfer"
+      },
+      {
+        "actual": "80ae9b611fc7c802e0d4c272e7e1e049b0f49ff5081607292c697df173cb585c",
+        "expected": "80ae9b611fc7c802e0d4c272e7e1e049b0f49ff5081607292c697df173cb585c",
+        "pass": true,
+        "test": "market/1/0/1/1/0/transfer_refusal_is_atomic"
+      },
+      {
+        "actual": [
+          true,
+          true
+        ],
+        "expected": [
+          true,
+          true
+        ],
+        "pass": true,
+        "rejection": "duplicate authority",
+        "test": "market/1/0/1/1/0/R1_duplicate"
+      },
+      {
+        "actual": "80ae9b611fc7c802e0d4c272e7e1e049b0f49ff5081607292c697df173cb585c",
+        "expected": "80ae9b611fc7c802e0d4c272e7e1e049b0f49ff5081607292c697df173cb585c",
+        "pass": true,
+        "test": "market/1/0/1/1/0/R1_exact_partition_roundtrip"
+      },
+      {
+        "actual": [
+          true,
+          true
+        ],
+        "expected": [
+          true,
+          true
+        ],
+        "pass": true,
+        "rejection": "stale authority",
+        "test": "market/1/0/1/1/0/stale_multikey_transfer"
+      },
+      {
+        "actual": [
+          {},
+          {
+            "goods_total": {
+              "food": 2,
+              "tool": 1
+            },
+            "money": {
+              "b|X": 10,
+              "b|Y": 9,
+              "c|X": 10,
+              "s|X": 0
+            },
+            "money_total": {
+              "X": 20,
+              "Y": 9
+            },
+            "orders": {
+              "o1": {
+                "buyer": "b",
+                "currency": "X",
+                "good": "food",
+                "id": "o1",
+                "price": 3,
+                "qty": 2,
+                "seller": "s",
+                "state": "transit"
+              }
+            },
+            "seen": [
+              "reserve",
+              "dispatch"
+            ],
+            "stock": {
+              "b|food": 0,
+              "c|food": 0,
+              "s|food": 0,
+              "s|tool": 1
+            },
+            "tick": 1000000,
+            "version": 2
+          }
+        ],
+        "expected": [
+          {
+            "settle:o1": {
+              "due_us": 4000000,
+              "id": "settle:o1",
+              "key": "book"
+            }
+          },
+          {
+            "goods_total": {
+              "food": 2,
+              "tool": 1
+            },
+            "money": {
+              "b|X": 10,
+              "b|Y": 9,
+              "c|X": 10,
+              "s|X": 0
+            },
+            "money_total": {
+              "X": 20,
+              "Y": 9
+            },
+            "orders": {
+              "o1": {
+                "buyer": "b",
+                "currency": "X",
+                "good": "food",
+                "id": "o1",
+                "price": 3,
+                "qty": 2,
+                "seller": "s",
+                "state": "transit"
+              }
+            },
+            "seen": [
+              "reserve",
+              "dispatch"
+            ],
+            "stock": {
+              "b|food": 0,
+              "c|food": 0,
+              "s|food": 0,
+              "s|tool": 1
+            },
+            "tick": 1000000,
+            "version": 2
+          }
+        ],
+        "pass": true,
+        "test": "market/1/0/1/1/0/pending_across_transfer"
+      },
+      {
+        "actual": "9cb7356ba1c874279dff149f5406afee099a2dca882e96225c34331851f7354d",
+        "expected": "9cb7356ba1c874279dff149f5406afee099a2dca882e96225c34331851f7354d",
+        "pass": true,
+        "test": "market/1/0/1/1/0/passive_3"
+      },
+      {
+        "actual": 2,
+        "expected": 2,
+        "pass": true,
+        "test": "market/1/0/1/1/0/conservation_3"
+      },
+      {
+        "actual": "7c2e107ed442a08876823eef734b4173461e57659e9e56b36e3ff570d7b0e4a4",
+        "expected": "7c2e107ed442a08876823eef734b4173461e57659e9e56b36e3ff570d7b0e4a4",
+        "pass": true,
+        "test": "market/1/0/1/1/0/passive_4"
+      },
+      {
+        "actual": 2,
+        "expected": 2,
+        "pass": true,
+        "test": "market/1/0/1/1/0/conservation_4"
+      },
+      {
+        "actual": 5,
+        "expected": 5,
+        "pass": true,
+        "test": "market/1/0/1/1/0/due_from_progress"
+      },
+      {
+        "actual": [
+          3,
+          2
+        ],
+        "expected": [
+          3,
+          2
+        ],
+        "pass": true,
+        "test": "market/1/0/1/1/0/civil_snapshot_vs_arrival"
+      },
+      {
+        "actual": "duplicate",
+        "expected": "duplicate",
+        "pass": true,
+        "test": "market/1/0/1/1/0/replay_not_double_settle"
+      },
+      {
+        "actual": [
+          4,
+          6,
+          9,
+          2
+        ],
+        "expected": [
+          4,
+          6,
+          9,
+          2
+        ],
+        "pass": true,
+        "test": "market/1/0/1/1/0/settled_once_and_separate_units"
+      },
+      {
+        "actual": [
+          [
+            2
+          ],
+          [
+            0
+          ],
+          0
+        ],
+        "expected": [
+          [
+            2
+          ],
+          [
+            0
+          ],
+          0
+        ],
+        "pass": true,
+        "test": "market/1/0/1/1/0/household_consumes_once"
+      }
+    ],
+    "result": {
+      "arrival": 5,
+      "book": {
+        "goods_total": {
+          "food": 2,
+          "tool": 1
+        },
+        "money": {
+          "b|X": 4,
+          "b|Y": 9,
+          "c|X": 10,
+          "s|X": 6
+        },
+        "money_total": {
+          "X": 20,
+          "Y": 9
+        },
+        "orders": {
+          "o1": {
+            "buyer": "b",
+            "currency": "X",
+            "good": "food",
+            "id": "o1",
+            "price": 3,
+            "qty": 2,
+            "seller": "s",
+            "state": "delivered"
+          }
+        },
+        "seen": [
+          "reserve",
+          "dispatch",
+          "settle"
+        ],
+        "stock": {
+          "b|food": 2,
+          "c|food": 0,
+          "s|food": 0,
+          "s|tool": 1
+        },
+        "tick": 5000000,
+        "version": 3
+      },
+      "civil_sample": [
+        3,
+        2,
+        3
+      ],
+      "ration": {
+        "budget_remaining": 4,
+        "quantity": [
+          2
+        ],
+        "stock_remaining": [
+          0
+        ],
+        "unmet": [
+          0
+        ]
+      },
+      "state": {
+        "authority_transfers": [
+          {
+            "changes": {
+              "book": {
+                "new_epoch": 1,
+                "owner": "F@compact",
+                "previous_end_us": 2000000,
+                "previous_owner": "F",
+                "prior_start_us": 0
+              },
+              "transport": {
+                "new_epoch": 1,
+                "owner": "H@compact",
+                "previous_end_us": 2000000,
+                "previous_owner": "H",
+                "prior_start_us": 0
+              }
+            },
+            "time": [
+              2000000,
+              4,
+              3
+            ]
+          }
+        ],
+        "cells": {
+          "book": {
+            "epoch": 1,
+            "owner": "F@compact",
+            "since_us": 2000000,
+            "unit": "book/X",
+            "value": {
+              "goods_total": {
+                "food": 2,
+                "tool": 1
+              },
+              "money": {
+                "b|X": 4,
+                "b|Y": 9,
+                "c|X": 10,
+                "s|X": 6
+              },
+              "money_total": {
+                "X": 20,
+                "Y": 9
+              },
+              "orders": {
+                "o1": {
+                  "buyer": "b",
+                  "currency": "X",
+                  "good": "food",
+                  "id": "o1",
+                  "price": 3,
+                  "qty": 2,
+                  "seller": "s",
+                  "state": "delivered"
+                }
+              },
+              "seen": [
+                "reserve",
+                "dispatch",
+                "settle"
+              ],
+              "stock": {
+                "b|food": 2,
+                "c|food": 0,
+                "s|food": 0,
+                "s|tool": 1
+              },
+              "tick": 5000000,
+              "version": 3
+            },
+            "version": 3
+          },
+          "mandate": {
+            "epoch": 0,
+            "owner": "G",
+            "since_us": 0,
+            "unit": "institutional-record",
+            "value": {
+              "mandates": {
+                "m": {
+                  "agent": "b",
+                  "end": 10000000,
+                  "notice_at": 4000000,
+                  "parent": null,
+                  "principal": "registry",
+                  "revoked_at": 2000000,
+                  "root_authorized": true,
+                  "scope": [
+                    [
+                      "purchase",
+                      "j",
+                      "food"
+                    ]
+                  ],
+                  "start": 0
+                }
+              },
+              "version": 1
+            },
+            "version": 1
+          },
+          "transport": {
+            "epoch": 1,
+            "owner": "H@compact",
+            "since_us": 2000000,
+            "unit": "custody/food",
+            "value": {
+              "custody": {
+                "o1": [
+                  "c",
+                  2
+                ]
+              },
+              "energy": 15,
+              "links": {
+                "ab": {
+                  "available": true,
+                  "capacity": 2,
+                  "duration": 1,
+                  "end": "b",
+                  "energy": 2,
+                  "loss": 0,
+                  "start": "a"
+                },
+                "bc": {
+                  "available": true,
+                  "capacity": 2,
+                  "duration": 2,
+                  "end": "c",
+                  "energy": 3,
+                  "loss": 0,
+                  "start": "b"
+                }
+              },
+              "lost": 0,
+              "tick": 4,
+              "trips": {}
+            },
+            "version": 5
+          }
+        },
+        "committed": {
+          "dispatch": "438ecb60ac4432ba6869080cbf08bce2c28b2cc71d31be46143e1796583cd5ab",
+          "late-revoke": "0d97d6b8b9f04d330905a858cc83bf9bdfdcd2f20f0fd316cbc42324be16147e",
+          "progress-1": "9caf3390fdf92220681b09be996f0c1ad299b0b18541da08de4f20cd756786fd",
+          "progress-2": "9b1919802a8d548da74d261b28ae3f0803fd665c1e868599348565ccd667ad7b",
+          "progress-3": "db3ccb8e28429a6c546bb1a2d095a7c1f856823420dccc81fadc71f0da4a64f4",
+          "progress-4": "2c8249cb221f79d3a5b3fd3e849cc86bd7a1247347284d48f4bdbcc24b85d1de",
+          "reserve": "79ce2189ebaf316986bfbf77fd7f0e30df290116de1e22704bbe115cecf22617",
+          "settle": "dbd4f231ffa52af4f76684b2aea57796565ed1d60eb19081fad8ecf8ae0d61a7"
+        },
+        "now": [
+          5000000,
+          0,
+          3
+        ],
+        "pending": {}
+      }
+    },
+    "scenario": "market/1/0/1/1/0",
+    "trace": [
+      {
+        "node": "G.right",
+        "observed": true,
+        "occurrence": "market/1/0/1/1/0/0",
+        "reconsidered": null,
+        "time_us": 0
+      },
+      {
+        "node": "F.reserve",
+        "observed": {
+          "order": "o1",
+          "quantity": 2
+        },
+        "occurrence": "market/1/0/1/1/0/1",
+        "reconsidered": null,
+        "time_us": 1000000
+      },
+      {
+        "node": "H.dispatch",
+        "observed": {
+          "energy": 15,
+          "remaining": 3
+        },
+        "occurrence": "market/1/0/1/1/0/2",
+        "reconsidered": null,
+        "time_us": 1000000
+      },
+      {
+        "node": "H.advance",
+        "observed": {
+          "custody": {},
+          "remaining": 2
+        },
+        "occurrence": "market/1/0/1/1/0/3",
+        "reconsidered": null,
+        "time_us": 1000000
+      },
+      {
+        "node": "H.advance",
+        "observed": {
+          "custody": {},
+          "remaining": 2
+        },
+        "occurrence": "market/1/0/1/1/0/4",
+        "reconsidered": null,
+        "time_us": 2000000
+      },
+      {
+        "node": "Xw.access",
+        "observed": {
+          "access_times": {
+            "a": 3
+          },
+          "capacity": 2
+        },
+        "occurrence": "market/1/0/1/1/0/5",
+        "reconsidered": null,
+        "time_us": 3000000
+      },
+      {
+        "node": "H.advance",
+        "observed": {
+          "custody": {},
+          "remaining": 1
+        },
+        "occurrence": "market/1/0/1/1/0/6",
+        "reconsidered": null,
+        "time_us": 3000000
+      },
+      {
+        "node": "H.advance",
+        "observed": {
+          "custody": {
+            "o1": [
+              "c",
+              2
+            ]
+          },
+          "remaining": null
+        },
+        "occurrence": "market/1/0/1/1/0/7",
+        "reconsidered": null,
+        "time_us": 4000000
+      },
+      {
+        "node": "F.delivery",
+        "observed": {
+          "arrival": 5,
+          "paid": 6
+        },
+        "occurrence": "market/1/0/1/1/0/8",
+        "reconsidered": null,
+        "time_us": 5000000
+      },
+      {
+        "node": "D.consume",
+        "observed": {
+          "obligations": 0,
+          "ration": {
+            "budget_remaining": 4,
+            "quantity": [
+              2
+            ],
+            "stock_remaining": [
+              0
+            ],
+            "unmet": [
+              0
+            ]
+          }
+        },
+        "occurrence": "market/1/0/1/1/0/9",
+        "reconsidered": null,
+        "time_us": 5000000
+      }
+    ]
+  }
+}

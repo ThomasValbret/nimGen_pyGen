@@ -1,0 +1,761 @@
+{
+  "archive": {
+    "actor_view": [
+      {
+        "fact": {
+          "case": "civil-case-1",
+          "effective": 3
+        },
+        "received": 5000000
+      }
+    ],
+    "durable_head": [
+      3,
+      "b4e85ef0ec6487cebf8677983074202bdfd3bb828da99c454fd23b666b58e871",
+      "ad426c199f6d37ab9bc3e4a30c38068fc2b6dd36e61a6d5b3cbb1a262922fbb5"
+    ],
+    "persistence_scope": "notification sink represented by this SQLite test; no external exactly-once claim"
+  },
+  "contention": [
+    "committed",
+    "duplicate"
+  ],
+  "crashes": [
+    {
+      "case": "market/1/0/after_journal",
+      "expected_prefix_after_kill": 0,
+      "final": [
+        9,
+        "620d8bf9fd8a64ce095ee1382dbaac968b7085479a1b2252d9950122d429d30c",
+        "202e38703461652cef28d926f4145603d1fd8157cdfff2546645a407a15ac621"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "market/1/0/before_commit",
+      "expected_prefix_after_kill": 0,
+      "final": [
+        9,
+        "620d8bf9fd8a64ce095ee1382dbaac968b7085479a1b2252d9950122d429d30c",
+        "202e38703461652cef28d926f4145603d1fd8157cdfff2546645a407a15ac621"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "market/1/0/after_commit",
+      "expected_prefix_after_kill": 1,
+      "final": [
+        9,
+        "620d8bf9fd8a64ce095ee1382dbaac968b7085479a1b2252d9950122d429d30c",
+        "202e38703461652cef28d926f4145603d1fd8157cdfff2546645a407a15ac621"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "market/1/5/after_journal",
+      "expected_prefix_after_kill": 5,
+      "final": [
+        9,
+        "620d8bf9fd8a64ce095ee1382dbaac968b7085479a1b2252d9950122d429d30c",
+        "202e38703461652cef28d926f4145603d1fd8157cdfff2546645a407a15ac621"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "market/1/5/before_commit",
+      "expected_prefix_after_kill": 5,
+      "final": [
+        9,
+        "620d8bf9fd8a64ce095ee1382dbaac968b7085479a1b2252d9950122d429d30c",
+        "202e38703461652cef28d926f4145603d1fd8157cdfff2546645a407a15ac621"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "market/1/5/after_commit",
+      "expected_prefix_after_kill": 6,
+      "final": [
+        9,
+        "620d8bf9fd8a64ce095ee1382dbaac968b7085479a1b2252d9950122d429d30c",
+        "202e38703461652cef28d926f4145603d1fd8157cdfff2546645a407a15ac621"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "market/1/8/after_journal",
+      "expected_prefix_after_kill": 8,
+      "final": [
+        9,
+        "620d8bf9fd8a64ce095ee1382dbaac968b7085479a1b2252d9950122d429d30c",
+        "202e38703461652cef28d926f4145603d1fd8157cdfff2546645a407a15ac621"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "market/1/8/before_commit",
+      "expected_prefix_after_kill": 8,
+      "final": [
+        9,
+        "620d8bf9fd8a64ce095ee1382dbaac968b7085479a1b2252d9950122d429d30c",
+        "202e38703461652cef28d926f4145603d1fd8157cdfff2546645a407a15ac621"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "market/1/8/after_commit",
+      "expected_prefix_after_kill": 9,
+      "final": [
+        9,
+        "620d8bf9fd8a64ce095ee1382dbaac968b7085479a1b2252d9950122d429d30c",
+        "202e38703461652cef28d926f4145603d1fd8157cdfff2546645a407a15ac621"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "market/16/0/after_journal",
+      "expected_prefix_after_kill": 0,
+      "final": [
+        9,
+        "007cae56770c5ad74ec27a0fd00a9a3a5e5fc9b5343486e3ab2801c4e8615071",
+        "202e38703461652cef28d926f4145603d1fd8157cdfff2546645a407a15ac621"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "market/16/0/before_commit",
+      "expected_prefix_after_kill": 0,
+      "final": [
+        9,
+        "007cae56770c5ad74ec27a0fd00a9a3a5e5fc9b5343486e3ab2801c4e8615071",
+        "202e38703461652cef28d926f4145603d1fd8157cdfff2546645a407a15ac621"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "market/16/0/after_commit",
+      "expected_prefix_after_kill": 1,
+      "final": [
+        9,
+        "007cae56770c5ad74ec27a0fd00a9a3a5e5fc9b5343486e3ab2801c4e8615071",
+        "202e38703461652cef28d926f4145603d1fd8157cdfff2546645a407a15ac621"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "market/16/5/after_journal",
+      "expected_prefix_after_kill": 5,
+      "final": [
+        9,
+        "007cae56770c5ad74ec27a0fd00a9a3a5e5fc9b5343486e3ab2801c4e8615071",
+        "202e38703461652cef28d926f4145603d1fd8157cdfff2546645a407a15ac621"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "market/16/5/before_commit",
+      "expected_prefix_after_kill": 5,
+      "final": [
+        9,
+        "007cae56770c5ad74ec27a0fd00a9a3a5e5fc9b5343486e3ab2801c4e8615071",
+        "202e38703461652cef28d926f4145603d1fd8157cdfff2546645a407a15ac621"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "market/16/5/after_commit",
+      "expected_prefix_after_kill": 6,
+      "final": [
+        9,
+        "007cae56770c5ad74ec27a0fd00a9a3a5e5fc9b5343486e3ab2801c4e8615071",
+        "202e38703461652cef28d926f4145603d1fd8157cdfff2546645a407a15ac621"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "market/16/8/after_journal",
+      "expected_prefix_after_kill": 8,
+      "final": [
+        9,
+        "007cae56770c5ad74ec27a0fd00a9a3a5e5fc9b5343486e3ab2801c4e8615071",
+        "202e38703461652cef28d926f4145603d1fd8157cdfff2546645a407a15ac621"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "market/16/8/before_commit",
+      "expected_prefix_after_kill": 8,
+      "final": [
+        9,
+        "007cae56770c5ad74ec27a0fd00a9a3a5e5fc9b5343486e3ab2801c4e8615071",
+        "202e38703461652cef28d926f4145603d1fd8157cdfff2546645a407a15ac621"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "market/16/8/after_commit",
+      "expected_prefix_after_kill": 9,
+      "final": [
+        9,
+        "007cae56770c5ad74ec27a0fd00a9a3a5e5fc9b5343486e3ab2801c4e8615071",
+        "202e38703461652cef28d926f4145603d1fd8157cdfff2546645a407a15ac621"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "care/1/0/after_journal",
+      "expected_prefix_after_kill": 0,
+      "final": [
+        3,
+        "25d5762f1f65eaca74cb1357c422441a8f48815427d0a227bac0d710c0eb133e",
+        "7bda55566ba151f1e09c6a5361810282e734a57c538920af69f4a497e240a680"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "care/1/0/before_commit",
+      "expected_prefix_after_kill": 0,
+      "final": [
+        3,
+        "25d5762f1f65eaca74cb1357c422441a8f48815427d0a227bac0d710c0eb133e",
+        "7bda55566ba151f1e09c6a5361810282e734a57c538920af69f4a497e240a680"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "care/1/0/after_commit",
+      "expected_prefix_after_kill": 1,
+      "final": [
+        3,
+        "25d5762f1f65eaca74cb1357c422441a8f48815427d0a227bac0d710c0eb133e",
+        "7bda55566ba151f1e09c6a5361810282e734a57c538920af69f4a497e240a680"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "care/1/1/after_journal",
+      "expected_prefix_after_kill": 1,
+      "final": [
+        3,
+        "25d5762f1f65eaca74cb1357c422441a8f48815427d0a227bac0d710c0eb133e",
+        "7bda55566ba151f1e09c6a5361810282e734a57c538920af69f4a497e240a680"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "care/1/1/before_commit",
+      "expected_prefix_after_kill": 1,
+      "final": [
+        3,
+        "25d5762f1f65eaca74cb1357c422441a8f48815427d0a227bac0d710c0eb133e",
+        "7bda55566ba151f1e09c6a5361810282e734a57c538920af69f4a497e240a680"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "care/1/1/after_commit",
+      "expected_prefix_after_kill": 2,
+      "final": [
+        3,
+        "25d5762f1f65eaca74cb1357c422441a8f48815427d0a227bac0d710c0eb133e",
+        "7bda55566ba151f1e09c6a5361810282e734a57c538920af69f4a497e240a680"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "care/1/2/after_journal",
+      "expected_prefix_after_kill": 2,
+      "final": [
+        3,
+        "25d5762f1f65eaca74cb1357c422441a8f48815427d0a227bac0d710c0eb133e",
+        "7bda55566ba151f1e09c6a5361810282e734a57c538920af69f4a497e240a680"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "care/1/2/before_commit",
+      "expected_prefix_after_kill": 2,
+      "final": [
+        3,
+        "25d5762f1f65eaca74cb1357c422441a8f48815427d0a227bac0d710c0eb133e",
+        "7bda55566ba151f1e09c6a5361810282e734a57c538920af69f4a497e240a680"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "care/1/2/after_commit",
+      "expected_prefix_after_kill": 3,
+      "final": [
+        3,
+        "25d5762f1f65eaca74cb1357c422441a8f48815427d0a227bac0d710c0eb133e",
+        "7bda55566ba151f1e09c6a5361810282e734a57c538920af69f4a497e240a680"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "care/16/0/after_journal",
+      "expected_prefix_after_kill": 0,
+      "final": [
+        3,
+        "a5b6f265b43bc816f8bad33af4513ad34213dffff2e3c8d53995602cacc855e7",
+        "7bda55566ba151f1e09c6a5361810282e734a57c538920af69f4a497e240a680"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "care/16/0/before_commit",
+      "expected_prefix_after_kill": 0,
+      "final": [
+        3,
+        "a5b6f265b43bc816f8bad33af4513ad34213dffff2e3c8d53995602cacc855e7",
+        "7bda55566ba151f1e09c6a5361810282e734a57c538920af69f4a497e240a680"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "care/16/0/after_commit",
+      "expected_prefix_after_kill": 1,
+      "final": [
+        3,
+        "a5b6f265b43bc816f8bad33af4513ad34213dffff2e3c8d53995602cacc855e7",
+        "7bda55566ba151f1e09c6a5361810282e734a57c538920af69f4a497e240a680"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "care/16/1/after_journal",
+      "expected_prefix_after_kill": 1,
+      "final": [
+        3,
+        "a5b6f265b43bc816f8bad33af4513ad34213dffff2e3c8d53995602cacc855e7",
+        "7bda55566ba151f1e09c6a5361810282e734a57c538920af69f4a497e240a680"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "care/16/1/before_commit",
+      "expected_prefix_after_kill": 1,
+      "final": [
+        3,
+        "a5b6f265b43bc816f8bad33af4513ad34213dffff2e3c8d53995602cacc855e7",
+        "7bda55566ba151f1e09c6a5361810282e734a57c538920af69f4a497e240a680"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "care/16/1/after_commit",
+      "expected_prefix_after_kill": 2,
+      "final": [
+        3,
+        "a5b6f265b43bc816f8bad33af4513ad34213dffff2e3c8d53995602cacc855e7",
+        "7bda55566ba151f1e09c6a5361810282e734a57c538920af69f4a497e240a680"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "care/16/2/after_journal",
+      "expected_prefix_after_kill": 2,
+      "final": [
+        3,
+        "a5b6f265b43bc816f8bad33af4513ad34213dffff2e3c8d53995602cacc855e7",
+        "7bda55566ba151f1e09c6a5361810282e734a57c538920af69f4a497e240a680"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "care/16/2/before_commit",
+      "expected_prefix_after_kill": 2,
+      "final": [
+        3,
+        "a5b6f265b43bc816f8bad33af4513ad34213dffff2e3c8d53995602cacc855e7",
+        "7bda55566ba151f1e09c6a5361810282e734a57c538920af69f4a497e240a680"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "care/16/2/after_commit",
+      "expected_prefix_after_kill": 3,
+      "final": [
+        3,
+        "a5b6f265b43bc816f8bad33af4513ad34213dffff2e3c8d53995602cacc855e7",
+        "7bda55566ba151f1e09c6a5361810282e734a57c538920af69f4a497e240a680"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "civil/1/0/after_journal",
+      "expected_prefix_after_kill": 0,
+      "final": [
+        3,
+        "6a34edf9ec1a8dc5d17acbda8bb56cb7c9fa8287696f74c626c318a07bad0bd8",
+        "ad426c199f6d37ab9bc3e4a30c38068fc2b6dd36e61a6d5b3cbb1a262922fbb5"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "civil/1/0/before_commit",
+      "expected_prefix_after_kill": 0,
+      "final": [
+        3,
+        "6a34edf9ec1a8dc5d17acbda8bb56cb7c9fa8287696f74c626c318a07bad0bd8",
+        "ad426c199f6d37ab9bc3e4a30c38068fc2b6dd36e61a6d5b3cbb1a262922fbb5"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "civil/1/0/after_commit",
+      "expected_prefix_after_kill": 1,
+      "final": [
+        3,
+        "6a34edf9ec1a8dc5d17acbda8bb56cb7c9fa8287696f74c626c318a07bad0bd8",
+        "ad426c199f6d37ab9bc3e4a30c38068fc2b6dd36e61a6d5b3cbb1a262922fbb5"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "civil/1/1/after_journal",
+      "expected_prefix_after_kill": 1,
+      "final": [
+        3,
+        "6a34edf9ec1a8dc5d17acbda8bb56cb7c9fa8287696f74c626c318a07bad0bd8",
+        "ad426c199f6d37ab9bc3e4a30c38068fc2b6dd36e61a6d5b3cbb1a262922fbb5"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "civil/1/1/before_commit",
+      "expected_prefix_after_kill": 1,
+      "final": [
+        3,
+        "6a34edf9ec1a8dc5d17acbda8bb56cb7c9fa8287696f74c626c318a07bad0bd8",
+        "ad426c199f6d37ab9bc3e4a30c38068fc2b6dd36e61a6d5b3cbb1a262922fbb5"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "civil/1/1/after_commit",
+      "expected_prefix_after_kill": 2,
+      "final": [
+        3,
+        "6a34edf9ec1a8dc5d17acbda8bb56cb7c9fa8287696f74c626c318a07bad0bd8",
+        "ad426c199f6d37ab9bc3e4a30c38068fc2b6dd36e61a6d5b3cbb1a262922fbb5"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "civil/1/2/after_journal",
+      "expected_prefix_after_kill": 2,
+      "final": [
+        3,
+        "6a34edf9ec1a8dc5d17acbda8bb56cb7c9fa8287696f74c626c318a07bad0bd8",
+        "ad426c199f6d37ab9bc3e4a30c38068fc2b6dd36e61a6d5b3cbb1a262922fbb5"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "civil/1/2/before_commit",
+      "expected_prefix_after_kill": 2,
+      "final": [
+        3,
+        "6a34edf9ec1a8dc5d17acbda8bb56cb7c9fa8287696f74c626c318a07bad0bd8",
+        "ad426c199f6d37ab9bc3e4a30c38068fc2b6dd36e61a6d5b3cbb1a262922fbb5"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "civil/1/2/after_commit",
+      "expected_prefix_after_kill": 3,
+      "final": [
+        3,
+        "6a34edf9ec1a8dc5d17acbda8bb56cb7c9fa8287696f74c626c318a07bad0bd8",
+        "ad426c199f6d37ab9bc3e4a30c38068fc2b6dd36e61a6d5b3cbb1a262922fbb5"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "civil/16/0/after_journal",
+      "expected_prefix_after_kill": 0,
+      "final": [
+        3,
+        "b4e85ef0ec6487cebf8677983074202bdfd3bb828da99c454fd23b666b58e871",
+        "ad426c199f6d37ab9bc3e4a30c38068fc2b6dd36e61a6d5b3cbb1a262922fbb5"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "civil/16/0/before_commit",
+      "expected_prefix_after_kill": 0,
+      "final": [
+        3,
+        "b4e85ef0ec6487cebf8677983074202bdfd3bb828da99c454fd23b666b58e871",
+        "ad426c199f6d37ab9bc3e4a30c38068fc2b6dd36e61a6d5b3cbb1a262922fbb5"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "civil/16/0/after_commit",
+      "expected_prefix_after_kill": 1,
+      "final": [
+        3,
+        "b4e85ef0ec6487cebf8677983074202bdfd3bb828da99c454fd23b666b58e871",
+        "ad426c199f6d37ab9bc3e4a30c38068fc2b6dd36e61a6d5b3cbb1a262922fbb5"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "civil/16/1/after_journal",
+      "expected_prefix_after_kill": 1,
+      "final": [
+        3,
+        "b4e85ef0ec6487cebf8677983074202bdfd3bb828da99c454fd23b666b58e871",
+        "ad426c199f6d37ab9bc3e4a30c38068fc2b6dd36e61a6d5b3cbb1a262922fbb5"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "civil/16/1/before_commit",
+      "expected_prefix_after_kill": 1,
+      "final": [
+        3,
+        "b4e85ef0ec6487cebf8677983074202bdfd3bb828da99c454fd23b666b58e871",
+        "ad426c199f6d37ab9bc3e4a30c38068fc2b6dd36e61a6d5b3cbb1a262922fbb5"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "civil/16/1/after_commit",
+      "expected_prefix_after_kill": 2,
+      "final": [
+        3,
+        "b4e85ef0ec6487cebf8677983074202bdfd3bb828da99c454fd23b666b58e871",
+        "ad426c199f6d37ab9bc3e4a30c38068fc2b6dd36e61a6d5b3cbb1a262922fbb5"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "civil/16/2/after_journal",
+      "expected_prefix_after_kill": 2,
+      "final": [
+        3,
+        "b4e85ef0ec6487cebf8677983074202bdfd3bb828da99c454fd23b666b58e871",
+        "ad426c199f6d37ab9bc3e4a30c38068fc2b6dd36e61a6d5b3cbb1a262922fbb5"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "civil/16/2/before_commit",
+      "expected_prefix_after_kill": 2,
+      "final": [
+        3,
+        "b4e85ef0ec6487cebf8677983074202bdfd3bb828da99c454fd23b666b58e871",
+        "ad426c199f6d37ab9bc3e4a30c38068fc2b6dd36e61a6d5b3cbb1a262922fbb5"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "civil/16/2/after_commit",
+      "expected_prefix_after_kill": 3,
+      "final": [
+        3,
+        "b4e85ef0ec6487cebf8677983074202bdfd3bb828da99c454fd23b666b58e871",
+        "ad426c199f6d37ab9bc3e4a30c38068fc2b6dd36e61a6d5b3cbb1a262922fbb5"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "learning/1/0/after_journal",
+      "expected_prefix_after_kill": 0,
+      "final": [
+        3,
+        "1e299d25a8747e8122a6ebb9ac29ebb918e7ee84515ebc9cb23fca674b20cad8",
+        "d7ffe197da3df5f896f7523f993d3d676ade0f4e4e85b85b7b74d7cd1b00c34b"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "learning/1/0/before_commit",
+      "expected_prefix_after_kill": 0,
+      "final": [
+        3,
+        "1e299d25a8747e8122a6ebb9ac29ebb918e7ee84515ebc9cb23fca674b20cad8",
+        "d7ffe197da3df5f896f7523f993d3d676ade0f4e4e85b85b7b74d7cd1b00c34b"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "learning/1/0/after_commit",
+      "expected_prefix_after_kill": 1,
+      "final": [
+        3,
+        "1e299d25a8747e8122a6ebb9ac29ebb918e7ee84515ebc9cb23fca674b20cad8",
+        "d7ffe197da3df5f896f7523f993d3d676ade0f4e4e85b85b7b74d7cd1b00c34b"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "learning/1/1/after_journal",
+      "expected_prefix_after_kill": 1,
+      "final": [
+        3,
+        "1e299d25a8747e8122a6ebb9ac29ebb918e7ee84515ebc9cb23fca674b20cad8",
+        "d7ffe197da3df5f896f7523f993d3d676ade0f4e4e85b85b7b74d7cd1b00c34b"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "learning/1/1/before_commit",
+      "expected_prefix_after_kill": 1,
+      "final": [
+        3,
+        "1e299d25a8747e8122a6ebb9ac29ebb918e7ee84515ebc9cb23fca674b20cad8",
+        "d7ffe197da3df5f896f7523f993d3d676ade0f4e4e85b85b7b74d7cd1b00c34b"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "learning/1/1/after_commit",
+      "expected_prefix_after_kill": 2,
+      "final": [
+        3,
+        "1e299d25a8747e8122a6ebb9ac29ebb918e7ee84515ebc9cb23fca674b20cad8",
+        "d7ffe197da3df5f896f7523f993d3d676ade0f4e4e85b85b7b74d7cd1b00c34b"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "learning/1/2/after_journal",
+      "expected_prefix_after_kill": 2,
+      "final": [
+        3,
+        "1e299d25a8747e8122a6ebb9ac29ebb918e7ee84515ebc9cb23fca674b20cad8",
+        "d7ffe197da3df5f896f7523f993d3d676ade0f4e4e85b85b7b74d7cd1b00c34b"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "learning/1/2/before_commit",
+      "expected_prefix_after_kill": 2,
+      "final": [
+        3,
+        "1e299d25a8747e8122a6ebb9ac29ebb918e7ee84515ebc9cb23fca674b20cad8",
+        "d7ffe197da3df5f896f7523f993d3d676ade0f4e4e85b85b7b74d7cd1b00c34b"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "learning/1/2/after_commit",
+      "expected_prefix_after_kill": 3,
+      "final": [
+        3,
+        "1e299d25a8747e8122a6ebb9ac29ebb918e7ee84515ebc9cb23fca674b20cad8",
+        "d7ffe197da3df5f896f7523f993d3d676ade0f4e4e85b85b7b74d7cd1b00c34b"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "learning/16/0/after_journal",
+      "expected_prefix_after_kill": 0,
+      "final": [
+        3,
+        "bb718a409d2f8948dca89cd79de1f643953b0899e4446f8622c5c03fe649f58c",
+        "d7ffe197da3df5f896f7523f993d3d676ade0f4e4e85b85b7b74d7cd1b00c34b"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "learning/16/0/before_commit",
+      "expected_prefix_after_kill": 0,
+      "final": [
+        3,
+        "bb718a409d2f8948dca89cd79de1f643953b0899e4446f8622c5c03fe649f58c",
+        "d7ffe197da3df5f896f7523f993d3d676ade0f4e4e85b85b7b74d7cd1b00c34b"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "learning/16/0/after_commit",
+      "expected_prefix_after_kill": 1,
+      "final": [
+        3,
+        "bb718a409d2f8948dca89cd79de1f643953b0899e4446f8622c5c03fe649f58c",
+        "d7ffe197da3df5f896f7523f993d3d676ade0f4e4e85b85b7b74d7cd1b00c34b"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "learning/16/1/after_journal",
+      "expected_prefix_after_kill": 1,
+      "final": [
+        3,
+        "bb718a409d2f8948dca89cd79de1f643953b0899e4446f8622c5c03fe649f58c",
+        "d7ffe197da3df5f896f7523f993d3d676ade0f4e4e85b85b7b74d7cd1b00c34b"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "learning/16/1/before_commit",
+      "expected_prefix_after_kill": 1,
+      "final": [
+        3,
+        "bb718a409d2f8948dca89cd79de1f643953b0899e4446f8622c5c03fe649f58c",
+        "d7ffe197da3df5f896f7523f993d3d676ade0f4e4e85b85b7b74d7cd1b00c34b"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "learning/16/1/after_commit",
+      "expected_prefix_after_kill": 2,
+      "final": [
+        3,
+        "bb718a409d2f8948dca89cd79de1f643953b0899e4446f8622c5c03fe649f58c",
+        "d7ffe197da3df5f896f7523f993d3d676ade0f4e4e85b85b7b74d7cd1b00c34b"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "learning/16/2/after_journal",
+      "expected_prefix_after_kill": 2,
+      "final": [
+        3,
+        "bb718a409d2f8948dca89cd79de1f643953b0899e4446f8622c5c03fe649f58c",
+        "d7ffe197da3df5f896f7523f993d3d676ade0f4e4e85b85b7b74d7cd1b00c34b"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "learning/16/2/before_commit",
+      "expected_prefix_after_kill": 2,
+      "final": [
+        3,
+        "bb718a409d2f8948dca89cd79de1f643953b0899e4446f8622c5c03fe649f58c",
+        "d7ffe197da3df5f896f7523f993d3d676ade0f4e4e85b85b7b74d7cd1b00c34b"
+      ],
+      "killed_status": -9
+    },
+    {
+      "case": "learning/16/2/after_commit",
+      "expected_prefix_after_kill": 3,
+      "final": [
+        3,
+        "bb718a409d2f8948dca89cd79de1f643953b0899e4446f8622c5c03fe649f58c",
+        "d7ffe197da3df5f896f7523f993d3d676ade0f4e4e85b85b7b74d7cd1b00c34b"
+      ],
+      "killed_status": -9
+    }
+  ],
+  "legacy": {
+    "game": {
+      "cut": 5,
+      "expected": "ac2f3b6193f946103d0f35075a6b34f34468d42a7a2d7e27186d3059c24580e4",
+      "original_checkpoint": "196c03e3fa5d6d9c46503e88991c7268377ea6ddecb2ad55bf719949b6a81681",
+      "resumed": "ac2f3b6193f946103d0f35075a6b34f34468d42a7a2d7e27186d3059c24580e4",
+      "suffix": 7
+    },
+    "social": {
+      "cut": 19,
+      "expected": "71974a23c97ef96495b0ece3decced9ad908ea3125aa24039984a3f071aa1ccb",
+      "original_checkpoint": "5cc45dc012119f7fa9f47fedb6d42f9b03dc4d85eff2e145eea18687c39e3e3f",
+      "resumed": "71974a23c97ef96495b0ece3decced9ad908ea3125aa24039984a3f071aa1ccb",
+      "suffix": 29
+    }
+  }
+}

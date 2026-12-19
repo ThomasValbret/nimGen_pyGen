@@ -1,0 +1,23 @@
+{
+  "job": "P08",
+  "revisions": "v2 complement following published payload 7dc8988f7d4a9c2351cd52c7734c1c22a1a53d81",
+  "seed_order": [17, 101, 1009, 2357, 3533, 4289, 6553, 8089, 10831, 13001, 14407, 17137],
+  "variants": ["diff-indexed", "business-indexed"],
+  "base": {"name": "reference", "detail": 20, "anchors": 4, "cohorts": 4, "degree": 2, "circuit_lanes": 2, "epochs": 3},
+  "reference_repetitions_per_seed": 3,
+  "sensitivity_repetitions_per_seed": 1,
+  "sensitivity": [
+    {"name": "detail_at_fixed_arcs", "detail": 40, "degree": 1},
+    {"name": "anchors", "anchors": 45},
+    {"name": "cohorts", "cohorts": 45},
+    {"name": "arcs_at_fixed_detail", "degree": 6},
+    {"name": "circuit_volume_with_new_lanes", "epochs": 5}
+  ],
+  "pair_schedule": "seed index plus repetition and shape index determine balanced variant order; no concurrent timing cells",
+  "settings": "reused parent Store and benchmark, WAL FULL, index on, checkpoint period 16, warm intermediate suffix 7",
+  "reporting": "CPU production of operations, total CPU and wall, RSS baseline and lifetime peak, disk allocation, throughput, raw vectors; p95 at >=100 observations and p99 at >=10000; 4000 bootstrap draws over seed blocks for the reference median ratio",
+  "market": "two distinct single-unit P05-J market reservations against one available stock; two forced SQLite submission orders, twelve released local worker pairs, two authorized batch permutations with explicit fixture priority, and refusals of an unresolved equal optimum",
+  "native": {"modes": ["debug", "release"], "compilers": ["gcc", "clang"], "subjects": ["P05-J patch with authorized history", "P05-J native integer circuit"]},
+  "invariants": ["same final state and authorized view within each pair", "same semantic workload and suffix within each pair", "at most one same-stock reservation reaches the durable prefix", "explicit upstream batch priority under both orders", "no leaked visible counterfactual", "native results equal Python normalization and upstream witnesses"],
+  "scope": "Linux x86_64 local host; two native C compilers if installed; conditional fixture costs only"
+}

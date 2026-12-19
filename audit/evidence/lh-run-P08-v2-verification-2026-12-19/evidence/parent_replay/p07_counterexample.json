@@ -1,0 +1,90 @@
+{
+  "checks": [
+    {
+      "actual": true,
+      "expected": true,
+      "pass": true,
+      "test": "p07-friendship/socialize/known-feasible-at-entry"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "pass": true,
+      "test": "p07-friendship/rest/known-feasible-at-entry"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "pass": true,
+      "test": "p07-friendship/directed-positive-trust-effect"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "pass": true,
+      "test": "p07-social/socialize/known-feasible-at-entry"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "pass": true,
+      "test": "p07-social/rest/known-feasible-at-entry"
+    },
+    {
+      "actual": false,
+      "expected": false,
+      "pass": true,
+      "test": "p07-social/directed-positive-trust-effect"
+    },
+    {
+      "actual": "d6806461cf283c4293f792bd4d4166f4f404178c68f48ddf881e979bd3a28025",
+      "expected": "d6806461cf283c4293f792bd4d4166f4f404178c68f48ddf881e979bd3a28025",
+      "pass": true,
+      "test": "UI/passive-observation"
+    },
+    {
+      "actual": [
+        "workplace"
+      ],
+      "expected": [
+        "workplace"
+      ],
+      "pass": true,
+      "test": "UI/application-facts-whitelist"
+    },
+    {
+      "actual": [
+        [
+          "person-0002"
+        ],
+        [
+          "person-0003"
+        ]
+      ],
+      "expected": [
+        [
+          "person-0002"
+        ],
+        [
+          "person-0003"
+        ]
+      ],
+      "pass": true,
+      "test": "D2/counterexample-vacancy-winner-changes-with-command-id"
+    }
+  ],
+  "vacancy_counterexample": [
+    {
+      "first_candidate_id": "a",
+      "winners": [
+        "person-0002"
+      ]
+    },
+    {
+      "first_candidate_id": "z",
+      "winners": [
+        "person-0003"
+      ]
+    }
+  ]
+}

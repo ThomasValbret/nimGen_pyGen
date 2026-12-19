@@ -1,0 +1,100 @@
+{
+  "P08": [
+    {
+      "prompt": 1,
+      "action": "analysis_internal",
+      "producer": "Analyste",
+      "output": "analysis_pass1.md",
+      "status": "conditionnel",
+      "human": "Autoriser la passe",
+      "sources": {
+        "BASE": {
+          "producer": "Prototype worldfit",
+          "sha": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29",
+          "status": "disponible Git"
+        },
+        "G2": {
+          "producer": "P02 v2",
+          "sha": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+          "status": "PARTIAL structurel, pas de sélection finale"
+        },
+        "G1R": {
+          "producer": "P03-R",
+          "sha": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+          "status": "ratifié dans son périmètre, pas certification générale"
+        },
+        "P03v2": {
+          "producer": "P03 v2",
+          "sha": "e0bfb5a1f76846752f42ff6610413cce8c8ea802",
+          "status": "disponible Git"
+        },
+        "P03b": {
+          "producer": "P03-b → b2.4",
+          "sha": "080ee489282d1237e1f4dea136e9004da2dd7564",
+          "status": "PARTIAL"
+        },
+        "P04v2": {
+          "producer": "P04 v2",
+          "sha": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+          "status": "restauration vérifiée, PARTIAL"
+        },
+        "J": {
+          "producer": "P05-J",
+          "sha": null,
+          "status": "attendu"
+        }
+      },
+      "scope": "Recherche technique native optionnelle ; benchmarks de charges représentatives.",
+      "prerequisite": "vérifier les livraisons et conversations",
+      "location": ""
+    },
+    {
+      "prompt": 2,
+      "action": "production",
+      "producer": "Codex",
+      "output": "P08",
+      "status": "conditionnel",
+      "human": "Autoriser après analyse, importer si sans pont",
+      "sources": {
+        "BASE": {
+          "producer": "Prototype worldfit",
+          "sha": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29",
+          "status": "disponible Git"
+        },
+        "G2": {
+          "producer": "P02 v2",
+          "sha": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+          "status": "PARTIAL structurel, pas de sélection finale"
+        },
+        "G1R": {
+          "producer": "P03-R",
+          "sha": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+          "status": "ratifié dans son périmètre, pas certification générale"
+        },
+        "P03v2": {
+          "producer": "P03 v2",
+          "sha": "e0bfb5a1f76846752f42ff6610413cce8c8ea802",
+          "status": "disponible Git"
+        },
+        "P03b": {
+          "producer": "P03-b → b2.4",
+          "sha": "080ee489282d1237e1f4dea136e9004da2dd7564",
+          "status": "PARTIAL"
+        },
+        "P04v2": {
+          "producer": "P04 v2",
+          "sha": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+          "status": "restauration vérifiée, PARTIAL"
+        },
+        "J": {
+          "producer": "P05-J",
+          "sha": null,
+          "status": "attendu"
+        }
+      },
+      "scope": "Recherche technique native optionnelle ; benchmarks de charges représentatives.",
+      "prerequisite": "analysis_internal",
+      "location": ""
+    }
+  ]
+}

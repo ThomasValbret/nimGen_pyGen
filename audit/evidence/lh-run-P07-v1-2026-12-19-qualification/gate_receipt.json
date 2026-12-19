@@ -1,0 +1,26 @@
+{
+  "job": "P07",
+  "version": "v1",
+  "delta": "2026-12-19-qualification",
+  "instructions_version": "0.0.6",
+  "scientific_status": "PARTIAL",
+  "report": {"status": "BLOCKED_EXACT_ORIGINAL", "provenance": "analysis_pass1.provenance.json"},
+  "historical": {"status": "KEEP", "p07_checks_kept": 137, "worldfit_tests_kept": 135},
+  "qualification": {
+    "g2": {"primitives_documented": 232, "player_options_qualified": 13, "event_classes_documented": 240, "exposed_with_g2_uid": 0},
+    "instruments": {"source_verbatim": 10, "human_thresholds": "OPEN"},
+    "targeted_execution": {"new_checks": 78, "baseline_tests_rerun": 10, "states": "PASS_SCOPED"},
+    "policies": {"contexts": 2, "seeds_per_context": 2, "arms_including_information_ablation": 5, "world_profile": "SocialWorld"},
+    "contention": {"status": "COUNTEREXAMPLE_PRESERVED", "scope": "SocialWorld single vacancy", "d2": "NOT_QUALIFIED_FOR_CONTESTED_VACANCY"},
+    "new_instance_authority": "OPEN",
+    "p05j_p06": "COMPOSITION_FIXTURE_ONLY",
+    "p08": "PASS_SINGLE_HOST_PENDING_QUESTION_AFTER_REOPEN",
+    "R2": "OPEN",
+    "D3": "OPEN_GENERAL",
+    "empirical_calibrations_new": 0,
+    "human_sessions": 0
+  },
+  "evidence": ["results/checks.json", "results/policies.json", "results/ordinary_life.json",
+               "results/differential.json", "results/boundaries.json", "results/p08_resume.json", "results/regression_targeted.log"],
+  "publication_receipt": "audit/orchestrator-receipts/P07-v1-2026-12-19-qualification/publication_receipt.json"
+}

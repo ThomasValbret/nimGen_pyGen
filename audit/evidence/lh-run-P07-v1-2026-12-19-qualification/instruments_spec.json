@@ -1,0 +1,174 @@
+{
+  "status": "QUALIFICATION_DELTA",
+  "instructions_version": "0.0.6",
+  "sources": [
+    {
+      "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "path": "audit/P02/v2/candidate_items.jsonl"
+    },
+    {
+      "url": "https://app.notion.com/p/43570f92670b81b89a2cc27ec2afc020",
+      "sections": [
+        "9",
+        "12.5",
+        "12.6",
+        "12.8"
+      ]
+    }
+  ],
+  "instruments": [
+    {
+      "id": "I1",
+      "g2_uid": "p02:c8710fd8bfccdb1e",
+      "metric": "HASH_SNAPSHOT",
+      "protocol": "SHA-256 du snapshot entier à code, manifeste, représentation et livre fixés; état avant/après lecture et reprise.",
+      "status": "PASS_PROFILE",
+      "causal_role": "audit_only",
+      "verbatim_35h_section_9": "<b>I1. Rejeu byte-exact.</b> $B(g,L)=H(\\mathrm{tr}(g,L))$ pour un couple (code, manifeste) fixé ; test : $B$ identique entre exécutions. Toute divergence est une faute de moteur.",
+      "protocol_role": "OPERATIONALIZATION_EXISTING_P07_AND_35H_SECTION_12_6",
+      "delta_evidence": "results/p08_resume.json; results/differential.json"
+    },
+    {
+      "id": "I2",
+      "g2_uid": "p02:c8710ed8bfccd96b",
+      "metric": "TYPED_BOUNDARY_RESIDUAL",
+      "protocol": "Solde final moins solde initial moins flux externes nets, y compris écritures engagées et transit. Unités natives, tolérance nulle pour les comptes entiers du témoin.",
+      "status": "PASS_CARE_FIXTURE",
+      "causal_role": "audit_only",
+      "verbatim_35h_section_9": "<b>I2. Conservation par périmètre comptable.</b> Pour chaque vecteur conservé $v$ sur un périmètre $P$ :<br />\\$$\\sum_{x\\in P} v_x(t+1)=\\sum_{x\\in P} v_x(t)+E_v(t)-S_v(t),\\qquad \\left|\\text{écart}\\right|\\le\\varepsilon_{\\mathrm{compte}}.$$<br />L'écart au-delà d'$\\varepsilon_{\\mathrm{compte}}$ est une faute de moteur, pas une fuite diégétique.",
+      "protocol_role": "OPERATIONALIZATION_EXISTING_P07_AND_35H_SECTION_12_6",
+      "delta_evidence": "results/checks.json; results/policies.json"
+    },
+    {
+      "id": "I3",
+      "g2_uid": "p02:c8710dd8bfccd7b8",
+      "metric": "DECISION_DENSITY",
+      "protocol": "Comptes distincts de tentatives, admissions, conséquences et décisions significatives, par pas de couche et seconde de session active.",
+      "status": "NOT_EXECUTED",
+      "causal_role": "audit_only",
+      "verbatim_35h_section_9": "<b>I3. Densité, double expression.</b> Decisions du joueur à la couche $\\ell$ : $D_\\ell=\\{d\\in L : \\ell(d)=\\ell\\}$, entrées du livre portées par une primitive d'action de la couche.<br />\\$$d^{\\mathrm{pas}}_\\ell=\\frac{|D_\\ell|}{P_\\ell(T)} \\quad\\text{(décisions par pas de couche, pour le moteur)},\\qquad d^{\\mathrm{sess}}_\\ell=\\frac{|D_\\ell|}{P_\\ell(T)\\,\\sigma_\\ell}=\\frac{d^{\\mathrm{pas}}_\\ell}{\\sigma_\\ell} \\quad\\text{(décisions par seconde de session, pour le jeu)}.$$<br />La conversion $\\sigma_\\ell$ absorbe l'hétérogénéité des pas : une couche à pas long et lente en session et une couche à pas court peuvent viser la même densité de session.",
+      "protocol_role": "OPERATIONALIZATION_EXISTING_P07_AND_35H_SECTION_12_6",
+      "delta_evidence": "results/policies.json: nombre de décisions/commandes synthétiques, temps actif humain absent"
+    },
+    {
+      "id": "I4",
+      "g2_uid": "p02:c87114d8bfcce39d",
+      "metric": "DENSITY_TARGET",
+      "protocol": "Comparer la distribution de densité significative au seuil préenregistré par couche, par graine et selon le temps réel engagé.",
+      "status": "OPEN_THRESHOLD",
+      "causal_role": "audit_only",
+      "verbatim_35h_section_9": "<b>I4. Densité prévue pour le jeu.</b> Cible du gameplay, par couche : $\\hat\\theta^{\\mathrm{sess}}_\\ell$, en décisions significatives (I6) par seconde de session ; conversion moteur : $\\hat\\theta^{\\mathrm{pas}}_\\ell=\\hat\\theta^{\\mathrm{sess}}_\\ell\\,\\sigma_\\ell$. Test de couche sur ensemble de graines :<br />\\$$\\mathrm{med}_{g\\in G}\\; d^{\\mathrm{sess}}_\\ell(g)\\;\\ge\\;\\hat\\theta^{\\mathrm{sess}}_\\ell.$$<br />Médiane sur $G$, jamais un cas unique (les deux négatives de 35h).",
+      "protocol_role": "OPERATIONALIZATION_EXISTING_P07_AND_35H_SECTION_12_6",
+      "delta_evidence": "Cibles humaines ouvertes"
+    },
+    {
+      "id": "I5",
+      "g2_uid": "p02:c87113d8bfcce1ea",
+      "metric": "ENGAGEMENT",
+      "protocol": "Temps de couche divisé par temps de séance; densité significative conditionnelle aux secondes d'engagement. Dénominateur nul: non applicable.",
+      "status": "NOT_EXECUTED",
+      "causal_role": "audit_only",
+      "verbatim_35h_section_9": "<b>I5. Engagement et densité conditionnelle.</b> Engagement : $e_\\ell=S_\\ell/S_{\\mathrm{sess}}$ ; densité conditionnelle : $d^{\\mathrm{eng}}_\\ell=|D_\\ell|/S_\\ell$. Le jeu prévoit aussi un profil d'engagement $\\hat e_\\ell$ ; test double : $e_\\ell$ contre $\\hat e_\\ell$ (le joueur fréquente-t-il la couche comme prévu), et $d^{\\mathrm{eng}}_\\ell$ contre $\\hat\\theta^{\\mathrm{eng}}_\\ell$ quand $e_\\ell>0$. La densité brute sans condition d'engagement mesure la décorativité de ce qu'on a choisi de ne pas faire (35h).",
+      "protocol_role": "OPERATIONALIZATION_EXISTING_P07_AND_35H_SECTION_12_6",
+      "delta_evidence": "Dénominateur d’engagement humain absent"
+    },
+    {
+      "id": "I6",
+      "g2_uid": "p02:c87112d8bfcce037",
+      "metric": "ATTRIBUTION_AND_INFORMATION",
+      "protocol": "À horizons fixés, comparer au moins deux alternatives admissibles par paire de graines et sur observables sémantiques. Mesurer séparément la valeur de l'information et le coût de restauration. Une KL exige une distribution d'échantillonnage et un protocole de support et de lissage.",
+      "status": "PARTIAL_FIXED_HORIZON_ONLY",
+      "causal_role": "audit_only",
+      "verbatim_35h_section_9": "<b>I6. Décision significative.</b> Une entrée $d$ est significative à horizon $h$ si elle passe la conjonction :<br />\\$$\\text{(a) attribution : } \\Delta_h(d)=D_{\\mathrm{KL}}\\!\\left(P\\!\\left(V_{t+h}\\mid do(d)\\right)\\,\\middle\\|\\,P\\!\\left(V_{t+h}\\right)\\right)>\\beta_{\\mathrm{bruit}} \\quad\\text{(médiane sur }G\\text{)} ;$$<br />(b) information : la décision suit une observation $o$ de valeur $\\mathrm{VI}_h(o)=V(\\pi\\mid o)-V(\\pi\\mid\\varnothing)>0$ ;<br />(c) réversibilité : $r(d)=$ budget minimal de restauration de l'état d'avant $d$, à $\\varepsilon$ près ; classement réversible si $r(d)\\le r^*_{\\ell}$ (paramètre).<br />Densité significative : $d^{\\mathrm{sig}}_\\ell=|\\{d\\in D_\\ell : \\text{(a)}\\wedge\\text{(b)}\\}|/P_\\ell(T)$. La clause (c) pondère (rapport d'irréversibilité), elle ne filtre pas : une décision irréversible compte plus, pas moins.",
+      "protocol_role": "OPERATIONALIZATION_EXISTING_P07_AND_35H_SECTION_12_6",
+      "delta_evidence": "results/policies.json: alternatives, effet et ablation du reçu; réversibilité ouverte"
+    },
+    {
+      "id": "I7",
+      "g2_uid": "p02:c87111d8bfccde84",
+      "metric": "IDLE_COMPARATOR",
+      "protocol": "À droit et politique de résolution comparables, mesurer l'effet de l'intervention face à l'inaction. La fréquence de décision seule ne fixe aucun seuil.",
+      "status": "PASS_SCOPED_PAIR",
+      "causal_role": "audit_only",
+      "verbatim_35h_section_9": "<b>I7. Politique nulle (4c de 35g, précisé).</b> $d^{\\mathrm{sig}}_\\ell(\\pi)\\;\\ge\\;\\rho\\cdot d^{\\mathrm{sig}}_\\ell(\\pi_0)$, médiane sur $G$, même graine pour $\\pi$ et $\\pi_0$. La couche doit produire plus de décisions significatives jouée que neutre.",
+      "protocol_role": "OPERATIONALIZATION_EXISTING_P07_AND_35H_SECTION_12_6",
+      "delta_evidence": "results/policies.json: comparaison appariée avec inaction"
+    },
+    {
+      "id": "I8",
+      "g2_uid": "p02:c87108d8bfcccf39",
+      "metric": "AUTOMATION_COMPARATOR",
+      "protocol": "À droits et informations disponibles déclarés, comparer la politique simple, la délégation et le joueur sur les conséquences et le regret, avec préférence et horizon explicites.",
+      "status": "NOT_EXECUTED",
+      "causal_role": "audit_only",
+      "verbatim_35h_section_9": "<b>I8. Pilote automatique.</b> $A_\\ell(g)=V_\\ell(\\mathrm{tr}(g,L_\\pi))-V_\\ell(\\mathrm{tr}(g,L_{\\mathrm{auto}}))$ ; test : $\\mathrm{med}_{g\\in G} A_\\ell>0$. Une couche dont l'automatisation bat le joueur en médiane échoue, quel que soit le volume de clics.",
+      "protocol_role": "OPERATIONALIZATION_EXISTING_P07_AND_35H_SECTION_12_6",
+      "delta_evidence": "results/policies.json: politiques simple, déléguée et détaillée; regret synthétique"
+    },
+    {
+      "id": "I9",
+      "g2_uid": "p02:c87107d8bfcccd86",
+      "metric": "ADVERSARIAL_SCENARIOS",
+      "protocol": "Prévoir recherche de dominances ennuyeuses et de témoins existentiels. La fréquence d'un témoin demande un protocole distinct. Aucun événement dramatique imposé.",
+      "status": "NOT_EXECUTED",
+      "causal_role": "audit_only",
+      "verbatim_35h_section_9": "<b>I9. Embarras E1–E7.</b> Assertions existentielles sur $G$ : $\\exists\\,g\\in G,\\;t : \\;\\text{assertion}(E_i,\\mathrm{tr}(g))$ ; E3 en version fréquentielle (réforme 15.2 de 35g) : l'atrocité record doit provenir d'une institution de haute légitimité sur au moins une graine de $G$, pas sur la seule graine testée.",
+      "protocol_role": "OPERATIONALIZATION_EXISTING_P07_AND_35H_SECTION_12_6",
+      "delta_evidence": "results/policies.json: deux contextes adverses, sans estimation de fréquence"
+    },
+    {
+      "id": "I10",
+      "g2_uid": "p02:64f91b4de9186f2a",
+      "metric": "SCALE",
+      "protocol": "Séparer reprise dans le même profil, identité et bilan R1, puis commutation ou erreur R2 sous interventions. Conserver traces de frontières et obligations.",
+      "status": "PARTIAL_FIXED_PROFILE_R2_OPEN",
+      "causal_role": "audit_only",
+      "verbatim_35h_section_9": "<b>I10. Temporalités et changement d'échelle.</b> Fenêtre de couche : $T_\\ell=k_\\ell\\,\\Delta t_\\ell$. Tout agrégat autonome doit satisfaire la commutation $\\Pi(F_{\\mathrm{fin}})=F_{\\mathrm{grossier}}(\\Pi)$ (lumpabilité, 35a §5.1) ; erreur d'agrégation $\\varepsilon_\\ell(t)=\\mathrm{dist}\\!\\left(\\Pi(x_{\\mathrm{fin}}(t)),x_{\\mathrm{grossier}}(t))\\right)$ bornée par le budget déclaré $\\hat\\varepsilon_\\ell$ tant que la fermeture tient ; sinon l'état latent est conservé (pas de moyenne silencieuse). Près des seuils, le régime différé raffine localement au lieu de sauter.",
+      "protocol_role": "OPERATIONALIZATION_EXISTING_P07_AND_35H_SECTION_12_6",
+      "delta_evidence": "results/p08_resume.json; R2 ouvert"
+    }
+  ],
+  "empirical_calibration_by_output": [
+    {
+      "output": "temps de réponse",
+      "unit": "heure simulée",
+      "evidence": "paramètre de convention du foyer",
+      "calibration": "NOT_EXECUTED",
+      "missing": "observations autorisées, stratifiées par canal et contexte; population cible"
+    },
+    {
+      "output": "coût et heures de garde",
+      "unit": "unité comptable et heure de la fixture",
+      "evidence": "tarif fixe de fixture, conservation comptable vérifiée",
+      "calibration": "NOT_EXECUTED",
+      "missing": "prix, durées et disponibilité observés pour un territoire et une période définis"
+    },
+    {
+      "output": "délai de décision et réception institutionnelle",
+      "unit": "quantum P05-J",
+      "evidence": "valeurs du banc civil",
+      "calibration": "NOT_EXECUTED",
+      "missing": "actes datés, montage des cohortes, droit d'usage et information sur censure"
+    },
+    {
+      "output": "densité, engagement et attention",
+      "unit": "décisions par seconde active et part de session",
+      "evidence": "aucune session humaine",
+      "calibration": "NOT_EXECUTED",
+      "missing": "journaux humains autorisés et objectifs de jeu préenregistrés"
+    },
+    {
+      "output": "valeur d'information, attribution et regret",
+      "unit": "par observable sémantique ou échelle de réponse définie",
+      "evidence": "seulement comparaison question et garde avec inaction",
+      "calibration": "NOT_EXECUTED",
+      "missing": "protocole de préférence, politiques comparables et corpus autorisé"
+    }
+  ],
+  "holdout_rule": "Pour chaque sortie empirique future, fixer cible, unités, contexte, licence, séparations train/validation par groupe et période, incertitude et baseline avant ajustement hors simulation. Transférer au moteur uniquement après qualification explicite.",
+  "synthetic_calibration": {
+    "path": "results/calibration.json",
+    "scope": "sortie par sortie, observations et résidus exacts, séparation train/holdout; paramètres gardés hors simulation"
+  },
+  "source_verbatim": "evidence/35h-instruments-i1-i10.md"
+}

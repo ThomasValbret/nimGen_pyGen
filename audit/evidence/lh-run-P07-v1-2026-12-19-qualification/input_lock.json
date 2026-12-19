@@ -1,0 +1,466 @@
+{
+  "job": "P07",
+  "instructions_version": "0.0.6",
+  "report": "analysis_pass1.provenance.json",
+  "historical_parent": {
+    "commit": "65ee4663a7357cd3e5dab042fee6814010727201",
+    "path": "audit/evidence/lh-run-P07-v1-2026-12-18-production",
+    "files": [
+      {
+        "path": "analysis_pass1.md",
+        "bytes": 5740,
+        "sha256": "d9934aa17d706a0fcbbd58e607077f8fb3f67e215d7a69436c491fc16dddd784"
+      },
+      {
+        "path": "analysis_pass1.provenance.json",
+        "bytes": 1003,
+        "sha256": "d0a11a075c44b85911ec735d6b7e42635f8a7759c72d66a1b59ad0ac5ddc16ec"
+      },
+      {
+        "path": "scripts/incarnation.py",
+        "bytes": 6457,
+        "sha256": "acaa8e5405113e732d80fbdbacb9e857c41b9b4211f0db8b223c0e9075d3db37"
+      },
+      {
+        "path": "results/checks.json",
+        "bytes": 29456,
+        "sha256": "a17e4bf23c54ed73cf721ff47a6022a5ebdef7a3b8bcb12133b5d532c00cb205"
+      },
+      {
+        "path": "results/regression_worldfit.log",
+        "bytes": 21403,
+        "sha256": "defcfdbdd1cb1f72a79d01237b329a28e9b41f96e2f229bf29d6e6fb35df4cbb"
+      },
+      {
+        "path": "gate_receipt.json",
+        "bytes": 1126,
+        "sha256": "909fdd532eb165b93c4be82e23c5a69abfa2d874a8119cd8c80cdb97ff17eb36"
+      },
+      {
+        "path": "observation_contracts.jsonl",
+        "bytes": 2527,
+        "sha256": "91ce22a3d1eaef2d0c54f127487eadcb95c535a3d17daaead497bc2d07e0d75a"
+      },
+      {
+        "path": "player_roles.json",
+        "bytes": 5384,
+        "sha256": "36e8c3dd7bf436ff6ee18ecb7e318a0820120ca02f5d17e0d72e27ff94b2d280"
+      },
+      {
+        "path": "instruments_spec.json",
+        "bytes": 6138,
+        "sha256": "047a5d0c790ffeab6e10b81c397d27436071c5b851aaadc5fda830c9a68da45e"
+      }
+    ]
+  },
+  "git_inputs": {
+    "base": {
+      "commit": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29",
+      "git_path": "",
+      "files": [
+        {
+          "path": "worldfit/game_core.py",
+          "bytes": 93640,
+          "sha256": "399be61ea55a85888cecf73581f43fab8e58dd8aa6f6f39e2884ad54cd68874f",
+          "blob": "e5d44dcb5551dcf7624e3c04e16d014da232c376"
+        },
+        {
+          "path": "worldfit/game_links.py",
+          "bytes": 118980,
+          "sha256": "74ce3a7433bb50fe33f6752644d68a2c59b6e8fc6ac9173bc88e5ed30d79ab00",
+          "blob": "16bb28e42e0e081d1ef12f2d4fadd1f1559060a3"
+        },
+        {
+          "path": "worldfit/social_life.py",
+          "bytes": 77197,
+          "sha256": "5bc01267c0623aeac4596247ffbcea418ecc4a65a2d11dd37fea59ad89288219",
+          "blob": "6da1e2e6207a3628618c1cd3654e0fe4aea61574"
+        },
+        {
+          "path": "data/game/social_household.json",
+          "bytes": 3661,
+          "sha256": "62744b46ed5646a6dde116889d1f67db49b2de6d6628c4ea8d3e9b5e53e7c2ec",
+          "blob": "6413ae5db54c58d6c4f1868782a8a069601ff9bd"
+        },
+        {
+          "path": "data/game/social_parameters.json",
+          "bytes": 4656,
+          "sha256": "6b7ab93f724edee04298284874e472252145847cc4f8288a0d8450650ad0e0f9",
+          "blob": "7cce720abdd12a0ead25eae1965a6b1642679859"
+        },
+        {
+          "path": "data/game/scenarios.json",
+          "bytes": 1728,
+          "sha256": "243a532939ba6e339f2862f1d9cd32d47da05b6b0923bea0317f3552e6210bcd",
+          "blob": "fbb321325041628a8df5c569f3c5934700ec6ec1"
+        },
+        {
+          "path": "data/game/default_parameters.json",
+          "bytes": 5546,
+          "sha256": "cb8875825daf5811e75a41481644233aa1d6e77e31e76aab15ba41665ca939e9",
+          "blob": "12be0a2b8c6d1cf0e0f4cd9e0245a13863fa002b"
+        },
+        {
+          "path": "data/game/individual_links.json",
+          "bytes": 371518,
+          "sha256": "121c232668ff0e04275d53a90b3144435dc670ba05e79c6a7126ca7a8e7b9d44",
+          "blob": "fb98342957f9ef319f1d160860579c6616bf2152"
+        },
+        {
+          "path": "docs/causalite_sociale.md",
+          "bytes": 12812,
+          "sha256": "c1cef2764aaf5838134141cbb2e41a27130dac9651ec84fb051c86c2cd5f7824",
+          "blob": "a2e91f04708c0b81863da9d035f8ccbb1a9b9d87"
+        },
+        {
+          "path": "tests/test_social_contracts.py",
+          "bytes": 22899,
+          "sha256": "443561391161b210778a66c70424ac70f766dd225668d07bf4373ffd77d76f46",
+          "blob": "d622dc816dc5ef09a302668b34b27cb5d0b7102b"
+        },
+        {
+          "path": "tests/test_game_contracts.py",
+          "bytes": 23908,
+          "sha256": "3674fb13aef24b97084e52e5c058a6570b900466a0e49806c02698a08e0b12bc",
+          "blob": "25a4e8b3c931cc7b43b06c261274c5b468fd94ac"
+        },
+        {
+          "path": "tests/test_game_admission.py",
+          "bytes": 3495,
+          "sha256": "f3334b02b3055fcf49f6381e1a15bb225a8115b15f554756aef52a762e081450",
+          "blob": "1d87f884a962d5b7df8b49b64a3bf621eabdad16"
+        }
+      ]
+    },
+    "p02": {
+      "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "git_path": "audit/P02/v2",
+      "files": [
+        {
+          "path": "candidate_items.jsonl",
+          "bytes": 1312006,
+          "sha256": "255c4676b02eca753d538ed2dcdd4ebccfd765718f0c5a97879545ecf4240078",
+          "blob": "4ef6cdd07b46ee3219f7f72a5d8f391e43eb8b25"
+        },
+        {
+          "path": "mechanism_contracts_candidates.jsonl",
+          "bytes": 739890,
+          "sha256": "c53175f876a28291e361097c76b9b4a4868216e14f39032bfc9b654a37348e0d",
+          "blob": "79c75b6cc07291c76fc6b9d29b8335f6a80baf51"
+        },
+        {
+          "path": "M40_port_spec.json",
+          "bytes": 79589,
+          "sha256": "fec337cc87943fc928491bb5d17dde303b278a19e3efc1d683bfba36fc92ff52",
+          "blob": "c163cf5c74ae8dc8caf253d7a6d7cc0b4271fbf2"
+        },
+        {
+          "path": "source_manifest.json",
+          "bytes": 8588,
+          "sha256": "b024c758a8502609fdc11c8bbe564aabc6249fd3637e935fe6ee0d94f38b17e0",
+          "blob": "7aeb1a129daf101abb570d92b6dd48eecd72f1d1"
+        },
+        {
+          "path": "crosswalk.csv",
+          "bytes": 570370,
+          "sha256": "8e65969b3a7dfb5b5655c0ccfc50f57038f765b3ddda1b9ab165ec821504134f",
+          "blob": "6a0dc2df8a9c94132f7e37dc1e8e2824121aafc2"
+        },
+        {
+          "path": "gate_receipt.json",
+          "bytes": 4491,
+          "sha256": "506b3b76acdf4995e0722904b3fbe16ae013948cd1265181585841bef4488b96",
+          "blob": "2c20d97078733b8ac83aeefeef35e1138adc076e"
+        }
+      ]
+    },
+    "p03": {
+      "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+      "git_path": "audit/P03_reconciliation/v1",
+      "files": [
+        {
+          "path": "G1R/KEEP.json",
+          "bytes": 1759,
+          "sha256": "c9af3cc3309a457c86957710d8dbc465257c7921d271dfdde7813aa3c0ca6038",
+          "blob": "6be5739eb5a02a968f3d9eee25755ef9af566c86"
+        },
+        {
+          "path": "decision_register.jsonl",
+          "bytes": 98256,
+          "sha256": "5af69056ddbd6a33335f0d76e7f33794efb3d3bb277e4626ba11b1d81ec88588",
+          "blob": "83cbfaef13ee9bc4d76572475407f249090f5ba9"
+        },
+        {
+          "path": "mechanism_scheduler_matrix.jsonl",
+          "bytes": 393796,
+          "sha256": "fa921cf4ab549413db26473820c25e66c5ed4a2d4c30ae09fabe4ddb84569e6e",
+          "blob": "300637ff6a483245f3f45412ab7700af698a8b7c"
+        },
+        {
+          "path": "contracts/time_contract.json",
+          "bytes": 8695,
+          "sha256": "40c40d98de5c15ac533bd2a8b2927108257064b90e3d482694a2568ce9205b29",
+          "blob": "9846ec7216ad04ed7f51ea11fefb895312b61f40"
+        },
+        {
+          "path": "contracts/replay_contract.json",
+          "bytes": 42326,
+          "sha256": "88dece5f3a7ee2d60e73893ffc7501fb4958d57ef49e7e3245af963828afb6cc",
+          "blob": "0e40495ea8516da05d1305a8dd19e3ae2446f9cf"
+        },
+        {
+          "path": "handoff/P07.json",
+          "bytes": 1320,
+          "sha256": "2b00eb3945957a4f10d472963991c3f55f75abaaf4ceb705eb04f47fd1f082ea",
+          "blob": "6c812bc73f42d44e79a62623346fb55bed451064"
+        }
+      ]
+    },
+    "p04": {
+      "commit": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+      "git_path": "audit/P04/v2",
+      "files": [
+        {
+          "path": "boundary_ports.json",
+          "bytes": 361690,
+          "sha256": "722142324a1856479ad75be3d4940c7dde1a048bbe36e66603fe2b728854a016",
+          "blob": "3dd9815c5883793d78eaa613f0ea213f19e0d5ab"
+        },
+        {
+          "path": "decision_P04.md",
+          "bytes": 3303,
+          "sha256": "9ab4be5852db728ce7624b3928200ba4fa511309083a306f5cf55983e74ee979",
+          "blob": "557bc5ca7cea581e4b145a7a5c7b48e5a59eae24"
+        },
+        {
+          "path": "evidence/lumpability.json",
+          "bytes": 2781,
+          "sha256": "cd4774527b6e8addb3f97bc729fba557ed73d1916d8f42ad899b471dc842fd34",
+          "blob": "b6d5fc3e633202d0c79abe1362581e354b047022"
+        }
+      ]
+    },
+    "p05": {
+      "commit": "45e3160ad9150a6cc13e38a496fcdda0c208414d",
+      "git_path": "audit/evidence/lh-run-P05-J-integration-v1-2026-12-18",
+      "files": [
+        {
+          "path": "handoffs/P07.json",
+          "bytes": 954,
+          "sha256": "8584974d1aef81baae47d56e1ca4f960c2d24e98cb74f0d527db0805accb93a7",
+          "blob": "3a7a685611ddc2e46437832bfbd5a673af994497"
+        },
+        {
+          "path": "bound_ports.json",
+          "bytes": 9047,
+          "sha256": "63bcd89d8b958242af3f77f99687683b08b3dfd8e5452718199ea4dd7c71d668",
+          "blob": "6d72331f049a895eaaef68c0b6fd3b56aaaf39c7"
+        },
+        {
+          "path": "authority_matrix.jsonl",
+          "bytes": 26912,
+          "sha256": "987a7ade1a0621c8a5e5684875060466a974aa56a92b0900264fe51fdf4e98de",
+          "blob": "ec2be33b788234a51c4dd6789dc13b19aeb9492d"
+        },
+        {
+          "path": "uid_reconciliation.jsonl",
+          "bytes": 323262,
+          "sha256": "cfea9d05ddd1b94ac9bdec409ce4cf9ef30bc53e4de13dbf6414a2e764ed3410",
+          "blob": "6e4a4e14ea4967947cf150e4169e5d0974353818"
+        },
+        {
+          "path": "open_ports.jsonl",
+          "bytes": 928036,
+          "sha256": "b72c97d3b419c8bde0c146fc708335f4da8f4d04a8968a440756e5614b34744c",
+          "blob": "f42f2fda7b9823494c79ea4714a06cdf5b14aa2f"
+        },
+        {
+          "path": "composition_receipt.json",
+          "bytes": 2307,
+          "sha256": "1eb4271420d15433f27dd93787ee6373fed6c65b90896cb77d3d491115566810",
+          "blob": "13c6cfa1f0cc3e21676fde0f065035947766990a"
+        },
+        {
+          "path": "scripts/trace.py",
+          "bytes": 3685,
+          "sha256": "69f1566055e6795957ffd257e89000719c914655b1eb130a413a0b15d79228d2",
+          "blob": "8500e1bacc45054eedb66f3351f00920960d6174"
+        },
+        {
+          "path": "scripts/ledger.py",
+          "bytes": 7462,
+          "sha256": "85264e850588f8099d086360450d6094282407da3e3ead68782ad82dcf40c1d4",
+          "blob": "34197cfa213fa22ff65c7fd5a255fd9bd15539d7"
+        },
+        {
+          "path": "input_manifest.json",
+          "bytes": 66466,
+          "sha256": "fc958a064c773327e916b3b2fc62988aec3d00dc9855dc7a606c3d9fa91e3295",
+          "blob": "d3fd4e7059976ee83304454639e83ef85b2a7605"
+        },
+        {
+          "path": "data/reference/a.py",
+          "bytes": 4890,
+          "sha256": "58bd4ac1e70f93c81158f0e093b5637978e6d057ce435de7097be5ff7b23df3a",
+          "blob": "105b71dcd627b382076a201543896618c7f10cf8"
+        },
+        {
+          "path": "data/reference/b.py",
+          "bytes": 17121,
+          "sha256": "5d668fbe8c528f399cc9709c5950a9857f436a5b7aa971f972a50502369d4057",
+          "blob": "18a8f2d5639d008296c6a2081edb0415c5e1d808"
+        },
+        {
+          "path": "data/reference/c.py",
+          "bytes": 2023,
+          "sha256": "9292fe3f8ad435e66f8d297f695566bf442a9afd8a4269ef5e30a7b52deac2a9",
+          "blob": "2cfaa395a3a3ecad4d3abc97a5e44c2ac50112af"
+        },
+        {
+          "path": "data/reference/c_delta.py",
+          "bytes": 3365,
+          "sha256": "40d7d7791394daf4cd17a67c177fef415cb9c078270a4f042981664305b3bb76",
+          "blob": "3cb977cd3d6143e252ebdc91ae85b2321bbfcb0e"
+        },
+        {
+          "path": "data/reference/d.py",
+          "bytes": 7639,
+          "sha256": "86b4428ab382e7d9cb42b5f14a0d98adaa8fae070ce19682f12f939f24daa69d",
+          "blob": "75912b746cc6ecb9963216b4ca3d952404d8d612"
+        },
+        {
+          "path": "data/reference/e.py",
+          "bytes": 8403,
+          "sha256": "7d207bcce91d706dde2ae7b51b042920e28487576dec880638eb003ddbd32e30",
+          "blob": "9692dc1fcead2c00a2389628649b5b1dbffc77cb"
+        },
+        {
+          "path": "data/reference/g.py",
+          "bytes": 6396,
+          "sha256": "805f7e7d70fdae12dbd8d22ae09ea6153065abdfb0c790fbe50fd70d1f0c1883",
+          "blob": "9bad2599115f2f7d508fb82136c69f8d744caf65"
+        },
+        {
+          "path": "data/reference/h.py",
+          "bytes": 8171,
+          "sha256": "7cbdd176049cd29be0a88f6ebcd141d87fdd799c89d4376decd69aefb77beabb",
+          "blob": "343d5104aa949f60b13208d1c5b2bc2c9cb0df53"
+        },
+        {
+          "path": "data/reference/i.py",
+          "bytes": 2774,
+          "sha256": "f715eedd1fa5fb8eee0c7ce1d058ae0f5bc183a3b8479ca6ff42eac2dd2bc52f",
+          "blob": "cefa4f4472b1a6749381b70d0bd091b7208df394"
+        },
+        {
+          "path": "data/reference/i_complement.py",
+          "bytes": 5692,
+          "sha256": "c9b6d3c235dfad5f594634aa52cc0aae21ec98234f56cd4c5ea13e90ac79039e",
+          "blob": "a41110996d4e675145d4c568d2a515e41a51387a"
+        },
+        {
+          "path": "data/reference/market_fixture.py",
+          "bytes": 9412,
+          "sha256": "e8f7b6b513c8c867d51d006b8816647c3ff7ad12f3dd44f903a478d927dcc113",
+          "blob": "e91bd480331f05b34f49875f55d965a65467f829"
+        },
+        {
+          "path": "data/reference/xp.py",
+          "bytes": 14991,
+          "sha256": "6eb533f0cd3a296028a1c5a97e0e2faa7ff6e3e200ff69d1b9b259066a406e8d",
+          "blob": "522d0bcc72b29352b9008e6ef2f76a766d693042"
+        },
+        {
+          "path": "data/reference/xw.py",
+          "bytes": 3928,
+          "sha256": "ff7c9c4873ae3b81cf3aa99ff364cb5172507e5a523665ccffb1666fc3d38df0",
+          "blob": "c4772330ee881f20d12a3c87d9ddc5587137e3cc"
+        }
+      ]
+    },
+    "p06": {
+      "commit": "67754e5ec315bcc160043956ded2169b82761628",
+      "git_path": "audit/evidence/lh-run-P06-v1-2026-12-18-production",
+      "files": [
+        {
+          "path": "policy_acts.jsonl",
+          "bytes": 3752,
+          "sha256": "12211991f5e7e98be9a1e36391ec526291a087862e814ea98df54e770a3a7f13",
+          "blob": "1073311cfef12b6f5a0080baa163c3f0254353db"
+        },
+        {
+          "path": "research_actor_contracts.jsonl",
+          "bytes": 3488,
+          "sha256": "012b1fdd7c0c6babdc08e253fd1415177466acf77b8caca565b16823a3bcfb84",
+          "blob": "28f0e4c89db5302a81e5561d90275f92abeb42f5"
+        },
+        {
+          "path": "decision_register.jsonl",
+          "bytes": 7299,
+          "sha256": "7a65a2a88ae845245788a326667fc1d2a8677844d566ec606bc13ce067a528b0",
+          "blob": "9844180ccbe402a1835ebd0cd39610a923539e93"
+        },
+        {
+          "path": "handoff.json",
+          "bytes": 1812,
+          "sha256": "478c219bd66c4cbae2f2c017d4e6956e850f35de9362d92e4619dbd34a421148",
+          "blob": "90f15799ee20329cf74cb4afd948c11122a116a4"
+        }
+      ]
+    },
+    "p08": {
+      "commit": "0ebdec19490e712d6ba10abae07168f561ba487d",
+      "git_path": "audit/evidence/lh-run-P08-v1-2026-12-18",
+      "files": [
+        {
+          "path": "persistence_contract.md",
+          "bytes": 5085,
+          "sha256": "aa8bee0142a2c9d513139e53a6bc792aa53f63d27d0c4bacc0b7699b708a67d2",
+          "blob": "7de4d6f6b46c1ad2a3eee8612d43de38a5d06079"
+        },
+        {
+          "path": "migration_spec.json",
+          "bytes": 2911,
+          "sha256": "7639e635b0b06bc04b7c723110dac90a0a004dd510b170dc1d866b619f370b7e",
+          "blob": "7cc33cf9c8736f6cff1ebac0ca2355b8284f73df"
+        },
+        {
+          "path": "handoff.json",
+          "bytes": 1261,
+          "sha256": "6455af1cab30b4597403456f534a6ae53d96be7f52092e48f2c80e54708c6be2",
+          "blob": "13178e8c070a5a2d44cd9ba0e4d89bd399181de4"
+        },
+        {
+          "path": "scripts/store.py",
+          "bytes": 11547,
+          "sha256": "153c5c08490829fc40f285440c1f01305732c2b9fdd71f34bf7dee94bb270265",
+          "blob": "fbbaed95e557688babfbf13920cd2dc914e0ff58"
+        }
+      ]
+    }
+  },
+  "notion": {
+    "program": {
+      "url": "https://app.notion.com/p/43670f92670b81f4a216ea47dc3511c3",
+      "edited_at": "2026-12-18T15:18:50.014Z"
+    },
+    "guide": {
+      "url": "https://app.notion.com/p/40e70f92670b817c87fbf8eaef3d6cc1",
+      "version": "0.0.6"
+    },
+    "35h": {
+      "url": "https://app.notion.com/p/43570f92670b81b89a2cc27ec2afc020",
+      "edited_at": "2026-12-14T06:54:50.816Z",
+      "extraction": "Notion Markdown, §9, premier marqueur I1 inclus, paragraphe Statut exclu, LF final.",
+      "excerpt": {
+        "path": "evidence/35h-instruments-i1-i10.md",
+        "bytes": 4505,
+        "sha256": "5b128564461deca8c3ece36d7cf6d5d630077f192ba3f8be8d77cfb0b2d2298b"
+      }
+    }
+  },
+  "orchestrator": {
+    "tested": "ba70ba3ffc697fbdaaebcec69f54d598b99a8665",
+    "control": "7eca9bb3508d4dae7f8d9f1c29e47ff810cb23ab"
+  }
+}

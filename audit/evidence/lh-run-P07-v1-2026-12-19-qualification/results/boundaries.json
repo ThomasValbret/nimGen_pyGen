@@ -1,0 +1,476 @@
+{
+  "scope": "COMPOSITION_FIXTURE_ONLY",
+  "civil": [
+    {
+      "decision": {
+        "cells": {
+          "case": {
+            "owner": "G",
+            "unit": "case/register",
+            "version": 1,
+            "epoch": 0,
+            "since_us": 0,
+            "value": {
+              "decision": true,
+              "effect": false
+            }
+          }
+        },
+        "pending": {
+          "fixture-p07-effect": {
+            "id": "fixture-p07-effect",
+            "key": "case",
+            "due_us": 3000000
+          }
+        },
+        "committed": {
+          "fixture-p07-decision": "53efe6b52132d28c2dbee4b6a0b4ebb1042ea1311178889fec7bbaf078fe78ce"
+        },
+        "authority_transfers": [],
+        "now": [
+          2000000,
+          0,
+          3
+        ]
+      },
+      "effect": {
+        "cells": {
+          "case": {
+            "owner": "G",
+            "unit": "case/register",
+            "version": 2,
+            "epoch": 0,
+            "since_us": 0,
+            "value": {
+              "decision": true,
+              "effect": true
+            }
+          }
+        },
+        "pending": {},
+        "committed": {
+          "fixture-p07-decision": "53efe6b52132d28c2dbee4b6a0b4ebb1042ea1311178889fec7bbaf078fe78ce",
+          "fixture-p07-effective": "817bb9dd3e24844a944e8acbbdb878eb3873a8715741d4f02193009f6280833a"
+        },
+        "authority_transfers": [],
+        "now": [
+          3000000,
+          0,
+          3
+        ]
+      },
+      "receipt": {
+        "origin": "fixture-p07-effective",
+        "receiver": "delegate",
+        "proposition": "effective",
+        "domain": "civil",
+        "value": true,
+        "due_tick": 5,
+        "delivery_tick": 5
+      },
+      "permission_before": true,
+      "permission_at_effect": true
+    },
+    {
+      "decision": {
+        "cells": {
+          "case": {
+            "owner": "G",
+            "unit": "case/register",
+            "version": 1,
+            "epoch": 0,
+            "since_us": 0,
+            "value": {
+              "decision": true,
+              "effect": false
+            }
+          }
+        },
+        "pending": {
+          "fixture-p07-effect": {
+            "id": "fixture-p07-effect",
+            "key": "case",
+            "due_us": 3000000
+          }
+        },
+        "committed": {
+          "fixture-p07-decision": "53efe6b52132d28c2dbee4b6a0b4ebb1042ea1311178889fec7bbaf078fe78ce"
+        },
+        "authority_transfers": [],
+        "now": [
+          2000000,
+          0,
+          3
+        ]
+      },
+      "effect": null,
+      "receipt": null,
+      "permission_before": true,
+      "permission_at_effect": false,
+      "resolution": "APPLICATION_WITHHELD_PENDING_OWNER_POLICY"
+    }
+  ],
+  "research": {
+    "acts_source": "P06 policy_acts.jsonl",
+    "fixture_vectors": [
+      {
+        "label": "unknown",
+        "packet": {
+          "source_owner": "P05-G",
+          "version": 1,
+          "permission": null
+        },
+        "proposal": {
+          "budget": 0
+        },
+        "practice": [],
+        "local": {
+          "codified": [
+            "method"
+          ],
+          "practiced": [],
+          "known": [
+            "method"
+          ],
+          "executable": [],
+          "unavailable_locally": [
+            "method"
+          ],
+          "rights_binding": "OPEN"
+        }
+      },
+      {
+        "label": "stale",
+        "packet": {
+          "source_owner": "P05-G",
+          "version": 0,
+          "permission": true
+        },
+        "refused": "stale version"
+      },
+      {
+        "label": "foreign_owner",
+        "packet": {
+          "source_owner": "P07",
+          "version": 1,
+          "permission": true
+        },
+        "refused": "wrong rights owner"
+      },
+      {
+        "label": "revoked",
+        "packet": {
+          "source_owner": "P05-G",
+          "version": 1,
+          "permission": false
+        },
+        "proposal": {
+          "budget": 0
+        },
+        "practice": [],
+        "local": {
+          "codified": [
+            "method"
+          ],
+          "practiced": [],
+          "known": [
+            "method"
+          ],
+          "executable": [],
+          "unavailable_locally": [
+            "method"
+          ],
+          "rights_binding": "SUPPLIED"
+        }
+      },
+      {
+        "label": "no_equipment",
+        "packet": {
+          "source_owner": "P05-G",
+          "version": 1,
+          "permission": true
+        },
+        "proposal": {
+          "budget": 2
+        },
+        "practice": [],
+        "local": {
+          "codified": [
+            "method"
+          ],
+          "practiced": [],
+          "known": [
+            "method"
+          ],
+          "executable": [],
+          "unavailable_locally": [
+            "method"
+          ],
+          "rights_binding": "SUPPLIED"
+        }
+      },
+      {
+        "label": "valid",
+        "packet": {
+          "source_owner": "P05-G",
+          "version": 1,
+          "permission": true
+        },
+        "proposal": {
+          "budget": 2
+        },
+        "practice": [
+          "learner"
+        ],
+        "local": {
+          "codified": [
+            "method"
+          ],
+          "practiced": [
+            "method"
+          ],
+          "known": [
+            "method"
+          ],
+          "executable": [
+            "method"
+          ],
+          "unavailable_locally": [],
+          "rights_binding": "SUPPLIED"
+        }
+      }
+    ],
+    "production_owner": null
+  },
+  "checks": [
+    {
+      "test": "allowed/file-completed-and-authorized",
+      "actual": [
+        [
+          "fixture-p07-civil"
+        ],
+        true
+      ],
+      "expected": [
+        [
+          "fixture-p07-civil"
+        ],
+        true
+      ],
+      "pass": true
+    },
+    {
+      "test": "allowed/rights-at-execution",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "test": "allowed/commit-effective",
+      "actual": "committed",
+      "expected": "committed",
+      "pass": true
+    },
+    {
+      "test": "allowed/retry",
+      "actual": "duplicate",
+      "expected": "duplicate",
+      "pass": true
+    },
+    {
+      "test": "allowed/notice-before-reception",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "test": "allowed/duplicate-receipt",
+      "actual": [
+        true,
+        false,
+        1
+      ],
+      "expected": [
+        true,
+        false,
+        1
+      ],
+      "pass": true
+    },
+    {
+      "test": "allowed/conflicting-receipt",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "test": "revoked/file-completed-and-authorized",
+      "actual": [
+        [
+          "fixture-p07-civil"
+        ],
+        true
+      ],
+      "expected": [
+        [
+          "fixture-p07-civil"
+        ],
+        true
+      ],
+      "pass": true
+    },
+    {
+      "test": "revoked/rights-at-execution",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "test": "revoked/leave-case-unchanged",
+      "actual": {
+        "cells": {
+          "case": {
+            "owner": "G",
+            "unit": "case/register",
+            "version": 1,
+            "epoch": 0,
+            "since_us": 0,
+            "value": {
+              "decision": true,
+              "effect": false
+            }
+          }
+        },
+        "pending": {
+          "fixture-p07-effect": {
+            "id": "fixture-p07-effect",
+            "key": "case",
+            "due_us": 3000000
+          }
+        },
+        "committed": {
+          "fixture-p07-decision": "53efe6b52132d28c2dbee4b6a0b4ebb1042ea1311178889fec7bbaf078fe78ce"
+        },
+        "authority_transfers": [],
+        "now": [
+          2000000,
+          0,
+          3
+        ]
+      },
+      "expected": {
+        "cells": {
+          "case": {
+            "owner": "G",
+            "unit": "case/register",
+            "version": 1,
+            "epoch": 0,
+            "since_us": 0,
+            "value": {
+              "decision": true,
+              "effect": false
+            }
+          }
+        },
+        "pending": {
+          "fixture-p07-effect": {
+            "id": "fixture-p07-effect",
+            "key": "case",
+            "due_us": 3000000
+          }
+        },
+        "committed": {
+          "fixture-p07-decision": "53efe6b52132d28c2dbee4b6a0b4ebb1042ea1311178889fec7bbaf078fe78ce"
+        },
+        "authority_transfers": [],
+        "now": [
+          2000000,
+          0,
+          3
+        ]
+      },
+      "pass": true
+    },
+    {
+      "test": "P06/unknown/capability-and-archive",
+      "actual": [
+        [],
+        [
+          "method"
+        ]
+      ],
+      "expected": [
+        [],
+        [
+          "method"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "test": "P06/stale",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "test": "P06/foreign_owner",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "test": "P06/revoked/capability-and-archive",
+      "actual": [
+        [],
+        [
+          "method"
+        ]
+      ],
+      "expected": [
+        [],
+        [
+          "method"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "test": "P06/no_equipment/capability-and-archive",
+      "actual": [
+        [],
+        [
+          "method"
+        ]
+      ],
+      "expected": [
+        [],
+        [
+          "method"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "test": "P06/valid/capability-and-archive",
+      "actual": [
+        [
+          "method"
+        ],
+        [
+          "method"
+        ]
+      ],
+      "expected": [
+        [
+          "method"
+        ],
+        [
+          "method"
+        ]
+      ],
+      "pass": true
+    }
+  ],
+  "production_authority": "OPEN_INSTANCE"
+}

@@ -1,0 +1,2522 @@
+[
+  {
+    "case": "foyer",
+    "seed": "p07-protocole",
+    "arms": {
+      "inaction": {
+        "observables": {
+          "child_care_deficit_hours": {
+            "person-0004": 0,
+            "person-0005": 0
+          },
+          "own_paid_work_hours": 9,
+          "own_balance_tokens": 9635,
+          "own_declared_schedules_received": 0,
+          "reservation_available_until": null
+        },
+        "input_count": 0,
+        "inputs": [],
+        "attribution": [],
+        "trace": [
+          {
+            "through_tick": 0,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 0,
+              "own_balance_tokens": 8825,
+              "own_declared_schedules_received": 0,
+              "reservation_available_until": null
+            }
+          },
+          {
+            "through_tick": 2,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 0,
+              "own_balance_tokens": 8825,
+              "own_declared_schedules_received": 0,
+              "reservation_available_until": null
+            }
+          },
+          {
+            "tick": 18,
+            "admissible_options_probed": [
+              "attendre",
+              "garde_4h"
+            ],
+            "received_available": [],
+            "received_consulted_by_policy": [],
+            "decision": "wait"
+          },
+          {
+            "through_tick": 18,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 9,
+              "own_balance_tokens": 9635,
+              "own_declared_schedules_received": 0,
+              "reservation_available_until": null
+            }
+          },
+          {
+            "through_tick": 21,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 9,
+              "own_balance_tokens": 9635,
+              "own_declared_schedules_received": 0,
+              "reservation_available_until": null
+            }
+          }
+        ]
+      },
+      "simple": {
+        "observables": {
+          "child_care_deficit_hours": {
+            "person-0004": 0,
+            "person-0005": 0
+          },
+          "own_paid_work_hours": 9,
+          "own_balance_tokens": 9575,
+          "own_declared_schedules_received": 0,
+          "reservation_available_until": 22
+        },
+        "input_count": 1,
+        "inputs": [
+          {
+            "id": "p07-fixture-person-0001-18",
+            "actor": "person-0001",
+            "kind": "social.childcare",
+            "tick": 18,
+            "hours": 4,
+            "admission": {
+              "principal": "person-0001",
+              "role": "direct",
+              "knowledge": []
+            }
+          }
+        ],
+        "attribution": [
+          {
+            "id": "event-000000068",
+            "type": "social_childcare_reserved",
+            "tick": 18,
+            "actor": "person-0001",
+            "target": null,
+            "details": {
+              "hours": 4,
+              "cost": 60,
+              "until": 22
+            }
+          }
+        ],
+        "trace": [
+          {
+            "through_tick": 0,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 0,
+              "own_balance_tokens": 8825,
+              "own_declared_schedules_received": 0,
+              "reservation_available_until": null
+            }
+          },
+          {
+            "through_tick": 2,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 0,
+              "own_balance_tokens": 8825,
+              "own_declared_schedules_received": 0,
+              "reservation_available_until": null
+            }
+          },
+          {
+            "tick": 18,
+            "admissible_options_probed": [
+              "attendre",
+              "garde_4h"
+            ],
+            "received_available": [],
+            "received_consulted_by_policy": [],
+            "decision": "reserve"
+          },
+          {
+            "through_tick": 18,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 9,
+              "own_balance_tokens": 9575,
+              "own_declared_schedules_received": 0,
+              "reservation_available_until": 22
+            }
+          },
+          {
+            "through_tick": 21,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 9,
+              "own_balance_tokens": 9575,
+              "own_declared_schedules_received": 0,
+              "reservation_available_until": 22
+            }
+          }
+        ]
+      },
+      "delegation": {
+        "observables": {
+          "child_care_deficit_hours": {
+            "person-0004": 0,
+            "person-0005": 0
+          },
+          "own_paid_work_hours": 9,
+          "own_balance_tokens": 9575,
+          "own_declared_schedules_received": 0,
+          "reservation_available_until": 22
+        },
+        "input_count": 1,
+        "inputs": [
+          {
+            "id": "p07-fixture-person-0001-18",
+            "actor": "person-0001",
+            "kind": "social.childcare",
+            "tick": 18,
+            "hours": 4,
+            "admission": {
+              "principal": "person-0000",
+              "role": "delegated",
+              "knowledge": []
+            }
+          }
+        ],
+        "attribution": [
+          {
+            "id": "event-000000068",
+            "type": "social_childcare_reserved",
+            "tick": 18,
+            "actor": "person-0001",
+            "target": null,
+            "details": {
+              "hours": 4,
+              "cost": 60,
+              "until": 22
+            }
+          }
+        ],
+        "trace": [
+          {
+            "through_tick": 0,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 0,
+              "own_balance_tokens": 8825,
+              "own_declared_schedules_received": 0,
+              "reservation_available_until": null
+            }
+          },
+          {
+            "through_tick": 2,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 0,
+              "own_balance_tokens": 8825,
+              "own_declared_schedules_received": 0,
+              "reservation_available_until": null
+            }
+          },
+          {
+            "tick": 18,
+            "admissible_options_probed": [
+              "attendre",
+              "garde_4h"
+            ],
+            "received_available": [],
+            "received_consulted_by_policy": [],
+            "decision": "reserve"
+          },
+          {
+            "through_tick": 18,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 9,
+              "own_balance_tokens": 9575,
+              "own_declared_schedules_received": 0,
+              "reservation_available_until": 22
+            }
+          },
+          {
+            "through_tick": 21,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 9,
+              "own_balance_tokens": 9575,
+              "own_declared_schedules_received": 0,
+              "reservation_available_until": 22
+            }
+          }
+        ]
+      },
+      "detaille": {
+        "observables": {
+          "child_care_deficit_hours": {
+            "person-0004": 0,
+            "person-0005": 0
+          },
+          "own_paid_work_hours": 9,
+          "own_balance_tokens": 9635,
+          "own_declared_schedules_received": 1,
+          "reservation_available_until": null
+        },
+        "input_count": 1,
+        "inputs": [
+          {
+            "id": "p07-fixture-person-0001-0",
+            "actor": "person-0001",
+            "kind": "social.ask",
+            "tick": 0,
+            "target": "person-0000",
+            "admission": {
+              "principal": "person-0001",
+              "role": "direct",
+              "knowledge": []
+            }
+          }
+        ],
+        "attribution": [
+          {
+            "id": "event-000000002",
+            "type": "social_question_sent",
+            "tick": 0,
+            "actor": "person-0001",
+            "target": "person-0000",
+            "details": {}
+          },
+          {
+            "id": "event-000000022",
+            "type": "social_observation",
+            "tick": 2,
+            "actor": "person-0001",
+            "target": "person-0000",
+            "details": {
+              "proposition": "declared_schedule",
+              "value": {
+                "work_end": 17,
+                "explanation": "ordinary_schedule"
+              },
+              "source": "person-0000"
+            }
+          }
+        ],
+        "trace": [
+          {
+            "through_tick": 0,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 0,
+              "own_balance_tokens": 8825,
+              "own_declared_schedules_received": 0,
+              "reservation_available_until": null
+            }
+          },
+          {
+            "through_tick": 2,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 0,
+              "own_balance_tokens": 8825,
+              "own_declared_schedules_received": 1,
+              "reservation_available_until": null
+            }
+          },
+          {
+            "tick": 18,
+            "admissible_options_probed": [
+              "attendre",
+              "garde_4h"
+            ],
+            "received_available": [
+              "event-000000022"
+            ],
+            "received_consulted_by_policy": [
+              "event-000000022"
+            ],
+            "decision": "wait"
+          },
+          {
+            "through_tick": 18,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 9,
+              "own_balance_tokens": 9635,
+              "own_declared_schedules_received": 1,
+              "reservation_available_until": null
+            }
+          },
+          {
+            "through_tick": 21,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 9,
+              "own_balance_tokens": 9635,
+              "own_declared_schedules_received": 1,
+              "reservation_available_until": null
+            }
+          }
+        ]
+      },
+      "detaille_sans_recu": {
+        "observables": {
+          "child_care_deficit_hours": {
+            "person-0004": 0,
+            "person-0005": 0
+          },
+          "own_paid_work_hours": 9,
+          "own_balance_tokens": 9575,
+          "own_declared_schedules_received": 1,
+          "reservation_available_until": 22
+        },
+        "input_count": 2,
+        "inputs": [
+          {
+            "id": "p07-fixture-person-0001-0",
+            "actor": "person-0001",
+            "kind": "social.ask",
+            "tick": 0,
+            "target": "person-0000",
+            "admission": {
+              "principal": "person-0001",
+              "role": "direct",
+              "knowledge": []
+            }
+          },
+          {
+            "id": "p07-fixture-person-0001-18",
+            "actor": "person-0001",
+            "kind": "social.childcare",
+            "tick": 18,
+            "hours": 4,
+            "admission": {
+              "principal": "person-0001",
+              "role": "direct",
+              "knowledge": []
+            }
+          }
+        ],
+        "attribution": [
+          {
+            "id": "event-000000002",
+            "type": "social_question_sent",
+            "tick": 0,
+            "actor": "person-0001",
+            "target": "person-0000",
+            "details": {}
+          },
+          {
+            "id": "event-000000022",
+            "type": "social_observation",
+            "tick": 2,
+            "actor": "person-0001",
+            "target": "person-0000",
+            "details": {
+              "proposition": "declared_schedule",
+              "value": {
+                "work_end": 17,
+                "explanation": "ordinary_schedule"
+              },
+              "source": "person-0000"
+            }
+          },
+          {
+            "id": "event-000000072",
+            "type": "social_childcare_reserved",
+            "tick": 18,
+            "actor": "person-0001",
+            "target": null,
+            "details": {
+              "hours": 4,
+              "cost": 60,
+              "until": 22
+            }
+          }
+        ],
+        "trace": [
+          {
+            "through_tick": 0,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 0,
+              "own_balance_tokens": 8825,
+              "own_declared_schedules_received": 0,
+              "reservation_available_until": null
+            }
+          },
+          {
+            "through_tick": 2,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 0,
+              "own_balance_tokens": 8825,
+              "own_declared_schedules_received": 1,
+              "reservation_available_until": null
+            }
+          },
+          {
+            "tick": 18,
+            "admissible_options_probed": [
+              "attendre",
+              "garde_4h"
+            ],
+            "received_available": [
+              "event-000000022"
+            ],
+            "received_consulted_by_policy": [],
+            "decision": "reserve"
+          },
+          {
+            "through_tick": 18,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 9,
+              "own_balance_tokens": 9575,
+              "own_declared_schedules_received": 1,
+              "reservation_available_until": 22
+            }
+          },
+          {
+            "through_tick": 21,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 9,
+              "own_balance_tokens": 9575,
+              "own_declared_schedules_received": 1,
+              "reservation_available_until": 22
+            }
+          }
+        ]
+      }
+    },
+    "paired_delta_vs_inaction": {
+      "inaction": {
+        "own_paid_work_hours": 0,
+        "own_balance_tokens": 0,
+        "own_declared_schedules_received": 0,
+        "child_deficit_hours": {
+          "person-0004": 0,
+          "person-0005": 0
+        }
+      },
+      "simple": {
+        "own_paid_work_hours": 0,
+        "own_balance_tokens": -60,
+        "own_declared_schedules_received": 0,
+        "child_deficit_hours": {
+          "person-0004": 0,
+          "person-0005": 0
+        }
+      },
+      "delegation": {
+        "own_paid_work_hours": 0,
+        "own_balance_tokens": -60,
+        "own_declared_schedules_received": 0,
+        "child_deficit_hours": {
+          "person-0004": 0,
+          "person-0005": 0
+        }
+      },
+      "detaille": {
+        "own_paid_work_hours": 0,
+        "own_balance_tokens": 0,
+        "own_declared_schedules_received": 1,
+        "child_deficit_hours": {
+          "person-0004": 0,
+          "person-0005": 0
+        }
+      },
+      "detaille_sans_recu": {
+        "own_paid_work_hours": 0,
+        "own_balance_tokens": -60,
+        "own_declared_schedules_received": 1,
+        "child_deficit_hours": {
+          "person-0004": 0,
+          "person-0005": 0
+        }
+      }
+    },
+    "regret_child_hours_vs_best_tested_same_case_seed": {
+      "inaction": 0,
+      "simple": 0,
+      "delegation": 0,
+      "detaille": 0,
+      "detaille_sans_recu": 0
+    },
+    "information_contrast_full_vs_receipt_ignored": {
+      "balance_tokens": 60,
+      "child_deficit_hours": 0
+    },
+    "human_active_time": null,
+    "human_micro_management": null
+  },
+  {
+    "case": "foyer",
+    "seed": "p07-variation",
+    "arms": {
+      "inaction": {
+        "observables": {
+          "child_care_deficit_hours": {
+            "person-0004": 0,
+            "person-0005": 0
+          },
+          "own_paid_work_hours": 9,
+          "own_balance_tokens": 9635,
+          "own_declared_schedules_received": 0,
+          "reservation_available_until": null
+        },
+        "input_count": 0,
+        "inputs": [],
+        "attribution": [],
+        "trace": [
+          {
+            "through_tick": 0,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 0,
+              "own_balance_tokens": 8825,
+              "own_declared_schedules_received": 0,
+              "reservation_available_until": null
+            }
+          },
+          {
+            "through_tick": 2,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 0,
+              "own_balance_tokens": 8825,
+              "own_declared_schedules_received": 0,
+              "reservation_available_until": null
+            }
+          },
+          {
+            "tick": 18,
+            "admissible_options_probed": [
+              "attendre",
+              "garde_4h"
+            ],
+            "received_available": [],
+            "received_consulted_by_policy": [],
+            "decision": "wait"
+          },
+          {
+            "through_tick": 18,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 9,
+              "own_balance_tokens": 9635,
+              "own_declared_schedules_received": 0,
+              "reservation_available_until": null
+            }
+          },
+          {
+            "through_tick": 21,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 9,
+              "own_balance_tokens": 9635,
+              "own_declared_schedules_received": 0,
+              "reservation_available_until": null
+            }
+          }
+        ]
+      },
+      "simple": {
+        "observables": {
+          "child_care_deficit_hours": {
+            "person-0004": 0,
+            "person-0005": 0
+          },
+          "own_paid_work_hours": 9,
+          "own_balance_tokens": 9575,
+          "own_declared_schedules_received": 0,
+          "reservation_available_until": 22
+        },
+        "input_count": 1,
+        "inputs": [
+          {
+            "id": "p07-fixture-person-0001-18",
+            "actor": "person-0001",
+            "kind": "social.childcare",
+            "tick": 18,
+            "hours": 4,
+            "admission": {
+              "principal": "person-0001",
+              "role": "direct",
+              "knowledge": []
+            }
+          }
+        ],
+        "attribution": [
+          {
+            "id": "event-000000068",
+            "type": "social_childcare_reserved",
+            "tick": 18,
+            "actor": "person-0001",
+            "target": null,
+            "details": {
+              "hours": 4,
+              "cost": 60,
+              "until": 22
+            }
+          }
+        ],
+        "trace": [
+          {
+            "through_tick": 0,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 0,
+              "own_balance_tokens": 8825,
+              "own_declared_schedules_received": 0,
+              "reservation_available_until": null
+            }
+          },
+          {
+            "through_tick": 2,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 0,
+              "own_balance_tokens": 8825,
+              "own_declared_schedules_received": 0,
+              "reservation_available_until": null
+            }
+          },
+          {
+            "tick": 18,
+            "admissible_options_probed": [
+              "attendre",
+              "garde_4h"
+            ],
+            "received_available": [],
+            "received_consulted_by_policy": [],
+            "decision": "reserve"
+          },
+          {
+            "through_tick": 18,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 9,
+              "own_balance_tokens": 9575,
+              "own_declared_schedules_received": 0,
+              "reservation_available_until": 22
+            }
+          },
+          {
+            "through_tick": 21,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 9,
+              "own_balance_tokens": 9575,
+              "own_declared_schedules_received": 0,
+              "reservation_available_until": 22
+            }
+          }
+        ]
+      },
+      "delegation": {
+        "observables": {
+          "child_care_deficit_hours": {
+            "person-0004": 0,
+            "person-0005": 0
+          },
+          "own_paid_work_hours": 9,
+          "own_balance_tokens": 9575,
+          "own_declared_schedules_received": 0,
+          "reservation_available_until": 22
+        },
+        "input_count": 1,
+        "inputs": [
+          {
+            "id": "p07-fixture-person-0001-18",
+            "actor": "person-0001",
+            "kind": "social.childcare",
+            "tick": 18,
+            "hours": 4,
+            "admission": {
+              "principal": "person-0000",
+              "role": "delegated",
+              "knowledge": []
+            }
+          }
+        ],
+        "attribution": [
+          {
+            "id": "event-000000068",
+            "type": "social_childcare_reserved",
+            "tick": 18,
+            "actor": "person-0001",
+            "target": null,
+            "details": {
+              "hours": 4,
+              "cost": 60,
+              "until": 22
+            }
+          }
+        ],
+        "trace": [
+          {
+            "through_tick": 0,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 0,
+              "own_balance_tokens": 8825,
+              "own_declared_schedules_received": 0,
+              "reservation_available_until": null
+            }
+          },
+          {
+            "through_tick": 2,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 0,
+              "own_balance_tokens": 8825,
+              "own_declared_schedules_received": 0,
+              "reservation_available_until": null
+            }
+          },
+          {
+            "tick": 18,
+            "admissible_options_probed": [
+              "attendre",
+              "garde_4h"
+            ],
+            "received_available": [],
+            "received_consulted_by_policy": [],
+            "decision": "reserve"
+          },
+          {
+            "through_tick": 18,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 9,
+              "own_balance_tokens": 9575,
+              "own_declared_schedules_received": 0,
+              "reservation_available_until": 22
+            }
+          },
+          {
+            "through_tick": 21,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 9,
+              "own_balance_tokens": 9575,
+              "own_declared_schedules_received": 0,
+              "reservation_available_until": 22
+            }
+          }
+        ]
+      },
+      "detaille": {
+        "observables": {
+          "child_care_deficit_hours": {
+            "person-0004": 0,
+            "person-0005": 0
+          },
+          "own_paid_work_hours": 9,
+          "own_balance_tokens": 9635,
+          "own_declared_schedules_received": 1,
+          "reservation_available_until": null
+        },
+        "input_count": 1,
+        "inputs": [
+          {
+            "id": "p07-fixture-person-0001-0",
+            "actor": "person-0001",
+            "kind": "social.ask",
+            "tick": 0,
+            "target": "person-0000",
+            "admission": {
+              "principal": "person-0001",
+              "role": "direct",
+              "knowledge": []
+            }
+          }
+        ],
+        "attribution": [
+          {
+            "id": "event-000000002",
+            "type": "social_question_sent",
+            "tick": 0,
+            "actor": "person-0001",
+            "target": "person-0000",
+            "details": {}
+          },
+          {
+            "id": "event-000000022",
+            "type": "social_observation",
+            "tick": 2,
+            "actor": "person-0001",
+            "target": "person-0000",
+            "details": {
+              "proposition": "declared_schedule",
+              "value": {
+                "work_end": 17,
+                "explanation": "ordinary_schedule"
+              },
+              "source": "person-0000"
+            }
+          }
+        ],
+        "trace": [
+          {
+            "through_tick": 0,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 0,
+              "own_balance_tokens": 8825,
+              "own_declared_schedules_received": 0,
+              "reservation_available_until": null
+            }
+          },
+          {
+            "through_tick": 2,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 0,
+              "own_balance_tokens": 8825,
+              "own_declared_schedules_received": 1,
+              "reservation_available_until": null
+            }
+          },
+          {
+            "tick": 18,
+            "admissible_options_probed": [
+              "attendre",
+              "garde_4h"
+            ],
+            "received_available": [
+              "event-000000022"
+            ],
+            "received_consulted_by_policy": [
+              "event-000000022"
+            ],
+            "decision": "wait"
+          },
+          {
+            "through_tick": 18,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 9,
+              "own_balance_tokens": 9635,
+              "own_declared_schedules_received": 1,
+              "reservation_available_until": null
+            }
+          },
+          {
+            "through_tick": 21,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 9,
+              "own_balance_tokens": 9635,
+              "own_declared_schedules_received": 1,
+              "reservation_available_until": null
+            }
+          }
+        ]
+      },
+      "detaille_sans_recu": {
+        "observables": {
+          "child_care_deficit_hours": {
+            "person-0004": 0,
+            "person-0005": 0
+          },
+          "own_paid_work_hours": 9,
+          "own_balance_tokens": 9575,
+          "own_declared_schedules_received": 1,
+          "reservation_available_until": 22
+        },
+        "input_count": 2,
+        "inputs": [
+          {
+            "id": "p07-fixture-person-0001-0",
+            "actor": "person-0001",
+            "kind": "social.ask",
+            "tick": 0,
+            "target": "person-0000",
+            "admission": {
+              "principal": "person-0001",
+              "role": "direct",
+              "knowledge": []
+            }
+          },
+          {
+            "id": "p07-fixture-person-0001-18",
+            "actor": "person-0001",
+            "kind": "social.childcare",
+            "tick": 18,
+            "hours": 4,
+            "admission": {
+              "principal": "person-0001",
+              "role": "direct",
+              "knowledge": []
+            }
+          }
+        ],
+        "attribution": [
+          {
+            "id": "event-000000002",
+            "type": "social_question_sent",
+            "tick": 0,
+            "actor": "person-0001",
+            "target": "person-0000",
+            "details": {}
+          },
+          {
+            "id": "event-000000022",
+            "type": "social_observation",
+            "tick": 2,
+            "actor": "person-0001",
+            "target": "person-0000",
+            "details": {
+              "proposition": "declared_schedule",
+              "value": {
+                "work_end": 17,
+                "explanation": "ordinary_schedule"
+              },
+              "source": "person-0000"
+            }
+          },
+          {
+            "id": "event-000000072",
+            "type": "social_childcare_reserved",
+            "tick": 18,
+            "actor": "person-0001",
+            "target": null,
+            "details": {
+              "hours": 4,
+              "cost": 60,
+              "until": 22
+            }
+          }
+        ],
+        "trace": [
+          {
+            "through_tick": 0,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 0,
+              "own_balance_tokens": 8825,
+              "own_declared_schedules_received": 0,
+              "reservation_available_until": null
+            }
+          },
+          {
+            "through_tick": 2,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 0,
+              "own_balance_tokens": 8825,
+              "own_declared_schedules_received": 1,
+              "reservation_available_until": null
+            }
+          },
+          {
+            "tick": 18,
+            "admissible_options_probed": [
+              "attendre",
+              "garde_4h"
+            ],
+            "received_available": [
+              "event-000000022"
+            ],
+            "received_consulted_by_policy": [],
+            "decision": "reserve"
+          },
+          {
+            "through_tick": 18,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 9,
+              "own_balance_tokens": 9575,
+              "own_declared_schedules_received": 1,
+              "reservation_available_until": 22
+            }
+          },
+          {
+            "through_tick": 21,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 9,
+              "own_balance_tokens": 9575,
+              "own_declared_schedules_received": 1,
+              "reservation_available_until": 22
+            }
+          }
+        ]
+      }
+    },
+    "paired_delta_vs_inaction": {
+      "inaction": {
+        "own_paid_work_hours": 0,
+        "own_balance_tokens": 0,
+        "own_declared_schedules_received": 0,
+        "child_deficit_hours": {
+          "person-0004": 0,
+          "person-0005": 0
+        }
+      },
+      "simple": {
+        "own_paid_work_hours": 0,
+        "own_balance_tokens": -60,
+        "own_declared_schedules_received": 0,
+        "child_deficit_hours": {
+          "person-0004": 0,
+          "person-0005": 0
+        }
+      },
+      "delegation": {
+        "own_paid_work_hours": 0,
+        "own_balance_tokens": -60,
+        "own_declared_schedules_received": 0,
+        "child_deficit_hours": {
+          "person-0004": 0,
+          "person-0005": 0
+        }
+      },
+      "detaille": {
+        "own_paid_work_hours": 0,
+        "own_balance_tokens": 0,
+        "own_declared_schedules_received": 1,
+        "child_deficit_hours": {
+          "person-0004": 0,
+          "person-0005": 0
+        }
+      },
+      "detaille_sans_recu": {
+        "own_paid_work_hours": 0,
+        "own_balance_tokens": -60,
+        "own_declared_schedules_received": 1,
+        "child_deficit_hours": {
+          "person-0004": 0,
+          "person-0005": 0
+        }
+      }
+    },
+    "regret_child_hours_vs_best_tested_same_case_seed": {
+      "inaction": 0,
+      "simple": 0,
+      "delegation": 0,
+      "detaille": 0,
+      "detaille_sans_recu": 0
+    },
+    "information_contrast_full_vs_receipt_ignored": {
+      "balance_tokens": 60,
+      "child_deficit_hours": 0
+    },
+    "human_active_time": null,
+    "human_micro_management": null
+  },
+  {
+    "case": "garde",
+    "seed": "p07-protocole",
+    "arms": {
+      "inaction": {
+        "observables": {
+          "child_care_deficit_hours": {
+            "person-0004": 3,
+            "person-0005": 3
+          },
+          "own_paid_work_hours": 13,
+          "own_balance_tokens": 9995,
+          "own_declared_schedules_received": 0,
+          "reservation_available_until": null
+        },
+        "input_count": 0,
+        "inputs": [],
+        "attribution": [],
+        "trace": [
+          {
+            "through_tick": 0,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 0,
+              "own_balance_tokens": 8825,
+              "own_declared_schedules_received": 0,
+              "reservation_available_until": null
+            }
+          },
+          {
+            "through_tick": 2,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 0,
+              "own_balance_tokens": 8825,
+              "own_declared_schedules_received": 0,
+              "reservation_available_until": null
+            }
+          },
+          {
+            "tick": 18,
+            "admissible_options_probed": [
+              "attendre",
+              "garde_4h"
+            ],
+            "received_available": [],
+            "received_consulted_by_policy": [],
+            "decision": "wait"
+          },
+          {
+            "through_tick": 18,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 11,
+              "own_balance_tokens": 9815,
+              "own_declared_schedules_received": 0,
+              "reservation_available_until": null
+            }
+          },
+          {
+            "through_tick": 21,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 3,
+                "person-0005": 3
+              },
+              "own_paid_work_hours": 13,
+              "own_balance_tokens": 9995,
+              "own_declared_schedules_received": 0,
+              "reservation_available_until": null
+            }
+          }
+        ]
+      },
+      "simple": {
+        "observables": {
+          "child_care_deficit_hours": {
+            "person-0004": 0,
+            "person-0005": 0
+          },
+          "own_paid_work_hours": 13,
+          "own_balance_tokens": 9935,
+          "own_declared_schedules_received": 0,
+          "reservation_available_until": 22
+        },
+        "input_count": 1,
+        "inputs": [
+          {
+            "id": "p07-fixture-person-0001-18",
+            "actor": "person-0001",
+            "kind": "social.childcare",
+            "tick": 18,
+            "hours": 4,
+            "admission": {
+              "principal": "person-0001",
+              "role": "direct",
+              "knowledge": []
+            }
+          }
+        ],
+        "attribution": [
+          {
+            "id": "event-000000066",
+            "type": "social_childcare_reserved",
+            "tick": 18,
+            "actor": "person-0001",
+            "target": null,
+            "details": {
+              "hours": 4,
+              "cost": 60,
+              "until": 22
+            }
+          }
+        ],
+        "trace": [
+          {
+            "through_tick": 0,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 0,
+              "own_balance_tokens": 8825,
+              "own_declared_schedules_received": 0,
+              "reservation_available_until": null
+            }
+          },
+          {
+            "through_tick": 2,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 0,
+              "own_balance_tokens": 8825,
+              "own_declared_schedules_received": 0,
+              "reservation_available_until": null
+            }
+          },
+          {
+            "tick": 18,
+            "admissible_options_probed": [
+              "attendre",
+              "garde_4h"
+            ],
+            "received_available": [],
+            "received_consulted_by_policy": [],
+            "decision": "reserve"
+          },
+          {
+            "through_tick": 18,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 11,
+              "own_balance_tokens": 9755,
+              "own_declared_schedules_received": 0,
+              "reservation_available_until": 22
+            }
+          },
+          {
+            "through_tick": 21,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 13,
+              "own_balance_tokens": 9935,
+              "own_declared_schedules_received": 0,
+              "reservation_available_until": 22
+            }
+          }
+        ]
+      },
+      "delegation": {
+        "observables": {
+          "child_care_deficit_hours": {
+            "person-0004": 0,
+            "person-0005": 0
+          },
+          "own_paid_work_hours": 13,
+          "own_balance_tokens": 9935,
+          "own_declared_schedules_received": 0,
+          "reservation_available_until": 22
+        },
+        "input_count": 1,
+        "inputs": [
+          {
+            "id": "p07-fixture-person-0001-18",
+            "actor": "person-0001",
+            "kind": "social.childcare",
+            "tick": 18,
+            "hours": 4,
+            "admission": {
+              "principal": "person-0000",
+              "role": "delegated",
+              "knowledge": []
+            }
+          }
+        ],
+        "attribution": [
+          {
+            "id": "event-000000066",
+            "type": "social_childcare_reserved",
+            "tick": 18,
+            "actor": "person-0001",
+            "target": null,
+            "details": {
+              "hours": 4,
+              "cost": 60,
+              "until": 22
+            }
+          }
+        ],
+        "trace": [
+          {
+            "through_tick": 0,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 0,
+              "own_balance_tokens": 8825,
+              "own_declared_schedules_received": 0,
+              "reservation_available_until": null
+            }
+          },
+          {
+            "through_tick": 2,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 0,
+              "own_balance_tokens": 8825,
+              "own_declared_schedules_received": 0,
+              "reservation_available_until": null
+            }
+          },
+          {
+            "tick": 18,
+            "admissible_options_probed": [
+              "attendre",
+              "garde_4h"
+            ],
+            "received_available": [],
+            "received_consulted_by_policy": [],
+            "decision": "reserve"
+          },
+          {
+            "through_tick": 18,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 11,
+              "own_balance_tokens": 9755,
+              "own_declared_schedules_received": 0,
+              "reservation_available_until": 22
+            }
+          },
+          {
+            "through_tick": 21,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 13,
+              "own_balance_tokens": 9935,
+              "own_declared_schedules_received": 0,
+              "reservation_available_until": 22
+            }
+          }
+        ]
+      },
+      "detaille": {
+        "observables": {
+          "child_care_deficit_hours": {
+            "person-0004": 0,
+            "person-0005": 0
+          },
+          "own_paid_work_hours": 13,
+          "own_balance_tokens": 9935,
+          "own_declared_schedules_received": 1,
+          "reservation_available_until": 22
+        },
+        "input_count": 2,
+        "inputs": [
+          {
+            "id": "p07-fixture-person-0001-0",
+            "actor": "person-0001",
+            "kind": "social.ask",
+            "tick": 0,
+            "target": "person-0000",
+            "admission": {
+              "principal": "person-0001",
+              "role": "direct",
+              "knowledge": []
+            }
+          },
+          {
+            "id": "p07-fixture-person-0001-18",
+            "actor": "person-0001",
+            "kind": "social.childcare",
+            "tick": 18,
+            "hours": 4,
+            "admission": {
+              "principal": "person-0001",
+              "role": "direct",
+              "knowledge": [
+                "event-000000022"
+              ]
+            }
+          }
+        ],
+        "attribution": [
+          {
+            "id": "event-000000002",
+            "type": "social_question_sent",
+            "tick": 0,
+            "actor": "person-0001",
+            "target": "person-0000",
+            "details": {}
+          },
+          {
+            "id": "event-000000022",
+            "type": "social_observation",
+            "tick": 2,
+            "actor": "person-0001",
+            "target": "person-0000",
+            "details": {
+              "proposition": "declared_schedule",
+              "value": {
+                "work_end": 21,
+                "explanation": "ordinary_schedule"
+              },
+              "source": "person-0000"
+            }
+          },
+          {
+            "id": "event-000000070",
+            "type": "social_childcare_reserved",
+            "tick": 18,
+            "actor": "person-0001",
+            "target": null,
+            "details": {
+              "hours": 4,
+              "cost": 60,
+              "until": 22
+            }
+          }
+        ],
+        "trace": [
+          {
+            "through_tick": 0,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 0,
+              "own_balance_tokens": 8825,
+              "own_declared_schedules_received": 0,
+              "reservation_available_until": null
+            }
+          },
+          {
+            "through_tick": 2,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 0,
+              "own_balance_tokens": 8825,
+              "own_declared_schedules_received": 1,
+              "reservation_available_until": null
+            }
+          },
+          {
+            "tick": 18,
+            "admissible_options_probed": [
+              "attendre",
+              "garde_4h"
+            ],
+            "received_available": [
+              "event-000000022"
+            ],
+            "received_consulted_by_policy": [
+              "event-000000022"
+            ],
+            "decision": "reserve"
+          },
+          {
+            "through_tick": 18,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 11,
+              "own_balance_tokens": 9755,
+              "own_declared_schedules_received": 1,
+              "reservation_available_until": 22
+            }
+          },
+          {
+            "through_tick": 21,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 13,
+              "own_balance_tokens": 9935,
+              "own_declared_schedules_received": 1,
+              "reservation_available_until": 22
+            }
+          }
+        ]
+      },
+      "detaille_sans_recu": {
+        "observables": {
+          "child_care_deficit_hours": {
+            "person-0004": 0,
+            "person-0005": 0
+          },
+          "own_paid_work_hours": 13,
+          "own_balance_tokens": 9935,
+          "own_declared_schedules_received": 1,
+          "reservation_available_until": 22
+        },
+        "input_count": 2,
+        "inputs": [
+          {
+            "id": "p07-fixture-person-0001-0",
+            "actor": "person-0001",
+            "kind": "social.ask",
+            "tick": 0,
+            "target": "person-0000",
+            "admission": {
+              "principal": "person-0001",
+              "role": "direct",
+              "knowledge": []
+            }
+          },
+          {
+            "id": "p07-fixture-person-0001-18",
+            "actor": "person-0001",
+            "kind": "social.childcare",
+            "tick": 18,
+            "hours": 4,
+            "admission": {
+              "principal": "person-0001",
+              "role": "direct",
+              "knowledge": []
+            }
+          }
+        ],
+        "attribution": [
+          {
+            "id": "event-000000002",
+            "type": "social_question_sent",
+            "tick": 0,
+            "actor": "person-0001",
+            "target": "person-0000",
+            "details": {}
+          },
+          {
+            "id": "event-000000022",
+            "type": "social_observation",
+            "tick": 2,
+            "actor": "person-0001",
+            "target": "person-0000",
+            "details": {
+              "proposition": "declared_schedule",
+              "value": {
+                "work_end": 21,
+                "explanation": "ordinary_schedule"
+              },
+              "source": "person-0000"
+            }
+          },
+          {
+            "id": "event-000000070",
+            "type": "social_childcare_reserved",
+            "tick": 18,
+            "actor": "person-0001",
+            "target": null,
+            "details": {
+              "hours": 4,
+              "cost": 60,
+              "until": 22
+            }
+          }
+        ],
+        "trace": [
+          {
+            "through_tick": 0,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 0,
+              "own_balance_tokens": 8825,
+              "own_declared_schedules_received": 0,
+              "reservation_available_until": null
+            }
+          },
+          {
+            "through_tick": 2,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 0,
+              "own_balance_tokens": 8825,
+              "own_declared_schedules_received": 1,
+              "reservation_available_until": null
+            }
+          },
+          {
+            "tick": 18,
+            "admissible_options_probed": [
+              "attendre",
+              "garde_4h"
+            ],
+            "received_available": [
+              "event-000000022"
+            ],
+            "received_consulted_by_policy": [],
+            "decision": "reserve"
+          },
+          {
+            "through_tick": 18,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 11,
+              "own_balance_tokens": 9755,
+              "own_declared_schedules_received": 1,
+              "reservation_available_until": 22
+            }
+          },
+          {
+            "through_tick": 21,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 13,
+              "own_balance_tokens": 9935,
+              "own_declared_schedules_received": 1,
+              "reservation_available_until": 22
+            }
+          }
+        ]
+      }
+    },
+    "paired_delta_vs_inaction": {
+      "inaction": {
+        "own_paid_work_hours": 0,
+        "own_balance_tokens": 0,
+        "own_declared_schedules_received": 0,
+        "child_deficit_hours": {
+          "person-0004": 0,
+          "person-0005": 0
+        }
+      },
+      "simple": {
+        "own_paid_work_hours": 0,
+        "own_balance_tokens": -60,
+        "own_declared_schedules_received": 0,
+        "child_deficit_hours": {
+          "person-0004": -3,
+          "person-0005": -3
+        }
+      },
+      "delegation": {
+        "own_paid_work_hours": 0,
+        "own_balance_tokens": -60,
+        "own_declared_schedules_received": 0,
+        "child_deficit_hours": {
+          "person-0004": -3,
+          "person-0005": -3
+        }
+      },
+      "detaille": {
+        "own_paid_work_hours": 0,
+        "own_balance_tokens": -60,
+        "own_declared_schedules_received": 1,
+        "child_deficit_hours": {
+          "person-0004": -3,
+          "person-0005": -3
+        }
+      },
+      "detaille_sans_recu": {
+        "own_paid_work_hours": 0,
+        "own_balance_tokens": -60,
+        "own_declared_schedules_received": 1,
+        "child_deficit_hours": {
+          "person-0004": -3,
+          "person-0005": -3
+        }
+      }
+    },
+    "regret_child_hours_vs_best_tested_same_case_seed": {
+      "inaction": 6,
+      "simple": 0,
+      "delegation": 0,
+      "detaille": 0,
+      "detaille_sans_recu": 0
+    },
+    "information_contrast_full_vs_receipt_ignored": {
+      "balance_tokens": 0,
+      "child_deficit_hours": 0
+    },
+    "human_active_time": null,
+    "human_micro_management": null
+  },
+  {
+    "case": "garde",
+    "seed": "p07-variation",
+    "arms": {
+      "inaction": {
+        "observables": {
+          "child_care_deficit_hours": {
+            "person-0004": 3,
+            "person-0005": 3
+          },
+          "own_paid_work_hours": 13,
+          "own_balance_tokens": 9995,
+          "own_declared_schedules_received": 0,
+          "reservation_available_until": null
+        },
+        "input_count": 0,
+        "inputs": [],
+        "attribution": [],
+        "trace": [
+          {
+            "through_tick": 0,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 0,
+              "own_balance_tokens": 8825,
+              "own_declared_schedules_received": 0,
+              "reservation_available_until": null
+            }
+          },
+          {
+            "through_tick": 2,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 0,
+              "own_balance_tokens": 8825,
+              "own_declared_schedules_received": 0,
+              "reservation_available_until": null
+            }
+          },
+          {
+            "tick": 18,
+            "admissible_options_probed": [
+              "attendre",
+              "garde_4h"
+            ],
+            "received_available": [],
+            "received_consulted_by_policy": [],
+            "decision": "wait"
+          },
+          {
+            "through_tick": 18,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 11,
+              "own_balance_tokens": 9815,
+              "own_declared_schedules_received": 0,
+              "reservation_available_until": null
+            }
+          },
+          {
+            "through_tick": 21,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 3,
+                "person-0005": 3
+              },
+              "own_paid_work_hours": 13,
+              "own_balance_tokens": 9995,
+              "own_declared_schedules_received": 0,
+              "reservation_available_until": null
+            }
+          }
+        ]
+      },
+      "simple": {
+        "observables": {
+          "child_care_deficit_hours": {
+            "person-0004": 0,
+            "person-0005": 0
+          },
+          "own_paid_work_hours": 13,
+          "own_balance_tokens": 9935,
+          "own_declared_schedules_received": 0,
+          "reservation_available_until": 22
+        },
+        "input_count": 1,
+        "inputs": [
+          {
+            "id": "p07-fixture-person-0001-18",
+            "actor": "person-0001",
+            "kind": "social.childcare",
+            "tick": 18,
+            "hours": 4,
+            "admission": {
+              "principal": "person-0001",
+              "role": "direct",
+              "knowledge": []
+            }
+          }
+        ],
+        "attribution": [
+          {
+            "id": "event-000000066",
+            "type": "social_childcare_reserved",
+            "tick": 18,
+            "actor": "person-0001",
+            "target": null,
+            "details": {
+              "hours": 4,
+              "cost": 60,
+              "until": 22
+            }
+          }
+        ],
+        "trace": [
+          {
+            "through_tick": 0,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 0,
+              "own_balance_tokens": 8825,
+              "own_declared_schedules_received": 0,
+              "reservation_available_until": null
+            }
+          },
+          {
+            "through_tick": 2,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 0,
+              "own_balance_tokens": 8825,
+              "own_declared_schedules_received": 0,
+              "reservation_available_until": null
+            }
+          },
+          {
+            "tick": 18,
+            "admissible_options_probed": [
+              "attendre",
+              "garde_4h"
+            ],
+            "received_available": [],
+            "received_consulted_by_policy": [],
+            "decision": "reserve"
+          },
+          {
+            "through_tick": 18,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 11,
+              "own_balance_tokens": 9755,
+              "own_declared_schedules_received": 0,
+              "reservation_available_until": 22
+            }
+          },
+          {
+            "through_tick": 21,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 13,
+              "own_balance_tokens": 9935,
+              "own_declared_schedules_received": 0,
+              "reservation_available_until": 22
+            }
+          }
+        ]
+      },
+      "delegation": {
+        "observables": {
+          "child_care_deficit_hours": {
+            "person-0004": 0,
+            "person-0005": 0
+          },
+          "own_paid_work_hours": 13,
+          "own_balance_tokens": 9935,
+          "own_declared_schedules_received": 0,
+          "reservation_available_until": 22
+        },
+        "input_count": 1,
+        "inputs": [
+          {
+            "id": "p07-fixture-person-0001-18",
+            "actor": "person-0001",
+            "kind": "social.childcare",
+            "tick": 18,
+            "hours": 4,
+            "admission": {
+              "principal": "person-0000",
+              "role": "delegated",
+              "knowledge": []
+            }
+          }
+        ],
+        "attribution": [
+          {
+            "id": "event-000000066",
+            "type": "social_childcare_reserved",
+            "tick": 18,
+            "actor": "person-0001",
+            "target": null,
+            "details": {
+              "hours": 4,
+              "cost": 60,
+              "until": 22
+            }
+          }
+        ],
+        "trace": [
+          {
+            "through_tick": 0,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 0,
+              "own_balance_tokens": 8825,
+              "own_declared_schedules_received": 0,
+              "reservation_available_until": null
+            }
+          },
+          {
+            "through_tick": 2,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 0,
+              "own_balance_tokens": 8825,
+              "own_declared_schedules_received": 0,
+              "reservation_available_until": null
+            }
+          },
+          {
+            "tick": 18,
+            "admissible_options_probed": [
+              "attendre",
+              "garde_4h"
+            ],
+            "received_available": [],
+            "received_consulted_by_policy": [],
+            "decision": "reserve"
+          },
+          {
+            "through_tick": 18,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 11,
+              "own_balance_tokens": 9755,
+              "own_declared_schedules_received": 0,
+              "reservation_available_until": 22
+            }
+          },
+          {
+            "through_tick": 21,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 13,
+              "own_balance_tokens": 9935,
+              "own_declared_schedules_received": 0,
+              "reservation_available_until": 22
+            }
+          }
+        ]
+      },
+      "detaille": {
+        "observables": {
+          "child_care_deficit_hours": {
+            "person-0004": 0,
+            "person-0005": 0
+          },
+          "own_paid_work_hours": 13,
+          "own_balance_tokens": 9935,
+          "own_declared_schedules_received": 1,
+          "reservation_available_until": 22
+        },
+        "input_count": 2,
+        "inputs": [
+          {
+            "id": "p07-fixture-person-0001-0",
+            "actor": "person-0001",
+            "kind": "social.ask",
+            "tick": 0,
+            "target": "person-0000",
+            "admission": {
+              "principal": "person-0001",
+              "role": "direct",
+              "knowledge": []
+            }
+          },
+          {
+            "id": "p07-fixture-person-0001-18",
+            "actor": "person-0001",
+            "kind": "social.childcare",
+            "tick": 18,
+            "hours": 4,
+            "admission": {
+              "principal": "person-0001",
+              "role": "direct",
+              "knowledge": [
+                "event-000000022"
+              ]
+            }
+          }
+        ],
+        "attribution": [
+          {
+            "id": "event-000000002",
+            "type": "social_question_sent",
+            "tick": 0,
+            "actor": "person-0001",
+            "target": "person-0000",
+            "details": {}
+          },
+          {
+            "id": "event-000000022",
+            "type": "social_observation",
+            "tick": 2,
+            "actor": "person-0001",
+            "target": "person-0000",
+            "details": {
+              "proposition": "declared_schedule",
+              "value": {
+                "work_end": 21,
+                "explanation": "ordinary_schedule"
+              },
+              "source": "person-0000"
+            }
+          },
+          {
+            "id": "event-000000070",
+            "type": "social_childcare_reserved",
+            "tick": 18,
+            "actor": "person-0001",
+            "target": null,
+            "details": {
+              "hours": 4,
+              "cost": 60,
+              "until": 22
+            }
+          }
+        ],
+        "trace": [
+          {
+            "through_tick": 0,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 0,
+              "own_balance_tokens": 8825,
+              "own_declared_schedules_received": 0,
+              "reservation_available_until": null
+            }
+          },
+          {
+            "through_tick": 2,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 0,
+              "own_balance_tokens": 8825,
+              "own_declared_schedules_received": 1,
+              "reservation_available_until": null
+            }
+          },
+          {
+            "tick": 18,
+            "admissible_options_probed": [
+              "attendre",
+              "garde_4h"
+            ],
+            "received_available": [
+              "event-000000022"
+            ],
+            "received_consulted_by_policy": [
+              "event-000000022"
+            ],
+            "decision": "reserve"
+          },
+          {
+            "through_tick": 18,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 11,
+              "own_balance_tokens": 9755,
+              "own_declared_schedules_received": 1,
+              "reservation_available_until": 22
+            }
+          },
+          {
+            "through_tick": 21,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 13,
+              "own_balance_tokens": 9935,
+              "own_declared_schedules_received": 1,
+              "reservation_available_until": 22
+            }
+          }
+        ]
+      },
+      "detaille_sans_recu": {
+        "observables": {
+          "child_care_deficit_hours": {
+            "person-0004": 0,
+            "person-0005": 0
+          },
+          "own_paid_work_hours": 13,
+          "own_balance_tokens": 9935,
+          "own_declared_schedules_received": 1,
+          "reservation_available_until": 22
+        },
+        "input_count": 2,
+        "inputs": [
+          {
+            "id": "p07-fixture-person-0001-0",
+            "actor": "person-0001",
+            "kind": "social.ask",
+            "tick": 0,
+            "target": "person-0000",
+            "admission": {
+              "principal": "person-0001",
+              "role": "direct",
+              "knowledge": []
+            }
+          },
+          {
+            "id": "p07-fixture-person-0001-18",
+            "actor": "person-0001",
+            "kind": "social.childcare",
+            "tick": 18,
+            "hours": 4,
+            "admission": {
+              "principal": "person-0001",
+              "role": "direct",
+              "knowledge": []
+            }
+          }
+        ],
+        "attribution": [
+          {
+            "id": "event-000000002",
+            "type": "social_question_sent",
+            "tick": 0,
+            "actor": "person-0001",
+            "target": "person-0000",
+            "details": {}
+          },
+          {
+            "id": "event-000000022",
+            "type": "social_observation",
+            "tick": 2,
+            "actor": "person-0001",
+            "target": "person-0000",
+            "details": {
+              "proposition": "declared_schedule",
+              "value": {
+                "work_end": 21,
+                "explanation": "ordinary_schedule"
+              },
+              "source": "person-0000"
+            }
+          },
+          {
+            "id": "event-000000070",
+            "type": "social_childcare_reserved",
+            "tick": 18,
+            "actor": "person-0001",
+            "target": null,
+            "details": {
+              "hours": 4,
+              "cost": 60,
+              "until": 22
+            }
+          }
+        ],
+        "trace": [
+          {
+            "through_tick": 0,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 0,
+              "own_balance_tokens": 8825,
+              "own_declared_schedules_received": 0,
+              "reservation_available_until": null
+            }
+          },
+          {
+            "through_tick": 2,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 0,
+              "own_balance_tokens": 8825,
+              "own_declared_schedules_received": 1,
+              "reservation_available_until": null
+            }
+          },
+          {
+            "tick": 18,
+            "admissible_options_probed": [
+              "attendre",
+              "garde_4h"
+            ],
+            "received_available": [
+              "event-000000022"
+            ],
+            "received_consulted_by_policy": [],
+            "decision": "reserve"
+          },
+          {
+            "through_tick": 18,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 11,
+              "own_balance_tokens": 9755,
+              "own_declared_schedules_received": 1,
+              "reservation_available_until": 22
+            }
+          },
+          {
+            "through_tick": 21,
+            "observable": {
+              "child_care_deficit_hours": {
+                "person-0004": 0,
+                "person-0005": 0
+              },
+              "own_paid_work_hours": 13,
+              "own_balance_tokens": 9935,
+              "own_declared_schedules_received": 1,
+              "reservation_available_until": 22
+            }
+          }
+        ]
+      }
+    },
+    "paired_delta_vs_inaction": {
+      "inaction": {
+        "own_paid_work_hours": 0,
+        "own_balance_tokens": 0,
+        "own_declared_schedules_received": 0,
+        "child_deficit_hours": {
+          "person-0004": 0,
+          "person-0005": 0
+        }
+      },
+      "simple": {
+        "own_paid_work_hours": 0,
+        "own_balance_tokens": -60,
+        "own_declared_schedules_received": 0,
+        "child_deficit_hours": {
+          "person-0004": -3,
+          "person-0005": -3
+        }
+      },
+      "delegation": {
+        "own_paid_work_hours": 0,
+        "own_balance_tokens": -60,
+        "own_declared_schedules_received": 0,
+        "child_deficit_hours": {
+          "person-0004": -3,
+          "person-0005": -3
+        }
+      },
+      "detaille": {
+        "own_paid_work_hours": 0,
+        "own_balance_tokens": -60,
+        "own_declared_schedules_received": 1,
+        "child_deficit_hours": {
+          "person-0004": -3,
+          "person-0005": -3
+        }
+      },
+      "detaille_sans_recu": {
+        "own_paid_work_hours": 0,
+        "own_balance_tokens": -60,
+        "own_declared_schedules_received": 1,
+        "child_deficit_hours": {
+          "person-0004": -3,
+          "person-0005": -3
+        }
+      }
+    },
+    "regret_child_hours_vs_best_tested_same_case_seed": {
+      "inaction": 6,
+      "simple": 0,
+      "delegation": 0,
+      "detaille": 0,
+      "detaille_sans_recu": 0
+    },
+    "information_contrast_full_vs_receipt_ignored": {
+      "balance_tokens": 0,
+      "child_deficit_hours": 0
+    },
+    "human_active_time": null,
+    "human_micro_management": null
+  }
+]

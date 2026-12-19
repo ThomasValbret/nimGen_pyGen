@@ -1,0 +1,118 @@
+{
+  "instructions_version": "0.0.6",
+  "job": "P08",
+  "version": "v2",
+  "scope": "Semantic and technical workload qualification, not empirical calibration or a production launch.",
+  "preregistered": "Before executable campaign. Preserve the published v1 protocol separately.",
+  "seeds": [
+    17,
+    101,
+    1009
+  ],
+  "shapes": [
+    {
+      "name": "detailed_small",
+      "detail": 20,
+      "anchors": 4,
+      "cohorts": 4,
+      "degree": 2,
+      "circuit_lanes": 3,
+      "epochs": 3
+    },
+    {
+      "name": "detail_dense",
+      "detail": 120,
+      "anchors": 16,
+      "cohorts": 14,
+      "degree": 6,
+      "circuit_lanes": 6,
+      "epochs": 4
+    },
+    {
+      "name": "anchor_heavy",
+      "detail": 20,
+      "anchors": 45,
+      "cohorts": 12,
+      "degree": 4,
+      "circuit_lanes": 3,
+      "epochs": 3
+    },
+    {
+      "name": "cohort_heavy",
+      "detail": 20,
+      "anchors": 4,
+      "cohorts": 45,
+      "degree": 2,
+      "circuit_lanes": 3,
+      "epochs": 3
+    }
+  ],
+  "p05j": [
+    "market with temporary closure and late revocation",
+    "care transfer",
+    "civil procedure",
+    "learning with pause"
+  ],
+  "p07": {
+    "seed": "p08-v2-late-inquiry",
+    "past_gap_hours": 48,
+    "verbs": [
+      "social.ask",
+      "social.childcare"
+    ],
+    "test_contested_vacancy": true,
+    "technical_repetitions": 12,
+    "technical_variants": [
+      "full",
+      "diff"
+    ]
+  },
+  "storage": {
+    "variants": [
+      "full-indexed",
+      "diff-indexed",
+      "business-indexed",
+      "business-scan"
+    ],
+    "period": 16,
+    "commit_p95_min": 100,
+    "commit_p99_min": 1000,
+    "os_cache": "warm, no cold claim"
+  },
+  "crash_stage": [
+    "after_journal",
+    "before_commit",
+    "after_commit"
+  ],
+  "native": {
+    "modes": [
+      "debug",
+      "release"
+    ],
+    "compilers": [
+      "gcc",
+      "clang"
+    ],
+    "architectures": "actually available",
+    "subjects": [
+      "P05-J published integer circuit witnesses",
+      "business patch and selected authorized history projection"
+    ]
+  },
+  "long_horizons": {
+    "years": [
+      100,
+      200
+    ],
+    "circuit": "P03 v2 hybrid",
+    "population": 2,
+    "seed": 17,
+    "calendar": "365-day synthetic years"
+  },
+  "stop_rules": [
+    "Exact domain observations and state for the same fixed profile. Workload-only padding is not a new domain law.",
+    "Any checksum, prefix, audience, receipt, obligation, rights or state divergence fails its scope.",
+    "Record P07 contested vacancy as observed counterexample; no repair by changing a law.",
+    "D1/D2/D3 and R0/R1/R2 separately; no inference to OS/power faults, distributed hosts or human play."
+  ]
+}

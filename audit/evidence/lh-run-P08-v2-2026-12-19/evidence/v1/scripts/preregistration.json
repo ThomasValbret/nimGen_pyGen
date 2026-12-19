@@ -1,0 +1,33 @@
+{
+  "instructions_version": "0.0.6",
+  "job": "P08",
+  "scope": "Synthetic technical experiments and historical non-regression. No empirical fitting, fresh world laws, production selection or human playtest.",
+  "profiles": [
+    "worldfit GameWorld and SocialWorld saved checkpoints on disk",
+    "P05-J.reference.v1 pinned original Python operators; market and care boundary commands replayed through original Ledger, civil and learning controls",
+    "SQLite WAL, synchronous FULL, single writer, full snapshots per commit vs prefix journal and periodic snapshots",
+    "synthetic storage and scheduling sensitivities, with paired commands and fixed seeds",
+    "P03-b2.3 native RNG raw blocks under the published verifier"
+  ],
+  "benchmarks": {
+    "seeds": [17, 101, 1009],
+    "fixture_shapes": [
+      {"label": "small_sparse", "detailed": 48, "anchored": 8, "cohorts": 8, "degree": 2, "commits": 96},
+      {"label": "larger_dense", "detailed": 256, "anchored": 32, "cohorts": 24, "degree": 12, "commits": 96}
+    ],
+    "restore_tail_commits": 7,
+    "checkpoint_periods": [1, 16],
+    "scheduler_counts": [256, 4096],
+    "scheduler_distribution": ["sparse", "burst"],
+    "long_horizon_years": [100, 200],
+    "long_horizon_work": "four synthetic durable batches per virtual year; no population dynamics",
+    "tail_percentile": "no p99 with fewer than 1000 observations per cell; 96 commit calls pooled across three process repetitions only for p50 and descriptive p95",
+    "controls": ["frozen Python, CPU and wall separately", "process peak RSS with starting RSS", "logical bytes, actual main/WAL/allocated bytes and index timing", "end-state and journal hashes in same profile"]
+  },
+  "stop_rules": [
+    "Any mismatch of state, commitments, time, provenance or authorized view blocks the affected profile",
+    "Hard kill must leave exact durable prefix, with immutable history and idempotent retry",
+    "No threshold for production cost or R2 inferred from these measurements",
+    "Partial qualification for host, platform, authority, real-world and human play when absent"
+  ]
+}

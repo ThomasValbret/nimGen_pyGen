@@ -1,0 +1,23 @@
+{
+  "instructions_version": "0.0.6",
+  "job": "P08",
+  "version": "v2",
+  "status": "EXPERIMENTAL_SCOPED",
+  "historical_storage_envelope": "p08-experimental-json-sqlite-v1",
+  "principle_keep": ["P08-V1-D01", "P08-V1-D02", "G1R P01-A12/A19", "P03R-D05", "P04-V2-D01", "P05-J bound exact checkpoint"],
+  "paths": {
+    "historical_replay": "Keep pinned world clock, law, RNG, numeric and representation profiles and the v1 source hashes.",
+    "delta_producer_change": "Same storage format. Compute after-state in the existing legal profile. Submit verified operations or use original diff. Restore against the same state and authorized view.",
+    "authority_change": "Atomic old/new epoch and key validation, disjoint stored identities, pending occurrence and due, no reset of previously consumed risk.",
+    "session_save": "P07 human actor context stays in its own fixture envelope. Restore SocialWorld from the exact world snapshot and keep authored emission separate from reception.",
+    "law_or_rng_revision": "Create a version and explicit branch boundary. Document treatment of pending occurrences. Keep the historical decoder and inputs accessible.",
+    "endogenous_change": "Version and append the event according to the pre-existing world laws and rights."
+  },
+  "evidence": ["evidence/raw/p05j_commands.json","evidence/raw/p07_inquiry.json","evidence/raw/crash_trials.json",
+               "evidence/raw/checks.json","evidence/v1/import.json"],
+  "requirements": ["immutable original alias", "exact clock and phase mapping before conversion", "verify checksum and authority",
+                   "reject omitted anchor, incomplete delta and stale version", "consistent retries",
+                   "report migration scope and failures"],
+  "open": ["Full scheduled continuation across production worlds", "Lifecycle for historical executables",
+           "D3 of typed transforms and OS variation", "Cold archive recall across branches", "Production grants"]
+}

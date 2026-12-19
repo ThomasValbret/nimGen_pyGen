@@ -1,0 +1,905 @@
+{
+  "final_inquiry_hash": "2aa6163156cd67cbf5af46a3bf3b43cf78a95ce4d868ca4f979910ce6e157bd6",
+  "instructions_version": "0.0.6",
+  "intermediate_summary_error": {
+    "causal_equality_control": {
+      "actual": "2aa6163156cd67cbf5af46a3bf3b43cf78a95ce4d868ca4f979910ce6e157bd6",
+      "expected": "2aa6163156cd67cbf5af46a3bf3b43cf78a95ce4d868ca4f979910ce6e157bd6",
+      "pass": true,
+      "test": "inquiry/saved-and-continuous-state-equal"
+    },
+    "continuous_hash": "2aa6163156cd67cbf5af46a3bf3b43cf78a95ce4d868ca4f979910ce6e157bd6",
+    "reported_restored_hash": "c5bf3da2304e2b4ade09a42b192fe8001c6727b4f855aa71889f81ed464aab0e"
+  },
+  "matched_probe_balances": {
+    "after_balance": 8795,
+    "before_balance": 9000,
+    "event": {
+      "actor": "person-0001",
+      "audience": [
+        "person-0001"
+      ],
+      "facts": {
+        "causal_event_ids": [],
+        "cost": 30,
+        "hours": 2,
+        "observers": [
+          "person-0001"
+        ],
+        "text": "H réserve une garde pour 2 heures.",
+        "until": 2
+      },
+      "id": "event-000000001",
+      "kind": "social_childcare_reserved",
+      "parents": [
+        {
+          "category": "input",
+          "path": "input.p07-fixture-person-0001-0",
+          "value": {
+            "actor": "person-0001",
+            "admission": {
+              "knowledge": [],
+              "principal": "person-0001",
+              "role": "direct"
+            },
+            "hours": 2,
+            "id": "p07-fixture-person-0001-0",
+            "kind": "social.childcare",
+            "tick": 0
+          }
+        },
+        {
+          "category": "state",
+          "path": "persons.person-0001.alive",
+          "value": true
+        }
+      ],
+      "payload": {
+        "causal_event_ids": [],
+        "cost": 30,
+        "hours": 2,
+        "observers": [
+          "person-0001"
+        ],
+        "text": "H réserve une garde pour 2 heures.",
+        "until": 2
+      },
+      "target": null,
+      "tick": 0,
+      "type": "social_childcare_reserved"
+    },
+    "idle_same_tick": 8825
+  },
+  "p05j_exact_boundaries_same_bytes": true,
+  "paired_benchmark_hashes": [
+    {
+      "prefix_hash": "a616b8cb44a25f61e0f56f9c50d34f846679cb70ae1dc0456a7e487f4f32fcce",
+      "query_hash": "b2a2f47fd3dc757efa27eeb2b9df25839e98b126fba252637b522ab415c4a921",
+      "rows": 162,
+      "seed": 17,
+      "shape": {
+        "anchors": 4,
+        "circuit_lanes": 3,
+        "cohorts": 4,
+        "degree": 2,
+        "detail": 20,
+        "epochs": 3,
+        "name": "detailed_small"
+      },
+      "state_hash": "6c85f3b831a526f2fc077564ed380e8676df8c374f48fcb5c6a8f449673ecaf7",
+      "variant": "full-indexed"
+    },
+    {
+      "prefix_hash": "ff78e190d27ced62acdeaf3d00ad3819abd98db529a567e992acf9de4fdc9bfe",
+      "query_hash": "b2a2f47fd3dc757efa27eeb2b9df25839e98b126fba252637b522ab415c4a921",
+      "rows": 162,
+      "seed": 101,
+      "shape": {
+        "anchors": 4,
+        "circuit_lanes": 3,
+        "cohorts": 4,
+        "degree": 2,
+        "detail": 20,
+        "epochs": 3,
+        "name": "detailed_small"
+      },
+      "state_hash": "77f84fd77003ccab0faf7f7a288cbe79bb5193dbe371ac245fabe49168e37229",
+      "variant": "full-indexed"
+    },
+    {
+      "prefix_hash": "6f33e3a7d6889f5d737fca67f4c68d72f23cf3364cfb945fa51164e9cd74216e",
+      "query_hash": "b2a2f47fd3dc757efa27eeb2b9df25839e98b126fba252637b522ab415c4a921",
+      "rows": 162,
+      "seed": 1009,
+      "shape": {
+        "anchors": 4,
+        "circuit_lanes": 3,
+        "cohorts": 4,
+        "degree": 2,
+        "detail": 20,
+        "epochs": 3,
+        "name": "detailed_small"
+      },
+      "state_hash": "2e496a18b5899e2a98021e49c1da21c43dd32f68a18bf6c80e2045e0a1dfe700",
+      "variant": "full-indexed"
+    },
+    {
+      "prefix_hash": "3093077af06350ea3eb9a5ffbddc3b2d70c2c21bed210e267c9fa0558482a1cd",
+      "query_hash": "b2a2f47fd3dc757efa27eeb2b9df25839e98b126fba252637b522ab415c4a921",
+      "rows": 162,
+      "seed": 17,
+      "shape": {
+        "anchors": 4,
+        "circuit_lanes": 3,
+        "cohorts": 4,
+        "degree": 2,
+        "detail": 20,
+        "epochs": 3,
+        "name": "detailed_small"
+      },
+      "state_hash": "6c85f3b831a526f2fc077564ed380e8676df8c374f48fcb5c6a8f449673ecaf7",
+      "variant": "diff-indexed"
+    },
+    {
+      "prefix_hash": "c48383ea248955e96bb9110d68e0f2ab3751611f2f2ac3060f492233b2a2b06c",
+      "query_hash": "b2a2f47fd3dc757efa27eeb2b9df25839e98b126fba252637b522ab415c4a921",
+      "rows": 162,
+      "seed": 101,
+      "shape": {
+        "anchors": 4,
+        "circuit_lanes": 3,
+        "cohorts": 4,
+        "degree": 2,
+        "detail": 20,
+        "epochs": 3,
+        "name": "detailed_small"
+      },
+      "state_hash": "77f84fd77003ccab0faf7f7a288cbe79bb5193dbe371ac245fabe49168e37229",
+      "variant": "diff-indexed"
+    },
+    {
+      "prefix_hash": "28f499b9d82588b70279c248127c2f8f10e49c3840d5566a02c0d4e84b2bd31f",
+      "query_hash": "b2a2f47fd3dc757efa27eeb2b9df25839e98b126fba252637b522ab415c4a921",
+      "rows": 162,
+      "seed": 1009,
+      "shape": {
+        "anchors": 4,
+        "circuit_lanes": 3,
+        "cohorts": 4,
+        "degree": 2,
+        "detail": 20,
+        "epochs": 3,
+        "name": "detailed_small"
+      },
+      "state_hash": "2e496a18b5899e2a98021e49c1da21c43dd32f68a18bf6c80e2045e0a1dfe700",
+      "variant": "diff-indexed"
+    },
+    {
+      "prefix_hash": "9f6c60d7822294f1ddac6cb003ca0215fc83d5f09aeba81235d6c2b5e7dd0c3d",
+      "query_hash": "b2a2f47fd3dc757efa27eeb2b9df25839e98b126fba252637b522ab415c4a921",
+      "rows": 162,
+      "seed": 17,
+      "shape": {
+        "anchors": 4,
+        "circuit_lanes": 3,
+        "cohorts": 4,
+        "degree": 2,
+        "detail": 20,
+        "epochs": 3,
+        "name": "detailed_small"
+      },
+      "state_hash": "6c85f3b831a526f2fc077564ed380e8676df8c374f48fcb5c6a8f449673ecaf7",
+      "variant": "business-indexed"
+    },
+    {
+      "prefix_hash": "159d857fb58cdfe749062d9f13b3253e6cf7733a3f995d878fdc923e88013d91",
+      "query_hash": "b2a2f47fd3dc757efa27eeb2b9df25839e98b126fba252637b522ab415c4a921",
+      "rows": 162,
+      "seed": 101,
+      "shape": {
+        "anchors": 4,
+        "circuit_lanes": 3,
+        "cohorts": 4,
+        "degree": 2,
+        "detail": 20,
+        "epochs": 3,
+        "name": "detailed_small"
+      },
+      "state_hash": "77f84fd77003ccab0faf7f7a288cbe79bb5193dbe371ac245fabe49168e37229",
+      "variant": "business-indexed"
+    },
+    {
+      "prefix_hash": "33219e47c638f3718fb10a6676f686ecefe1462005cdd4d4b145550ff140306d",
+      "query_hash": "b2a2f47fd3dc757efa27eeb2b9df25839e98b126fba252637b522ab415c4a921",
+      "rows": 162,
+      "seed": 1009,
+      "shape": {
+        "anchors": 4,
+        "circuit_lanes": 3,
+        "cohorts": 4,
+        "degree": 2,
+        "detail": 20,
+        "epochs": 3,
+        "name": "detailed_small"
+      },
+      "state_hash": "2e496a18b5899e2a98021e49c1da21c43dd32f68a18bf6c80e2045e0a1dfe700",
+      "variant": "business-indexed"
+    },
+    {
+      "prefix_hash": "9f6c60d7822294f1ddac6cb003ca0215fc83d5f09aeba81235d6c2b5e7dd0c3d",
+      "query_hash": "b2a2f47fd3dc757efa27eeb2b9df25839e98b126fba252637b522ab415c4a921",
+      "rows": 162,
+      "seed": 17,
+      "shape": {
+        "anchors": 4,
+        "circuit_lanes": 3,
+        "cohorts": 4,
+        "degree": 2,
+        "detail": 20,
+        "epochs": 3,
+        "name": "detailed_small"
+      },
+      "state_hash": "6c85f3b831a526f2fc077564ed380e8676df8c374f48fcb5c6a8f449673ecaf7",
+      "variant": "business-scan"
+    },
+    {
+      "prefix_hash": "159d857fb58cdfe749062d9f13b3253e6cf7733a3f995d878fdc923e88013d91",
+      "query_hash": "b2a2f47fd3dc757efa27eeb2b9df25839e98b126fba252637b522ab415c4a921",
+      "rows": 162,
+      "seed": 101,
+      "shape": {
+        "anchors": 4,
+        "circuit_lanes": 3,
+        "cohorts": 4,
+        "degree": 2,
+        "detail": 20,
+        "epochs": 3,
+        "name": "detailed_small"
+      },
+      "state_hash": "77f84fd77003ccab0faf7f7a288cbe79bb5193dbe371ac245fabe49168e37229",
+      "variant": "business-scan"
+    },
+    {
+      "prefix_hash": "33219e47c638f3718fb10a6676f686ecefe1462005cdd4d4b145550ff140306d",
+      "query_hash": "b2a2f47fd3dc757efa27eeb2b9df25839e98b126fba252637b522ab415c4a921",
+      "rows": 162,
+      "seed": 1009,
+      "shape": {
+        "anchors": 4,
+        "circuit_lanes": 3,
+        "cohorts": 4,
+        "degree": 2,
+        "detail": 20,
+        "epochs": 3,
+        "name": "detailed_small"
+      },
+      "state_hash": "2e496a18b5899e2a98021e49c1da21c43dd32f68a18bf6c80e2045e0a1dfe700",
+      "variant": "business-scan"
+    },
+    {
+      "prefix_hash": "c4724c1aa62ff311b8a5078954c21fa1ae05e289a13d367e3196d88178dc5960",
+      "query_hash": "8ac23ed4fbaa1884871a812eaaf4b1192d8950ddb74a69f87e136c003be0656b",
+      "rows": 432,
+      "seed": 17,
+      "shape": {
+        "anchors": 16,
+        "circuit_lanes": 6,
+        "cohorts": 14,
+        "degree": 6,
+        "detail": 120,
+        "epochs": 4,
+        "name": "detail_dense"
+      },
+      "state_hash": "31313c20d4cfee5a8bc6a1acceb3c537288ed94b15e6faf23a55e56d740a51ea",
+      "variant": "full-indexed"
+    },
+    {
+      "prefix_hash": "e4731159ef3a9a9d8f6b099e9f3770175a75d9d93f77db3492364ad0cb154439",
+      "query_hash": "8ac23ed4fbaa1884871a812eaaf4b1192d8950ddb74a69f87e136c003be0656b",
+      "rows": 432,
+      "seed": 101,
+      "shape": {
+        "anchors": 16,
+        "circuit_lanes": 6,
+        "cohorts": 14,
+        "degree": 6,
+        "detail": 120,
+        "epochs": 4,
+        "name": "detail_dense"
+      },
+      "state_hash": "e371d416396a492b0a96b0fe3c923f78a179407177509501be9754edefe7f003",
+      "variant": "full-indexed"
+    },
+    {
+      "prefix_hash": "93f20c8c80ee3991faa6285c778d0a041a51876da051d395964b53044a748c1c",
+      "query_hash": "8ac23ed4fbaa1884871a812eaaf4b1192d8950ddb74a69f87e136c003be0656b",
+      "rows": 432,
+      "seed": 1009,
+      "shape": {
+        "anchors": 16,
+        "circuit_lanes": 6,
+        "cohorts": 14,
+        "degree": 6,
+        "detail": 120,
+        "epochs": 4,
+        "name": "detail_dense"
+      },
+      "state_hash": "c044435b5b6042f92f4d1f2de4a139100bda4c7ddc241f92874d6b532e512350",
+      "variant": "full-indexed"
+    },
+    {
+      "prefix_hash": "4d6e46587f9795dfbb50913c189314025ba45ef54dd38fac60ba91dffa6313fe",
+      "query_hash": "8ac23ed4fbaa1884871a812eaaf4b1192d8950ddb74a69f87e136c003be0656b",
+      "rows": 432,
+      "seed": 17,
+      "shape": {
+        "anchors": 16,
+        "circuit_lanes": 6,
+        "cohorts": 14,
+        "degree": 6,
+        "detail": 120,
+        "epochs": 4,
+        "name": "detail_dense"
+      },
+      "state_hash": "31313c20d4cfee5a8bc6a1acceb3c537288ed94b15e6faf23a55e56d740a51ea",
+      "variant": "diff-indexed"
+    },
+    {
+      "prefix_hash": "2cf2453c7cc5bc0c3b8dc6ee9e374ef2f06e27b30f0a4812ec7f91e2e452115c",
+      "query_hash": "8ac23ed4fbaa1884871a812eaaf4b1192d8950ddb74a69f87e136c003be0656b",
+      "rows": 432,
+      "seed": 101,
+      "shape": {
+        "anchors": 16,
+        "circuit_lanes": 6,
+        "cohorts": 14,
+        "degree": 6,
+        "detail": 120,
+        "epochs": 4,
+        "name": "detail_dense"
+      },
+      "state_hash": "e371d416396a492b0a96b0fe3c923f78a179407177509501be9754edefe7f003",
+      "variant": "diff-indexed"
+    },
+    {
+      "prefix_hash": "f2a15930033b247f87ba1a60bc11fe1d8a71daa568a387ea8e39c05e4311a79c",
+      "query_hash": "8ac23ed4fbaa1884871a812eaaf4b1192d8950ddb74a69f87e136c003be0656b",
+      "rows": 432,
+      "seed": 1009,
+      "shape": {
+        "anchors": 16,
+        "circuit_lanes": 6,
+        "cohorts": 14,
+        "degree": 6,
+        "detail": 120,
+        "epochs": 4,
+        "name": "detail_dense"
+      },
+      "state_hash": "c044435b5b6042f92f4d1f2de4a139100bda4c7ddc241f92874d6b532e512350",
+      "variant": "diff-indexed"
+    },
+    {
+      "prefix_hash": "6fdb4693a835c027c6e794e3575c0dc0bf2921836364bec2da9dea1946e162db",
+      "query_hash": "8ac23ed4fbaa1884871a812eaaf4b1192d8950ddb74a69f87e136c003be0656b",
+      "rows": 432,
+      "seed": 17,
+      "shape": {
+        "anchors": 16,
+        "circuit_lanes": 6,
+        "cohorts": 14,
+        "degree": 6,
+        "detail": 120,
+        "epochs": 4,
+        "name": "detail_dense"
+      },
+      "state_hash": "31313c20d4cfee5a8bc6a1acceb3c537288ed94b15e6faf23a55e56d740a51ea",
+      "variant": "business-indexed"
+    },
+    {
+      "prefix_hash": "97cf9e7c41035ded2129693a5ff9575992c12c3382d071534cc0a6adff1a5ae5",
+      "query_hash": "8ac23ed4fbaa1884871a812eaaf4b1192d8950ddb74a69f87e136c003be0656b",
+      "rows": 432,
+      "seed": 101,
+      "shape": {
+        "anchors": 16,
+        "circuit_lanes": 6,
+        "cohorts": 14,
+        "degree": 6,
+        "detail": 120,
+        "epochs": 4,
+        "name": "detail_dense"
+      },
+      "state_hash": "e371d416396a492b0a96b0fe3c923f78a179407177509501be9754edefe7f003",
+      "variant": "business-indexed"
+    },
+    {
+      "prefix_hash": "308f100307c0524ec72993423877bcd899e4fc51f811186107093e219fda8ec5",
+      "query_hash": "8ac23ed4fbaa1884871a812eaaf4b1192d8950ddb74a69f87e136c003be0656b",
+      "rows": 432,
+      "seed": 1009,
+      "shape": {
+        "anchors": 16,
+        "circuit_lanes": 6,
+        "cohorts": 14,
+        "degree": 6,
+        "detail": 120,
+        "epochs": 4,
+        "name": "detail_dense"
+      },
+      "state_hash": "c044435b5b6042f92f4d1f2de4a139100bda4c7ddc241f92874d6b532e512350",
+      "variant": "business-indexed"
+    },
+    {
+      "prefix_hash": "6fdb4693a835c027c6e794e3575c0dc0bf2921836364bec2da9dea1946e162db",
+      "query_hash": "8ac23ed4fbaa1884871a812eaaf4b1192d8950ddb74a69f87e136c003be0656b",
+      "rows": 432,
+      "seed": 17,
+      "shape": {
+        "anchors": 16,
+        "circuit_lanes": 6,
+        "cohorts": 14,
+        "degree": 6,
+        "detail": 120,
+        "epochs": 4,
+        "name": "detail_dense"
+      },
+      "state_hash": "31313c20d4cfee5a8bc6a1acceb3c537288ed94b15e6faf23a55e56d740a51ea",
+      "variant": "business-scan"
+    },
+    {
+      "prefix_hash": "97cf9e7c41035ded2129693a5ff9575992c12c3382d071534cc0a6adff1a5ae5",
+      "query_hash": "8ac23ed4fbaa1884871a812eaaf4b1192d8950ddb74a69f87e136c003be0656b",
+      "rows": 432,
+      "seed": 101,
+      "shape": {
+        "anchors": 16,
+        "circuit_lanes": 6,
+        "cohorts": 14,
+        "degree": 6,
+        "detail": 120,
+        "epochs": 4,
+        "name": "detail_dense"
+      },
+      "state_hash": "e371d416396a492b0a96b0fe3c923f78a179407177509501be9754edefe7f003",
+      "variant": "business-scan"
+    },
+    {
+      "prefix_hash": "308f100307c0524ec72993423877bcd899e4fc51f811186107093e219fda8ec5",
+      "query_hash": "8ac23ed4fbaa1884871a812eaaf4b1192d8950ddb74a69f87e136c003be0656b",
+      "rows": 432,
+      "seed": 1009,
+      "shape": {
+        "anchors": 16,
+        "circuit_lanes": 6,
+        "cohorts": 14,
+        "degree": 6,
+        "detail": 120,
+        "epochs": 4,
+        "name": "detail_dense"
+      },
+      "state_hash": "c044435b5b6042f92f4d1f2de4a139100bda4c7ddc241f92874d6b532e512350",
+      "variant": "business-scan"
+    },
+    {
+      "prefix_hash": "1031345845aa0f9fed2aea113e6f8cc5b39db71b95c4fb99f18b5fefdf8ea8da",
+      "query_hash": "b2a2f47fd3dc757efa27eeb2b9df25839e98b126fba252637b522ab415c4a921",
+      "rows": 162,
+      "seed": 17,
+      "shape": {
+        "anchors": 45,
+        "circuit_lanes": 3,
+        "cohorts": 12,
+        "degree": 4,
+        "detail": 20,
+        "epochs": 3,
+        "name": "anchor_heavy"
+      },
+      "state_hash": "94719726596c3a69365887982fef93428db6126e9436b7bc6f84bbaf6e687dc7",
+      "variant": "full-indexed"
+    },
+    {
+      "prefix_hash": "df9b81ac553ef02d1dd53f62d143f11791161e9417d4bd7581a0f299bbb40ed2",
+      "query_hash": "b2a2f47fd3dc757efa27eeb2b9df25839e98b126fba252637b522ab415c4a921",
+      "rows": 162,
+      "seed": 101,
+      "shape": {
+        "anchors": 45,
+        "circuit_lanes": 3,
+        "cohorts": 12,
+        "degree": 4,
+        "detail": 20,
+        "epochs": 3,
+        "name": "anchor_heavy"
+      },
+      "state_hash": "2a5a033b3f7ccbe9ae4e965021181004ddea4691602cc304b4321a4f89db2c0d",
+      "variant": "full-indexed"
+    },
+    {
+      "prefix_hash": "d31d802230802e02ac42d0d11421382fa69db55c7fbfad2ec0b0665c2e484ff9",
+      "query_hash": "b2a2f47fd3dc757efa27eeb2b9df25839e98b126fba252637b522ab415c4a921",
+      "rows": 162,
+      "seed": 1009,
+      "shape": {
+        "anchors": 45,
+        "circuit_lanes": 3,
+        "cohorts": 12,
+        "degree": 4,
+        "detail": 20,
+        "epochs": 3,
+        "name": "anchor_heavy"
+      },
+      "state_hash": "88cb6c5602ba6d1f8cf94e9476a201892d32083a54712c9c367dc5d14e735756",
+      "variant": "full-indexed"
+    },
+    {
+      "prefix_hash": "82625b84cf7695fcf50a243ad14caed348cd63603bc8787a1070f6a9957fa976",
+      "query_hash": "b2a2f47fd3dc757efa27eeb2b9df25839e98b126fba252637b522ab415c4a921",
+      "rows": 162,
+      "seed": 17,
+      "shape": {
+        "anchors": 45,
+        "circuit_lanes": 3,
+        "cohorts": 12,
+        "degree": 4,
+        "detail": 20,
+        "epochs": 3,
+        "name": "anchor_heavy"
+      },
+      "state_hash": "94719726596c3a69365887982fef93428db6126e9436b7bc6f84bbaf6e687dc7",
+      "variant": "diff-indexed"
+    },
+    {
+      "prefix_hash": "6011b0a4ed4b21c7d4c6000fa0c52710d9eae016cbe08f47fdd285ec3790365f",
+      "query_hash": "b2a2f47fd3dc757efa27eeb2b9df25839e98b126fba252637b522ab415c4a921",
+      "rows": 162,
+      "seed": 101,
+      "shape": {
+        "anchors": 45,
+        "circuit_lanes": 3,
+        "cohorts": 12,
+        "degree": 4,
+        "detail": 20,
+        "epochs": 3,
+        "name": "anchor_heavy"
+      },
+      "state_hash": "2a5a033b3f7ccbe9ae4e965021181004ddea4691602cc304b4321a4f89db2c0d",
+      "variant": "diff-indexed"
+    },
+    {
+      "prefix_hash": "7af4a0573ea5fbdee84a632cc139718884cdbc9530e647618a1238fa2a5b1a17",
+      "query_hash": "b2a2f47fd3dc757efa27eeb2b9df25839e98b126fba252637b522ab415c4a921",
+      "rows": 162,
+      "seed": 1009,
+      "shape": {
+        "anchors": 45,
+        "circuit_lanes": 3,
+        "cohorts": 12,
+        "degree": 4,
+        "detail": 20,
+        "epochs": 3,
+        "name": "anchor_heavy"
+      },
+      "state_hash": "88cb6c5602ba6d1f8cf94e9476a201892d32083a54712c9c367dc5d14e735756",
+      "variant": "diff-indexed"
+    },
+    {
+      "prefix_hash": "b4939cd6a1496dda74ab26da61f10c4e676ce7cda133c776a4c7313c575df4a4",
+      "query_hash": "b2a2f47fd3dc757efa27eeb2b9df25839e98b126fba252637b522ab415c4a921",
+      "rows": 162,
+      "seed": 17,
+      "shape": {
+        "anchors": 45,
+        "circuit_lanes": 3,
+        "cohorts": 12,
+        "degree": 4,
+        "detail": 20,
+        "epochs": 3,
+        "name": "anchor_heavy"
+      },
+      "state_hash": "94719726596c3a69365887982fef93428db6126e9436b7bc6f84bbaf6e687dc7",
+      "variant": "business-indexed"
+    },
+    {
+      "prefix_hash": "981e320aa1cbe6535e280935e6b500446e973c9f3bab547b17aa5127c89efd59",
+      "query_hash": "b2a2f47fd3dc757efa27eeb2b9df25839e98b126fba252637b522ab415c4a921",
+      "rows": 162,
+      "seed": 101,
+      "shape": {
+        "anchors": 45,
+        "circuit_lanes": 3,
+        "cohorts": 12,
+        "degree": 4,
+        "detail": 20,
+        "epochs": 3,
+        "name": "anchor_heavy"
+      },
+      "state_hash": "2a5a033b3f7ccbe9ae4e965021181004ddea4691602cc304b4321a4f89db2c0d",
+      "variant": "business-indexed"
+    },
+    {
+      "prefix_hash": "d280509eb680b28916874a9b3c653cc8e6a5cf4415440b41fef3e9045420ab2f",
+      "query_hash": "b2a2f47fd3dc757efa27eeb2b9df25839e98b126fba252637b522ab415c4a921",
+      "rows": 162,
+      "seed": 1009,
+      "shape": {
+        "anchors": 45,
+        "circuit_lanes": 3,
+        "cohorts": 12,
+        "degree": 4,
+        "detail": 20,
+        "epochs": 3,
+        "name": "anchor_heavy"
+      },
+      "state_hash": "88cb6c5602ba6d1f8cf94e9476a201892d32083a54712c9c367dc5d14e735756",
+      "variant": "business-indexed"
+    },
+    {
+      "prefix_hash": "b4939cd6a1496dda74ab26da61f10c4e676ce7cda133c776a4c7313c575df4a4",
+      "query_hash": "b2a2f47fd3dc757efa27eeb2b9df25839e98b126fba252637b522ab415c4a921",
+      "rows": 162,
+      "seed": 17,
+      "shape": {
+        "anchors": 45,
+        "circuit_lanes": 3,
+        "cohorts": 12,
+        "degree": 4,
+        "detail": 20,
+        "epochs": 3,
+        "name": "anchor_heavy"
+      },
+      "state_hash": "94719726596c3a69365887982fef93428db6126e9436b7bc6f84bbaf6e687dc7",
+      "variant": "business-scan"
+    },
+    {
+      "prefix_hash": "981e320aa1cbe6535e280935e6b500446e973c9f3bab547b17aa5127c89efd59",
+      "query_hash": "b2a2f47fd3dc757efa27eeb2b9df25839e98b126fba252637b522ab415c4a921",
+      "rows": 162,
+      "seed": 101,
+      "shape": {
+        "anchors": 45,
+        "circuit_lanes": 3,
+        "cohorts": 12,
+        "degree": 4,
+        "detail": 20,
+        "epochs": 3,
+        "name": "anchor_heavy"
+      },
+      "state_hash": "2a5a033b3f7ccbe9ae4e965021181004ddea4691602cc304b4321a4f89db2c0d",
+      "variant": "business-scan"
+    },
+    {
+      "prefix_hash": "d280509eb680b28916874a9b3c653cc8e6a5cf4415440b41fef3e9045420ab2f",
+      "query_hash": "b2a2f47fd3dc757efa27eeb2b9df25839e98b126fba252637b522ab415c4a921",
+      "rows": 162,
+      "seed": 1009,
+      "shape": {
+        "anchors": 45,
+        "circuit_lanes": 3,
+        "cohorts": 12,
+        "degree": 4,
+        "detail": 20,
+        "epochs": 3,
+        "name": "anchor_heavy"
+      },
+      "state_hash": "88cb6c5602ba6d1f8cf94e9476a201892d32083a54712c9c367dc5d14e735756",
+      "variant": "business-scan"
+    },
+    {
+      "prefix_hash": "2fedda09f7d3980891ea25eaec8c24448b6fed53cf53b90daabc9b98bbd473e7",
+      "query_hash": "b2a2f47fd3dc757efa27eeb2b9df25839e98b126fba252637b522ab415c4a921",
+      "rows": 162,
+      "seed": 17,
+      "shape": {
+        "anchors": 4,
+        "circuit_lanes": 3,
+        "cohorts": 45,
+        "degree": 2,
+        "detail": 20,
+        "epochs": 3,
+        "name": "cohort_heavy"
+      },
+      "state_hash": "12d1179540814337b8475c2afa6521ace34cad981cd8ad1ba5991e73af841e1b",
+      "variant": "full-indexed"
+    },
+    {
+      "prefix_hash": "424199035da153bfbfea3e706ab917cab0512778a89d1f1fef21f53899d6c89e",
+      "query_hash": "b2a2f47fd3dc757efa27eeb2b9df25839e98b126fba252637b522ab415c4a921",
+      "rows": 162,
+      "seed": 101,
+      "shape": {
+        "anchors": 4,
+        "circuit_lanes": 3,
+        "cohorts": 45,
+        "degree": 2,
+        "detail": 20,
+        "epochs": 3,
+        "name": "cohort_heavy"
+      },
+      "state_hash": "c5a785fae5df73fa132df0e1b689a9ef13aa2e749137097135e0eea21a6b2ce4",
+      "variant": "full-indexed"
+    },
+    {
+      "prefix_hash": "76864b1b86204d1878b07dbe01a222d6ddd37856034c513c4577db1d994830bf",
+      "query_hash": "b2a2f47fd3dc757efa27eeb2b9df25839e98b126fba252637b522ab415c4a921",
+      "rows": 162,
+      "seed": 1009,
+      "shape": {
+        "anchors": 4,
+        "circuit_lanes": 3,
+        "cohorts": 45,
+        "degree": 2,
+        "detail": 20,
+        "epochs": 3,
+        "name": "cohort_heavy"
+      },
+      "state_hash": "174e4d8eb59203dc885ce9482f39bd460d9dc03c8658712649232da47c1112bf",
+      "variant": "full-indexed"
+    },
+    {
+      "prefix_hash": "27751b548de22986243716be15d2399a291e24a62e65a7525df4a76f1f58354a",
+      "query_hash": "b2a2f47fd3dc757efa27eeb2b9df25839e98b126fba252637b522ab415c4a921",
+      "rows": 162,
+      "seed": 17,
+      "shape": {
+        "anchors": 4,
+        "circuit_lanes": 3,
+        "cohorts": 45,
+        "degree": 2,
+        "detail": 20,
+        "epochs": 3,
+        "name": "cohort_heavy"
+      },
+      "state_hash": "12d1179540814337b8475c2afa6521ace34cad981cd8ad1ba5991e73af841e1b",
+      "variant": "diff-indexed"
+    },
+    {
+      "prefix_hash": "6fb557f7221a6676d8e525709d4eebdb93b05736786d9198dfe3d4b6e93e31c0",
+      "query_hash": "b2a2f47fd3dc757efa27eeb2b9df25839e98b126fba252637b522ab415c4a921",
+      "rows": 162,
+      "seed": 101,
+      "shape": {
+        "anchors": 4,
+        "circuit_lanes": 3,
+        "cohorts": 45,
+        "degree": 2,
+        "detail": 20,
+        "epochs": 3,
+        "name": "cohort_heavy"
+      },
+      "state_hash": "c5a785fae5df73fa132df0e1b689a9ef13aa2e749137097135e0eea21a6b2ce4",
+      "variant": "diff-indexed"
+    },
+    {
+      "prefix_hash": "bebae47e3509f386c8412ed0b9cdb03dda5aada7cdeadf6222d338f5b59f4e9a",
+      "query_hash": "b2a2f47fd3dc757efa27eeb2b9df25839e98b126fba252637b522ab415c4a921",
+      "rows": 162,
+      "seed": 1009,
+      "shape": {
+        "anchors": 4,
+        "circuit_lanes": 3,
+        "cohorts": 45,
+        "degree": 2,
+        "detail": 20,
+        "epochs": 3,
+        "name": "cohort_heavy"
+      },
+      "state_hash": "174e4d8eb59203dc885ce9482f39bd460d9dc03c8658712649232da47c1112bf",
+      "variant": "diff-indexed"
+    },
+    {
+      "prefix_hash": "6089da5abf230363cdc77776e2c4b6d92f872ec2c750a86d9ed7a5aabcf9ddc2",
+      "query_hash": "b2a2f47fd3dc757efa27eeb2b9df25839e98b126fba252637b522ab415c4a921",
+      "rows": 162,
+      "seed": 17,
+      "shape": {
+        "anchors": 4,
+        "circuit_lanes": 3,
+        "cohorts": 45,
+        "degree": 2,
+        "detail": 20,
+        "epochs": 3,
+        "name": "cohort_heavy"
+      },
+      "state_hash": "12d1179540814337b8475c2afa6521ace34cad981cd8ad1ba5991e73af841e1b",
+      "variant": "business-indexed"
+    },
+    {
+      "prefix_hash": "f7ceccade1538566c55732cd559005b9725ffb9a925e597658f85616d6e4d9fb",
+      "query_hash": "b2a2f47fd3dc757efa27eeb2b9df25839e98b126fba252637b522ab415c4a921",
+      "rows": 162,
+      "seed": 101,
+      "shape": {
+        "anchors": 4,
+        "circuit_lanes": 3,
+        "cohorts": 45,
+        "degree": 2,
+        "detail": 20,
+        "epochs": 3,
+        "name": "cohort_heavy"
+      },
+      "state_hash": "c5a785fae5df73fa132df0e1b689a9ef13aa2e749137097135e0eea21a6b2ce4",
+      "variant": "business-indexed"
+    },
+    {
+      "prefix_hash": "a82d217cafc9f563d8b87e1f13dcf9a71c883eda5cf520f6fefa7d832e445466",
+      "query_hash": "b2a2f47fd3dc757efa27eeb2b9df25839e98b126fba252637b522ab415c4a921",
+      "rows": 162,
+      "seed": 1009,
+      "shape": {
+        "anchors": 4,
+        "circuit_lanes": 3,
+        "cohorts": 45,
+        "degree": 2,
+        "detail": 20,
+        "epochs": 3,
+        "name": "cohort_heavy"
+      },
+      "state_hash": "174e4d8eb59203dc885ce9482f39bd460d9dc03c8658712649232da47c1112bf",
+      "variant": "business-indexed"
+    },
+    {
+      "prefix_hash": "6089da5abf230363cdc77776e2c4b6d92f872ec2c750a86d9ed7a5aabcf9ddc2",
+      "query_hash": "b2a2f47fd3dc757efa27eeb2b9df25839e98b126fba252637b522ab415c4a921",
+      "rows": 162,
+      "seed": 17,
+      "shape": {
+        "anchors": 4,
+        "circuit_lanes": 3,
+        "cohorts": 45,
+        "degree": 2,
+        "detail": 20,
+        "epochs": 3,
+        "name": "cohort_heavy"
+      },
+      "state_hash": "12d1179540814337b8475c2afa6521ace34cad981cd8ad1ba5991e73af841e1b",
+      "variant": "business-scan"
+    },
+    {
+      "prefix_hash": "f7ceccade1538566c55732cd559005b9725ffb9a925e597658f85616d6e4d9fb",
+      "query_hash": "b2a2f47fd3dc757efa27eeb2b9df25839e98b126fba252637b522ab415c4a921",
+      "rows": 162,
+      "seed": 101,
+      "shape": {
+        "anchors": 4,
+        "circuit_lanes": 3,
+        "cohorts": 45,
+        "degree": 2,
+        "detail": 20,
+        "epochs": 3,
+        "name": "cohort_heavy"
+      },
+      "state_hash": "c5a785fae5df73fa132df0e1b689a9ef13aa2e749137097135e0eea21a6b2ce4",
+      "variant": "business-scan"
+    },
+    {
+      "prefix_hash": "a82d217cafc9f563d8b87e1f13dcf9a71c883eda5cf520f6fefa7d832e445466",
+      "query_hash": "b2a2f47fd3dc757efa27eeb2b9df25839e98b126fba252637b522ab415c4a921",
+      "rows": 162,
+      "seed": 1009,
+      "shape": {
+        "anchors": 4,
+        "circuit_lanes": 3,
+        "cohorts": 45,
+        "degree": 2,
+        "detail": 20,
+        "epochs": 3,
+        "name": "cohort_heavy"
+      },
+      "state_hash": "174e4d8eb59203dc885ce9482f39bd460d9dc03c8658712649232da47c1112bf",
+      "variant": "business-scan"
+    }
+  ],
+  "paired_care_replacement": {
+    "actual": 30,
+    "expected": 30,
+    "pass": true,
+    "test": "care/marginal-debit-against-matched-tick"
+  },
+  "pilot_care_failure": {
+    "actual": 205,
+    "expected": 30,
+    "pass": false,
+    "test": "care/actual-budget-debit"
+  },
+  "stored_state_query_and_prefix_hashes_match_across_runs": 48
+}

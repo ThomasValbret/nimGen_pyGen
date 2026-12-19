@@ -1,0 +1,316 @@
+{
+  "blocked": [
+    {
+      "compiler": "clang",
+      "modes": [
+        "debug",
+        "release"
+      ],
+      "status": "NO_EXECUTABLE"
+    }
+  ],
+  "builds": [
+    {
+      "argv": [
+        "nim",
+        "c",
+        "--cc:gcc",
+        "--nimcache:/workspace/work/p08-v2/run-02/scratch/cache-boundary-patch-gcc-debug",
+        "--out:/workspace/work/p08-v2/run-02/scratch/boundary-patch-gcc-debug",
+        "/workspace/work/p08-v2/run-02/work/native.nim"
+      ],
+      "cpu_sys_s": 0.53914,
+      "cpu_user_s": 1.9781659999999999,
+      "exit": 0,
+      "maxrss_kib": 90368,
+      "wall_ns": 1436549642
+    },
+    {
+      "argv": [
+        "nim",
+        "c",
+        "--cc:gcc",
+        "--nimcache:/workspace/work/p08-v2/run-02/scratch/cache-p05j-integer-circuit-gcc-debug",
+        "--out:/workspace/work/p08-v2/run-02/scratch/p05j-integer-circuit-gcc-debug",
+        "/workspace/work/p08-v2/run-02/inputs/jnew/tests/native_vectors.nim"
+      ],
+      "cpu_sys_s": 0.340958,
+      "cpu_user_s": 2.080062,
+      "exit": 0,
+      "maxrss_kib": 90624,
+      "wall_ns": 1284587668
+    },
+    {
+      "argv": [
+        "nim",
+        "c",
+        "--cc:gcc",
+        "--nimcache:/workspace/work/p08-v2/run-02/scratch/cache-boundary-patch-gcc-release",
+        "--out:/workspace/work/p08-v2/run-02/scratch/boundary-patch-gcc-release",
+        "-d:release",
+        "--opt:speed",
+        "/workspace/work/p08-v2/run-02/work/native.nim"
+      ],
+      "cpu_sys_s": 0.379777,
+      "cpu_user_s": 4.883416,
+      "exit": 0,
+      "maxrss_kib": 89344,
+      "wall_ns": 2614291071
+    },
+    {
+      "argv": [
+        "nim",
+        "c",
+        "--cc:gcc",
+        "--nimcache:/workspace/work/p08-v2/run-02/scratch/cache-p05j-integer-circuit-gcc-release",
+        "--out:/workspace/work/p08-v2/run-02/scratch/p05j-integer-circuit-gcc-release",
+        "-d:release",
+        "--opt:speed",
+        "/workspace/work/p08-v2/run-02/inputs/jnew/tests/native_vectors.nim"
+      ],
+      "cpu_sys_s": 0.476431,
+      "cpu_user_s": 4.82186,
+      "exit": 0,
+      "maxrss_kib": 89728,
+      "wall_ns": 2630132084
+    }
+  ],
+  "packet_sha256": "af25fb0b62fa8555e395a265c3bd4e546a9b27678f2c60fd1ed1660afd0dea55",
+  "runs": [
+    {
+      "exact_native_values": null,
+      "expected": "eb17efdec4ccb51e40a2cca14732a6dadc21162fe82a4aa8e737919d5f2b5649",
+      "normalized_hash": "eb17efdec4ccb51e40a2cca14732a6dadc21162fe82a4aa8e737919d5f2b5649",
+      "repetition": 0,
+      "run": {
+        "argv": [
+          "/workspace/work/p08-v2/run-02/scratch/boundary-patch-gcc-debug",
+          "/workspace/work/p08-v2/run-02/scratch/native-packet.json"
+        ],
+        "cpu_sys_s": 0.0,
+        "cpu_user_s": 0.034048,
+        "exit": 0,
+        "maxrss_kib": 81888,
+        "wall_ns": 34221774
+      },
+      "stdout_bytes": 35857,
+      "target": "boundary-patch-gcc-debug"
+    },
+    {
+      "exact_native_values": null,
+      "expected": "eb17efdec4ccb51e40a2cca14732a6dadc21162fe82a4aa8e737919d5f2b5649",
+      "normalized_hash": "eb17efdec4ccb51e40a2cca14732a6dadc21162fe82a4aa8e737919d5f2b5649",
+      "repetition": 1,
+      "run": {
+        "argv": [
+          "/workspace/work/p08-v2/run-02/scratch/boundary-patch-gcc-debug",
+          "/workspace/work/p08-v2/run-02/scratch/native-packet.json"
+        ],
+        "cpu_sys_s": 0.0,
+        "cpu_user_s": 0.033726,
+        "exit": 0,
+        "maxrss_kib": 81888,
+        "wall_ns": 33907001
+      },
+      "stdout_bytes": 35857,
+      "target": "boundary-patch-gcc-debug"
+    },
+    {
+      "exact_native_values": null,
+      "expected": "eb17efdec4ccb51e40a2cca14732a6dadc21162fe82a4aa8e737919d5f2b5649",
+      "normalized_hash": "eb17efdec4ccb51e40a2cca14732a6dadc21162fe82a4aa8e737919d5f2b5649",
+      "repetition": 2,
+      "run": {
+        "argv": [
+          "/workspace/work/p08-v2/run-02/scratch/boundary-patch-gcc-debug",
+          "/workspace/work/p08-v2/run-02/scratch/native-packet.json"
+        ],
+        "cpu_sys_s": 0.004353,
+        "cpu_user_s": 0.030095,
+        "exit": 0,
+        "maxrss_kib": 81888,
+        "wall_ns": 34614531
+      },
+      "stdout_bytes": 35857,
+      "target": "boundary-patch-gcc-debug"
+    },
+    {
+      "exact_native_values": {
+        "civil_executions": 1,
+        "civil_notice_at": 5,
+        "market_closed_arrival": 5,
+        "market_open_arrival": 4,
+        "market_paid": 6,
+        "practice_cancelled_score_num4": 1,
+        "practice_completed_score_num4": 2,
+        "practice_no_pause": 3,
+        "practice_paused": 5,
+        "precommit_revoked_settlements": 0
+      },
+      "expected": "4126785d5c2b6ce0cc3f36b8d331f9c61b9e239248ccf5976335183fad42770b",
+      "normalized_hash": "4126785d5c2b6ce0cc3f36b8d331f9c61b9e239248ccf5976335183fad42770b",
+      "repetition": 0,
+      "run": {
+        "argv": [
+          "/workspace/work/p08-v2/run-02/scratch/p05j-integer-circuit-gcc-debug",
+          "/workspace/work/p08-v2/run-02/inputs/jnew/data/fixture_policy.json"
+        ],
+        "cpu_sys_s": 0.0,
+        "cpu_user_s": 0.001135,
+        "exit": 0,
+        "maxrss_kib": 81888,
+        "wall_ns": 1394188
+      },
+      "stdout_bytes": 253,
+      "target": "p05j-integer-circuit-gcc-debug"
+    },
+    {
+      "exact_native_values": null,
+      "expected": "eb17efdec4ccb51e40a2cca14732a6dadc21162fe82a4aa8e737919d5f2b5649",
+      "normalized_hash": "eb17efdec4ccb51e40a2cca14732a6dadc21162fe82a4aa8e737919d5f2b5649",
+      "repetition": 0,
+      "run": {
+        "argv": [
+          "/workspace/work/p08-v2/run-02/scratch/boundary-patch-gcc-release",
+          "/workspace/work/p08-v2/run-02/scratch/native-packet.json"
+        ],
+        "cpu_sys_s": 0.006872,
+        "cpu_user_s": 0.0,
+        "exit": 0,
+        "maxrss_kib": 81888,
+        "wall_ns": 7037902
+      },
+      "stdout_bytes": 35857,
+      "target": "boundary-patch-gcc-release"
+    },
+    {
+      "exact_native_values": null,
+      "expected": "eb17efdec4ccb51e40a2cca14732a6dadc21162fe82a4aa8e737919d5f2b5649",
+      "normalized_hash": "eb17efdec4ccb51e40a2cca14732a6dadc21162fe82a4aa8e737919d5f2b5649",
+      "repetition": 1,
+      "run": {
+        "argv": [
+          "/workspace/work/p08-v2/run-02/scratch/boundary-patch-gcc-release",
+          "/workspace/work/p08-v2/run-02/scratch/native-packet.json"
+        ],
+        "cpu_sys_s": 0.0,
+        "cpu_user_s": 0.007219,
+        "exit": 0,
+        "maxrss_kib": 81888,
+        "wall_ns": 7329992
+      },
+      "stdout_bytes": 35857,
+      "target": "boundary-patch-gcc-release"
+    },
+    {
+      "exact_native_values": null,
+      "expected": "eb17efdec4ccb51e40a2cca14732a6dadc21162fe82a4aa8e737919d5f2b5649",
+      "normalized_hash": "eb17efdec4ccb51e40a2cca14732a6dadc21162fe82a4aa8e737919d5f2b5649",
+      "repetition": 2,
+      "run": {
+        "argv": [
+          "/workspace/work/p08-v2/run-02/scratch/boundary-patch-gcc-release",
+          "/workspace/work/p08-v2/run-02/scratch/native-packet.json"
+        ],
+        "cpu_sys_s": 0.0034249999999999997,
+        "cpu_user_s": 0.0030629999999999998,
+        "exit": 0,
+        "maxrss_kib": 81888,
+        "wall_ns": 6638722
+      },
+      "stdout_bytes": 35857,
+      "target": "boundary-patch-gcc-release"
+    },
+    {
+      "exact_native_values": {
+        "civil_executions": 1,
+        "civil_notice_at": 5,
+        "market_closed_arrival": 5,
+        "market_open_arrival": 4,
+        "market_paid": 6,
+        "practice_cancelled_score_num4": 1,
+        "practice_completed_score_num4": 2,
+        "practice_no_pause": 3,
+        "practice_paused": 5,
+        "precommit_revoked_settlements": 0
+      },
+      "expected": "4126785d5c2b6ce0cc3f36b8d331f9c61b9e239248ccf5976335183fad42770b",
+      "normalized_hash": "4126785d5c2b6ce0cc3f36b8d331f9c61b9e239248ccf5976335183fad42770b",
+      "repetition": 0,
+      "run": {
+        "argv": [
+          "/workspace/work/p08-v2/run-02/scratch/p05j-integer-circuit-gcc-release",
+          "/workspace/work/p08-v2/run-02/inputs/jnew/data/fixture_policy.json"
+        ],
+        "cpu_sys_s": 0.0,
+        "cpu_user_s": 0.001335,
+        "exit": 0,
+        "maxrss_kib": 81888,
+        "wall_ns": 1465095
+      },
+      "stdout_bytes": 253,
+      "target": "p05j-integer-circuit-gcc-release"
+    },
+    {
+      "expected": "eb17efdec4ccb51e40a2cca14732a6dadc21162fe82a4aa8e737919d5f2b5649",
+      "normalized_hash": "eb17efdec4ccb51e40a2cca14732a6dadc21162fe82a4aa8e737919d5f2b5649",
+      "repetition": 0,
+      "run": {
+        "argv": [
+          "/workspace/scratch/lh-runtime/python/bin/python",
+          "-B",
+          "/workspace/work/p08-v2/run-02/work/native_python.py",
+          "/workspace/work/p08-v2/run-02/scratch/native-packet.json"
+        ],
+        "cpu_sys_s": 0.011947,
+        "cpu_user_s": 0.030656,
+        "exit": 0,
+        "maxrss_kib": 81888,
+        "wall_ns": 43143222
+      },
+      "stdout_bytes": 35857,
+      "target": "boundary-python"
+    },
+    {
+      "expected": "eb17efdec4ccb51e40a2cca14732a6dadc21162fe82a4aa8e737919d5f2b5649",
+      "normalized_hash": "eb17efdec4ccb51e40a2cca14732a6dadc21162fe82a4aa8e737919d5f2b5649",
+      "repetition": 1,
+      "run": {
+        "argv": [
+          "/workspace/scratch/lh-runtime/python/bin/python",
+          "-B",
+          "/workspace/work/p08-v2/run-02/work/native_python.py",
+          "/workspace/work/p08-v2/run-02/scratch/native-packet.json"
+        ],
+        "cpu_sys_s": 0.008336,
+        "cpu_user_s": 0.032924999999999996,
+        "exit": 0,
+        "maxrss_kib": 81888,
+        "wall_ns": 41450935
+      },
+      "stdout_bytes": 35857,
+      "target": "boundary-python"
+    },
+    {
+      "expected": "eb17efdec4ccb51e40a2cca14732a6dadc21162fe82a4aa8e737919d5f2b5649",
+      "normalized_hash": "eb17efdec4ccb51e40a2cca14732a6dadc21162fe82a4aa8e737919d5f2b5649",
+      "repetition": 2,
+      "run": {
+        "argv": [
+          "/workspace/scratch/lh-runtime/python/bin/python",
+          "-B",
+          "/workspace/work/p08-v2/run-02/work/native_python.py",
+          "/workspace/work/p08-v2/run-02/scratch/native-packet.json"
+        ],
+        "cpu_sys_s": 0.011207,
+        "cpu_user_s": 0.030465,
+        "exit": 0,
+        "maxrss_kib": 81888,
+        "wall_ns": 41841793
+      },
+      "stdout_bytes": 35857,
+      "target": "boundary-python"
+    }
+  ],
+  "scope": "Actual P05-J values and committed patches; Python decoded normalization; no general D3"
+}

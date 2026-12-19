@@ -1,0 +1,67 @@
+{
+  "job": "P07",
+  "version": "v1",
+  "instructions_version": "0.0.6",
+  "scope": "2026-12-19-qualification",
+  "status": "PARTIAL",
+  "destination": "audit/evidence/lh-run-P07-v1-2026-12-19-qualification",
+  "branch": "audit/lh-run-P07-v1-2026-12-19-qualification",
+  "report": "analysis_pass1.provenance.json",
+  "upstream_lock": "input_lock.json",
+  "P08": {
+    "consume": [
+      "results/p08_resume.json",
+      "results/differential.json",
+      "observation_contracts.jsonl"
+    ],
+    "limits": [
+      "profil SQLite mono-hôte",
+      "mandat et session non qualifiés en persistance réelle",
+      "D2 disputé et D3 général ouverts"
+    ]
+  },
+  "P09": {
+    "consume": [
+      "game_world_neutrality_tests/",
+      "results/checks.json",
+      "results/policies.json",
+      "results/ordinary_life.json",
+      "results/boundaries.json",
+      "playtest_protocol.md",
+      "instruments_spec.json",
+      "worldfit_primitives.jsonl"
+    ],
+    "limits": [
+      "cas appariés de foyer et banc civil",
+      "aucune donnée de participant",
+      "R2 par intervention ouvert"
+    ],
+    "next": "Conserver le contre-exemple D2 et comparer les effets avec propriétaire d’instance attesté."
+  },
+  "P10": {
+    "consume": [
+      "decision_P07.md",
+      "results/ordinary_life.json",
+      "gate_receipt.json"
+    ],
+    "limits": [
+      "effet vs réception et admission vs exécution restent des frontières distinctes",
+      "arbitrages de préférence ouverts"
+    ]
+  },
+  "P11": {
+    "consume": [
+      "action_registry_candidates.jsonl",
+      "event_class_candidates.jsonl",
+      "player_roles.json",
+      "results/upstream_bindings.json",
+      "worldfit_primitives.jsonl"
+    ],
+    "limits": [
+      "3 632 UID source conservés",
+      "158 protégés",
+      "245 actions/options et 240 classes gardent leurs identités",
+      "aucune exposition UID ratifiée"
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "adapters": [
+    "H.dispatch",
+    "H.advance",
+    "F.delivery",
+    "A.care",
+    "A.effect",
+    "I.practice",
+    "G.process",
+    "G.notify"
+  ],
+  "consumer": "P08",
+  "files": [
+    "bound_ports.json",
+    "authority_matrix.jsonl",
+    "uid_reconciliation.jsonl",
+    "open_ports.jsonl",
+    "evidence/raw/dependency_graph.json",
+    "evidence/raw/checks_raw.json",
+    "composition_receipt.json",
+    "evidence/verification_2026-12-19/linked_port_graph.json",
+    "evidence/verification_2026-12-19/c_measurement_crosswalk.json",
+    "evidence/verification_2026-12-19/resolution_boundary_raw.json"
+  ],
+  "open": [
+    "Protocole runtime et coûts réels, budgets R2/D3 ouverts",
+    "SCC physiques ouvertes à qualifier sur les ports effectivement liés."
+  ],
+  "open_port_ids": [
+    "P05-J-OPEN-CHECKPOINT"
+  ],
+  "profile": "P05-J.reference.v1",
+  "requirements": [
+    "Persister owner, epoch, version, ancre, résidu, obligation et échéance. Rejouer lecture et permutation admissible.",
+    "Utiliser les temps entiers et comparer les dix vecteurs numériques exacts dans les limites déclarées.",
+    "Utiliser le graphe port à port pour l'ordonnancement. Vérifier l'empreinte du snapshot autoritatif à la reprise sans perte et retenir le contre-exemple de l'ancre omise."
+  ],
+  "scope": "Persistance, ordonnancement et résolution",
+  "stage": "HANDOFF_NOT_EXECUTED_IN_P05_J"
+}

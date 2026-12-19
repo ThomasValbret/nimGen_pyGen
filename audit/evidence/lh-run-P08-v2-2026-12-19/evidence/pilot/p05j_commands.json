@@ -1,0 +1,4418 @@
+{
+  "care": [
+    {
+      "after": {
+        "authority_transfers": [],
+        "cells": {
+          "body": {
+            "epoch": 0,
+            "owner": "A",
+            "since_us": 0,
+            "unit": "care/receipt",
+            "value": {
+              "effects": 0,
+              "stock": 1
+            },
+            "version": 1
+          }
+        },
+        "committed": {
+          "care": "09be725354cd1357d1b68421d998b7dbb812634564525113e24bd8af2bca82e4"
+        },
+        "now": [
+          3000000,
+          0,
+          3
+        ],
+        "pending": {
+          "effect": {
+            "due_us": 5000000,
+            "id": "effect",
+            "key": "body"
+          }
+        }
+      },
+      "before": {
+        "authority_transfers": [],
+        "cells": {
+          "body": {
+            "epoch": 0,
+            "owner": "A",
+            "since_us": 0,
+            "unit": "care/receipt",
+            "value": {
+              "effects": 0,
+              "stock": 0
+            },
+            "version": 0
+          }
+        },
+        "committed": {},
+        "now": [
+          0,
+          0,
+          0
+        ],
+        "pending": {}
+      },
+      "fact": {
+        "kind": "commit",
+        "scope": "care/1111"
+      },
+      "id": "care",
+      "keywords": {
+        "add": {
+          "due_us": 5000000,
+          "id": "effect",
+          "key": "body"
+        }
+      },
+      "operation": "commit",
+      "proposal": {
+        "occurrence": "care",
+        "owners": {
+          "body": "A"
+        },
+        "reads": {
+          "body": [
+            0,
+            0
+          ]
+        },
+        "time": [
+          3000000,
+          0,
+          1
+        ],
+        "units": {
+          "body": "care/receipt"
+        },
+        "updates": {
+          "body": {
+            "effects": 0,
+            "stock": 1
+          }
+        },
+        "valid_until": [
+          3000000,
+          0,
+          3
+        ]
+      },
+      "time": [
+        3000000,
+        0,
+        3
+      ]
+    },
+    {
+      "after": {
+        "authority_transfers": [
+          {
+            "changes": {
+              "body": {
+                "new_epoch": 1,
+                "owner": "A@compact",
+                "previous_end_us": 4000000,
+                "previous_owner": "A",
+                "prior_start_us": 0
+              }
+            },
+            "time": [
+              4000000,
+              0,
+              3
+            ]
+          }
+        ],
+        "cells": {
+          "body": {
+            "epoch": 1,
+            "owner": "A@compact",
+            "since_us": 4000000,
+            "unit": "care/receipt",
+            "value": {
+              "effects": 0,
+              "stock": 1
+            },
+            "version": 1
+          }
+        },
+        "committed": {
+          "care": "09be725354cd1357d1b68421d998b7dbb812634564525113e24bd8af2bca82e4"
+        },
+        "now": [
+          4000000,
+          0,
+          3
+        ],
+        "pending": {
+          "effect": {
+            "due_us": 5000000,
+            "id": "effect",
+            "key": "body"
+          }
+        }
+      },
+      "before": {
+        "authority_transfers": [],
+        "cells": {
+          "body": {
+            "epoch": 0,
+            "owner": "A",
+            "since_us": 0,
+            "unit": "care/receipt",
+            "value": {
+              "effects": 0,
+              "stock": 1
+            },
+            "version": 1
+          }
+        },
+        "committed": {
+          "care": "09be725354cd1357d1b68421d998b7dbb812634564525113e24bd8af2bca82e4"
+        },
+        "now": [
+          3000000,
+          0,
+          3
+        ],
+        "pending": {
+          "effect": {
+            "due_us": 5000000,
+            "id": "effect",
+            "key": "body"
+          }
+        }
+      },
+      "fact": {
+        "kind": "transfer",
+        "scope": "care/1111"
+      },
+      "id": "p08-boundary-1",
+      "keys": [
+        "body"
+      ],
+      "microstep": 0,
+      "operation": "transfer",
+      "owners": {
+        "body": "A@compact"
+      },
+      "tick": 4,
+      "time": [
+        4000000,
+        0,
+        3
+      ]
+    },
+    {
+      "after": {
+        "authority_transfers": [
+          {
+            "changes": {
+              "body": {
+                "new_epoch": 1,
+                "owner": "A@compact",
+                "previous_end_us": 4000000,
+                "previous_owner": "A",
+                "prior_start_us": 0
+              }
+            },
+            "time": [
+              4000000,
+              0,
+              3
+            ]
+          }
+        ],
+        "cells": {
+          "body": {
+            "epoch": 1,
+            "owner": "A@compact",
+            "since_us": 4000000,
+            "unit": "care/receipt",
+            "value": {
+              "effects": 1,
+              "stock": 0
+            },
+            "version": 2
+          }
+        },
+        "committed": {
+          "care": "09be725354cd1357d1b68421d998b7dbb812634564525113e24bd8af2bca82e4",
+          "effect": "e17449e5d1392a8083364b1f8e7a1ff5f4db21fcc6831eba3ba89e080c870797"
+        },
+        "now": [
+          5000000,
+          0,
+          3
+        ],
+        "pending": {}
+      },
+      "before": {
+        "authority_transfers": [
+          {
+            "changes": {
+              "body": {
+                "new_epoch": 1,
+                "owner": "A@compact",
+                "previous_end_us": 4000000,
+                "previous_owner": "A",
+                "prior_start_us": 0
+              }
+            },
+            "time": [
+              4000000,
+              0,
+              3
+            ]
+          }
+        ],
+        "cells": {
+          "body": {
+            "epoch": 1,
+            "owner": "A@compact",
+            "since_us": 4000000,
+            "unit": "care/receipt",
+            "value": {
+              "effects": 0,
+              "stock": 1
+            },
+            "version": 1
+          }
+        },
+        "committed": {
+          "care": "09be725354cd1357d1b68421d998b7dbb812634564525113e24bd8af2bca82e4"
+        },
+        "now": [
+          4000000,
+          0,
+          3
+        ],
+        "pending": {
+          "effect": {
+            "due_us": 5000000,
+            "id": "effect",
+            "key": "body"
+          }
+        }
+      },
+      "fact": {
+        "kind": "commit",
+        "scope": "care/1111"
+      },
+      "id": "effect",
+      "keywords": {
+        "finish": "effect"
+      },
+      "operation": "commit",
+      "proposal": {
+        "occurrence": "effect",
+        "owners": {
+          "body": "A@compact"
+        },
+        "reads": {
+          "body": [
+            1,
+            1
+          ]
+        },
+        "time": [
+          5000000,
+          0,
+          1
+        ],
+        "units": {
+          "body": "care/receipt"
+        },
+        "updates": {
+          "body": {
+            "effects": 1,
+            "stock": 0
+          }
+        },
+        "valid_until": [
+          5000000,
+          0,
+          3
+        ]
+      },
+      "time": [
+        5000000,
+        0,
+        3
+      ]
+    }
+  ],
+  "civil": [
+    {
+      "after": {
+        "authority_transfers": [],
+        "cells": {
+          "case": {
+            "epoch": 0,
+            "owner": "G",
+            "since_us": 0,
+            "unit": "case/register",
+            "value": {
+              "decisions": 1,
+              "executions": 0
+            },
+            "version": 1
+          }
+        },
+        "committed": {
+          "case-decision": "513e4dd9c7841614dc237f06e77c4fcd845b0d8fe32a98d4057aeef292b6606f"
+        },
+        "now": [
+          2000000,
+          0,
+          3
+        ],
+        "pending": {
+          "execute": {
+            "due_us": 3000000,
+            "id": "execute",
+            "key": "case"
+          }
+        }
+      },
+      "before": {
+        "authority_transfers": [],
+        "cells": {
+          "case": {
+            "epoch": 0,
+            "owner": "G",
+            "since_us": 0,
+            "unit": "case/register",
+            "value": {
+              "decisions": 0,
+              "executions": 0
+            },
+            "version": 0
+          }
+        },
+        "committed": {},
+        "now": [
+          0,
+          0,
+          0
+        ],
+        "pending": {}
+      },
+      "fact": {
+        "kind": "commit",
+        "scope": "civil/111"
+      },
+      "id": "case-decision",
+      "keywords": {
+        "add": {
+          "due_us": 3000000,
+          "id": "execute",
+          "key": "case"
+        }
+      },
+      "operation": "commit",
+      "proposal": {
+        "occurrence": "case-decision",
+        "owners": {
+          "case": "G"
+        },
+        "reads": {
+          "case": [
+            0,
+            0
+          ]
+        },
+        "time": [
+          2000000,
+          0,
+          1
+        ],
+        "units": {
+          "case": "case/register"
+        },
+        "updates": {
+          "case": {
+            "decisions": 1,
+            "executions": 0
+          }
+        },
+        "valid_until": [
+          2000000,
+          0,
+          3
+        ]
+      },
+      "time": [
+        2000000,
+        0,
+        3
+      ]
+    },
+    {
+      "after": {
+        "authority_transfers": [
+          {
+            "changes": {
+              "case": {
+                "new_epoch": 1,
+                "owner": "G@detail",
+                "previous_end_us": 3000000,
+                "previous_owner": "G",
+                "prior_start_us": 0
+              }
+            },
+            "time": [
+              3000000,
+              0,
+              3
+            ]
+          }
+        ],
+        "cells": {
+          "case": {
+            "epoch": 1,
+            "owner": "G@detail",
+            "since_us": 3000000,
+            "unit": "case/register",
+            "value": {
+              "decisions": 1,
+              "executions": 0
+            },
+            "version": 1
+          }
+        },
+        "committed": {
+          "case-decision": "513e4dd9c7841614dc237f06e77c4fcd845b0d8fe32a98d4057aeef292b6606f"
+        },
+        "now": [
+          3000000,
+          0,
+          3
+        ],
+        "pending": {
+          "execute": {
+            "due_us": 3000000,
+            "id": "execute",
+            "key": "case"
+          }
+        }
+      },
+      "before": {
+        "authority_transfers": [],
+        "cells": {
+          "case": {
+            "epoch": 0,
+            "owner": "G",
+            "since_us": 0,
+            "unit": "case/register",
+            "value": {
+              "decisions": 1,
+              "executions": 0
+            },
+            "version": 1
+          }
+        },
+        "committed": {
+          "case-decision": "513e4dd9c7841614dc237f06e77c4fcd845b0d8fe32a98d4057aeef292b6606f"
+        },
+        "now": [
+          2000000,
+          0,
+          3
+        ],
+        "pending": {
+          "execute": {
+            "due_us": 3000000,
+            "id": "execute",
+            "key": "case"
+          }
+        }
+      },
+      "fact": {
+        "kind": "transfer",
+        "scope": "civil/111"
+      },
+      "id": "p08-boundary-1",
+      "keys": [
+        "case"
+      ],
+      "microstep": 0,
+      "operation": "transfer",
+      "owners": {
+        "case": "G@detail"
+      },
+      "tick": 3,
+      "time": [
+        3000000,
+        0,
+        3
+      ]
+    },
+    {
+      "after": {
+        "authority_transfers": [
+          {
+            "changes": {
+              "case": {
+                "new_epoch": 1,
+                "owner": "G@detail",
+                "previous_end_us": 3000000,
+                "previous_owner": "G",
+                "prior_start_us": 0
+              }
+            },
+            "time": [
+              3000000,
+              0,
+              3
+            ]
+          }
+        ],
+        "cells": {
+          "case": {
+            "epoch": 1,
+            "owner": "G@detail",
+            "since_us": 3000000,
+            "unit": "case/register",
+            "value": {
+              "decisions": 1,
+              "executions": 1
+            },
+            "version": 2
+          }
+        },
+        "committed": {
+          "case-decision": "513e4dd9c7841614dc237f06e77c4fcd845b0d8fe32a98d4057aeef292b6606f",
+          "case-execute": "7e29efcffe995545b34417196ab05a43fd53a912b9d5eadbed64929e6f5d16d0"
+        },
+        "now": [
+          3000000,
+          1,
+          3
+        ],
+        "pending": {}
+      },
+      "before": {
+        "authority_transfers": [
+          {
+            "changes": {
+              "case": {
+                "new_epoch": 1,
+                "owner": "G@detail",
+                "previous_end_us": 3000000,
+                "previous_owner": "G",
+                "prior_start_us": 0
+              }
+            },
+            "time": [
+              3000000,
+              0,
+              3
+            ]
+          }
+        ],
+        "cells": {
+          "case": {
+            "epoch": 1,
+            "owner": "G@detail",
+            "since_us": 3000000,
+            "unit": "case/register",
+            "value": {
+              "decisions": 1,
+              "executions": 0
+            },
+            "version": 1
+          }
+        },
+        "committed": {
+          "case-decision": "513e4dd9c7841614dc237f06e77c4fcd845b0d8fe32a98d4057aeef292b6606f"
+        },
+        "now": [
+          3000000,
+          0,
+          3
+        ],
+        "pending": {
+          "execute": {
+            "due_us": 3000000,
+            "id": "execute",
+            "key": "case"
+          }
+        }
+      },
+      "fact": {
+        "audience": {
+          "p": 5000000
+        },
+        "kind": "commit",
+        "notice": {
+          "due": 5000000,
+          "id": "p08-civil-notice"
+        },
+        "public": {
+          "case": "civil-case-1",
+          "effective": 3
+        },
+        "scope": "civil/111",
+        "source": "P05-J civil fixture",
+        "trace_occurrence": "civil/111/5"
+      },
+      "id": "case-execute",
+      "keywords": {
+        "finish": "execute"
+      },
+      "operation": "commit",
+      "proposal": {
+        "occurrence": "case-execute",
+        "owners": {
+          "case": "G@detail"
+        },
+        "reads": {
+          "case": [
+            1,
+            1
+          ]
+        },
+        "time": [
+          3000000,
+          1,
+          1
+        ],
+        "units": {
+          "case": "case/register"
+        },
+        "updates": {
+          "case": {
+            "decisions": 1,
+            "executions": 1
+          }
+        },
+        "valid_until": [
+          3000000,
+          1,
+          3
+        ]
+      },
+      "time": [
+        3000000,
+        1,
+        3
+      ]
+    }
+  ],
+  "learning": [
+    {
+      "after": {
+        "authority_transfers": [],
+        "cells": {
+          "score": {
+            "epoch": 0,
+            "owner": "B",
+            "since_us": 0,
+            "unit": "fixture/score",
+            "value": 0.25,
+            "version": 0
+          },
+          "seat": {
+            "epoch": 0,
+            "owner": "I",
+            "since_us": 0,
+            "unit": "reservation",
+            "value": [
+              {
+                "authorized": true,
+                "end": 5,
+                "quantity": 1,
+                "start": 1,
+                "uid": "seat1"
+              }
+            ],
+            "version": 1
+          }
+        },
+        "committed": {
+          "enroll": "e956e0ce0ae3d50b1da35975915924e72dbb93db235650beaa06c73ded2c421c"
+        },
+        "now": [
+          0,
+          0,
+          3
+        ],
+        "pending": {}
+      },
+      "before": {
+        "authority_transfers": [],
+        "cells": {
+          "score": {
+            "epoch": 0,
+            "owner": "B",
+            "since_us": 0,
+            "unit": "fixture/score",
+            "value": 0.25,
+            "version": 0
+          },
+          "seat": {
+            "epoch": 0,
+            "owner": "I",
+            "since_us": 0,
+            "unit": "reservation",
+            "value": [],
+            "version": 0
+          }
+        },
+        "committed": {},
+        "now": [
+          0,
+          0,
+          0
+        ],
+        "pending": {}
+      },
+      "fact": {
+        "kind": "commit",
+        "scope": "learning/111011"
+      },
+      "id": "enroll",
+      "keywords": {},
+      "operation": "commit",
+      "proposal": {
+        "occurrence": "enroll",
+        "owners": {
+          "seat": "I"
+        },
+        "reads": {
+          "seat": [
+            0,
+            0
+          ]
+        },
+        "time": [
+          0,
+          0,
+          1
+        ],
+        "units": {
+          "seat": "reservation"
+        },
+        "updates": {
+          "seat": [
+            {
+              "authorized": true,
+              "end": 5,
+              "quantity": 1,
+              "start": 1,
+              "uid": "seat1"
+            }
+          ]
+        },
+        "valid_until": [
+          0,
+          0,
+          3
+        ]
+      },
+      "time": [
+        0,
+        0,
+        3
+      ]
+    },
+    {
+      "after": {
+        "authority_transfers": [
+          {
+            "changes": {
+              "seat": {
+                "new_epoch": 1,
+                "owner": "I@compact",
+                "previous_end_us": 5000000,
+                "previous_owner": "I",
+                "prior_start_us": 0
+              }
+            },
+            "time": [
+              5000000,
+              0,
+              3
+            ]
+          }
+        ],
+        "cells": {
+          "score": {
+            "epoch": 0,
+            "owner": "B",
+            "since_us": 0,
+            "unit": "fixture/score",
+            "value": 0.25,
+            "version": 0
+          },
+          "seat": {
+            "epoch": 1,
+            "owner": "I@compact",
+            "since_us": 5000000,
+            "unit": "reservation",
+            "value": [
+              {
+                "authorized": true,
+                "end": 5,
+                "quantity": 1,
+                "start": 1,
+                "uid": "seat1"
+              }
+            ],
+            "version": 1
+          }
+        },
+        "committed": {
+          "enroll": "e956e0ce0ae3d50b1da35975915924e72dbb93db235650beaa06c73ded2c421c"
+        },
+        "now": [
+          5000000,
+          0,
+          3
+        ],
+        "pending": {}
+      },
+      "before": {
+        "authority_transfers": [],
+        "cells": {
+          "score": {
+            "epoch": 0,
+            "owner": "B",
+            "since_us": 0,
+            "unit": "fixture/score",
+            "value": 0.25,
+            "version": 0
+          },
+          "seat": {
+            "epoch": 0,
+            "owner": "I",
+            "since_us": 0,
+            "unit": "reservation",
+            "value": [
+              {
+                "authorized": true,
+                "end": 5,
+                "quantity": 1,
+                "start": 1,
+                "uid": "seat1"
+              }
+            ],
+            "version": 1
+          }
+        },
+        "committed": {
+          "enroll": "e956e0ce0ae3d50b1da35975915924e72dbb93db235650beaa06c73ded2c421c"
+        },
+        "now": [
+          0,
+          0,
+          3
+        ],
+        "pending": {}
+      },
+      "fact": {
+        "kind": "transfer",
+        "scope": "learning/111011"
+      },
+      "id": "p08-boundary-1",
+      "keys": [
+        "seat"
+      ],
+      "microstep": 0,
+      "operation": "transfer",
+      "owners": {
+        "seat": "I@compact"
+      },
+      "tick": 5,
+      "time": [
+        5000000,
+        0,
+        3
+      ]
+    },
+    {
+      "after": {
+        "authority_transfers": [
+          {
+            "changes": {
+              "seat": {
+                "new_epoch": 1,
+                "owner": "I@compact",
+                "previous_end_us": 5000000,
+                "previous_owner": "I",
+                "prior_start_us": 0
+              }
+            },
+            "time": [
+              5000000,
+              0,
+              3
+            ]
+          }
+        ],
+        "cells": {
+          "score": {
+            "epoch": 0,
+            "owner": "B",
+            "since_us": 0,
+            "unit": "fixture/score",
+            "value": 0.5,
+            "version": 1
+          },
+          "seat": {
+            "epoch": 1,
+            "owner": "I@compact",
+            "since_us": 5000000,
+            "unit": "reservation",
+            "value": [
+              {
+                "authorized": true,
+                "end": 5,
+                "quantity": 1,
+                "start": 1,
+                "uid": "seat1"
+              }
+            ],
+            "version": 1
+          }
+        },
+        "committed": {
+          "enroll": "e956e0ce0ae3d50b1da35975915924e72dbb93db235650beaa06c73ded2c421c",
+          "learn": "5a3ba89c817269addc850979e56f4d18c2b996bd5704813f7af7fae6a4035bb2"
+        },
+        "now": [
+          5000000,
+          1,
+          3
+        ],
+        "pending": {}
+      },
+      "before": {
+        "authority_transfers": [
+          {
+            "changes": {
+              "seat": {
+                "new_epoch": 1,
+                "owner": "I@compact",
+                "previous_end_us": 5000000,
+                "previous_owner": "I",
+                "prior_start_us": 0
+              }
+            },
+            "time": [
+              5000000,
+              0,
+              3
+            ]
+          }
+        ],
+        "cells": {
+          "score": {
+            "epoch": 0,
+            "owner": "B",
+            "since_us": 0,
+            "unit": "fixture/score",
+            "value": 0.25,
+            "version": 0
+          },
+          "seat": {
+            "epoch": 1,
+            "owner": "I@compact",
+            "since_us": 5000000,
+            "unit": "reservation",
+            "value": [
+              {
+                "authorized": true,
+                "end": 5,
+                "quantity": 1,
+                "start": 1,
+                "uid": "seat1"
+              }
+            ],
+            "version": 1
+          }
+        },
+        "committed": {
+          "enroll": "e956e0ce0ae3d50b1da35975915924e72dbb93db235650beaa06c73ded2c421c"
+        },
+        "now": [
+          5000000,
+          0,
+          3
+        ],
+        "pending": {}
+      },
+      "fact": {
+        "kind": "commit",
+        "scope": "learning/111011"
+      },
+      "id": "learn",
+      "keywords": {},
+      "operation": "commit",
+      "proposal": {
+        "occurrence": "learn",
+        "owners": {
+          "score": "B"
+        },
+        "reads": {
+          "score": [
+            0,
+            0
+          ],
+          "seat": [
+            1,
+            1
+          ]
+        },
+        "time": [
+          5000000,
+          1,
+          1
+        ],
+        "units": {
+          "score": "fixture/score"
+        },
+        "updates": {
+          "score": 0.5
+        },
+        "valid_until": [
+          5000000,
+          1,
+          3
+        ]
+      },
+      "time": [
+        5000000,
+        1,
+        3
+      ]
+    }
+  ],
+  "market": [
+    {
+      "after": {
+        "authority_transfers": [],
+        "cells": {
+          "book": {
+            "epoch": 0,
+            "owner": "F",
+            "since_us": 0,
+            "unit": "book/X",
+            "value": {
+              "goods_total": {
+                "food": 2,
+                "tool": 1
+              },
+              "money": {
+                "b|X": 10,
+                "b|Y": 9,
+                "c|X": 10,
+                "s|X": 0
+              },
+              "money_total": {
+                "X": 20,
+                "Y": 9
+              },
+              "orders": {
+                "o1": {
+                  "buyer": "b",
+                  "currency": "X",
+                  "good": "food",
+                  "id": "o1",
+                  "price": 3,
+                  "qty": 2,
+                  "seller": "s",
+                  "state": "reserved"
+                }
+              },
+              "seen": [
+                "reserve"
+              ],
+              "stock": {
+                "b|food": 0,
+                "c|food": 0,
+                "s|food": 2,
+                "s|tool": 1
+              },
+              "tick": 1000000,
+              "version": 1
+            },
+            "version": 1
+          },
+          "mandate": {
+            "epoch": 0,
+            "owner": "G",
+            "since_us": 0,
+            "unit": "institutional-record",
+            "value": {
+              "mandates": {
+                "m": {
+                  "agent": "b",
+                  "end": 10000000,
+                  "parent": null,
+                  "principal": "registry",
+                  "root_authorized": true,
+                  "scope": [
+                    [
+                      "purchase",
+                      "j",
+                      "food"
+                    ]
+                  ],
+                  "start": 0
+                }
+              },
+              "version": 0
+            },
+            "version": 0
+          },
+          "transport": {
+            "epoch": 0,
+            "owner": "H",
+            "since_us": 0,
+            "unit": "custody/food",
+            "value": null,
+            "version": 0
+          }
+        },
+        "committed": {
+          "reserve": "79ce2189ebaf316986bfbf77fd7f0e30df290116de1e22704bbe115cecf22617"
+        },
+        "now": [
+          1000000,
+          0,
+          3
+        ],
+        "pending": {
+          "settle:o1": {
+            "due_us": 4000000,
+            "id": "settle:o1",
+            "key": "book"
+          }
+        }
+      },
+      "before": {
+        "authority_transfers": [],
+        "cells": {
+          "book": {
+            "epoch": 0,
+            "owner": "F",
+            "since_us": 0,
+            "unit": "book/X",
+            "value": {
+              "goods_total": {
+                "food": 2,
+                "tool": 1
+              },
+              "money": {
+                "b|X": 10,
+                "b|Y": 9,
+                "c|X": 10,
+                "s|X": 0
+              },
+              "money_total": {
+                "X": 20,
+                "Y": 9
+              },
+              "orders": {},
+              "seen": [],
+              "stock": {
+                "b|food": 0,
+                "c|food": 0,
+                "s|food": 2,
+                "s|tool": 1
+              },
+              "tick": 0,
+              "version": 0
+            },
+            "version": 0
+          },
+          "mandate": {
+            "epoch": 0,
+            "owner": "G",
+            "since_us": 0,
+            "unit": "institutional-record",
+            "value": {
+              "mandates": {
+                "m": {
+                  "agent": "b",
+                  "end": 10000000,
+                  "parent": null,
+                  "principal": "registry",
+                  "root_authorized": true,
+                  "scope": [
+                    [
+                      "purchase",
+                      "j",
+                      "food"
+                    ]
+                  ],
+                  "start": 0
+                }
+              },
+              "version": 0
+            },
+            "version": 0
+          },
+          "transport": {
+            "epoch": 0,
+            "owner": "H",
+            "since_us": 0,
+            "unit": "custody/food",
+            "value": null,
+            "version": 0
+          }
+        },
+        "committed": {},
+        "now": [
+          0,
+          0,
+          0
+        ],
+        "pending": {}
+      },
+      "fact": {
+        "kind": "commit",
+        "scope": "market/1/0/1/1/0"
+      },
+      "id": "reserve",
+      "keywords": {
+        "add": {
+          "due_us": 4000000,
+          "id": "settle:o1",
+          "key": "book"
+        }
+      },
+      "operation": "commit",
+      "proposal": {
+        "occurrence": "reserve",
+        "owners": {
+          "book": "F"
+        },
+        "reads": {
+          "book": [
+            0,
+            0
+          ],
+          "mandate": [
+            0,
+            0
+          ]
+        },
+        "time": [
+          0,
+          0,
+          1
+        ],
+        "units": {
+          "book": "book/X"
+        },
+        "updates": {
+          "book": {
+            "goods_total": {
+              "food": 2,
+              "tool": 1
+            },
+            "money": {
+              "b|X": 10,
+              "b|Y": 9,
+              "c|X": 10,
+              "s|X": 0
+            },
+            "money_total": {
+              "X": 20,
+              "Y": 9
+            },
+            "orders": {
+              "o1": {
+                "buyer": "b",
+                "currency": "X",
+                "good": "food",
+                "id": "o1",
+                "price": 3,
+                "qty": 2,
+                "seller": "s",
+                "state": "reserved"
+              }
+            },
+            "seen": [
+              "reserve"
+            ],
+            "stock": {
+              "b|food": 0,
+              "c|food": 0,
+              "s|food": 2,
+              "s|tool": 1
+            },
+            "tick": 1000000,
+            "version": 1
+          }
+        },
+        "valid_until": [
+          1000000,
+          0,
+          3
+        ]
+      },
+      "time": [
+        1000000,
+        0,
+        3
+      ]
+    },
+    {
+      "after": {
+        "authority_transfers": [],
+        "cells": {
+          "book": {
+            "epoch": 0,
+            "owner": "F",
+            "since_us": 0,
+            "unit": "book/X",
+            "value": {
+              "goods_total": {
+                "food": 2,
+                "tool": 1
+              },
+              "money": {
+                "b|X": 10,
+                "b|Y": 9,
+                "c|X": 10,
+                "s|X": 0
+              },
+              "money_total": {
+                "X": 20,
+                "Y": 9
+              },
+              "orders": {
+                "o1": {
+                  "buyer": "b",
+                  "currency": "X",
+                  "good": "food",
+                  "id": "o1",
+                  "price": 3,
+                  "qty": 2,
+                  "seller": "s",
+                  "state": "transit"
+                }
+              },
+              "seen": [
+                "reserve",
+                "dispatch"
+              ],
+              "stock": {
+                "b|food": 0,
+                "c|food": 0,
+                "s|food": 0,
+                "s|tool": 1
+              },
+              "tick": 1000000,
+              "version": 2
+            },
+            "version": 2
+          },
+          "mandate": {
+            "epoch": 0,
+            "owner": "G",
+            "since_us": 0,
+            "unit": "institutional-record",
+            "value": {
+              "mandates": {
+                "m": {
+                  "agent": "b",
+                  "end": 10000000,
+                  "parent": null,
+                  "principal": "registry",
+                  "root_authorized": true,
+                  "scope": [
+                    [
+                      "purchase",
+                      "j",
+                      "food"
+                    ]
+                  ],
+                  "start": 0
+                }
+              },
+              "version": 0
+            },
+            "version": 0
+          },
+          "transport": {
+            "epoch": 0,
+            "owner": "H",
+            "since_us": 0,
+            "unit": "custody/food",
+            "value": {
+              "custody": {},
+              "energy": 15,
+              "links": {
+                "ab": {
+                  "available": true,
+                  "capacity": 2,
+                  "duration": 1,
+                  "end": "b",
+                  "energy": 2,
+                  "loss": 0,
+                  "start": "a"
+                },
+                "bc": {
+                  "available": true,
+                  "capacity": 2,
+                  "duration": 2,
+                  "end": "c",
+                  "energy": 3,
+                  "loss": 0,
+                  "start": "b"
+                }
+              },
+              "lost": 0,
+              "tick": 0,
+              "trips": {
+                "o1": {
+                  "admission_tick": 0,
+                  "cargo": "o1",
+                  "destination": "c",
+                  "loss": 0,
+                  "quantity": 2,
+                  "remaining": 3,
+                  "route": [
+                    "ab",
+                    "bc"
+                  ]
+                }
+              }
+            },
+            "version": 1
+          }
+        },
+        "committed": {
+          "dispatch": "438ecb60ac4432ba6869080cbf08bce2c28b2cc71d31be46143e1796583cd5ab",
+          "reserve": "79ce2189ebaf316986bfbf77fd7f0e30df290116de1e22704bbe115cecf22617"
+        },
+        "now": [
+          1000000,
+          1,
+          3
+        ],
+        "pending": {
+          "settle:o1": {
+            "due_us": 4000000,
+            "id": "settle:o1",
+            "key": "book"
+          }
+        }
+      },
+      "before": {
+        "authority_transfers": [],
+        "cells": {
+          "book": {
+            "epoch": 0,
+            "owner": "F",
+            "since_us": 0,
+            "unit": "book/X",
+            "value": {
+              "goods_total": {
+                "food": 2,
+                "tool": 1
+              },
+              "money": {
+                "b|X": 10,
+                "b|Y": 9,
+                "c|X": 10,
+                "s|X": 0
+              },
+              "money_total": {
+                "X": 20,
+                "Y": 9
+              },
+              "orders": {
+                "o1": {
+                  "buyer": "b",
+                  "currency": "X",
+                  "good": "food",
+                  "id": "o1",
+                  "price": 3,
+                  "qty": 2,
+                  "seller": "s",
+                  "state": "reserved"
+                }
+              },
+              "seen": [
+                "reserve"
+              ],
+              "stock": {
+                "b|food": 0,
+                "c|food": 0,
+                "s|food": 2,
+                "s|tool": 1
+              },
+              "tick": 1000000,
+              "version": 1
+            },
+            "version": 1
+          },
+          "mandate": {
+            "epoch": 0,
+            "owner": "G",
+            "since_us": 0,
+            "unit": "institutional-record",
+            "value": {
+              "mandates": {
+                "m": {
+                  "agent": "b",
+                  "end": 10000000,
+                  "parent": null,
+                  "principal": "registry",
+                  "root_authorized": true,
+                  "scope": [
+                    [
+                      "purchase",
+                      "j",
+                      "food"
+                    ]
+                  ],
+                  "start": 0
+                }
+              },
+              "version": 0
+            },
+            "version": 0
+          },
+          "transport": {
+            "epoch": 0,
+            "owner": "H",
+            "since_us": 0,
+            "unit": "custody/food",
+            "value": null,
+            "version": 0
+          }
+        },
+        "committed": {
+          "reserve": "79ce2189ebaf316986bfbf77fd7f0e30df290116de1e22704bbe115cecf22617"
+        },
+        "now": [
+          1000000,
+          0,
+          3
+        ],
+        "pending": {
+          "settle:o1": {
+            "due_us": 4000000,
+            "id": "settle:o1",
+            "key": "book"
+          }
+        }
+      },
+      "fact": {
+        "kind": "commit",
+        "scope": "market/1/0/1/1/0"
+      },
+      "id": "dispatch",
+      "keywords": {},
+      "operation": "commit",
+      "proposal": {
+        "occurrence": "dispatch",
+        "owners": {
+          "book": "F",
+          "transport": "H"
+        },
+        "reads": {
+          "book": [
+            1,
+            0
+          ],
+          "transport": [
+            0,
+            0
+          ]
+        },
+        "time": [
+          1000000,
+          1,
+          1
+        ],
+        "units": {
+          "book": "book/X",
+          "transport": "custody/food"
+        },
+        "updates": {
+          "book": {
+            "goods_total": {
+              "food": 2,
+              "tool": 1
+            },
+            "money": {
+              "b|X": 10,
+              "b|Y": 9,
+              "c|X": 10,
+              "s|X": 0
+            },
+            "money_total": {
+              "X": 20,
+              "Y": 9
+            },
+            "orders": {
+              "o1": {
+                "buyer": "b",
+                "currency": "X",
+                "good": "food",
+                "id": "o1",
+                "price": 3,
+                "qty": 2,
+                "seller": "s",
+                "state": "transit"
+              }
+            },
+            "seen": [
+              "reserve",
+              "dispatch"
+            ],
+            "stock": {
+              "b|food": 0,
+              "c|food": 0,
+              "s|food": 0,
+              "s|tool": 1
+            },
+            "tick": 1000000,
+            "version": 2
+          },
+          "transport": {
+            "custody": {},
+            "energy": 15,
+            "links": {
+              "ab": {
+                "available": true,
+                "capacity": 2,
+                "duration": 1,
+                "end": "b",
+                "energy": 2,
+                "loss": 0,
+                "start": "a"
+              },
+              "bc": {
+                "available": true,
+                "capacity": 2,
+                "duration": 2,
+                "end": "c",
+                "energy": 3,
+                "loss": 0,
+                "start": "b"
+              }
+            },
+            "lost": 0,
+            "tick": 0,
+            "trips": {
+              "o1": {
+                "admission_tick": 0,
+                "cargo": "o1",
+                "destination": "c",
+                "loss": 0,
+                "quantity": 2,
+                "remaining": 3,
+                "route": [
+                  "ab",
+                  "bc"
+                ]
+              }
+            }
+          }
+        },
+        "valid_until": [
+          1000000,
+          1,
+          3
+        ]
+      },
+      "time": [
+        1000000,
+        1,
+        3
+      ]
+    },
+    {
+      "after": {
+        "authority_transfers": [],
+        "cells": {
+          "book": {
+            "epoch": 0,
+            "owner": "F",
+            "since_us": 0,
+            "unit": "book/X",
+            "value": {
+              "goods_total": {
+                "food": 2,
+                "tool": 1
+              },
+              "money": {
+                "b|X": 10,
+                "b|Y": 9,
+                "c|X": 10,
+                "s|X": 0
+              },
+              "money_total": {
+                "X": 20,
+                "Y": 9
+              },
+              "orders": {
+                "o1": {
+                  "buyer": "b",
+                  "currency": "X",
+                  "good": "food",
+                  "id": "o1",
+                  "price": 3,
+                  "qty": 2,
+                  "seller": "s",
+                  "state": "transit"
+                }
+              },
+              "seen": [
+                "reserve",
+                "dispatch"
+              ],
+              "stock": {
+                "b|food": 0,
+                "c|food": 0,
+                "s|food": 0,
+                "s|tool": 1
+              },
+              "tick": 1000000,
+              "version": 2
+            },
+            "version": 2
+          },
+          "mandate": {
+            "epoch": 0,
+            "owner": "G",
+            "since_us": 0,
+            "unit": "institutional-record",
+            "value": {
+              "mandates": {
+                "m": {
+                  "agent": "b",
+                  "end": 10000000,
+                  "parent": null,
+                  "principal": "registry",
+                  "root_authorized": true,
+                  "scope": [
+                    [
+                      "purchase",
+                      "j",
+                      "food"
+                    ]
+                  ],
+                  "start": 0
+                }
+              },
+              "version": 0
+            },
+            "version": 0
+          },
+          "transport": {
+            "epoch": 0,
+            "owner": "H",
+            "since_us": 0,
+            "unit": "custody/food",
+            "value": {
+              "custody": {},
+              "energy": 15,
+              "links": {
+                "ab": {
+                  "available": true,
+                  "capacity": 2,
+                  "duration": 1,
+                  "end": "b",
+                  "energy": 2,
+                  "loss": 0,
+                  "start": "a"
+                },
+                "bc": {
+                  "available": true,
+                  "capacity": 2,
+                  "duration": 2,
+                  "end": "c",
+                  "energy": 3,
+                  "loss": 0,
+                  "start": "b"
+                }
+              },
+              "lost": 0,
+              "tick": 1,
+              "trips": {
+                "o1": {
+                  "admission_tick": 0,
+                  "cargo": "o1",
+                  "destination": "c",
+                  "loss": 0,
+                  "quantity": 2,
+                  "remaining": 2,
+                  "route": [
+                    "ab",
+                    "bc"
+                  ]
+                }
+              }
+            },
+            "version": 2
+          }
+        },
+        "committed": {
+          "dispatch": "438ecb60ac4432ba6869080cbf08bce2c28b2cc71d31be46143e1796583cd5ab",
+          "progress-1": "9caf3390fdf92220681b09be996f0c1ad299b0b18541da08de4f20cd756786fd",
+          "reserve": "79ce2189ebaf316986bfbf77fd7f0e30df290116de1e22704bbe115cecf22617"
+        },
+        "now": [
+          1000000,
+          3,
+          3
+        ],
+        "pending": {
+          "settle:o1": {
+            "due_us": 4000000,
+            "id": "settle:o1",
+            "key": "book"
+          }
+        }
+      },
+      "before": {
+        "authority_transfers": [],
+        "cells": {
+          "book": {
+            "epoch": 0,
+            "owner": "F",
+            "since_us": 0,
+            "unit": "book/X",
+            "value": {
+              "goods_total": {
+                "food": 2,
+                "tool": 1
+              },
+              "money": {
+                "b|X": 10,
+                "b|Y": 9,
+                "c|X": 10,
+                "s|X": 0
+              },
+              "money_total": {
+                "X": 20,
+                "Y": 9
+              },
+              "orders": {
+                "o1": {
+                  "buyer": "b",
+                  "currency": "X",
+                  "good": "food",
+                  "id": "o1",
+                  "price": 3,
+                  "qty": 2,
+                  "seller": "s",
+                  "state": "transit"
+                }
+              },
+              "seen": [
+                "reserve",
+                "dispatch"
+              ],
+              "stock": {
+                "b|food": 0,
+                "c|food": 0,
+                "s|food": 0,
+                "s|tool": 1
+              },
+              "tick": 1000000,
+              "version": 2
+            },
+            "version": 2
+          },
+          "mandate": {
+            "epoch": 0,
+            "owner": "G",
+            "since_us": 0,
+            "unit": "institutional-record",
+            "value": {
+              "mandates": {
+                "m": {
+                  "agent": "b",
+                  "end": 10000000,
+                  "parent": null,
+                  "principal": "registry",
+                  "root_authorized": true,
+                  "scope": [
+                    [
+                      "purchase",
+                      "j",
+                      "food"
+                    ]
+                  ],
+                  "start": 0
+                }
+              },
+              "version": 0
+            },
+            "version": 0
+          },
+          "transport": {
+            "epoch": 0,
+            "owner": "H",
+            "since_us": 0,
+            "unit": "custody/food",
+            "value": {
+              "custody": {},
+              "energy": 15,
+              "links": {
+                "ab": {
+                  "available": true,
+                  "capacity": 2,
+                  "duration": 1,
+                  "end": "b",
+                  "energy": 2,
+                  "loss": 0,
+                  "start": "a"
+                },
+                "bc": {
+                  "available": true,
+                  "capacity": 2,
+                  "duration": 2,
+                  "end": "c",
+                  "energy": 3,
+                  "loss": 0,
+                  "start": "b"
+                }
+              },
+              "lost": 0,
+              "tick": 0,
+              "trips": {
+                "o1": {
+                  "admission_tick": 0,
+                  "cargo": "o1",
+                  "destination": "c",
+                  "loss": 0,
+                  "quantity": 2,
+                  "remaining": 3,
+                  "route": [
+                    "ab",
+                    "bc"
+                  ]
+                }
+              }
+            },
+            "version": 1
+          }
+        },
+        "committed": {
+          "dispatch": "438ecb60ac4432ba6869080cbf08bce2c28b2cc71d31be46143e1796583cd5ab",
+          "reserve": "79ce2189ebaf316986bfbf77fd7f0e30df290116de1e22704bbe115cecf22617"
+        },
+        "now": [
+          1000000,
+          1,
+          3
+        ],
+        "pending": {
+          "settle:o1": {
+            "due_us": 4000000,
+            "id": "settle:o1",
+            "key": "book"
+          }
+        }
+      },
+      "fact": {
+        "kind": "commit",
+        "scope": "market/1/0/1/1/0"
+      },
+      "id": "progress-1",
+      "keywords": {},
+      "operation": "commit",
+      "proposal": {
+        "occurrence": "progress-1",
+        "owners": {
+          "transport": "H"
+        },
+        "reads": {
+          "transport": [
+            1,
+            0
+          ]
+        },
+        "time": [
+          1000000,
+          3,
+          1
+        ],
+        "units": {
+          "transport": "custody/food"
+        },
+        "updates": {
+          "transport": {
+            "custody": {},
+            "energy": 15,
+            "links": {
+              "ab": {
+                "available": true,
+                "capacity": 2,
+                "duration": 1,
+                "end": "b",
+                "energy": 2,
+                "loss": 0,
+                "start": "a"
+              },
+              "bc": {
+                "available": true,
+                "capacity": 2,
+                "duration": 2,
+                "end": "c",
+                "energy": 3,
+                "loss": 0,
+                "start": "b"
+              }
+            },
+            "lost": 0,
+            "tick": 1,
+            "trips": {
+              "o1": {
+                "admission_tick": 0,
+                "cargo": "o1",
+                "destination": "c",
+                "loss": 0,
+                "quantity": 2,
+                "remaining": 2,
+                "route": [
+                  "ab",
+                  "bc"
+                ]
+              }
+            }
+          }
+        },
+        "valid_until": [
+          1000000,
+          3,
+          3
+        ]
+      },
+      "time": [
+        1000000,
+        3,
+        3
+      ]
+    },
+    {
+      "after": {
+        "authority_transfers": [],
+        "cells": {
+          "book": {
+            "epoch": 0,
+            "owner": "F",
+            "since_us": 0,
+            "unit": "book/X",
+            "value": {
+              "goods_total": {
+                "food": 2,
+                "tool": 1
+              },
+              "money": {
+                "b|X": 10,
+                "b|Y": 9,
+                "c|X": 10,
+                "s|X": 0
+              },
+              "money_total": {
+                "X": 20,
+                "Y": 9
+              },
+              "orders": {
+                "o1": {
+                  "buyer": "b",
+                  "currency": "X",
+                  "good": "food",
+                  "id": "o1",
+                  "price": 3,
+                  "qty": 2,
+                  "seller": "s",
+                  "state": "transit"
+                }
+              },
+              "seen": [
+                "reserve",
+                "dispatch"
+              ],
+              "stock": {
+                "b|food": 0,
+                "c|food": 0,
+                "s|food": 0,
+                "s|tool": 1
+              },
+              "tick": 1000000,
+              "version": 2
+            },
+            "version": 2
+          },
+          "mandate": {
+            "epoch": 0,
+            "owner": "G",
+            "since_us": 0,
+            "unit": "institutional-record",
+            "value": {
+              "mandates": {
+                "m": {
+                  "agent": "b",
+                  "end": 10000000,
+                  "notice_at": 4000000,
+                  "parent": null,
+                  "principal": "registry",
+                  "revoked_at": 2000000,
+                  "root_authorized": true,
+                  "scope": [
+                    [
+                      "purchase",
+                      "j",
+                      "food"
+                    ]
+                  ],
+                  "start": 0
+                }
+              },
+              "version": 1
+            },
+            "version": 1
+          },
+          "transport": {
+            "epoch": 0,
+            "owner": "H",
+            "since_us": 0,
+            "unit": "custody/food",
+            "value": {
+              "custody": {},
+              "energy": 15,
+              "links": {
+                "ab": {
+                  "available": true,
+                  "capacity": 2,
+                  "duration": 1,
+                  "end": "b",
+                  "energy": 2,
+                  "loss": 0,
+                  "start": "a"
+                },
+                "bc": {
+                  "available": true,
+                  "capacity": 2,
+                  "duration": 2,
+                  "end": "c",
+                  "energy": 3,
+                  "loss": 0,
+                  "start": "b"
+                }
+              },
+              "lost": 0,
+              "tick": 1,
+              "trips": {
+                "o1": {
+                  "admission_tick": 0,
+                  "cargo": "o1",
+                  "destination": "c",
+                  "loss": 0,
+                  "quantity": 2,
+                  "remaining": 2,
+                  "route": [
+                    "ab",
+                    "bc"
+                  ]
+                }
+              }
+            },
+            "version": 2
+          }
+        },
+        "committed": {
+          "dispatch": "438ecb60ac4432ba6869080cbf08bce2c28b2cc71d31be46143e1796583cd5ab",
+          "late-revoke": "0d97d6b8b9f04d330905a858cc83bf9bdfdcd2f20f0fd316cbc42324be16147e",
+          "progress-1": "9caf3390fdf92220681b09be996f0c1ad299b0b18541da08de4f20cd756786fd",
+          "reserve": "79ce2189ebaf316986bfbf77fd7f0e30df290116de1e22704bbe115cecf22617"
+        },
+        "now": [
+          2000000,
+          0,
+          3
+        ],
+        "pending": {
+          "settle:o1": {
+            "due_us": 4000000,
+            "id": "settle:o1",
+            "key": "book"
+          }
+        }
+      },
+      "before": {
+        "authority_transfers": [],
+        "cells": {
+          "book": {
+            "epoch": 0,
+            "owner": "F",
+            "since_us": 0,
+            "unit": "book/X",
+            "value": {
+              "goods_total": {
+                "food": 2,
+                "tool": 1
+              },
+              "money": {
+                "b|X": 10,
+                "b|Y": 9,
+                "c|X": 10,
+                "s|X": 0
+              },
+              "money_total": {
+                "X": 20,
+                "Y": 9
+              },
+              "orders": {
+                "o1": {
+                  "buyer": "b",
+                  "currency": "X",
+                  "good": "food",
+                  "id": "o1",
+                  "price": 3,
+                  "qty": 2,
+                  "seller": "s",
+                  "state": "transit"
+                }
+              },
+              "seen": [
+                "reserve",
+                "dispatch"
+              ],
+              "stock": {
+                "b|food": 0,
+                "c|food": 0,
+                "s|food": 0,
+                "s|tool": 1
+              },
+              "tick": 1000000,
+              "version": 2
+            },
+            "version": 2
+          },
+          "mandate": {
+            "epoch": 0,
+            "owner": "G",
+            "since_us": 0,
+            "unit": "institutional-record",
+            "value": {
+              "mandates": {
+                "m": {
+                  "agent": "b",
+                  "end": 10000000,
+                  "parent": null,
+                  "principal": "registry",
+                  "root_authorized": true,
+                  "scope": [
+                    [
+                      "purchase",
+                      "j",
+                      "food"
+                    ]
+                  ],
+                  "start": 0
+                }
+              },
+              "version": 0
+            },
+            "version": 0
+          },
+          "transport": {
+            "epoch": 0,
+            "owner": "H",
+            "since_us": 0,
+            "unit": "custody/food",
+            "value": {
+              "custody": {},
+              "energy": 15,
+              "links": {
+                "ab": {
+                  "available": true,
+                  "capacity": 2,
+                  "duration": 1,
+                  "end": "b",
+                  "energy": 2,
+                  "loss": 0,
+                  "start": "a"
+                },
+                "bc": {
+                  "available": true,
+                  "capacity": 2,
+                  "duration": 2,
+                  "end": "c",
+                  "energy": 3,
+                  "loss": 0,
+                  "start": "b"
+                }
+              },
+              "lost": 0,
+              "tick": 1,
+              "trips": {
+                "o1": {
+                  "admission_tick": 0,
+                  "cargo": "o1",
+                  "destination": "c",
+                  "loss": 0,
+                  "quantity": 2,
+                  "remaining": 2,
+                  "route": [
+                    "ab",
+                    "bc"
+                  ]
+                }
+              }
+            },
+            "version": 2
+          }
+        },
+        "committed": {
+          "dispatch": "438ecb60ac4432ba6869080cbf08bce2c28b2cc71d31be46143e1796583cd5ab",
+          "progress-1": "9caf3390fdf92220681b09be996f0c1ad299b0b18541da08de4f20cd756786fd",
+          "reserve": "79ce2189ebaf316986bfbf77fd7f0e30df290116de1e22704bbe115cecf22617"
+        },
+        "now": [
+          1000000,
+          3,
+          3
+        ],
+        "pending": {
+          "settle:o1": {
+            "due_us": 4000000,
+            "id": "settle:o1",
+            "key": "book"
+          }
+        }
+      },
+      "fact": {
+        "kind": "commit",
+        "scope": "market/1/0/1/1/0"
+      },
+      "id": "late-revoke",
+      "keywords": {},
+      "operation": "commit",
+      "proposal": {
+        "occurrence": "late-revoke",
+        "owners": {
+          "mandate": "G"
+        },
+        "reads": {
+          "mandate": [
+            0,
+            0
+          ]
+        },
+        "time": [
+          2000000,
+          0,
+          1
+        ],
+        "units": {
+          "mandate": "institutional-record"
+        },
+        "updates": {
+          "mandate": {
+            "mandates": {
+              "m": {
+                "agent": "b",
+                "end": 10000000,
+                "notice_at": 4000000,
+                "parent": null,
+                "principal": "registry",
+                "revoked_at": 2000000,
+                "root_authorized": true,
+                "scope": [
+                  [
+                    "purchase",
+                    "j",
+                    "food"
+                  ]
+                ],
+                "start": 0
+              }
+            },
+            "version": 1
+          }
+        },
+        "valid_until": [
+          2000000,
+          0,
+          3
+        ]
+      },
+      "time": [
+        2000000,
+        0,
+        3
+      ]
+    },
+    {
+      "after": {
+        "authority_transfers": [],
+        "cells": {
+          "book": {
+            "epoch": 0,
+            "owner": "F",
+            "since_us": 0,
+            "unit": "book/X",
+            "value": {
+              "goods_total": {
+                "food": 2,
+                "tool": 1
+              },
+              "money": {
+                "b|X": 10,
+                "b|Y": 9,
+                "c|X": 10,
+                "s|X": 0
+              },
+              "money_total": {
+                "X": 20,
+                "Y": 9
+              },
+              "orders": {
+                "o1": {
+                  "buyer": "b",
+                  "currency": "X",
+                  "good": "food",
+                  "id": "o1",
+                  "price": 3,
+                  "qty": 2,
+                  "seller": "s",
+                  "state": "transit"
+                }
+              },
+              "seen": [
+                "reserve",
+                "dispatch"
+              ],
+              "stock": {
+                "b|food": 0,
+                "c|food": 0,
+                "s|food": 0,
+                "s|tool": 1
+              },
+              "tick": 1000000,
+              "version": 2
+            },
+            "version": 2
+          },
+          "mandate": {
+            "epoch": 0,
+            "owner": "G",
+            "since_us": 0,
+            "unit": "institutional-record",
+            "value": {
+              "mandates": {
+                "m": {
+                  "agent": "b",
+                  "end": 10000000,
+                  "notice_at": 4000000,
+                  "parent": null,
+                  "principal": "registry",
+                  "revoked_at": 2000000,
+                  "root_authorized": true,
+                  "scope": [
+                    [
+                      "purchase",
+                      "j",
+                      "food"
+                    ]
+                  ],
+                  "start": 0
+                }
+              },
+              "version": 1
+            },
+            "version": 1
+          },
+          "transport": {
+            "epoch": 0,
+            "owner": "H",
+            "since_us": 0,
+            "unit": "custody/food",
+            "value": {
+              "custody": {},
+              "energy": 15,
+              "links": {
+                "ab": {
+                  "available": true,
+                  "capacity": 2,
+                  "duration": 1,
+                  "end": "b",
+                  "energy": 2,
+                  "loss": 0,
+                  "start": "a"
+                },
+                "bc": {
+                  "available": false,
+                  "capacity": 2,
+                  "duration": 2,
+                  "end": "c",
+                  "energy": 3,
+                  "loss": 0,
+                  "start": "b"
+                }
+              },
+              "lost": 0,
+              "tick": 2,
+              "trips": {
+                "o1": {
+                  "admission_tick": 0,
+                  "cargo": "o1",
+                  "destination": "c",
+                  "loss": 0,
+                  "quantity": 2,
+                  "remaining": 2,
+                  "route": [
+                    "ab",
+                    "bc"
+                  ]
+                }
+              }
+            },
+            "version": 3
+          }
+        },
+        "committed": {
+          "dispatch": "438ecb60ac4432ba6869080cbf08bce2c28b2cc71d31be46143e1796583cd5ab",
+          "late-revoke": "0d97d6b8b9f04d330905a858cc83bf9bdfdcd2f20f0fd316cbc42324be16147e",
+          "progress-1": "9caf3390fdf92220681b09be996f0c1ad299b0b18541da08de4f20cd756786fd",
+          "progress-2": "9b1919802a8d548da74d261b28ae3f0803fd665c1e868599348565ccd667ad7b",
+          "reserve": "79ce2189ebaf316986bfbf77fd7f0e30df290116de1e22704bbe115cecf22617"
+        },
+        "now": [
+          2000000,
+          3,
+          3
+        ],
+        "pending": {
+          "settle:o1": {
+            "due_us": 4000000,
+            "id": "settle:o1",
+            "key": "book"
+          }
+        }
+      },
+      "before": {
+        "authority_transfers": [],
+        "cells": {
+          "book": {
+            "epoch": 0,
+            "owner": "F",
+            "since_us": 0,
+            "unit": "book/X",
+            "value": {
+              "goods_total": {
+                "food": 2,
+                "tool": 1
+              },
+              "money": {
+                "b|X": 10,
+                "b|Y": 9,
+                "c|X": 10,
+                "s|X": 0
+              },
+              "money_total": {
+                "X": 20,
+                "Y": 9
+              },
+              "orders": {
+                "o1": {
+                  "buyer": "b",
+                  "currency": "X",
+                  "good": "food",
+                  "id": "o1",
+                  "price": 3,
+                  "qty": 2,
+                  "seller": "s",
+                  "state": "transit"
+                }
+              },
+              "seen": [
+                "reserve",
+                "dispatch"
+              ],
+              "stock": {
+                "b|food": 0,
+                "c|food": 0,
+                "s|food": 0,
+                "s|tool": 1
+              },
+              "tick": 1000000,
+              "version": 2
+            },
+            "version": 2
+          },
+          "mandate": {
+            "epoch": 0,
+            "owner": "G",
+            "since_us": 0,
+            "unit": "institutional-record",
+            "value": {
+              "mandates": {
+                "m": {
+                  "agent": "b",
+                  "end": 10000000,
+                  "notice_at": 4000000,
+                  "parent": null,
+                  "principal": "registry",
+                  "revoked_at": 2000000,
+                  "root_authorized": true,
+                  "scope": [
+                    [
+                      "purchase",
+                      "j",
+                      "food"
+                    ]
+                  ],
+                  "start": 0
+                }
+              },
+              "version": 1
+            },
+            "version": 1
+          },
+          "transport": {
+            "epoch": 0,
+            "owner": "H",
+            "since_us": 0,
+            "unit": "custody/food",
+            "value": {
+              "custody": {},
+              "energy": 15,
+              "links": {
+                "ab": {
+                  "available": true,
+                  "capacity": 2,
+                  "duration": 1,
+                  "end": "b",
+                  "energy": 2,
+                  "loss": 0,
+                  "start": "a"
+                },
+                "bc": {
+                  "available": true,
+                  "capacity": 2,
+                  "duration": 2,
+                  "end": "c",
+                  "energy": 3,
+                  "loss": 0,
+                  "start": "b"
+                }
+              },
+              "lost": 0,
+              "tick": 1,
+              "trips": {
+                "o1": {
+                  "admission_tick": 0,
+                  "cargo": "o1",
+                  "destination": "c",
+                  "loss": 0,
+                  "quantity": 2,
+                  "remaining": 2,
+                  "route": [
+                    "ab",
+                    "bc"
+                  ]
+                }
+              }
+            },
+            "version": 2
+          }
+        },
+        "committed": {
+          "dispatch": "438ecb60ac4432ba6869080cbf08bce2c28b2cc71d31be46143e1796583cd5ab",
+          "late-revoke": "0d97d6b8b9f04d330905a858cc83bf9bdfdcd2f20f0fd316cbc42324be16147e",
+          "progress-1": "9caf3390fdf92220681b09be996f0c1ad299b0b18541da08de4f20cd756786fd",
+          "reserve": "79ce2189ebaf316986bfbf77fd7f0e30df290116de1e22704bbe115cecf22617"
+        },
+        "now": [
+          2000000,
+          0,
+          3
+        ],
+        "pending": {
+          "settle:o1": {
+            "due_us": 4000000,
+            "id": "settle:o1",
+            "key": "book"
+          }
+        }
+      },
+      "fact": {
+        "kind": "commit",
+        "scope": "market/1/0/1/1/0"
+      },
+      "id": "progress-2",
+      "keywords": {},
+      "operation": "commit",
+      "proposal": {
+        "occurrence": "progress-2",
+        "owners": {
+          "transport": "H"
+        },
+        "reads": {
+          "transport": [
+            2,
+            0
+          ]
+        },
+        "time": [
+          2000000,
+          3,
+          1
+        ],
+        "units": {
+          "transport": "custody/food"
+        },
+        "updates": {
+          "transport": {
+            "custody": {},
+            "energy": 15,
+            "links": {
+              "ab": {
+                "available": true,
+                "capacity": 2,
+                "duration": 1,
+                "end": "b",
+                "energy": 2,
+                "loss": 0,
+                "start": "a"
+              },
+              "bc": {
+                "available": false,
+                "capacity": 2,
+                "duration": 2,
+                "end": "c",
+                "energy": 3,
+                "loss": 0,
+                "start": "b"
+              }
+            },
+            "lost": 0,
+            "tick": 2,
+            "trips": {
+              "o1": {
+                "admission_tick": 0,
+                "cargo": "o1",
+                "destination": "c",
+                "loss": 0,
+                "quantity": 2,
+                "remaining": 2,
+                "route": [
+                  "ab",
+                  "bc"
+                ]
+              }
+            }
+          }
+        },
+        "valid_until": [
+          2000000,
+          3,
+          3
+        ]
+      },
+      "time": [
+        2000000,
+        3,
+        3
+      ]
+    },
+    {
+      "after": {
+        "authority_transfers": [
+          {
+            "changes": {
+              "book": {
+                "new_epoch": 1,
+                "owner": "F@compact",
+                "previous_end_us": 2000000,
+                "previous_owner": "F",
+                "prior_start_us": 0
+              },
+              "transport": {
+                "new_epoch": 1,
+                "owner": "H@compact",
+                "previous_end_us": 2000000,
+                "previous_owner": "H",
+                "prior_start_us": 0
+              }
+            },
+            "time": [
+              2000000,
+              4,
+              3
+            ]
+          }
+        ],
+        "cells": {
+          "book": {
+            "epoch": 1,
+            "owner": "F@compact",
+            "since_us": 2000000,
+            "unit": "book/X",
+            "value": {
+              "goods_total": {
+                "food": 2,
+                "tool": 1
+              },
+              "money": {
+                "b|X": 10,
+                "b|Y": 9,
+                "c|X": 10,
+                "s|X": 0
+              },
+              "money_total": {
+                "X": 20,
+                "Y": 9
+              },
+              "orders": {
+                "o1": {
+                  "buyer": "b",
+                  "currency": "X",
+                  "good": "food",
+                  "id": "o1",
+                  "price": 3,
+                  "qty": 2,
+                  "seller": "s",
+                  "state": "transit"
+                }
+              },
+              "seen": [
+                "reserve",
+                "dispatch"
+              ],
+              "stock": {
+                "b|food": 0,
+                "c|food": 0,
+                "s|food": 0,
+                "s|tool": 1
+              },
+              "tick": 1000000,
+              "version": 2
+            },
+            "version": 2
+          },
+          "mandate": {
+            "epoch": 0,
+            "owner": "G",
+            "since_us": 0,
+            "unit": "institutional-record",
+            "value": {
+              "mandates": {
+                "m": {
+                  "agent": "b",
+                  "end": 10000000,
+                  "notice_at": 4000000,
+                  "parent": null,
+                  "principal": "registry",
+                  "revoked_at": 2000000,
+                  "root_authorized": true,
+                  "scope": [
+                    [
+                      "purchase",
+                      "j",
+                      "food"
+                    ]
+                  ],
+                  "start": 0
+                }
+              },
+              "version": 1
+            },
+            "version": 1
+          },
+          "transport": {
+            "epoch": 1,
+            "owner": "H@compact",
+            "since_us": 2000000,
+            "unit": "custody/food",
+            "value": {
+              "custody": {},
+              "energy": 15,
+              "links": {
+                "ab": {
+                  "available": true,
+                  "capacity": 2,
+                  "duration": 1,
+                  "end": "b",
+                  "energy": 2,
+                  "loss": 0,
+                  "start": "a"
+                },
+                "bc": {
+                  "available": false,
+                  "capacity": 2,
+                  "duration": 2,
+                  "end": "c",
+                  "energy": 3,
+                  "loss": 0,
+                  "start": "b"
+                }
+              },
+              "lost": 0,
+              "tick": 2,
+              "trips": {
+                "o1": {
+                  "admission_tick": 0,
+                  "cargo": "o1",
+                  "destination": "c",
+                  "loss": 0,
+                  "quantity": 2,
+                  "remaining": 2,
+                  "route": [
+                    "ab",
+                    "bc"
+                  ]
+                }
+              }
+            },
+            "version": 3
+          }
+        },
+        "committed": {
+          "dispatch": "438ecb60ac4432ba6869080cbf08bce2c28b2cc71d31be46143e1796583cd5ab",
+          "late-revoke": "0d97d6b8b9f04d330905a858cc83bf9bdfdcd2f20f0fd316cbc42324be16147e",
+          "progress-1": "9caf3390fdf92220681b09be996f0c1ad299b0b18541da08de4f20cd756786fd",
+          "progress-2": "9b1919802a8d548da74d261b28ae3f0803fd665c1e868599348565ccd667ad7b",
+          "reserve": "79ce2189ebaf316986bfbf77fd7f0e30df290116de1e22704bbe115cecf22617"
+        },
+        "now": [
+          2000000,
+          4,
+          3
+        ],
+        "pending": {
+          "settle:o1": {
+            "due_us": 4000000,
+            "id": "settle:o1",
+            "key": "book"
+          }
+        }
+      },
+      "before": {
+        "authority_transfers": [],
+        "cells": {
+          "book": {
+            "epoch": 0,
+            "owner": "F",
+            "since_us": 0,
+            "unit": "book/X",
+            "value": {
+              "goods_total": {
+                "food": 2,
+                "tool": 1
+              },
+              "money": {
+                "b|X": 10,
+                "b|Y": 9,
+                "c|X": 10,
+                "s|X": 0
+              },
+              "money_total": {
+                "X": 20,
+                "Y": 9
+              },
+              "orders": {
+                "o1": {
+                  "buyer": "b",
+                  "currency": "X",
+                  "good": "food",
+                  "id": "o1",
+                  "price": 3,
+                  "qty": 2,
+                  "seller": "s",
+                  "state": "transit"
+                }
+              },
+              "seen": [
+                "reserve",
+                "dispatch"
+              ],
+              "stock": {
+                "b|food": 0,
+                "c|food": 0,
+                "s|food": 0,
+                "s|tool": 1
+              },
+              "tick": 1000000,
+              "version": 2
+            },
+            "version": 2
+          },
+          "mandate": {
+            "epoch": 0,
+            "owner": "G",
+            "since_us": 0,
+            "unit": "institutional-record",
+            "value": {
+              "mandates": {
+                "m": {
+                  "agent": "b",
+                  "end": 10000000,
+                  "notice_at": 4000000,
+                  "parent": null,
+                  "principal": "registry",
+                  "revoked_at": 2000000,
+                  "root_authorized": true,
+                  "scope": [
+                    [
+                      "purchase",
+                      "j",
+                      "food"
+                    ]
+                  ],
+                  "start": 0
+                }
+              },
+              "version": 1
+            },
+            "version": 1
+          },
+          "transport": {
+            "epoch": 0,
+            "owner": "H",
+            "since_us": 0,
+            "unit": "custody/food",
+            "value": {
+              "custody": {},
+              "energy": 15,
+              "links": {
+                "ab": {
+                  "available": true,
+                  "capacity": 2,
+                  "duration": 1,
+                  "end": "b",
+                  "energy": 2,
+                  "loss": 0,
+                  "start": "a"
+                },
+                "bc": {
+                  "available": false,
+                  "capacity": 2,
+                  "duration": 2,
+                  "end": "c",
+                  "energy": 3,
+                  "loss": 0,
+                  "start": "b"
+                }
+              },
+              "lost": 0,
+              "tick": 2,
+              "trips": {
+                "o1": {
+                  "admission_tick": 0,
+                  "cargo": "o1",
+                  "destination": "c",
+                  "loss": 0,
+                  "quantity": 2,
+                  "remaining": 2,
+                  "route": [
+                    "ab",
+                    "bc"
+                  ]
+                }
+              }
+            },
+            "version": 3
+          }
+        },
+        "committed": {
+          "dispatch": "438ecb60ac4432ba6869080cbf08bce2c28b2cc71d31be46143e1796583cd5ab",
+          "late-revoke": "0d97d6b8b9f04d330905a858cc83bf9bdfdcd2f20f0fd316cbc42324be16147e",
+          "progress-1": "9caf3390fdf92220681b09be996f0c1ad299b0b18541da08de4f20cd756786fd",
+          "progress-2": "9b1919802a8d548da74d261b28ae3f0803fd665c1e868599348565ccd667ad7b",
+          "reserve": "79ce2189ebaf316986bfbf77fd7f0e30df290116de1e22704bbe115cecf22617"
+        },
+        "now": [
+          2000000,
+          3,
+          3
+        ],
+        "pending": {
+          "settle:o1": {
+            "due_us": 4000000,
+            "id": "settle:o1",
+            "key": "book"
+          }
+        }
+      },
+      "fact": {
+        "kind": "transfer",
+        "scope": "market/1/0/1/1/0"
+      },
+      "id": "p08-boundary-5",
+      "keys": [
+        "book",
+        "transport"
+      ],
+      "microstep": 4,
+      "operation": "transfer",
+      "owners": {
+        "book": "F@compact",
+        "transport": "H@compact"
+      },
+      "tick": 2,
+      "time": [
+        2000000,
+        4,
+        3
+      ]
+    },
+    {
+      "after": {
+        "authority_transfers": [
+          {
+            "changes": {
+              "book": {
+                "new_epoch": 1,
+                "owner": "F@compact",
+                "previous_end_us": 2000000,
+                "previous_owner": "F",
+                "prior_start_us": 0
+              },
+              "transport": {
+                "new_epoch": 1,
+                "owner": "H@compact",
+                "previous_end_us": 2000000,
+                "previous_owner": "H",
+                "prior_start_us": 0
+              }
+            },
+            "time": [
+              2000000,
+              4,
+              3
+            ]
+          }
+        ],
+        "cells": {
+          "book": {
+            "epoch": 1,
+            "owner": "F@compact",
+            "since_us": 2000000,
+            "unit": "book/X",
+            "value": {
+              "goods_total": {
+                "food": 2,
+                "tool": 1
+              },
+              "money": {
+                "b|X": 10,
+                "b|Y": 9,
+                "c|X": 10,
+                "s|X": 0
+              },
+              "money_total": {
+                "X": 20,
+                "Y": 9
+              },
+              "orders": {
+                "o1": {
+                  "buyer": "b",
+                  "currency": "X",
+                  "good": "food",
+                  "id": "o1",
+                  "price": 3,
+                  "qty": 2,
+                  "seller": "s",
+                  "state": "transit"
+                }
+              },
+              "seen": [
+                "reserve",
+                "dispatch"
+              ],
+              "stock": {
+                "b|food": 0,
+                "c|food": 0,
+                "s|food": 0,
+                "s|tool": 1
+              },
+              "tick": 1000000,
+              "version": 2
+            },
+            "version": 2
+          },
+          "mandate": {
+            "epoch": 0,
+            "owner": "G",
+            "since_us": 0,
+            "unit": "institutional-record",
+            "value": {
+              "mandates": {
+                "m": {
+                  "agent": "b",
+                  "end": 10000000,
+                  "notice_at": 4000000,
+                  "parent": null,
+                  "principal": "registry",
+                  "revoked_at": 2000000,
+                  "root_authorized": true,
+                  "scope": [
+                    [
+                      "purchase",
+                      "j",
+                      "food"
+                    ]
+                  ],
+                  "start": 0
+                }
+              },
+              "version": 1
+            },
+            "version": 1
+          },
+          "transport": {
+            "epoch": 1,
+            "owner": "H@compact",
+            "since_us": 2000000,
+            "unit": "custody/food",
+            "value": {
+              "custody": {},
+              "energy": 15,
+              "links": {
+                "ab": {
+                  "available": true,
+                  "capacity": 2,
+                  "duration": 1,
+                  "end": "b",
+                  "energy": 2,
+                  "loss": 0,
+                  "start": "a"
+                },
+                "bc": {
+                  "available": true,
+                  "capacity": 2,
+                  "duration": 2,
+                  "end": "c",
+                  "energy": 3,
+                  "loss": 0,
+                  "start": "b"
+                }
+              },
+              "lost": 0,
+              "tick": 3,
+              "trips": {
+                "o1": {
+                  "admission_tick": 0,
+                  "cargo": "o1",
+                  "destination": "c",
+                  "loss": 0,
+                  "quantity": 2,
+                  "remaining": 1,
+                  "route": [
+                    "ab",
+                    "bc"
+                  ]
+                }
+              }
+            },
+            "version": 4
+          }
+        },
+        "committed": {
+          "dispatch": "438ecb60ac4432ba6869080cbf08bce2c28b2cc71d31be46143e1796583cd5ab",
+          "late-revoke": "0d97d6b8b9f04d330905a858cc83bf9bdfdcd2f20f0fd316cbc42324be16147e",
+          "progress-1": "9caf3390fdf92220681b09be996f0c1ad299b0b18541da08de4f20cd756786fd",
+          "progress-2": "9b1919802a8d548da74d261b28ae3f0803fd665c1e868599348565ccd667ad7b",
+          "progress-3": "db3ccb8e28429a6c546bb1a2d095a7c1f856823420dccc81fadc71f0da4a64f4",
+          "reserve": "79ce2189ebaf316986bfbf77fd7f0e30df290116de1e22704bbe115cecf22617"
+        },
+        "now": [
+          3000000,
+          3,
+          3
+        ],
+        "pending": {
+          "settle:o1": {
+            "due_us": 4000000,
+            "id": "settle:o1",
+            "key": "book"
+          }
+        }
+      },
+      "before": {
+        "authority_transfers": [
+          {
+            "changes": {
+              "book": {
+                "new_epoch": 1,
+                "owner": "F@compact",
+                "previous_end_us": 2000000,
+                "previous_owner": "F",
+                "prior_start_us": 0
+              },
+              "transport": {
+                "new_epoch": 1,
+                "owner": "H@compact",
+                "previous_end_us": 2000000,
+                "previous_owner": "H",
+                "prior_start_us": 0
+              }
+            },
+            "time": [
+              2000000,
+              4,
+              3
+            ]
+          }
+        ],
+        "cells": {
+          "book": {
+            "epoch": 1,
+            "owner": "F@compact",
+            "since_us": 2000000,
+            "unit": "book/X",
+            "value": {
+              "goods_total": {
+                "food": 2,
+                "tool": 1
+              },
+              "money": {
+                "b|X": 10,
+                "b|Y": 9,
+                "c|X": 10,
+                "s|X": 0
+              },
+              "money_total": {
+                "X": 20,
+                "Y": 9
+              },
+              "orders": {
+                "o1": {
+                  "buyer": "b",
+                  "currency": "X",
+                  "good": "food",
+                  "id": "o1",
+                  "price": 3,
+                  "qty": 2,
+                  "seller": "s",
+                  "state": "transit"
+                }
+              },
+              "seen": [
+                "reserve",
+                "dispatch"
+              ],
+              "stock": {
+                "b|food": 0,
+                "c|food": 0,
+                "s|food": 0,
+                "s|tool": 1
+              },
+              "tick": 1000000,
+              "version": 2
+            },
+            "version": 2
+          },
+          "mandate": {
+            "epoch": 0,
+            "owner": "G",
+            "since_us": 0,
+            "unit": "institutional-record",
+            "value": {
+              "mandates": {
+                "m": {
+                  "agent": "b",
+                  "end": 10000000,
+                  "notice_at": 4000000,
+                  "parent": null,
+                  "principal": "registry",
+                  "revoked_at": 2000000,
+                  "root_authorized": true,
+                  "scope": [
+                    [
+                      "purchase",
+                      "j",
+                      "food"
+                    ]
+                  ],
+                  "start": 0
+                }
+              },
+              "version": 1
+            },
+            "version": 1
+          },
+          "transport": {
+            "epoch": 1,
+            "owner": "H@compact",
+            "since_us": 2000000,
+            "unit": "custody/food",
+            "value": {
+              "custody": {},
+              "energy": 15,
+              "links": {
+                "ab": {
+                  "available": true,
+                  "capacity": 2,
+                  "duration": 1,
+                  "end": "b",
+                  "energy": 2,
+                  "loss": 0,
+                  "start": "a"
+                },
+                "bc": {
+                  "available": false,
+                  "capacity": 2,
+                  "duration": 2,
+                  "end": "c",
+                  "energy": 3,
+                  "loss": 0,
+                  "start": "b"
+                }
+              },
+              "lost": 0,
+              "tick": 2,
+              "trips": {
+                "o1": {
+                  "admission_tick": 0,
+                  "cargo": "o1",
+                  "destination": "c",
+                  "loss": 0,
+                  "quantity": 2,
+                  "remaining": 2,
+                  "route": [
+                    "ab",
+                    "bc"
+                  ]
+                }
+              }
+            },
+            "version": 3
+          }
+        },
+        "committed": {
+          "dispatch": "438ecb60ac4432ba6869080cbf08bce2c28b2cc71d31be46143e1796583cd5ab",
+          "late-revoke": "0d97d6b8b9f04d330905a858cc83bf9bdfdcd2f20f0fd316cbc42324be16147e",
+          "progress-1": "9caf3390fdf92220681b09be996f0c1ad299b0b18541da08de4f20cd756786fd",
+          "progress-2": "9b1919802a8d548da74d261b28ae3f0803fd665c1e868599348565ccd667ad7b",
+          "reserve": "79ce2189ebaf316986bfbf77fd7f0e30df290116de1e22704bbe115cecf22617"
+        },
+        "now": [
+          2000000,
+          4,
+          3
+        ],
+        "pending": {
+          "settle:o1": {
+            "due_us": 4000000,
+            "id": "settle:o1",
+            "key": "book"
+          }
+        }
+      },
+      "fact": {
+        "kind": "commit",
+        "scope": "market/1/0/1/1/0"
+      },
+      "id": "progress-3",
+      "keywords": {},
+      "operation": "commit",
+      "proposal": {
+        "occurrence": "progress-3",
+        "owners": {
+          "transport": "H@compact"
+        },
+        "reads": {
+          "transport": [
+            3,
+            1
+          ]
+        },
+        "time": [
+          3000000,
+          3,
+          1
+        ],
+        "units": {
+          "transport": "custody/food"
+        },
+        "updates": {
+          "transport": {
+            "custody": {},
+            "energy": 15,
+            "links": {
+              "ab": {
+                "available": true,
+                "capacity": 2,
+                "duration": 1,
+                "end": "b",
+                "energy": 2,
+                "loss": 0,
+                "start": "a"
+              },
+              "bc": {
+                "available": true,
+                "capacity": 2,
+                "duration": 2,
+                "end": "c",
+                "energy": 3,
+                "loss": 0,
+                "start": "b"
+              }
+            },
+            "lost": 0,
+            "tick": 3,
+            "trips": {
+              "o1": {
+                "admission_tick": 0,
+                "cargo": "o1",
+                "destination": "c",
+                "loss": 0,
+                "quantity": 2,
+                "remaining": 1,
+                "route": [
+                  "ab",
+                  "bc"
+                ]
+              }
+            }
+          }
+        },
+        "valid_until": [
+          3000000,
+          3,
+          3
+        ]
+      },
+      "time": [
+        3000000,
+        3,
+        3
+      ]
+    },
+    {
+      "after": {
+        "authority_transfers": [
+          {
+            "changes": {
+              "book": {
+                "new_epoch": 1,
+                "owner": "F@compact",
+                "previous_end_us": 2000000,
+                "previous_owner": "F",
+                "prior_start_us": 0
+              },
+              "transport": {
+                "new_epoch": 1,
+                "owner": "H@compact",
+                "previous_end_us": 2000000,
+                "previous_owner": "H",
+                "prior_start_us": 0
+              }
+            },
+            "time": [
+              2000000,
+              4,
+              3
+            ]
+          }
+        ],
+        "cells": {
+          "book": {
+            "epoch": 1,
+            "owner": "F@compact",
+            "since_us": 2000000,
+            "unit": "book/X",
+            "value": {
+              "goods_total": {
+                "food": 2,
+                "tool": 1
+              },
+              "money": {
+                "b|X": 10,
+                "b|Y": 9,
+                "c|X": 10,
+                "s|X": 0
+              },
+              "money_total": {
+                "X": 20,
+                "Y": 9
+              },
+              "orders": {
+                "o1": {
+                  "buyer": "b",
+                  "currency": "X",
+                  "good": "food",
+                  "id": "o1",
+                  "price": 3,
+                  "qty": 2,
+                  "seller": "s",
+                  "state": "transit"
+                }
+              },
+              "seen": [
+                "reserve",
+                "dispatch"
+              ],
+              "stock": {
+                "b|food": 0,
+                "c|food": 0,
+                "s|food": 0,
+                "s|tool": 1
+              },
+              "tick": 1000000,
+              "version": 2
+            },
+            "version": 2
+          },
+          "mandate": {
+            "epoch": 0,
+            "owner": "G",
+            "since_us": 0,
+            "unit": "institutional-record",
+            "value": {
+              "mandates": {
+                "m": {
+                  "agent": "b",
+                  "end": 10000000,
+                  "notice_at": 4000000,
+                  "parent": null,
+                  "principal": "registry",
+                  "revoked_at": 2000000,
+                  "root_authorized": true,
+                  "scope": [
+                    [
+                      "purchase",
+                      "j",
+                      "food"
+                    ]
+                  ],
+                  "start": 0
+                }
+              },
+              "version": 1
+            },
+            "version": 1
+          },
+          "transport": {
+            "epoch": 1,
+            "owner": "H@compact",
+            "since_us": 2000000,
+            "unit": "custody/food",
+            "value": {
+              "custody": {
+                "o1": [
+                  "c",
+                  2
+                ]
+              },
+              "energy": 15,
+              "links": {
+                "ab": {
+                  "available": true,
+                  "capacity": 2,
+                  "duration": 1,
+                  "end": "b",
+                  "energy": 2,
+                  "loss": 0,
+                  "start": "a"
+                },
+                "bc": {
+                  "available": true,
+                  "capacity": 2,
+                  "duration": 2,
+                  "end": "c",
+                  "energy": 3,
+                  "loss": 0,
+                  "start": "b"
+                }
+              },
+              "lost": 0,
+              "tick": 4,
+              "trips": {}
+            },
+            "version": 5
+          }
+        },
+        "committed": {
+          "dispatch": "438ecb60ac4432ba6869080cbf08bce2c28b2cc71d31be46143e1796583cd5ab",
+          "late-revoke": "0d97d6b8b9f04d330905a858cc83bf9bdfdcd2f20f0fd316cbc42324be16147e",
+          "progress-1": "9caf3390fdf92220681b09be996f0c1ad299b0b18541da08de4f20cd756786fd",
+          "progress-2": "9b1919802a8d548da74d261b28ae3f0803fd665c1e868599348565ccd667ad7b",
+          "progress-3": "db3ccb8e28429a6c546bb1a2d095a7c1f856823420dccc81fadc71f0da4a64f4",
+          "progress-4": "2c8249cb221f79d3a5b3fd3e849cc86bd7a1247347284d48f4bdbcc24b85d1de",
+          "reserve": "79ce2189ebaf316986bfbf77fd7f0e30df290116de1e22704bbe115cecf22617"
+        },
+        "now": [
+          4000000,
+          3,
+          3
+        ],
+        "pending": {
+          "settle:o1": {
+            "due_us": 4000000,
+            "id": "settle:o1",
+            "key": "book"
+          }
+        }
+      },
+      "before": {
+        "authority_transfers": [
+          {
+            "changes": {
+              "book": {
+                "new_epoch": 1,
+                "owner": "F@compact",
+                "previous_end_us": 2000000,
+                "previous_owner": "F",
+                "prior_start_us": 0
+              },
+              "transport": {
+                "new_epoch": 1,
+                "owner": "H@compact",
+                "previous_end_us": 2000000,
+                "previous_owner": "H",
+                "prior_start_us": 0
+              }
+            },
+            "time": [
+              2000000,
+              4,
+              3
+            ]
+          }
+        ],
+        "cells": {
+          "book": {
+            "epoch": 1,
+            "owner": "F@compact",
+            "since_us": 2000000,
+            "unit": "book/X",
+            "value": {
+              "goods_total": {
+                "food": 2,
+                "tool": 1
+              },
+              "money": {
+                "b|X": 10,
+                "b|Y": 9,
+                "c|X": 10,
+                "s|X": 0
+              },
+              "money_total": {
+                "X": 20,
+                "Y": 9
+              },
+              "orders": {
+                "o1": {
+                  "buyer": "b",
+                  "currency": "X",
+                  "good": "food",
+                  "id": "o1",
+                  "price": 3,
+                  "qty": 2,
+                  "seller": "s",
+                  "state": "transit"
+                }
+              },
+              "seen": [
+                "reserve",
+                "dispatch"
+              ],
+              "stock": {
+                "b|food": 0,
+                "c|food": 0,
+                "s|food": 0,
+                "s|tool": 1
+              },
+              "tick": 1000000,
+              "version": 2
+            },
+            "version": 2
+          },
+          "mandate": {
+            "epoch": 0,
+            "owner": "G",
+            "since_us": 0,
+            "unit": "institutional-record",
+            "value": {
+              "mandates": {
+                "m": {
+                  "agent": "b",
+                  "end": 10000000,
+                  "notice_at": 4000000,
+                  "parent": null,
+                  "principal": "registry",
+                  "revoked_at": 2000000,
+                  "root_authorized": true,
+                  "scope": [
+                    [
+                      "purchase",
+                      "j",
+                      "food"
+                    ]
+                  ],
+                  "start": 0
+                }
+              },
+              "version": 1
+            },
+            "version": 1
+          },
+          "transport": {
+            "epoch": 1,
+            "owner": "H@compact",
+            "since_us": 2000000,
+            "unit": "custody/food",
+            "value": {
+              "custody": {},
+              "energy": 15,
+              "links": {
+                "ab": {
+                  "available": true,
+                  "capacity": 2,
+                  "duration": 1,
+                  "end": "b",
+                  "energy": 2,
+                  "loss": 0,
+                  "start": "a"
+                },
+                "bc": {
+                  "available": true,
+                  "capacity": 2,
+                  "duration": 2,
+                  "end": "c",
+                  "energy": 3,
+                  "loss": 0,
+                  "start": "b"
+                }
+              },
+              "lost": 0,
+              "tick": 3,
+              "trips": {
+                "o1": {
+                  "admission_tick": 0,
+                  "cargo": "o1",
+                  "destination": "c",
+                  "loss": 0,
+                  "quantity": 2,
+                  "remaining": 1,
+                  "route": [
+                    "ab",
+                    "bc"
+                  ]
+                }
+              }
+            },
+            "version": 4
+          }
+        },
+        "committed": {
+          "dispatch": "438ecb60ac4432ba6869080cbf08bce2c28b2cc71d31be46143e1796583cd5ab",
+          "late-revoke": "0d97d6b8b9f04d330905a858cc83bf9bdfdcd2f20f0fd316cbc42324be16147e",
+          "progress-1": "9caf3390fdf92220681b09be996f0c1ad299b0b18541da08de4f20cd756786fd",
+          "progress-2": "9b1919802a8d548da74d261b28ae3f0803fd665c1e868599348565ccd667ad7b",
+          "progress-3": "db3ccb8e28429a6c546bb1a2d095a7c1f856823420dccc81fadc71f0da4a64f4",
+          "reserve": "79ce2189ebaf316986bfbf77fd7f0e30df290116de1e22704bbe115cecf22617"
+        },
+        "now": [
+          3000000,
+          3,
+          3
+        ],
+        "pending": {
+          "settle:o1": {
+            "due_us": 4000000,
+            "id": "settle:o1",
+            "key": "book"
+          }
+        }
+      },
+      "fact": {
+        "kind": "commit",
+        "scope": "market/1/0/1/1/0"
+      },
+      "id": "progress-4",
+      "keywords": {},
+      "operation": "commit",
+      "proposal": {
+        "occurrence": "progress-4",
+        "owners": {
+          "transport": "H@compact"
+        },
+        "reads": {
+          "transport": [
+            4,
+            1
+          ]
+        },
+        "time": [
+          4000000,
+          3,
+          1
+        ],
+        "units": {
+          "transport": "custody/food"
+        },
+        "updates": {
+          "transport": {
+            "custody": {
+              "o1": [
+                "c",
+                2
+              ]
+            },
+            "energy": 15,
+            "links": {
+              "ab": {
+                "available": true,
+                "capacity": 2,
+                "duration": 1,
+                "end": "b",
+                "energy": 2,
+                "loss": 0,
+                "start": "a"
+              },
+              "bc": {
+                "available": true,
+                "capacity": 2,
+                "duration": 2,
+                "end": "c",
+                "energy": 3,
+                "loss": 0,
+                "start": "b"
+              }
+            },
+            "lost": 0,
+            "tick": 4,
+            "trips": {}
+          }
+        },
+        "valid_until": [
+          4000000,
+          3,
+          3
+        ]
+      },
+      "time": [
+        4000000,
+        3,
+        3
+      ]
+    },
+    {
+      "after": {
+        "authority_transfers": [
+          {
+            "changes": {
+              "book": {
+                "new_epoch": 1,
+                "owner": "F@compact",
+                "previous_end_us": 2000000,
+                "previous_owner": "F",
+                "prior_start_us": 0
+              },
+              "transport": {
+                "new_epoch": 1,
+                "owner": "H@compact",
+                "previous_end_us": 2000000,
+                "previous_owner": "H",
+                "prior_start_us": 0
+              }
+            },
+            "time": [
+              2000000,
+              4,
+              3
+            ]
+          }
+        ],
+        "cells": {
+          "book": {
+            "epoch": 1,
+            "owner": "F@compact",
+            "since_us": 2000000,
+            "unit": "book/X",
+            "value": {
+              "goods_total": {
+                "food": 2,
+                "tool": 1
+              },
+              "money": {
+                "b|X": 4,
+                "b|Y": 9,
+                "c|X": 10,
+                "s|X": 6
+              },
+              "money_total": {
+                "X": 20,
+                "Y": 9
+              },
+              "orders": {
+                "o1": {
+                  "buyer": "b",
+                  "currency": "X",
+                  "good": "food",
+                  "id": "o1",
+                  "price": 3,
+                  "qty": 2,
+                  "seller": "s",
+                  "state": "delivered"
+                }
+              },
+              "seen": [
+                "reserve",
+                "dispatch",
+                "settle"
+              ],
+              "stock": {
+                "b|food": 2,
+                "c|food": 0,
+                "s|food": 0,
+                "s|tool": 1
+              },
+              "tick": 5000000,
+              "version": 3
+            },
+            "version": 3
+          },
+          "mandate": {
+            "epoch": 0,
+            "owner": "G",
+            "since_us": 0,
+            "unit": "institutional-record",
+            "value": {
+              "mandates": {
+                "m": {
+                  "agent": "b",
+                  "end": 10000000,
+                  "notice_at": 4000000,
+                  "parent": null,
+                  "principal": "registry",
+                  "revoked_at": 2000000,
+                  "root_authorized": true,
+                  "scope": [
+                    [
+                      "purchase",
+                      "j",
+                      "food"
+                    ]
+                  ],
+                  "start": 0
+                }
+              },
+              "version": 1
+            },
+            "version": 1
+          },
+          "transport": {
+            "epoch": 1,
+            "owner": "H@compact",
+            "since_us": 2000000,
+            "unit": "custody/food",
+            "value": {
+              "custody": {
+                "o1": [
+                  "c",
+                  2
+                ]
+              },
+              "energy": 15,
+              "links": {
+                "ab": {
+                  "available": true,
+                  "capacity": 2,
+                  "duration": 1,
+                  "end": "b",
+                  "energy": 2,
+                  "loss": 0,
+                  "start": "a"
+                },
+                "bc": {
+                  "available": true,
+                  "capacity": 2,
+                  "duration": 2,
+                  "end": "c",
+                  "energy": 3,
+                  "loss": 0,
+                  "start": "b"
+                }
+              },
+              "lost": 0,
+              "tick": 4,
+              "trips": {}
+            },
+            "version": 5
+          }
+        },
+        "committed": {
+          "dispatch": "438ecb60ac4432ba6869080cbf08bce2c28b2cc71d31be46143e1796583cd5ab",
+          "late-revoke": "0d97d6b8b9f04d330905a858cc83bf9bdfdcd2f20f0fd316cbc42324be16147e",
+          "progress-1": "9caf3390fdf92220681b09be996f0c1ad299b0b18541da08de4f20cd756786fd",
+          "progress-2": "9b1919802a8d548da74d261b28ae3f0803fd665c1e868599348565ccd667ad7b",
+          "progress-3": "db3ccb8e28429a6c546bb1a2d095a7c1f856823420dccc81fadc71f0da4a64f4",
+          "progress-4": "2c8249cb221f79d3a5b3fd3e849cc86bd7a1247347284d48f4bdbcc24b85d1de",
+          "reserve": "79ce2189ebaf316986bfbf77fd7f0e30df290116de1e22704bbe115cecf22617",
+          "settle": "dbd4f231ffa52af4f76684b2aea57796565ed1d60eb19081fad8ecf8ae0d61a7"
+        },
+        "now": [
+          5000000,
+          0,
+          3
+        ],
+        "pending": {}
+      },
+      "before": {
+        "authority_transfers": [
+          {
+            "changes": {
+              "book": {
+                "new_epoch": 1,
+                "owner": "F@compact",
+                "previous_end_us": 2000000,
+                "previous_owner": "F",
+                "prior_start_us": 0
+              },
+              "transport": {
+                "new_epoch": 1,
+                "owner": "H@compact",
+                "previous_end_us": 2000000,
+                "previous_owner": "H",
+                "prior_start_us": 0
+              }
+            },
+            "time": [
+              2000000,
+              4,
+              3
+            ]
+          }
+        ],
+        "cells": {
+          "book": {
+            "epoch": 1,
+            "owner": "F@compact",
+            "since_us": 2000000,
+            "unit": "book/X",
+            "value": {
+              "goods_total": {
+                "food": 2,
+                "tool": 1
+              },
+              "money": {
+                "b|X": 10,
+                "b|Y": 9,
+                "c|X": 10,
+                "s|X": 0
+              },
+              "money_total": {
+                "X": 20,
+                "Y": 9
+              },
+              "orders": {
+                "o1": {
+                  "buyer": "b",
+                  "currency": "X",
+                  "good": "food",
+                  "id": "o1",
+                  "price": 3,
+                  "qty": 2,
+                  "seller": "s",
+                  "state": "transit"
+                }
+              },
+              "seen": [
+                "reserve",
+                "dispatch"
+              ],
+              "stock": {
+                "b|food": 0,
+                "c|food": 0,
+                "s|food": 0,
+                "s|tool": 1
+              },
+              "tick": 1000000,
+              "version": 2
+            },
+            "version": 2
+          },
+          "mandate": {
+            "epoch": 0,
+            "owner": "G",
+            "since_us": 0,
+            "unit": "institutional-record",
+            "value": {
+              "mandates": {
+                "m": {
+                  "agent": "b",
+                  "end": 10000000,
+                  "notice_at": 4000000,
+                  "parent": null,
+                  "principal": "registry",
+                  "revoked_at": 2000000,
+                  "root_authorized": true,
+                  "scope": [
+                    [
+                      "purchase",
+                      "j",
+                      "food"
+                    ]
+                  ],
+                  "start": 0
+                }
+              },
+              "version": 1
+            },
+            "version": 1
+          },
+          "transport": {
+            "epoch": 1,
+            "owner": "H@compact",
+            "since_us": 2000000,
+            "unit": "custody/food",
+            "value": {
+              "custody": {
+                "o1": [
+                  "c",
+                  2
+                ]
+              },
+              "energy": 15,
+              "links": {
+                "ab": {
+                  "available": true,
+                  "capacity": 2,
+                  "duration": 1,
+                  "end": "b",
+                  "energy": 2,
+                  "loss": 0,
+                  "start": "a"
+                },
+                "bc": {
+                  "available": true,
+                  "capacity": 2,
+                  "duration": 2,
+                  "end": "c",
+                  "energy": 3,
+                  "loss": 0,
+                  "start": "b"
+                }
+              },
+              "lost": 0,
+              "tick": 4,
+              "trips": {}
+            },
+            "version": 5
+          }
+        },
+        "committed": {
+          "dispatch": "438ecb60ac4432ba6869080cbf08bce2c28b2cc71d31be46143e1796583cd5ab",
+          "late-revoke": "0d97d6b8b9f04d330905a858cc83bf9bdfdcd2f20f0fd316cbc42324be16147e",
+          "progress-1": "9caf3390fdf92220681b09be996f0c1ad299b0b18541da08de4f20cd756786fd",
+          "progress-2": "9b1919802a8d548da74d261b28ae3f0803fd665c1e868599348565ccd667ad7b",
+          "progress-3": "db3ccb8e28429a6c546bb1a2d095a7c1f856823420dccc81fadc71f0da4a64f4",
+          "progress-4": "2c8249cb221f79d3a5b3fd3e849cc86bd7a1247347284d48f4bdbcc24b85d1de",
+          "reserve": "79ce2189ebaf316986bfbf77fd7f0e30df290116de1e22704bbe115cecf22617"
+        },
+        "now": [
+          4000000,
+          3,
+          3
+        ],
+        "pending": {
+          "settle:o1": {
+            "due_us": 4000000,
+            "id": "settle:o1",
+            "key": "book"
+          }
+        }
+      },
+      "fact": {
+        "kind": "commit",
+        "scope": "market/1/0/1/1/0"
+      },
+      "id": "settle",
+      "keywords": {
+        "finish": "settle:o1"
+      },
+      "operation": "commit",
+      "proposal": {
+        "occurrence": "settle",
+        "owners": {
+          "book": "F@compact"
+        },
+        "reads": {
+          "book": [
+            2,
+            1
+          ],
+          "transport": [
+            5,
+            1
+          ]
+        },
+        "time": [
+          5000000,
+          0,
+          1
+        ],
+        "units": {
+          "book": "book/X"
+        },
+        "updates": {
+          "book": {
+            "goods_total": {
+              "food": 2,
+              "tool": 1
+            },
+            "money": {
+              "b|X": 4,
+              "b|Y": 9,
+              "c|X": 10,
+              "s|X": 6
+            },
+            "money_total": {
+              "X": 20,
+              "Y": 9
+            },
+            "orders": {
+              "o1": {
+                "buyer": "b",
+                "currency": "X",
+                "good": "food",
+                "id": "o1",
+                "price": 3,
+                "qty": 2,
+                "seller": "s",
+                "state": "delivered"
+              }
+            },
+            "seen": [
+              "reserve",
+              "dispatch",
+              "settle"
+            ],
+            "stock": {
+              "b|food": 2,
+              "c|food": 0,
+              "s|food": 0,
+              "s|tool": 1
+            },
+            "tick": 5000000,
+            "version": 3
+          }
+        },
+        "valid_until": [
+          5000000,
+          0,
+          3
+        ]
+      },
+      "time": [
+        5000000,
+        0,
+        3
+      ]
+    }
+  ]
+}

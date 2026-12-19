@@ -1,0 +1,55 @@
+{
+  "instructions_version": "0.0.6",
+  "from": {
+    "job": "P08",
+    "version": "v2",
+    "effective_path": "audit/evidence/lh-run-P08-v2-2026-12-19"
+  },
+  "consumer": "P09",
+  "keep": [
+    "P08-V1-D01",
+    "P08-V1-D02",
+    "G1R",
+    "G2 v2",
+    "P04-V2-D01/D02",
+    "P05-J scoped evidence",
+    "P07 contested vacancy negative witness"
+  ],
+  "contracts": [
+    "persistence_contract.md",
+    "migration_spec.json",
+    "decision_P08.md"
+  ],
+  "charges": [
+    "scripts/preregistration.json",
+    "benchmark_P08.csv",
+    "cost_model.json",
+    "evidence/raw/p05j_commands.json",
+    "evidence/raw/p07_inquiry.json",
+    "evidence/raw/horizon_runs.json"
+  ],
+  "proofs": [
+    "evidence/raw/checks.json",
+    "evidence/raw/crash_trials.json",
+    "evidence/raw/native_runs.json",
+    "evidence/raw/p07_counterexample.json",
+    "evidence/raw/p06.json",
+    "input_lock.json",
+    "gate_receipt.json",
+    "counterexamples.jsonl",
+    "evidence/raw/p06v2.json",
+    "evidence/replay_comparison.json"
+  ],
+  "next": [
+    "Use original authority and priority contracts for new linked production instances.",
+    "Make the contested vacancy witness visible as an open D2 family.",
+    "Repeat paired P07 actor-view/causal timing test before changing scheduler or archive formats."
+  ],
+  "open": [
+    "Full checkpointed world trajectory with actual port instances",
+    "Bounded R2 per intervention",
+    "Full engine D3",
+    "Multihost and OS/power fault",
+    "Production load, cold archive and human play"
+  ]
+}

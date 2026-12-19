@@ -1,0 +1,199 @@
+{
+  "P06": [
+    {
+      "prompt": 1,
+      "action": "preparation",
+      "producer": "Codex",
+      "output": [
+        "LH_<CHANTIER>_research_input_vN.md",
+        "LH_<CHANTIER>_input_manifest_vN.json",
+        "LH_<CHANTIER>_missing_inputs_vN.md",
+        "LH_<CHANTIER>_input_lock_vN.json",
+        "individually named readable annexes; existing Git aliases preserved"
+      ],
+      "status": "conditionnel",
+      "human": "Aucune sauf source privée inaccessible",
+      "sources": {
+        "G2": {
+          "producer": "P02 v2",
+          "sha": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+          "status": "PARTIAL structurel, pas de sélection finale"
+        },
+        "G1R": {
+          "producer": "P03-R",
+          "sha": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+          "status": "ratifié dans son périmètre, pas certification générale"
+        },
+        "P04v2": {
+          "producer": "P04 v2",
+          "sha": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+          "status": "restauration vérifiée, PARTIAL"
+        },
+        "I": {
+          "producer": "P05-I",
+          "sha": null,
+          "status": "sorties attendues ; chercher livraison réelle, ne pas inventer de SHA"
+        },
+        "A": {
+          "producer": "P05-A v1",
+          "sha": "3a3dff9df55066be1287bedd8a64058341e0e842",
+          "status": "50/50 fichiers du manifeste historique publiés ou reconstituables ; qualification PARTIAL"
+        },
+        "E": {
+          "producer": "P05-E v1",
+          "sha": "01f0bf3d47806aa5b16a3dccc0cd31b43c23d60d",
+          "status": "publication incomplète"
+        },
+        "F": {
+          "producer": "P05-F",
+          "sha": null,
+          "status": "sorties attendues ; chercher livraison réelle, ne pas inventer de SHA"
+        },
+        "G": {
+          "producer": "P05-G",
+          "sha": null,
+          "status": "sorties attendues ; chercher livraison réelle, ne pas inventer de SHA"
+        },
+        "H": {
+          "producer": "P05-H",
+          "sha": null,
+          "status": "sorties attendues ; chercher livraison réelle, ne pas inventer de SHA"
+        },
+        "J": {
+          "producer": "P05-J",
+          "sha": null,
+          "status": "attendu"
+        }
+      },
+      "scope": "Lots selon ports nécessaires, pas tous bloquants pour recherche préparatoire.",
+      "prerequisite": "vérifier les livraisons et conversations",
+      "location": ""
+    },
+    {
+      "prompt": 2,
+      "action": "analysis_research",
+      "producer": "Recherche approfondie",
+      "output": "analysis_pass1.md",
+      "status": "conditionnel",
+      "human": "Ouvrir les pièces et lancer explicitement",
+      "sources": {
+        "G2": {
+          "producer": "P02 v2",
+          "sha": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+          "status": "PARTIAL structurel, pas de sélection finale"
+        },
+        "G1R": {
+          "producer": "P03-R",
+          "sha": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+          "status": "ratifié dans son périmètre, pas certification générale"
+        },
+        "P04v2": {
+          "producer": "P04 v2",
+          "sha": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+          "status": "restauration vérifiée, PARTIAL"
+        },
+        "I": {
+          "producer": "P05-I",
+          "sha": null,
+          "status": "sorties attendues ; chercher livraison réelle, ne pas inventer de SHA"
+        },
+        "A": {
+          "producer": "P05-A v1",
+          "sha": "3a3dff9df55066be1287bedd8a64058341e0e842",
+          "status": "50/50 fichiers du manifeste historique publiés ou reconstituables ; qualification PARTIAL"
+        },
+        "E": {
+          "producer": "P05-E v1",
+          "sha": "01f0bf3d47806aa5b16a3dccc0cd31b43c23d60d",
+          "status": "publication incomplète"
+        },
+        "F": {
+          "producer": "P05-F",
+          "sha": null,
+          "status": "sorties attendues ; chercher livraison réelle, ne pas inventer de SHA"
+        },
+        "G": {
+          "producer": "P05-G",
+          "sha": null,
+          "status": "sorties attendues ; chercher livraison réelle, ne pas inventer de SHA"
+        },
+        "H": {
+          "producer": "P05-H",
+          "sha": null,
+          "status": "sorties attendues ; chercher livraison réelle, ne pas inventer de SHA"
+        },
+        "J": {
+          "producer": "P05-J",
+          "sha": null,
+          "status": "attendu"
+        }
+      },
+      "scope": "Lots selon ports nécessaires, pas tous bloquants pour recherche préparatoire.",
+      "prerequisite": "preparation",
+      "location": ""
+    },
+    {
+      "prompt": 3,
+      "action": "production",
+      "producer": "Codex",
+      "output": "P06",
+      "status": "conditionnel",
+      "human": "Autoriser après analyse, importer si sans pont",
+      "sources": {
+        "G2": {
+          "producer": "P02 v2",
+          "sha": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+          "status": "PARTIAL structurel, pas de sélection finale"
+        },
+        "G1R": {
+          "producer": "P03-R",
+          "sha": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+          "status": "ratifié dans son périmètre, pas certification générale"
+        },
+        "P04v2": {
+          "producer": "P04 v2",
+          "sha": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+          "status": "restauration vérifiée, PARTIAL"
+        },
+        "I": {
+          "producer": "P05-I",
+          "sha": null,
+          "status": "sorties attendues ; chercher livraison réelle, ne pas inventer de SHA"
+        },
+        "A": {
+          "producer": "P05-A v1",
+          "sha": "3a3dff9df55066be1287bedd8a64058341e0e842",
+          "status": "50/50 fichiers du manifeste historique publiés ou reconstituables ; qualification PARTIAL"
+        },
+        "E": {
+          "producer": "P05-E v1",
+          "sha": "01f0bf3d47806aa5b16a3dccc0cd31b43c23d60d",
+          "status": "publication incomplète"
+        },
+        "F": {
+          "producer": "P05-F",
+          "sha": null,
+          "status": "sorties attendues ; chercher livraison réelle, ne pas inventer de SHA"
+        },
+        "G": {
+          "producer": "P05-G",
+          "sha": null,
+          "status": "sorties attendues ; chercher livraison réelle, ne pas inventer de SHA"
+        },
+        "H": {
+          "producer": "P05-H",
+          "sha": null,
+          "status": "sorties attendues ; chercher livraison réelle, ne pas inventer de SHA"
+        },
+        "J": {
+          "producer": "P05-J",
+          "sha": null,
+          "status": "attendu"
+        }
+      },
+      "scope": "Lots selon ports nécessaires, pas tous bloquants pour recherche préparatoire.",
+      "prerequisite": "analysis_research",
+      "location": ""
+    }
+  ]
+}

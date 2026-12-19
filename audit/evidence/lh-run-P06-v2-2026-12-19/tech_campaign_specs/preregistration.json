@@ -1,0 +1,53 @@
+{
+  "profile": "P06.V2.fixture.1",
+  "qualification": "SYNTHETIC_CONDITIONAL_ONLY",
+  "horizons": [100, 200],
+  "seeds": [24001,24002,24003,24004,24005,24006,24007,24008,24009,24010,24011,24012,24013,24014,24015,24016],
+  "observation": "Two observations of each continuous run. Horizon is never a project input.",
+  "scenarios": [
+    "reference", "large", "elite", "technical", "biology", "rivalry",
+    "private", "private_exit", "loss", "mentoring", "constrained", "interrupted",
+    "abandon", "stagnation", "no_route"
+  ],
+  "fixture": {
+    "annual_credits": 12,
+    "education_credits": 2,
+    "biology_transfer": 2,
+    "education_delay": 4,
+    "departure": 34,
+    "private_exit": 40,
+    "pause": [20, 32],
+    "withdrawal": 46,
+    "threshold_quanta": 4096,
+    "base_rate_denominator": 28,
+    "stagnation_divisor": 100,
+    "training_threshold": "1/2",
+    "replication_positive_out_of_8": 6,
+    "attempt_limit": 3,
+    "prototype_credits": 6,
+    "sites": ["N", "S"],
+    "projects": [
+      {"id":"school-method","uid":"p02:109fea3e3ec05593","actor":"faculty","domain":"science","credits":2,"groups":[["archive"]]},
+      {"id":"workshop","uid":"p02:e550a13e26388f36","actor":"coop","domain":"technical","credits":3,"groups":[["power"],["bench","partner"]]},
+      {"id":"terminal","uid":"p02:07bfcd3e39a9b432","actor":"port","domain":"technical","credits":2,"groups":[["route"],["handling"]]},
+      {"id":"public-bio","uid":"p02:3499c625cf5a4ac8","actor":"faculty","domain":"biology","credits":2,"groups":[["equipment"],["research_right"]]},
+      {"id":"parallel-bio","uid":"p02:3499c625cf5a4ac8","actor":"firm","domain":"biology","credits":2,"groups":[["equipment","partner"],["research_right"]]}
+    ]
+  },
+  "metrics": ["credits committed/unspent", "attempts", "independent evidence", "first candidate/validation/prototype/use", "local outage and maintenance", "training/attrition", "pending and censored",
+    "capability-years by site", "paired horizon differences", "research priority and project identity", "play actions and reasons"],
+  "invariants": [
+    "OR substitutes within every AND group, open documentary relations are never enforced",
+    "enrollment, actual practice, expected windows and competence are independently checked",
+    "exact reservation conservation and one admission per actor and seat",
+    "no same-time callback from eligible view to enrollment",
+    "stale or foreign rights/proof and dependent duplicate evidence cannot authorize a new consequence",
+    "paused interval preserves threshold and residual, new attempt has a distinct address",
+    "active transport interruption preserves obligation, custody, and quantities",
+    "load rejects incomplete anchored checkpoint and mixed key ownership",
+    "micro versus compressed representation is admitted only under equivalence on tested intervention",
+    "archive knowledge alone cannot supply practitioners or grant adoption"
+  ],
+  "rejection": "Any hard invariant failure rejects the relevant profile. Difficulty, latency, resource costs and corroboration probabilities are chosen experiment parameters. Paired differences are descriptive within the declared synthetic scenarios.",
+  "out_of_scope": ["human sessions", "new empirical estimates", "complete native engine", "production R2 budgets", "clinical effect"]
+}

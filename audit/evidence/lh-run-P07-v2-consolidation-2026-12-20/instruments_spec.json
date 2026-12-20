@@ -1,0 +1,147 @@
+{
+  "causal_role": "audit only",
+  "correction_source": "35h §12.6 and P07-R pass1; original retained, no universal score",
+  "human_thresholds": null,
+  "instruments": [
+    {
+      "g2_uid": "p02:c8710fd8bfccdb1e",
+      "historical_35h_verbatim": "<b>I1. Rejeu byte-exact.</b> $B(g,L)=H(\\mathrm{tr}(g,L))$ pour un couple (code, manifeste) fixé ; test : $B$ identique entre exécutions. Toute divergence est une faute de moteur.",
+      "historical_source": {
+        "blob": "ee24b5f565eab2e40bd163640818cd1c561a8d41",
+        "commit": "e5f50af606d9afde8b4d6b6c6d0f6533011f11c5",
+        "path": "audit/evidence/lh-run-P07-v1-2026-12-19-qualification/evidence/35h-instruments-i1-i10.md"
+      },
+      "human_sessions": 0,
+      "id": "I1",
+      "limitations": "no inference about pleasure",
+      "operationalization": "exact causal state, book, events; fixed profile and replay; 8 paired trajectories and pending support recovery",
+      "status": "PASS_SCOPED"
+    },
+    {
+      "g2_uid": "p02:c8710ed8bfccd96b",
+      "historical_35h_verbatim": "<b>I2. Conservation par périmètre comptable.</b> Pour chaque vecteur conservé $v$ sur un périmètre $P$ :<br />\\$$\\sum_{x\\in P} v_x(t+1)=\\sum_{x\\in P} v_x(t)+E_v(t)-S_v(t),\\qquad \\left|\\text{écart}\\right|\\le\\varepsilon_{\\mathrm{compte}}.$$<br />L'écart au-delà d'$\\varepsilon_{\\mathrm{compte}}$ est une faute de moteur, pas une fuite diégétique.",
+      "historical_source": {
+        "blob": "ee24b5f565eab2e40bd163640818cd1c561a8d41",
+        "commit": "e5f50af606d9afde8b4d6b6c6d0f6533011f11c5",
+        "path": "audit/evidence/lh-run-P07-v1-2026-12-19-qualification/evidence/35h-instruments-i1-i10.md"
+      },
+      "human_sessions": 0,
+      "id": "I2",
+      "limitations": "separate scope and units",
+      "operationalization": "72 exact world balance controls + eight agenda totals",
+      "status": "PASS_SCOPED"
+    },
+    {
+      "g2_uid": "p02:c8710dd8bfccd7b8",
+      "historical_35h_verbatim": "<b>I3. Densité, double expression.</b> Decisions du joueur à la couche $\\ell$ : $D_\\ell=\\{d\\in L : \\ell(d)=\\ell\\}$, entrées du livre portées par une primitive d'action de la couche.<br />\\$$d^{\\mathrm{pas}}_\\ell=\\frac{|D_\\ell|}{P_\\ell(T)} \\quad\\text{(décisions par pas de couche, pour le moteur)},\\qquad d^{\\mathrm{sess}}_\\ell=\\frac{|D_\\ell|}{P_\\ell(T)\\,\\sigma_\\ell}=\\frac{d^{\\mathrm{pas}}_\\ell}{\\sigma_\\ell} \\quad\\text{(décisions par seconde de session, pour le jeu)}.$$<br />La conversion $\\sigma_\\ell$ absorbe l'hétérogénéité des pas : une couche à pas long et lente en session et une couche à pas court peuvent viser la même densité de session.",
+      "historical_source": {
+        "blob": "ee24b5f565eab2e40bd163640818cd1c561a8d41",
+        "commit": "e5f50af606d9afde8b4d6b6c6d0f6533011f11c5",
+        "path": "audit/evidence/lh-run-P07-v1-2026-12-19-qualification/evidence/35h-instruments-i1-i10.md"
+      },
+      "human_sessions": 0,
+      "id": "I3",
+      "limitations": "do not maximize; separate actual active time and layer",
+      "operationalization": "1/48 admitted support commands per simulated hourly tick, attempts vs admission vs actual effects; human time null",
+      "status": "TECHNICAL_PARTIAL"
+    },
+    {
+      "g2_uid": "p02:c87114d8bfcce39d",
+      "historical_35h_verbatim": "<b>I4. Densité prévue pour le jeu.</b> Cible du gameplay, par couche : $\\hat\\theta^{\\mathrm{sess}}_\\ell$, en décisions significatives (I6) par seconde de session ; conversion moteur : $\\hat\\theta^{\\mathrm{pas}}_\\ell=\\hat\\theta^{\\mathrm{sess}}_\\ell\\,\\sigma_\\ell$. Test de couche sur ensemble de graines :<br />\\$$\\mathrm{med}_{g\\in G}\\; d^{\\mathrm{sess}}_\\ell(g)\\;\\ge\\;\\hat\\theta^{\\mathrm{sess}}_\\ell.$$<br />Médiane sur $G$, jamais un cas unique (les deux négatives de 35h).",
+      "historical_source": {
+        "blob": "ee24b5f565eab2e40bd163640818cd1c561a8d41",
+        "commit": "e5f50af606d9afde8b4d6b6c6d0f6533011f11c5",
+        "path": "audit/evidence/lh-run-P07-v1-2026-12-19-qualification/evidence/35h-instruments-i1-i10.md"
+      },
+      "human_sessions": 0,
+      "id": "I4",
+      "limitations": "no threshold or significance without people",
+      "operationalization": "no target density; measure distributions by layer",
+      "status": "OPEN_HUMAN"
+    },
+    {
+      "g2_uid": "p02:c87113d8bfcce1ea",
+      "historical_35h_verbatim": "<b>I5. Engagement et densité conditionnelle.</b> Engagement : $e_\\ell=S_\\ell/S_{\\mathrm{sess}}$ ; densité conditionnelle : $d^{\\mathrm{eng}}_\\ell=|D_\\ell|/S_\\ell$. Le jeu prévoit aussi un profil d'engagement $\\hat e_\\ell$ ; test double : $e_\\ell$ contre $\\hat e_\\ell$ (le joueur fréquente-t-il la couche comme prévu), et $d^{\\mathrm{eng}}_\\ell$ contre $\\hat\\theta^{\\mathrm{eng}}_\\ell$ quand $e_\\ell>0$. La densité brute sans condition d'engagement mesure la décorativité de ce qu'on a choisi de ne pas faire (35h).",
+      "historical_source": {
+        "blob": "ee24b5f565eab2e40bd163640818cd1c561a8d41",
+        "commit": "e5f50af606d9afde8b4d6b6c6d0f6533011f11c5",
+        "path": "audit/evidence/lh-run-P07-v1-2026-12-19-qualification/evidence/35h-instruments-i1-i10.md"
+      },
+      "human_sessions": 0,
+      "id": "I5",
+      "limitations": "time spent is not interest",
+      "operationalization": "S_layer/S_active, density conditional only if denominator >0; CLI timing proxy only",
+      "status": "OPEN_HUMAN"
+    },
+    {
+      "g2_uid": "p02:c87112d8bfcce037",
+      "historical_35h_verbatim": "<b>I6. Décision significative.</b> Une entrée $d$ est significative à horizon $h$ si elle passe la conjonction :<br />\\$$\\text{(a) attribution : } \\Delta_h(d)=D_{\\mathrm{KL}}\\!\\left(P\\!\\left(V_{t+h}\\mid do(d)\\right)\\,\\middle\\|\\,P\\!\\left(V_{t+h}\\right)\\right)>\\beta_{\\mathrm{bruit}} \\quad\\text{(médiane sur }G\\text{)} ;$$<br />(b) information : la décision suit une observation $o$ de valeur $\\mathrm{VI}_h(o)=V(\\pi\\mid o)-V(\\pi\\mid\\varnothing)>0$ ;<br />(c) réversibilité : $r(d)=$ budget minimal de restauration de l'état d'avant $d$, à $\\varepsilon$ près ; classement réversible si $r(d)\\le r^*_{\\ell}$ (paramètre).<br />Densité significative : $d^{\\mathrm{sig}}_\\ell=|\\{d\\in D_\\ell : \\text{(a)}\\wedge\\text{(b)}\\}|/P_\\ell(T)$. La clause (c) pondère (rapport d'irréversibilité), elle ne filtre pas : une décision irréversible compte plus, pas moins.",
+      "historical_source": {
+        "blob": "ee24b5f565eab2e40bd163640818cd1c561a8d41",
+        "commit": "e5f50af606d9afde8b4d6b6c6d0f6533011f11c5",
+        "path": "audit/evidence/lh-run-P07-v1-2026-12-19-qualification/evidence/35h-instruments-i1-i10.md"
+      },
+      "human_sessions": 0,
+      "id": "I6",
+      "limitations": "meaning, attribution, value and regret human separate",
+      "operationalization": "24 signed pairs at 12/24/48 hours; KL null because no declared probability support; information and reversibility not mandatory filters",
+      "status": "PARTIAL_PAIRED"
+    },
+    {
+      "g2_uid": "p02:c87111d8bfccde84",
+      "historical_35h_verbatim": "<b>I7. Politique nulle (4c de 35g, précisé).</b> $d^{\\mathrm{sig}}_\\ell(\\pi)\\;\\ge\\;\\rho\\cdot d^{\\mathrm{sig}}_\\ell(\\pi_0)$, médiane sur $G$, même graine pour $\\pi$ et $\\pi_0$. La couche doit produire plus de décisions significatives jouée que neutre.",
+      "historical_source": {
+        "blob": "ee24b5f565eab2e40bd163640818cd1c561a8d41",
+        "commit": "e5f50af606d9afde8b4d6b6c6d0f6533011f11c5",
+        "path": "audit/evidence/lh-run-P07-v1-2026-12-19-qualification/evidence/35h-instruments-i1-i10.md"
+      },
+      "human_sessions": 0,
+      "id": "I7",
+      "limitations": "no quota of commands",
+      "operationalization": "compare no intervention at common context/graine",
+      "status": "PASS_SCOPED_PAIR"
+    },
+    {
+      "g2_uid": "p02:c87108d8bfcccf39",
+      "historical_35h_verbatim": "<b>I8. Pilote automatique.</b> $A_\\ell(g)=V_\\ell(\\mathrm{tr}(g,L_\\pi))-V_\\ell(\\mathrm{tr}(g,L_{\\mathrm{auto}}))$ ; test : $\\mathrm{med}_{g\\in G} A_\\ell>0$. Une couche dont l'automatisation bat le joueur en médiane échoue, quel que soit le volume de clics.",
+      "historical_source": {
+        "blob": "ee24b5f565eab2e40bd163640818cd1c561a8d41",
+        "commit": "e5f50af606d9afde8b4d6b6c6d0f6533011f11c5",
+        "path": "audit/evidence/lh-run-P07-v1-2026-12-19-qualification/evidence/35h-instruments-i1-i10.md"
+      },
+      "human_sessions": 0,
+      "id": "I8",
+      "limitations": "no requirement human beats auto",
+      "operationalization": "prior qualification direct/simple/delegated/idle; compare workload, awareness, takeover and outcomes",
+      "status": "KEEP_PARENT_OPEN_HUMAN"
+    },
+    {
+      "g2_uid": "p02:c87107d8bfcccd86",
+      "historical_35h_verbatim": "<b>I9. Embarras E1–E7.</b> Assertions existentielles sur $G$ : $\\exists\\,g\\in G,\\;t : \\;\\text{assertion}(E_i,\\mathrm{tr}(g))$ ; E3 en version fréquentielle (réforme 15.2 de 35g) : l'atrocité record doit provenir d'une institution de haute légitimité sur au moins une graine de $G$, pas sur la seule graine testée.",
+      "historical_source": {
+        "blob": "ee24b5f565eab2e40bd163640818cd1c561a8d41",
+        "commit": "e5f50af606d9afde8b4d6b6c6d0f6533011f11c5",
+        "path": "audit/evidence/lh-run-P07-v1-2026-12-19-qualification/evidence/35h-instruments-i1-i10.md"
+      },
+      "human_sessions": 0,
+      "id": "I9",
+      "limitations": "no mandatory crisis or atrocity; witness vs frequency",
+      "operationalization": "preserve existing counterexample; institutional E1–E7 not run here",
+      "status": "OPEN"
+    },
+    {
+      "g2_uid": "p02:64f91b4de9186f2a",
+      "historical_35h_verbatim": "<b>I10. Temporalités et changement d'échelle.</b> Fenêtre de couche : $T_\\ell=k_\\ell\\,\\Delta t_\\ell$. Tout agrégat autonome doit satisfaire la commutation $\\Pi(F_{\\mathrm{fin}})=F_{\\mathrm{grossier}}(\\Pi)$ (lumpabilité, 35a §5.1) ; erreur d'agrégation $\\varepsilon_\\ell(t)=\\mathrm{dist}\\!\\left(\\Pi(x_{\\mathrm{fin}}(t)),x_{\\mathrm{grossier}}(t))\\right)$ bornée par le budget déclaré $\\hat\\varepsilon_\\ell$ tant que la fermeture tient ; sinon l'état latent est conservé (pas de moyenne silencieuse). Près des seuils, le régime différé raffine localement au lieu de sauter.",
+      "historical_source": {
+        "blob": "ee24b5f565eab2e40bd163640818cd1c561a8d41",
+        "commit": "e5f50af606d9afde8b4d6b6c6d0f6533011f11c5",
+        "path": "audit/evidence/lh-run-P07-v1-2026-12-19-qualification/evidence/35h-instruments-i1-i10.md"
+      },
+      "human_sessions": 0,
+      "id": "I10",
+      "limitations": "R1 limited to fixture; R2 and D3 open",
+      "operationalization": "same profile recovery; exact P05-J D.partition/restore on member/account/obligation slice; no world-level refinement",
+      "status": "PARTIAL"
+    }
+  ]
+}

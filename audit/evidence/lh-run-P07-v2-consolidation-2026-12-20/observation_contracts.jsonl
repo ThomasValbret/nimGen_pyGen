@@ -1,0 +1,5 @@
+{"kind": "view", "source": "SocialWorld.observer_events and own account", "mutation": "none", "audience": "actor only", "test": "results/checks.json; results/web_ui.json"}
+{"kind": "active_question", "source": "social.ask → message → declared_schedule", "access": "known target; received evidence only", "time": "legacy hour; no pre-reception leak asserted beyond tests", "test": "results/interface_smoke.log; parent p08_resume.json"}
+{"kind": "support", "source": "social.support → pending transfer → ledger", "access": "known recipient and own funds", "visible": "own balance; recipient fact not revealed automatically", "test": "results/paired_effects.json"}
+{"kind": "agenda", "source": "P05-J D reference fixture", "access": "host-declared participants, acceptance, intervals, resources", "separate_world": true, "test": "results/agenda.json"}
+{"kind": "author", "source": "world.snapshot and raw traces", "audience": "audit only", "forbidden_in_player_admission": true}

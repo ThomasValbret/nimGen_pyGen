@@ -1,0 +1,19 @@
+{
+  "scope": "P07 v2 continuation: technical qualification of the browser session, persistence and playtest telemetry, plus exact raw-file reconstruction in a separate run",
+  "seed": "p07-browser-reprise",
+  "cases": ["ordinaire", "garde"],
+  "actors": ["person-0001"],
+  "horizons": {"mid_session": 9, "first_followup": 12, "second_followup": 24},
+  "p08_checkpoint_period": 2,
+  "conditions": ["the original acts with observation/telemetry", "the same acts without extra observations/telemetry", "close and reopen the same database mid-session"],
+  "hard_checks": [
+    "equal world and journal hashes for equal intentions despite incidental observation and logging",
+    "journal replay after process restart retains pending obligations and reproduces control trajectory",
+    "stale intervention or refused admission appends no journal entry and advances no clock",
+    "an agenda booking commits only the distinct agenda projection, never the social world",
+    "reported receipts are the existing actor-scoped view; telemetry contains IDs but no diagnostic world snapshots",
+    "session timing comprises declared browser focus intervals only and leaves unavailable human measurements null"
+  ],
+  "limits": ["single-host browser and SQLite fixture", "no new vacancy selection or natural science fit", "no claim about enjoyment, human agency, R2 or D3"],
+  "human_participants": 0
+}

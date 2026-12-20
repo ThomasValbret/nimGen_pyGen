@@ -1,0 +1,31 @@
+{
+  "job": "P07",
+  "commit": "97feaad481d046fe60760607abe59d3d33740390",
+  "directory": "audit/P07/v2/reprise",
+  "script": "scripts/verify.py",
+  "args": [
+    "--base",
+    "../inputs/base",
+    "--v2",
+    "../inputs/v2",
+    "--p08",
+    "../inputs/p08",
+    "--out",
+    "../raw"
+  ],
+  "timeout": 240,
+  "inputs": {
+    "base": {
+      "commit": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29",
+      "directory": ""
+    },
+    "v2": {
+      "commit": "0dc70931f74758664d29ddd1b7a507c589bfb422",
+      "directory": "audit/evidence/lh-run-P07-v2-consolidation-2026-12-20"
+    },
+    "p08": {
+      "commit": "f03a36b607c3efd380147104cb0ae470e6391ff9",
+      "directory": "audit/evidence/lh-run-P08-v2-2026-12-19/scripts"
+    }
+  }
+}

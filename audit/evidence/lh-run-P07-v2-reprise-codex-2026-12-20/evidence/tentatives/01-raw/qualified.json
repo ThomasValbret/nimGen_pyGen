@@ -1,0 +1,238 @@
+{
+  "scientific": "PARTIAL",
+  "human_sessions": 0,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "preregistration_sha256": "5cd27bea0a4f1e6632491e9a775d3974a71db7dc460ac6ed028698ebc6a3738a",
+  "checks": [
+    {
+      "case": "ordinaire",
+      "check": "mid-session tick",
+      "actual": 9,
+      "expected": 9,
+      "ok": true
+    },
+    {
+      "case": "ordinaire",
+      "check": "pending transfer before restart",
+      "actual": true,
+      "expected": true,
+      "ok": true
+    },
+    {
+      "case": "ordinaire",
+      "check": "same pending world after restart",
+      "actual": true,
+      "expected": true,
+      "ok": true
+    },
+    {
+      "case": "ordinaire",
+      "check": "same world at 12 h",
+      "actual": "9c6ad98d539fb631baf89298e8d974ca4542f1dc00e9c9c26c81a9ed64bc447a",
+      "expected": "9c6ad98d539fb631baf89298e8d974ca4542f1dc00e9c9c26c81a9ed64bc447a",
+      "ok": true
+    },
+    {
+      "case": "ordinaire",
+      "check": "same durable journal at 12 h",
+      "actual": [
+        3,
+        "fbe63d399a5fb81ac2244999abe4864a826443bd4e0a9303d0329c5a26a3ed10",
+        "3c38e4147c95b4b14d6fc61e4a68dc33d9d974aa44d23437ceadcea77a672d2a"
+      ],
+      "expected": [
+        3,
+        "fbe63d399a5fb81ac2244999abe4864a826443bd4e0a9303d0329c5a26a3ed10",
+        "3c38e4147c95b4b14d6fc61e4a68dc33d9d974aa44d23437ceadcea77a672d2a"
+      ],
+      "ok": true
+    },
+    {
+      "case": "ordinaire",
+      "check": "same world at 24 h",
+      "actual": "1dad3dfbb15287395eaf96452a0e066362ecc57951588ba2ac8a4c69fe89e511",
+      "expected": "1dad3dfbb15287395eaf96452a0e066362ecc57951588ba2ac8a4c69fe89e511",
+      "ok": true
+    },
+    {
+      "case": "ordinaire",
+      "check": "same durable journal at 24 h",
+      "actual": [
+        4,
+        "a3eef73b181398dab5614b371c9917e80374257a7cbf2e2fc75ccee521c1022b",
+        "41c8d4abba9691bca5ccf52e0f0de8b04abb6a2780a082c39997abbc9c08be35"
+      ],
+      "expected": [
+        4,
+        "a3eef73b181398dab5614b371c9917e80374257a7cbf2e2fc75ccee521c1022b",
+        "41c8d4abba9691bca5ccf52e0f0de8b04abb6a2780a082c39997abbc9c08be35"
+      ],
+      "ok": true
+    },
+    {
+      "case": "ordinaire",
+      "check": "stale input leaves durable head unchanged",
+      "actual": [
+        true,
+        true
+      ],
+      "expected": [
+        true,
+        true
+      ],
+      "ok": true
+    },
+    {
+      "case": "ordinaire",
+      "check": "failed write rolls back snapshot and journal",
+      "actual": [
+        "controlled rollback before durable commit",
+        true,
+        true
+      ],
+      "expected": [
+        "controlled rollback before durable commit",
+        true,
+        true
+      ],
+      "ok": true
+    },
+    {
+      "case": "ordinaire",
+      "check": "agenda admission preserves the world hash",
+      "actual": "1dad3dfbb15287395eaf96452a0e066362ecc57951588ba2ac8a4c69fe89e511",
+      "expected": "1dad3dfbb15287395eaf96452a0e066362ecc57951588ba2ac8a4c69fe89e511",
+      "ok": true
+    },
+    {
+      "case": "ordinaire",
+      "check": "archive length and durable revision",
+      "actual": 5,
+      "expected": 5,
+      "ok": true
+    },
+    {
+      "case": "garde",
+      "check": "mid-session tick",
+      "actual": 9,
+      "expected": 9,
+      "ok": true
+    },
+    {
+      "case": "garde",
+      "check": "pending transfer before restart",
+      "actual": true,
+      "expected": true,
+      "ok": true
+    },
+    {
+      "case": "garde",
+      "check": "same pending world after restart",
+      "actual": true,
+      "expected": true,
+      "ok": true
+    },
+    {
+      "case": "garde",
+      "check": "same world at 12 h",
+      "actual": "44e2b1c438f685438103632e73d8869572d082e238289e27dc228c4f026fa58d",
+      "expected": "44e2b1c438f685438103632e73d8869572d082e238289e27dc228c4f026fa58d",
+      "ok": true
+    },
+    {
+      "case": "garde",
+      "check": "same durable journal at 12 h",
+      "actual": [
+        3,
+        "93d5ebb60a13fbff218e2e084c968371a22992e19833b6a2d09cbfe3ea928585",
+        "8695dce5a5def09e5cf50850f0528f62bc984f31bc5c10b5dfc68923b9309497"
+      ],
+      "expected": [
+        3,
+        "93d5ebb60a13fbff218e2e084c968371a22992e19833b6a2d09cbfe3ea928585",
+        "8695dce5a5def09e5cf50850f0528f62bc984f31bc5c10b5dfc68923b9309497"
+      ],
+      "ok": true
+    },
+    {
+      "case": "garde",
+      "check": "same world at 24 h",
+      "actual": "84f0e9bb49d34a20671c4f48e276de9a8309424930c02f3672015501a49efd4a",
+      "expected": "84f0e9bb49d34a20671c4f48e276de9a8309424930c02f3672015501a49efd4a",
+      "ok": true
+    },
+    {
+      "case": "garde",
+      "check": "same durable journal at 24 h",
+      "actual": [
+        4,
+        "fa252f4514e2052dc70e1cf88f7aebfd43921172e8b2abffadfa4cb6d1949bf9",
+        "f1c551daaad053c7c33a6600c8ae8c43218170ebb28985bd3fbb49efa650a1c4"
+      ],
+      "expected": [
+        4,
+        "fa252f4514e2052dc70e1cf88f7aebfd43921172e8b2abffadfa4cb6d1949bf9",
+        "f1c551daaad053c7c33a6600c8ae8c43218170ebb28985bd3fbb49efa650a1c4"
+      ],
+      "ok": true
+    },
+    {
+      "case": "garde",
+      "check": "stale input leaves durable head unchanged",
+      "actual": [
+        true,
+        true
+      ],
+      "expected": [
+        true,
+        true
+      ],
+      "ok": true
+    },
+    {
+      "case": "garde",
+      "check": "failed write rolls back snapshot and journal",
+      "actual": [
+        "controlled rollback before durable commit",
+        true,
+        true
+      ],
+      "expected": [
+        "controlled rollback before durable commit",
+        true,
+        true
+      ],
+      "ok": true
+    },
+    {
+      "case": "garde",
+      "check": "work reservation still conflicts with family film",
+      "actual": [
+        true,
+        true
+      ],
+      "expected": [
+        true,
+        true
+      ],
+      "ok": true
+    },
+    {
+      "case": "garde",
+      "check": "agenda admission preserves the world hash",
+      "actual": "84f0e9bb49d34a20671c4f48e276de9a8309424930c02f3672015501a49efd4a",
+      "expected": "84f0e9bb49d34a20671c4f48e276de9a8309424930c02f3672015501a49efd4a",
+      "ok": true
+    },
+    {
+      "case": "garde",
+      "check": "archive length and durable revision",
+      "actual": 5,
+      "expected": 5,
+      "ok": true
+    }
+  ],
+  "passed": 23,
+  "total": 23
+}

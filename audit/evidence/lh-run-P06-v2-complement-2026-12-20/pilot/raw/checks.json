@@ -1,0 +1,5412 @@
+[
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "closure/[]"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "closure/['bench']"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "closure/['partner']"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "closure/['bench', 'partner']"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "closure/['power']"
+  },
+  {
+    "actual": true,
+    "expected": true,
+    "pass": true,
+    "test": "closure/['bench', 'power']"
+  },
+  {
+    "actual": true,
+    "expected": true,
+    "pass": true,
+    "test": "closure/['partner', 'power']"
+  },
+  {
+    "actual": true,
+    "expected": true,
+    "pass": true,
+    "test": "closure/['bench', 'partner', 'power']"
+  },
+  {
+    "actual": true,
+    "expected": true,
+    "pass": true,
+    "test": "tree loses second group"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "graph retains second group"
+  },
+  {
+    "actual": true,
+    "expected": true,
+    "pass": true,
+    "test": "free would admit empty"
+  },
+  {
+    "actual": [],
+    "expected": [],
+    "pass": true,
+    "test": "training capacity/0/0/0"
+  },
+  {
+    "actual": [],
+    "expected": [],
+    "pass": true,
+    "test": "training capacity/0/0/1"
+  },
+  {
+    "actual": [],
+    "expected": [],
+    "pass": true,
+    "test": "training capacity/0/1/0"
+  },
+  {
+    "actual": [],
+    "expected": [],
+    "pass": true,
+    "test": "training capacity/0/1/1"
+  },
+  {
+    "actual": [],
+    "expected": [],
+    "pass": true,
+    "test": "training capacity/1/0/0"
+  },
+  {
+    "actual": [],
+    "expected": [],
+    "pass": true,
+    "test": "training capacity/1/0/1"
+  },
+  {
+    "actual": [],
+    "expected": [],
+    "pass": true,
+    "test": "training capacity/1/1/0"
+  },
+  {
+    "actual": [
+      "ana"
+    ],
+    "expected": [
+      "ana"
+    ],
+    "pass": true,
+    "test": "training capacity/1/1/1"
+  },
+  {
+    "actual": [
+      {
+        "end": 9,
+        "score": "1/4",
+        "start": 0,
+        "version": 0
+      },
+      "practice_unavailable",
+      []
+    ],
+    "expected": [
+      {
+        "end": 9,
+        "score": "1/4",
+        "start": 0,
+        "version": 0
+      },
+      "practice_unavailable",
+      []
+    ],
+    "pass": true,
+    "test": "practice/cancelled"
+  },
+  {
+    "actual": [
+      {
+        "end": 9,
+        "score": "1/4",
+        "start": 0,
+        "version": 0
+      },
+      "practice_unavailable",
+      []
+    ],
+    "expected": [
+      {
+        "end": 9,
+        "score": "1/4",
+        "start": 0,
+        "version": 0
+      },
+      "practice_unavailable",
+      []
+    ],
+    "pass": true,
+    "test": "practice/too_early"
+  },
+  {
+    "actual": [
+      {
+        "end": 9,
+        "score": "1/4",
+        "start": 0,
+        "version": 0
+      },
+      "practice_unavailable",
+      []
+    ],
+    "expected": [
+      {
+        "end": 9,
+        "score": "1/4",
+        "start": 0,
+        "version": 0
+      },
+      "practice_unavailable",
+      []
+    ],
+    "pass": true,
+    "test": "practice/no_instrument"
+  },
+  {
+    "actual": [
+      {
+        "end": 9,
+        "score": "1/4",
+        "start": 0,
+        "version": 0
+      },
+      "practice_unavailable",
+      []
+    ],
+    "expected": [
+      {
+        "end": 9,
+        "score": "1/4",
+        "start": 0,
+        "version": 0
+      },
+      "practice_unavailable",
+      []
+    ],
+    "pass": true,
+    "test": "practice/no_right"
+  },
+  {
+    "actual": [
+      {
+        "end": 9,
+        "score": "1/4",
+        "start": 0,
+        "version": 0
+      },
+      "practice_unavailable",
+      []
+    ],
+    "expected": [
+      {
+        "end": 9,
+        "score": "1/4",
+        "start": 0,
+        "version": 0
+      },
+      "practice_unavailable",
+      []
+    ],
+    "pass": true,
+    "test": "practice/expired_seat"
+  },
+  {
+    "actual": [
+      "1/2",
+      "completed"
+    ],
+    "expected": [
+      "1/2",
+      "completed"
+    ],
+    "pass": true,
+    "test": "first completion"
+  },
+  {
+    "actual": "already_consumed",
+    "expected": "already_consumed",
+    "pass": true,
+    "test": "duplicate practice"
+  },
+  {
+    "actual": "new_enrollment_required",
+    "expected": "new_enrollment_required",
+    "pass": true,
+    "test": "view is not reservation"
+  },
+  {
+    "actual": "stale_skill",
+    "expected": "stale_skill",
+    "pass": true,
+    "test": "stale follow-on"
+  },
+  {
+    "actual": [
+      "2/3",
+      "completed"
+    ],
+    "expected": [
+      "2/3",
+      "completed"
+    ],
+    "pass": true,
+    "test": "new reservation performs cycle"
+  },
+  {
+    "actual": "stale_skill",
+    "expected": "stale_skill",
+    "pass": true,
+    "test": "expired skill"
+  },
+  {
+    "actual": true,
+    "expected": true,
+    "pass": true,
+    "test": "mandate before expiry"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "expired mandate"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "revoked mandate"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "claimed is not recognized"
+  },
+  {
+    "actual": null,
+    "expected": null,
+    "pass": true,
+    "test": "unknown stays unknown"
+  },
+  {
+    "actual": "stale version",
+    "expected": "ValueError",
+    "pass": true,
+    "test": "stale rights"
+  },
+  {
+    "actual": "wrong rights owner",
+    "expected": "ValueError",
+    "pass": true,
+    "test": "wrong rights owner"
+  },
+  {
+    "actual": "premature evidence",
+    "expected": "ValueError",
+    "pass": true,
+    "test": "notice cannot be read early"
+  },
+  {
+    "actual": true,
+    "expected": true,
+    "pass": true,
+    "test": "notice becomes addressable"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "duplicate receipt"
+  },
+  {
+    "actual": "CANDIDATE",
+    "expected": "CANDIDATE",
+    "pass": true,
+    "test": "shared provenance"
+  },
+  {
+    "actual": "SUPPORTED_UNDER_FIXTURE_POLICY",
+    "expected": "SUPPORTED_UNDER_FIXTURE_POLICY",
+    "pass": true,
+    "test": "corroboration"
+  },
+  {
+    "actual": "CONTESTED",
+    "expected": "CONTESTED",
+    "pass": true,
+    "test": "contradiction"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "use/FalseFalseFalseFalseFalseFalse"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "use/FalseFalseFalseFalseFalseTrue"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "use/FalseFalseFalseFalseTrueFalse"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "use/FalseFalseFalseFalseTrueTrue"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "use/FalseFalseFalseTrueFalseFalse"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "use/FalseFalseFalseTrueFalseTrue"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "use/FalseFalseFalseTrueTrueFalse"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "use/FalseFalseFalseTrueTrueTrue"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "use/FalseFalseTrueFalseFalseFalse"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "use/FalseFalseTrueFalseFalseTrue"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "use/FalseFalseTrueFalseTrueFalse"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "use/FalseFalseTrueFalseTrueTrue"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "use/FalseFalseTrueTrueFalseFalse"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "use/FalseFalseTrueTrueFalseTrue"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "use/FalseFalseTrueTrueTrueFalse"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "use/FalseFalseTrueTrueTrueTrue"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "use/FalseTrueFalseFalseFalseFalse"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "use/FalseTrueFalseFalseFalseTrue"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "use/FalseTrueFalseFalseTrueFalse"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "use/FalseTrueFalseFalseTrueTrue"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "use/FalseTrueFalseTrueFalseFalse"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "use/FalseTrueFalseTrueFalseTrue"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "use/FalseTrueFalseTrueTrueFalse"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "use/FalseTrueFalseTrueTrueTrue"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "use/FalseTrueTrueFalseFalseFalse"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "use/FalseTrueTrueFalseFalseTrue"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "use/FalseTrueTrueFalseTrueFalse"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "use/FalseTrueTrueFalseTrueTrue"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "use/FalseTrueTrueTrueFalseFalse"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "use/FalseTrueTrueTrueFalseTrue"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "use/FalseTrueTrueTrueTrueFalse"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "use/FalseTrueTrueTrueTrueTrue"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "use/TrueFalseFalseFalseFalseFalse"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "use/TrueFalseFalseFalseFalseTrue"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "use/TrueFalseFalseFalseTrueFalse"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "use/TrueFalseFalseFalseTrueTrue"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "use/TrueFalseFalseTrueFalseFalse"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "use/TrueFalseFalseTrueFalseTrue"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "use/TrueFalseFalseTrueTrueFalse"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "use/TrueFalseFalseTrueTrueTrue"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "use/TrueFalseTrueFalseFalseFalse"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "use/TrueFalseTrueFalseFalseTrue"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "use/TrueFalseTrueFalseTrueFalse"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "use/TrueFalseTrueFalseTrueTrue"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "use/TrueFalseTrueTrueFalseFalse"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "use/TrueFalseTrueTrueFalseTrue"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "use/TrueFalseTrueTrueTrueFalse"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "use/TrueFalseTrueTrueTrueTrue"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "use/TrueTrueFalseFalseFalseFalse"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "use/TrueTrueFalseFalseFalseTrue"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "use/TrueTrueFalseFalseTrueFalse"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "use/TrueTrueFalseFalseTrueTrue"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "use/TrueTrueFalseTrueFalseFalse"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "use/TrueTrueFalseTrueFalseTrue"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "use/TrueTrueFalseTrueTrueFalse"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "use/TrueTrueFalseTrueTrueTrue"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "use/TrueTrueTrueFalseFalseFalse"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "use/TrueTrueTrueFalseFalseTrue"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "use/TrueTrueTrueFalseTrueFalse"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "use/TrueTrueTrueFalseTrueTrue"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "use/TrueTrueTrueTrueFalseFalse"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "use/TrueTrueTrueTrueFalseTrue"
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "pass": true,
+    "test": "use/TrueTrueTrueTrueTrueFalse"
+  },
+  {
+    "actual": true,
+    "expected": true,
+    "pass": true,
+    "test": "use/TrueTrueTrueTrueTrueTrue"
+  },
+  {
+    "actual": "competence",
+    "expected": "competence",
+    "pass": true,
+    "test": "archive only"
+  },
+  {
+    "actual": "no_current_demand",
+    "expected": "no_current_demand",
+    "pass": true,
+    "test": "no demand"
+  },
+  {
+    "actual": {
+      "mandate": 1,
+      "qualification": 1
+    },
+    "expected": {
+      "mandate": 1,
+      "qualification": 1
+    },
+    "pass": true,
+    "test": "cohort passive margins"
+  },
+  {
+    "actual": [
+      [
+        "ana"
+      ],
+      []
+    ],
+    "expected": [
+      [
+        "ana"
+      ],
+      []
+    ],
+    "pass": true,
+    "test": "cohort intervention rejects equal margins"
+  },
+  {
+    "actual": [
+      "ana"
+    ],
+    "expected": [
+      "ana"
+    ],
+    "pass": true,
+    "test": "anchored projection agrees on declared eligibility"
+  },
+  {
+    "actual": [
+      "1",
+      "1"
+    ],
+    "expected": [
+      "1",
+      "1"
+    ],
+    "pass": true,
+    "test": "pause retains threshold residual"
+  },
+  {
+    "actual": {
+      "elapsed": "7/2",
+      "event_time": "7/2",
+      "remaining": "0"
+    },
+    "expected": {
+      "elapsed": "7/2",
+      "event_time": "7/2",
+      "remaining": "0"
+    },
+    "pass": true,
+    "test": "resume retains elapsed time and normalizes terminal residual"
+  },
+  {
+    "actual": {
+      "elapsed": "3/2",
+      "event_time": "3/2",
+      "remaining": "0"
+    },
+    "expected": {
+      "elapsed": "3/2",
+      "event_time": "3/2",
+      "remaining": "0"
+    },
+    "pass": true,
+    "test": "anchored rate partition/1"
+  },
+  {
+    "actual": {
+      "elapsed": "3/2",
+      "event_time": "3/2",
+      "remaining": "0"
+    },
+    "expected": {
+      "elapsed": "3/2",
+      "event_time": "3/2",
+      "remaining": "0"
+    },
+    "pass": true,
+    "test": "anchored rate partition/2"
+  },
+  {
+    "actual": {
+      "elapsed": "3/2",
+      "event_time": "3/2",
+      "remaining": "0"
+    },
+    "expected": {
+      "elapsed": "3/2",
+      "event_time": "3/2",
+      "remaining": "0"
+    },
+    "pass": true,
+    "test": "anchored rate partition/3"
+  },
+  {
+    "actual": {
+      "elapsed": "3/2",
+      "event_time": "3/2",
+      "remaining": "0"
+    },
+    "expected": {
+      "elapsed": "3/2",
+      "event_time": "3/2",
+      "remaining": "0"
+    },
+    "pass": true,
+    "test": "anchored rate partition/5"
+  },
+  {
+    "actual": {
+      "elapsed": "3/2",
+      "event_time": "3/2",
+      "remaining": "0"
+    },
+    "expected": {
+      "elapsed": "3/2",
+      "event_time": "3/2",
+      "remaining": "0"
+    },
+    "pass": true,
+    "test": "anchored rate partition/8"
+  },
+  {
+    "actual": {
+      "elapsed": "3/2",
+      "event_time": "3/2",
+      "remaining": "0"
+    },
+    "expected": {
+      "elapsed": "3/2",
+      "event_time": "3/2",
+      "remaining": "0"
+    },
+    "pass": true,
+    "test": "anchored rate partition/13"
+  },
+  {
+    "actual": {
+      "max_units": 2,
+      "selected": [
+        "delivery"
+      ],
+      "snapshot": "4c4abc67c336759882e12b5ba9881015bb47cb666b07734dc9736f870113e177",
+      "status": "proposed",
+      "version": 0,
+      "winners": [
+        [
+          "delivery"
+        ],
+        [
+          "other"
+        ]
+      ]
+    },
+    "expected": {
+      "max_units": 2,
+      "selected": [
+        "delivery"
+      ],
+      "snapshot": "4c4abc67c336759882e12b5ba9881015bb47cb666b07734dc9736f870113e177",
+      "status": "proposed",
+      "version": 0,
+      "winners": [
+        [
+          "delivery"
+        ],
+        [
+          "other"
+        ]
+      ]
+    },
+    "pass": true,
+    "test": "reservation under permutation"
+  },
+  {
+    "actual": [
+      "delivery"
+    ],
+    "expected": [
+      "delivery"
+    ],
+    "pass": true,
+    "test": "shared slot reserved once"
+  },
+  {
+    "actual": "nonunique",
+    "expected": "nonunique",
+    "pass": true,
+    "test": "without tie policy no winner"
+  },
+  {
+    "actual": "committed",
+    "expected": "committed",
+    "pass": true,
+    "test": "dispatch"
+  },
+  {
+    "actual": 2,
+    "expected": 2,
+    "pass": true,
+    "test": "interruption freezes trip progress"
+  },
+  {
+    "actual": 2,
+    "expected": 2,
+    "pass": true,
+    "test": "interruption preserves mass"
+  },
+  {
+    "actual": "transit",
+    "expected": "transit",
+    "pass": true,
+    "test": "unarrived movement still transit"
+  },
+  {
+    "actual": "28c8eea530c24ef16145fd52fc1a24b4291fccf4541f0917e8c64f985a0b7fad",
+    "expected": "28c8eea530c24ef16145fd52fc1a24b4291fccf4541f0917e8c64f985a0b7fad",
+    "pass": true,
+    "test": "complete serialized checkpoint"
+  },
+  {
+    "actual": "checkpoint content differs from source snapshot",
+    "expected": "ValueError",
+    "pass": true,
+    "test": "tampered checkpoint/key"
+  },
+  {
+    "actual": "checkpoint content differs from source snapshot",
+    "expected": "ValueError",
+    "pass": true,
+    "test": "tampered checkpoint/pending"
+  },
+  {
+    "actual": "checkpoint content differs from source snapshot",
+    "expected": "ValueError",
+    "pass": true,
+    "test": "tampered checkpoint/remaining"
+  },
+  {
+    "actual": "mixed authority",
+    "expected": "ValueError",
+    "pass": true,
+    "test": "mixed transfer with matching digest"
+  },
+  {
+    "actual": [
+      3,
+      5
+    ],
+    "expected": [
+      3,
+      5
+    ],
+    "pass": true,
+    "test": "interruption shifts effective arrival"
+  },
+  {
+    "actual": [
+      "atelier",
+      2
+    ],
+    "expected": [
+      "atelier",
+      2
+    ],
+    "pass": true,
+    "test": "arrival custody attestation"
+  },
+  {
+    "actual": [
+      6,
+      2
+    ],
+    "expected": [
+      6,
+      2
+    ],
+    "pass": true,
+    "test": "settlement once"
+  },
+  {
+    "actual": "delivery state",
+    "expected": "ValueError",
+    "pass": true,
+    "test": "duplicate settlement"
+  },
+  {
+    "pass": true,
+    "test": "reference/24001/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "reference/24001/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "reference/24001/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "reference/24001/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "reference/24002/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "reference/24002/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "reference/24002/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "reference/24002/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "reference/24003/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "reference/24003/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "reference/24003/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "reference/24003/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "reference/24004/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "reference/24004/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "reference/24004/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "reference/24004/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "reference/24005/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "reference/24005/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "reference/24005/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "reference/24005/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "reference/24006/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "reference/24006/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "reference/24006/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "reference/24006/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "reference/24007/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "reference/24007/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "reference/24007/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "reference/24007/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "reference/24008/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "reference/24008/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "reference/24008/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "reference/24008/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "reference/24009/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "reference/24009/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "reference/24009/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "reference/24009/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "reference/24010/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "reference/24010/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "reference/24010/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "reference/24010/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "reference/24011/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "reference/24011/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "reference/24011/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "reference/24011/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "reference/24012/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "reference/24012/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "reference/24012/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "reference/24012/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "reference/24013/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "reference/24013/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "reference/24013/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "reference/24013/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "reference/24014/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "reference/24014/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "reference/24014/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "reference/24014/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "reference/24015/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "reference/24015/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "reference/24015/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "reference/24015/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "reference/24016/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "reference/24016/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "reference/24016/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "reference/24016/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "large/24001/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "large/24001/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "large/24001/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "large/24001/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "large/24002/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "large/24002/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "large/24002/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "large/24002/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "large/24003/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "large/24003/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "large/24003/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "large/24003/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "large/24004/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "large/24004/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "large/24004/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "large/24004/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "large/24005/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "large/24005/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "large/24005/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "large/24005/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "large/24006/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "large/24006/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "large/24006/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "large/24006/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "large/24007/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "large/24007/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "large/24007/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "large/24007/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "large/24008/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "large/24008/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "large/24008/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "large/24008/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "large/24009/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "large/24009/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "large/24009/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "large/24009/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "large/24010/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "large/24010/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "large/24010/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "large/24010/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "large/24011/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "large/24011/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "large/24011/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "large/24011/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "large/24012/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "large/24012/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "large/24012/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "large/24012/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "large/24013/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "large/24013/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "large/24013/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "large/24013/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "large/24014/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "large/24014/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "large/24014/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "large/24014/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "large/24015/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "large/24015/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "large/24015/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "large/24015/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "large/24016/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "large/24016/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "large/24016/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "large/24016/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "elite/24001/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "elite/24001/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "elite/24001/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "elite/24001/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "elite/24002/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "elite/24002/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "elite/24002/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "elite/24002/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "elite/24003/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "elite/24003/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "elite/24003/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "elite/24003/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "elite/24004/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "elite/24004/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "elite/24004/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "elite/24004/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "elite/24005/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "elite/24005/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "elite/24005/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "elite/24005/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "elite/24006/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "elite/24006/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "elite/24006/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "elite/24006/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "elite/24007/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "elite/24007/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "elite/24007/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "elite/24007/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "elite/24008/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "elite/24008/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "elite/24008/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "elite/24008/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "elite/24009/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "elite/24009/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "elite/24009/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "elite/24009/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "elite/24010/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "elite/24010/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "elite/24010/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "elite/24010/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "elite/24011/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "elite/24011/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "elite/24011/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "elite/24011/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "elite/24012/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "elite/24012/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "elite/24012/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "elite/24012/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "elite/24013/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "elite/24013/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "elite/24013/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "elite/24013/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "elite/24014/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "elite/24014/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "elite/24014/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "elite/24014/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "elite/24015/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "elite/24015/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "elite/24015/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "elite/24015/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "elite/24016/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "elite/24016/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "elite/24016/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "elite/24016/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "technical/24001/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "technical/24001/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "technical/24001/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "technical/24001/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "technical/24002/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "technical/24002/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "technical/24002/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "technical/24002/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "technical/24003/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "technical/24003/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "technical/24003/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "technical/24003/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "technical/24004/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "technical/24004/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "technical/24004/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "technical/24004/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "technical/24005/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "technical/24005/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "technical/24005/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "technical/24005/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "technical/24006/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "technical/24006/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "technical/24006/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "technical/24006/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "technical/24007/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "technical/24007/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "technical/24007/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "technical/24007/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "technical/24008/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "technical/24008/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "technical/24008/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "technical/24008/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "technical/24009/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "technical/24009/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "technical/24009/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "technical/24009/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "technical/24010/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "technical/24010/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "technical/24010/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "technical/24010/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "technical/24011/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "technical/24011/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "technical/24011/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "technical/24011/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "technical/24012/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "technical/24012/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "technical/24012/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "technical/24012/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "technical/24013/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "technical/24013/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "technical/24013/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "technical/24013/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "technical/24014/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "technical/24014/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "technical/24014/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "technical/24014/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "technical/24015/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "technical/24015/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "technical/24015/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "technical/24015/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "technical/24016/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "technical/24016/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "technical/24016/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "technical/24016/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "biology/24001/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "biology/24001/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "biology/24001/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "biology/24001/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "biology/24001/effective reallocation offset"
+  },
+  {
+    "pass": true,
+    "test": "biology/24002/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "biology/24002/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "biology/24002/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "biology/24002/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "biology/24002/effective reallocation offset"
+  },
+  {
+    "pass": true,
+    "test": "biology/24003/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "biology/24003/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "biology/24003/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "biology/24003/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "biology/24003/effective reallocation offset"
+  },
+  {
+    "pass": true,
+    "test": "biology/24004/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "biology/24004/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "biology/24004/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "biology/24004/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "biology/24004/effective reallocation offset"
+  },
+  {
+    "pass": true,
+    "test": "biology/24005/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "biology/24005/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "biology/24005/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "biology/24005/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "biology/24005/effective reallocation offset"
+  },
+  {
+    "pass": true,
+    "test": "biology/24006/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "biology/24006/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "biology/24006/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "biology/24006/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "biology/24006/effective reallocation offset"
+  },
+  {
+    "pass": true,
+    "test": "biology/24007/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "biology/24007/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "biology/24007/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "biology/24007/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "biology/24007/effective reallocation offset"
+  },
+  {
+    "pass": true,
+    "test": "biology/24008/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "biology/24008/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "biology/24008/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "biology/24008/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "biology/24008/effective reallocation offset"
+  },
+  {
+    "pass": true,
+    "test": "biology/24009/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "biology/24009/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "biology/24009/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "biology/24009/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "biology/24009/effective reallocation offset"
+  },
+  {
+    "pass": true,
+    "test": "biology/24010/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "biology/24010/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "biology/24010/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "biology/24010/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "biology/24010/effective reallocation offset"
+  },
+  {
+    "pass": true,
+    "test": "biology/24011/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "biology/24011/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "biology/24011/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "biology/24011/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "biology/24011/effective reallocation offset"
+  },
+  {
+    "pass": true,
+    "test": "biology/24012/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "biology/24012/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "biology/24012/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "biology/24012/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "biology/24012/effective reallocation offset"
+  },
+  {
+    "pass": true,
+    "test": "biology/24013/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "biology/24013/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "biology/24013/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "biology/24013/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "biology/24013/effective reallocation offset"
+  },
+  {
+    "pass": true,
+    "test": "biology/24014/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "biology/24014/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "biology/24014/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "biology/24014/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "biology/24014/effective reallocation offset"
+  },
+  {
+    "pass": true,
+    "test": "biology/24015/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "biology/24015/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "biology/24015/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "biology/24015/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "biology/24015/effective reallocation offset"
+  },
+  {
+    "pass": true,
+    "test": "biology/24016/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "biology/24016/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "biology/24016/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "biology/24016/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "biology/24016/effective reallocation offset"
+  },
+  {
+    "pass": true,
+    "test": "rivalry/24001/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "rivalry/24001/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "rivalry/24001/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "rivalry/24001/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "rivalry/24002/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "rivalry/24002/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "rivalry/24002/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "rivalry/24002/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "rivalry/24003/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "rivalry/24003/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "rivalry/24003/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "rivalry/24003/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "rivalry/24004/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "rivalry/24004/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "rivalry/24004/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "rivalry/24004/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "rivalry/24005/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "rivalry/24005/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "rivalry/24005/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "rivalry/24005/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "rivalry/24006/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "rivalry/24006/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "rivalry/24006/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "rivalry/24006/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "rivalry/24007/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "rivalry/24007/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "rivalry/24007/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "rivalry/24007/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "rivalry/24008/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "rivalry/24008/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "rivalry/24008/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "rivalry/24008/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "rivalry/24009/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "rivalry/24009/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "rivalry/24009/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "rivalry/24009/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "rivalry/24010/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "rivalry/24010/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "rivalry/24010/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "rivalry/24010/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "rivalry/24011/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "rivalry/24011/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "rivalry/24011/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "rivalry/24011/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "rivalry/24012/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "rivalry/24012/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "rivalry/24012/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "rivalry/24012/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "rivalry/24013/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "rivalry/24013/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "rivalry/24013/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "rivalry/24013/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "rivalry/24014/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "rivalry/24014/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "rivalry/24014/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "rivalry/24014/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "rivalry/24015/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "rivalry/24015/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "rivalry/24015/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "rivalry/24015/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "rivalry/24016/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "rivalry/24016/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "rivalry/24016/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "rivalry/24016/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "private/24001/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "private/24001/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "private/24001/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "private/24001/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "private/24001/private outcome not disclosed automatically"
+  },
+  {
+    "pass": true,
+    "test": "private/24002/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "private/24002/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "private/24002/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "private/24002/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "private/24002/private outcome not disclosed automatically"
+  },
+  {
+    "pass": true,
+    "test": "private/24003/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "private/24003/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "private/24003/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "private/24003/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "private/24003/private outcome not disclosed automatically"
+  },
+  {
+    "pass": true,
+    "test": "private/24004/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "private/24004/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "private/24004/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "private/24004/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "private/24004/private outcome not disclosed automatically"
+  },
+  {
+    "pass": true,
+    "test": "private/24005/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "private/24005/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "private/24005/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "private/24005/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "private/24005/private outcome not disclosed automatically"
+  },
+  {
+    "pass": true,
+    "test": "private/24006/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "private/24006/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "private/24006/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "private/24006/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "private/24006/private outcome not disclosed automatically"
+  },
+  {
+    "pass": true,
+    "test": "private/24007/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "private/24007/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "private/24007/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "private/24007/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "private/24007/private outcome not disclosed automatically"
+  },
+  {
+    "pass": true,
+    "test": "private/24008/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "private/24008/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "private/24008/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "private/24008/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "private/24008/private outcome not disclosed automatically"
+  },
+  {
+    "pass": true,
+    "test": "private/24009/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "private/24009/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "private/24009/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "private/24009/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "private/24009/private outcome not disclosed automatically"
+  },
+  {
+    "pass": true,
+    "test": "private/24010/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "private/24010/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "private/24010/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "private/24010/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "private/24010/private outcome not disclosed automatically"
+  },
+  {
+    "pass": true,
+    "test": "private/24011/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "private/24011/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "private/24011/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "private/24011/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "private/24011/private outcome not disclosed automatically"
+  },
+  {
+    "pass": true,
+    "test": "private/24012/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "private/24012/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "private/24012/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "private/24012/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "private/24012/private outcome not disclosed automatically"
+  },
+  {
+    "pass": true,
+    "test": "private/24013/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "private/24013/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "private/24013/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "private/24013/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "private/24013/private outcome not disclosed automatically"
+  },
+  {
+    "pass": true,
+    "test": "private/24014/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "private/24014/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "private/24014/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "private/24014/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "private/24014/private outcome not disclosed automatically"
+  },
+  {
+    "pass": true,
+    "test": "private/24015/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "private/24015/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "private/24015/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "private/24015/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "private/24015/private outcome not disclosed automatically"
+  },
+  {
+    "pass": true,
+    "test": "private/24016/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "private/24016/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "private/24016/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "private/24016/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "private/24016/private outcome not disclosed automatically"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24001/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24001/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24001/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24001/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24001/private outcome not disclosed automatically"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24001/withdrawal freezes spending"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24002/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24002/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24002/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24002/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24002/private outcome not disclosed automatically"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24002/withdrawal freezes spending"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24003/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24003/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24003/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24003/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24003/private outcome not disclosed automatically"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24003/withdrawal freezes spending"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24004/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24004/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24004/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24004/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24004/private outcome not disclosed automatically"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24004/withdrawal freezes spending"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24005/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24005/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24005/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24005/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24005/private outcome not disclosed automatically"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24005/withdrawal freezes spending"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24006/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24006/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24006/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24006/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24006/private outcome not disclosed automatically"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24006/withdrawal freezes spending"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24007/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24007/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24007/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24007/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24007/private outcome not disclosed automatically"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24007/withdrawal freezes spending"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24008/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24008/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24008/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24008/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24008/private outcome not disclosed automatically"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24008/withdrawal freezes spending"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24009/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24009/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24009/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24009/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24009/private outcome not disclosed automatically"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24009/withdrawal freezes spending"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24010/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24010/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24010/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24010/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24010/private outcome not disclosed automatically"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24010/withdrawal freezes spending"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24011/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24011/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24011/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24011/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24011/private outcome not disclosed automatically"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24011/withdrawal freezes spending"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24012/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24012/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24012/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24012/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24012/private outcome not disclosed automatically"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24012/withdrawal freezes spending"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24013/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24013/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24013/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24013/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24013/private outcome not disclosed automatically"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24013/withdrawal freezes spending"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24014/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24014/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24014/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24014/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24014/private outcome not disclosed automatically"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24014/withdrawal freezes spending"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24015/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24015/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24015/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24015/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24015/private outcome not disclosed automatically"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24015/withdrawal freezes spending"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24016/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24016/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24016/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24016/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24016/private outcome not disclosed automatically"
+  },
+  {
+    "pass": true,
+    "test": "private_exit/24016/withdrawal freezes spending"
+  },
+  {
+    "pass": true,
+    "test": "loss/24001/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "loss/24001/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "loss/24001/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "loss/24001/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "loss/24002/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "loss/24002/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "loss/24002/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "loss/24002/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "loss/24003/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "loss/24003/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "loss/24003/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "loss/24003/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "loss/24004/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "loss/24004/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "loss/24004/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "loss/24004/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "loss/24005/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "loss/24005/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "loss/24005/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "loss/24005/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "loss/24006/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "loss/24006/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "loss/24006/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "loss/24006/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "loss/24007/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "loss/24007/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "loss/24007/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "loss/24007/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "loss/24008/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "loss/24008/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "loss/24008/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "loss/24008/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "loss/24009/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "loss/24009/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "loss/24009/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "loss/24009/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "loss/24010/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "loss/24010/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "loss/24010/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "loss/24010/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "loss/24011/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "loss/24011/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "loss/24011/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "loss/24011/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "loss/24012/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "loss/24012/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "loss/24012/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "loss/24012/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "loss/24013/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "loss/24013/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "loss/24013/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "loss/24013/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "loss/24014/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "loss/24014/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "loss/24014/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "loss/24014/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "loss/24015/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "loss/24015/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "loss/24015/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "loss/24015/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "loss/24016/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "loss/24016/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "loss/24016/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "loss/24016/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "mentoring/24001/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "mentoring/24001/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "mentoring/24001/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "mentoring/24001/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "mentoring/24002/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "mentoring/24002/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "mentoring/24002/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "mentoring/24002/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "mentoring/24003/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "mentoring/24003/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "mentoring/24003/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "mentoring/24003/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "mentoring/24004/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "mentoring/24004/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "mentoring/24004/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "mentoring/24004/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "mentoring/24005/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "mentoring/24005/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "mentoring/24005/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "mentoring/24005/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "mentoring/24006/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "mentoring/24006/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "mentoring/24006/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "mentoring/24006/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "mentoring/24007/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "mentoring/24007/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "mentoring/24007/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "mentoring/24007/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "mentoring/24008/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "mentoring/24008/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "mentoring/24008/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "mentoring/24008/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "mentoring/24009/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "mentoring/24009/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "mentoring/24009/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "mentoring/24009/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "mentoring/24010/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "mentoring/24010/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "mentoring/24010/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "mentoring/24010/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "mentoring/24011/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "mentoring/24011/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "mentoring/24011/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "mentoring/24011/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "mentoring/24012/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "mentoring/24012/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "mentoring/24012/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "mentoring/24012/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "mentoring/24013/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "mentoring/24013/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "mentoring/24013/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "mentoring/24013/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "mentoring/24014/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "mentoring/24014/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "mentoring/24014/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "mentoring/24014/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "mentoring/24015/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "mentoring/24015/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "mentoring/24015/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "mentoring/24015/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "mentoring/24016/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "mentoring/24016/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "mentoring/24016/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "mentoring/24016/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24001/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24001/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24001/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24001/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24001/independent local demand and distant supply"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24002/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24002/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24002/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24002/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24002/independent local demand and distant supply"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24003/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24003/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24003/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24003/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24003/independent local demand and distant supply"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24004/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24004/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24004/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24004/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24004/independent local demand and distant supply"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24005/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24005/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24005/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24005/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24005/independent local demand and distant supply"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24006/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24006/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24006/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24006/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24006/independent local demand and distant supply"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24007/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24007/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24007/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24007/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24007/independent local demand and distant supply"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24008/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24008/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24008/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24008/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24008/independent local demand and distant supply"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24009/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24009/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24009/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24009/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24009/independent local demand and distant supply"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24010/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24010/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24010/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24010/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24010/independent local demand and distant supply"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24011/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24011/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24011/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24011/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24011/independent local demand and distant supply"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24012/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24012/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24012/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24012/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24012/independent local demand and distant supply"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24013/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24013/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24013/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24013/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24013/independent local demand and distant supply"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24014/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24014/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24014/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24014/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24014/independent local demand and distant supply"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24015/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24015/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24015/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24015/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24015/independent local demand and distant supply"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24016/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24016/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24016/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24016/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "constrained/24016/independent local demand and distant supply"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24001/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24001/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24001/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24001/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24001/pause freezes spending"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24002/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24002/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24002/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24002/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24002/pause freezes spending"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24003/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24003/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24003/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24003/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24003/pause freezes spending"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24004/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24004/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24004/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24004/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24004/pause freezes spending"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24005/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24005/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24005/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24005/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24005/pause freezes spending"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24006/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24006/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24006/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24006/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24006/pause freezes spending"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24007/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24007/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24007/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24007/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24007/pause freezes spending"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24008/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24008/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24008/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24008/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24008/pause freezes spending"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24009/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24009/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24009/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24009/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24009/pause freezes spending"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24010/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24010/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24010/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24010/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24010/pause freezes spending"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24011/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24011/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24011/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24011/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24011/pause freezes spending"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24012/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24012/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24012/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24012/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24012/pause freezes spending"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24013/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24013/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24013/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24013/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24013/pause freezes spending"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24014/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24014/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24014/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24014/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24014/pause freezes spending"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24015/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24015/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24015/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24015/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24015/pause freezes spending"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24016/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24016/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24016/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24016/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "interrupted/24016/pause freezes spending"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24001/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24001/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24001/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24001/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24001/withdrawal freezes spending"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24002/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24002/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24002/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24002/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24002/withdrawal freezes spending"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24003/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24003/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24003/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24003/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24003/withdrawal freezes spending"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24004/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24004/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24004/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24004/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24004/withdrawal freezes spending"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24005/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24005/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24005/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24005/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24005/withdrawal freezes spending"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24006/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24006/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24006/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24006/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24006/withdrawal freezes spending"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24007/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24007/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24007/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24007/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24007/withdrawal freezes spending"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24008/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24008/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24008/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24008/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24008/withdrawal freezes spending"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24009/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24009/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24009/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24009/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24009/withdrawal freezes spending"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24010/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24010/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24010/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24010/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24010/withdrawal freezes spending"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24011/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24011/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24011/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24011/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24011/withdrawal freezes spending"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24012/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24012/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24012/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24012/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24012/withdrawal freezes spending"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24013/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24013/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24013/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24013/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24013/withdrawal freezes spending"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24014/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24014/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24014/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24014/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24014/withdrawal freezes spending"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24015/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24015/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24015/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24015/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24015/withdrawal freezes spending"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24016/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24016/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24016/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24016/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "abandon/24016/withdrawal freezes spending"
+  },
+  {
+    "pass": true,
+    "test": "stagnation/24001/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "stagnation/24001/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "stagnation/24001/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "stagnation/24001/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "stagnation/24002/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "stagnation/24002/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "stagnation/24002/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "stagnation/24002/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "stagnation/24003/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "stagnation/24003/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "stagnation/24003/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "stagnation/24003/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "stagnation/24004/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "stagnation/24004/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "stagnation/24004/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "stagnation/24004/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "stagnation/24005/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "stagnation/24005/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "stagnation/24005/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "stagnation/24005/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "stagnation/24006/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "stagnation/24006/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "stagnation/24006/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "stagnation/24006/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "stagnation/24007/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "stagnation/24007/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "stagnation/24007/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "stagnation/24007/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "stagnation/24008/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "stagnation/24008/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "stagnation/24008/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "stagnation/24008/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "stagnation/24009/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "stagnation/24009/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "stagnation/24009/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "stagnation/24009/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "stagnation/24010/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "stagnation/24010/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "stagnation/24010/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "stagnation/24010/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "stagnation/24011/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "stagnation/24011/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "stagnation/24011/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "stagnation/24011/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "stagnation/24012/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "stagnation/24012/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "stagnation/24012/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "stagnation/24012/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "stagnation/24013/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "stagnation/24013/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "stagnation/24013/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "stagnation/24013/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "stagnation/24014/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "stagnation/24014/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "stagnation/24014/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "stagnation/24014/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "stagnation/24015/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "stagnation/24015/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "stagnation/24015/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "stagnation/24015/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "stagnation/24016/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "stagnation/24016/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "stagnation/24016/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "stagnation/24016/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24001/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24001/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24001/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24001/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24001/missing required route"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24002/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24002/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24002/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24002/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24002/missing required route"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24003/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24003/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24003/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24003/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24003/missing required route"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24004/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24004/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24004/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24004/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24004/missing required route"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24005/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24005/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24005/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24005/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24005/missing required route"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24006/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24006/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24006/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24006/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24006/missing required route"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24007/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24007/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24007/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24007/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24007/missing required route"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24008/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24008/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24008/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24008/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24008/missing required route"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24009/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24009/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24009/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24009/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24009/missing required route"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24010/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24010/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24010/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24010/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24010/missing required route"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24011/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24011/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24011/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24011/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24011/missing required route"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24012/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24012/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24012/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24012/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24012/missing required route"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24013/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24013/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24013/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24013/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24013/missing required route"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24014/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24014/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24014/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24014/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24014/missing required route"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24015/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24015/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24015/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24015/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24015/missing required route"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24016/conserved budget"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24016/allocated within request"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24016/separate occurrences"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24016/no clinical output"
+  },
+  {
+    "pass": true,
+    "test": "no_route/24016/missing required route"
+  }
+]

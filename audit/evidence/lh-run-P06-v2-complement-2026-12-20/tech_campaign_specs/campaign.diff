@@ -1,0 +1,30 @@
+--- P06-v2/scripts/campaign.py
++++ scripts/campaign_variant.py
+@@ -9,7 +9,7 @@
+             "elapsed": "0", "event_time": None}
+ 
+ 
+-def portfolio(seed, scenario, spec):
++def portfolio(seed, scenario, spec, *, terminal_rate_factor, terminal_trace):
+     import i
+     from i_complement import validation_state
+     cfg = spec["fixture"]
+@@ -131,10 +131,17 @@
+                 rate = Fraction(credits * (2 if experienced else 1), cfg["base_rate_denominator"])
+                 if scenario == "stagnation":
+                     rate /= cfg["stagnation_divisor"]
++                base_rate = rate
+                 if key == "terminal" and prior_supply:
+-                    rate *= Fraction(5, 4)
++                    rate *= terminal_rate_factor
+                 old = project["exposure"]
+                 project["exposure"] = crossing(old, 1, rate)
++                if key == "terminal":
++                    terminal_trace.append({
++                        "year": year, "attempt": project["attempt"], "credits": credits,
++                        "prior_workshop_service": prior_supply, "base_rate": str(base_rate),
++                        "effective_rate": str(rate), "before": old, "after": project["exposure"],
++                    })
+                 if project["exposure"]["event_time"] is not None:
+                     project["state"] = "candidate"
+                     project["first_candidate"] = project.get("first_candidate", year)

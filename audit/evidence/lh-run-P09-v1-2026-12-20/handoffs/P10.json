@@ -1,0 +1,131 @@
+{
+  "P07_v2_addendum": {
+    "evidence": "evidence/p07-v2-addendum/p07_recent_receipt.json",
+    "protocol_sha256": "2c9792989ec258dffef7ce626c32ecfe5872c98c6fb2bab74ca6e697e5694398",
+    "qualification": "Rejeu supplémentaire séparé. 38 contrôles de l’agenda résultats exacts, refus de vacance sous deux ordres, et candidature simple admise. Maintien de D2 général ouvert.",
+    "recipe": "evidence/p07-v2-addendum/recipe.json",
+    "recipe_sha256": "83b1042bd13e3a206079e15da11a6dacb2e31be836e35716f07c690e30da5099",
+    "upstream_commit": "0dc70931f74758664d29ddd1b7a507c589bfb422"
+  },
+  "branch": "audit/lh-run-P09-v1-2026-12-20",
+  "decisions": [
+    {
+      "evidence": [
+        "coverage_by_item.csv",
+        "evidence/raw/market.json"
+      ],
+      "id": "P09-v1-KEEP-01",
+      "question": "Préserver identité, exactitude et obligations",
+      "revision": "Contre-preuve dans le domaine du contrat concerné ou évolution explicitement versionnée.",
+      "scope": "G1R, 158 fiches protégées, P04-V2-D01/D02 et P08-V1-D01/D02, P08-V2-D01 dans leurs domaines",
+      "status": "KEEP"
+    },
+    {
+      "counterexample": "market/omitted-ownership-delta",
+      "evidence": [
+        "evidence/raw/market.json",
+        "invariant_receipts.json"
+      ],
+      "id": "P09-v1-D01",
+      "question": "Transfert avec obligation pendante et reprise F/H",
+      "revision": "Divergence du préfixe, de l’échéance ou de l’autorité sous les mêmes entrées.",
+      "scope": "Commande épinglée et deux stratégies SQLite mono-hôte; priorité explicite du bras P05-J",
+      "status": "D"
+    },
+    {
+      "counterexample": "learning/revoked/practice",
+      "evidence": [
+        "evidence/raw/learning.json"
+      ],
+      "id": "P09-v1-D02",
+      "question": "Deuxième pratique après inscription",
+      "revision": "Pratique accordée sans inscription effective ou effet absent au seuil de cette fixture.",
+      "scope": "Ports D, I/B et P06 dans la fixture et son seuil de service",
+      "status": "D"
+    },
+    {
+      "counterexample": "P03/batch-negative",
+      "evidence": [
+        "evidence/raw/scheduler.json"
+      ],
+      "id": "P09-v1-D03",
+      "question": "Horloge hybride exacte sur les cas comparés",
+      "revision": "Divergence de date, de trace ou d’état sur les entrées épinglées.",
+      "scope": "P03 deux jours sur 16 sujets, trois graines",
+      "status": "D"
+    },
+    {
+      "counterexample": "civil/premature-reception",
+      "evidence": [
+        "evidence/raw/civil.json",
+        "evidence/raw/care.json"
+      ],
+      "id": "P09-v1-R01",
+      "question": "Valider la jonction par une seconde action",
+      "revision": "Ports d’instance, consentement et loi de réévaluation établis, avec contrôle d’un effet nul.",
+      "scope": "Prototype civil et comptabilité du soin",
+      "status": "R"
+    },
+    {
+      "counterexample": "P07/vacancy-known-D2-counterexample",
+      "evidence": [
+        "evidence/raw/p07.json",
+        "evidence/p07-v2-addendum/p07_recent_receipt.json"
+      ],
+      "id": "P09-v1-A01",
+      "question": "Politique de vacance simultanée",
+      "revision": "Priorité métier ratifiée, invariant sous permutation des identifiants de transport.",
+      "scope": "P07 Le garde-fou P07 v2 démontre le refus cohérent sous deux ordres; la progression collective reste ouverte.",
+      "status": "A"
+    },
+    {
+      "evidence": [
+        "gate_receipt.json",
+        "unresolved.md",
+        "benchmark_summary.md"
+      ],
+      "id": "P09-v1-A02",
+      "question": "Monde intégré de production",
+      "revision": "Contrats et essais discriminants dans le domaine de chaque ouverture.",
+      "scope": "G3 scientifique, D3 intégré, R2, expérience humaine, mémoire et coût six couches",
+      "status": "A"
+    }
+  ],
+  "documentary_commits": {
+    "G0 initial": "29e4256a43a9b78732efafb7d8b8f53d6d5627bd",
+    "G0 récupération": "d46ff75ef11766be5e0babdabb87a2754a0dd996",
+    "G1": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+    "G1R": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+    "P03-b": "080ee489282d1237e1f4dea136e9004da2dd7564",
+    "P04 v2": "a22de0eb6690e049ff467db19ffaed181b50a38c",
+    "P04x clôture": "432b6629727075314d3c171910e23dd19ebcdd40",
+    "P04x reconstruction": "0f84f0da5968843502146356ae99c7be2287129f",
+    "P05-E interface": "ef2068da6c62b42dce85780c84b568290cdcd2a5",
+    "P05-F export 19": "bcb1a5046df210e728b1bf62b40a6d98f8176c32",
+    "P05-H interface": "2ef54743c3007be6eef161a76249355986c44964",
+    "P05-J vérification indépendante": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+    "P06 complément vérification indépendante": "81b95cdca2a53bf78a5e12c87621cfccbac3c9d5",
+    "P07 provenance": "dbd0c655d849de7761c84a479f9a93a77f810a07",
+    "P08 v2 vérification indépendante": "eb6d22b5770553a0585dac032b0dd1ff97376705"
+  },
+  "first_checks": [
+    "Comparer le nom technique devenu causal dans la vacance P07 et la priorité métier explicite du marché P05-J.",
+    "Distinguer validation du port, effet causal observé, domaine de performance et valeur ludique.",
+    "Reprendre le test discriminant de chaque domaine laissé ouvert."
+  ],
+  "from": "P09/v1",
+  "gate": "PARTIAL",
+  "inputs": [
+    "input_lock.json",
+    "experiment_manifest.json",
+    "analysis_pass1.md",
+    "gate_receipt.json",
+    "invariant_receipts.json",
+    "coverage_by_item.csv",
+    "coverage_by_layer.csv",
+    "counterexamples.jsonl",
+    "benchmark_summary.md",
+    "unresolved.md"
+  ],
+  "to": "P10"
+}

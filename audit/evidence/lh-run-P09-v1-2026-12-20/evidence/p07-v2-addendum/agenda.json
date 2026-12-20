@@ -1,0 +1,925 @@
+{
+  "checks": [
+    {
+      "check": "bar_refusal_atomic",
+      "ok": true
+    },
+    {
+      "check": "bar_rights_atomic",
+      "ok": true
+    },
+    {
+      "check": "bar_reserved",
+      "ok": true
+    },
+    {
+      "check": "bar_money_conserved",
+      "ok": true
+    },
+    {
+      "check": "film_refusal_atomic",
+      "ok": true
+    },
+    {
+      "check": "film_rights_atomic",
+      "ok": true
+    },
+    {
+      "check": "film_reserved",
+      "ok": true
+    },
+    {
+      "check": "film_money_conserved",
+      "ok": true
+    },
+    {
+      "check": "jeu_refusal_atomic",
+      "ok": true
+    },
+    {
+      "check": "jeu_rights_atomic",
+      "ok": true
+    },
+    {
+      "check": "jeu_reserved",
+      "ok": true
+    },
+    {
+      "check": "jeu_money_conserved",
+      "ok": true
+    },
+    {
+      "check": "appel_refusal_atomic",
+      "ok": true
+    },
+    {
+      "check": "appel_rights_atomic",
+      "ok": true
+    },
+    {
+      "check": "appel_reserved",
+      "ok": true
+    },
+    {
+      "check": "appel_money_conserved",
+      "ok": true
+    },
+    {
+      "check": "couple_refusal_atomic",
+      "ok": true
+    },
+    {
+      "check": "couple_rights_atomic",
+      "ok": true
+    },
+    {
+      "check": "couple_reserved",
+      "ok": true
+    },
+    {
+      "check": "couple_money_conserved",
+      "ok": true
+    },
+    {
+      "check": "garde_refusal_atomic",
+      "ok": true
+    },
+    {
+      "check": "garde_rights_atomic",
+      "ok": true
+    },
+    {
+      "check": "garde_reserved",
+      "ok": true
+    },
+    {
+      "check": "garde_money_conserved",
+      "ok": true
+    },
+    {
+      "check": "service_refusal_atomic",
+      "ok": true
+    },
+    {
+      "check": "service_rights_atomic",
+      "ok": true
+    },
+    {
+      "check": "service_reserved",
+      "ok": true
+    },
+    {
+      "check": "service_money_conserved",
+      "ok": true
+    },
+    {
+      "check": "repos_refusal_atomic",
+      "ok": true
+    },
+    {
+      "check": "repos_rights_atomic",
+      "ok": true
+    },
+    {
+      "check": "repos_reserved",
+      "ok": true
+    },
+    {
+      "check": "repos_money_conserved",
+      "ok": true
+    },
+    {
+      "check": "late_shift_blocks_film",
+      "ok": true
+    },
+    {
+      "check": "same_people_no_double_time",
+      "ok": true
+    },
+    {
+      "check": "capacity_no_double_booking",
+      "ok": true
+    },
+    {
+      "check": "no_money_no_bar_atomic",
+      "ok": true
+    },
+    {
+      "check": "typed_partition_exact",
+      "ok": true
+    },
+    {
+      "check": "care_competes_with_leisure",
+      "ok": true
+    }
+  ],
+  "limits": [
+    "Only schedules, resources and toy costs; no effect on trust, fatigue, skill, relationships, health or human experience.",
+    "No SocialWorld integration or production binding. Host-declared acceptance is not generated consent."
+  ],
+  "passed": 38,
+  "scenarios": [
+    {
+      "after": {
+        "accounts": {
+          "adult_a": 44,
+          "adult_c": 50,
+          "venue": 6
+        },
+        "members": {
+          "adult_a": {
+            "kind": "adult"
+          },
+          "adult_c": {
+            "kind": "adult"
+          },
+          "child": {
+            "kind": "child"
+          },
+          "friend_b": {
+            "kind": "adult"
+          }
+        },
+        "obligations": [
+          {
+            "cost": 6,
+            "end": 20,
+            "name": "bar",
+            "participants": [
+              "adult_a",
+              "friend_b"
+            ],
+            "resource": "bar",
+            "start": 18,
+            "uid": "bar:0"
+          }
+        ],
+        "reservations": {
+          "person:adult_a": [
+            {
+              "authorized": true,
+              "end": 20,
+              "quantity": 1,
+              "start": 18,
+              "uid": "bar:0:person:adult_a"
+            }
+          ],
+          "person:friend_b": [
+            {
+              "authorized": true,
+              "end": 20,
+              "quantity": 1,
+              "start": 18,
+              "uid": "bar:0:person:friend_b"
+            }
+          ],
+          "resource:bar": [
+            {
+              "authorized": true,
+              "end": 20,
+              "quantity": 2,
+              "start": 18,
+              "uid": "bar:0:resource:bar"
+            }
+          ]
+        }
+      },
+      "before": {
+        "accounts": {
+          "adult_a": 50,
+          "adult_c": 50,
+          "venue": 0
+        },
+        "members": {
+          "adult_a": {
+            "kind": "adult"
+          },
+          "adult_c": {
+            "kind": "adult"
+          },
+          "child": {
+            "kind": "child"
+          },
+          "friend_b": {
+            "kind": "adult"
+          }
+        },
+        "obligations": [],
+        "reservations": {}
+      },
+      "case": "bar",
+      "decision": {
+        "no_social_effect_claim": true,
+        "status": "RESERVED_REFERENCE_ONLY",
+        "uid": "bar:0"
+      }
+    },
+    {
+      "after": {
+        "accounts": {
+          "adult_a": 50,
+          "adult_c": 50,
+          "venue": 0
+        },
+        "members": {
+          "adult_a": {
+            "kind": "adult"
+          },
+          "adult_c": {
+            "kind": "adult"
+          },
+          "child": {
+            "kind": "child"
+          },
+          "friend_b": {
+            "kind": "adult"
+          }
+        },
+        "obligations": [
+          {
+            "cost": 0,
+            "end": 20,
+            "name": "film",
+            "participants": [
+              "adult_a",
+              "adult_c",
+              "child"
+            ],
+            "resource": "screen",
+            "start": 18,
+            "uid": "film:0"
+          }
+        ],
+        "reservations": {
+          "person:adult_a": [
+            {
+              "authorized": true,
+              "end": 20,
+              "quantity": 1,
+              "start": 18,
+              "uid": "film:0:person:adult_a"
+            }
+          ],
+          "person:adult_c": [
+            {
+              "authorized": true,
+              "end": 20,
+              "quantity": 1,
+              "start": 18,
+              "uid": "film:0:person:adult_c"
+            }
+          ],
+          "person:child": [
+            {
+              "authorized": true,
+              "end": 20,
+              "quantity": 1,
+              "start": 18,
+              "uid": "film:0:person:child"
+            }
+          ],
+          "resource:screen": [
+            {
+              "authorized": true,
+              "end": 20,
+              "quantity": 3,
+              "start": 18,
+              "uid": "film:0:resource:screen"
+            }
+          ]
+        }
+      },
+      "before": {
+        "accounts": {
+          "adult_a": 50,
+          "adult_c": 50,
+          "venue": 0
+        },
+        "members": {
+          "adult_a": {
+            "kind": "adult"
+          },
+          "adult_c": {
+            "kind": "adult"
+          },
+          "child": {
+            "kind": "child"
+          },
+          "friend_b": {
+            "kind": "adult"
+          }
+        },
+        "obligations": [],
+        "reservations": {}
+      },
+      "case": "film",
+      "decision": {
+        "no_social_effect_claim": true,
+        "status": "RESERVED_REFERENCE_ONLY",
+        "uid": "film:0"
+      }
+    },
+    {
+      "after": {
+        "accounts": {
+          "adult_a": 50,
+          "adult_c": 50,
+          "venue": 0
+        },
+        "members": {
+          "adult_a": {
+            "kind": "adult"
+          },
+          "adult_c": {
+            "kind": "adult"
+          },
+          "child": {
+            "kind": "child"
+          },
+          "friend_b": {
+            "kind": "adult"
+          }
+        },
+        "obligations": [
+          {
+            "cost": 0,
+            "end": 20,
+            "name": "jeu",
+            "participants": [
+              "adult_a",
+              "friend_b",
+              "adult_c"
+            ],
+            "resource": "table",
+            "start": 18,
+            "uid": "jeu:0"
+          }
+        ],
+        "reservations": {
+          "person:adult_a": [
+            {
+              "authorized": true,
+              "end": 20,
+              "quantity": 1,
+              "start": 18,
+              "uid": "jeu:0:person:adult_a"
+            }
+          ],
+          "person:adult_c": [
+            {
+              "authorized": true,
+              "end": 20,
+              "quantity": 1,
+              "start": 18,
+              "uid": "jeu:0:person:adult_c"
+            }
+          ],
+          "person:friend_b": [
+            {
+              "authorized": true,
+              "end": 20,
+              "quantity": 1,
+              "start": 18,
+              "uid": "jeu:0:person:friend_b"
+            }
+          ],
+          "resource:table": [
+            {
+              "authorized": true,
+              "end": 20,
+              "quantity": 3,
+              "start": 18,
+              "uid": "jeu:0:resource:table"
+            }
+          ]
+        }
+      },
+      "before": {
+        "accounts": {
+          "adult_a": 50,
+          "adult_c": 50,
+          "venue": 0
+        },
+        "members": {
+          "adult_a": {
+            "kind": "adult"
+          },
+          "adult_c": {
+            "kind": "adult"
+          },
+          "child": {
+            "kind": "child"
+          },
+          "friend_b": {
+            "kind": "adult"
+          }
+        },
+        "obligations": [],
+        "reservations": {}
+      },
+      "case": "jeu",
+      "decision": {
+        "no_social_effect_claim": true,
+        "status": "RESERVED_REFERENCE_ONLY",
+        "uid": "jeu:0"
+      }
+    },
+    {
+      "after": {
+        "accounts": {
+          "adult_a": 50,
+          "adult_c": 50,
+          "venue": 0
+        },
+        "members": {
+          "adult_a": {
+            "kind": "adult"
+          },
+          "adult_c": {
+            "kind": "adult"
+          },
+          "child": {
+            "kind": "child"
+          },
+          "friend_b": {
+            "kind": "adult"
+          }
+        },
+        "obligations": [
+          {
+            "cost": 0,
+            "end": 21,
+            "name": "appel",
+            "participants": [
+              "adult_a",
+              "friend_b"
+            ],
+            "resource": "channel",
+            "start": 20,
+            "uid": "appel:0"
+          }
+        ],
+        "reservations": {
+          "person:adult_a": [
+            {
+              "authorized": true,
+              "end": 21,
+              "quantity": 1,
+              "start": 20,
+              "uid": "appel:0:person:adult_a"
+            }
+          ],
+          "person:friend_b": [
+            {
+              "authorized": true,
+              "end": 21,
+              "quantity": 1,
+              "start": 20,
+              "uid": "appel:0:person:friend_b"
+            }
+          ],
+          "resource:channel": [
+            {
+              "authorized": true,
+              "end": 21,
+              "quantity": 2,
+              "start": 20,
+              "uid": "appel:0:resource:channel"
+            }
+          ]
+        }
+      },
+      "before": {
+        "accounts": {
+          "adult_a": 50,
+          "adult_c": 50,
+          "venue": 0
+        },
+        "members": {
+          "adult_a": {
+            "kind": "adult"
+          },
+          "adult_c": {
+            "kind": "adult"
+          },
+          "child": {
+            "kind": "child"
+          },
+          "friend_b": {
+            "kind": "adult"
+          }
+        },
+        "obligations": [],
+        "reservations": {}
+      },
+      "case": "appel",
+      "decision": {
+        "no_social_effect_claim": true,
+        "status": "RESERVED_REFERENCE_ONLY",
+        "uid": "appel:0"
+      }
+    },
+    {
+      "after": {
+        "accounts": {
+          "adult_a": 50,
+          "adult_c": 50,
+          "venue": 0
+        },
+        "members": {
+          "adult_a": {
+            "kind": "adult"
+          },
+          "adult_c": {
+            "kind": "adult"
+          },
+          "child": {
+            "kind": "child"
+          },
+          "friend_b": {
+            "kind": "adult"
+          }
+        },
+        "obligations": [
+          {
+            "cost": 0,
+            "end": 21,
+            "name": "couple",
+            "participants": [
+              "adult_a",
+              "adult_c"
+            ],
+            "resource": "room",
+            "start": 20,
+            "uid": "couple:0"
+          }
+        ],
+        "reservations": {
+          "person:adult_a": [
+            {
+              "authorized": true,
+              "end": 21,
+              "quantity": 1,
+              "start": 20,
+              "uid": "couple:0:person:adult_a"
+            }
+          ],
+          "person:adult_c": [
+            {
+              "authorized": true,
+              "end": 21,
+              "quantity": 1,
+              "start": 20,
+              "uid": "couple:0:person:adult_c"
+            }
+          ],
+          "resource:room": [
+            {
+              "authorized": true,
+              "end": 21,
+              "quantity": 2,
+              "start": 20,
+              "uid": "couple:0:resource:room"
+            }
+          ]
+        }
+      },
+      "before": {
+        "accounts": {
+          "adult_a": 50,
+          "adult_c": 50,
+          "venue": 0
+        },
+        "members": {
+          "adult_a": {
+            "kind": "adult"
+          },
+          "adult_c": {
+            "kind": "adult"
+          },
+          "child": {
+            "kind": "child"
+          },
+          "friend_b": {
+            "kind": "adult"
+          }
+        },
+        "obligations": [],
+        "reservations": {}
+      },
+      "case": "couple",
+      "decision": {
+        "no_social_effect_claim": true,
+        "status": "RESERVED_REFERENCE_ONLY",
+        "uid": "couple:0"
+      }
+    },
+    {
+      "after": {
+        "accounts": {
+          "adult_a": 50,
+          "adult_c": 50,
+          "venue": 0
+        },
+        "members": {
+          "adult_a": {
+            "kind": "adult"
+          },
+          "adult_c": {
+            "kind": "adult"
+          },
+          "child": {
+            "kind": "child"
+          },
+          "friend_b": {
+            "kind": "adult"
+          }
+        },
+        "obligations": [
+          {
+            "cost": 0,
+            "end": 20,
+            "name": "garde",
+            "participants": [
+              "adult_c",
+              "child"
+            ],
+            "resource": "room",
+            "start": 18,
+            "uid": "garde:0"
+          }
+        ],
+        "reservations": {
+          "person:adult_c": [
+            {
+              "authorized": true,
+              "end": 20,
+              "quantity": 1,
+              "start": 18,
+              "uid": "garde:0:person:adult_c"
+            }
+          ],
+          "person:child": [
+            {
+              "authorized": true,
+              "end": 20,
+              "quantity": 1,
+              "start": 18,
+              "uid": "garde:0:person:child"
+            }
+          ],
+          "resource:room": [
+            {
+              "authorized": true,
+              "end": 20,
+              "quantity": 2,
+              "start": 18,
+              "uid": "garde:0:resource:room"
+            }
+          ]
+        }
+      },
+      "before": {
+        "accounts": {
+          "adult_a": 50,
+          "adult_c": 50,
+          "venue": 0
+        },
+        "members": {
+          "adult_a": {
+            "kind": "adult"
+          },
+          "adult_c": {
+            "kind": "adult"
+          },
+          "child": {
+            "kind": "child"
+          },
+          "friend_b": {
+            "kind": "adult"
+          }
+        },
+        "obligations": [],
+        "reservations": {}
+      },
+      "case": "garde",
+      "decision": {
+        "no_social_effect_claim": true,
+        "status": "RESERVED_REFERENCE_ONLY",
+        "uid": "garde:0"
+      }
+    },
+    {
+      "after": {
+        "accounts": {
+          "adult_a": 50,
+          "adult_c": 50,
+          "venue": 0
+        },
+        "members": {
+          "adult_a": {
+            "kind": "adult"
+          },
+          "adult_c": {
+            "kind": "adult"
+          },
+          "child": {
+            "kind": "child"
+          },
+          "friend_b": {
+            "kind": "adult"
+          }
+        },
+        "obligations": [
+          {
+            "cost": 0,
+            "end": 20,
+            "name": "service",
+            "participants": [
+              "adult_a"
+            ],
+            "resource": "clinic",
+            "start": 18,
+            "uid": "service:0"
+          }
+        ],
+        "reservations": {
+          "person:adult_a": [
+            {
+              "authorized": true,
+              "end": 20,
+              "quantity": 1,
+              "start": 18,
+              "uid": "service:0:person:adult_a"
+            }
+          ],
+          "resource:clinic": [
+            {
+              "authorized": true,
+              "end": 20,
+              "quantity": 1,
+              "start": 18,
+              "uid": "service:0:resource:clinic"
+            }
+          ]
+        }
+      },
+      "before": {
+        "accounts": {
+          "adult_a": 50,
+          "adult_c": 50,
+          "venue": 0
+        },
+        "members": {
+          "adult_a": {
+            "kind": "adult"
+          },
+          "adult_c": {
+            "kind": "adult"
+          },
+          "child": {
+            "kind": "child"
+          },
+          "friend_b": {
+            "kind": "adult"
+          }
+        },
+        "obligations": [],
+        "reservations": {}
+      },
+      "case": "service",
+      "decision": {
+        "no_social_effect_claim": true,
+        "status": "RESERVED_REFERENCE_ONLY",
+        "uid": "service:0"
+      }
+    },
+    {
+      "after": {
+        "accounts": {
+          "adult_a": 50,
+          "adult_c": 50,
+          "venue": 0
+        },
+        "members": {
+          "adult_a": {
+            "kind": "adult"
+          },
+          "adult_c": {
+            "kind": "adult"
+          },
+          "child": {
+            "kind": "child"
+          },
+          "friend_b": {
+            "kind": "adult"
+          }
+        },
+        "obligations": [
+          {
+            "cost": 0,
+            "end": 24,
+            "name": "repos",
+            "participants": [
+              "adult_a"
+            ],
+            "resource": "room",
+            "start": 21,
+            "uid": "repos:0"
+          }
+        ],
+        "reservations": {
+          "person:adult_a": [
+            {
+              "authorized": true,
+              "end": 24,
+              "quantity": 1,
+              "start": 21,
+              "uid": "repos:0:person:adult_a"
+            }
+          ],
+          "resource:room": [
+            {
+              "authorized": true,
+              "end": 24,
+              "quantity": 1,
+              "start": 21,
+              "uid": "repos:0:resource:room"
+            }
+          ]
+        }
+      },
+      "before": {
+        "accounts": {
+          "adult_a": 50,
+          "adult_c": 50,
+          "venue": 0
+        },
+        "members": {
+          "adult_a": {
+            "kind": "adult"
+          },
+          "adult_c": {
+            "kind": "adult"
+          },
+          "child": {
+            "kind": "child"
+          },
+          "friend_b": {
+            "kind": "adult"
+          }
+        },
+        "obligations": [],
+        "reservations": {}
+      },
+      "case": "repos",
+      "decision": {
+        "no_social_effect_claim": true,
+        "status": "RESERVED_REFERENCE_ONLY",
+        "uid": "repos:0"
+      }
+    }
+  ],
+  "status": "PARTIAL_REFERENCE_ONLY",
+  "total": 38
+}

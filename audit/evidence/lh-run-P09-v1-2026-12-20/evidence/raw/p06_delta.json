@@ -1,0 +1,206 @@
+{
+  "published_files_replayed": {
+    "financing.json": "50bd1c5d8309e3f0ed25993fe114456f0473bc6fde65649b27d472b18e2142b6",
+    "summary.json": "0e46fbb5d0cec3847462e627c033acd8a21636965f09debdc5c1bce423129640",
+    "terminal-active-intervals.jsonl.gz": "84ddd553ab6c45bc2918e6717d0cd870aa40379dc269a2f27d069bac6a93975e",
+    "terminal-paired.json": "e90602facacf4aa206c1a4543bb06a5f7f8325be55f81d0ab3e067854619ee8b",
+    "terminal-trajectories.jsonl.gz": "fe86a66d3ba768c5a275e843cb096bb83d823bf946fb7e0a226341e2b73fc067"
+  },
+  "summary": {
+    "financing": {
+      "negative_controls": [
+        {
+          "name": "rights_unknown",
+          "result": "missing effective G mandate",
+          "unchanged": true
+        },
+        {
+          "name": "rights_revoked",
+          "result": "missing effective G mandate",
+          "unchanged": true
+        },
+        {
+          "name": "stale_version",
+          "result": "stale book version",
+          "unchanged": true
+        },
+        {
+          "name": "insufficient_donor",
+          "result": "invalid payment",
+          "unchanged": true
+        },
+        {
+          "name": "duplicate",
+          "result": "duplicate event",
+          "unchanged": true
+        },
+        {
+          "matched": 0,
+          "name": "only_debit"
+        },
+        {
+          "matched": 0,
+          "name": "only_credit"
+        }
+      ],
+      "nominal_per_period": 2,
+      "periods": 480,
+      "same_state": {
+        "exact_two_sided": 368,
+        "matched_fixture_credits": 736,
+        "patterns": [
+          {
+            "credit": 0,
+            "debit": 0,
+            "periods": 6
+          },
+          {
+            "credit": 2,
+            "debit": 0,
+            "periods": 98
+          },
+          {
+            "credit": 0,
+            "debit": 2,
+            "periods": 8
+          },
+          {
+            "credit": 2,
+            "debit": 2,
+            "periods": 368
+          }
+        ],
+        "positive_matched_periods": 368
+      },
+      "worlds_paired": {
+        "exact_two_sided": 218,
+        "matched_fixture_credits": 436,
+        "patterns": [
+          {
+            "credit": -2,
+            "debit": -1,
+            "periods": 8
+          },
+          {
+            "credit": 2,
+            "debit": -1,
+            "periods": 150
+          },
+          {
+            "credit": -2,
+            "debit": 0,
+            "periods": 6
+          },
+          {
+            "credit": 2,
+            "debit": 0,
+            "periods": 98
+          },
+          {
+            "credit": 2,
+            "debit": 2,
+            "periods": 218
+          }
+        ],
+        "positive_matched_periods": 218
+      }
+    },
+    "open_historic_ports": 32,
+    "parent_open_ports_sha256": "e219484ebb71b663ae674885c3e337765dd7dd48c96fed1ef50c982672380a12",
+    "pilot": {
+      "original_manifest_verified": 30,
+      "raw": [
+        {
+          "bytes": 104673,
+          "file": "checks.json",
+          "sha256": "6bcf90f8e25bd8d92b6c4823f4fb6896ed198a865ce5e92cf340b0609f3a6637"
+        },
+        {
+          "bytes": 558,
+          "file": "game_witnesses.json",
+          "sha256": "846b11e361e4c4346cd1d924956aaa202e1bcfe367e80741a6f54b61fd5f049b"
+        },
+        {
+          "bytes": 239232,
+          "file": "horizon_observations.json",
+          "sha256": "3418a994d48ad27f0263fb82f4b8a7c25920347318d720fd89d39a4e69a0737d"
+        },
+        {
+          "bytes": 127208,
+          "file": "paired.json",
+          "sha256": "5af091a83559842687d31b616caab2a3ed97cf8f68822622f6a5c87ba4594755"
+        },
+        {
+          "bytes": 27818,
+          "file": "summary.json",
+          "sha256": "f2c96cd2940aefa2e9eb0d52f213287983eb787b9734e0b565c4087647511249"
+        },
+        {
+          "bytes": 626466,
+          "file": "trajectories.jsonl.gz",
+          "sha256": "5751473d544ad8848e2ae4ae31ea0d0284cb34b2bc4e3b80eac7ad76ec22b5cc"
+        }
+      ],
+      "source_recipe_commit": "8d2555f179cf64cb71b0173e260272f45cddfe1f"
+    },
+    "scientific_status": "PARTIAL_SYNTHETIC",
+    "terminal": {
+      "reference": {
+        "100": {
+          "candidate_count_delta": 0,
+          "common_exposed_intervals": 0,
+          "corroboration_count_delta": 0,
+          "first_candidate_earlier": 0,
+          "first_candidate_only_on": 0,
+          "pairs": 16,
+          "pairs_with_exposure": 0,
+          "service_years_delta": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "200": {
+          "candidate_count_delta": 0,
+          "common_exposed_intervals": 0,
+          "corroboration_count_delta": 0,
+          "first_candidate_earlier": 0,
+          "first_candidate_only_on": 0,
+          "pairs": 16,
+          "pairs_with_exposure": 0,
+          "service_years_delta": {
+            "N": 0,
+            "S": 0
+          }
+        }
+      },
+      "stagnation": {
+        "100": {
+          "candidate_count_delta": 0,
+          "common_exposed_intervals": 230,
+          "corroboration_count_delta": 0,
+          "first_candidate_earlier": 0,
+          "first_candidate_only_on": 0,
+          "pairs": 16,
+          "pairs_with_exposure": 3,
+          "service_years_delta": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "200": {
+          "candidate_count_delta": 0,
+          "common_exposed_intervals": 387,
+          "corroboration_count_delta": 0,
+          "first_candidate_earlier": 2,
+          "first_candidate_only_on": 0,
+          "pairs": 16,
+          "pairs_with_exposure": 3,
+          "service_years_delta": {
+            "N": 59,
+            "S": 59
+          }
+        }
+      }
+    }
+  }
+}

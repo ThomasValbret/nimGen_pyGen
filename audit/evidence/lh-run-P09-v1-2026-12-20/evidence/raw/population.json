@@ -1,0 +1,287 @@
+{
+  "initial": {
+    "event_ids": [
+      "enter-r1",
+      "enter-r2"
+    ],
+    "events": [
+      {
+        "cohort": "imported",
+        "id": "enter-r1",
+        "kind": "entry",
+        "residence": "N",
+        "tick": 0,
+        "uid": "r1"
+      },
+      {
+        "cohort": "imported",
+        "id": "enter-r2",
+        "kind": "entry",
+        "residence": "N",
+        "tick": 0,
+        "uid": "r2"
+      }
+    ],
+    "filiation": {},
+    "initial": 0,
+    "now": 0,
+    "people": {
+      "r1": {
+        "alive": true,
+        "cohort": "imported",
+        "gestation": null,
+        "in_world": true,
+        "journey": null,
+        "location": "N",
+        "residence": "N"
+      },
+      "r2": {
+        "alive": true,
+        "cohort": "imported",
+        "gestation": null,
+        "in_world": true,
+        "journey": null,
+        "location": "N",
+        "residence": "N"
+      }
+    }
+  },
+  "landed": {
+    "event_ids": [
+      "enter-r1",
+      "enter-r2",
+      "move",
+      "arrive"
+    ],
+    "events": [
+      {
+        "cohort": "imported",
+        "id": "enter-r1",
+        "kind": "entry",
+        "residence": "N",
+        "tick": 0,
+        "uid": "r1"
+      },
+      {
+        "cohort": "imported",
+        "id": "enter-r2",
+        "kind": "entry",
+        "residence": "N",
+        "tick": 0,
+        "uid": "r2"
+      },
+      {
+        "arrival": 3,
+        "authorized": true,
+        "cohort": "imported",
+        "destination": "S",
+        "id": "move",
+        "kind": "depart",
+        "residence": "N",
+        "tick": 1,
+        "uid": "r1"
+      },
+      {
+        "cohort": "imported",
+        "id": "arrive",
+        "journey_id": "move",
+        "kind": "arrive",
+        "passengers": [
+          "r1"
+        ],
+        "residence": "N",
+        "tick": 3,
+        "uid": "r1"
+      }
+    ],
+    "filiation": {},
+    "initial": 0,
+    "now": 3,
+    "people": {
+      "r1": {
+        "alive": true,
+        "cohort": "imported",
+        "gestation": null,
+        "in_world": true,
+        "journey": null,
+        "location": "S",
+        "residence": "N"
+      },
+      "r2": {
+        "alive": true,
+        "cohort": "imported",
+        "gestation": null,
+        "in_world": true,
+        "journey": null,
+        "location": "N",
+        "residence": "N"
+      }
+    }
+  },
+  "residence": {
+    "N": {
+      "births": 0,
+      "deaths": 0,
+      "entries": 2,
+      "exits": 1,
+      "residents": 1,
+      "residual": 0
+    },
+    "S": {
+      "births": 0,
+      "deaths": 0,
+      "entries": 1,
+      "exits": 0,
+      "residents": 1,
+      "residual": 0
+    }
+  },
+  "scope": "P05-E two-site fixture; H/E production dispatch open",
+  "settled": {
+    "event_ids": [
+      "enter-r1",
+      "enter-r2",
+      "move",
+      "arrive",
+      "settle"
+    ],
+    "events": [
+      {
+        "cohort": "imported",
+        "id": "enter-r1",
+        "kind": "entry",
+        "residence": "N",
+        "tick": 0,
+        "uid": "r1"
+      },
+      {
+        "cohort": "imported",
+        "id": "enter-r2",
+        "kind": "entry",
+        "residence": "N",
+        "tick": 0,
+        "uid": "r2"
+      },
+      {
+        "arrival": 3,
+        "authorized": true,
+        "cohort": "imported",
+        "destination": "S",
+        "id": "move",
+        "kind": "depart",
+        "residence": "N",
+        "tick": 1,
+        "uid": "r1"
+      },
+      {
+        "cohort": "imported",
+        "id": "arrive",
+        "journey_id": "move",
+        "kind": "arrive",
+        "passengers": [
+          "r1"
+        ],
+        "residence": "N",
+        "tick": 3,
+        "uid": "r1"
+      },
+      {
+        "authorized": true,
+        "cohort": "imported",
+        "destination": "S",
+        "id": "settle",
+        "kind": "settle",
+        "origin": "N",
+        "residence": "N",
+        "tick": 4,
+        "uid": "r1"
+      }
+    ],
+    "filiation": {},
+    "initial": 0,
+    "now": 4,
+    "people": {
+      "r1": {
+        "alive": true,
+        "cohort": "imported",
+        "gestation": null,
+        "in_world": true,
+        "journey": null,
+        "location": "S",
+        "residence": "S"
+      },
+      "r2": {
+        "alive": true,
+        "cohort": "imported",
+        "gestation": null,
+        "in_world": true,
+        "journey": null,
+        "location": "N",
+        "residence": "N"
+      }
+    }
+  },
+  "transit": {
+    "event_ids": [
+      "enter-r1",
+      "enter-r2",
+      "move"
+    ],
+    "events": [
+      {
+        "cohort": "imported",
+        "id": "enter-r1",
+        "kind": "entry",
+        "residence": "N",
+        "tick": 0,
+        "uid": "r1"
+      },
+      {
+        "cohort": "imported",
+        "id": "enter-r2",
+        "kind": "entry",
+        "residence": "N",
+        "tick": 0,
+        "uid": "r2"
+      },
+      {
+        "arrival": 3,
+        "authorized": true,
+        "cohort": "imported",
+        "destination": "S",
+        "id": "move",
+        "kind": "depart",
+        "residence": "N",
+        "tick": 1,
+        "uid": "r1"
+      }
+    ],
+    "filiation": {},
+    "initial": 0,
+    "now": 1,
+    "people": {
+      "r1": {
+        "alive": true,
+        "cohort": "imported",
+        "gestation": null,
+        "in_world": true,
+        "journey": {
+          "arrival": 3,
+          "destination": "S",
+          "id": "move"
+        },
+        "location": "TRANSIT:move",
+        "residence": "N"
+      },
+      "r2": {
+        "alive": true,
+        "cohort": "imported",
+        "gestation": null,
+        "in_world": true,
+        "journey": null,
+        "location": "N",
+        "residence": "N"
+      }
+    }
+  }
+}

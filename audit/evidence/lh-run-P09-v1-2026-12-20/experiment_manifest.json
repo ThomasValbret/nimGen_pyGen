@@ -1,0 +1,128 @@
+{
+  "P07_v2_addendum": {
+    "evidence": "evidence/p07-v2-addendum/p07_recent_receipt.json",
+    "protocol_sha256": "2c9792989ec258dffef7ce626c32ecfe5872c98c6fb2bab74ca6e697e5694398",
+    "qualification": "Rejeu supplémentaire séparé. 38 contrôles de l’agenda résultats exacts, refus de vacance sous deux ordres, et candidature simple admise. Maintien de D2 général ouvert.",
+    "recipe": "evidence/p07-v2-addendum/recipe.json",
+    "recipe_sha256": "83b1042bd13e3a206079e15da11a6dacb2e31be836e35716f07c690e30da5099",
+    "upstream_commit": "0dc70931f74758664d29ddd1b7a507c589bfb422"
+  },
+  "attempts": [
+    {
+      "fix": "Pointer vers le paquet contenant le store.",
+      "run": "01",
+      "status": "STARTUP_ERROR"
+    },
+    {
+      "fix": "Ventiler les valeurs nulles dans layer_unspecified.",
+      "run": "02",
+      "status": "COVERAGE_SERIALIZATION_ERROR"
+    },
+    {
+      "fix": "Figer la copie des opérandes au moment où le prédicat est évalué.",
+      "run": "03",
+      "status": "RECEIPT_OPERANDS_MUTATED"
+    },
+    {
+      "run": "04",
+      "status": "PASS_SCOPED"
+    }
+  ],
+  "date": "2026-12-20",
+  "documentary_commits": {
+    "G0 initial": "29e4256a43a9b78732efafb7d8b8f53d6d5627bd",
+    "G0 récupération": "d46ff75ef11766be5e0babdabb87a2754a0dd996",
+    "G1": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+    "G1R": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+    "P03-b": "080ee489282d1237e1f4dea136e9004da2dd7564",
+    "P04 v2": "a22de0eb6690e049ff467db19ffaed181b50a38c",
+    "P04x clôture": "432b6629727075314d3c171910e23dd19ebcdd40",
+    "P04x reconstruction": "0f84f0da5968843502146356ae99c7be2287129f",
+    "P05-E interface": "ef2068da6c62b42dce85780c84b568290cdcd2a5",
+    "P05-F export 19": "bcb1a5046df210e728b1bf62b40a6d98f8176c32",
+    "P05-H interface": "2ef54743c3007be6eef161a76249355986c44964",
+    "P05-J vérification indépendante": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+    "P06 complément vérification indépendante": "81b95cdca2a53bf78a5e12c87621cfccbac3c9d5",
+    "P07 provenance": "dbd0c655d849de7761c84a479f9a93a77f810a07",
+    "P08 v2 vérification indépendante": "eb6d22b5770553a0585dac032b0dd1ff97376705"
+  },
+  "environment": {
+    "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.14"
+  },
+  "executed_inputs": {
+    "base": {
+      "commit": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29",
+      "directory": ""
+    },
+    "g2": {
+      "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "directory": "audit/P02/v2"
+    },
+    "lh-run-P07-v1-2026-12-18-production": {
+      "commit": "65ee4663a7357cd3e5dab042fee6814010727201",
+      "directory": "audit/evidence/lh-run-P07-v1-2026-12-18-production"
+    },
+    "p03": {
+      "commit": "e0bfb5a1f76846752f42ff6610413cce8c8ea802",
+      "directory": "audit/P03/v2"
+    },
+    "p05f": {
+      "commit": "895f06f796bcb71010336f71b046364016ff9d23",
+      "directory": "audit/P05/P05-F/v1/scripts"
+    },
+    "p05j": {
+      "commit": "75a0973679ec9789924a6cc7ff92864a76557953",
+      "directory": "audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19"
+    },
+    "p06": {
+      "commit": "d76c1fb2cc9e431637496065011283f70156378b",
+      "directory": "audit/evidence/lh-run-P06-v2-2026-12-19"
+    },
+    "p06c": {
+      "commit": "94083850f9e1c47e11186e8f915dfa4d19b73e5a",
+      "directory": "audit/evidence/lh-run-P06-v2-complement-2026-12-20"
+    },
+    "p07": {
+      "commit": "4ed89b6e806b896b0f625516f13d1e9485b3ea89",
+      "directory": "audit/evidence/lh-run-P07-v1-2026-12-19-qualification"
+    },
+    "p08": {
+      "commit": "02b6e7658f5dc1d55cb95829623a24e0f441566c",
+      "directory": "audit/evidence/lh-run-P08-v2-verification-2026-12-19"
+    },
+    "p08base": {
+      "commit": "7dc8988f7d4a9c2351cd52c7734c1c22a1a53d81",
+      "directory": "audit/evidence/lh-run-P08-v2-2026-12-19"
+    }
+  },
+  "g3": "PARTIAL",
+  "harness": {
+    "bundle": "evidence/harness.bundle",
+    "commit": "21c1b030f80a59d3c93baeabb56cceb821a56784",
+    "recipe": "evidence/recipe.json",
+    "recipe_sha256": "24491dad368db9d8f8070fd783f84faedbee3434074de9ee803a7ab4290c7dc0"
+  },
+  "input_lock": "input_lock.json",
+  "mandate": "https://app.notion.com/p/43670f92670b81f4a216ea47dc3511c3",
+  "orchestrator": "ba70ba3ffc697fbdaaebcec69f54d598b99a8665",
+  "preregistration": {
+    "commit": "88ca3cffd6e989aca08804f4115084aa2204caf4",
+    "sha256": "e446b6816bdb30397be6dcd9a5576e9d778e1e82e5033d5c34bd2bd333b148a3"
+  },
+  "report": {
+    "bytes": 40991,
+    "date_du_rapport": "2026-12-20",
+    "files": [
+      "analysis_pass1.md",
+      "LH_P09_experiences-integrees-et-refutation_analysis_pass1_v1_2026-12-20.md"
+    ],
+    "scope": "Texte transmis conservé en UTF-8, avec les tabulations de la restitution et sans ajout de saut de ligne final. Le Markdown natif du fil ne fait pas partie de cette preuve.",
+    "sections_numbered": 7,
+    "sha256": "ad9a8f3d3d1a70207c5b7c67909711243a19e2de3077ef619be586b062248357",
+    "source": "Réponse de l’utilisateur à la demande asynchrone de copie intégrale de la passe 1 P09.",
+    "status": "USER_SUPPLIED_RENDERING"
+  },
+  "run": "run-04",
+  "version": "P09/v1"
+}

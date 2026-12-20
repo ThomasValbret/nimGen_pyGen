@@ -1,0 +1,343 @@
+[
+  {
+    "ledger": {
+      "authority_transfers": [
+        {
+          "changes": {
+            "seat": {
+              "new_epoch": 1,
+              "owner": "I@compact",
+              "previous_end_us": 5000000,
+              "previous_owner": "I",
+              "prior_start_us": 0
+            }
+          },
+          "time": [
+            5000000,
+            0,
+            3
+          ]
+        }
+      ],
+      "cells": {
+        "score": {
+          "epoch": 0,
+          "owner": "B",
+          "since_us": 0,
+          "unit": "fixture/score",
+          "value": 0.5,
+          "version": 1
+        },
+        "seat": {
+          "epoch": 1,
+          "owner": "I@compact",
+          "since_us": 5000000,
+          "unit": "reservation",
+          "value": [
+            {
+              "authorized": true,
+              "end": 5,
+              "quantity": 1,
+              "start": 1,
+              "uid": "seat1"
+            }
+          ],
+          "version": 1
+        }
+      },
+      "committed": {
+        "enroll": "e956e0ce0ae3d50b1da35975915924e72dbb93db235650beaa06c73ded2c421c",
+        "learn": "5a3ba89c817269addc850979e56f4d18c2b996bd5704813f7af7fae6a4035bb2"
+      },
+      "now": [
+        5000000,
+        1,
+        3
+      ],
+      "pending": {}
+    },
+    "parents": [
+      {
+        "node": "I.practice",
+        "observed": {
+          "due": 5,
+          "practice": "completed"
+        },
+        "occurrence": "learning/111010/2",
+        "reconsidered": null,
+        "time_us": 5000000
+      }
+    ],
+    "practice": "new_enrollment_required",
+    "rights_at_effect": true,
+    "service": {
+      "adopted": false,
+      "available_service": false,
+      "capacity": false,
+      "reason": "competence"
+    },
+    "variant": "absent"
+  },
+  {
+    "ledger": {
+      "authority_transfers": [
+        {
+          "changes": {
+            "seat": {
+              "new_epoch": 1,
+              "owner": "I@compact",
+              "previous_end_us": 5000000,
+              "previous_owner": "I",
+              "prior_start_us": 0
+            }
+          },
+          "time": [
+            5000000,
+            0,
+            3
+          ]
+        }
+      ],
+      "cells": {
+        "score": {
+          "epoch": 0,
+          "owner": "B",
+          "since_us": 0,
+          "unit": "fixture/score",
+          "value": 0.5,
+          "version": 1
+        },
+        "seat": {
+          "epoch": 1,
+          "owner": "I@compact",
+          "since_us": 5000000,
+          "unit": "reservation",
+          "value": [
+            {
+              "authorized": true,
+              "end": 5,
+              "quantity": 1,
+              "start": 1,
+              "uid": "seat1"
+            },
+            {
+              "authorized": true,
+              "end": 9,
+              "quantity": 1,
+              "start": 6,
+              "uid": "second-seat"
+            }
+          ],
+          "version": 2
+        }
+      },
+      "committed": {
+        "enroll": "e956e0ce0ae3d50b1da35975915924e72dbb93db235650beaa06c73ded2c421c",
+        "learn": "5a3ba89c817269addc850979e56f4d18c2b996bd5704813f7af7fae6a4035bb2",
+        "second-seat": "92aaf55e447cba09374b8008ab7f6469c42eea8ba14577c95fba3944ec17a654"
+      },
+      "now": [
+        6000000,
+        0,
+        3
+      ],
+      "pending": {}
+    },
+    "parents": [
+      {
+        "node": "I.practice",
+        "observed": {
+          "due": 5,
+          "practice": "completed"
+        },
+        "occurrence": "learning/111010/2",
+        "reconsidered": null,
+        "time_us": 5000000
+      }
+    ],
+    "practice": "stale_skill",
+    "rights_at_effect": true,
+    "service": {
+      "adopted": false,
+      "available_service": false,
+      "capacity": false,
+      "reason": "competence"
+    },
+    "variant": "stale"
+  },
+  {
+    "ledger": {
+      "authority_transfers": [
+        {
+          "changes": {
+            "seat": {
+              "new_epoch": 1,
+              "owner": "I@compact",
+              "previous_end_us": 5000000,
+              "previous_owner": "I",
+              "prior_start_us": 0
+            }
+          },
+          "time": [
+            5000000,
+            0,
+            3
+          ]
+        }
+      ],
+      "cells": {
+        "score": {
+          "epoch": 0,
+          "owner": "B",
+          "since_us": 0,
+          "unit": "fixture/score",
+          "value": 0.5,
+          "version": 1
+        },
+        "seat": {
+          "epoch": 1,
+          "owner": "I@compact",
+          "since_us": 5000000,
+          "unit": "reservation",
+          "value": [
+            {
+              "authorized": true,
+              "end": 5,
+              "quantity": 1,
+              "start": 1,
+              "uid": "seat1"
+            },
+            {
+              "authorized": true,
+              "end": 9,
+              "quantity": 1,
+              "start": 6,
+              "uid": "second-seat"
+            }
+          ],
+          "version": 2
+        }
+      },
+      "committed": {
+        "enroll": "e956e0ce0ae3d50b1da35975915924e72dbb93db235650beaa06c73ded2c421c",
+        "learn": "5a3ba89c817269addc850979e56f4d18c2b996bd5704813f7af7fae6a4035bb2",
+        "second-seat": "92aaf55e447cba09374b8008ab7f6469c42eea8ba14577c95fba3944ec17a654"
+      },
+      "now": [
+        6000000,
+        0,
+        3
+      ],
+      "pending": {}
+    },
+    "parents": [
+      {
+        "node": "I.practice",
+        "observed": {
+          "due": 5,
+          "practice": "completed"
+        },
+        "occurrence": "learning/111010/2",
+        "reconsidered": null,
+        "time_us": 5000000
+      }
+    ],
+    "practice": "practice_unavailable",
+    "rights_at_effect": false,
+    "service": {
+      "adopted": false,
+      "available_service": false,
+      "capacity": false,
+      "reason": "right"
+    },
+    "variant": "revoked"
+  },
+  {
+    "ledger": {
+      "authority_transfers": [
+        {
+          "changes": {
+            "seat": {
+              "new_epoch": 1,
+              "owner": "I@compact",
+              "previous_end_us": 5000000,
+              "previous_owner": "I",
+              "prior_start_us": 0
+            }
+          },
+          "time": [
+            5000000,
+            0,
+            3
+          ]
+        }
+      ],
+      "cells": {
+        "score": {
+          "epoch": 0,
+          "owner": "B",
+          "since_us": 0,
+          "unit": "fixture/score",
+          "value": "2/3",
+          "version": 2
+        },
+        "seat": {
+          "epoch": 1,
+          "owner": "I@compact",
+          "since_us": 5000000,
+          "unit": "reservation",
+          "value": [
+            {
+              "authorized": true,
+              "end": 5,
+              "quantity": 1,
+              "start": 1,
+              "uid": "seat1"
+            },
+            {
+              "authorized": true,
+              "end": 9,
+              "quantity": 1,
+              "start": 6,
+              "uid": "second-seat"
+            }
+          ],
+          "version": 2
+        }
+      },
+      "committed": {
+        "enroll": "e956e0ce0ae3d50b1da35975915924e72dbb93db235650beaa06c73ded2c421c",
+        "learn": "5a3ba89c817269addc850979e56f4d18c2b996bd5704813f7af7fae6a4035bb2",
+        "second-practice": "d5129eef1f42b7eedc40fbaa6c9465e86e9f79cc6a8bacb1ae5edb77dea68f1e",
+        "second-seat": "92aaf55e447cba09374b8008ab7f6469c42eea8ba14577c95fba3944ec17a654"
+      },
+      "now": [
+        7000000,
+        0,
+        3
+      ],
+      "pending": {}
+    },
+    "parents": [
+      {
+        "node": "I.practice",
+        "observed": {
+          "due": 5,
+          "practice": "completed"
+        },
+        "occurrence": "learning/111010/2",
+        "reconsidered": null,
+        "time_us": 5000000
+      }
+    ],
+    "practice": "completed",
+    "rights_at_effect": true,
+    "service": {
+      "adopted": true,
+      "available_service": true,
+      "capacity": true,
+      "reason": "available"
+    },
+    "variant": "valid"
+  }
+]

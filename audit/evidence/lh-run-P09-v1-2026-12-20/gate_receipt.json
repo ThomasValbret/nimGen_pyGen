@@ -1,0 +1,135 @@
+{
+  "G3": "PARTIAL",
+  "P07_v2_addendum": {
+    "evidence": "evidence/p07-v2-addendum/p07_recent_receipt.json",
+    "protocol_sha256": "2c9792989ec258dffef7ce626c32ecfe5872c98c6fb2bab74ca6e697e5694398",
+    "qualification": "Rejeu supplémentaire séparé. 38 contrôles de l’agenda résultats exacts, refus de vacance sous deux ordres, et candidature simple admise. Maintien de D2 général ouvert.",
+    "recipe": "evidence/p07-v2-addendum/recipe.json",
+    "recipe_sha256": "83b1042bd13e3a206079e15da11a6dacb2e31be836e35716f07c690e30da5099",
+    "upstream_commit": "0dc70931f74758664d29ddd1b7a507c589bfb422"
+  },
+  "axes": {
+    "D1": {
+      "evidence": [
+        "evidence/raw/p05j_reuse.json",
+        "evidence/raw/p06_delta.json",
+        "evidence/raw/market.json",
+        "evidence/raw/civil.json"
+      ],
+      "status": "PASS_SCOPED"
+    },
+    "D2": {
+      "evidence": [
+        "evidence/raw/scheduler.json",
+        "evidence/raw/market.json",
+        "evidence/raw/p07.json",
+        "evidence/p07-v2-addendum/p07_recent_receipt.json"
+      ],
+      "limit": "Permutation admise pour P03 et priorité déclarée P05-J. Témoin négatif de vacance P07. Le garde-fou P07 v2 refuse atomiquement les deux ordres et admet le candidat unique.",
+      "status": "PARTIAL"
+    },
+    "D3": {
+      "limit": "Rejeux de sous-preuves portables amont. Parité intégrée non exercée.",
+      "status": "OPEN"
+    },
+    "R0": {
+      "evidence": [
+        "evidence/raw/market.json",
+        "evidence/raw/civil.json",
+        "evidence/raw/p07.json"
+      ],
+      "limit": "Préfixes SQLite de fixture et lectures passives intercalées.",
+      "status": "PASS_SCOPED"
+    },
+    "R1": {
+      "evidence": [
+        "evidence/raw/market.json",
+        "evidence/raw/population.json"
+      ],
+      "limit": "Transfert F/H des clés et obligations et bilan P05-E borné.",
+      "status": "PASS_SCOPED"
+    },
+    "R2": {
+      "limit": "Domaine d’intervention et équivalence jointe restent à qualifier.",
+      "status": "OPEN"
+    }
+  },
+  "checks": 3005,
+  "environment": {
+    "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.14"
+  },
+  "open": [
+    "owner law for care reassessment",
+    "production civil consent and port binding",
+    "production H/E owner",
+    "six-layer executable world",
+    "human sessions",
+    "R2",
+    "D3",
+    "OS power/multi-host",
+    "rare-event population frequency",
+    "cold archive"
+  ],
+  "protocol_sha256": "e446b6816bdb30397be6dcd9a5576e9d778e1e82e5033d5c34bd2bd333b148a3",
+  "scientific": "PARTIAL",
+  "scope": "Contrats de fixture, rejeux amont et deux horizons P03 sur deux sujets. Monde six couches ouvert.",
+  "sections": [
+    {
+      "passed": 9,
+      "section": "p05j_reuse",
+      "total": 9
+    },
+    {
+      "passed": 103,
+      "section": "market",
+      "total": 103
+    },
+    {
+      "passed": 16,
+      "section": "care",
+      "total": 16
+    },
+    {
+      "passed": 21,
+      "section": "learning",
+      "total": 21
+    },
+    {
+      "passed": 31,
+      "section": "civil",
+      "total": 31
+    },
+    {
+      "passed": 2797,
+      "section": "p07",
+      "total": 2797
+    },
+    {
+      "passed": 7,
+      "section": "population",
+      "total": 7
+    },
+    {
+      "passed": 7,
+      "section": "scheduler",
+      "total": 7
+    },
+    {
+      "passed": 4,
+      "section": "horizons",
+      "total": 4
+    },
+    {
+      "passed": 8,
+      "section": "p06_delta",
+      "total": 8
+    },
+    {
+      "passed": 2,
+      "section": "inventory",
+      "total": 2
+    }
+  ],
+  "technical": "PASS_SCOPED"
+}

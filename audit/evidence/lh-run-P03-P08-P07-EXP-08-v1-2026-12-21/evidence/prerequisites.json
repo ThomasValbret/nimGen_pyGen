@@ -1,0 +1,44 @@
+{
+  "scope": "P10 G4 v1 / EXP-08",
+  "checks": [
+    {
+      "id": "G4_AND_G5",
+      "state": "VERIFIED_PINNED",
+      "evidence": {
+        "G4": {
+          "payload": "61d00c0d6e946a4047dae414fa35951419aeda2a",
+          "receipt_at": "a16c7b633a36636413e32075dd2dc3dc336402ed",
+          "manifest_entries": 27,
+          "files_exact": 28
+        },
+        "G5": {
+          "payload": "218da050bf0c65ccf1afaca51d7c3493fe75d5c0",
+          "receipt_at": "d001dfc5dcea3b9fc9e65d136f21263cba75c64e",
+          "manifest_entries": 79,
+          "files_exact": 80
+        },
+        "P10_proof_refs_verified": 3
+      }
+    },
+    {
+      "id": "COMMON_EXECUTABLE_CIRCUIT",
+      "state": "MISSING",
+      "detail": "P08 sépare le natif P05-J de l’attente P07 et indique que l’intégration inter-implémentations codec/distributions n’a pas été testée. P09 transmet cette chaîne complète comme ouverture."
+    },
+    {
+      "id": "NATIVE_BOUNDARY",
+      "state": "MISSING",
+      "detail": "Aucun profil natif de bout en bout n’est épinglé pour ce circuit. G5 indique une frontière native à rendre disponible et la dépendance P11-ENGINE-02, non exécutée dans G5 et absente du relevé de branches."
+    },
+    {
+      "id": "CIRCUIT_PORTS_AND_AUTHORITY",
+      "state": "UNBOUND",
+      "detail": "Les autorités de principe et les ports de fixture sont établis. L’instance commune, ses clés/version/mandats/audiences et les deux profils avec conversions et distribution restent à lier."
+    },
+    {
+      "id": "BUSINESS_POLICY",
+      "state": "CONDITIONAL",
+      "detail": "Le marché P05-J a une priorité déclarée dans sa fixture. PREF-01 demeure requis si le circuit fourni choisit de résoudre la vacance disputée de P07 sans politique d’instance. Aucun choix de règle n’a été ajouté."
+    }
+  ]
+}

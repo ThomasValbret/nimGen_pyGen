@@ -1,0 +1,100 @@
+{
+  "tasks": [
+    {
+      "acceptance": [
+        "Rejouer les contre-exemples de règlement et d'occurrence.",
+        "La seconde pratique consomme une inscription versionnée. La révocation ferme l'admission."
+      ],
+      "blockers": [
+        "Les changements de loi et les profils de production demandent des preuves propres."
+      ],
+      "definition_source": "P11.v1 architecture",
+      "evidence": [
+        "G4-D01/D02/D03",
+        "P09 market, learning et scheduler",
+        "Témoins de frontière dans le même journal"
+      ],
+      "execution": "NOT_EXECUTED_IN_P11",
+      "files": [
+        "worldfit/world_circuits.py",
+        "tests/test_world_circuits.py",
+        "audit/implementation/P11-ENGINE-02/replay_receipt.json"
+      ],
+      "git": "audit/lh-impl-P11-ENGINE-02-v1",
+      "id": "P11-ENGINE-02",
+      "objective": "Composer marché, transport et règlement puis inscription et pratique sur états communs.",
+      "owner": "Intégration et porteurs P05-J",
+      "parallel": "Marché/transport et formation sont deux branches compatibles sur l'autorité commune.",
+      "requires": [
+        "P11-ENGINE-01"
+      ],
+      "stage": "TRANSITIONS",
+      "uids": [
+        "p02:0e51afcfd1890036",
+        "p02:fb958233a4dcb932",
+        "p02:d51686138d7fae0e",
+        "p02:e93b5540afe68eb5",
+        "p02:37c2eff01b3b7698",
+        "p02:4480fbe28c4f44fd"
+      ]
+    },
+    {
+      "acceptance": [
+        "Comparer référence et natif sur contention déclarée, échéance et attente d’information. Vérifier préfixe, état, tirages et vue. Isoler travailleurs, renommage et permutation."
+      ],
+      "blockers": [
+        "Garder référence et vecteurs existants. Portage ultérieur par incrément.",
+        "Même circuit causal admissible dans deux profils d’implémentation avec toutes les conversions et le journal."
+      ],
+      "classes_g4": [
+        "BLOCKS_VALIDATION",
+        "DEFERRED_IMPLEMENTATION"
+      ],
+      "definition_source": "P10 G4 EXP-08",
+      "evidence": [
+        {
+          "bytes": 1359,
+          "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+          "path": "audit/P03_reconciliation/v1/handoff/P09-P11.json",
+          "sha256": "0567ecc34b909aefed70b5e4f5a0dca29630d8f3262a0c93f6ba991d44945c22"
+        },
+        {
+          "bytes": 2908,
+          "commit": "eb6d22b5770553a0585dac032b0dd1ff97376705",
+          "path": "audit/evidence/lh-run-P08-v2-verification-2026-12-19/gate_receipt.json",
+          "sha256": "70d2afbff006713d0912f748528ea5e0fcc30644be2dc12c1a768b9467566e88"
+        },
+        {
+          "bytes": 3032,
+          "commit": "edfc153789c692d519543bba7b70b190cb751e46",
+          "path": "audit/evidence/lh-run-P09-v1-2026-12-20/unresolved.md",
+          "sha256": "d28246df55829fe2cf39f8aeccded3eeb0544bb575e5288841e147d8afeef21b"
+        },
+        "Reçu du nouveau contraste borné"
+      ],
+      "execution": "NOT_EXECUTED_IN_P11",
+      "files": [
+        "audit/implementation/portable_reference/contracts.json",
+        "audit/implementation/portable_reference/acceptance_receipt.json",
+        "tests/test_g5_portable_reference.py",
+        "audit/implementation/portable_reference/native_scope.md"
+      ],
+      "git": "audit/lh-impl-P11-EXP-08-v1",
+      "id": "EXP-08",
+      "objective": "Qualifier un périmètre D3 intégré et sa frontière.",
+      "owner": "G1R/P03/P08 avec P07",
+      "parallel": "Branche isolée après ses prérequis, avec des preuves réutilisables par jonction.",
+      "requires": [
+        "P11-ENGINE-02"
+      ],
+      "runtime_premises": "Même circuit causal admissible dans deux profils d’implémentation avec toutes les conversions et le journal.",
+      "stage": "VALIDATION",
+      "uid_selection": "Ancrages G4 et contrats du profil",
+      "uids": [
+        "p02:0e51afcfd1890036",
+        "p02:82ebeee0068e4859",
+        "p02:c8710fd8bfccdb1e"
+      ]
+    }
+  ]
+}

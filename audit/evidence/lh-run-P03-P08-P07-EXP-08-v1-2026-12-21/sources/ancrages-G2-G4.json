@@ -1,0 +1,386 @@
+{
+  "items_G2": [
+    {
+      "uid": "p02:0e51afcfd1890036",
+      "source_id": "35a:variables:commun.engagements",
+      "kind": "schema_variable",
+      "semantic_type": "relation_or_record",
+      "layer": "commun",
+      "scope": "transversal (six layers where instance roles bind)",
+      "source_locator": "table_passage_693.csv / https://app.notion.com/p/43470f92670b8171997bd8055b3c7460",
+      "source_family": "engagements_et_soin",
+      "domain": "Ensemble de contrats",
+      "domain_evidence": "exact original CSV domain",
+      "original_domain": "Ensemble de contrats",
+      "dimension_candidate": "typed_non_scalar",
+      "shape_candidate": "set",
+      "index_tokens": [],
+      "authority_original": "canonique",
+      "authority_candidate": "canonique",
+      "owner_candidate": "identified relation/record with parties and interval ; logical owner per key and valid interval",
+      "horizon": "versioned state/occurrence; temporal contract to bind",
+      "preconditions": "type, owner, admissibility and source scope; specific guard from mechanism contract",
+      "effect_candidates": [
+        "p02:349b49125971e9eb",
+        "p02:f67ac040e05fa9bc",
+        "p02:50f24976da84e9a6",
+        "p02:dbeaac9590e06652",
+        "p02:6a29f149feb0dcca",
+        "p02:54088da6eace8bdf",
+        "p02:46286c80ded5d04c",
+        "p02:40dea0adb9bb4887",
+        "p02:82f3f91f18554ed5",
+        "p02:83bdc72d9236e488",
+        "p02:936e4995e322b85b",
+        "p02:d0f0673fd4ff30a2",
+        "p02:5c8ea59de4f1bfaa",
+        "p02:3e4171671302bd11",
+        "p02:54088da6eace8bdf",
+        "p02:46286c80ded5d04c",
+        "p02:50f24976da84e9a6",
+        "p02:6a29f149feb0dcca",
+        "p02:54088da6eace8bdf",
+        "p02:46286c80ded5d04c",
+        "p02:50f24976da84e9a6",
+        "p02:6a29f149feb0dcca",
+        "p02:d4359a7a55df0704",
+        "p02:d4359c7a55df0a6a",
+        "p02:d42b8c7a55d69ab5"
+      ],
+      "parents": [
+        "p02:e09f75d6f65c9893",
+        "p02:d4359a7a55df0704",
+        "p02:d4359d7a55df0c1d",
+        "p02:d4359c7a55df0a6a",
+        "p02:d42b8b7a55d69902",
+        "p02:d42b8c7a55d69ab5",
+        "p02:d42b8e7a55d69e1b"
+      ],
+      "mechanism_families": [
+        "M14",
+        "M15",
+        "M18",
+        "M22",
+        "M26",
+        "M30",
+        "M32",
+        "M34"
+      ],
+      "typed_mechanism_roles": [
+        {
+          "mechanism": "M15",
+          "role": "R"
+        },
+        {
+          "mechanism": "M15",
+          "role": "W"
+        },
+        {
+          "mechanism": "M16",
+          "role": "W"
+        },
+        {
+          "mechanism": "M17",
+          "role": "R"
+        },
+        {
+          "mechanism": "M17",
+          "role": "W"
+        },
+        {
+          "mechanism": "M26",
+          "role": "W"
+        },
+        {
+          "mechanism": "M27",
+          "role": "R"
+        },
+        {
+          "mechanism": "M27",
+          "role": "W"
+        },
+        {
+          "mechanism": "M29",
+          "role": "W"
+        }
+      ],
+      "initialization": "observée/estimée ou reconstruite conditionnellement; provenance à renseigner",
+      "selection_candidate": "R_DEPENDENCY_RETAIN",
+      "justification": "Reverse reachability from protected baseline or explicit M candidate contract; dependency closure is structural, not proof of causal necessity.",
+      "proofs": {
+        "source_domain": "exact_original_CSV",
+        "validation": "non_testee",
+        "origin": "E"
+      },
+      "discriminating_test": "Supprimer l'alternative de sortie sans imposer l'accord; comparer offres et refus.",
+      "alternatives": [
+        "retain independent identity",
+        "specialization/composition if distinct effects",
+        "derive only if producer and equivalence proven",
+        "defer with explicit condition"
+      ],
+      "open_issues": [],
+      "selection_final": false
+    },
+    {
+      "uid": "p02:82ebeee0068e4859",
+      "source_id": "35a:variables:commun.observations_disponibles[agent]",
+      "kind": "schema_variable",
+      "semantic_type": "state_or_semantic_candidate",
+      "layer": "commun",
+      "scope": "transversal (six layers where instance roles bind)",
+      "source_locator": "table_passage_693.csv / https://app.notion.com/p/43470f92670b8171997bd8055b3c7460",
+      "source_family": "information_et_croyance",
+      "domain": "Ensemble d'observations recues",
+      "domain_evidence": "exact original CSV domain",
+      "original_domain": "Ensemble d'observations recues",
+      "dimension_candidate": "typed_non_scalar",
+      "shape_candidate": "set",
+      "index_tokens": [
+        "[agent]"
+      ],
+      "authority_original": "canonique",
+      "authority_candidate": "canonique",
+      "owner_candidate": "explicit bearer/owner binding required for transversal interface ; source indices [agent] ; logical owner per key and valid interval",
+      "horizon": "versioned state/occurrence; temporal contract to bind",
+      "preconditions": "type, owner, admissibility and source scope; specific guard from mechanism contract",
+      "effect_candidates": [
+        "p02:212eb2793eadcd81",
+        "p02:80df5d0963a414d5",
+        "p02:909a72746878bc36",
+        "p02:6ecc4275ee9b8421",
+        "p02:454f3f965a307e2c",
+        "p02:38cd004318f17a6d",
+        "p02:90446fffddee8058",
+        "p02:f492ae99a1b9da89",
+        "p02:310b345fd51ac9aa",
+        "p02:508451f7d7452d9c",
+        "p02:977bf6ee051d7ef7",
+        "p02:2bbe072bc6ca0b1b",
+        "p02:1cecf1e9a4302b11",
+        "p02:be1811d16b240c8d",
+        "p02:aaddd8b080a0c71a",
+        "p02:83d2f9c55df0897d",
+        "p02:58eaaadb58070c8e",
+        "p02:8c6f8965b3fbccb8",
+        "p02:1334a2b7fa762ea5",
+        "p02:d51686138d7fae0e",
+        "p02:9960f31b9949ffb2",
+        "p02:5dac14da5b3426d2",
+        "p02:1b9cf62c958846ab",
+        "p02:f270d8c30422eb47",
+        "p02:e4e03794ac6fb0da",
+        "p02:3fc4c3fa1b91de28",
+        "p02:1ec40e040c798896",
+        "p02:d2f7a66c10adfc2f",
+        "p02:d2f7a66c10adfc2f",
+        "p02:82c3598059c64cf1",
+        "p02:f863cb48437e8f7d",
+        "p02:ff71acba8c06a85c",
+        "p02:da4089ef7fd00b75",
+        "p02:95432617535d556a",
+        "p02:190d3131e2012c01",
+        "p02:52be7885ac5a56a8",
+        "p02:f3a6604d4d076b90",
+        "p02:eb07e65065bbdd9c",
+        "p02:278c455a6749d300",
+        "p02:edd7ffd73667d38c",
+        "p02:33e25143a9a41951",
+        "p02:35bbcf909ee5ccc6",
+        "p02:3c56550028e064f8",
+        "p02:b028a36e575cb809",
+        "p02:90ec362101dcb42f",
+        "p02:b94e1062e6acf647",
+        "p02:cf91af37c067f4f2",
+        "p02:d78a6d38ae8896aa",
+        "p02:99c8172d216b770b",
+        "p02:44721b1a41fffcf8",
+        "p02:32c4273c85d96186",
+        "p02:fd10307c79df2482",
+        "p02:99158f290e8f7625",
+        "p02:1fce93e8a341e1e1",
+        "p02:48d927d12e28b475",
+        "p02:62bda8e283b2d2d3",
+        "p02:61e8b0628b79f1ba",
+        "p02:4480fbe28c4f44fd",
+        "p02:a94ad1735174b7c8",
+        "p02:86255297c24cf66f",
+        "p02:aa6749b4407f57e5",
+        "p02:aa6749b4407f57e5",
+        "p02:48df6d526ee93b1d",
+        "p02:0ddbc1aab64bd87b",
+        "p02:d2f7a66c10adfc2f",
+        "p02:90ec362101dcb42f",
+        "p02:aa6749b4407f57e5",
+        "p02:d2f7a66c10adfc2f",
+        "p02:90ec362101dcb42f",
+        "p02:aa6749b4407f57e5",
+        "p02:d4358f7a55def453",
+        "p02:d42b8e7a55d69e1b",
+        "p02:d42e897a55d8cb73",
+        "p02:d42e8c7a55d8d08c"
+      ],
+      "parents": [
+        "p02:d435977a55df01eb",
+        "p02:d435967a55df0038",
+        "p02:d42e8e7a55d8d3f2"
+      ],
+      "mechanism_families": [
+        "M04",
+        "M05",
+        "M10",
+        "M11",
+        "M13",
+        "M15",
+        "M19",
+        "M21",
+        "M27",
+        "M28",
+        "M31",
+        "M32",
+        "M35"
+      ],
+      "typed_mechanism_roles": [
+        {
+          "mechanism": "M10",
+          "role": "W"
+        },
+        {
+          "mechanism": "M11",
+          "role": "W"
+        },
+        {
+          "mechanism": "M18",
+          "role": "R"
+        },
+        {
+          "mechanism": "M29",
+          "role": "R"
+        },
+        {
+          "mechanism": "M32",
+          "role": "R"
+        },
+        {
+          "mechanism": "M35",
+          "role": "W"
+        },
+        {
+          "mechanism": "M37",
+          "role": "R"
+        }
+      ],
+      "initialization": "observée/estimée ou reconstruite conditionnellement; provenance à renseigner",
+      "selection_candidate": "R_DEPENDENCY_RETAIN",
+      "justification": "Reverse reachability from protected baseline or explicit M candidate contract; dependency closure is structural, not proof of causal necessity.",
+      "proofs": {
+        "source_domain": "exact_original_CSV",
+        "validation": "non_testee",
+        "origin": "E"
+      },
+      "discriminating_test": "Présenter une preuve contradictoire: croyance peut varier, fait engagé et historique restent inchangés.",
+      "alternatives": [
+        "retain independent identity",
+        "specialization/composition if distinct effects",
+        "derive only if producer and equivalence proven",
+        "defer with explicit condition"
+      ],
+      "open_issues": [],
+      "selection_final": false
+    },
+    {
+      "uid": "p02:c8710fd8bfccdb1e",
+      "source_id": "35h:instrument:I1",
+      "kind": "instrument_candidate",
+      "semantic_type": "instrument",
+      "layer": "commun",
+      "scope": "transversal (six layers where instance roles bind)",
+      "source_locator": "35h:214",
+      "source_family": null,
+      "domain": null,
+      "domain_evidence": "A_DOMAIN_NOT_EXPLICIT",
+      "original_domain": null,
+      "dimension_candidate": "unit_unbound",
+      "shape_candidate": "unknown",
+      "index_tokens": [],
+      "authority_original": "audit_only",
+      "authority_candidate": "audit_only",
+      "owner_candidate": "no_world_state_authority; audit/recipe/protocol owner",
+      "horizon": "versioned state/occurrence; temporal contract to bind",
+      "preconditions": "type, owner, admissibility and source scope; specific guard from mechanism contract",
+      "effect_candidates": [],
+      "parents": [],
+      "mechanism_families": [],
+      "typed_mechanism_roles": [],
+      "initialization": null,
+      "selection_candidate": "R_INSTRUMENT_NONCAUSAL",
+      "justification": "Audit/instrument does not write world state; compare replay, observation and noninterference.",
+      "proofs": {
+        "source": "declared source item",
+        "empirical": "not established"
+      },
+      "discriminating_test": "same protocol replay",
+      "alternatives": [
+        "retain independent identity",
+        "specialization/composition if distinct effects",
+        "derive only if producer and equivalence proven",
+        "defer with explicit condition"
+      ],
+      "open_issues": [],
+      "selection_final": false
+    }
+  ],
+  "matrix_G4": [
+    {
+      "kind": "G2_UID",
+      "id": "p02:0e51afcfd1890036",
+      "source_id": "35a:variables:commun.engagements",
+      "layer": "commun",
+      "catalogue": "R_DEPENDENCY_RETAIN",
+      "selection_final": "False",
+      "execution": "FIXTURE_PORT_ANCHOR_ONLY",
+      "scientific": "SEE_SCOPED_PARENT_EVIDENCE",
+      "human": "NOT_TESTED_IN_P07_P09",
+      "ports": "F.delivery|F.reserve",
+      "tracking": "EXP-07|EXP-08|IMP-01",
+      "g2_ref": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "p09_ref": "edfc153789c692d519543bba7b70b190cb751e46",
+      "requirement": "",
+      "decisions": ""
+    },
+    {
+      "kind": "G2_UID",
+      "id": "p02:82ebeee0068e4859",
+      "source_id": "35a:variables:commun.observations_disponibles[agent]",
+      "layer": "commun",
+      "catalogue": "R_DEPENDENCY_RETAIN",
+      "selection_final": "False",
+      "execution": "FIXTURE_PORT_ANCHOR_ONLY",
+      "scientific": "SEE_SCOPED_PARENT_EVIDENCE",
+      "human": "NOT_TESTED_IN_P07_P09",
+      "ports": "C.receive",
+      "tracking": "EXP-08|EXP-09A",
+      "g2_ref": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "p09_ref": "edfc153789c692d519543bba7b70b190cb751e46",
+      "requirement": "",
+      "decisions": ""
+    },
+    {
+      "kind": "G2_UID",
+      "id": "p02:c8710fd8bfccdb1e",
+      "source_id": "35h:instrument:I1",
+      "layer": "commun",
+      "catalogue": "R_INSTRUMENT_NONCAUSAL",
+      "selection_final": "False",
+      "execution": "NO_NEW_RUNTIME_COVERAGE",
+      "scientific": "SEE_SCOPED_PARENT_EVIDENCE",
+      "human": "NOT_TESTED_IN_P07_P09",
+      "ports": "",
+      "tracking": "EXP-08",
+      "g2_ref": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "p09_ref": "edfc153789c692d519543bba7b70b190cb751e46",
+      "requirement": "",
+      "decisions": ""
+    }
+  ]
+}

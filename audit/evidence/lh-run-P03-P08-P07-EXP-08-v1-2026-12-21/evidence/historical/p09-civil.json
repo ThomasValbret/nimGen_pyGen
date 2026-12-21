@@ -1,0 +1,374 @@
+{
+  "follow_on": [
+    {
+      "authorized_view": [],
+      "decision": {
+        "allowed": true,
+        "options": [],
+        "physical": false,
+        "selected": "wait"
+      },
+      "time": 4
+    },
+    {
+      "authorized_view": [
+        {
+          "fact": {
+            "effect": true,
+            "parent": "fixture-p07-effective"
+          },
+          "received": 5
+        }
+      ],
+      "decision": {
+        "allowed": true,
+        "options": [
+          "activity"
+        ],
+        "physical": true,
+        "selected": "activity"
+      },
+      "time": 5
+    }
+  ],
+  "p07_allowed": {
+    "decision": {
+      "authority_transfers": [],
+      "cells": {
+        "case": {
+          "epoch": 0,
+          "owner": "G",
+          "since_us": 0,
+          "unit": "case/register",
+          "value": {
+            "decision": true,
+            "effect": false
+          },
+          "version": 1
+        }
+      },
+      "committed": {
+        "fixture-p07-decision": "53efe6b52132d28c2dbee4b6a0b4ebb1042ea1311178889fec7bbaf078fe78ce"
+      },
+      "now": [
+        2000000,
+        0,
+        3
+      ],
+      "pending": {
+        "fixture-p07-effect": {
+          "due_us": 3000000,
+          "id": "fixture-p07-effect",
+          "key": "case"
+        }
+      }
+    },
+    "effect": {
+      "authority_transfers": [],
+      "cells": {
+        "case": {
+          "epoch": 0,
+          "owner": "G",
+          "since_us": 0,
+          "unit": "case/register",
+          "value": {
+            "decision": true,
+            "effect": true
+          },
+          "version": 2
+        }
+      },
+      "committed": {
+        "fixture-p07-decision": "53efe6b52132d28c2dbee4b6a0b4ebb1042ea1311178889fec7bbaf078fe78ce",
+        "fixture-p07-effective": "817bb9dd3e24844a944e8acbbdb878eb3873a8715741d4f02193009f6280833a"
+      },
+      "now": [
+        3000000,
+        0,
+        3
+      ],
+      "pending": {}
+    },
+    "permission_at_effect": true,
+    "permission_before": true,
+    "receipt": {
+      "delivery_tick": 5,
+      "domain": "civil",
+      "due_tick": 5,
+      "origin": "fixture-p07-effective",
+      "proposition": "effective",
+      "receiver": "delegate",
+      "value": true
+    }
+  },
+  "p07_revoked": {
+    "decision": {
+      "authority_transfers": [],
+      "cells": {
+        "case": {
+          "epoch": 0,
+          "owner": "G",
+          "since_us": 0,
+          "unit": "case/register",
+          "value": {
+            "decision": true,
+            "effect": false
+          },
+          "version": 1
+        }
+      },
+      "committed": {
+        "fixture-p07-decision": "53efe6b52132d28c2dbee4b6a0b4ebb1042ea1311178889fec7bbaf078fe78ce"
+      },
+      "now": [
+        2000000,
+        0,
+        3
+      ],
+      "pending": {
+        "fixture-p07-effect": {
+          "due_us": 3000000,
+          "id": "fixture-p07-effect",
+          "key": "case"
+        }
+      }
+    },
+    "effect": null,
+    "permission_at_effect": false,
+    "permission_before": true,
+    "receipt": null,
+    "resolution": "APPLICATION_WITHHELD_PENDING_OWNER_POLICY"
+  },
+  "source_g": {
+    "edges": [
+      {
+        "kind": "SAME_TIME",
+        "source": "B.option",
+        "source_occurrence": "civil/110/0",
+        "source_port": "choice proposal",
+        "source_time_us": 0,
+        "target": "D.activity",
+        "target_occurrence": "civil/110/1",
+        "target_port": "choice, time and consent",
+        "target_time_us": 0
+      },
+      {
+        "kind": "PREVIOUS_OR_DELIVERED",
+        "source": "D.activity",
+        "source_occurrence": "civil/110/1",
+        "source_port": "activity occurrence",
+        "source_time_us": 0,
+        "target": "C.receive",
+        "target_occurrence": "civil/110/2",
+        "target_port": "provenance and delivery",
+        "target_time_us": 2000000
+      },
+      {
+        "kind": "SAME_TIME",
+        "source": "C.receive",
+        "source_occurrence": "civil/110/2",
+        "source_port": "accepted observation",
+        "source_time_us": 2000000,
+        "target": "Xp.report",
+        "target_occurrence": "civil/110/3",
+        "target_port": "activity or observation receipt",
+        "target_time_us": 2000000
+      },
+      {
+        "kind": "SAME_TIME",
+        "source": "Xp.report",
+        "source_occurrence": "civil/110/3",
+        "source_port": "case proposal",
+        "source_time_us": 2000000,
+        "target": "G.process",
+        "target_occurrence": "civil/110/4",
+        "target_port": "case property and explicit jurisdiction",
+        "target_time_us": 2000000
+      },
+      {
+        "kind": "PREVIOUS_OR_DELIVERED",
+        "source": "G.process",
+        "source_occurrence": "civil/110/4",
+        "source_port": "dated decision or execution",
+        "source_time_us": 2000000,
+        "target": "G.notify",
+        "target_occurrence": "civil/110/5",
+        "target_port": "decision and dated delivery",
+        "target_time_us": 5000000
+      },
+      {
+        "kind": "SAME_TIME",
+        "source": "G.notify",
+        "source_occurrence": "civil/110/5",
+        "source_port": "notice receipt",
+        "source_time_us": 5000000,
+        "target": "C.receive",
+        "target_occurrence": "civil/110/6",
+        "target_port": "provenance and delivery",
+        "target_time_us": 5000000
+      },
+      {
+        "kind": "PREVIOUS_OR_DELIVERED",
+        "source": "C.receive",
+        "source_occurrence": "civil/110/6",
+        "source_port": "accepted observation",
+        "source_time_us": 5000000,
+        "target": "B.option",
+        "target_occurrence": "civil/110/7",
+        "target_port": "observed or perceived alternatives",
+        "target_time_us": 6000000
+      }
+    ],
+    "occurrences": [
+      {
+        "node": "B.option",
+        "observed": {
+          "allowed": true,
+          "options": [
+            "activity"
+          ],
+          "physical": true,
+          "selected": "activity"
+        },
+        "occurrence": "civil/110/0",
+        "reconsidered": null,
+        "time_us": 0
+      },
+      {
+        "node": "D.activity",
+        "observed": [
+          {
+            "authorized": true,
+            "end": 1,
+            "quantity": 1,
+            "start": 0,
+            "uid": "action"
+          }
+        ],
+        "occurrence": "civil/110/1",
+        "reconsidered": null,
+        "time_us": 0
+      },
+      {
+        "node": "C.receive",
+        "observed": {
+          "key": [
+            "event",
+            "g",
+            "reported-activity",
+            "civil"
+          ],
+          "new": true
+        },
+        "occurrence": "civil/110/2",
+        "reconsidered": null,
+        "time_us": 2000000
+      },
+      {
+        "node": "Xp.report",
+        "observed": {
+          "case": "civil-case-1",
+          "provenance": [
+            "event",
+            "g",
+            "reported-activity",
+            "civil"
+          ]
+        },
+        "occurrence": "civil/110/3",
+        "reconsidered": null,
+        "time_us": 2000000
+      },
+      {
+        "node": "G.process",
+        "observed": {
+          "decisions": 1,
+          "executions": 0
+        },
+        "occurrence": "civil/110/4",
+        "reconsidered": null,
+        "time_us": 2000000
+      },
+      {
+        "node": "G.notify",
+        "observed": {
+          "effective": 3,
+          "known": true
+        },
+        "occurrence": "civil/110/5",
+        "reconsidered": null,
+        "time_us": 5000000
+      },
+      {
+        "node": "C.receive",
+        "observed": {
+          "received_notice": true
+        },
+        "occurrence": "civil/110/6",
+        "reconsidered": null,
+        "time_us": 5000000
+      },
+      {
+        "node": "B.option",
+        "observed": {
+          "new_view": "notified"
+        },
+        "occurrence": "civil/110/7",
+        "reconsidered": null,
+        "time_us": 6000000
+      }
+    ],
+    "state": {
+      "case": {
+        "decisions": 1,
+        "executions": 1
+      },
+      "choice": "activity",
+      "executions": 1,
+      "notice_at": 5,
+      "state": {
+        "authority_transfers": [
+          {
+            "changes": {
+              "case": {
+                "new_epoch": 1,
+                "owner": "G@detail",
+                "previous_end_us": 3000000,
+                "previous_owner": "G",
+                "prior_start_us": 0
+              }
+            },
+            "time": [
+              3000000,
+              0,
+              3
+            ]
+          }
+        ],
+        "cells": {
+          "case": {
+            "epoch": 1,
+            "owner": "G@detail",
+            "since_us": 3000000,
+            "unit": "case/register",
+            "value": {
+              "decisions": 1,
+              "executions": 1
+            },
+            "version": 2
+          }
+        },
+        "committed": {
+          "case-decision": "513e4dd9c7841614dc237f06e77c4fcd845b0d8fe32a98d4057aeef292b6606f",
+          "case-execute": "7e29efcffe995545b34417196ab05a43fd53a912b9d5eadbed64929e6f5d16d0"
+        },
+        "now": [
+          3000000,
+          1,
+          3
+        ],
+        "pending": {}
+      }
+    }
+  }
+}

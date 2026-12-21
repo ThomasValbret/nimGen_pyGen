@@ -1,0 +1,214 @@
+{
+  "schema": "LH.P11.EXP-07.contracts.v1",
+  "dag": {
+    "acceptance": [
+      "Détail et deux micro-états à marges égales sous une même action, avec promotion/démotion et coupure. Égalité stricte des invariants et tolérances justifiées des observables approximés."
+    ],
+    "blockers": [
+      "Sélectionner mécanisme et ancres; différer l’activation du compact pour cette intervention.",
+      "Domaine d’intervention, observables joints, marges préenregistrées et profil exploitable."
+    ],
+    "classes_g4": [
+      "BLOCKS_ACTIVATION",
+      "BLOCKS_VALIDATION"
+    ],
+    "definition_source": "P10 G4 EXP-07",
+    "evidence": [
+      {
+        "bytes": 2781,
+        "commit": "a22de0eb6690e049ff467db19ffaed181b50a38c",
+        "path": "audit/P04/v2/evidence/lumpability.json",
+        "sha256": "cd4774527b6e8addb3f97bc729fba557ed73d1916d8f42ad899b471dc842fd34"
+      },
+      {
+        "bytes": 3032,
+        "commit": "edfc153789c692d519543bba7b70b190cb751e46",
+        "path": "audit/evidence/lh-run-P09-v1-2026-12-20/unresolved.md",
+        "sha256": "d28246df55829fe2cf39f8aeccded3eeb0544bb575e5288841e147d8afeef21b"
+      },
+      "Reçu du nouveau contraste borné"
+    ],
+    "execution": "NOT_EXECUTED_IN_P11",
+    "files": [
+      "audit/implementation/resolution/contracts.json",
+      "audit/implementation/resolution/acceptance_receipt.json",
+      "tests/test_g5_resolution.py"
+    ],
+    "git": "audit/lh-impl-P11-EXP-07-v1",
+    "id": "EXP-07",
+    "objective": "Admettre R2 dans la classe ou garder la représentation détaillée.",
+    "owner": "P04/P04x et propriétaires de mécanisme",
+    "parallel": "Branche isolée après ses prérequis, avec des preuves réutilisables par jonction.",
+    "requires": [
+      "P11-ENGINE-01"
+    ],
+    "runtime_premises": "Domaine d’intervention, observables joints, marges préenregistrées et profil exploitable.",
+    "stage": "VALIDATION_AND_ACTIVATION",
+    "uid_selection": "Ancrages G4 et contrats du profil",
+    "uids": [
+      "p02:0e51afcfd1890036",
+      "p02:4480fbe28c4f44fd",
+      "p02:64f91b4de9186f2a",
+      "p02:ae008fee71b920e4",
+      "p02:fb958233a4dcb932"
+    ]
+  },
+  "integration_base": "6e7de2d4e9dc362142926db4a9a338eafb815977",
+  "protected_G5_records": 158,
+  "anchors": [
+    {
+      "uid": "p02:0e51afcfd1890036",
+      "label": "commun.engagements",
+      "g5_selection": "R_PROFILE_V1",
+      "protected": false,
+      "authority_contract_present": true,
+      "production_owner": null,
+      "g5_port_ids": [
+        "P05J:1038",
+        "P05J:1451",
+        "P05J:2",
+        "P05J:271",
+        "P05J:755",
+        "p02:d42b8b7a55d69902:writes:3",
+        "p02:d42b8c7a55d69ab5:reads:4",
+        "p02:d42b8c7a55d69ab5:writes:3",
+        "p02:d42b8e7a55d69e1b:writes:2",
+        "p02:d4359a7a55df0704:reads:2",
+        "p02:d4359a7a55df0704:writes:1",
+        "p02:d4359c7a55df0a6a:reads:1",
+        "p02:d4359c7a55df0a6a:writes:4",
+        "p02:d4359d7a55df0c1d:writes:2",
+        "p02:e09f75d6f65c9893:writes:1"
+      ],
+      "contrast_role": "Occurrences et engagements du banc"
+    },
+    {
+      "uid": "p02:4480fbe28c4f44fd",
+      "label": "individu.competence_effective[competence]",
+      "g5_selection": "D_INHERITED_AUTHORITY_ONLY",
+      "protected": true,
+      "authority_contract_present": false,
+      "production_owner": null,
+      "g5_port_ids": [
+        "P05J:1127",
+        "P05J:1448",
+        "P05J:479",
+        "P05J:69",
+        "P05J:70",
+        "P05J:71",
+        "P05J:72",
+        "P05J:73",
+        "P05J:74",
+        "P05J:75",
+        "P05J:76",
+        "P05J:909",
+        "P06:33",
+        "p02:11648d65f8af8590:reads:2",
+        "p02:20098f17cd7371c1:reads:3",
+        "p02:311369f1cd4d1c7d:reads:5",
+        "p02:311369f1cd4d1c7d:writes:1",
+        "p02:d42b877a55d69236:reads:2",
+        "p02:d42e8e7a55d8d3f2:reads:4",
+        "p02:d42e8f7a55d8d5a5:reads:3",
+        "p02:d4320f7a55dbe4fc:reads:7",
+        "p02:d435997a55df0551:reads:1",
+        "p02:d435997a55df0551:writes:1"
+      ],
+      "contrast_role": "Compétence effective protégée, hors du contraste H/G"
+    },
+    {
+      "uid": "p02:64f91b4de9186f2a",
+      "label": "I10 Temporalités et changement d'échelle.",
+      "g5_selection": "R_PROFILE_V1",
+      "protected": false,
+      "authority_contract_present": false,
+      "production_owner": null,
+      "g5_port_ids": [],
+      "contrast_role": "Instrumentation d’audit passive"
+    },
+    {
+      "uid": "p02:ae008fee71b920e4",
+      "label": "commun.mandats",
+      "g5_selection": "R_PROFILE_V1",
+      "protected": false,
+      "authority_contract_present": true,
+      "production_owner": null,
+      "g5_port_ids": [
+        "P05J:1255",
+        "P05J:22",
+        "p02:40ac2212b309491b:writes:1",
+        "p02:d42b8b7a55d69902:reads:2",
+        "p02:d42b8c7a55d69ab5:reads:3",
+        "p02:d42b8c7a55d69ab5:writes:2",
+        "p02:d42b8d7a55d69c68:reads:5",
+        "p02:d42b8e7a55d69e1b:reads:5",
+        "p02:d42e897a55d8cb73:reads:1",
+        "p02:d42e897a55d8cb73:writes:1",
+        "p02:d4358e7a55def2a0:reads:5",
+        "p02:d4358e7a55def2a0:writes:3"
+      ],
+      "contrast_role": "Mandat G lu par le départ H"
+    },
+    {
+      "uid": "p02:fb958233a4dcb932",
+      "label": "extension.registre_localisation_garde[objet]",
+      "g5_selection": "R_PROFILE_V1",
+      "protected": false,
+      "authority_contract_present": true,
+      "production_owner": null,
+      "g5_port_ids": [
+        "P05J:1378",
+        "P05J:332",
+        "P05J:34",
+        "P05J:592",
+        "p02:d4320d7a55dbe196:writes:1",
+        "p02:d4320f7a55dbe4fc:writes:4",
+        "p02:d432127a55dbea15:writes:4",
+        "p02:d4359d7a55df0c1d:writes:3"
+      ],
+      "contrast_role": "Garde, quantité et localisation H"
+    }
+  ],
+  "inherited_scoped_decisions": [
+    {
+      "record_id": "P10/v1:G4-D01",
+      "local_id": "G4-D01",
+      "disposition": "RATIFIED_SCOPED",
+      "application": "APPLY_INHERITED_SCOPE"
+    },
+    {
+      "record_id": "P10/v1:G4-D02",
+      "local_id": "G4-D02",
+      "disposition": "RATIFIED_SCOPED",
+      "application": "APPLY_INHERITED_SCOPE"
+    },
+    {
+      "record_id": "P10/v1:G4-D03",
+      "local_id": "G4-D03",
+      "disposition": "RATIFIED_SCOPED",
+      "application": "APPLY_INHERITED_SCOPE"
+    }
+  ],
+  "reference_probe": {
+    "profile": "LH.P11-ENGINE-01.owner-ports.v1",
+    "mechanisms": [
+      "WorldPorts.dispatch",
+      "WorldPorts.advance",
+      "WorldPorts.record_departure",
+      "WorldPorts.record_arrival"
+    ],
+    "necessity_in_reference": "H exige le droit reconnu pour le couple sujet/cible et le mandat G au départ. E ne peut inscrire le déplacement physique sans les reçus attestés par H.",
+    "candidate": "Projection diagnostique des droits reconnus J par sujet et par cible, qui efface leur appariement. Les autres entrées et les états H/E sont fixés.",
+    "readback": "Restauration détaillée à partir du checkpoint P08 et de son journal avec l’ancre initiale. La vue de marges reste passive.",
+    "preregistration": "preregistration.json"
+  },
+  "target": {
+    "status": "BLOCKED_PRECONDITIONS",
+    "operational_disposition": "KEEP_DETAIL_DEFER_COMPACT",
+    "missing": {
+      "intervention_class": "Classe effectivement nécessaire dans l’instance cible, loi et oracle sourcés par le propriétaire. Le banc H/G/E fixe une classe de référence seulement.",
+      "runtime_profile": "Producteurs, autorités par clé/version/intervalle, profil compact candidat et politique datée de promotion/démotion avec transfert atomique d’autorité et de résidu et reprise cible.",
+      "joint_observables_and_budgets": "Observables joints et interventionnels, fenêtres et marges quantitatives justifiées du profil cible ou preuve de commutation exacte pour sa classe."
+    }
+  }
+}

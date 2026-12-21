@@ -1,0 +1,47 @@
+{
+  "schema": "LH.P11.EXP-07.reference_preregistration.v1",
+  "scope": "Contre-exemple de suffisance interventionnelle dans le profil ENGINE-01. Vérification du chemin détaillé et de la reprise P08 locale.",
+  "reference_fixture": "tests/test_world_ports.py:fixture",
+  "domain": {
+    "world": "exp07-reference",
+    "jurisdiction": "J",
+    "authority_interval_us": [0, 100],
+    "horizon_us": 31,
+    "states": {
+      "aligned": [["b", "b"], ["c", "c"]],
+      "crossed": [["b", "c"], ["c", "b"]]
+    },
+    "state_change": "Remplacer le seul droit initial sur b par les deux couples (sujet, cible) indiqués. Garder les autres droits, les bornes, le mandat m, le trajet NS, les états propriétaires et les unités du banc.",
+    "margins": {
+      "per_subject": {"b": 3, "c": 1},
+      "per_target": {"agenda": 1, "b": 1, "c": 1, "food": 1}
+    },
+    "mandate": "Le mandat m du banc autorise b à proposer dispatch(b, NS) dans J dans les deux états. Le droit reconnu pour b sur b diffère."
+  },
+  "intervention": {
+    "tick_us": 0,
+    "command": "H.dispatch, occurrence dispatch, acteur b, cargaison b, route NS, unité person, version H=0, permission (G, version 0, m, J)",
+    "control": "Absence de cette commande. La projection E consomme le reçu H seulement s’il existe. La suite des commandes de progression et des disponibilités est commune.",
+    "availability_by_tick_us": {"10": {"NS": false}, "20": {"NS": true}, "30": {}},
+    "positive": {"departure_effect_us": 0, "earliest_arrival_us": 20, "physical_arrival_us": 30, "E_commit_us": 31},
+    "negative": "permission_denied dans l’état crossed, zéro mutation du refus ; aucun départ, transit ni changement de présence dans les contrôles."
+  },
+  "cut": {
+    "tick_us": 10,
+    "interrupted_write": "Après préparation du checkpoint P08, au hook before_commit. Fermer puis rouvrir avec l’ancre de départ et comparer l’état et le journal avant de relancer le checkpoint.",
+    "restoration": "Compactage de stockage P08 réussi, nouvelle fermeture et réouverture depuis le checkpoint. Comparer à l’exécution détaillée continue à 0, 10, 20, 30 et 31 µs.",
+    "replay": "Rejeu de record_arrival à 31 µs sous le même identifiant : même reçu et état inchangé. Nouvelle occurrence appliquant le même reçu H : transport_receipt_used."
+  },
+  "observables": {
+    "binary": ["dispatch_committed@0", "b_in_transit@10", "b_physically_at_S_in_E@31"],
+    "contrasts_treatment_minus_control": {"aligned": [1, 1, 1], "crossed": [0, 0, 0]},
+    "durable": ["identités et unités", "versions et intervalles d’autorité", "garde, transit, présence et résidence", "échéance et date attestée", "conservation H en personnes et énergie en J", "bilans E", "occurrences, reçus et journal causal"]
+  },
+  "error_budgets": {
+    "exact_invariants": 0,
+    "exact_reference_observables_and_recovery": 0,
+    "criterion_for_marginal_projection": "Pour une même projection et une même action, une sortie commune doit reproduire les deux contrastes. Des contrastes 0 et 1 imposent une erreur absolue maximale d’au moins 1/2 pour toute prédiction scalaire commune, et 1 pour un choix binaire déterministe. Rejeter la projection pour l’équivalence exacte.",
+    "approximation_budget_for_target_R2": null
+  },
+  "transfer_scope": "H→E transmet un reçu avec l’autorité H en lecture. La migration d’autorité multiclés est rejouée séparément dans son banc G1R P04. Le checkpoint P08 ne change pas la résolution dynamique."
+}

@@ -1,0 +1,67 @@
+{
+  "case_uid": "case",
+  "decision": {
+    "authority_transfers": [],
+    "cells": {
+      "case": {
+        "epoch": 0,
+        "owner": "G",
+        "since_us": 0,
+        "unit": "case/register",
+        "value": {
+          "decision": true,
+          "effect": false
+        },
+        "version": 1
+      }
+    },
+    "committed": {
+      "fixture-p07-decision": "53efe6b52132d28c2dbee4b6a0b4ebb1042ea1311178889fec7bbaf078fe78ce"
+    },
+    "now": [
+      2000000,
+      0,
+      3
+    ],
+    "pending": {
+      "fixture-p07-effect": {
+        "due_us": 3000000,
+        "id": "fixture-p07-effect",
+        "key": "case"
+      }
+    }
+  },
+  "decision_tick": 2,
+  "decision_uid": "fixture-p07-decision",
+  "due_tick": 5,
+  "effect": {
+    "authority_transfers": [],
+    "cells": {
+      "case": {
+        "epoch": 0,
+        "owner": "G",
+        "since_us": 0,
+        "unit": "case/register",
+        "value": {
+          "decision": true,
+          "effect": true
+        },
+        "version": 2
+      }
+    },
+    "committed": {
+      "fixture-p07-decision": "53efe6b52132d28c2dbee4b6a0b4ebb1042ea1311178889fec7bbaf078fe78ce",
+      "fixture-p07-effective": "817bb9dd3e24844a944e8acbbdb878eb3873a8715741d4f02193009f6280833a"
+    },
+    "now": [
+      3000000,
+      0,
+      3
+    ],
+    "pending": {}
+  },
+  "effect_tick": 3,
+  "effect_uid": "fixture-p07-effective",
+  "recipient_uid": "delegate",
+  "source_uid": "edfc153789c692d519543bba7b70b190cb751e46:audit/evidence/lh-run-P09-v1-2026-12-20/evidence/raw/civil.json#/p07_allowed"
+}

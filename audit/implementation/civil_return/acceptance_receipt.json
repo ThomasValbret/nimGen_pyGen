@@ -1,0 +1,71 @@
+{
+  "schema": "LH.P11.implementation_receipt.v1",
+  "task": "EXP-03",
+  "branch": "audit/lh-impl-P11-EXP-03-v1",
+  "status": "ACCEPTED_REFERENCE_PROFILE",
+  "profile": "LH.EXP-03.civil-return.reference.v1",
+  "production_activation": "BLOCKS_ACTIVATION",
+  "registered_experiment": {
+    "status": "NOT_RUN",
+    "arms_run": 0,
+    "historical_preflight_receipt": "cb0e03b7703cc15c1a7c723e0446414577206ab7"
+  },
+  "uids": [
+    "p02:37c2eff01b3b7698",
+    "p02:3f39616a4b90fca7",
+    "p02:88e84635d2192ff1",
+    "p02:ae008fee71b920e4",
+    "p02:b6974476840d81a4"
+  ],
+  "integration_base": {
+    "commit": "6061a485a1e9dc7f772d4b6c46414b5edef25680",
+    "sealed_G5": "218da050bf0c65ccf1afaca51d7c3493fe75d5c0",
+    "G5_publication": "d001dfc5dcea3b9fc9e65d136f21263cba75c64e",
+    "predecessor_heads": {
+      "P11-ENGINE-01": "6e7de2d4e9dc362142926db4a9a338eafb815977",
+      "P11-ENGINE-02": "56495500d10a96e55eb1a3aec86676d25e330a04",
+      "META-01": "00c9fabb3fb8f773d9603af86c5ab45123f4faa3",
+      "META-02": "df89772fefa153514335cd018df6933a45f020b6"
+    }
+  },
+  "deliverables": [
+    "audit/implementation/civil_return/contracts.json",
+    "audit/implementation/civil_return/acceptance_receipt.json",
+    "tests/test_g5_civil_return.py"
+  ],
+  "accepted_checks": {
+    "delay": "Refus de réception et aucune activité à 4. Livraison au délégué à 5. Réception, puis réservation et occurrence D autorisées au micro-pas suivant.",
+    "audience": "Refus de la livraison au tiers, de l'origine décision sans effet et de l'usage par le tiers après la livraison valide. Les deux vues du tiers restent vides.",
+    "duplicate": "Rejouer les commandes à l'identique restitue leurs reçus. Une copie de livraison sous un nouvel identifiant est refusée. La tentative de nouveau débit laisse la tête et la réservation inchangées.",
+    "revocation": "Pour les deux règles G déclarées, révocation effective après réception et avant engagement au même tick. Le jeton de proposition périmé et la nouvelle proposition sans droit effectif sont refusés. Aucune réservation ni occurrence D.",
+    "unique_occurrence": "Deux connexions concurrentes obtiennent le même reçu D après un seul append et un seul débit de capacité. Une interruption avant commit préserve le préfixe et permet le rejeu.",
+    "source_decision": "Les snapshots authentifiés de la décision à 2 et de son effet à 3 restent égaux à la source dans les branches positives et négatives, y compris après révocation.",
+    "independent_permissions": "Le reçu seul ne suffit pas. Consentement hors cible, titulaire, finalité ou fenêtre, consentement révoqué, droit seulement revendiqué, juridiction étrangère et propriétaire D étranger entraînent un refus sans mutation."
+  },
+  "evidence": {
+    "source_prefix": "source-prefix.json",
+    "inputs": "inputs-verified.json",
+    "raw_witnesses": "witnesses.jsonl",
+    "witness_count": 12,
+    "refusal_count": 21,
+    "g5_validation": "g5-verify.json",
+    "protected_records": 158,
+    "test_command": "python -B -m unittest discover -s tests -v",
+    "test_log": "test-results.log",
+    "tests_passed": 190,
+    "civil_return_tests_passed": 6,
+    "manifest": "manifest.sha256"
+  },
+  "open": {
+    "production_binding": "Le profil déclaré de production doit fournir la juridiction et l'autorité du greffe, les liaisons Xp/G/C, l'imputabilité de la notification et de la réception, le mandat du délégué qui couvre cet acte et son droit reconnu, le consentement adressé pour cette occurrence et le port D habilité à la constater et l'engager.",
+    "source_limit": "P07/P09 ne qualifie pas le mandat du second acte ni son consentement. Les deux META ont un domaine de référence. Les identités, la compétence, le droit, le consentement et l'attestation D du banc sont des entrées d'essai explicites.",
+    "D3": "OPEN",
+    "R2": "OPEN",
+    "empirical_calibration": "OUT_OF_SCOPE",
+    "human_participants": 0
+  },
+  "handoff": {
+    "dag_consumers": ["P11-ENGINE-04"],
+    "path": "handoff.md"
+  }
+}

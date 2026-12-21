@@ -1,0 +1,46 @@
+{
+  "schema": "LH.P11.implementation_contract.civil_sequence.v1",
+  "task": "META-01",
+  "uid": "p02:3f39616a4b90fca7",
+  "port": "commun.affaires_en_instance",
+  "source_id": "35a:variables:commun.affaires_en_instance",
+  "source_domain": "Sequence ordonnee d'affaires",
+  "scope": "BOUNDED_REFERENCE",
+  "type": "ordered_case_sequence",
+  "physical_dimension": null,
+  "physical_unit": null,
+  "overlay": "ORDERED_CASE_SEQUENCE_WITHOUT_PHYSICAL_UNIT",
+  "wire": {
+    "schema": "LH.P11.civil_sequence.v1",
+    "media_type": "application/json",
+    "envelope_fields": ["schema", "port_uid", "cases"],
+    "envelope_closed": true,
+    "case_fields": {
+      "id": "Identifiant de l’affaire fourni par le registre, chaîne non vide, unique dans la séquence.",
+      "additional": "Valeurs JSON opaques de l’instance, conservées sans filtrage."
+    },
+    "order": "L’ordre du tableau fourni par le registre est conservé. Le format ne détermine aucune priorité de traitement.",
+    "encoding": "JSON UTF-8 compact avec clés d’objets triées, selon le codec repris du Store P08. La lecture exige la forme canonique produite par l’écriture.",
+    "validation": "Identité et version de port exactes. Refus des membres JSON dupliqués, valeurs non sérialisables, formes non canoniques et identifiants d’affaire dupliqués."
+  },
+  "interface": {
+    "module": "worldfit.civil_sequence",
+    "write": "encode_cases(cases) -> bytes",
+    "read": "decode_cases(raw) -> list[dict]",
+    "persistence_fixture": "Snapshot du registre G de référence restauré par le Store P08 livré dans ENGINE-00.",
+    "reference_producer": "P05-J data/reference/g.py:case_service",
+    "reference_owner": "G case register",
+    "production_owner": null,
+    "production_binding": "OPEN_PRODUCTION_INSTANCE"
+  },
+  "g5_anchors": {
+    "write_candidates": {
+      "M18": "p02:d4358f7a55def453:writes:1",
+      "M26": "p02:d42b8b7a55d69902:writes:2"
+    },
+    "fixture_ports": ["p05j:fixture:Xp.report", "p05j:fixture:G.process"],
+    "function": "p05j:record:73369979603fd1791f649255",
+    "decision": "P10/v1:G4-D05",
+    "decision_scope": "Toute revendication d’exécution reste bornée au producteur, à l’autorité, au port, à l’instance et à l’observable éprouvés."
+  }
+}

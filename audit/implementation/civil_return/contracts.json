@@ -1,0 +1,41 @@
+{
+  "schema": "LH.EXP-03.civil_return.contracts.v1",
+  "task": "EXP-03",
+  "profile": "LH.EXP-03.civil-return.reference.v1",
+  "branch": "audit/lh-impl-P11-EXP-03-v1",
+  "uids": [
+    "p02:37c2eff01b3b7698",
+    "p02:3f39616a4b90fca7",
+    "p02:88e84635d2192ff1",
+    "p02:ae008fee71b920e4",
+    "p02:b6974476840d81a4"
+  ],
+  "supporting_uids": {
+    "consent": "p02:1ec40e040c798896",
+    "jurisdiction_relation": "p02:08a96af393fe8de0",
+    "addressed_observations": "p02:82ebeee0068e4859"
+  },
+  "state_and_time": {
+    "journal": "Store P08 via WorldCircuits.propose/resolve/engage, une transaction pour chaque écriture et relecture des versions à l'engagement.",
+    "source": "P09 p07_allowed, décision et effet préexistants, importés séparément sous leurs identifiants source. Le registre G conserve les deux snapshots complets dans le format de séquence META-01.",
+    "window": "Ticks réduits du banc P09. Décision à 2, effet à 3, absence de réception et d'acte à 4, livraison à 5. Les micro-pas ordonnent réception, révocation éventuelle et engagement à date égale.",
+    "boundary": "Le planificateur fournit les identités authentifiées dans son domaine, les dates, le paquet source déjà attesté et l'attestation D du banc. Le profil de référence ne se substitue pas aux producteurs de ces preuves."
+  },
+  "transitions": {
+    "Xp.report / G.process": "Le dossier et la décision sont repris du préfixe P09 épinglé. Le greffe du banc enregistre l'attestation G et l'effet séparément sous autorité versionnée. La qualification META-02 de la relation reste au registre de juridiction. Le traitement d'un nouveau signalement ou d'une nouvelle décision exige son producteur habilité.",
+    "G.notify": "L'effet source porte l'identité de l'avis, son audience et sa date de livraison minimale. Sa mise au registre ne constitue pas une réception.",
+    "C.receive": "La réception adressée est commise par le port C. La déduplication P05-C utilise origine, destinataire, proposition et domaine. Un rejeu identique restitue le même reçu. Une copie sous un nouvel identifiant est refusée sans écriture.",
+    "G.right": "D relit le droit reconnu, la compétence du mandat sur la cible dans la juridiction et la version G. La règle d'effet de révocation est celle déclarée par l'instance selon le contrat G éprouvé par ENGINE-01 et META-02.",
+    "D.activity": "D exige le reçu C adressé, le mandat associé, le consentement Xp distinct lié à l'acteur, la finalité, la cible, la période et l'occurrence, ainsi qu'une attestation d'exécution de son planificateur. D consigne cette occurrence et sa réservation ensemble. Une réservation générique ne peut pas ouvrir l'agenda civil."
+  },
+  "activation": {
+    "status": "BLOCKS_ACTIVATION",
+    "required": [
+      "Greffe G habilité par affaire, juridiction et intervalle, liaison écrite des producteurs Xp/M18/M26, règle applicable et historique de la décision et de l'effet.",
+      "Propriétaires du canal G.notify et du destinataire C.receive avec preuve de livraison adressée et datée dans le journal commun.",
+      "Mandat versionné couvrant réellement le second acte du délégué, avec mandant, titulaire, acteur, verbe, cible, période, juridiction, droit reconnu et preuve de la date effective de révocation.",
+      "Consentement distinct et imputable pour cette activité et cette occurrence, et autorité D habilitée à attester l'exécution et à engager sa capacité dans ce même journal."
+    ],
+    "historical_scope": "P07/P09 établit le préfixe et sa fenêtre. Le mandat fund/region/research vise la recherche. Le jeton d'activité P05-J vise l'acteur p à 0. Le banc EXP-03 déclare son propre mandat, son consentement, son agenda et ses propriétaires à titre de données d'essai."
+  }
+}

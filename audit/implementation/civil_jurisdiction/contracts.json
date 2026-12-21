@@ -1,0 +1,49 @@
+{
+  "schema": "LH.P11.implementation_contract.civil_jurisdiction.v1",
+  "task": "META-02",
+  "uid": "p02:08a96af393fe8de0",
+  "port": "village_ilot.sanctions_du_commun",
+  "source_id": "35a:variables:village_ilot.sanctions_du_commun",
+  "source_domain": "Relation infraction-sanction-procedure",
+  "type": "relation_or_record",
+  "profile": "LH.P11-META-02.civil-jurisdiction.reference.v1",
+  "overlay": "DATED_RELATION_WITH_JURISDICTION_OR_MANDATE_REQUIRED",
+  "dated_relation": {
+    "identity": ["fact_uid", "infraction_uid", "sanction_uid", "procedure_uid"],
+    "actor_and_scope": ["actor_uid", "mandate_uid", "jurisdiction_uid"],
+    "occurrence": "Identifiant stable de la demande d’inscription. Le rejeu exact retrouve son reçu. Un contenu différent sous la même occurrence est refusé.",
+    "initial_fact": "Identifiant du fait, identifiant d’affaire, provenance, date et observation. Le journal de la relation conserve le fait à l’identique.",
+    "date": "Tick int64 écoulé et micro-pas du commit, servis par ENGINE-00 selon P03R.time.int64-us.v1.",
+    "physical_unit": null
+  },
+  "binding": {
+    "register_key": "Identifiant de l’affaire dans une juridiction explicite pour ce registre de référence.",
+    "ref_owner": "fixture:registry",
+    "ref_source": "fixture:charter",
+    "ref_version": 1,
+    "ref_jurisdiction": "fixture:jurisdiction-A",
+    "ref_action": "record_relation",
+    "owner_interval": "Semi-ouvert [début, fin[.",
+    "predicate": "G.right combine la compétence du mandat portant sur l’acte, la juridiction et l’affaire avec le droit reconnu pour l’affaire à la date d’engagement. L’autorité racine est rattachée au propriétaire du registre.",
+    "revocation": "Une date effective vient du registre des mandats. Le banc exerce les deux profils P05-G, effet à l’émission ou à réception, chacun fourni explicitement. META-02 n’établit aucun défaut de production.",
+    "production_owner": null,
+    "production_binding": "OPEN_PRODUCTION_INSTANCE"
+  },
+  "interface": {
+    "module": "worldfit.civil_jurisdiction",
+    "create": "CivilJurisdiction.create(path, world_uid, authority, jurisdiction_uid, act_uid, initial_fact, rule, mandates, rights)",
+    "read_gate": "qualify(relation, tick=...) -> Authority",
+    "write": "commit(relation, tick=...) -> dict",
+    "receipt_fields": ["schema_uid", "world_uid", "source_anchor", "authority", "committed_at", "relation"],
+    "read_fact": "initial_fact() -> InitialFact",
+    "refusal": "worldfit.world_boundary.Refusal.code",
+    "journal": "Store P08 fourni par ENGINE-00. Une ligne atomique par occurrence admise et unicité de la même relation dans le registre. Le reçu engage l’inscription de la relation. Les références d’infraction, de sanction et de procédure sont fournies par le banc."
+  },
+  "scope_anchors": {
+    "decision": "P10/v1:G4-D05",
+    "source_ports": ["P05J:569", "P05J:1033", "p05j:fixture:G.right", "p05j:fixture:G.process"],
+    "reference_predicates": "P05-J data/reference/g.py:competence, mandate_valid, rights_at, revoke",
+    "g2_mechanism": "M18, p02:d4358f7a55def453",
+    "history": "P05-X X-A01 pour l’unicité et la proposition non autoritative. P09 civil pour la distinction entre décision, effet et avis dans son banc propre."
+  }
+}

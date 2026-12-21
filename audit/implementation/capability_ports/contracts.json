@@ -1,0 +1,339 @@
+{
+  "schema": "LH.P11.EXP-05.contracts.v1",
+  "dag": {
+    "acceptance": [
+      "Pour le port requis, comparer source disponible, absente, substitut valide, perte ou révocation. Mesurer admission, délai et service au même seuil fixé avant essai."
+    ],
+    "blockers": [
+      "Bloque seulement la promotion en dépendance dure de l’arc concerné. Garder les items et arcs documentaires candidats.",
+      "Nécessité ou substituabilité et autorité d’un port candidat. Les 32 ports documentaires restent ouverts individuellement."
+    ],
+    "classes_g4": [
+      "BLOCKS_SELECTION",
+      "BLOCKS_ACTIVATION"
+    ],
+    "conditional_requirements": {
+      "KEEP_UNPROVEN_ARC_DOCUMENTARY": [],
+      "RUN_OWNER_PORT_CONTRAST": [
+        "P11-ENGINE-01"
+      ]
+    },
+    "definition_source": "P10 G4 EXP-05",
+    "evidence": [
+      {
+        "bytes": 19319,
+        "commit": "13af7527701d9631759e9b4001c3ad802fedf6ab",
+        "path": "audit/evidence/lh-run-P06-v2-2026-12-19/open_ports.jsonl",
+        "sha256": "e219484ebb71b663ae674885c3e337765dd7dd48c96fed1ef50c982672380a12"
+      },
+      {
+        "bytes": 4344,
+        "commit": "81b95cdca2a53bf78a5e12c87621cfccbac3c9d5",
+        "path": "audit/evidence/lh-run-P06-v2-complement-2026-12-20/composition_report.md",
+        "sha256": "24ba5f80e5fe20df470b25e8a0440ee29e9263d5a3b281913daef0c8b7d687e6"
+      },
+      {
+        "bytes": 7982,
+        "commit": "edfc153789c692d519543bba7b70b190cb751e46",
+        "path": "audit/evidence/lh-run-P09-v1-2026-12-20/evidence/raw/learning.json",
+        "sha256": "5d864b6b2d08242bceb3be844a2cc45998a20df99d5c4fdfde1693a345f4b619"
+      },
+      "Reçu du nouveau contraste borné"
+    ],
+    "execution": "NOT_EXECUTED_IN_P11",
+    "files": [
+      "audit/implementation/capability_ports/contracts.json",
+      "audit/implementation/capability_ports/acceptance_receipt.json",
+      "audit/implementation/capability_ports/test_discriminators.py"
+    ],
+    "git": "audit/lh-impl-P11-EXP-05-v1",
+    "id": "EXP-05",
+    "objective": "Choisir rôle dur, accélérateur ou contexte pour un arc choisi, puis décider du binding.",
+    "owner": "P06 et P05-I/B/D/G/F/H",
+    "parallel": "Branche isolée après ses prérequis, avec des preuves réutilisables par jonction.",
+    "requires": [
+      "P11-ENGINE-00"
+    ],
+    "runtime_premises": "Nécessité ou substituabilité et autorité d’un port candidat. Les 32 ports documentaires restent ouverts individuellement.",
+    "stage": "SELECT_AND_ACTIVATE_ARC",
+    "uid_selection": "Par paire ou arc avec décision nécessaire",
+    "uids": [
+      "p02:07bfcd3e39a9b432",
+      "p02:1296b188d9b5e2a1",
+      "p02:37c2eff01b3b7698",
+      "p02:4480fbe28c4f44fd",
+      "p02:e550a13e26388f36"
+    ]
+  },
+  "integration_base": "6e7de2d4e9dc362142926db4a9a338eafb815977",
+  "g5": {
+    "commit": "218da050bf0c65ccf1afaca51d7c3493fe75d5c0",
+    "publication_head": "d001dfc5dcea3b9fc9e65d136f21263cba75c64e",
+    "protected_records": 158
+  },
+  "predecessors": {
+    "P11-ENGINE-00": {
+      "branch": "audit/lh-impl-P11-ENGINE-00-v1",
+      "head": "247f159925ceb5580f72d96f09c116f49b7ad8a7"
+    },
+    "P11-ENGINE-01": {
+      "branch": "audit/lh-impl-P11-ENGINE-01-v1",
+      "head": "6e7de2d4e9dc362142926db4a9a338eafb815977"
+    }
+  },
+  "historical_exp05": {
+    "branch": "audit/lh-run-P06-EXP-05-v1-2026-12-21",
+    "head": "fa588817f949f78b1bb0461a5248350ce5be6c07"
+  },
+  "selected_for_discrimination": {
+    "edge_id": "g2:edge:15a0f8ddf85761ce647b448d",
+    "source_port_uid": "p02:1296b188d9b5e2a1",
+    "consumer_uid": "p02:07bfcd3e39a9b432",
+    "g5_port_id": "P06:32",
+    "reason": "Priorité du préenregistrement historique, avec les deux UID dans le DAG.",
+    "required_observables": [
+      "fraction traçable",
+      "durée"
+    ],
+    "scope": "Obligation engagée et transferts du terminal intermodal, propriétaires documentaires H terminal et F exploitant."
+  },
+  "scoped_decisions": {
+    "P10/v1:G4-D02": "Circuit historique I/B/D/G uniquement si une deuxième pratique est requise.",
+    "P10/v1:G4-D05": "Preuves directes du producteur, de l’autorité, du port et de l’observable."
+  },
+  "owner_contrast": {
+    "dag_condition": "KEEP_UNPROVEN_ARC_DOCUMENTARY",
+    "instance": null,
+    "threshold": null,
+    "role": null,
+    "binding": null,
+    "arms": {
+      "T0_SOURCE_AVAILABLE": "Contrat propriétaire versionné du port, source identifiable et valide sous autorité F/H, demande et reçus directs manquants.",
+      "N1_SOURCE_ABSENT": "Même demande et état, ensemble des chemins autorisés, règle de refus et censure à établir.",
+      "T2_VALID_SUBSTITUTE": "Identité, compatibilité, versions et autorité du substitut pour la même obligation manquantes.",
+      "N3_LOSS": "Transition effective de perte, date et maintien des effets déjà engagés à établir.",
+      "N3_REVOCATION": "Acte de révocation, autorité, date d’effet et régime des obligations pendantes à établir."
+    },
+    "common_missing": [
+      "Contrat du producteur et du consommateur avec recettes, clés, instances, droits, mandats et versions cohérents.",
+      "Demande et contexte communs, mesure de fraction traçable et durée, unité, fenêtre, censure, minimum et délai maximal, marges de neutralité avant mesure.",
+      "Arbitrage métier sourcé si plusieurs chemins recevables exigent un choix."
+    ]
+  },
+  "reference_replay": {
+    "profile": "P06.V2.fixture.complement.1",
+    "scope": "Effet du multiplicateur atelier N → taux de recherche terminal dans le modèle P06.",
+    "arms": {
+      "off": "1",
+      "on": "5/4"
+    },
+    "scenarios": [
+      "stagnation",
+      "reference"
+    ],
+    "horizons": [
+      100,
+      200
+    ],
+    "numeric_witness": {
+      "initial_remaining": "9/8",
+      "duration": 1
+    },
+    "ratio_crosswalk": "Le bras off neutralise le multiplicateur en gardant les autres entrées. Le résultat porte sur un premier candidat de recherche et des années-service, dans le profil P06."
+  },
+  "source_pins": {
+    "g5_publication": {
+      "commit": "d001dfc5dcea3b9fc9e65d136f21263cba75c64e",
+      "path": "audit/orchestrator-receipts/P11-v1-2026-12-21/publication_receipt.json",
+      "bytes": 13064,
+      "sha256": "579d82ec52bcd715f64961ed1dc6d89817d71299e68cfad8b7e8b4a610ccc7a9"
+    },
+    "g5_verification": {
+      "commit": "d001dfc5dcea3b9fc9e65d136f21263cba75c64e",
+      "path": "audit/orchestrator-receipts/P11-v1-2026-12-21/verification_receipt.json",
+      "bytes": 1389,
+      "sha256": "2fed7a74abbfb6c1c86eae1c156cb0731dd3b9d9daf4a1b022b246c9640b844e"
+    },
+    "historical_publication": {
+      "commit": "fa588817f949f78b1bb0461a5248350ce5be6c07",
+      "path": "audit/orchestrator-receipts/P06-EXP-05-v1-2026-12-21/publication_receipt.json",
+      "bytes": 3548,
+      "sha256": "3cd8c2a77113b9d5d1d875bd4389758c96aab87335e688b17a0012a56c6e9e59"
+    },
+    "historical_verification": {
+      "commit": "fa588817f949f78b1bb0461a5248350ce5be6c07",
+      "path": "audit/orchestrator-receipts/P06-EXP-05-v1-2026-12-21/verification_receipt.json",
+      "bytes": 558,
+      "sha256": "66d1b8b459666966afea2dba7916dd8366265f9791c8eabcb7d1669a00a8a546"
+    },
+    "historical_preregistration": {
+      "commit": "fa588817f949f78b1bb0461a5248350ce5be6c07",
+      "path": "audit/evidence/lh-run-P06-EXP-05-v1-2026-12-21/preregistration.json",
+      "bytes": 5330,
+      "sha256": "657d0aeba664798aae399cb1ba82e0b7eb9d0c36755dd691d2f91634961f6bee"
+    },
+    "historical_gate": {
+      "commit": "fa588817f949f78b1bb0461a5248350ce5be6c07",
+      "path": "audit/evidence/lh-run-P06-EXP-05-v1-2026-12-21/gate_receipt.json",
+      "bytes": 860,
+      "sha256": "f74e58e37c150c9912dfd057d8ef1bddf7b4a4385ce4a69f25255cec25c398de"
+    },
+    "open_ports": {
+      "commit": "13af7527701d9631759e9b4001c3ad802fedf6ab",
+      "path": "audit/evidence/lh-run-P06-v2-2026-12-19/open_ports.jsonl",
+      "bytes": 19319,
+      "sha256": "e219484ebb71b663ae674885c3e337765dd7dd48c96fed1ef50c982672380a12"
+    },
+    "composition_report": {
+      "commit": "81b95cdca2a53bf78a5e12c87621cfccbac3c9d5",
+      "path": "audit/evidence/lh-run-P06-v2-complement-2026-12-20/composition_report.md",
+      "bytes": 4344,
+      "sha256": "24ba5f80e5fe20df470b25e8a0440ee29e9263d5a3b281913daef0c8b7d687e6"
+    },
+    "p06_parent_spec": {
+      "commit": "13af7527701d9631759e9b4001c3ad802fedf6ab",
+      "path": "audit/evidence/lh-run-P06-v2-2026-12-19/tech_campaign_specs/preregistration.json",
+      "bytes": 3334,
+      "sha256": "c11819834090b9948187d06fc644d75b0550b50cb003ebe3627af6df081ba6e3"
+    },
+    "p06_parent_corpus": {
+      "commit": "13af7527701d9631759e9b4001c3ad802fedf6ab",
+      "path": "audit/evidence/lh-run-P06-v2-2026-12-19/evidence/python/raw/trajectories.jsonl.gz",
+      "bytes": 653509,
+      "sha256": "6bc469c8f236c27783da3b192ffa913681e16568b162b52115a782b3657db808"
+    },
+    "p06_complement_lock": {
+      "commit": "81b95cdca2a53bf78a5e12c87621cfccbac3c9d5",
+      "path": "audit/evidence/lh-run-P06-v2-complement-2026-12-20/evidence/delta/input_lock.json",
+      "bytes": 18795,
+      "sha256": "095dfe2f363cf50517f467f4e8484d8c9e0cd09f6f6b0cb30b65d9d3fe4ce5fc"
+    },
+    "p06_complement_spec": {
+      "commit": "81b95cdca2a53bf78a5e12c87621cfccbac3c9d5",
+      "path": "audit/evidence/lh-run-P06-v2-complement-2026-12-20/tech_campaign_specs/preregistration.json",
+      "bytes": 2344,
+      "sha256": "5d0b01c9b0b4264f48e288d29db36d300e93a22354552d7fdd082bd2f40c26a7"
+    },
+    "p06_paired": {
+      "commit": "81b95cdca2a53bf78a5e12c87621cfccbac3c9d5",
+      "path": "audit/evidence/lh-run-P06-v2-complement-2026-12-20/evidence/delta/raw/terminal-paired.json",
+      "bytes": 37697,
+      "sha256": "e90602facacf4aa206c1a4543bb06a5f7f8325be55f81d0ab3e067854619ee8b"
+    },
+    "p06_trace": {
+      "commit": "81b95cdca2a53bf78a5e12c87621cfccbac3c9d5",
+      "path": "audit/evidence/lh-run-P06-v2-complement-2026-12-20/evidence/delta/raw/terminal-active-intervals.jsonl.gz",
+      "bytes": 83308,
+      "sha256": "84ddd553ab6c45bc2918e6717d0cd870aa40379dc269a2f27d069bac6a93975e"
+    },
+    "p06_trajectories": {
+      "commit": "81b95cdca2a53bf78a5e12c87621cfccbac3c9d5",
+      "path": "audit/evidence/lh-run-P06-v2-complement-2026-12-20/evidence/delta/raw/terminal-trajectories.jsonl.gz",
+      "bytes": 140641,
+      "sha256": "fe86a66d3ba768c5a275e843cb096bb83d823bf946fb7e0a226341e2b73fc067"
+    },
+    "p09_learning": {
+      "commit": "edfc153789c692d519543bba7b70b190cb751e46",
+      "path": "audit/evidence/lh-run-P09-v1-2026-12-20/evidence/raw/learning.json",
+      "bytes": 7982,
+      "sha256": "5d864b6b2d08242bceb3be844a2cc45998a20df99d5c4fdfde1693a345f4b619"
+    }
+  },
+  "replay_modules": {
+    "campaign_variant.py": {
+      "commit": "81b95cdca2a53bf78a5e12c87621cfccbac3c9d5",
+      "path": "audit/evidence/lh-run-P06-v2-complement-2026-12-20/scripts/campaign_variant.py",
+      "bytes": 13922,
+      "sha256": "32899a9c20fcc8588b6ad49b3655f781f3b28c61b2bafe068c111f6bcbf829da"
+    },
+    "run_delta.py": {
+      "commit": "81b95cdca2a53bf78a5e12c87621cfccbac3c9d5",
+      "path": "audit/evidence/lh-run-P06-v2-complement-2026-12-20/scripts/run_delta.py",
+      "bytes": 9928,
+      "sha256": "b9f6846553f184e633aeddd938e4152673760e41062ab038f94b0fe117110340"
+    },
+    "profile.py": {
+      "commit": "13af7527701d9631759e9b4001c3ad802fedf6ab",
+      "path": "audit/evidence/lh-run-P06-v2-2026-12-19/scripts/profile.py",
+      "bytes": 4132,
+      "sha256": "72f0aac283026b37b9f580f9018c2a03fd1b6ec3a5a6f952162fd34729d260b9"
+    },
+    "b.py": {
+      "commit": "75a0973679ec9789924a6cc7ff92864a76557953",
+      "path": "audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/data/reference/b.py",
+      "bytes": 17121,
+      "sha256": "5d668fbe8c528f399cc9709c5950a9857f436a5b7aa971f972a50502369d4057"
+    },
+    "g.py": {
+      "commit": "75a0973679ec9789924a6cc7ff92864a76557953",
+      "path": "audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/data/reference/g.py",
+      "bytes": 6396,
+      "sha256": "805f7e7d70fdae12dbd8d22ae09ea6153065abdfb0c790fbe50fd70d1f0c1883"
+    },
+    "i.py": {
+      "commit": "75a0973679ec9789924a6cc7ff92864a76557953",
+      "path": "audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/data/reference/i.py",
+      "bytes": 2774,
+      "sha256": "f715eedd1fa5fb8eee0c7ce1d058ae0f5bc183a3b8479ca6ff42eac2dd2bc52f"
+    },
+    "i_complement.py": {
+      "commit": "75a0973679ec9789924a6cc7ff92864a76557953",
+      "path": "audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/data/reference/i_complement.py",
+      "bytes": 5692,
+      "sha256": "c9b6d3c235dfad5f594634aa52cc0aae21ec98234f56cd4c5ea13e90ac79039e"
+    }
+  },
+  "sealed_inputs": {
+    "input_lock.json": {
+      "commit": "218da050bf0c65ccf1afaca51d7c3493fe75d5c0",
+      "path": "audit/evidence/lh-run-P11-v1-2026-12-21/input_lock.json",
+      "bytes": 222310,
+      "sha256": "d09fdbad14de812af94a9511afa86ce5d4b9088f928e4f77cac616c8e817cec6"
+    },
+    "catalogue_selected.version.jsonl": {
+      "commit": "218da050bf0c65ccf1afaca51d7c3493fe75d5c0",
+      "path": "audit/evidence/lh-run-P11-v1-2026-12-21/catalogue_selected.version.jsonl",
+      "bytes": 19911838,
+      "sha256": "3c51078b351a6d2e3c5bbfd92f70417c0e6146f186816ec07122c6a9bead1003"
+    },
+    "ports.jsonl": {
+      "commit": "218da050bf0c65ccf1afaca51d7c3493fe75d5c0",
+      "path": "audit/evidence/lh-run-P11-v1-2026-12-21/ports.jsonl",
+      "bytes": 2212043,
+      "sha256": "2db296bf6c8732a42d216ef55d64fc9a10cefa0a3b220091183dbdb5f575f26a"
+    },
+    "decisions.jsonl": {
+      "commit": "218da050bf0c65ccf1afaca51d7c3493fe75d5c0",
+      "path": "audit/evidence/lh-run-P11-v1-2026-12-21/decisions.jsonl",
+      "bytes": 3393347,
+      "sha256": "a6fd80783ee734b94d1ea1980a069f2387563f6f0d47e6d4d211298093645781"
+    },
+    "manifest.json": {
+      "commit": "218da050bf0c65ccf1afaca51d7c3493fe75d5c0",
+      "path": "audit/evidence/lh-run-P11-v1-2026-12-21/manifest.json",
+      "bytes": 17022,
+      "sha256": "11c97d8841918d05147db1127db391986a5709f6e95ed330f85b0ac1c61f1f23"
+    },
+    "implementation_dag.json": {
+      "commit": "218da050bf0c65ccf1afaca51d7c3493fe75d5c0",
+      "path": "audit/evidence/lh-run-P11-v1-2026-12-21/implementation_dag.json",
+      "bytes": 48504,
+      "sha256": "7713d10ca11319fdfd8c8d2ee41adf2a4eca37b87260e71df4b484c87161b5be"
+    },
+    "dependencies.jsonl": {
+      "commit": "218da050bf0c65ccf1afaca51d7c3493fe75d5c0",
+      "path": "audit/evidence/lh-run-P11-v1-2026-12-21/dependencies.jsonl",
+      "bytes": 6869776,
+      "sha256": "832c8719f0699eb30d78a84f799a9728bfecda4c1a012b0f8c4afa3846f71a06"
+    },
+    "protected_individual_baseline.jsonl": {
+      "commit": "218da050bf0c65ccf1afaca51d7c3493fe75d5c0",
+      "path": "audit/evidence/lh-run-P11-v1-2026-12-21/protected_individual_baseline.jsonl",
+      "bytes": 528415,
+      "sha256": "c11aede7837a274859221aabdbaf33efac6366d6a7967a9e86b2675a49bf693d"
+    }
+  },
+  "dag_consumers": [
+    "P11-ENGINE-05"
+  ]
+}

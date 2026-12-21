@@ -1,0 +1,117 @@
+{
+  "task": "P11-ENGINE-02",
+  "branch": "audit/lh-impl-P11-ENGINE-02-v1",
+  "status": "ACCEPTED_REFERENCE_PROFILE",
+  "integration_base": "6e7de2d4e9dc362142926db4a9a338eafb815977",
+  "g5": "218da050bf0c65ccf1afaca51d7c3493fe75d5c0",
+  "g5_receipt": "d001dfc5dcea3b9fc9e65d136f21263cba75c64e",
+  "uids": [
+    "p02:0e51afcfd1890036",
+    "p02:fb958233a4dcb932",
+    "p02:d51686138d7fae0e",
+    "p02:e93b5540afe68eb5",
+    "p02:37c2eff01b3b7698",
+    "p02:4480fbe28c4f44fd"
+  ],
+  "protected_records": 158,
+  "tests_passed": 171,
+  "circuit_tests": 12,
+  "raw": "witnesses.jsonl",
+  "counts": {
+    "commit": 41,
+    "restored": 4,
+    "refused": 22,
+    "replay": 2,
+    "rollback": 1
+  },
+  "negative_results": {
+    "arrival_unconfirmed": 4,
+    "occurrence_conflict": 2,
+    "not_in_transit": 1,
+    "permission_denied": 2,
+    "seat_mismatch": 1,
+    "practice_unavailable": 2,
+    "absent": 1,
+    "new_enrollment_required": 3,
+    "stale_permission": 1,
+    "order_mismatch": 1,
+    "already_consumed": 1,
+    "stale_skill": 1,
+    "loss_policy_missing": 1,
+    "destination_mismatch": 1
+  },
+  "acceptance": [
+    {
+      "criterion": "Rejouer les contre-exemples de règlement et d'occurrence.",
+      "cases": [
+        "test_delayed_arrival_and_late_revocation",
+        "test_early_revocation",
+        "test_rollback_both_owners",
+        "test_settlement_needs_committed_arrival",
+        "test_shared_journal_open_route_and_two_practices",
+        "test_unqualified_loss",
+        "test_wrong_destination"
+      ],
+      "result": "PASS"
+    },
+    {
+      "criterion": "La seconde pratique consomme une inscription versionnée. La révocation ferme l'admission.",
+      "cases": [
+        "test_expiry_and_foreign_holder",
+        "test_in_transit_is_not_present",
+        "test_option_and_simple_reservation_do_not_enroll",
+        "test_revocation_at_effect",
+        "test_shared_journal_open_route_and_two_practices",
+        "test_stale_skill"
+      ],
+      "result": "PASS"
+    }
+  ],
+  "results": {
+    "arrival_ticks": {
+      "open": 4,
+      "closure": 5
+    },
+    "paid_X_once": 6,
+    "delivered_food": 2,
+    "practice_scores": [
+      "1/4",
+      "1/2",
+      "2/3"
+    ],
+    "revoked_score": "1/2",
+    "P09_replay": "Exact snapshot and business heads, joint epochs, pending settlement, compaction and negative controls",
+    "scheduler": "Archived P09 comparisons only, no scheduler implementation"
+  },
+  "evidence": [
+    "inputs-verified.json",
+    "g5-verify.json",
+    "test-results.log",
+    "witnesses.jsonl",
+    "manifest.sha256"
+  ],
+  "shared_change": "worldfit/world_ports.py permits versioned atomic F/H writes on the existing P08 journal",
+  "consumers": [
+    "P11-ENGINE-03",
+    "EXP-02",
+    "EXP-03",
+    "EXP-08",
+    "EXP-09A",
+    "IMP-01",
+    "IMP-02"
+  ],
+  "handoff": "handoff.md",
+  "blockers": [
+    "Les changements de loi et les profils de production demandent des preuves propres.",
+    "Freight loss allocation lacks a qualified rule.",
+    "Skill is D_INHERITED_AUTHORITY_ONLY. No production binding or skill scale inferred."
+  ],
+  "exclusions": [
+    "D3",
+    "R2",
+    "empirical calibration",
+    "human playability",
+    "production certification",
+    "other DAG tasks"
+  ]
+}

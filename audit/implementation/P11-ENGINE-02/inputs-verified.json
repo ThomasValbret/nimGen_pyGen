@@ -1,0 +1,743 @@
+{
+  "base": "6e7de2d4e9dc362142926db4a9a338eafb815977",
+  "consumers": [
+    "P11-ENGINE-03",
+    "EXP-02",
+    "EXP-03",
+    "EXP-08",
+    "EXP-09A",
+    "IMP-01",
+    "IMP-02"
+  ],
+  "contracts": [
+    {
+      "authority": {
+        "domain": "Ensemble de contrats",
+        "fixture_scope": "relevant bounded adapter exists",
+        "instance_bindings": [
+          "F.reserve",
+          "F.delivery"
+        ],
+        "lot": "F/G/D",
+        "mechanisms": [
+          "M15",
+          "M16",
+          "M17",
+          "M26",
+          "M27",
+          "M29"
+        ],
+        "missing_or_test": "Lier parties, garde, révocation après engagement et clôture idempotente.",
+        "owner_candidate": "autorité du contrat",
+        "production_owner": null,
+        "production_status": "OPEN_INSTANCE_OR_PROJECTION_POLICY",
+        "role": "PROPOSAL",
+        "rule": "Un engagement garde la version de ses termes, ses échéances et sa politique de résolution.",
+        "schema": "commun.engagements",
+        "scope_key": "contrat, occurrence, partie",
+        "time": "versioned state/occurrence; temporal contract to bind",
+        "uid": "p02:0e51afcfd1890036",
+        "unit_candidate": "typed_non_scalar"
+      },
+      "decisions": [
+        "P10/v1:G4-D01",
+        "P10/v1:G4-D05",
+        "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:1",
+        "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:12",
+        "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:2"
+      ],
+      "label": "commun.engagements",
+      "ports": [
+        "P05J:1038",
+        "P05J:1451",
+        "P05J:2",
+        "P05J:271",
+        "P05J:755",
+        "p02:d42b8b7a55d69902:writes:3",
+        "p02:d42b8c7a55d69ab5:reads:4",
+        "p02:d42b8c7a55d69ab5:writes:3",
+        "p02:d42b8e7a55d69e1b:writes:2",
+        "p02:d4359a7a55df0704:reads:2",
+        "p02:d4359a7a55df0704:writes:1",
+        "p02:d4359c7a55df0a6a:reads:1",
+        "p02:d4359c7a55df0a6a:writes:4",
+        "p02:d4359d7a55df0c1d:writes:2",
+        "p02:e09f75d6f65c9893:writes:1"
+      ],
+      "selection": "R_PROFILE_V1",
+      "selection_basis": "VERTICAL_CONTRACT",
+      "uid": "p02:0e51afcfd1890036"
+    },
+    {
+      "authority": {
+        "domain": "Objet/lot, lieu ou support, gardien, quantité référencée, intervalle de validité",
+        "fixture_scope": "relevant bounded adapter exists",
+        "instance_bindings": [
+          "H.dispatch",
+          "H.advance"
+        ],
+        "lot": "H/F",
+        "mechanisms": [
+          "M01",
+          "M02",
+          "M04",
+          "M16"
+        ],
+        "missing_or_test": "Tester interruption, reprise, remise et refus d’un transfert d’autorité incomplet.",
+        "owner_candidate": "gestionnaire de la garde",
+        "production_owner": null,
+        "production_status": "OPEN_INSTANCE_OR_PROJECTION_POLICY",
+        "role": "PROPOSAL",
+        "rule": "Au départ, transférer la garde au trajet. À l’arrivée, la remettre une seule fois.",
+        "schema": "extension.registre_localisation_garde[objet]",
+        "scope_key": "objet, occurrence",
+        "time": "versioned state/occurrence; temporal contract to bind",
+        "uid": "p02:fb958233a4dcb932",
+        "unit_candidate": "unit_unbound"
+      },
+      "decisions": [
+        "P10/v1:G4-D01",
+        "P10/v1:G4-D05",
+        "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:1",
+        "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:12",
+        "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:2"
+      ],
+      "label": "extension.registre_localisation_garde[objet]",
+      "ports": [
+        "P05J:1378",
+        "P05J:332",
+        "P05J:34",
+        "P05J:592",
+        "p02:d4320d7a55dbe196:writes:1",
+        "p02:d4320f7a55dbe4fc:writes:4",
+        "p02:d432127a55dbea15:writes:4",
+        "p02:d4359d7a55df0c1d:writes:3"
+      ],
+      "selection": "R_PROFILE_V1",
+      "selection_basis": "VERTICAL_CONTRACT",
+      "uid": "p02:fb958233a4dcb932"
+    },
+    {
+      "authority": {
+        "domain": "COORD[référentiel spatiotemporel déclaré]",
+        "fixture_scope": "relevant bounded adapter exists",
+        "instance_bindings": [
+          "H.advance",
+          "E.present"
+        ],
+        "lot": "H/E",
+        "mechanisms": [
+          "M04",
+          "M21"
+        ],
+        "missing_or_test": "Tester arrivée retardée suivie d’une inscription de résidence.",
+        "owner_candidate": "gestionnaire du déplacement",
+        "production_owner": null,
+        "production_status": "OPEN_INSTANCE_OR_PROJECTION_POLICY",
+        "role": "PROPOSAL",
+        "rule": "État de présence physique engagé une fois. Le registre de résidence demeure distinct.",
+        "schema": "individu.position",
+        "scope_key": "personne, position",
+        "time": "États lus au début de la transition, états antérieurs conservés pour mémoire; vues calculées depuis sources du même instant. Boucles physiologiques couplées résolues ensemble, pas par dépendance arbitraire à l’ordre des colonnes.",
+        "uid": "p02:d51686138d7fae0e",
+        "unit_candidate": "unit_unbound"
+      },
+      "decisions": [
+        "P10/v1:G4-D05",
+        "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:1",
+        "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:12",
+        "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:2",
+        "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:22"
+      ],
+      "label": "individu.position",
+      "ports": [
+        "P05J:1342",
+        "P05J:27",
+        "P05J:560",
+        "p02:d42b867a55d69083:reads:2",
+        "p02:d42b867a55d69083:writes:1",
+        "p02:d4320d7a55dbe196:writes:2"
+      ],
+      "selection": "R_PROFILE_V1",
+      "selection_basis": "VERTICAL_CONTRACT",
+      "uid": "p02:d51686138d7fae0e"
+    },
+    {
+      "authority": {
+        "domain": "Quantite non negative dans l'unite du bien",
+        "fixture_scope": "relevant bounded adapter exists",
+        "instance_bindings": [
+          "D.consume"
+        ],
+        "lot": "F/H/D",
+        "mechanisms": [
+          "M01",
+          "M02",
+          "M04",
+          "M16"
+        ],
+        "missing_or_test": "Tester exclusion du transit et comparaison avant/après remise.",
+        "owner_candidate": "projection garde et stocks",
+        "production_owner": null,
+        "production_status": "OPEN_INSTANCE_OR_PROJECTION_POLICY",
+        "role": "READ_ONLY_PROJECTION",
+        "rule": "Projecter la garde et la quantité engagées depuis versions compatibles.",
+        "schema": "commun.inventaire_physique[bien,lieu]",
+        "scope_key": "bien, lieu, instant",
+        "time": "same valid snapshot or declared window",
+        "uid": "p02:e93b5540afe68eb5",
+        "unit_candidate": "unit_unbound"
+      },
+      "decisions": [
+        "P10/v1:G4-D05",
+        "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:1",
+        "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:12",
+        "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:13",
+        "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:2",
+        "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:27"
+      ],
+      "label": "commun.inventaire_physique[bien,lieu]",
+      "ports": [
+        "P05J:30",
+        "P05J:713",
+        "p02:d42b8a7a55d6974f:reads:3",
+        "p02:d4320d7a55dbe196:projections:4",
+        "p02:d4320d7a55dbe196:reads:3",
+        "p02:d4320f7a55dbe4fc:projections:4",
+        "p02:d4320f7a55dbe4fc:reads:4",
+        "p02:d432127a55dbea15:projections:4",
+        "p02:d432127a55dbea15:reads:4",
+        "p02:d4359d7a55df0c1d:projections:4",
+        "p02:d4359d7a55df0c1d:reads:1"
+      ],
+      "selection": "R_PROFILE_V1",
+      "selection_basis": "REFERENCE_PROJECTION",
+      "uid": "p02:e93b5540afe68eb5"
+    },
+    {
+      "authority": {
+        "domain": "Épisodes réellement exécutés : acteur, action, ressource, début, fin, résultats, provenance",
+        "fixture_scope": "relevant bounded adapter exists",
+        "instance_bindings": [
+          "I.practice",
+          "D.activity"
+        ],
+        "lot": "D/B/I/Xp",
+        "mechanisms": [
+          "M01",
+          "M12",
+          "M22",
+          "M34"
+        ],
+        "missing_or_test": "Tester exécution concurrente, annulation et copie du même retour.",
+        "owner_candidate": "journal d’activité",
+        "production_owner": null,
+        "production_status": "OPEN_INSTANCE_OR_PROJECTION_POLICY",
+        "role": "PROPOSAL",
+        "rule": "Une exécution attestée et des lecteurs distincts pour temps, retour et apprentissage.",
+        "schema": "extension.activites_executees[personne]",
+        "scope_key": "personne, occurrence",
+        "time": "versioned state/occurrence; temporal contract to bind",
+        "uid": "p02:37c2eff01b3b7698",
+        "unit_candidate": "unit_unbound"
+      },
+      "decisions": [
+        "P10/v1:G4-D02",
+        "P10/v1:G4-D05",
+        "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:1",
+        "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:12",
+        "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:2"
+      ],
+      "label": "extension.activites_executees[personne]",
+      "ports": [
+        "P05J:1096",
+        "P05J:1449",
+        "P05J:238",
+        "P05J:9",
+        "p02:d42b877a55d69236:writes:3",
+        "p02:d42e887a55d8c9c0:reads:6",
+        "p02:d42e8f7a55d8d5a5:writes:1",
+        "p02:d432127a55dbea15:writes:3",
+        "p02:d435997a55df0551:writes:3"
+      ],
+      "selection": "R_PROFILE_V1",
+      "selection_basis": "VERTICAL_CONTRACT",
+      "uid": "p02:37c2eff01b3b7698"
+    },
+    {
+      "authority": null,
+      "decisions": [
+        "P10/v1:G4-D02",
+        "P10/v1:G4-D05",
+        "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:1",
+        "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:12",
+        "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:2",
+        "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:22"
+      ],
+      "label": "individu.competence_effective[competence]",
+      "ports": [
+        "P05J:1127",
+        "P05J:1448",
+        "P05J:479",
+        "P05J:69",
+        "P05J:70",
+        "P05J:71",
+        "P05J:72",
+        "P05J:73",
+        "P05J:74",
+        "P05J:75",
+        "P05J:76",
+        "P05J:909",
+        "P06:33",
+        "p02:11648d65f8af8590:reads:2",
+        "p02:20098f17cd7371c1:reads:3",
+        "p02:311369f1cd4d1c7d:reads:5",
+        "p02:311369f1cd4d1c7d:writes:1",
+        "p02:d42b877a55d69236:reads:2",
+        "p02:d42e8e7a55d8d3f2:reads:4",
+        "p02:d42e8f7a55d8d5a5:reads:3",
+        "p02:d4320f7a55dbe4fc:reads:7",
+        "p02:d435997a55df0551:reads:1",
+        "p02:d435997a55df0551:writes:1"
+      ],
+      "selection": "D_INHERITED_AUTHORITY_ONLY",
+      "selection_basis": "KEEP_PROTECTED",
+      "uid": "p02:4480fbe28c4f44fd"
+    }
+  ],
+  "dag": {
+    "acceptance": [
+      "Rejouer les contre-exemples de règlement et d'occurrence.",
+      "La seconde pratique consomme une inscription versionnée. La révocation ferme l'admission."
+    ],
+    "blockers": [
+      "Les changements de loi et les profils de production demandent des preuves propres."
+    ],
+    "definition_source": "P11.v1 architecture",
+    "evidence": [
+      "G4-D01/D02/D03",
+      "P09 market, learning et scheduler",
+      "Témoins de frontière dans le même journal"
+    ],
+    "execution": "NOT_EXECUTED_IN_P11",
+    "files": [
+      "worldfit/world_circuits.py",
+      "tests/test_world_circuits.py",
+      "audit/implementation/P11-ENGINE-02/replay_receipt.json"
+    ],
+    "git": "audit/lh-impl-P11-ENGINE-02-v1",
+    "id": "P11-ENGINE-02",
+    "objective": "Composer marché, transport et règlement puis inscription et pratique sur états communs.",
+    "owner": "Intégration et porteurs P05-J",
+    "parallel": "Marché/transport et formation sont deux branches compatibles sur l'autorité commune.",
+    "requires": [
+      "P11-ENGINE-01"
+    ],
+    "stage": "TRANSITIONS",
+    "uids": [
+      "p02:0e51afcfd1890036",
+      "p02:fb958233a4dcb932",
+      "p02:d51686138d7fae0e",
+      "p02:e93b5540afe68eb5",
+      "p02:37c2eff01b3b7698",
+      "p02:4480fbe28c4f44fd"
+    ]
+  },
+  "decisions": [
+    {
+      "alias": "P09-v1-D01",
+      "alternatives": [
+        "Snapshot complet admis comme oracle.",
+        "Delta métier admis sous contrôle de reconstruction et de tête.",
+        "Omission d’ancre, transfert partiel, occurrence conflictuelle et choix de gagnant par stockage écartés."
+      ],
+      "criteria": "Égalité exacte à la coupure et en fin de flux, préfixe complet, refus atomique des mutations ciblées.",
+      "date": "2026-12-21",
+      "decision": "Admettre les deux stratégies éprouvées pour ce flux. Conserver clés, versions, propriétaires, epochs, unités, préfixe, échéance et occurrence. Garder la référence snapshot et contrôler la reconstruction du delta.",
+      "decision_mode": "LOGICAL_DELEGATION",
+      "disposition": "RATIFIED_SCOPED",
+      "g5_application": "APPLY_INHERITED_SCOPE",
+      "game": "La conséquence d’un achat en transit survit à la reprise.",
+      "limits": "Commande préconstruite, coupure locale, aucun choix général de backend. Panne hôte et reprise distribuée ouvertes.",
+      "local_id": "G4-D01",
+      "migration": "Overlay G4, parents et variantes sources conservés.",
+      "origin": {
+        "approval": "P10 — Prompt 2/2",
+        "path": "decision_records/g4_ratifications.json"
+      },
+      "parents": [
+        "P01-A03",
+        "P03R-D05",
+        "P05-J-D04",
+        "P05-J-D08",
+        "P06-D06",
+        "P08-V2-D01"
+      ],
+      "ports": [
+        "F.reserve",
+        "H.dispatch",
+        "H.advance",
+        "F.delivery",
+        "checkpoint"
+      ],
+      "proof": [
+        {
+          "bytes": 5574,
+          "commit": "edfc153789c692d519543bba7b70b190cb751e46",
+          "path": "audit/evidence/lh-run-P09-v1-2026-12-20/handoffs/P10.json",
+          "sha256": "3cb2ce5e1862b9c371ca5073a1917f1d47b083d0d98ff6cbf38a0624c95d643c"
+        },
+        {
+          "bytes": 127733,
+          "commit": "edfc153789c692d519543bba7b70b190cb751e46",
+          "path": "audit/evidence/lh-run-P09-v1-2026-12-20/evidence/raw/market.json",
+          "sha256": "0a6f1c74f30e5ffb678da290d0d3cae059bd761fb683d93464d80ce9da5b2a96"
+        },
+        {
+          "bytes": 819417,
+          "commit": "edfc153789c692d519543bba7b70b190cb751e46",
+          "path": "audit/evidence/lh-run-P09-v1-2026-12-20/invariant_receipts.json",
+          "sha256": "eb31c2ea9caf32515f602ef6751c36a0d31f5b51612e12fb20d153611ca411d0"
+        },
+        {
+          "bytes": 3090,
+          "commit": "edfc153789c692d519543bba7b70b190cb751e46",
+          "path": "audit/evidence/lh-run-P09-v1-2026-12-20/counterexamples.jsonl",
+          "sha256": "b16b18f006b8922e03a664159db815a47c59ef50721e02b8dfabe534e448de39"
+        }
+      ],
+      "record_id": "P10/v1:G4-D01",
+      "requirement": "E4 E6 E8 E10 E11 / Q6 Q8 Q9 Q12",
+      "result": "Les deux stratégies reprennent settle:o1 à 4 000 000 µs, epochs F/H = 1 et état final exact.",
+      "reversibility": "Faible en conservant oracle, Store et journaux. Tout changement de format impose une migration testée.",
+      "revision": "Divergence sous les mêmes entrées ou extension versionnée de la frontière de panne, de transfert ou de rétention.",
+      "scope": "Commande P09 épinglée, SQLite mono-hôte, snapshot période 1 et delta métier période 16; priorité explicite du bras P05-J.",
+      "simulation": "Préserve la continuité des bilans et engagements entre représentants.",
+      "status": "D",
+      "subject": "Reprise F/H avec obligation pendante",
+      "uids": [
+        "p02:0e51afcfd1890036",
+        "p02:1cec65d9d4198051",
+        "p02:fb958233a4dcb932"
+      ]
+    },
+    {
+      "alias": "P09-v1-D02",
+      "alternatives": [
+        "Nouvelle inscription effective et occurrence unique admises.",
+        "Vue d’éligibilité seule, version périmée, révocation ou doublon écartés comme admission effective."
+      ],
+      "criteria": "Refus des quatre témoins négatifs, aucune répétition d’effet. Admission effective et franchissement du seuil du banc.",
+      "date": "2026-12-21",
+      "decision": "Pour une deuxième pratique, exiger une inscription versionnée et effective et un reçu unique d’activité. Préserver la distinction option, inscription, pratique, compétence et service.",
+      "decision_mode": "LOGICAL_DELEGATION",
+      "disposition": "RATIFIED_SCOPED",
+      "g5_application": "APPLY_INHERITED_SCOPE",
+      "game": "Une place ou une option affichée ne consomme pas le temps de pratique et le progrès reste explicable.",
+      "limits": "Seuil, module de progression et fournisseurs d’instance propres au banc. Aucune calibration empirique.",
+      "local_id": "G4-D02",
+      "migration": "Overlay G4, parents et variantes sources conservés.",
+      "origin": {
+        "approval": "P10 — Prompt 2/2",
+        "path": "decision_records/g4_ratifications.json"
+      },
+      "parents": [
+        "P05-J-D03",
+        "P05-J-D06",
+        "P06-D05"
+      ],
+      "ports": [
+        "D.activity",
+        "I.capacity",
+        "I.practice",
+        "B.learning",
+        "enrolled_place"
+      ],
+      "proof": [
+        {
+          "bytes": 5574,
+          "commit": "edfc153789c692d519543bba7b70b190cb751e46",
+          "path": "audit/evidence/lh-run-P09-v1-2026-12-20/handoffs/P10.json",
+          "sha256": "3cb2ce5e1862b9c371ca5073a1917f1d47b083d0d98ff6cbf38a0624c95d643c"
+        },
+        {
+          "bytes": 7982,
+          "commit": "edfc153789c692d519543bba7b70b190cb751e46",
+          "path": "audit/evidence/lh-run-P09-v1-2026-12-20/evidence/raw/learning.json",
+          "sha256": "5d864b6b2d08242bceb3be844a2cc45998a20df99d5c4fdfde1693a345f4b619"
+        },
+        {
+          "bytes": 819417,
+          "commit": "edfc153789c692d519543bba7b70b190cb751e46",
+          "path": "audit/evidence/lh-run-P09-v1-2026-12-20/invariant_receipts.json",
+          "sha256": "eb31c2ea9caf32515f602ef6751c36a0d31f5b51612e12fb20d153611ca411d0"
+        },
+        {
+          "bytes": 8786,
+          "commit": "13af7527701d9631759e9b4001c3ad802fedf6ab",
+          "path": "audit/evidence/lh-run-P06-v2-2026-12-19/decision_register.jsonl",
+          "sha256": "96fcc90b56e36ef71f595afce5652db38757fa2a5a2a2990fc821170296a6ecc"
+        }
+      ],
+      "record_id": "P10/v1:G4-D02",
+      "requirement": "E1 E5 E8 E9 E10 / Q2 Q5 Q13",
+      "result": "Score rationnel 1/2 → 2/3 dans le bras valide, service admis au seuil 2/3 de la fixture.",
+      "reversibility": "Faible pour l’adaptateur si les versions, occurrences et mesures historiques restent lisibles.",
+      "revision": "Pratique accordée sans inscription effective, effet absent à paramètres fixes, ou autre contrat propriétaire démontrant les mêmes garanties.",
+      "scope": "Ports D, I/B et P06 dans le circuit épinglé, comme application de P06-D05.",
+      "simulation": "Sépare le droit, le temps et la compétence, maintient un causal parent observable.",
+      "status": "D",
+      "subject": "Nouvelle inscription et pratique unique",
+      "uids": [
+        "p02:4480fbe28c4f44fd",
+        "p02:37c2eff01b3b7698"
+      ]
+    },
+    {
+      "alias": "P09-v1-D03",
+      "alternatives": [
+        "Pas fin conservé pour audit.",
+        "Hybride admis dans le contraste.",
+        "Pas fixe de 15 minutes écarté pour ce domaine exact, variante admissible ailleurs sous budget et preuve."
+      ],
+      "criteria": "Égalité des dates, de l’état et de la trace sur les entrées épinglées.",
+      "date": "2026-12-21",
+      "decision": "Admettre l’hybride comme candidat de référence dans le circuit exercé, garder le pas fin comme oracle, écarter batch15 de la classe exacte observée.",
+      "decision_mode": "LOGICAL_DELEGATION",
+      "disposition": "RATIFIED_SCOPED",
+      "g5_application": "APPLY_INHERITED_SCOPE",
+      "game": "Les conséquences gardent leur calendrier entre les profils admis.",
+      "limits": "Coût de production, autres familles, effets isolés du parallélisme et D3 général ouverts.",
+      "local_id": "G4-D03",
+      "migration": "Overlay G4, parents et variantes sources conservés.",
+      "origin": {
+        "approval": "P10 — Prompt 2/2",
+        "path": "decision_records/g4_ratifications.json"
+      },
+      "parents": [
+        "P01-A07",
+        "P01-A17",
+        "P03R-D01",
+        "P03R-D03"
+      ],
+      "ports": [
+        "horloge P03",
+        "gardes",
+        "trace"
+      ],
+      "proof": [
+        {
+          "bytes": 5574,
+          "commit": "edfc153789c692d519543bba7b70b190cb751e46",
+          "path": "audit/evidence/lh-run-P09-v1-2026-12-20/handoffs/P10.json",
+          "sha256": "3cb2ce5e1862b9c371ca5073a1917f1d47b083d0d98ff6cbf38a0624c95d643c"
+        },
+        {
+          "bytes": 66840,
+          "commit": "edfc153789c692d519543bba7b70b190cb751e46",
+          "path": "audit/evidence/lh-run-P09-v1-2026-12-20/evidence/raw/scheduler.json",
+          "sha256": "a9b12cc5bdea513dcebc5181709078a46159d51f1aae26013c56cbad7ffb10bc"
+        },
+        {
+          "bytes": 3090,
+          "commit": "edfc153789c692d519543bba7b70b190cb751e46",
+          "path": "audit/evidence/lh-run-P09-v1-2026-12-20/counterexamples.jsonl",
+          "sha256": "b16b18f006b8922e03a664159db815a47c59ef50721e02b8dfabe534e448de39"
+        }
+      ],
+      "record_id": "P10/v1:G4-D03",
+      "requirement": "E1 E4 E10 / Q1 Q4 Q7 Q10",
+      "result": "3 comparaisons fine/hybride exactes, 3 permutations combinées exactes et 3 divergences batch15 observées.",
+      "reversibility": "Faible avec oracle et traces conservés. Une nouvelle famille exige un différentiel propre.",
+      "revision": "Écart de date, état ou trace, nouvelle garde ou changement de profil numérique.",
+      "scope": "Deux jours, 16 sujets, graines 17, 42, 99. Profil Python, comparaison fine/hybride et contraste combiné à deux travailleurs.",
+      "simulation": "Préserve les échéances et effets du circuit à temps causal déclaré.",
+      "status": "D",
+      "subject": "Horloge hybride exacte dans le contraste P03",
+      "uids": [
+        "p02:c8710fd8bfccdb1e"
+      ]
+    }
+  ],
+  "learning_oracle": {
+    "absent": [
+      "new_enrollment_required",
+      0.5
+    ],
+    "revoked": [
+      "practice_unavailable",
+      0.5
+    ],
+    "stale": [
+      "stale_skill",
+      0.5
+    ],
+    "valid": [
+      "completed",
+      "2/3"
+    ]
+  },
+  "market_replay": [
+    {
+      "epochs": [
+        1,
+        1
+      ],
+      "head": [
+        9,
+        "620d8bf9fd8a64ce095ee1382dbaac968b7085479a1b2252d9950122d429d30c",
+        "202e38703461652cef28d926f4145603d1fd8157cdfff2546645a407a15ac621"
+      ],
+      "pending_at_cut": {
+        "settle:o1": {
+          "due_us": 4000000,
+          "id": "settle:o1",
+          "key": "book"
+        }
+      },
+      "period": 1,
+      "refusals": [
+        "conflicting occurrence"
+      ]
+    },
+    {
+      "epochs": [
+        1,
+        1
+      ],
+      "head": [
+        9,
+        "56f87da43d17fb10ee3911df78055cb9dee64c9d771dbd0e45f633fae29ae0a7",
+        "202e38703461652cef28d926f4145603d1fd8157cdfff2546645a407a15ac621"
+      ],
+      "pending_at_cut": {
+        "settle:o1": {
+          "due_us": 4000000,
+          "id": "settle:o1",
+          "key": "book"
+        }
+      },
+      "period": 16,
+      "refusals": [
+        "business delta does not reconstruct the proposed state",
+        "conflicting occurrence"
+      ]
+    }
+  ],
+  "predecessors": {
+    "P11-ENGINE-00": {
+      "entries": 13,
+      "head": "247f159925ceb5580f72d96f09c116f49b7ad8a7",
+      "payload": "57e9fa3d0abf7067e42357efa1aae7baf589d8d4"
+    },
+    "P11-ENGINE-01": {
+      "entries": 20,
+      "head": "6e7de2d4e9dc362142926db4a9a338eafb815977",
+      "payload": "edb2bc59ecd53e7fdb9642699e89e36d824185f3"
+    }
+  },
+  "protected": 158,
+  "scheduler_archived_state_trace": [
+    [
+      "66b6bbce77782c172021190af914194f5f6df08b27972bd960c4817b13a258b9",
+      "c7f53d34426e18017b1c52011f779b1fa6ae8a880927e3de246e4dd128967c0e"
+    ],
+    [
+      "66b6bbce77782c172021190af914194f5f6df08b27972bd960c4817b13a258b9",
+      "c7f53d34426e18017b1c52011f779b1fa6ae8a880927e3de246e4dd128967c0e"
+    ],
+    [
+      "66b6bbce77782c172021190af914194f5f6df08b27972bd960c4817b13a258b9",
+      "c7f53d34426e18017b1c52011f779b1fa6ae8a880927e3de246e4dd128967c0e"
+    ],
+    [
+      "3181c8fb222cf32ab5cc88eb576e525bf7471568896a23ae0e78a2d4b7251bfe",
+      "bdc03b8f70c7ee3de788e7b2a7f019e9ff3102ac340332678f8c8d24453c6cc9"
+    ],
+    [
+      "c7fa455ed1ee53291ba73c0571a4cf0a57673dc455a7c92ea1c7caf226d7106c",
+      "b60e88c502f9ec255b5850da3c9522cee374dd6be7e8cf71cb9329569b620c60"
+    ],
+    [
+      "c7fa455ed1ee53291ba73c0571a4cf0a57673dc455a7c92ea1c7caf226d7106c",
+      "b60e88c502f9ec255b5850da3c9522cee374dd6be7e8cf71cb9329569b620c60"
+    ],
+    [
+      "c7fa455ed1ee53291ba73c0571a4cf0a57673dc455a7c92ea1c7caf226d7106c",
+      "b60e88c502f9ec255b5850da3c9522cee374dd6be7e8cf71cb9329569b620c60"
+    ],
+    [
+      "47dd18c0337a8d2d91ef78888bc47a32d12ea783797e5455b3e85a0b6f31cd69",
+      "b86079f80e78eb32fb820591b63b9f847514b3aa865ec6cac2ba7e4f7952ff08"
+    ],
+    [
+      "4bca9539707d9c2f9a81b72cb8d7486853f020115ee0e9129df1ec69031663b4",
+      "4c887bc895180e7eb54a8ef4dbbb9572be90f55aaa4055dd21c91e1da9f43e6b"
+    ],
+    [
+      "4bca9539707d9c2f9a81b72cb8d7486853f020115ee0e9129df1ec69031663b4",
+      "4c887bc895180e7eb54a8ef4dbbb9572be90f55aaa4055dd21c91e1da9f43e6b"
+    ],
+    [
+      "4bca9539707d9c2f9a81b72cb8d7486853f020115ee0e9129df1ec69031663b4",
+      "4c887bc895180e7eb54a8ef4dbbb9572be90f55aaa4055dd21c91e1da9f43e6b"
+    ],
+    [
+      "6a2f9097d49edc1e9e56cb934f6f2876a73c3c83ad97cb7beaa7e5099f60674e",
+      "9f6d6ea14df456cc54b2640b31396b8976f4b53335906eb277633f051c50bcb8"
+    ]
+  ],
+  "sealed": {
+    "catalogue_selected.version.jsonl": "3c51078b351a6d2e3c5bbfd92f70417c0e6146f186816ec07122c6a9bead1003",
+    "decisions.jsonl": "a6fd80783ee734b94d1ea1980a069f2387563f6f0d47e6d4d211298093645781",
+    "implementation_dag.json": "7713d10ca11319fdfd8c8d2ee41adf2a4eca37b87260e71df4b484c87161b5be",
+    "input_lock.json": "d09fdbad14de812af94a9511afa86ce5d4b9088f928e4f77cac616c8e817cec6",
+    "manifest.json": "11c97d8841918d05147db1127db391986a5709f6e95ed330f85b0ac1c61f1f23",
+    "ports.jsonl": "2db296bf6c8732a42d216ef55d64fc9a10cefa0a3b220091183dbdb5f575f26a",
+    "protected_individual_baseline.jsonl": "c11aede7837a274859221aabdbaf33efac6366d6a7967a9e86b2675a49bf693d"
+  },
+  "sources": {
+    "audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/data/reference/b.py": {
+      "commit": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+      "sha256": "5d668fbe8c528f399cc9709c5950a9857f436a5b7aa971f972a50502369d4057"
+    },
+    "audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/scripts/circuits.py": {
+      "commit": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+      "sha256": "4ce5b5a8f03bed605e6ba225e241f81a97c3ca4d2a776acc145ac08749bb2f75"
+    },
+    "audit/evidence/lh-run-P06-v2-2026-12-19/scripts/profile.py": {
+      "commit": "13af7527701d9631759e9b4001c3ad802fedf6ab",
+      "sha256": "72f0aac283026b37b9f580f9018c2a03fd1b6ec3a5a6f952162fd34729d260b9"
+    },
+    "audit/evidence/lh-run-P08-v2-2026-12-19/scripts/workload.py": {
+      "commit": "f03a36b607c3efd380147104cb0ae470e6391ff9",
+      "sha256": "04401e4b0e571d6d9602ef2317e6e9f7f442d141d2dae46cacf1822c487d0d23"
+    },
+    "audit/evidence/lh-run-P09-v1-2026-12-20/counterexamples.jsonl": {
+      "commit": "edfc153789c692d519543bba7b70b190cb751e46",
+      "sha256": "b16b18f006b8922e03a664159db815a47c59ef50721e02b8dfabe534e448de39"
+    },
+    "audit/evidence/lh-run-P09-v1-2026-12-20/evidence/raw/learning.json": {
+      "commit": "edfc153789c692d519543bba7b70b190cb751e46",
+      "sha256": "5d864b6b2d08242bceb3be844a2cc45998a20df99d5c4fdfde1693a345f4b619"
+    },
+    "audit/evidence/lh-run-P09-v1-2026-12-20/evidence/raw/market.json": {
+      "commit": "edfc153789c692d519543bba7b70b190cb751e46",
+      "sha256": "0a6f1c74f30e5ffb678da290d0d3cae059bd761fb683d93464d80ce9da5b2a96"
+    },
+    "audit/evidence/lh-run-P09-v1-2026-12-20/evidence/raw/scheduler.json": {
+      "commit": "edfc153789c692d519543bba7b70b190cb751e46",
+      "sha256": "a9b12cc5bdea513dcebc5181709078a46159d51f1aae26013c56cbad7ffb10bc"
+    },
+    "audit/evidence/lh-run-P09-v1-2026-12-20/scripts/campaign.py": {
+      "commit": "edfc153789c692d519543bba7b70b190cb751e46",
+      "sha256": "7d6fd24e7f1c0f3b04e5430bdbf2c78fd6e3a11fab4be79191da2b3e8caec32d"
+    }
+  },
+  "verified_reference_definitions": [
+    "B.learn",
+    "P06.Skill",
+    "P06.Seat",
+    "P06.practice"
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "status": "BLOCKED_PRECONDITIONS",
+  "documentary_checks": {
+    "G4_artefacts_compared_to_sealed_manifest_and_receipt_head": 7,
+    "EXP_01_shared_CSV_fields_match_OPENINGS_JSON": true,
+    "G4_D04_matrix_and_P11_status_agree": true,
+    "P10_proof_references_verified_total_with_overlap": 6,
+    "read_only_reconciliation_of_legacy_witnesses": true,
+    "G2_anchor_and_P07_primitive_read_separately": true
+  },
+  "sources_surveyed": [
+    "Mandat vivant Lost Humanity et registres de décisions Notion dans les espaces connectés. Requêtes PREF-01, EXP-01 et politique de vacance.",
+    "Branches distantes du dépôt privé, G4 et relais P11, P07 v1/v2/reprise, P09, G1R et G2 v2. Recherche ciblée de PR dans le dépôt.",
+    "Lecture statique de la primitive et du profil SocialWorld épinglés. Admissibilité locale et ordonnancement par identifiant technique observés dans le code historique."
+  ],
+  "policy_found_in_surveyed_sources": false,
+  "blockers": [
+    {
+      "id": "PREF-01",
+      "state": "OPEN",
+      "missing": "Source propriétaire versionnée de la politique de vacance, règles d’éligibilité et de priorité, égalités, délais et reprise des candidatures pendantes."
+    },
+    {
+      "id": "ACTION_INSTANCE_UID",
+      "state": "UNBOUND",
+      "missing": "UID stable de l’action d’instance et liaison à social.job_join. Le G2 ancre l’offre d’emploi."
+    },
+    {
+      "id": "INSTANCE_AUTHORITIES",
+      "state": "UNBOUND",
+      "missing": "Droits/mandats et autorités d’admission, de capacité et de commit sur une instance et un horizon désignés."
+    }
+  ],
+  "historical_only": {
+    "positive": {
+      "admitted": [
+        "p07-delta:0:person-0002:social.job_join"
+      ],
+      "tick": 1
+    },
+    "negative": [
+      {
+        "actors": [
+          "person-0002",
+          "person-0003"
+        ],
+        "after": "c1c50742e0ff23e86680eccd8bbe769374fcfe124160b650e3ec040810ac888d",
+        "before": "c1c50742e0ff23e86680eccd8bbe769374fcfe124160b650e3ec040810ac888d",
+        "reason": "contention de poste sans politique ratifiée",
+        "tick": 0
+      },
+      {
+        "actors": [
+          "person-0003",
+          "person-0002"
+        ],
+        "after": "c1c50742e0ff23e86680eccd8bbe769374fcfe124160b650e3ec040810ac888d",
+        "before": "c1c50742e0ff23e86680eccd8bbe769374fcfe124160b650e3ec040810ac888d",
+        "reason": "contention de poste sans politique ratifiée",
+        "tick": 0
+      }
+    ],
+    "failure": [
+      {
+        "first_candidate_id": "a",
+        "winners": [
+          "person-0002"
+        ]
+      },
+      {
+        "first_candidate_id": "z",
+        "winners": [
+          "person-0003"
+        ]
+      }
+    ],
+    "failure_note": "Le test historique passe en reproduisant le contre-exemple. L’invariance D2 de la vacance échoue."
+  }
+}

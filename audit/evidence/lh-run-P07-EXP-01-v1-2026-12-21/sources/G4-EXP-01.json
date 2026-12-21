@@ -1,0 +1,133 @@
+{
+  "opening": {
+    "id": "EXP-01",
+    "owner": "P07 + propriétaire de l’emploi",
+    "classes": "BLOCKS_ACTIVATION",
+    "uids": "p02:61036a79ac3ab647",
+    "ports": "social.job_join | admission | capacité | commit",
+    "missing_evidence": "Politique métier et égalité sourcées, UID d’action d’instance. Ancrage emplois distinct de l’action.",
+    "minimal_test": "Candidat unique, priorités distinctes et égalité. Permuter arrivée et renommer transport séparément. Vérifier résultat métier, refus sans mutation, au plus une attribution et progression/reprise.",
+    "decision_enabled": "Admettre une règle D2 pour cette instance.",
+    "selection_impact": "Garder l’emploi et le garde-fou; dépend de PREF-01 après recherche de règle existante.",
+    "premises_cost": "Petit banc d’instance, politique d’abord.",
+    "proof": "p07:handoffs/P09.json|p09:evidence/p07-v2-addendum/p07_recent_receipt.json",
+    "proof_refs": "[{\"commit\": \"fbc61186086e2ac2f96e385be7e7a15631e17f28\", \"path\": \"audit/evidence/lh-run-P07-v2-reprise-codex-2026-12-20/handoffs/P09.json\", \"bytes\": 2509, \"sha256\": \"175135da6901731da72bf9a5ccf8119c524f0fafc9a7d432291bc7161deff2a1\"}, {\"commit\": \"edfc153789c692d519543bba7b70b190cb751e46\", \"path\": \"audit/evidence/lh-run-P09-v1-2026-12-20/evidence/p07-v2-addendum/p07_recent_receipt.json\", \"bytes\": 983, \"sha256\": \"879e4e8ee42a69899f4a0de121fc306d8fcf752ca37f4b9a81115110676cd403\"}]",
+    "audit_id": "EXP-01",
+    "execution": "FUTURE_TEST"
+  },
+  "ratification": {
+    "local_id": "G4-D04",
+    "alias": "G4-CAND-VAC",
+    "requirement": "E3 E4 E8 E9 E10 / Q4 Q5 Q9",
+    "subject": "Vacance simultanée sans politique métier d’instance",
+    "scope": "Contrat de garde pour la vacance disputée de P07 v2. Le test autorise aussi l’admission du candidat unique à préconditions valides.",
+    "decision": "Écarter l’identifiant de transport et la course de stockage comme arbitres métier. Admettre le refus atomique de candidatures concurrentes tant que l’instance ne dispose pas de politique déclarée.",
+    "alternatives": [
+      "Refus atomique provisoire admis.",
+      "Priorité métier, décision conjointe ou report conservés comme possibilités, avec règle d’égalité explicite.",
+      "Ordre d’arrivée technique, ordre d’écriture et identifiant cosmétique écartés."
+    ],
+    "criteria": "Même état avant/après, aucune avance d’horloge pour les deux ordres disputés, candidature unique admissible.",
+    "result": "Deux refus symétriques et une admission unique, sur contre-exemple historique avec gagnant variable.",
+    "limits": "UID d’action de production, règle d’égalité et progression après refus ouverts; D2 général reste partiel.",
+    "revision": "Politique d’instance explicite et EXP-01 montrant invariance, exclusion et progression prévue.",
+    "reversibility": "Faible par ajout versionné de politique. Le remplacement de la règle dans une partie en cours requiert le traitement des candidatures pendantes.",
+    "simulation": "Préserve une seule attribution et l’indépendance vis-à-vis du transport.",
+    "game": "Rend le refus explicable et laisse au propriétaire la forme du concours.",
+    "parents": [
+      "P01-D01",
+      "P01-A07",
+      "P01-A08",
+      "P09-v1-A01"
+    ],
+    "uids": [
+      "p02:61036a79ac3ab647"
+    ],
+    "ports": [
+      "social.job_join",
+      "admission",
+      "commit d’emploi"
+    ],
+    "proof": [
+      {
+        "commit": "edfc153789c692d519543bba7b70b190cb751e46",
+        "path": "audit/evidence/lh-run-P09-v1-2026-12-20/evidence/p07-v2-addendum/p07_recent_receipt.json",
+        "bytes": 983,
+        "sha256": "879e4e8ee42a69899f4a0de121fc306d8fcf752ca37f4b9a81115110676cd403"
+      },
+      {
+        "commit": "edfc153789c692d519543bba7b70b190cb751e46",
+        "path": "audit/evidence/lh-run-P09-v1-2026-12-20/counterexamples.jsonl",
+        "bytes": 3090,
+        "sha256": "b16b18f006b8922e03a664159db815a47c59ef50721e02b8dfabe534e448de39"
+      },
+      {
+        "commit": "0dc70931f74758664d29ddd1b7a507c589bfb422",
+        "path": "audit/evidence/lh-run-P07-v2-consolidation-2026-12-20/results/contention.json",
+        "bytes": 627,
+        "sha256": "8285c2eb9c68151954749a9a52e8371c45e40c7c344f904ac9fea4966e8eef1e"
+      },
+      {
+        "commit": "eb6d22b5770553a0585dac032b0dd1ff97376705",
+        "path": "audit/orchestrator-receipts/P08-v2-verification-2026-12-19/independent-comparison.json",
+        "bytes": 708,
+        "sha256": "51abb3b51df4d25e9dee3e3e72917d0ae01c9c60329bd5a1b3dc64cefef7ba1f"
+      }
+    ],
+    "record_id": "P10/v1:G4-D04",
+    "status": "D",
+    "decision_mode": "LOGICAL_DELEGATION",
+    "date": "2026-12-21",
+    "disposition": "RATIFIED_SCOPED",
+    "migration": "Overlay G4, parents et variantes sources conservés.",
+    "origin": {
+      "path": "decision_records/g4_ratifications.json",
+      "approval": "P10 — Prompt 2/2"
+    }
+  },
+  "PREF-01_markdown_source_row": "| PREF-01 | L’activation d’une vacance disputée exige une règle alors qu’aucune source d’instance ne la prescrit. Laisser d’abord le propriétaire métier établir les droits et la politique applicables. | Priorité d’éligibilité explicite, décision conjointe, ou report avec traitement d’égalité. Les options modifient les opportunités, délais et recours. Un profil versionné rend le changement réversible avec gestion des candidatures pendantes. Bloque l’activation du règlement contesté. Le refus atomique reste admissible. |",
+  "catalogue_item": {
+    "uid": "p02:61036a79ac3ab647",
+    "source_id": "35a:variables:ville.emplois_offerts[competence]",
+    "domain": "Ensemble de postes avec conditions, moyens et candidature",
+    "owner_candidate": "urban territory OR service/operator UID, not city as universal writer ; source indices [competence] ; logical owner per key and valid interval",
+    "typed_mechanism_roles": [
+      {
+        "mechanism": "M22",
+        "role": "R"
+      }
+    ],
+    "open_issues": [
+      "PRODUCER_OR_INITIAL_CONTEXT_UNBOUND"
+    ],
+    "selection_final": false
+  },
+  "action_fixture": {
+    "verb": "social.job_join",
+    "owner_fixture": "SocialWorld._apply_input",
+    "related_g2_anchors": [],
+    "effect": "admission vs actual employment",
+    "witness": "results/contention.json; parent ordinary_life.json",
+    "g2_action_uid": null,
+    "binding_status": "FIXTURE_ONLY_OPEN_INSTANCE",
+    "legacy_profile": "SocialWorld",
+    "source_commit": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29"
+  },
+  "G4_matrix_source_row": [
+    "G2_UID",
+    "p02:61036a79ac3ab647",
+    "35a:variables:ville.emplois_offerts[competence]",
+    "ville",
+    "R_DEPENDENCY_RETAIN",
+    "False",
+    "NO_NEW_RUNTIME_COVERAGE",
+    "SEE_SCOPED_PARENT_EVIDENCE",
+    "NOT_TESTED_IN_P07_P09",
+    "",
+    "EXP-01|IMP-02",
+    "94fd654febe73f0c54c094fbd17e37aec80f8662",
+    "edfc153789c692d519543bba7b70b190cb751e46",
+    "",
+    ""
+  ]
+}

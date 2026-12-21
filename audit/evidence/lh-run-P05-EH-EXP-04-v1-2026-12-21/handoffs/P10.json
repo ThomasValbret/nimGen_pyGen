@@ -1,0 +1,19 @@
+{
+  "schema": "LH.EXP-04.handoff.v1",
+  "from": "P05-E/H avec P05-G",
+  "to": "P10",
+  "experiment": "EXP-04",
+  "parent_g4_commit": "61d00c0d6e946a4047dae414fa35951419aeda2a",
+  "recommendation": "MAINTAIN_OPEN",
+  "class": "BLOCKS_ACTIVATION",
+  "execution": "FUTURE_TEST",
+  "ratifiable": false,
+  "conditions_to_reopen": [
+    "P1: engagement H émis, daté, versionné et rattaché à la personne et à l’occurrence",
+    "P2: autorité logique M04/M21 unique par clé et intervalle, avec garde et versions liées",
+    "P3: reprise en transit et reçu d’achèvement H consommable par E pour cette occurrence",
+    "P4: mandat d’établissement opposable et versionné, issu de la règle du propriétaire métier",
+    "Contraste T0 et N1 à N4 réalisés et documentés selon preregistration.json"
+  ],
+  "files": ["decision.md", "gate_receipt.json", "input_lock.json", "preregistration.json"]
+}

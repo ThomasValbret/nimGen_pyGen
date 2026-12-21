@@ -1,0 +1,419 @@
+{
+  "opening": {
+    "id": "EXP-04",
+    "owner": "P05-E/H et G",
+    "classes": "BLOCKS_ACTIVATION",
+    "uids": "p02:1b9cf62c958846ab|p02:d51686138d7fae0e|p02:fb958233a4dcb932|p02:979224b8110e7840|p02:515ebedd4362d532",
+    "ports": "M04 | M21 | H.dispatch | H.advance | E.present | établissement",
+    "missing_evidence": "Engagement H réel, propriétaire, dates et interface E de reprise liée.",
+    "minimal_test": "Un départ, une reprise en transit, une arrivée attestée et un établissement. Comparer retard, arrivée prématurée, doublon et mandat absent. Identités et bilans exacts.",
+    "decision_enabled": "Activer le raccord H/E dans le périmètre démontré.",
+    "selection_impact": "Garder résidence, présence et transport séparés.",
+    "premises_cost": "Petit circuit à deux sites après liaison d’autorité et reprise.",
+    "proof": "p09:evidence/raw/population.json|p05j:handoffs/P09.json",
+    "proof_refs": "[{\"commit\": \"edfc153789c692d519543bba7b70b190cb751e46\", \"path\": \"audit/evidence/lh-run-P09-v1-2026-12-20/evidence/raw/population.json\", \"bytes\": 5630, \"sha256\": \"51fa31900f0d95602f2b3a9cf8455b14c605f5df8c7ed7dc8fb9e26f63a9c689\"}, {\"commit\": \"68cf4aef937da1a4d7f13e7b90efea4dc548ba6d\", \"path\": \"audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/handoffs/P09.json\", \"bytes\": 1827, \"sha256\": \"dc757209957cd5eaf62651e39fc48503f06ceb451fc90d23025efbbeec41a835\"}]",
+    "audit_id": "EXP-04",
+    "execution": "FUTURE_TEST"
+  },
+  "g4_validation_rows": [
+    {
+      "kind": "G2_UID",
+      "id": "p02:979224b8110e7840",
+      "source_id": "35a:variables:commun.membres[collectif]",
+      "layer": "commun",
+      "catalogue": "R_DEPENDENCY_RETAIN",
+      "selection_final": "False",
+      "execution": "FIXTURE_PORT_ANCHOR_ONLY",
+      "scientific": "SEE_SCOPED_PARENT_EVIDENCE",
+      "human": "NOT_TESTED_IN_P07_P09",
+      "ports": "E.present",
+      "tracking": "EXP-04",
+      "g2_ref": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "p09_ref": "edfc153789c692d519543bba7b70b190cb751e46",
+      "requirement": "",
+      "decisions": ""
+    },
+    {
+      "kind": "G2_UID",
+      "id": "p02:515ebedd4362d532",
+      "source_id": "35a:variables:commun.residents[territoire]",
+      "layer": "commun",
+      "catalogue": "R_DERIVED_NONSTOCK",
+      "selection_final": "False",
+      "execution": "NO_NEW_RUNTIME_COVERAGE",
+      "scientific": "SEE_SCOPED_PARENT_EVIDENCE",
+      "human": "NOT_TESTED_IN_P07_P09",
+      "ports": "",
+      "tracking": "EXP-04",
+      "g2_ref": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "p09_ref": "edfc153789c692d519543bba7b70b190cb751e46",
+      "requirement": "",
+      "decisions": ""
+    },
+    {
+      "kind": "G2_UID",
+      "id": "p02:d51686138d7fae0e",
+      "source_id": "35a:variables:individu.position",
+      "layer": "individu",
+      "catalogue": "KEEP_PROTECTED",
+      "selection_final": "False",
+      "execution": "FIXTURE_PORT_ANCHOR_ONLY",
+      "scientific": "SEE_SCOPED_PARENT_EVIDENCE",
+      "human": "NOT_TESTED_IN_P07_P09",
+      "ports": "E.present|H.advance",
+      "tracking": "EXP-04",
+      "g2_ref": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "p09_ref": "edfc153789c692d519543bba7b70b190cb751e46",
+      "requirement": "",
+      "decisions": ""
+    },
+    {
+      "kind": "G2_UID",
+      "id": "p02:1b9cf62c958846ab",
+      "source_id": "35a:variables:individu.itineraire_engage",
+      "layer": "individu",
+      "catalogue": "KEEP_PROTECTED",
+      "selection_final": "False",
+      "execution": "FIXTURE_PORT_ANCHOR_ONLY",
+      "scientific": "SEE_SCOPED_PARENT_EVIDENCE",
+      "human": "NOT_TESTED_IN_P07_P09",
+      "ports": "H.dispatch",
+      "tracking": "EXP-04",
+      "g2_ref": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "p09_ref": "edfc153789c692d519543bba7b70b190cb751e46",
+      "requirement": "",
+      "decisions": ""
+    },
+    {
+      "kind": "G2_UID",
+      "id": "p02:fb958233a4dcb932",
+      "source_id": "arbitrage:new_schema_interfaces:extension.registre_localisation_garde[objet]",
+      "layer": "commun",
+      "catalogue": "R_DEPENDENCY_RETAIN",
+      "selection_final": "False",
+      "execution": "FIXTURE_PORT_ANCHOR_ONLY",
+      "scientific": "SEE_SCOPED_PARENT_EVIDENCE",
+      "human": "NOT_TESTED_IN_P07_P09",
+      "ports": "H.advance|H.dispatch",
+      "tracking": "EXP-04|EXP-07",
+      "g2_ref": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "p09_ref": "edfc153789c692d519543bba7b70b190cb751e46",
+      "requirement": "",
+      "decisions": ""
+    }
+  ],
+  "g2_candidate_rows": [
+    {
+      "uid": "p02:979224b8110e7840",
+      "source_id": "35a:variables:commun.membres[collectif]",
+      "kind": "schema_variable",
+      "label": "commun.membres[collectif]",
+      "layer": "commun",
+      "type": "relation_or_record",
+      "authority": "canonique",
+      "status": "R_DEPENDENCY_RETAIN",
+      "ref": "table_passage_693.csv / https://app.notion.com/p/43470f92670b8171997bd8055b3c7460",
+      "semantic_ref": "item_contracts/commun.jsonl",
+      "selection_final": false
+    },
+    {
+      "uid": "p02:515ebedd4362d532",
+      "source_id": "35a:variables:commun.residents[territoire]",
+      "kind": "schema_variable",
+      "label": "commun.residents[territoire]",
+      "layer": "commun",
+      "type": "view_observable",
+      "authority": "vue",
+      "status": "R_DERIVED_NONSTOCK",
+      "ref": "table_passage_693.csv / https://app.notion.com/p/43470f92670b8171997bd8055b3c7460",
+      "semantic_ref": "item_contracts/commun.jsonl",
+      "selection_final": false
+    },
+    {
+      "uid": "p02:d51686138d7fae0e",
+      "source_id": "35a:variables:individu.position",
+      "kind": "schema_variable",
+      "label": "individu.position",
+      "layer": "individu",
+      "type": "state_or_semantic_candidate",
+      "authority": "canonique",
+      "status": "R_PROTECTED_BASELINE",
+      "ref": "table_passage_693.csv / https://app.notion.com/p/43470f92670b8171997bd8055b3c7460",
+      "semantic_ref": "item_contracts/individu.jsonl",
+      "selection_final": false
+    },
+    {
+      "uid": "p02:1b9cf62c958846ab",
+      "source_id": "35a:variables:individu.itineraire_engage",
+      "kind": "schema_variable",
+      "label": "individu.itineraire_engage",
+      "layer": "individu",
+      "type": "relation_or_record",
+      "authority": "canonique",
+      "status": "R_PROTECTED_BASELINE",
+      "ref": "table_passage_693.csv / https://app.notion.com/p/43470f92670b8171997bd8055b3c7460",
+      "semantic_ref": "item_contracts/individu.jsonl",
+      "selection_final": false
+    },
+    {
+      "uid": "p02:fb958233a4dcb932",
+      "source_id": "arbitrage:new_schema_interfaces:extension.registre_localisation_garde[objet]",
+      "kind": "extension_schema",
+      "label": "extension.registre_localisation_garde[objet]",
+      "layer": "commun",
+      "type": "state_or_semantic_candidate",
+      "authority": "canonique",
+      "status": "R_DEPENDENCY_RETAIN",
+      "ref": "data/catalogue/registre_individu_arbitre.json#new_schema_interfaces / https://app.notion.com/p/43470f92670b8171997bd8055b3c7460",
+      "semantic_ref": "item_contracts/commun.jsonl",
+      "selection_final": false
+    }
+  ],
+  "g2_M04_M21_contracts": [
+    {
+      "id": "M04",
+      "name": "Acheminement",
+      "trigger": "départ réservé, arrivée ou progression en transit",
+      "owner": "gestionnaire du canal et garde de l'objet / position de l'acteur",
+      "read_schema_ids": [
+        "commun.graphe_de_circulation",
+        "commun.capacite_de_liaison[type]",
+        "commun.inventaire_physique[bien,lieu]",
+        "individu.itineraire_engage",
+        "foyer_equipage.etat_canal[arete]"
+      ],
+      "write_schema_ids": [
+        "extension.registre_localisation_garde[objet]",
+        "individu.position",
+        "individu.itineraire_engage"
+      ],
+      "projection_schema_ids": [
+        "commun.stock_en_transit[bien,convoi]",
+        "commun.delai_de_propagation[transfert]",
+        "commun.pertes_de_transport[bien,transfert]",
+        "commun.inventaire_physique[bien,lieu]"
+      ],
+      "review_write_ids": [],
+      "review_projection_ids": [],
+      "preconditions": "itinéraire, droits et capacité, garde atomiquement transférée",
+      "boundary": "transit et pertes comptés une fois, durée positive et ressources de trajet",
+      "test": "Fermer la seule liaison après départ : le lot reste en transit ou est perdu avec trace, jamais téléporté.",
+      "source": "35a § complément M01–M40",
+      "status": "R_PORT_CONTRACT_CANDIDATE",
+      "semantics": "Only exact bound schemas. Writes are proposals at appropriate owning instance, not direct mutation. May be optional by instance/scope, not every field required. Historical contract retains authority.",
+      "alternatives": [
+        "event/transaction operator",
+        "coupled physical/biological update where justified",
+        "aggregate realization with exact R1 and measured R2"
+      ],
+      "time": "versioned read before commit; concrete duration from source fields; coupled algebraic solver separate"
+    },
+    {
+      "id": "M21",
+      "name": "Migration et établissement",
+      "trigger": "départ, arrivée, admission ou changement de résidence",
+      "owner": "personne, registre de localisation et collectif d'accueil",
+      "read_schema_ids": [
+        "individu.itineraire_engage",
+        "individu.position",
+        "commun.graphe_de_circulation",
+        "commun.droits_reconnus",
+        "commun.membres[collectif]",
+        "ville.logements_vacants"
+      ],
+      "write_schema_ids": [
+        "individu.position",
+        "individu.itineraire_engage",
+        "foyer_equipage.graphe_residence",
+        "commun.membres[collectif]"
+      ],
+      "projection_schema_ids": [
+        "commun.entrees[cohorte,fenetre]",
+        "commun.sorties[cohorte,fenetre]",
+        "commun.residents[territoire]"
+      ],
+      "review_write_ids": [],
+      "review_projection_ids": [],
+      "preconditions": "trajet, droit/accès effectif, destination; admission et résidence distinctes",
+      "boundary": "personne comptée en détail ou résidu, trajet daté; aucune double population",
+      "test": "Refuser admission après arrivée: résidence/appartenance/statut distincts, bilan population inchangé hors migration.",
+      "source": "35a § complément M01–M40",
+      "status": "R_PORT_CONTRACT_CANDIDATE",
+      "semantics": "Only exact bound schemas. Writes are proposals at appropriate owning instance, not direct mutation. May be optional by instance/scope, not every field required. Historical contract retains authority.",
+      "alternatives": [
+        "event/transaction operator",
+        "coupled physical/biological update where justified",
+        "aggregate realization with exact R1 and measured R2"
+      ],
+      "time": "versioned read before commit; concrete duration from source fields; coupled algebraic solver separate"
+    }
+  ],
+  "p05j_bounded_ports": [
+    {
+      "binding_status": "BOUNDED_INSTANCE_ADAPTER",
+      "fixture_owner": "G registry",
+      "implementation": "g.py:rights_at+competence",
+      "inputs": "recognized, mandate, effective time",
+      "lot": "G",
+      "node": "G.right",
+      "output": "permission",
+      "schema_anchors": [
+        "commun.droits_reconnus",
+        "commun.mandats"
+      ],
+      "uid_anchors": [
+        "p02:88e84635d2192ff1",
+        "p02:ae008fee71b920e4"
+      ]
+    },
+    {
+      "binding_status": "BOUNDED_INSTANCE_ADAPTER",
+      "fixture_owner": "H custody",
+      "implementation": "h.py:Transport.admit",
+      "inputs": "valid obligation and typed cargo",
+      "lot": "H",
+      "node": "H.dispatch",
+      "output": "in transit",
+      "schema_anchors": [
+        "extension.registre_localisation_garde[objet]",
+        "individu.itineraire_engage"
+      ],
+      "uid_anchors": [
+        "p02:fb958233a4dcb932",
+        "p02:1b9cf62c958846ab"
+      ]
+    },
+    {
+      "binding_status": "BOUNDED_INSTANCE_ADAPTER",
+      "fixture_owner": "H custody",
+      "implementation": "h.py:Transport.advance",
+      "inputs": "prior trip plus current route",
+      "lot": "H",
+      "node": "H.advance",
+      "output": "progress/arrival",
+      "schema_anchors": [
+        "extension.registre_localisation_garde[objet]",
+        "individu.position"
+      ],
+      "uid_anchors": [
+        "p02:fb958233a4dcb932",
+        "p02:d51686138d7fae0e"
+      ]
+    },
+    {
+      "binding_status": "BOUNDED_INSTANCE_ADAPTER",
+      "fixture_owner": "E identity",
+      "implementation": "e.py:count_physical+count_residents+transition",
+      "inputs": "physical arrival and residence record",
+      "lot": "E",
+      "node": "E.present",
+      "output": "presence and residents",
+      "schema_anchors": [
+        "individu.position",
+        "commun.membres[collectif]"
+      ],
+      "uid_anchors": [
+        "p02:d51686138d7fae0e",
+        "p02:979224b8110e7840"
+      ]
+    }
+  ],
+  "p05j_authority_rows": [
+    {
+      "domain": "PATH[graphe de circulation, étapes et réservations]",
+      "fixture_scope": "relevant bounded adapter exists",
+      "instance_bindings": [
+        "H.dispatch"
+      ],
+      "lot": "H/E",
+      "mechanisms": [
+        "M04",
+        "M21"
+      ],
+      "missing_or_test": "Tester deux propositions et fermeture après départ.",
+      "owner_candidate": "gestionnaire du déplacement",
+      "production_owner": null,
+      "production_status": "OPEN_INSTANCE_OR_PROJECTION_POLICY",
+      "role": "PROPOSAL",
+      "rule": "M21 demande, M04 exécute. Le trajet conserve la progression, les obligations et leur versions.",
+      "schema": "individu.itineraire_engage",
+      "scope_key": "personne, trajet",
+      "time": "États lus au début de la transition, états antérieurs conservés pour mémoire; vues calculées depuis sources du même instant. Boucles physiologiques couplées résolues ensemble, pas par dépendance arbitraire à l’ordre des colonnes.",
+      "uid": "p02:1b9cf62c958846ab",
+      "unit_candidate": "typed_non_scalar"
+    },
+    {
+      "domain": "Ensemble fini d'identifiants de personnes",
+      "fixture_scope": "relevant bounded adapter exists",
+      "instance_bindings": [
+        "E.present"
+      ],
+      "lot": "D/E/G",
+      "mechanisms": [
+        "M19",
+        "M21"
+      ],
+      "missing_or_test": "Tester arrivée sans admission, sortie et relecture d’une version antérieure.",
+      "owner_candidate": "registre d’appartenance",
+      "production_owner": null,
+      "production_status": "OPEN_INSTANCE_OR_PROJECTION_POLICY",
+      "role": "PROPOSAL",
+      "rule": "L’appartenance institutionnelle est distincte de la présence et de la résidence.",
+      "schema": "commun.membres[collectif]",
+      "scope_key": "collectif, membre",
+      "time": "versioned state/occurrence; temporal contract to bind",
+      "uid": "p02:979224b8110e7840",
+      "unit_candidate": "typed_non_scalar"
+    },
+    {
+      "domain": "COORD[référentiel spatiotemporel déclaré]",
+      "fixture_scope": "relevant bounded adapter exists",
+      "instance_bindings": [
+        "H.advance",
+        "E.present"
+      ],
+      "lot": "H/E",
+      "mechanisms": [
+        "M04",
+        "M21"
+      ],
+      "missing_or_test": "Tester arrivée retardée suivie d’une inscription de résidence.",
+      "owner_candidate": "gestionnaire du déplacement",
+      "production_owner": null,
+      "production_status": "OPEN_INSTANCE_OR_PROJECTION_POLICY",
+      "role": "PROPOSAL",
+      "rule": "État de présence physique engagé une fois. Le registre de résidence demeure distinct.",
+      "schema": "individu.position",
+      "scope_key": "personne, position",
+      "time": "États lus au début de la transition, états antérieurs conservés pour mémoire; vues calculées depuis sources du même instant. Boucles physiologiques couplées résolues ensemble, pas par dépendance arbitraire à l’ordre des colonnes.",
+      "uid": "p02:d51686138d7fae0e",
+      "unit_candidate": "unit_unbound"
+    },
+    {
+      "domain": "Objet/lot, lieu ou support, gardien, quantité référencée, intervalle de validité",
+      "fixture_scope": "relevant bounded adapter exists",
+      "instance_bindings": [
+        "H.dispatch",
+        "H.advance"
+      ],
+      "lot": "H/F",
+      "mechanisms": [
+        "M01",
+        "M02",
+        "M04",
+        "M16"
+      ],
+      "missing_or_test": "Tester interruption, reprise, remise et refus d’un transfert d’autorité incomplet.",
+      "owner_candidate": "gestionnaire de la garde",
+      "production_owner": null,
+      "production_status": "OPEN_INSTANCE_OR_PROJECTION_POLICY",
+      "role": "PROPOSAL",
+      "rule": "Au départ, transférer la garde au trajet. À l’arrivée, la remettre une seule fois.",
+      "schema": "extension.registre_localisation_garde[objet]",
+      "scope_key": "objet, occurrence",
+      "time": "versioned state/occurrence; temporal contract to bind",
+      "uid": "p02:fb958233a4dcb932",
+      "unit_candidate": "unit_unbound"
+    }
+  ]
+}

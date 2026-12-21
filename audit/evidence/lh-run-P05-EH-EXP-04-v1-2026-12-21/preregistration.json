@@ -1,0 +1,53 @@
+{
+  "schema": "LH.EXP-04.preregistration.v1",
+  "experiment": "EXP-04",
+  "version": "v1",
+  "date_utc": "2026-12-21",
+  "status": "REGISTERED_BEFORE_EXECUTION_HOLD",
+  "authority": "P10 G4 v1, unresolved_experiments.csv, EXP-04",
+  "scope": "Circuit déterministe à deux sites, un départ d'une personne émis par H, une coupure pendant le transit, une arrivée attestée à E, puis un établissement distinct.",
+  "start_gate": "Toutes les prémisses P1 à P4 doivent être étayées dans la même instance. Avant le premier run, épingler versions et SHA du profil et de la recette, IDs et clés propriétaires, entrées, dates et quantum, la coupure strictement en transit et la politique métier sourcée. Compléter ces valeurs dans une révision préexécution sans déduire d'autorité ni de préférence d'une fixture.",
+  "domain_inputs": {
+    "instance_profile": null,
+    "transport_and_resume_contracts": null,
+    "sites_person_route_journey_occurrences_and_authorities": null,
+    "exact_dates_quantum_and_application_recipe": null,
+    "settlement_policy_and_mandate": null,
+    "randomness": "Aucun tirage requis pour le contraste prescrit. Les entrées de trajectoire sont les mêmes par bras sauf la perturbation nommée."
+  },
+  "oral_or_human_trial": false,
+  "positive_control": {
+    "id": "T0",
+    "procedure": "Départ H, sauvegarde strictement en transit, reprise, reçu H à l'achèvement consommé par E, puis établissement autorisé. Comparer le préfixe, la coupure et le suffixe à la même chaîne sans coupure.",
+    "reject_if": "Un UID, une occurrence, la clé propriétaire, la version, le préfixe, l'échéance ou le résultat diffère entre la reprise et la référence. Refuser aussi toute arrivée non attestée par H ou tout établissement confondu avec l'arrivée."
+  },
+  "negative_controls": [
+    {
+      "id": "N1_DELAY",
+      "perturbation": "Retard du trajet H prévu par le contrat propriétaire après engagement.",
+      "reject_if": "E inscrit la présence à l'ancienne échéance ou avant l'achèvement effectif, H perd l'obligation sans transition tracée, ou la date de réception et la date valide ne sont pas traitées conformément au contrat."
+    },
+    {
+      "id": "N2_PREMATURE",
+      "perturbation": "Soumettre une arrivée pendant le transit, avant achèvement H.",
+      "reject_if": "L'arrivée est admise ou une écriture métier ou une avance d'horloge de référence est imputée à la tentative refusée."
+    },
+    {
+      "id": "N3_DUPLICATE",
+      "perturbation": "Redélivrer l'occurrence d'arrivée après reprise et première consommation.",
+      "reject_if": "Le rejeu produit un deuxième effet sur le trajet, les identités, la garde, la présence, la résidence, l'appartenance ou les bilans. Conserver le motif et l'issue de déduplication définis par le contrat."
+    },
+    {
+      "id": "N4_NO_MANDATE",
+      "perturbation": "Conserver l'arrivée H valide et retirer exclusivement le mandat d'établissement.",
+      "reject_if": "Une résidence ou une appartenance est créée ou modifiée, ou le refus efface l'arrivée physique attestée."
+    }
+  ],
+  "cross_arm_invariants": {
+    "tolerance": "Zéro écart pour UID, dates au quantum déclaré, version, occurrences et bilans.",
+    "identity_and_counts": "La population mondiale est identique dans ce circuit interne. Chaque personne vivante est comptée une fois dans la partition physique sites/transit. Les ensembles de résidents et les flux de résidence se réconcilient avec le seul événement d'établissement admissible.",
+    "authoritative_writes": "Une autorité logique par clé et intervalle, une occurrence par effet. Vérifier la garde au départ, en transit puis à réception. Présence, résidence et appartenance sont observées séparément.",
+    "artifacts": "Archiver pour chaque bras les entrées, état initial et état avant/après chaque frontière, checkpoint et reçu relu, versions, dates, références de l'attestation H et du mandat G, décisions E, ensembles et bilans exacts, motifs de refus, journal complet, commandes et codes de sortie, y compris les échecs."
+  },
+  "decision_rule": "Toute prémisse manquante maintient BLOCKS_ACTIVATION. Une violation d'un critère rejette l'activation dans l'instance exercée. L'ensemble des critères et témoins réussis rend seulement l'activation du raccord H/E dans l'instance et le profil observés soumissible à P10."
+}

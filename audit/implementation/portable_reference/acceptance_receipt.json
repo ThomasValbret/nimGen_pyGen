@@ -8,7 +8,11 @@
   "integrated_python_nim_trials": 0,
   "protected_records_verified": 158,
   "integration_base": "56495500d10a96e55eb1a3aec86676d25e330a04",
-  "uids": ["p02:0e51afcfd1890036", "p02:82ebeee0068e4859", "p02:c8710fd8bfccdb1e"],
+  "uids": [
+    "p02:0e51afcfd1890036",
+    "p02:82ebeee0068e4859",
+    "p02:c8710fd8bfccdb1e"
+  ],
   "checks": {
     "codec": "PASS for the JSON values emitted in the bounded P08 packets, after canonical comparison of parsed native output",
     "distributions": "BLOCKED: no bound draw and distribution consumed by the same circuit in both runtimes",
@@ -28,10 +32,18 @@
     "actual_arrival_tick_us": 5,
     "quantity_food": 1,
     "payment_X": 3,
-    "admitted": ["order-b"],
-    "python_refusals": ["contention_without_priority", "noninteger_tick", "out_of_range_tick",
-                         "skipped_transport_tick", "settlement_without_arrival", "changed_occurrence",
-                         "wrong_source_anchor"],
+    "admitted": [
+      "order-b"
+    ],
+    "python_refusals": [
+      "contention_without_priority",
+      "noninteger_tick",
+      "out_of_range_tick",
+      "skipped_transport_tick",
+      "settlement_without_arrival",
+      "changed_occurrence",
+      "wrong_source_anchor"
+    ],
     "nim_successful_process_runs": 18,
     "nim_refused_process_runs": 1,
     "nim_refusal": "root_deletion"
@@ -45,7 +57,14 @@
     "human_playability": "UNTESTED",
     "other_DAG_tasks_executed": 0
   },
-  "evidence": ["evidence/python.json", "evidence/nim.json", "evidence/inputs.json",
-               "evidence/g5.json", "evidence/tests.log", "manifest.sha256"],
-  "handoff": "handoff.json"
+  "evidence": [
+    "evidence/python.json",
+    "evidence/nim.json",
+    "evidence/inputs.json",
+    "evidence/g5.json",
+    "evidence/tests.log",
+    "manifest.sha256"
+  ],
+  "handoff": "handoff.json",
+  "publication_verification": "publication_verification.json"
 }

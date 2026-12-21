@@ -1,0 +1,80 @@
+{
+  "schema": "LH.P11.implementation_junctions.v1",
+  "task": "P11-ENGINE-04",
+  "branch": "audit/lh-impl-P11-ENGINE-04-v1",
+  "profile": "LH.P11-ENGINE-04.institutional-services-reference.v1",
+  "status": "PARTIAL_ACCEPTED_REFERENCE_PROFILE",
+  "requires": ["IMP-02", "EXP-03"],
+  "consumers": ["P11-ENGINE-05"],
+  "uids": {
+    "p02:979224b8110e7840": "commun.membres[collectif]",
+    "p02:3f39616a4b90fca7": "commun.affaires_en_instance",
+    "p02:08a96af393fe8de0": "village_ilot.sanctions_du_commun",
+    "p02:a0d471cce587ed78": "ville.etat_des_reseaux",
+    "p02:0e51afcfd1890036": "commun.engagements"
+  },
+  "evidence": {
+    "locked_source_checks": "inputs-verified.json",
+    "G3_civil_and_population": "P09, evidence/raw/civil.json, evidence/raw/population.json et counterexamples.jsonl",
+    "P04_profiles": "anchor, ledger, graph et view dans audit/P04/representation_profiles.json",
+    "implementation": "worldfit/institutional_services.py",
+    "contrasts": "tests/test_world_services.py",
+    "raw": "witnesses.jsonl",
+    "results": "results.json"
+  },
+  "junctions": [
+    {
+      "from": "D.social, emploi actif et résidence P07",
+      "to": "H.service, habitabilité et exécution de l'offre",
+      "producer": "IMP-02 WorldServices, P05-J H.service_projection",
+      "scope": "Une réservation existante à échéance sur un logement raccordé. L'accès et l'eau ont chacun un effet sur l'habitabilité. Le refus du pas préserve la réservation, les comptes et les obligations. D conserve le domicile et l'emploi.",
+      "unit_and_denominator": "Heures de présence à l'emploi pour un résident, une réservation due à 19 h par scénario, un logement"
+    },
+    {
+      "from": "G décision et effet importés",
+      "to": "C livraison adressée, puis D activité attestée",
+      "producer": "EXP-03 CivilReturn, META-01 et META-02",
+      "scope": "Les snapshots source restent intacts. Le destinataire reçoit la preuve au tick de livraison. D exige le reçu adressé, le mandat et le consentement lié à l'occurrence. La relation p02:08a96af393fe8de0 garde son statut G5 différé.",
+      "unit_and_denominator": "Une occurrence d'effet, un destinataire et un tiers témoin. Le tick minimal est distinct du tick de livraison."
+    },
+    {
+      "from": "Activité D et adjudication distincte du registre G",
+      "to": "Titre de service et continuité des engagements",
+      "producer": "Service handover dans le journal P08, avec P05-J G.succession",
+      "scope": "Le cas de référence déclare le titre p02:3281e504fb0a8002, les prétendants, une adjudication datée, l'identité de service et la liste complète des instruments. L'acte remplace le porteur désigné. L'institution débitrice, les créanciers, les montants, les unités, les échéances et les sources sont conservés. P04 anchor/graph protège ces références, et l'obligation commerciale F ouverte sert de contrôle indépendant du registre.",
+      "unit_and_denominator": "Un titre et un instrument préexistant par banc attesté. Montant en unités de la devise du banc."
+    },
+    {
+      "from": "Titre avec nouveau porteur et interruption H ancrée",
+      "to": "H services.resume puis D.social exécution",
+      "producer": "H.service vérifie l'acte G et l'état physique avec le même calcul IMP-02",
+      "scope": "L'acte G conserve les conditions physiques. H consigne séparément la reprise avec le reçu d'interruption toujours courant. Le retour est visible via son effet sur la réservation. Le relevé du résident conserve la valeur mesurée à sa date.",
+      "unit_and_denominator": "Microsecondes par interruption liée. Une fenêtre terminée, une fenêtre censurée à droite et un témoin sans coupure sont décrits séparément."
+    },
+    {
+      "from": "H mobilité, départ et arrivée",
+      "to": "E position et registre de résidence",
+      "producer": "EXP-04 sur ENGINE-01",
+      "scope": "Le même UID E change de position après l'arrivée H. Sa résidence reste inscrite à l'origine. Les personnes E et le foyer P07 conservent leurs registres distincts dans le journal. Les résidus de présence et de résidence sont vérifiés.",
+      "unit_and_denominator": "Deux personnes E et un voyage par scénario"
+    }
+  ],
+  "blockers": [
+    {
+      "scope": "Succession de production et reprise par un autre débiteur",
+      "missing": "Décision signée et datée du registre compétent pour l'instance, autorité sur le titre, consentements ou autre base de transmission, identité du repreneur et traitement explicite pour chaque instrument, y compris les engagements contestés. Le profil de référence reçoit une adjudication synthétique explicite et conserve le débiteur institutionnel."
+    },
+    {
+      "scope": "Activation civile et exploitant de production",
+      "missing": "Producteurs habilités Xp/G/C/D/H de la décision, de l'effet, de la livraison, de l'activité et de l'état physique, juridiction, droit, mandat et consentement versionnés. Le banc consomme le préfixe P09 dans la portée attestée par EXP-03."
+    },
+    {
+      "scope": "Mobilité et emploi de production",
+      "missing": "Raccord d'identité E/P07, producteur autorisé du changement de domicile, règle de vacance disputée et mandat d'établissement approprié. Les preuves couvrent la présence distincte de la résidence, le domicile du foyer et la routine d'un emploi existant."
+    },
+    {
+      "scope": "Continuité sur d'autres trajectoires",
+      "missing": "Contrats de redondance et de substitution du service, historique des changements d'état pendant une interruption composée, échantillon de charge et d'horizons qualifié. Les dates relevées décrivent les fenêtres exactes des scénarios exécutés."
+    }
+  ]
+}

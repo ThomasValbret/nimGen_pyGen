@@ -1,0 +1,130 @@
+{
+  "test_attested_handover_and_recovery": {
+    "commits": 35,
+    "final": {
+      "booking": "completed",
+      "carrier": {
+        "home-service": "fixture:next-carrier"
+      },
+      "housing_habitable": true,
+      "instruments": {
+        "fixture:instrument": {
+          "creditor_uid": "fixture:creditor",
+          "debtor_uid": "fixture:utility-institution",
+          "due_tick": 75600000000,
+          "principal": 17,
+          "source_uid": "fixture:instrument-record",
+          "unit_uid": "fixture:currency"
+        }
+      },
+      "worked_hours": 8
+    },
+    "interruption_us": 3600000000,
+    "notice": {
+      "delivery_tick": 68400000000,
+      "due_tick": 5
+    },
+    "refusals": {
+      "addressed_receipt_missing": 1,
+      "dwelling_service_unavailable": 1,
+      "notice_not_due": 1,
+      "outside_notice_audience": 1,
+      "restoration_unconfirmed": 1,
+      "service_handover_missing": 2,
+      "service_holder_mismatch": 1,
+      "succession_activity_missing": 1,
+      "succession_already_applied": 1,
+      "succession_jurisdiction_missing": 1
+    },
+    "replays": 3,
+    "rollback_before_commit": 2
+  },
+  "test_competing_claims_without_attested_candidate_have_no_effect": {
+    "commits": 31,
+    "final": {
+      "booking": "reserved",
+      "carrier": {
+        "home-service": "utility"
+      },
+      "housing_habitable": false,
+      "instruments": {
+        "fixture:instrument": {
+          "creditor_uid": "fixture:creditor",
+          "debtor_uid": "fixture:utility-institution",
+          "due_tick": 75600000000,
+          "principal": 17,
+          "source_uid": "fixture:instrument-record",
+          "unit_uid": "fixture:currency"
+        }
+      },
+      "worked_hours": 8
+    },
+    "notice": {
+      "delivery_tick": 68400000000,
+      "due_tick": 5
+    },
+    "refusals": {
+      "notice_not_due": 1,
+      "outside_notice_audience": 1,
+      "owner_refused": 1
+    },
+    "replays": 0,
+    "rollback_before_commit": 0
+  },
+  "test_missing_instance_order_leaves_outage_and_commitments_open": {
+    "commits": 31,
+    "elapsed_at_cut_us": 3600000000,
+    "final": {
+      "booking": "reserved",
+      "carrier": null,
+      "housing_habitable": false,
+      "instruments": null,
+      "worked_hours": 8
+    },
+    "notice": {
+      "delivery_tick": 68400000000,
+      "due_tick": 5
+    },
+    "refusals": {
+      "dwelling_service_unavailable": 1,
+      "notice_not_due": 1,
+      "outside_notice_audience": 1,
+      "service_handover_missing": 1,
+      "succession_unqualified": 1
+    },
+    "replays": 0,
+    "right_censored_at_us": 68400000000,
+    "rollback_before_commit": 0
+  },
+  "test_missing_instrument_in_order_is_refused_at_configuration": {
+    "configuration_refusal": "unqualified service succession binding",
+    "journal_created": false
+  },
+  "test_same_booking_runs_at_due_without_the_service_cut": {
+    "commits": 29,
+    "final": {
+      "booking": "completed",
+      "carrier": {
+        "home-service": "utility"
+      },
+      "housing_habitable": true,
+      "instruments": {
+        "fixture:instrument": {
+          "creditor_uid": "fixture:creditor",
+          "debtor_uid": "fixture:utility-institution",
+          "due_tick": 75600000000,
+          "principal": 17,
+          "source_uid": "fixture:instrument-record",
+          "unit_uid": "fixture:currency"
+        }
+      },
+      "worked_hours": 8
+    },
+    "interruption_us": 0,
+    "refusals": {
+      "notice_not_due": 1
+    },
+    "replays": 0,
+    "rollback_before_commit": 0
+  }
+}

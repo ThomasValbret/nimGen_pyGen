@@ -1,0 +1,1799 @@
+{
+  "G3_civil_follow_on": [
+    {
+      "authorized_view": [],
+      "decision": {
+        "allowed": true,
+        "options": [],
+        "physical": false,
+        "selected": "wait"
+      },
+      "time": 4
+    },
+    {
+      "authorized_view": [
+        {
+          "fact": {
+            "effect": true,
+            "parent": "fixture-p07-effective"
+          },
+          "received": 5
+        }
+      ],
+      "decision": {
+        "allowed": true,
+        "options": [
+          "activity"
+        ],
+        "physical": true,
+        "selected": "activity"
+      },
+      "time": 5
+    }
+  ],
+  "G3_civil_population_contrasts": [
+    {
+      "category": "knowledge-before-receipt",
+      "oracle": {
+        "actual": [
+          true,
+          true
+        ],
+        "expected": [
+          true,
+          true
+        ],
+        "pass": true,
+        "rejection": "premature evidence",
+        "test": "civil/premature-reception"
+      },
+      "raw": "evidence/raw/civil.json",
+      "section": "civil"
+    },
+    {
+      "category": "premature-arrival",
+      "oracle": {
+        "actual": [
+          true,
+          true
+        ],
+        "expected": [
+          true,
+          true
+        ],
+        "pass": true,
+        "rejection": "wrong arrival",
+        "test": "population/early-arrival"
+      },
+      "raw": "evidence/raw/population.json",
+      "section": "population"
+    },
+    {
+      "category": "population-duplicate",
+      "oracle": {
+        "actual": [
+          true,
+          true
+        ],
+        "expected": [
+          true,
+          true
+        ],
+        "pass": true,
+        "rejection": "incomplete or duplicate passenger bundle",
+        "test": "population/duplicated-passenger"
+      },
+      "raw": "evidence/raw/population.json",
+      "section": "population"
+    }
+  ],
+  "G3_population_identity": {
+    "initial": {
+      "alive": true,
+      "cohort": "imported",
+      "gestation": null,
+      "in_world": true,
+      "journey": null,
+      "location": "N",
+      "residence": "N"
+    },
+    "landed": {
+      "alive": true,
+      "cohort": "imported",
+      "gestation": null,
+      "in_world": true,
+      "journey": null,
+      "location": "S",
+      "residence": "N"
+    },
+    "settled": {
+      "alive": true,
+      "cohort": "imported",
+      "gestation": null,
+      "in_world": true,
+      "journey": null,
+      "location": "S",
+      "residence": "S"
+    },
+    "transit": {
+      "alive": true,
+      "cohort": "imported",
+      "gestation": null,
+      "in_world": true,
+      "journey": {
+        "arrival": 3,
+        "destination": "S",
+        "id": "move"
+      },
+      "location": "TRANSIT:move",
+      "residence": "N"
+    }
+  },
+  "G3_population_residuals": {
+    "N": {
+      "births": 0,
+      "deaths": 0,
+      "entries": 2,
+      "exits": 1,
+      "residents": 1,
+      "residual": 0
+    },
+    "S": {
+      "births": 0,
+      "deaths": 0,
+      "entries": 1,
+      "exits": 0,
+      "residents": 1,
+      "residual": 0
+    }
+  },
+  "P04_profiles": [
+    {
+      "authority": "source bearer/reference + validity",
+      "error": "0 committed; R2 open",
+      "hard": "UID/references/commitments",
+      "hysteresis": "pin live references",
+      "latency": "dated link + barrier",
+      "lift": "recover UID or reject",
+      "observables": "reachability/churn",
+      "profile": "anchor",
+      "project": "index/count as views",
+      "residual": "disjoint if partitioned"
+    },
+    {
+      "authority": "owner/key/unit; distinguish custody/account",
+      "error": "0 committed; R2 open",
+      "hard": "balance/counterparty/reservation",
+      "hysteresis": "pin reserved lots/accounts",
+      "latency": "commit/physical arrival",
+      "lift": "constrained integer allocation or reject",
+      "observables": "balance, shortage, tails",
+      "profile": "ledger",
+      "project": "typed sums",
+      "residual": "exact additive residual only if valid dimension"
+    },
+    {
+      "authority": "relation/record owner + interval",
+      "error": "0 committed; R2 open",
+      "hard": "committed edges/rights",
+      "hysteresis": "pin active commitments",
+      "latency": "channel delay",
+      "lift": "preserve edges, condition anonymous graph",
+      "observables": "path, exposure, intervention reach",
+      "profile": "graph",
+      "project": "typed topology/mixing",
+      "residual": "anchored endpoints/cross-boundary edges"
+    },
+    {
+      "authority": "producer; no independent write",
+      "error": "neutrality exact; measurement R2 open",
+      "hard": "no canonical write",
+      "hysteresis": "cache only",
+      "latency": "source vs receipt time",
+      "lift": "source reference or reject",
+      "observables": "denominator/coverage/error",
+      "profile": "view",
+      "project": "pure versioned read",
+      "residual": "not stock/population"
+    }
+  ],
+  "catalogue": {
+    "p02:08a96af393fe8de0": {
+      "blockages": {
+        "discriminant": "Supprimer l'alternative de sortie sans imposer l'accord; comparer offres et refus.",
+        "documented_gaps": [
+          {
+            "experiment": "Supprimer l'alternative de sortie sans imposer l'accord; comparer offres et refus.",
+            "issue": "PRODUCER_OR_INITIAL_CONTEXT_UNBOUND",
+            "phase": "P05/P09",
+            "status": "A_OPEN",
+            "uid": "p02:08a96af393fe8de0"
+          }
+        ],
+        "g2_open_issues": [
+          "PRODUCER_OR_INITIAL_CONTEXT_UNBOUND"
+        ],
+        "g4_tracking": [
+          "META-02"
+        ]
+      },
+      "functions": [
+        "p05j:record:9283a9a078824c82b2d306e1"
+      ],
+      "label": "village_ilot.sanctions_du_commun",
+      "selection": "DEFERRED"
+    },
+    "p02:0e51afcfd1890036": {
+      "blockages": {
+        "discriminant": "Supprimer l'alternative de sortie sans imposer l'accord; comparer offres et refus.",
+        "documented_gaps": [],
+        "g2_open_issues": [],
+        "g4_tracking": [
+          "EXP-07",
+          "EXP-08",
+          "IMP-01"
+        ]
+      },
+      "functions": [
+        "p05j:record:1d185c6fe7f4f2c03407f5ba",
+        "p05j:record:dafd1c73d7bdd9a07552f05c",
+        "p05j:record:fe3b40a5c61ba58244b913c6"
+      ],
+      "label": "commun.engagements",
+      "selection": "INDISPENSABLE"
+    },
+    "p02:3f39616a4b90fca7": {
+      "blockages": {
+        "discriminant": "Même fait, juridiction/mandat différent : décision admissible peut différer, fait non réécrit.",
+        "documented_gaps": [],
+        "g2_open_issues": [],
+        "g4_tracking": [
+          "EXP-03",
+          "META-01"
+        ]
+      },
+      "functions": [
+        "p05j:record:73369979603fd1791f649255"
+      ],
+      "label": "commun.affaires_en_instance",
+      "selection": "DEPENDENCY"
+    },
+    "p02:979224b8110e7840": {
+      "blockages": {
+        "discriminant": "Supprimer soutien ou quorum : réforme peut échouer malgré mêmes règles.",
+        "documented_gaps": [],
+        "g2_open_issues": [],
+        "g4_tracking": [
+          "EXP-04"
+        ]
+      },
+      "functions": [
+        "p05j:record:3112b705d08c61fe697b1cd6",
+        "p05j:record:63af940173575660e1b647b5"
+      ],
+      "label": "commun.membres[collectif]",
+      "selection": "INDISPENSABLE"
+    },
+    "p02:a0d471cce587ed78": {
+      "blockages": {
+        "discriminant": "Retirer la redondance commune sans changer la panne : temps de service interrompu diffère.",
+        "documented_gaps": [],
+        "g2_open_issues": [],
+        "g4_tracking": [
+          "IMP-02"
+        ]
+      },
+      "functions": [
+        "p05j:record:63439e70b739a65f0a83ec0e"
+      ],
+      "label": "ville.etat_des_reseaux",
+      "selection": "DERIVED"
+    }
+  },
+  "consumers": [
+    "P11-ENGINE-05"
+  ],
+  "decisions": {
+    "P10/v1:G4-D01": {
+      "alias": "P09-v1-D01",
+      "alternatives": [
+        "Snapshot complet admis comme oracle.",
+        "Delta métier admis sous contrôle de reconstruction et de tête.",
+        "Omission d’ancre, transfert partiel, occurrence conflictuelle et choix de gagnant par stockage écartés."
+      ],
+      "criteria": "Égalité exacte à la coupure et en fin de flux, préfixe complet, refus atomique des mutations ciblées.",
+      "date": "2026-12-21",
+      "decision": "Admettre les deux stratégies éprouvées pour ce flux. Conserver clés, versions, propriétaires, epochs, unités, préfixe, échéance et occurrence. Garder la référence snapshot et contrôler la reconstruction du delta.",
+      "decision_mode": "LOGICAL_DELEGATION",
+      "disposition": "RATIFIED_SCOPED",
+      "g5_application": "APPLY_INHERITED_SCOPE",
+      "game": "La conséquence d’un achat en transit survit à la reprise.",
+      "limits": "Commande préconstruite, coupure locale, aucun choix général de backend. Panne hôte et reprise distribuée ouvertes.",
+      "local_id": "G4-D01",
+      "migration": "Overlay G4, parents et variantes sources conservés.",
+      "origin": {
+        "approval": "P10 — Prompt 2/2",
+        "path": "decision_records/g4_ratifications.json"
+      },
+      "parents": [
+        "P01-A03",
+        "P03R-D05",
+        "P05-J-D04",
+        "P05-J-D08",
+        "P06-D06",
+        "P08-V2-D01"
+      ],
+      "ports": [
+        "F.reserve",
+        "H.dispatch",
+        "H.advance",
+        "F.delivery",
+        "checkpoint"
+      ],
+      "proof": [
+        {
+          "bytes": 5574,
+          "commit": "edfc153789c692d519543bba7b70b190cb751e46",
+          "path": "audit/evidence/lh-run-P09-v1-2026-12-20/handoffs/P10.json",
+          "sha256": "3cb2ce5e1862b9c371ca5073a1917f1d47b083d0d98ff6cbf38a0624c95d643c"
+        },
+        {
+          "bytes": 127733,
+          "commit": "edfc153789c692d519543bba7b70b190cb751e46",
+          "path": "audit/evidence/lh-run-P09-v1-2026-12-20/evidence/raw/market.json",
+          "sha256": "0a6f1c74f30e5ffb678da290d0d3cae059bd761fb683d93464d80ce9da5b2a96"
+        },
+        {
+          "bytes": 819417,
+          "commit": "edfc153789c692d519543bba7b70b190cb751e46",
+          "path": "audit/evidence/lh-run-P09-v1-2026-12-20/invariant_receipts.json",
+          "sha256": "eb31c2ea9caf32515f602ef6751c36a0d31f5b51612e12fb20d153611ca411d0"
+        },
+        {
+          "bytes": 3090,
+          "commit": "edfc153789c692d519543bba7b70b190cb751e46",
+          "path": "audit/evidence/lh-run-P09-v1-2026-12-20/counterexamples.jsonl",
+          "sha256": "b16b18f006b8922e03a664159db815a47c59ef50721e02b8dfabe534e448de39"
+        }
+      ],
+      "record_id": "P10/v1:G4-D01",
+      "requirement": "E4 E6 E8 E10 E11 / Q6 Q8 Q9 Q12",
+      "result": "Les deux stratégies reprennent settle:o1 à 4 000 000 µs, epochs F/H = 1 et état final exact.",
+      "reversibility": "Faible en conservant oracle, Store et journaux. Tout changement de format impose une migration testée.",
+      "revision": "Divergence sous les mêmes entrées ou extension versionnée de la frontière de panne, de transfert ou de rétention.",
+      "scope": "Commande P09 épinglée, SQLite mono-hôte, snapshot période 1 et delta métier période 16; priorité explicite du bras P05-J.",
+      "simulation": "Préserve la continuité des bilans et engagements entre représentants.",
+      "status": "D",
+      "subject": "Reprise F/H avec obligation pendante",
+      "uids": [
+        "p02:0e51afcfd1890036",
+        "p02:1cec65d9d4198051",
+        "p02:fb958233a4dcb932"
+      ]
+    },
+    "P10/v1:G4-D05": {
+      "alias": "G4-CAND-COUV",
+      "alternatives": [
+        "Qualification orthogonale adoptée.",
+        "Propagation de couverture par couche, proximité, score ou nombre de contrôles écartée.",
+        "Maintien sélectionnable ou différé avec blocage enregistré lorsqu’une preuve d’instance manque."
+      ],
+      "criteria": "Pas de perte d’UID, traçabilité explicite, preuve dans le domaine, autorisation et témoin exigés pour une revendication positive.",
+      "date": "2026-12-21",
+      "decision": "Séparer provenance/inventaire, disposition du catalogue, qualification d’exécution, validation scientifique et témoin joueur. Toute revendication d’exécution exige un témoin direct du producteur, de l’autorité, du port et de l’observable. Toute revendication jouable exige un contraste incarné admissible.",
+      "decision_mode": "LOGICAL_DELEGATION",
+      "disposition": "RATIFIED_SCOPED",
+      "g5_application": "APPLY_INHERITED_SCOPE",
+      "game": "Évite de déduire une affordance jouable d’une proximité de schéma ou d’une métrique de harnais.",
+      "limits": "Décision d’indexation et de validation; aucun changement d’identité, de valeur ou de disposition P11.",
+      "local_id": "G4-D05",
+      "migration": "Overlay G4, parents et variantes sources conservés.",
+      "origin": {
+        "approval": "P10 — Prompt 2/2",
+        "path": "decision_records/g4_ratifications.json"
+      },
+      "parents": [
+        "P01-A02",
+        "P01-A11",
+        "P01-A14",
+        "P05-J-D06"
+      ],
+      "ports": [
+        "index G2/port/instance",
+        "validation_matrix"
+      ],
+      "proof": [
+        {
+          "bytes": 474898,
+          "commit": "edfc153789c692d519543bba7b70b190cb751e46",
+          "path": "audit/evidence/lh-run-P09-v1-2026-12-20/coverage_by_item.csv",
+          "sha256": "a2e6ed665780c7274696cc70e8bddecb165ef4c234b80fd6963c56c77e59d4be"
+        },
+        {
+          "bytes": 272,
+          "commit": "edfc153789c692d519543bba7b70b190cb751e46",
+          "path": "audit/evidence/lh-run-P09-v1-2026-12-20/coverage_by_layer.csv",
+          "sha256": "dbcd7734f46400aca789d92e3bf9bb3d89abd9b62042bfa0071f6e5f161743e8"
+        },
+        {
+          "bytes": 4491,
+          "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+          "path": "audit/P02/v2/gate_receipt.json",
+          "sha256": "506b3b76acdf4995e0722904b3fbe16ae013948cd1265181585841bef4488b96"
+        },
+        {
+          "bytes": 98256,
+          "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+          "path": "audit/P03_reconciliation/v1/decision_register.jsonl",
+          "sha256": "5af69056ddbd6a33335f0d76e7f33794efb3d3bb277e4626ba11b1d81ec88588"
+        }
+      ],
+      "record_id": "P10/v1:G4-D05",
+      "requirement": "E2 E6 E9 E10 E11 / Q2 Q5 Q8 Q11 Q14",
+      "result": "3 632 UID dont 158 protégés et 19 ancrages de fixture. G2 v2 reste le parent.",
+      "reversibility": "Faible avec colonnes orthogonales et historique. Toute fusion requiert une preuve d’équivalence et une table de passage.",
+      "revision": "Une preuve directe ou une décision de source justifie une mise à jour versionnée de l’axe concerné.",
+      "scope": "Index G4 et relais P11; qualification par UID, port, instance, profil et observable.",
+      "simulation": "Empêche d’installer une autorité, une loi ou une conservation sur preuve documentaire seule.",
+      "status": "D",
+      "subject": "Inventaire, sélection, exécution et témoin joueur",
+      "uids": []
+    },
+    "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:1": {
+      "decision_mode": "LOGICAL_DELEGATION",
+      "disposition": "APPLY_NORMATIVE",
+      "g5_application": "APPLY_INHERITED_SCOPE",
+      "local_id": "P01-A01",
+      "origin": {
+        "bytes": 98256,
+        "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+        "git_blob": "83cbfaef13ee9bc4d76572475407f249090f5ba9",
+        "index": 1,
+        "index_kind": "line",
+        "path": "audit/P03_reconciliation/v1/decision_register.jsonl",
+        "same_path_and_blob_commits": [
+          "01f0bf3d47806aa5b16a3dccc0cd31b43c23d60d",
+          "08c25f94904aa917fff7cb84f9eb9cfd420159fb",
+          "3a3dff9df55066be1287bedd8a64058341e0e842",
+          "581bd2ed2cb22ae321a51f27fda6fc123234a65b",
+          "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+          "ef2068da6c62b42dce85780c84b568290cdcd2a5"
+        ],
+        "sha256": "5af69056ddbd6a33335f0d76e7f33794efb3d3bb277e4626ba11b1d81ec88588"
+      },
+      "record_id": "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:1",
+      "scope": "UID séparés, immuables, filiation, tombstones, création/extinction et transfert explicite des engagements; pas de clé naturelle ou empreinte de l'état courant.",
+      "source_record": {
+        "action": "RATIFY_SCOPED_KEEP_SOURCE",
+        "alternatives": "Clé naturelle composite (nom, lieu, couche) / Empreinte de contenu ou de propriétés courantes / UID opaque alloué par registre durable / UID dérivé d'une occurrence de naissance stable",
+        "candidate": "Séparer UID de schéma, instance, événement, version et référence de source (page, snapshot, registre, ID local). L'espace d'identité est le monde de filiation; les branches préservent les UID préexistants, les créations divergentes ont une clé de création distincte (namespace de branche ou preuve d'unicité). Jamais de réutilisation après extinction. Création avec événement ou entrée initiale, extinction par tombstone, fusion/scission par événements avec bilan et liens prédécesseur/successeur. Deux conventions ouvertes: nouvel UID pour fusion ou continuation explicite d'un des UID; jamais deux continuateurs du même UID simultanément. Conserver anciennes références et obligations; alias != fusion.",
+        "compatibility": "G1 historique KEEP; appliquer le delta; aucun changement UID, loi historique ou seuil automatique.",
+        "date": "2026-12-15",
+        "decision_mode": "LOGICAL_DELEGATION",
+        "downstream": "P02,P03,P04,P08",
+        "eliminated_scope": "Un changement de prénom réadresse un tirage; deux personnes au même nom fusionnent; fusion d'institutions efface un prêt; branche réutilise un UID pour un autre être. Ces cas invalident le profil, même si rapide.",
+        "evidence": [
+          {
+            "commit": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+            "git_blob_sha": "99ffe95f9ba91129160795cdb47748bdd8c4af3f",
+            "path": "audit/P01/decision_candidates.csv"
+          },
+          {
+            "commit": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+            "git_blob_sha": "5780450f0a2d65dbab5ea6ac804125f37ea409ed",
+            "path": "audit/P01/invariants.json"
+          },
+          {
+            "commit": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+            "git_blob_sha": "557025c14f6473769aac964be143a1d658f11035",
+            "path": "audit/P01/reference_oracle_receipt.json"
+          },
+          {
+            "commit": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+            "git_blob_sha": "89222af9fcbefcdda7830be08bc5fd126f718747",
+            "path": "audit/P01/baseline_probes.json"
+          },
+          {
+            "commit": "e0bfb5a1f76846752f42ff6610413cce8c8ea802",
+            "git_blob_sha": "eac04ca608b3b0bf74a1030a876a03bb3e481cc1",
+            "path": "audit/P03/v2/numeric_rng_protocol.json"
+          }
+        ],
+        "game_justification": "Renommage sans changement de gagnant, dettes persistantes.",
+        "gate_phase": "RATIFIER_INTERFACE",
+        "id": "P01-A01",
+        "invariants": [
+          "I01",
+          "I02",
+          "I03",
+          "I18",
+          "I25"
+        ],
+        "limits": "Normatif borné; preuves locales/documentaires/analytique, non certification moteur/empirique.",
+        "metrics_pre_measure": "Nombre de réutilisations d'identité, références orphelines, altérations de tirages au renommage; coûts de création, résolution et migration; obligations conservées.",
+        "minimal_refutation": "Un changement de prénom réadresse un tirage; deux personnes au même nom fusionnent; fusion d'institutions efface un prêt; branche réutilise un UID pour un autre être. Ces cas invalident le profil, même si rapide.",
+        "necessity": "E4 et D01; renommage et homonymie réfutent clés naturelles. Maintenir UID existants.",
+        "open_residual": {
+          "consumers": "P03/P04/P08",
+          "scope": "émission UID, continuation de fusion",
+          "status": "A"
+        },
+        "original_status": "R_A_NON_RATIFIE",
+        "parents": "35h §12.2, §14; P00 C02,C05,C11",
+        "parents_commits": {
+          "G1": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+          "G2": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+          "P03": "e0bfb5a1f76846752f42ff6610413cce8c8ea802",
+          "P03b": "080ee489282d1237e1f4dea136e9004da2dd7564",
+          "P04": "2e7a104349191e543ad5aaa5e89c81e4b0774319"
+        },
+        "requirements": "E1,E3,E4,E6,E7,E10,E11",
+        "retained_options": "Clé naturelle composite (nom, lieu, couche) / Empreinte de contenu ou de propriétés courantes / UID opaque alloué par registre durable / UID dérivé d'une occurrence de naissance stable",
+        "revision_condition": "Un changement de prénom réadresse un tirage; deux personnes au même nom fusionnent; fusion d'institutions efface un prêt; branche réutilise un UID pour un autre être. Ces cas invalident le profil, même si rapide.",
+        "scope": "UID séparés, immuables, filiation, tombstones, création/extinction et transfert explicite des engagements; pas de clé naturelle ou empreinte de l'état courant.",
+        "simulation_justification": "E4 et D01; renommage et homonymie réfutent clés naturelles. Maintenir UID existants.",
+        "source": "Q3,Q7,Q8,Q12",
+        "status": "D",
+        "subject": "Identités, création, fusion, scission et extinction",
+        "threshold_or_gate": "0 réutilisation, 0 perte d'engagement, 0 divergence au renommage purement cosmétique; coûts à mesurer."
+      },
+      "status": "D",
+      "subject": "Identités, création, fusion, scission et extinction"
+    },
+    "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:12": {
+      "decision_mode": "LOGICAL_DELEGATION",
+      "disposition": "APPLY_NORMATIVE",
+      "g5_application": "APPLY_INHERITED_SCOPE",
+      "local_id": "P01-A12",
+      "origin": {
+        "bytes": 98256,
+        "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+        "git_blob": "83cbfaef13ee9bc4d76572475407f249090f5ba9",
+        "index": 12,
+        "index_kind": "line",
+        "path": "audit/P03_reconciliation/v1/decision_register.jsonl",
+        "same_path_and_blob_commits": [
+          "01f0bf3d47806aa5b16a3dccc0cd31b43c23d60d",
+          "08c25f94904aa917fff7cb84f9eb9cfd420159fb",
+          "3a3dff9df55066be1287bedd8a64058341e0e842",
+          "581bd2ed2cb22ae321a51f27fda6fc123234a65b",
+          "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+          "ef2068da6c62b42dce85780c84b568290cdcd2a5"
+        ],
+        "sha256": "5af69056ddbd6a33335f0d76e7f33794efb3d3bb277e4626ba11b1d81ec88588"
+      },
+      "record_id": "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:12",
+      "scope": "Manifeste versionne données, loi, protocole, résolution, ordre, numérique, RNG et sérialisation; correction, migration et changement de loi distingués. Extension indépendante préserve hors cône déclaré. Historique/branches conservés.",
+      "source_record": {
+        "action": "RATIFY_SCOPED_KEEP_SOURCE",
+        "alternatives": "Écrasement à la dernière version / Moteur et données gelés par monde / Migration explicite format compatible + tests d'équivalence / Branche de révision sémantique, ancien monde préservé",
+        "candidate": "Manifeste versionne schémas, modèle/algorithmes, données et paramètres, unités/arrondis, solveurs, RNG/distributions, ordre de conflits, politique de résolution, sérialisation et environnement requis. Différencier correctif équivalent, migration de représentation/format, révision de loi et événement interne de monde. Pour extension indépendante, test de non-interférence sur domaine non affecté par dépendances et même protocole déclaré; sinon expliciter divergence. Conserver anciennes références, livre, contraintes et branches; pas de promesse universelle de fermeture nulle. A: durée de maintien des anciens moteurs, stratégie de compaction et format, à mesurer.",
+        "compatibility": "G1 historique KEEP; appliquer le delta; aucun changement UID, loi historique ou seuil automatique.",
+        "date": "2026-12-15",
+        "decision_mode": "LOGICAL_DELEGATION",
+        "downstream": "P02,P03,P04,P05,P08",
+        "eliminated_scope": "Migration change le titulaire d'un office; nouveau kernel déplace les tirages des anciens; données de départ corrigées en place; arrondi perd un solde.",
+        "evidence": [
+          {
+            "commit": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+            "git_blob_sha": "99ffe95f9ba91129160795cdb47748bdd8c4af3f",
+            "path": "audit/P01/decision_candidates.csv"
+          },
+          {
+            "commit": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+            "git_blob_sha": "5780450f0a2d65dbab5ea6ac804125f37ea409ed",
+            "path": "audit/P01/invariants.json"
+          },
+          {
+            "commit": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+            "git_blob_sha": "557025c14f6473769aac964be143a1d658f11035",
+            "path": "audit/P01/reference_oracle_receipt.json"
+          },
+          {
+            "commit": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+            "git_blob_sha": "89222af9fcbefcdda7830be08bc5fd126f718747",
+            "path": "audit/P01/baseline_probes.json"
+          },
+          {
+            "commit": "e0bfb5a1f76846752f42ff6610413cce8c8ea802",
+            "git_blob_sha": "eac04ca608b3b0bf74a1030a876a03bb3e481cc1",
+            "path": "audit/P03/v2/numeric_rng_protocol.json"
+          },
+          {
+            "commit": "080ee489282d1237e1f4dea136e9004da2dd7564",
+            "git_blob_sha": "54c49e9d49d90626cabe74f515652143101478c0",
+            "path": "audit/P03_b/b2_2/rng_receipt.json"
+          }
+        ],
+        "game_justification": "Sauvegarde/extension conserve engagements et enquêtes.",
+        "gate_phase": "RATIFIER_INTERFACE",
+        "id": "P01-A12",
+        "invariants": [
+          "I02",
+          "I08",
+          "I13",
+          "I18",
+          "I25"
+        ],
+        "limits": "Normatif borné; preuves locales/documentaires/analytique, non certification moteur/empirique.",
+        "metrics_pre_measure": "Perte d'identité, engagement, bilans et échéances à migration; byte replay à version fixe; divergences hors domaine causal; coût de conservation des moteurs et transformations.",
+        "minimal_refutation": "Migration change le titulaire d'un office; nouveau kernel déplace les tirages des anciens; données de départ corrigées en place; arrondi perd un solde.",
+        "necessity": "E4/E11; KAT ne prouve pas distributions; changement profil modifie bits.",
+        "open_residual": {
+          "consumers": "P08/P09/P11",
+          "scope": "format, maintien versions, compaction et coûts",
+          "status": "A"
+        },
+        "original_status": "R_A_NON_RATIFIE",
+        "parents": "35h §12.2,§12.4,§12.7,§12.10; étude Q12; P00 C07,C10",
+        "parents_commits": {
+          "G1": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+          "G2": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+          "P03": "e0bfb5a1f76846752f42ff6610413cce8c8ea802",
+          "P03b": "080ee489282d1237e1f4dea136e9004da2dd7564",
+          "P04": "2e7a104349191e543ad5aaa5e89c81e4b0774319"
+        },
+        "requirements": "E1,E4,E6,E7,E10,E11",
+        "retained_options": "Écrasement à la dernière version / Moteur et données gelés par monde / Migration explicite format compatible + tests d'équivalence / Branche de révision sémantique, ancien monde préservé",
+        "revision_condition": "Migration change le titulaire d'un office; nouveau kernel déplace les tirages des anciens; données de départ corrigées en place; arrondi perd un solde.",
+        "scope": "Manifeste versionne données, loi, protocole, résolution, ordre, numérique, RNG et sérialisation; correction, migration et changement de loi distingués. Extension indépendante préserve hors cône déclaré. Historique/branches conservés.",
+        "simulation_justification": "E4/E11; KAT ne prouve pas distributions; changement profil modifie bits.",
+        "source": "Q2,Q3,Q7,Q8,Q12",
+        "status": "D",
+        "subject": "Compatibilité des versions et extension",
+        "threshold_or_gate": "0 perte canonique ou silencieuse; 0 migration destructive sous étiquette compatible; 0 réécriture du passé dans branche source."
+      },
+      "status": "D",
+      "subject": "Compatibilité des versions et extension"
+    },
+    "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:13": {
+      "decision_mode": "LOGICAL_DELEGATION",
+      "disposition": "APPLY_NORMATIVE",
+      "g5_application": "APPLY_INHERITED_SCOPE",
+      "local_id": "P01-A13",
+      "origin": {
+        "bytes": 98256,
+        "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+        "git_blob": "83cbfaef13ee9bc4d76572475407f249090f5ba9",
+        "index": 13,
+        "index_kind": "line",
+        "path": "audit/P03_reconciliation/v1/decision_register.jsonl",
+        "same_path_and_blob_commits": [
+          "01f0bf3d47806aa5b16a3dccc0cd31b43c23d60d",
+          "08c25f94904aa917fff7cb84f9eb9cfd420159fb",
+          "3a3dff9df55066be1287bedd8a64058341e0e842",
+          "581bd2ed2cb22ae321a51f27fda6fc123234a65b",
+          "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+          "ef2068da6c62b42dce85780c84b568290cdcd2a5"
+        ],
+        "sha256": "5af69056ddbd6a33335f0d76e7f33794efb3d3bb277e4626ba11b1d81ec88588"
+      },
+      "record_id": "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:13",
+      "scope": "Lecture passive sans effet sur futur à livre/politique fixés; R0 replay, R1 exact, R2 fort si commutation, faible seulement sous seuils joints ET interventionnels préenregistrés. Autorité/résidu transférés atomiquement.",
+      "source_record": {
+        "action": "RATIFY_SCOPED_KEEP_SOURCE",
+        "alternatives": "Micromonde entièrement déterminé, projection pure / Latents définis par oracle adressé et contraintes, raffinement déterministe / Réalisation conditionnelle à politique de résolution explicite et indépendante des requêtes / Génération déclenchée directement par observation UI",
+        "candidate": "Trois niveaux: R0 rejouabilité byte-exact à protocole fixé; R1 mêmes engagements, UID ancrés, obligations et bilans exacts pour tout changement de représentation; R2 identité forte de réalisation/futur si la projection commute avec la transition et les actions, sinon R2-faible = équivalence statistique ET interventionnelle pré-enregistrée entre politiques de résolution, jamais licence de réécrire R1. Une lecture passive ne modifie ni état ni tirages ni planificateur ni future réalisation sous même politique; peut retourner inconnu, vue d'un fait engagé ou aperçu hypothétique non autoritatif. Un acte matériel d'observation consomme ressources, transmet info et peut légitimement changer le futur. Promotion déclenchée par nécessité causale/contrat de monde, pas caméra. Voir epistemic_contract.md pour formalisation et sélection adaptative.",
+        "compatibility": "G1 historique KEEP; appliquer le delta; aucun changement UID, loi historique ou seuil automatique.",
+        "date": "2026-12-15",
+        "decision_mode": "LOGICAL_DELEGATION",
+        "downstream": "P03,P04,P07,P08,P09",
+        "eliminated_scope": "Cohorte de 2, un malade: inspecter A tire sa maladie; inspecter B d'abord change le futur de A à mêmes actions. Une population conserve sa moyenne mais perd corrélation soins/maladie, donc intervention devient biaisée. Un prêt engagé est perdu en démotion.",
+        "evidence": [
+          {
+            "commit": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+            "git_blob_sha": "99ffe95f9ba91129160795cdb47748bdd8c4af3f",
+            "path": "audit/P01/decision_candidates.csv"
+          },
+          {
+            "commit": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+            "git_blob_sha": "5780450f0a2d65dbab5ea6ac804125f37ea409ed",
+            "path": "audit/P01/invariants.json"
+          },
+          {
+            "commit": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+            "git_blob_sha": "557025c14f6473769aac964be143a1d658f11035",
+            "path": "audit/P01/reference_oracle_receipt.json"
+          },
+          {
+            "commit": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+            "git_blob_sha": "89222af9fcbefcdda7830be08bc5fd126f718747",
+            "path": "audit/P01/baseline_probes.json"
+          },
+          {
+            "commit": "2e7a104349191e543ad5aaa5e89c81e4b0774319",
+            "git_blob_sha": "44eaaa9442ff877935c2d665628564be34b9fe7b",
+            "path": "audit/P04/reported_results_receipt.json"
+          },
+          {
+            "commit": "2e7a104349191e543ad5aaa5e89c81e4b0774319",
+            "git_blob_sha": "d637bbe6823f29041e5dcf5a33c06f007e902424",
+            "path": "audit/P04/routing_receipt.json"
+          }
+        ],
+        "game_justification": "Clic sans effet; enquête active peut changer le futur.",
+        "gate_phase": "RATIFIER_INTERFACE",
+        "id": "P01-A13",
+        "invariants": [
+          "I07",
+          "I08",
+          "I10",
+          "I11",
+          "I13",
+          "I14",
+          "I23",
+          "I28"
+        ],
+        "limits": "Normatif borné; preuves locales/documentaires/analytique, non certification moteur/empirique.",
+        "metrics_pre_measure": "Écart de faits/identités et résidus; divergence de futur à livre identique sous lectures passives; distance de distributions jointes et réponses aux interventions; événements rares; coût et latence.",
+        "minimal_refutation": "Cohorte de 2, un malade: inspecter A tire sa maladie; inspecter B d'abord change le futur de A à mêmes actions. Une population conserve sa moyenne mais perd corrélation soins/maladie, donc intervention devient biaisée. Un prêt engagé est perdu en démotion.",
+        "necessity": "E1/E4/E6/E7 et contre-exemple analytique P04 marges égales effets 100/50/0; témoin observation rapporté.",
+        "open_residual": {
+          "consumers": "P04/P07/P08",
+          "scope": "suffisance R2, seuils/hystérésis, lift et coûts",
+          "status": "A"
+        },
+        "original_status": "R_A_NON_RATIFIE",
+        "parents": "35h §12.5,§12.9–12.10; étude Q8,Q15; P00 E6 et observation locale",
+        "parents_commits": {
+          "G1": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+          "G2": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+          "P03": "e0bfb5a1f76846752f42ff6610413cce8c8ea802",
+          "P03b": "080ee489282d1237e1f4dea136e9004da2dd7564",
+          "P04": "2e7a104349191e543ad5aaa5e89c81e4b0774319"
+        },
+        "requirements": "E1,E2,E4,E6,E7,E8,E9,E10,E11",
+        "retained_options": "Micromonde entièrement déterminé, projection pure / Latents définis par oracle adressé et contraintes, raffinement déterministe / Réalisation conditionnelle à politique de résolution explicite et indépendante des requêtes / Génération déclenchée directement par observation UI",
+        "revision_condition": "Cohorte de 2, un malade: inspecter A tire sa maladie; inspecter B d'abord change le futur de A à mêmes actions. Une population conserve sa moyenne mais perd corrélation soins/maladie, donc intervention devient biaisée. Un prêt engagé est perdu en démotion.",
+        "scope": "Lecture passive sans effet sur futur à livre/politique fixés; R0 replay, R1 exact, R2 fort si commutation, faible seulement sous seuils joints ET interventionnels préenregistrés. Autorité/résidu transférés atomiquement.",
+        "simulation_justification": "E1/E4/E6/E7 et contre-exemple analytique P04 marges égales effets 100/50/0; témoin observation rapporté.",
+        "source": "Q3,Q4,Q7,Q8,Q15",
+        "status": "D",
+        "subject": "Neutralité, résolution et génération à la demande (Q15)",
+        "threshold_or_gate": "0 différence d'engagement, identité, bilan exact ou futur sous seules lectures passives à protocole et politique fixés. Seuils statistiques/causaux à fixer avant mesure (A); ne pas déclarer équivalence si inconnus."
+      },
+      "status": "D",
+      "subject": "Neutralité, résolution et génération à la demande (Q15)"
+    },
+    "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:2": {
+      "decision_mode": "LOGICAL_DELEGATION",
+      "disposition": "APPLY_NORMATIVE",
+      "g5_application": "APPLY_INHERITED_SCOPE",
+      "local_id": "P01-A02",
+      "origin": {
+        "bytes": 98256,
+        "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+        "git_blob": "83cbfaef13ee9bc4d76572475407f249090f5ba9",
+        "index": 2,
+        "index_kind": "line",
+        "path": "audit/P03_reconciliation/v1/decision_register.jsonl",
+        "same_path_and_blob_commits": [
+          "01f0bf3d47806aa5b16a3dccc0cd31b43c23d60d",
+          "08c25f94904aa917fff7cb84f9eb9cfd420159fb",
+          "3a3dff9df55066be1287bedd8a64058341e0e842",
+          "581bd2ed2cb22ae321a51f27fda6fc123234a65b",
+          "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+          "ef2068da6c62b42dce85780c84b568290cdcd2a5"
+        ],
+        "sha256": "5af69056ddbd6a33335f0d76e7f33794efb3d3bb277e4626ba11b1d81ec88588"
+      },
+      "record_id": "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:2",
+      "scope": "Objet/relation/processus/agrégat/vue typés selon rôle; une vue ne détient pas une seconde valeur canonique; couche et résolution distinctes.",
+      "source_record": {
+        "action": "RATIFY_SCOPED_KEEP_SOURCE",
+        "alternatives": "Tout objet autonome, y compris relations et indices / Seulement faits et processus; reconstruire objets et agrégats / Ontologie typée sémantiquement, représentation libre / Collectifs toujours objets emboîtés par couche",
+        "candidate": "Objet si porteur d'identité et d'état/engagement autonome; relation typée n-aire, éventuellement porteuse d'engagement propre; processus = dynamique avec état mémoire uniquement si nécessaire, échéance et ports; agrégat de représentation = propriétaire du résidu représenté, pas automatiquement acteur; agrégat institutionnel = objet si mandat, compte ou continuité propre; vue = projection sans seconde autorité. Une publication d'indice est un nouvel événement/fait de publication, pas une écriture dans l'état mesuré. Les six couches sont des portées de jeu, le commun n'est pas une septième couche. Aucun type de stockage déduit.",
+        "compatibility": "G1 historique KEEP; appliquer le delta; aucun changement UID, loi historique ou seuil automatique.",
+        "date": "2026-12-15",
+        "decision_mode": "LOGICAL_DELEGATION",
+        "downstream": "P02,P04,P05,P06",
+        "eliminated_scope": "Un total de population est écrit indépendamment de ses composants; une société sans actif ni obligation est matérialisée seulement pour affichage; un droit est rangé dans l'objet et effacé à son transfert.",
+        "evidence": [
+          {
+            "commit": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+            "git_blob_sha": "99ffe95f9ba91129160795cdb47748bdd8c4af3f",
+            "path": "audit/P01/decision_candidates.csv"
+          },
+          {
+            "commit": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+            "git_blob_sha": "5780450f0a2d65dbab5ea6ac804125f37ea409ed",
+            "path": "audit/P01/invariants.json"
+          },
+          {
+            "commit": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+            "git_blob_sha": "557025c14f6473769aac964be143a1d658f11035",
+            "path": "audit/P01/reference_oracle_receipt.json"
+          },
+          {
+            "commit": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+            "git_blob_sha": "89222af9fcbefcdda7830be08bc5fd126f718747",
+            "path": "audit/P01/baseline_probes.json"
+          },
+          {
+            "commit": "2e7a104349191e543ad5aaa5e89c81e4b0774319",
+            "git_blob_sha": "d637bbe6823f29041e5dcf5a33c06f007e902424",
+            "path": "audit/P04/routing_receipt.json"
+          },
+          {
+            "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+            "path": "audit/P02/v2/gate_receipt.json"
+          }
+        ],
+        "game_justification": "Un indice ne crée pas une seconde ressource; institutions adressables.",
+        "gate_phase": "RATIFIER_INTERFACE",
+        "id": "P01-A02",
+        "invariants": [
+          "I04",
+          "I05",
+          "I06",
+          "I14"
+        ],
+        "limits": "Normatif borné; preuves locales/documentaires/analytique, non certification moteur/empirique.",
+        "metrics_pre_measure": "Objets sans état autonome; duplications de valeur; relations orphelines; conservation des engagements; coût des requêtes, des liens et de la matérialisation.",
+        "minimal_refutation": "Un total de population est écrit indépendamment de ses composants; une société sans actif ni obligation est matérialisée seulement pour affichage; un droit est rangé dans l'objet et effacé à son transfert.",
+        "necessity": "E3/E6/E8 excluent doublon de stock et emboîtement universel; institution porteuse d'engagement autonome possible.",
+        "open_residual": {
+          "consumers": "P04/P05/P08",
+          "scope": "stockage et matérialisation par famille",
+          "status": "A"
+        },
+        "original_status": "R_A_NON_RATIFIE",
+        "parents": "35h §12.2, §12.8–12.10; étude Q3,Q8; P00 C05",
+        "parents_commits": {
+          "G1": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+          "G2": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+          "P03": "e0bfb5a1f76846752f42ff6610413cce8c8ea802",
+          "P03b": "080ee489282d1237e1f4dea136e9004da2dd7564",
+          "P04": "2e7a104349191e543ad5aaa5e89c81e4b0774319"
+        },
+        "requirements": "E1,E3,E5,E6,E8,E10,E11,E12",
+        "retained_options": "Tout objet autonome, y compris relations et indices / Seulement faits et processus; reconstruire objets et agrégats / Ontologie typée sémantiquement, représentation libre / Collectifs toujours objets emboîtés par couche",
+        "revision_condition": "Un total de population est écrit indépendamment de ses composants; une société sans actif ni obligation est matérialisée seulement pour affichage; un droit est rangé dans l'objet et effacé à son transfert.",
+        "scope": "Objet/relation/processus/agrégat/vue typés selon rôle; une vue ne détient pas une seconde valeur canonique; couche et résolution distinctes.",
+        "simulation_justification": "E3/E6/E8 excluent doublon de stock et emboîtement universel; institution porteuse d'engagement autonome possible.",
+        "source": "Q2,Q3,Q8",
+        "status": "D",
+        "subject": "Ontologie: objet, relation, processus, agrégat, vue",
+        "threshold_or_gate": "0 vue dotée d'un second état canonique pour la même variable; 0 engagement perdu; coût comparatif ouvert."
+      },
+      "status": "D",
+      "subject": "Ontologie: objet, relation, processus, agrégat, vue"
+    },
+    "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:27": {
+      "decision_mode": "LOGICAL_DELEGATION",
+      "disposition": "APPLY_NORMATIVE",
+      "g5_application": "APPLY_INHERITED_SCOPE",
+      "local_id": "P03R-D05",
+      "origin": {
+        "bytes": 98256,
+        "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+        "git_blob": "83cbfaef13ee9bc4d76572475407f249090f5ba9",
+        "index": 27,
+        "index_kind": "line",
+        "path": "audit/P03_reconciliation/v1/decision_register.jsonl",
+        "same_path_and_blob_commits": [
+          "01f0bf3d47806aa5b16a3dccc0cd31b43c23d60d",
+          "08c25f94904aa917fff7cb84f9eb9cfd420159fb",
+          "3a3dff9df55066be1287bedd8a64058341e0e842",
+          "581bd2ed2cb22ae321a51f27fda6fc123234a65b",
+          "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+          "ef2068da6c62b42dce85780c84b568290cdcd2a5"
+        ],
+        "sha256": "5af69056ddbd6a33335f0d76e7f33794efb3d3bb277e4626ba11b1d81ec88588"
+      },
+      "record_id": "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:27",
+      "scope": "Checkpoint conserve état/journal, ancres, résidus, échéances, occurrences, hazard résiduel, âge actif et versions. Rollback avant commit, notification après. Lecture passive non causale.",
+      "source_record": {
+        "alternatives": "crash réel, distribution, R2, autorité d'instance",
+        "compatibility": "Sources KEEP, profil neuf isolé.",
+        "date": "2026-12-15",
+        "decision_mode": "LOGICAL_DELEGATION",
+        "evidence": [
+          {
+            "commit": "080ee489282d1237e1f4dea136e9004da2dd7564",
+            "git_blob_sha": "d0e77848b3f706a5fa39ce0dd9d549e6de4473a1",
+            "path": "audit/P03_b/b2_2/interface_probe_receipt.json"
+          },
+          {
+            "commit": "080ee489282d1237e1f4dea136e9004da2dd7564",
+            "git_blob_sha": "7a9aa25a2dc76e508b244de112f1559f4fd07bd1",
+            "path": "audit/P03_b/b2_3/coupling_solver_contract.json"
+          },
+          {
+            "commit": "2e7a104349191e543ad5aaa5e89c81e4b0774319",
+            "git_blob_sha": "44eaaa9442ff877935c2d665628564be34b9fe7b",
+            "path": "audit/P04/reported_results_receipt.json"
+          }
+        ],
+        "game_justification": "Conséquences, échéances, chances et engagements indépendants de l'ordre technique ou d'une migration invisible.",
+        "id": "P03R-D05",
+        "limits": "Contrat de référence; production/D3/R2 non certifiées",
+        "necessity": "E4/E6/E7; b2.2 snapshot fixture et b2.3 contrat; P04 rapport-only, propriété découle du mandat.",
+        "open_residual": {
+          "scope": "crash réel, distribution, R2, autorité d'instance",
+          "status": "A"
+        },
+        "parents_commits": {
+          "G1": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+          "G2": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+          "P03": "e0bfb5a1f76846752f42ff6610413cce8c8ea802",
+          "P03b": "080ee489282d1237e1f4dea136e9004da2dd7564",
+          "P04": "2e7a104349191e543ad5aaa5e89c81e4b0774319"
+        },
+        "requirements": [
+          "E1",
+          "E4",
+          "E6",
+          "E8",
+          "E10",
+          "E11"
+        ],
+        "revision_condition": "Nouvelle contre-preuve dure ou profil mieux justifié; migration versionnée.",
+        "scope": "Checkpoint conserve état/journal, ancres, résidus, échéances, occurrences, hazard résiduel, âge actif et versions. Rollback avant commit, notification après. Lecture passive non causale.",
+        "simulation_justification": "E4/E6/E7; b2.2 snapshot fixture et b2.3 contrat; P04 rapport-only, propriété découle du mandat.",
+        "status": "D",
+        "subject": "Reprise et observation"
+      },
+      "status": "D",
+      "subject": "Reprise et observation"
+    }
+  },
+  "integration_base": "549ba254d275304431868a4dfdb1e0de7c15f8cb",
+  "locked_inputs_verified": 774,
+  "ports": [
+    {
+      "definition": {
+        "profile": "view",
+        "source_id": "35a:variables:ville.etat_des_reseaux",
+        "uid": "p02:a0d471cce587ed78"
+      },
+      "evidence": {
+        "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+        "key": "p02:d4320e7a55dbe349",
+        "path": "audit/P03_reconciliation/v1/mechanism_scheduler_matrix.jsonl"
+      },
+      "id": "p02:d4320e7a55dbe349:projections:2",
+      "instance_binding": "OPEN",
+      "mechanism_uid": "p02:d4320e7a55dbe349",
+      "owner_candidate": "propriétaire ou exploitant du composant/canal",
+      "production_commit": null,
+      "qualification": "DECLARED_CANDIDATE",
+      "role": "projections"
+    },
+    {
+      "definition": {
+        "profile": "view",
+        "source_id": "35a:variables:ville.etat_des_reseaux",
+        "uid": "p02:a0d471cce587ed78"
+      },
+      "evidence": {
+        "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+        "key": "p02:d4320b7a55dbde30",
+        "path": "audit/P03_reconciliation/v1/mechanism_scheduler_matrix.jsonl"
+      },
+      "id": "p02:d4320b7a55dbde30:projections:2",
+      "instance_binding": "OPEN",
+      "mechanism_uid": "p02:d4320b7a55dbde30",
+      "owner_candidate": "gestionnaire de l'actif et atelier mandaté",
+      "production_commit": null,
+      "qualification": "DECLARED_CANDIDATE",
+      "role": "projections"
+    },
+    {
+      "definition": {
+        "profile": "graph",
+        "source_id": "35a:variables:commun.engagements",
+        "uid": "p02:0e51afcfd1890036"
+      },
+      "evidence": {
+        "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+        "key": "p02:d4359a7a55df0704",
+        "path": "audit/P03_reconciliation/v1/mechanism_scheduler_matrix.jsonl"
+      },
+      "id": "p02:d4359a7a55df0704:reads:2",
+      "instance_binding": "OPEN",
+      "mechanism_uid": "p02:d4359a7a55df0704",
+      "owner_candidate": "parties et registre de contrat / droit compétent",
+      "production_commit": null,
+      "qualification": "DECLARED_CANDIDATE",
+      "role": "reads"
+    },
+    {
+      "definition": {
+        "profile": "graph",
+        "source_id": "35a:variables:commun.engagements",
+        "uid": "p02:0e51afcfd1890036"
+      },
+      "evidence": {
+        "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+        "key": "p02:d4359a7a55df0704",
+        "path": "audit/P03_reconciliation/v1/mechanism_scheduler_matrix.jsonl"
+      },
+      "id": "p02:d4359a7a55df0704:writes:1",
+      "instance_binding": "OPEN",
+      "mechanism_uid": "p02:d4359a7a55df0704",
+      "owner_candidate": "parties et registre de contrat / droit compétent",
+      "production_commit": null,
+      "qualification": "DECLARED_CANDIDATE",
+      "role": "writes"
+    },
+    {
+      "definition": {
+        "profile": "graph",
+        "source_id": "35a:variables:commun.engagements",
+        "uid": "p02:0e51afcfd1890036"
+      },
+      "evidence": {
+        "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+        "key": "p02:d4359d7a55df0c1d",
+        "path": "audit/P03_reconciliation/v1/mechanism_scheduler_matrix.jsonl"
+      },
+      "id": "p02:d4359d7a55df0c1d:writes:2",
+      "instance_binding": "OPEN",
+      "mechanism_uid": "p02:d4359d7a55df0c1d",
+      "owner_candidate": "opérateur marché, comptes et inventaire des parties",
+      "production_commit": null,
+      "qualification": "DECLARED_CANDIDATE",
+      "role": "writes"
+    },
+    {
+      "definition": {
+        "profile": "graph",
+        "source_id": "35a:variables:commun.engagements",
+        "uid": "p02:0e51afcfd1890036"
+      },
+      "evidence": {
+        "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+        "key": "p02:d4359c7a55df0a6a",
+        "path": "audit/P03_reconciliation/v1/mechanism_scheduler_matrix.jsonl"
+      },
+      "id": "p02:d4359c7a55df0a6a:reads:1",
+      "instance_binding": "OPEN",
+      "mechanism_uid": "p02:d4359c7a55df0a6a",
+      "owner_candidate": "registre de l'instrument et autorités des comptes",
+      "production_commit": null,
+      "qualification": "DECLARED_CANDIDATE",
+      "role": "reads"
+    },
+    {
+      "definition": {
+        "profile": "graph",
+        "source_id": "35a:variables:commun.engagements",
+        "uid": "p02:0e51afcfd1890036"
+      },
+      "evidence": {
+        "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+        "key": "p02:d4359c7a55df0a6a",
+        "path": "audit/P03_reconciliation/v1/mechanism_scheduler_matrix.jsonl"
+      },
+      "id": "p02:d4359c7a55df0a6a:writes:4",
+      "instance_binding": "OPEN",
+      "mechanism_uid": "p02:d4359c7a55df0a6a",
+      "owner_candidate": "registre de l'instrument et autorités des comptes",
+      "production_commit": null,
+      "qualification": "DECLARED_CANDIDATE",
+      "role": "writes"
+    },
+    {
+      "definition": {
+        "profile": "graph",
+        "source_id": "35a:variables:commun.affaires_en_instance",
+        "uid": "p02:3f39616a4b90fca7"
+      },
+      "evidence": {
+        "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+        "key": "p02:d4358f7a55def453",
+        "path": "audit/P03_reconciliation/v1/mechanism_scheduler_matrix.jsonl"
+      },
+      "id": "p02:d4358f7a55def453:writes:1",
+      "instance_binding": "OPEN",
+      "mechanism_uid": "p02:d4358f7a55def453",
+      "owner_candidate": "juridiction compétente, registre de droits et parties",
+      "production_commit": null,
+      "qualification": "DECLARED_CANDIDATE",
+      "role": "writes"
+    },
+    {
+      "definition": {
+        "profile": "graph",
+        "source_id": "35a:variables:commun.membres[collectif]",
+        "uid": "p02:979224b8110e7840"
+      },
+      "evidence": {
+        "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+        "key": "p02:d4358e7a55def2a0",
+        "path": "audit/P03_reconciliation/v1/mechanism_scheduler_matrix.jsonl"
+      },
+      "id": "p02:d4358e7a55def2a0:reads:1",
+      "instance_binding": "OPEN",
+      "mechanism_uid": "p02:d4358e7a55def2a0",
+      "owner_candidate": "registre de l'institution et titulaires légitimes",
+      "production_commit": null,
+      "qualification": "DECLARED_CANDIDATE",
+      "role": "reads"
+    },
+    {
+      "definition": {
+        "profile": "graph",
+        "source_id": "35a:variables:commun.membres[collectif]",
+        "uid": "p02:979224b8110e7840"
+      },
+      "evidence": {
+        "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+        "key": "p02:d4358e7a55def2a0",
+        "path": "audit/P03_reconciliation/v1/mechanism_scheduler_matrix.jsonl"
+      },
+      "id": "p02:d4358e7a55def2a0:writes:1",
+      "instance_binding": "OPEN",
+      "mechanism_uid": "p02:d4358e7a55def2a0",
+      "owner_candidate": "registre de l'institution et titulaires légitimes",
+      "production_commit": null,
+      "qualification": "DECLARED_CANDIDATE",
+      "role": "writes"
+    },
+    {
+      "definition": {
+        "profile": "graph",
+        "source_id": "35a:variables:commun.membres[collectif]",
+        "uid": "p02:979224b8110e7840"
+      },
+      "evidence": {
+        "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+        "key": "p02:d42b867a55d69083",
+        "path": "audit/P03_reconciliation/v1/mechanism_scheduler_matrix.jsonl"
+      },
+      "id": "p02:d42b867a55d69083:reads:5",
+      "instance_binding": "OPEN",
+      "mechanism_uid": "p02:d42b867a55d69083",
+      "owner_candidate": "personne, registre de localisation et collectif d'accueil",
+      "production_commit": null,
+      "qualification": "DECLARED_CANDIDATE",
+      "role": "reads"
+    },
+    {
+      "definition": {
+        "profile": "graph",
+        "source_id": "35a:variables:commun.membres[collectif]",
+        "uid": "p02:979224b8110e7840"
+      },
+      "evidence": {
+        "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+        "key": "p02:d42b867a55d69083",
+        "path": "audit/P03_reconciliation/v1/mechanism_scheduler_matrix.jsonl"
+      },
+      "id": "p02:d42b867a55d69083:writes:4",
+      "instance_binding": "OPEN",
+      "mechanism_uid": "p02:d42b867a55d69083",
+      "owner_candidate": "personne, registre de localisation et collectif d'accueil",
+      "production_commit": null,
+      "qualification": "DECLARED_CANDIDATE",
+      "role": "writes"
+    },
+    {
+      "definition": {
+        "profile": "graph",
+        "source_id": "35a:variables:commun.affaires_en_instance",
+        "uid": "p02:3f39616a4b90fca7"
+      },
+      "evidence": {
+        "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+        "key": "p02:d42b8b7a55d69902",
+        "path": "audit/P03_reconciliation/v1/mechanism_scheduler_matrix.jsonl"
+      },
+      "id": "p02:d42b8b7a55d69902:writes:2",
+      "instance_binding": "OPEN",
+      "mechanism_uid": "p02:d42b8b7a55d69902",
+      "owner_candidate": "acteurs engagés, détenteurs de moyens et autorités de protection",
+      "production_commit": null,
+      "qualification": "DECLARED_CANDIDATE",
+      "role": "writes"
+    },
+    {
+      "definition": {
+        "profile": "graph",
+        "source_id": "35a:variables:commun.engagements",
+        "uid": "p02:0e51afcfd1890036"
+      },
+      "evidence": {
+        "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+        "key": "p02:d42b8b7a55d69902",
+        "path": "audit/P03_reconciliation/v1/mechanism_scheduler_matrix.jsonl"
+      },
+      "id": "p02:d42b8b7a55d69902:writes:3",
+      "instance_binding": "OPEN",
+      "mechanism_uid": "p02:d42b8b7a55d69902",
+      "owner_candidate": "acteurs engagés, détenteurs de moyens et autorités de protection",
+      "production_commit": null,
+      "qualification": "DECLARED_CANDIDATE",
+      "role": "writes"
+    },
+    {
+      "definition": {
+        "profile": "graph",
+        "source_id": "35a:variables:commun.engagements",
+        "uid": "p02:0e51afcfd1890036"
+      },
+      "evidence": {
+        "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+        "key": "p02:d42b8c7a55d69ab5",
+        "path": "audit/P03_reconciliation/v1/mechanism_scheduler_matrix.jsonl"
+      },
+      "id": "p02:d42b8c7a55d69ab5:reads:4",
+      "instance_binding": "OPEN",
+      "mechanism_uid": "p02:d42b8c7a55d69ab5",
+      "owner_candidate": "registre d'actifs, droits, mandats et succession",
+      "production_commit": null,
+      "qualification": "DECLARED_CANDIDATE",
+      "role": "reads"
+    },
+    {
+      "definition": {
+        "profile": "graph",
+        "source_id": "35a:variables:commun.engagements",
+        "uid": "p02:0e51afcfd1890036"
+      },
+      "evidence": {
+        "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+        "key": "p02:d42b8c7a55d69ab5",
+        "path": "audit/P03_reconciliation/v1/mechanism_scheduler_matrix.jsonl"
+      },
+      "id": "p02:d42b8c7a55d69ab5:writes:3",
+      "instance_binding": "OPEN",
+      "mechanism_uid": "p02:d42b8c7a55d69ab5",
+      "owner_candidate": "registre d'actifs, droits, mandats et succession",
+      "production_commit": null,
+      "qualification": "DECLARED_CANDIDATE",
+      "role": "writes"
+    },
+    {
+      "definition": {
+        "profile": "graph",
+        "source_id": "35a:variables:commun.engagements",
+        "uid": "p02:0e51afcfd1890036"
+      },
+      "evidence": {
+        "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+        "key": "p02:d42b8e7a55d69e1b",
+        "path": "audit/P03_reconciliation/v1/mechanism_scheduler_matrix.jsonl"
+      },
+      "id": "p02:d42b8e7a55d69e1b:writes:2",
+      "instance_binding": "OPEN",
+      "mechanism_uid": "p02:d42b8e7a55d69e1b",
+      "owner_candidate": "autorité locale de coordination et détenteurs de ressources",
+      "production_commit": null,
+      "qualification": "DECLARED_CANDIDATE",
+      "role": "writes"
+    },
+    {
+      "definition": {
+        "profile": "graph",
+        "source_id": "35a:variables:commun.engagements",
+        "uid": "p02:0e51afcfd1890036"
+      },
+      "evidence": {
+        "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+        "key": "p02:e09f75d6f65c9893",
+        "path": "audit/P03_reconciliation/v1/mechanism_scheduler_matrix.jsonl"
+      },
+      "id": "p02:e09f75d6f65c9893:writes:1",
+      "instance_binding": "OPEN",
+      "mechanism_uid": "p02:e09f75d6f65c9893",
+      "owner_candidate": "owner of explicitly referenced ports, authority binding per instance",
+      "production_commit": null,
+      "qualification": "DECLARED_CANDIDATE",
+      "role": "writes"
+    },
+    {
+      "definition": {
+        "consumer": [
+          "P08",
+          "P09"
+        ],
+        "discriminator": "Lier parties, garde, révocation après engagement et clôture idempotente.",
+        "evidence": "authority_matrix.jsonl",
+        "lot": "F/G/D",
+        "missing": "OPEN_INSTANCE_OR_PROJECTION_POLICY",
+        "port": "commun.engagements",
+        "uid": "p02:0e51afcfd1890036"
+      },
+      "evidence": {
+        "commit": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+        "data_row": 2,
+        "path": "audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/open_ports.jsonl"
+      },
+      "id": "P05J:2",
+      "instance_binding": "OPEN",
+      "production_commit": null,
+      "qualification": "DOCUMENTED_OPEN",
+      "role": "OWNER_OR_INPUT_OPEN"
+    },
+    {
+      "definition": {
+        "consumer": [
+          "P08",
+          "P09"
+        ],
+        "discriminator": "Tester compétence contestée, signalement dupliqué et échéance sur un greffe durable.",
+        "evidence": "authority_matrix.jsonl",
+        "lot": "G/Xp",
+        "missing": "OPEN_INSTANCE_OR_PROJECTION_POLICY",
+        "port": "commun.affaires_en_instance",
+        "uid": "p02:3f39616a4b90fca7"
+      },
+      "evidence": {
+        "commit": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+        "data_row": 11,
+        "path": "audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/open_ports.jsonl"
+      },
+      "id": "P05J:11",
+      "instance_binding": "OPEN",
+      "production_commit": null,
+      "qualification": "DOCUMENTED_OPEN",
+      "role": "OWNER_OR_INPUT_OPEN"
+    },
+    {
+      "definition": {
+        "consumer": [
+          "P08",
+          "P09"
+        ],
+        "discriminator": "Tester arrivée sans admission, sortie et relecture d’une version antérieure.",
+        "evidence": "authority_matrix.jsonl",
+        "lot": "D/E/G",
+        "missing": "OPEN_INSTANCE_OR_PROJECTION_POLICY",
+        "port": "commun.membres[collectif]",
+        "uid": "p02:979224b8110e7840"
+      },
+      "evidence": {
+        "commit": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+        "data_row": 18,
+        "path": "audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/open_ports.jsonl"
+      },
+      "id": "P05J:18",
+      "instance_binding": "OPEN",
+      "production_commit": null,
+      "qualification": "DOCUMENTED_OPEN",
+      "role": "OWNER_OR_INPUT_OPEN"
+    },
+    {
+      "definition": {
+        "consumer": [
+          "P08",
+          "P09"
+        ],
+        "discriminator": "Tester deux trajets de même vue mais d’échéances distinctes.",
+        "evidence": "authority_matrix.jsonl",
+        "lot": "H/Xw",
+        "missing": "OPEN_INSTANCE_OR_PROJECTION_POLICY",
+        "port": "ville.etat_des_reseaux",
+        "uid": "p02:a0d471cce587ed78"
+      },
+      "evidence": {
+        "commit": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+        "data_row": 20,
+        "path": "audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/open_ports.jsonl"
+      },
+      "id": "P05J:20",
+      "instance_binding": "OPEN",
+      "production_commit": null,
+      "qualification": "DOCUMENTED_OPEN",
+      "role": "OWNER_OR_INPUT_OPEN"
+    },
+    {
+      "definition": {
+        "consumer": [
+          "P09"
+        ],
+        "discriminator": "counterexample or violation of scoped invariant; resolve real inputs for integration",
+        "lot": "F",
+        "missing": "no qualified function: retain upstream; resolve actual producer, typed inputs, domain, temporal/instance binding and evidence",
+        "port": "commun.engagements",
+        "record_id": "p05j:record:1d185c6fe7f4f2c03407f5ba",
+        "uid": "p02:0e51afcfd1890036"
+      },
+      "evidence": {
+        "commit": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+        "data_row": 271,
+        "path": "audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/open_ports.jsonl"
+      },
+      "id": "P05J:271",
+      "instance_binding": "OPEN",
+      "production_commit": null,
+      "qualification": "DOCUMENTED_OPEN",
+      "role": "OWNER_OR_INPUT_OPEN"
+    },
+    {
+      "definition": {
+        "consumer": [
+          "P09"
+        ],
+        "discriminator": "Supprimer soutien ou quorum : réforme peut échouer malgré mêmes règles.",
+        "lot": "G",
+        "missing": "Loi d’instance, limites de domaine, unités et provenance à qualifier.",
+        "port": "function_registry.jsonl",
+        "record_id": "p05j:record:3112b705d08c61fe697b1cd6",
+        "uid": "p02:979224b8110e7840"
+      },
+      "evidence": {
+        "commit": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+        "data_row": 322,
+        "path": "audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/open_ports.jsonl"
+      },
+      "id": "P05J:322",
+      "instance_binding": "OPEN",
+      "production_commit": null,
+      "qualification": "DOCUMENTED_OPEN",
+      "role": "OWNER_OR_INPUT_OPEN"
+    },
+    {
+      "definition": {
+        "consumer": [
+          "P09"
+        ],
+        "discriminator": "Supprimer l'alternative de sortie sans imposer l'accord; comparer offres et refus.",
+        "lot": "G",
+        "missing": "Loi d’instance, limites de domaine, unités et provenance à qualifier.",
+        "port": "function_registry.jsonl",
+        "record_id": "p05j:record:9283a9a078824c82b2d306e1",
+        "uid": "p02:08a96af393fe8de0"
+      },
+      "evidence": {
+        "commit": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+        "data_row": 569,
+        "path": "audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/open_ports.jsonl"
+      },
+      "id": "P05J:569",
+      "instance_binding": "OPEN",
+      "production_commit": null,
+      "qualification": "DOCUMENTED_OPEN",
+      "role": "OWNER_OR_INPUT_OPEN"
+    },
+    {
+      "definition": {
+        "consumer": [
+          "P09"
+        ],
+        "discriminator": "Supprimer l'alternative de sortie sans imposer l'accord; comparer offres et refus.",
+        "lot": "G",
+        "missing": "Loi d’instance, limites de domaine, unités et provenance à qualifier.",
+        "port": "function_registry.jsonl",
+        "record_id": "p05j:record:dafd1c73d7bdd9a07552f05c",
+        "uid": "p02:0e51afcfd1890036"
+      },
+      "evidence": {
+        "commit": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+        "data_row": 755,
+        "path": "audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/open_ports.jsonl"
+      },
+      "id": "P05J:755",
+      "instance_binding": "OPEN",
+      "production_commit": null,
+      "qualification": "DOCUMENTED_OPEN",
+      "role": "OWNER_OR_INPUT_OPEN"
+    },
+    {
+      "definition": {
+        "consumer": [
+          "P09"
+        ],
+        "discriminator": "Tester le témoin conditionnel du registre source quand la mesure ou le port est disponible.",
+        "lot": "G",
+        "missing": {
+          "family": "institutions",
+          "missing": "exact runtime owner/unit/conditions and adapter; empirical data if behavioral output",
+          "next": "Supprimer l'alternative de sortie sans imposer l'accord; comparer offres et refus.",
+          "status": "OPEN",
+          "uid": "p02:08a96af393fe8de0"
+        },
+        "port": "institutions",
+        "source": {
+          "bytes": 88842,
+          "commit": "36b2bfec57aa605a7702c86ec8839e8310f3ce8f",
+          "git_blob_oid": "f9b2c59c500831d40e324561fc79246f2b0aba59",
+          "line": 12,
+          "path": "audit/evidence/lh-run-P05-G-v1-2026-12-18-recovery/audit/P05/P05-G/v1/empirical_gaps.csv",
+          "sha256": "7702257caface0c51f58a001f13e97f37e2f8abd892eaff3ee0d557c2f4adac4",
+          "source": "Grec"
+        },
+        "uid": "p02:08a96af393fe8de0"
+      },
+      "evidence": {
+        "commit": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+        "data_row": 1033,
+        "path": "audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/open_ports.jsonl"
+      },
+      "id": "P05J:1033",
+      "instance_binding": "OPEN",
+      "production_commit": null,
+      "qualification": "DOCUMENTED_OPEN",
+      "role": "OWNER_OR_INPUT_OPEN"
+    },
+    {
+      "definition": {
+        "consumer": [
+          "P09"
+        ],
+        "discriminator": "Tester le témoin conditionnel du registre source quand la mesure ou le port est disponible.",
+        "lot": "G",
+        "missing": {
+          "family": "engagements_et_soin",
+          "missing": "exact runtime owner/unit/conditions and adapter; empirical data if behavioral output",
+          "next": "Supprimer l'alternative de sortie sans imposer l'accord; comparer offres et refus.",
+          "status": "OPEN",
+          "uid": "p02:0e51afcfd1890036"
+        },
+        "port": "engagements_et_soin",
+        "source": {
+          "bytes": 88842,
+          "commit": "36b2bfec57aa605a7702c86ec8839e8310f3ce8f",
+          "git_blob_oid": "f9b2c59c500831d40e324561fc79246f2b0aba59",
+          "line": 17,
+          "path": "audit/evidence/lh-run-P05-G-v1-2026-12-18-recovery/audit/P05/P05-G/v1/empirical_gaps.csv",
+          "sha256": "7702257caface0c51f58a001f13e97f37e2f8abd892eaff3ee0d557c2f4adac4",
+          "source": "Grec"
+        },
+        "uid": "p02:0e51afcfd1890036"
+      },
+      "evidence": {
+        "commit": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+        "data_row": 1038,
+        "path": "audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/open_ports.jsonl"
+      },
+      "id": "P05J:1038",
+      "instance_binding": "OPEN",
+      "production_commit": null,
+      "qualification": "DOCUMENTED_OPEN",
+      "role": "OWNER_OR_INPUT_OPEN"
+    },
+    {
+      "definition": {
+        "consumer": [
+          "P09"
+        ],
+        "discriminator": "Tester le témoin conditionnel du registre source quand la mesure ou le port est disponible.",
+        "lot": "G",
+        "missing": {
+          "family": "droit_et_juridiction",
+          "missing": "exact runtime owner/unit/conditions and adapter; empirical data if behavioral output",
+          "next": "Même fait, juridiction/mandat différent : décision admissible peut différer, fait non réécrit.",
+          "status": "OPEN",
+          "uid": "p02:3f39616a4b90fca7"
+        },
+        "port": "droit_et_juridiction",
+        "source": {
+          "bytes": 88842,
+          "commit": "36b2bfec57aa605a7702c86ec8839e8310f3ce8f",
+          "git_blob_oid": "f9b2c59c500831d40e324561fc79246f2b0aba59",
+          "line": 89,
+          "path": "audit/evidence/lh-run-P05-G-v1-2026-12-18-recovery/audit/P05/P05-G/v1/empirical_gaps.csv",
+          "sha256": "7702257caface0c51f58a001f13e97f37e2f8abd892eaff3ee0d557c2f4adac4",
+          "source": "Grec"
+        },
+        "uid": "p02:3f39616a4b90fca7"
+      },
+      "evidence": {
+        "commit": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+        "data_row": 1110,
+        "path": "audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/open_ports.jsonl"
+      },
+      "id": "P05J:1110",
+      "instance_binding": "OPEN",
+      "production_commit": null,
+      "qualification": "DOCUMENTED_OPEN",
+      "role": "OWNER_OR_INPUT_OPEN"
+    },
+    {
+      "definition": {
+        "consumer": [
+          "P09"
+        ],
+        "discriminator": "Tester le témoin conditionnel du registre source quand la mesure ou le port est disponible.",
+        "lot": "G",
+        "missing": {
+          "family": "appartenance_et_perimetres",
+          "missing": "exact runtime owner/unit/conditions and adapter; empirical data if behavioral output",
+          "next": "Supprimer soutien ou quorum : réforme peut échouer malgré mêmes règles.",
+          "status": "OPEN",
+          "uid": "p02:979224b8110e7840"
+        },
+        "port": "appartenance_et_perimetres",
+        "source": {
+          "bytes": 88842,
+          "commit": "36b2bfec57aa605a7702c86ec8839e8310f3ce8f",
+          "git_blob_oid": "f9b2c59c500831d40e324561fc79246f2b0aba59",
+          "line": 208,
+          "path": "audit/evidence/lh-run-P05-G-v1-2026-12-18-recovery/audit/P05/P05-G/v1/empirical_gaps.csv",
+          "sha256": "7702257caface0c51f58a001f13e97f37e2f8abd892eaff3ee0d557c2f4adac4",
+          "source": "Grec"
+        },
+        "uid": "p02:979224b8110e7840"
+      },
+      "evidence": {
+        "commit": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+        "data_row": 1229,
+        "path": "audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/open_ports.jsonl"
+      },
+      "id": "P05J:1229",
+      "instance_binding": "OPEN",
+      "production_commit": null,
+      "qualification": "DOCUMENTED_OPEN",
+      "role": "OWNER_OR_INPUT_OPEN"
+    },
+    {
+      "definition": {
+        "consumer": [
+          "P08",
+          "P09"
+        ],
+        "discriminator": "Injecter interruption avant et après le transfert réel d'un lot d'engagements. Rejeter omission, permutation inadmissible et échéance altérée. Comparer les journaux après redémarrage en Python et Nim.",
+        "evidence": "evidence/verification_2026-12-19/resolution_boundary_raw.json",
+        "id": "P05-J-OPEN-CHECKPOINT",
+        "lot": "F/H/A/I/G",
+        "missing": "Persistance de l'empreinte attendue au point de reprise autoritatif, reprises après panne et protocole multi-autorités du moteur.",
+        "port": "lossless checkpoint / pending obligations",
+        "uid": "p02:0e51afcfd1890036"
+      },
+      "evidence": {
+        "commit": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+        "data_row": 1451,
+        "path": "audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/open_ports.jsonl"
+      },
+      "id": "P05J:1451",
+      "instance_binding": "OPEN",
+      "production_commit": null,
+      "qualification": "DOCUMENTED_OPEN",
+      "role": "OWNER_OR_INPUT_OPEN"
+    }
+  ],
+  "predecessors": {
+    "EXP-03": {
+      "head": "d4e53f73bdda728e363bd8960d642da347c22e33",
+      "manifest_entries": {
+        "manifest.sha256": 17
+      },
+      "payload": "b347ba3eb09c17545db5eae656b6d56dd4bf0d23",
+      "publication_sha256": "7fa1e4945032b28313ef18d48df090cff2e0e8014a01cdbcffa375c53ab09af8",
+      "receipt": "audit/implementation/civil_return/acceptance_receipt.json",
+      "receipt_sha256": "4dbb57d34718fe92476776ffa62fbfcefc5d1b8af1efa1fb15a9481aa9799f32",
+      "status": "ACCEPTED_REFERENCE_PROFILE"
+    },
+    "EXP-04": {
+      "head": "e6bed936b3421c3c6732e7c87e4ad95023c71d47",
+      "manifest_entries": {
+        "manifest.sha256": 18
+      },
+      "payload": "e97a16b63911ef94657cc96ca3e01ea878ad669d",
+      "publication_sha256": "0fa61871146b61e74d64828cf625cfdbaa7d856d15d9db6c31c68189cc9de46e",
+      "receipt": "audit/implementation/mobility_presence/acceptance_receipt.json",
+      "receipt_sha256": "e41077f5dddbaf006248aac2eb103f2919d258ac06d1396c1799f808646cd799",
+      "status": "PARTIAL_BOUNDED_REFERENCE_VERIFIED"
+    },
+    "EXP-09A": {
+      "head": "03e1f9fe9c87514b40c72d53ed116f46448f1dc1",
+      "manifest_entries": {
+        "manifest.sha256": 13,
+        "publication-manifest.sha256": 6
+      },
+      "payload": "022012ab03fe6880af4cb3a17d672bda7b7a3279",
+      "publication_sha256": "b07bb429d8f3a1a8cf87e08c9caec8bab9f4ae337b70ffd7723b4eb61a7d3aa1",
+      "receipt": "audit/implementation/shared_agenda/acceptance_receipt.json",
+      "receipt_sha256": "e29650ed79127a25b4e2b4a89a8e7364bac8a00dd8fd4ae48ee215bd181f7165",
+      "status": "PARTIAL_ACCEPTED_REFERENCE_PROFILE"
+    },
+    "IMP-02": {
+      "head": "79b38ee9c9e4484543bb5e8a6bd291afb6e6fadf",
+      "manifest_entries": {
+        "manifest.sha256": 17,
+        "publication-manifest.sha256": 7
+      },
+      "payload": "ad18b310455b37f2ab95d71038157dcdd9d2eea2",
+      "publication_sha256": "3fc5acdefe8b623f3d514c3a05b98cc1c76c6f528fdc457a4feabd3cd7d86ddf",
+      "receipt": "audit/implementation/world_services/acceptance_receipt.json",
+      "receipt_sha256": "d30ec583a1f851701a36bff9168d76023b81c1677a3f852ca15abafcd5d7008a",
+      "status": "PARTIAL_ACCEPTED_REFERENCE_PROFILE"
+    },
+    "META-01": {
+      "head": "00c9fabb3fb8f773d9603af86c5ab45123f4faa3",
+      "manifest_entries": {
+        "manifest.sha256": 10
+      },
+      "payload": "77194e70463f83af76131789e9cd3523cbcdaba3",
+      "publication_sha256": "77e6b28d87d7fd935ed3fda1ea8b3a8947505c012de535797171a9511017621d",
+      "receipt": "audit/implementation/civil_sequence/acceptance_receipt.json",
+      "receipt_sha256": "aff53b725525a13db3fc244674fa970a4c7b0fcf1973e5e59edb829ea53bf9da",
+      "status": "ACCEPTED_REFERENCE_PROFILE"
+    },
+    "META-02": {
+      "head": "df89772fefa153514335cd018df6933a45f020b6",
+      "manifest_entries": {
+        "manifest.sha256": 12
+      },
+      "payload": "a77c9cf37a2b4bff650e7ac74b6f8bfe2ec20819",
+      "publication_sha256": "424e780e18990becbf994a334f7a91e52a7579ce5879e5fc3ce781bafe1fdc10",
+      "receipt": "audit/implementation/civil_jurisdiction/acceptance_receipt.json",
+      "receipt_sha256": "662220c3fda595676d305ecdd8b24e6cc22f29bd98f7f6ed203890e3bc0b0523",
+      "status": "ACCEPTED_REFERENCE_PROFILE"
+    },
+    "P11-ENGINE-00": {
+      "head": "247f159925ceb5580f72d96f09c116f49b7ad8a7",
+      "manifest_entries": {
+        "manifest.sha256": 13
+      },
+      "payload": "57e9fa3d0abf7067e42357efa1aae7baf589d8d4",
+      "publication_sha256": "ae805850808a1adf3db07274ebfb7910f873a0cc626d416b4c322700bdbac81b",
+      "receipt": "audit/implementation/P11-ENGINE-00/receipt.json",
+      "receipt_sha256": "4bb527025e707fde95ca58c500ba80f6d36e008db9f8e915018a2ebf7e6ffe72",
+      "status": "ACCEPTED_REFERENCE_PROFILE"
+    },
+    "P11-ENGINE-01": {
+      "head": "6e7de2d4e9dc362142926db4a9a338eafb815977",
+      "manifest_entries": {
+        "manifest.sha256": 20
+      },
+      "payload": "edb2bc59ecd53e7fdb9642699e89e36d824185f3",
+      "publication_sha256": "c944b35ae99d525dd0f183fd693132ca5b04c8861683316508ab92e6d8c33fe1",
+      "receipt": "audit/implementation/P11-ENGINE-01/receipt.json",
+      "receipt_sha256": "81e326326339f86ab63f127cdb52b4718772defc37724503cde3be31d4de13e8",
+      "status": "ACCEPTED_REFERENCE_PROFILE"
+    },
+    "P11-ENGINE-02": {
+      "head": "56495500d10a96e55eb1a3aec86676d25e330a04",
+      "manifest_entries": {
+        "manifest.sha256": 15
+      },
+      "payload": "e2cf7e93aa136444fcc18cf364b2e124a7c9d260",
+      "publication_sha256": "e97ee08042b61509175950c23fddd1b793c7408944c9a52215ed511b6b52d0cf",
+      "receipt": "audit/implementation/P11-ENGINE-02/replay_receipt.json",
+      "receipt_sha256": "ca2668e6b62105f0ba8bf65ca279610d55ae9559fc12447130b2f3be115801a1",
+      "status": "ACCEPTED_REFERENCE_PROFILE"
+    }
+  },
+  "protected_records_verified": 158,
+  "publication_files_verified": 80,
+  "publication_receipt_commit": "d001dfc5dcea3b9fc9e65d136f21263cba75c64e",
+  "sealed_commit": "218da050bf0c65ccf1afaca51d7c3493fe75d5c0",
+  "sealed_files_verified": 79,
+  "source_sha256": {
+    "counterexamples.jsonl": "b16b18f006b8922e03a664159db815a47c59ef50721e02b8dfabe534e448de39",
+    "evidence/raw/civil.json": "2830f2b2cc3cd7781bdfdcaae1ccece5380ba78a096ad112248731261cd82f99",
+    "evidence/raw/population.json": "51fa31900f0d95602f2b3a9cf8455b14c605f5df8c7ed7dc8fb9e26f63a9c689",
+    "representation_profiles.json": "51900c99885bcc609b79c7761f094238a0e67b6b0b948867a18b2a8f647163e8"
+  },
+  "task": {
+    "acceptance": [
+      "Vérifier identité et dette pendant changement de porteur.",
+      "Mesurer délai et effet de la perte de service sans rendre l'avis omniscient."
+    ],
+    "blockers": [
+      "Règles de succession et reprise des obligations à choisir par instance."
+    ],
+    "definition_source": "P11.v1 architecture",
+    "evidence": [
+      "G3 contre-exemples civil et population",
+      "P04 ancrages et résidus",
+      "Observation des effets et du retour"
+    ],
+    "execution": "NOT_EXECUTED_IN_P11",
+    "files": [
+      "audit/implementation/P11-ENGINE-04/junctions.json",
+      "tests/test_world_services.py"
+    ],
+    "git": "audit/lh-impl-P11-ENGINE-04-v1",
+    "id": "P11-ENGINE-04",
+    "objective": "Relier logement, emploi, réseaux et procédure à la succession et à la continuité d'un service.",
+    "owner": "E/H/G et intégration",
+    "parallel": "Logement et emploi, procédure et service peuvent avancer par jonction.",
+    "requires": [
+      "IMP-02",
+      "EXP-03"
+    ],
+    "stage": "EXTENSION",
+    "uids": [
+      "p02:979224b8110e7840",
+      "p02:3f39616a4b90fca7",
+      "p02:08a96af393fe8de0",
+      "p02:a0d471cce587ed78",
+      "p02:0e51afcfd1890036"
+    ]
+  }
+}

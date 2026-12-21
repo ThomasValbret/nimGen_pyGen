@@ -1,0 +1,77 @@
+{
+  "D3": "OPEN",
+  "R2": "OPEN",
+  "acceptance": {
+    "continuity_and_delay": {
+      "result": "C livre l'avis au seul destinataire à 19 h. Une tentative prématurée et une tentative d'activité sans réception sont refusées. H enregistre l'interruption à 18 h et la reprise à 19 h. Le pas d'exécution est d'abord refusé puis engagé une seule fois après la reprise. Le relevé du résident conserve la valeur mesurée. Sans succession attestée dans le cas d'accès fermé, la fenêtre reste ouverte avec une heure écoulée et une réservation toujours engagée.",
+      "status": "PASS_BOUNDED_REFERENCE"
+    },
+    "failure_and_replay": {
+      "result": "Adjudication hors candidats, liste d'instruments incomplète, absence de juridiction ou d'activité, faux reçu, porteur étranger et rétablissement physique incomplet sont refusés. Les deux coupures avant commit n'avancent pas la tête. Les trois rejeux rendent les reçus d'origine.",
+      "status": "PASS_BOUNDED_REFERENCE"
+    },
+    "identity_and_debt": {
+      "debtor_change": "BLOCKED_PENDING_INSTRUMENT_RULE_AND_ATTESTED_AUTHORITY",
+      "result": "Le titre change de porteur pour le même service et le même débiteur institutionnel. L'instrument conserve ses parties, son montant, son unité, son échéance et sa source. Le résident, son emploi et ses obligations parentales, ainsi que l'engagement F réservé, restent ancrés. L'arrivée H/E change la position de la même personne E et conserve sa résidence.",
+      "status": "PASS_ATTESTED_CARRIER_CHANGE"
+    }
+  },
+  "blockers": "junctions.json#/blockers",
+  "branch": "audit/lh-impl-P11-ENGINE-04-v1",
+  "deliverables": [
+    "audit/implementation/P11-ENGINE-04/junctions.json",
+    "tests/test_world_services.py"
+  ],
+  "empirical_calibration": "NOT_RUN",
+  "evidence": {
+    "command_refusals": 20,
+    "configuration_refusals": 1,
+    "contrast_log": "contrast-tests.log",
+    "g5_validation": "g5-verify.json",
+    "inputs": "inputs-verified.json",
+    "manifest": "manifest.sha256",
+    "publication_verification": "publication-verification.json",
+    "raw": "witnesses.jsonl",
+    "results": "results.json",
+    "rollbacks": 2,
+    "scenarios": 5
+  },
+  "g5": "218da050bf0c65ccf1afaca51d7c3493fe75d5c0",
+  "g5_receipt": "d001dfc5dcea3b9fc9e65d136f21263cba75c64e",
+  "handoff": {
+    "dag_consumers": [
+      "P11-ENGINE-05"
+    ],
+    "path": "handoff.md"
+  },
+  "human_participants": 0,
+  "human_playability": "NOT_DEMONSTRATED",
+  "implementation": "worldfit/institutional_services.py",
+  "integration_base": "549ba254d275304431868a4dfdb1e0de7c15f8cb",
+  "locked_inputs_verified": 774,
+  "other_lots_run": [],
+  "predecessors": {
+    "EXP-03": "d4e53f73bdda728e363bd8960d642da347c22e33",
+    "EXP-04": "e6bed936b3421c3c6732e7c87e4ad95023c71d47",
+    "EXP-09A": "03e1f9fe9c87514b40c72d53ed116f46448f1dc1",
+    "IMP-02": "79b38ee9c9e4484543bb5e8a6bd291afb6e6fadf",
+    "META-01": "00c9fabb3fb8f773d9603af86c5ab45123f4faa3",
+    "META-02": "df89772fefa153514335cd018df6933a45f020b6",
+    "P11-ENGINE-00": "247f159925ceb5580f72d96f09c116f49b7ad8a7",
+    "P11-ENGINE-01": "6e7de2d4e9dc362142926db4a9a338eafb815977",
+    "P11-ENGINE-02": "56495500d10a96e55eb1a3aec86676d25e330a04"
+  },
+  "production_activation": "BLOCKED",
+  "profile": "LH.P11-ENGINE-04.institutional-services-reference.v1",
+  "protected_records_verified": 158,
+  "schema": "LH.P11.implementation_acceptance.v1",
+  "status": "PARTIAL_ACCEPTED_REFERENCE_PROFILE",
+  "task": "P11-ENGINE-04",
+  "uids": [
+    "p02:979224b8110e7840",
+    "p02:3f39616a4b90fca7",
+    "p02:08a96af393fe8de0",
+    "p02:a0d471cce587ed78",
+    "p02:0e51afcfd1890036"
+  ]
+}

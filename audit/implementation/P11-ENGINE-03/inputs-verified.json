@@ -1,0 +1,663 @@
+{
+  "EXP-09A": {
+    "branch": "audit/lh-run-P07-EXP-09-v1-2026-12-21",
+    "delivery_branch_found": false,
+    "downstream": {
+      "EXP-09A": {
+        "activation": "DEFERRED",
+        "catalogue": "KEEP_LOISIR_CANDIDAT",
+        "evidence_scope": "Agenda P05-J/P07 et SocialWorld/P07 au périmètre de leurs témoins distincts.",
+        "owner": "P07 et intégration, en coordination avec P05-J/D",
+        "requires": [
+          "P11-ENGINE-01",
+          "P11-ENGINE-02"
+        ]
+      },
+      "EXP-09B": {
+        "catalogue": "KEEP_AUDIT_ONLY_INSTRUMENTS",
+        "confirmatory_integrated_circuit_dependencies": [
+          "EXP-09A",
+          "P11-ENGINE-03"
+        ],
+        "general_selection_gate": false,
+        "owner": "P07 et participants",
+        "pilot_existing_scenes_dependencies": [],
+        "validation": "OPEN"
+      }
+    },
+    "expected": {
+      "acceptance": [
+        "Même personne, activité ordinaire et concurrence travail/garde. Vérifier réservation unique, coût, annulation et option suivante."
+      ],
+      "blockers": [
+        "Garder les deux preuves séparées et le loisir candidat.",
+        "SocialWorld et agenda reliés à une seule autorité d’instance de réservation."
+      ],
+      "classes_g4": [
+        "BLOCKS_ACTIVATION",
+        "DEFERRED_IMPLEMENTATION"
+      ],
+      "definition_source": "P10 G4 EXP-09A",
+      "evidence": [
+        {
+          "bytes": 2509,
+          "commit": "fbc61186086e2ac2f96e385be7e7a15631e17f28",
+          "path": "audit/evidence/lh-run-P07-v2-reprise-codex-2026-12-20/handoffs/P09.json",
+          "sha256": "175135da6901731da72bf9a5ccf8119c524f0fafc9a7d432291bc7161deff2a1"
+        },
+        {
+          "bytes": 4035,
+          "commit": "fbc61186086e2ac2f96e385be7e7a15631e17f28",
+          "path": "audit/evidence/lh-run-P07-v2-reprise-codex-2026-12-20/decision_P07.md",
+          "sha256": "e9d94b732e816058aeb2e4400efb4a872c00103e3f7ca4f09dfd7ed6ff7f923c"
+        },
+        "Reçu du nouveau contraste borné"
+      ],
+      "execution": "NOT_EXECUTED_IN_P11",
+      "files": [
+        "audit/implementation/shared_agenda/contracts.json",
+        "audit/implementation/shared_agenda/acceptance_receipt.json",
+        "tests/test_g5_shared_agenda.py"
+      ],
+      "git": "audit/lh-impl-P11-EXP-09A-v1",
+      "id": "EXP-09A",
+      "objective": "Lier le loisir au monde effectivement joué.",
+      "owner": "P07 et intégration",
+      "parallel": "Branche isolée après ses prérequis, avec des preuves réutilisables par jonction.",
+      "requires": [
+        "P11-ENGINE-01",
+        "P11-ENGINE-02"
+      ],
+      "runtime_premises": "SocialWorld et agenda reliés à une seule autorité d’instance de réservation.",
+      "stage": "ACTIVATION",
+      "uid_selection": "Ancrages G4 et contrats du profil",
+      "uids": [
+        "p02:37c2eff01b3b7698",
+        "p02:82ebeee0068e4859",
+        "p02:e7f1ff88abbdfe9c",
+        "p02:ede5e5ed5ccb6386"
+      ]
+    },
+    "expected_files_at_documentary_head": [],
+    "experiment_execution": {
+      "EXP-09A": "NOT_RUN",
+      "EXP-09B": "NOT_RUN"
+    },
+    "head": "0cdfd8f7adc15a1d8b4b454d1fc0dd569bbc9b88",
+    "manifest_entries": 32,
+    "status": "BLOCKED_PRECONDITIONS"
+  },
+  "contracts": [
+    {
+      "catalogue_ports": {
+        "binding": "OPEN_PRODUCTION_INSTANCE",
+        "declared_mechanism_roles": [
+          {
+            "mechanism": "M10",
+            "role": "W"
+          },
+          {
+            "mechanism": "M11",
+            "role": "W"
+          },
+          {
+            "mechanism": "M18",
+            "role": "R"
+          },
+          {
+            "mechanism": "M29",
+            "role": "R"
+          },
+          {
+            "mechanism": "M32",
+            "role": "R"
+          },
+          {
+            "mechanism": "M35",
+            "role": "W"
+          },
+          {
+            "mechanism": "M37",
+            "role": "R"
+          }
+        ],
+        "fixtures": [
+          "C.receive"
+        ],
+        "preconditions": "type, owner, admissibility and source scope; specific guard from mechanism contract",
+        "reads_candidate": [],
+        "temporality": "versioned state/occurrence; temporal contract to bind",
+        "writes_proposed": []
+      },
+      "decisions": [
+        "P10/v1:G4-D05",
+        "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:1",
+        "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:12",
+        "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:2"
+      ],
+      "label": "commun.observations_disponibles[agent]",
+      "port_rows": [
+        {
+          "id": "p02:d435977a55df01eb:writes:1",
+          "production_commit": null,
+          "qualification": "DECLARED_CANDIDATE"
+        },
+        {
+          "id": "p02:d435967a55df0038:writes:2",
+          "production_commit": null,
+          "qualification": "DECLARED_CANDIDATE"
+        },
+        {
+          "id": "p02:d4358f7a55def453:reads:4",
+          "production_commit": null,
+          "qualification": "DECLARED_CANDIDATE"
+        },
+        {
+          "id": "p02:d42b8e7a55d69e1b:reads:2",
+          "production_commit": null,
+          "qualification": "DECLARED_CANDIDATE"
+        },
+        {
+          "id": "p02:d42e897a55d8cb73:reads:4",
+          "production_commit": null,
+          "qualification": "DECLARED_CANDIDATE"
+        },
+        {
+          "id": "p02:d42e8e7a55d8d3f2:writes:3",
+          "production_commit": null,
+          "qualification": "DECLARED_CANDIDATE"
+        },
+        {
+          "id": "p02:d42e8c7a55d8d08c:reads:5",
+          "production_commit": null,
+          "qualification": "DECLARED_CANDIDATE"
+        },
+        {
+          "id": "P05J:15",
+          "production_commit": null,
+          "qualification": "DOCUMENTED_OPEN"
+        },
+        {
+          "id": "P05J:346",
+          "production_commit": null,
+          "qualification": "DOCUMENTED_OPEN"
+        },
+        {
+          "id": "P05J:1208",
+          "production_commit": null,
+          "qualification": "DOCUMENTED_OPEN"
+        }
+      ],
+      "uid": "p02:82ebeee0068e4859"
+    },
+    {
+      "catalogue_ports": {
+        "binding": "OPEN_PRODUCTION_INSTANCE",
+        "declared_mechanism_roles": [
+          {
+            "mechanism": "M11",
+            "role": "W"
+          },
+          {
+            "mechanism": "M32",
+            "role": "W"
+          }
+        ],
+        "fixtures": [
+          "C.receive",
+          "G.notify"
+        ],
+        "preconditions": "type, owner, admissibility and source scope; specific guard from mechanism contract",
+        "reads_candidate": [],
+        "temporality": "versioned state/occurrence; temporal contract to bind",
+        "writes_proposed": []
+      },
+      "decisions": [
+        "P10/v1:G4-D05",
+        "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:1",
+        "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:12",
+        "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:2"
+      ],
+      "label": "commun.messages_en_transit",
+      "port_rows": [
+        {
+          "id": "p02:d435967a55df0038:writes:1",
+          "production_commit": null,
+          "qualification": "DECLARED_CANDIDATE"
+        },
+        {
+          "id": "p02:d42e897a55d8cb73:writes:4",
+          "production_commit": null,
+          "qualification": "DECLARED_CANDIDATE"
+        },
+        {
+          "id": "P05J:25",
+          "production_commit": null,
+          "qualification": "DOCUMENTED_OPEN"
+        },
+        {
+          "id": "P05J:260",
+          "production_commit": null,
+          "qualification": "DOCUMENTED_OPEN"
+        },
+        {
+          "id": "P05J:1262",
+          "production_commit": null,
+          "qualification": "DOCUMENTED_OPEN"
+        }
+      ],
+      "uid": "p02:b6974476840d81a4"
+    },
+    {
+      "catalogue_ports": {
+        "binding": "OPEN_PRODUCTION_INSTANCE",
+        "declared_mechanism_roles": [
+          {
+            "mechanism": "M05",
+            "role": "P"
+          },
+          {
+            "mechanism": "M06",
+            "role": "P"
+          }
+        ],
+        "fixtures": [
+          "Xw.access"
+        ],
+        "preconditions": "type, owner, admissibility and source scope; specific guard from mechanism contract",
+        "reads_candidate": [],
+        "temporality": "same valid snapshot or declared window",
+        "writes_proposed": []
+      },
+      "decisions": [
+        "P10/v1:G4-D05",
+        "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:1",
+        "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:12",
+        "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:13",
+        "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:2",
+        "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:27"
+      ],
+      "label": "ville.etat_des_reseaux",
+      "port_rows": [
+        {
+          "id": "p02:d4320e7a55dbe349:projections:2",
+          "production_commit": null,
+          "qualification": "DECLARED_CANDIDATE"
+        },
+        {
+          "id": "p02:d4320b7a55dbde30:projections:2",
+          "production_commit": null,
+          "qualification": "DECLARED_CANDIDATE"
+        },
+        {
+          "id": "P05J:20",
+          "production_commit": null,
+          "qualification": "DOCUMENTED_OPEN"
+        }
+      ],
+      "uid": "p02:a0d471cce587ed78"
+    },
+    {
+      "catalogue_ports": {
+        "binding": "OPEN_PRODUCTION_INSTANCE",
+        "declared_mechanism_roles": [
+          {
+            "mechanism": "M07",
+            "role": "W"
+          },
+          {
+            "mechanism": "M22",
+            "role": "W"
+          }
+        ],
+        "fixtures": [
+          "D.care"
+        ],
+        "preconditions": "type, owner, admissibility and source scope; specific guard from mechanism contract",
+        "reads_candidate": [],
+        "temporality": "versioned state/occurrence; temporal contract to bind",
+        "writes_proposed": []
+      },
+      "decisions": [
+        "P10/v1:G4-D05",
+        "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:1",
+        "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:12",
+        "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:2"
+      ],
+      "label": "foyer_equipage.registre_soins",
+      "port_rows": [
+        {
+          "id": "p02:d4320c7a55dbdfe3:writes:5",
+          "production_commit": null,
+          "qualification": "DECLARED_CANDIDATE"
+        },
+        {
+          "id": "p02:d42b877a55d69236:writes:6",
+          "production_commit": null,
+          "qualification": "DECLARED_CANDIDATE"
+        },
+        {
+          "id": "p02:20098f17cd7371c1:writes:1",
+          "production_commit": null,
+          "qualification": "DECLARED_CANDIDATE"
+        },
+        {
+          "id": "P05J:31",
+          "production_commit": null,
+          "qualification": "DOCUMENTED_OPEN"
+        },
+        {
+          "id": "P05J:362",
+          "production_commit": null,
+          "qualification": "DOCUMENTED_OPEN"
+        }
+      ],
+      "uid": "p02:ede5e5ed5ccb6386"
+    },
+    {
+      "catalogue_ports": {
+        "binding": "OPEN_PRODUCTION_INSTANCE",
+        "declared_mechanism_roles": [
+          {
+            "mechanism": "M13",
+            "role": "W"
+          },
+          {
+            "mechanism": "M22",
+            "role": "W"
+          }
+        ],
+        "fixtures": [
+          "D.care"
+        ],
+        "preconditions": "type, owner, admissibility and source scope; specific guard from mechanism contract",
+        "reads_candidate": [
+          {
+            "role": "transition_read",
+            "temporal": "prior_or_versioned_read_to_commit_candidate",
+            "uid": "p02:95432617535d556a"
+          },
+          {
+            "role": "transition_read",
+            "temporal": "prior_or_versioned_read_to_commit_candidate",
+            "uid": "p02:8bd1606f2c01dc73"
+          },
+          {
+            "role": "transition_read",
+            "temporal": "prior_or_versioned_read_to_commit_candidate",
+            "uid": "p02:718adefd416e1473"
+          },
+          {
+            "role": "transition_read",
+            "temporal": "prior_or_versioned_read_to_commit_candidate",
+            "uid": "p02:528efd70d711da71"
+          },
+          {
+            "role": "transition_read",
+            "temporal": "prior_or_versioned_read_to_commit_candidate",
+            "uid": "p02:1117b1014bd9be46"
+          }
+        ],
+        "temporality": "versioned state/occurrence; temporal contract to bind",
+        "writes_proposed": []
+      },
+      "decisions": [
+        "P10/v1:G4-D05",
+        "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:1",
+        "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:12",
+        "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:2"
+      ],
+      "label": "extension.calendrier_operations",
+      "port_rows": [
+        {
+          "id": "p02:d435987a55df039e:writes:3",
+          "production_commit": null,
+          "qualification": "DECLARED_CANDIDATE"
+        },
+        {
+          "id": "p02:d42b877a55d69236:writes:4",
+          "production_commit": null,
+          "qualification": "DECLARED_CANDIDATE"
+        },
+        {
+          "id": "p02:7d130f36e9b46021:writes:1",
+          "production_commit": null,
+          "qualification": "DECLARED_CANDIDATE"
+        },
+        {
+          "id": "p02:e67d82ebd31620fa:writes:2",
+          "production_commit": null,
+          "qualification": "DECLARED_CANDIDATE"
+        },
+        {
+          "id": "p02:e09f75d6f65c9893:reads:5",
+          "production_commit": null,
+          "qualification": "DECLARED_CANDIDATE"
+        },
+        {
+          "id": "P05J:29",
+          "production_commit": null,
+          "qualification": "DOCUMENTED_OPEN"
+        }
+      ],
+      "uid": "p02:e7f1ff88abbdfe9c"
+    },
+    {
+      "catalogue_ports": {
+        "binding": "OPEN_PRODUCTION_INSTANCE",
+        "declared_mechanism_roles": [
+          {
+            "mechanism": "M01",
+            "role": "W"
+          },
+          {
+            "mechanism": "M12",
+            "role": "W"
+          },
+          {
+            "mechanism": "M22",
+            "role": "W"
+          },
+          {
+            "mechanism": "M33",
+            "role": "R"
+          },
+          {
+            "mechanism": "M34",
+            "role": "W"
+          }
+        ],
+        "fixtures": [
+          "I.practice",
+          "D.activity"
+        ],
+        "preconditions": "type, owner, admissibility and source scope; specific guard from mechanism contract",
+        "reads_candidate": [
+          {
+            "role": "transition_read",
+            "temporal": "prior_or_versioned_read_to_commit_candidate",
+            "uid": "p02:e7f1ff88abbdfe9c"
+          },
+          {
+            "role": "transition_read",
+            "temporal": "prior_or_versioned_read_to_commit_candidate",
+            "uid": "p02:95432617535d556a"
+          },
+          {
+            "role": "transition_read",
+            "temporal": "prior_or_versioned_read_to_commit_candidate",
+            "uid": "p02:78d7ad7d62cce2dc"
+          },
+          {
+            "role": "transition_read",
+            "temporal": "prior_or_versioned_read_to_commit_candidate",
+            "uid": "p02:c327f7413d0a40e8"
+          }
+        ],
+        "temporality": "versioned state/occurrence; temporal contract to bind",
+        "writes_proposed": []
+      },
+      "decisions": [
+        "P10/v1:G4-D02",
+        "P10/v1:G4-D05",
+        "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:1",
+        "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:12",
+        "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:2"
+      ],
+      "label": "extension.activites_executees[personne]",
+      "port_rows": [
+        {
+          "id": "p02:d432127a55dbea15:writes:3",
+          "production_commit": null,
+          "qualification": "DECLARED_CANDIDATE"
+        },
+        {
+          "id": "p02:d435997a55df0551:writes:3",
+          "production_commit": null,
+          "qualification": "DECLARED_CANDIDATE"
+        },
+        {
+          "id": "p02:d42b877a55d69236:writes:3",
+          "production_commit": null,
+          "qualification": "DECLARED_CANDIDATE"
+        },
+        {
+          "id": "p02:d42e887a55d8c9c0:reads:6",
+          "production_commit": null,
+          "qualification": "DECLARED_CANDIDATE"
+        },
+        {
+          "id": "p02:d42e8f7a55d8d5a5:writes:1",
+          "production_commit": null,
+          "qualification": "DECLARED_CANDIDATE"
+        },
+        {
+          "id": "P05J:9",
+          "production_commit": null,
+          "qualification": "DOCUMENTED_OPEN"
+        },
+        {
+          "id": "P05J:238",
+          "production_commit": null,
+          "qualification": "DOCUMENTED_OPEN"
+        },
+        {
+          "id": "P05J:1096",
+          "production_commit": null,
+          "qualification": "DOCUMENTED_OPEN"
+        },
+        {
+          "id": "P05J:1449",
+          "production_commit": null,
+          "qualification": "DOCUMENTED_OPEN"
+        }
+      ],
+      "uid": "p02:37c2eff01b3b7698"
+    }
+  ],
+  "g5": {
+    "input_files_sha256": {
+      "catalogue_selected.version.jsonl": "3c51078b351a6d2e3c5bbfd92f70417c0e6146f186816ec07122c6a9bead1003",
+      "decisions.jsonl": "a6fd80783ee734b94d1ea1980a069f2387563f6f0d47e6d4d211298093645781",
+      "implementation_dag.json": "7713d10ca11319fdfd8c8d2ee41adf2a4eca37b87260e71df4b484c87161b5be",
+      "input_lock.json": "d09fdbad14de812af94a9511afa86ce5d4b9088f928e4f77cac616c8e817cec6",
+      "instruments.json": "dcd6c3e501a6aa3c078bdd08f02b9ebb80e958db5480a2d77ccaa2dd6c019760",
+      "manifest.json": "11c97d8841918d05147db1127db391986a5709f6e95ed330f85b0ac1c61f1f23",
+      "ports.jsonl": "2db296bf6c8732a42d216ef55d64fc9a10cefa0a3b220091183dbdb5f575f26a"
+    },
+    "input_lock_entries_verified": 774,
+    "locked_p07_actions": [
+      "0dc70931f74758664d29ddd1b7a507c589bfb422",
+      "audit/evidence/lh-run-P07-v2-consolidation-2026-12-20/"
+    ],
+    "manifest_entries": 79,
+    "payload": "218da050bf0c65ccf1afaca51d7c3493fe75d5c0",
+    "receipt": "d001dfc5dcea3b9fc9e65d136f21263cba75c64e"
+  },
+  "instruments": {
+    "I1": "p02:c8710fd8bfccdb1e",
+    "I10": "p02:64f91b4de9186f2a",
+    "I2": "p02:c8710ed8bfccd96b",
+    "I3": "p02:c8710dd8bfccd7b8",
+    "I4": "p02:c87114d8bfcce39d",
+    "I5": "p02:c87113d8bfcce1ea",
+    "I6": "p02:c87112d8bfcce037",
+    "I7": "p02:c87111d8bfccde84",
+    "I8": "p02:c87108d8bfcccf39",
+    "I9": "p02:c87107d8bfcccd86"
+  },
+  "integration_base": "56495500d10a96e55eb1a3aec86676d25e330a04",
+  "predecessors": {
+    "P11-ENGINE-00": {
+      "head": "247f159925ceb5580f72d96f09c116f49b7ad8a7",
+      "manifest_entries": 13,
+      "payload": "57e9fa3d0abf7067e42357efa1aae7baf589d8d4",
+      "receipt": "audit/implementation/P11-ENGINE-00/receipt.json",
+      "status": "ACCEPTED_REFERENCE_PROFILE"
+    },
+    "P11-ENGINE-01": {
+      "head": "6e7de2d4e9dc362142926db4a9a338eafb815977",
+      "manifest_entries": 20,
+      "payload": "edb2bc59ecd53e7fdb9642699e89e36d824185f3",
+      "receipt": "audit/implementation/P11-ENGINE-01/receipt.json",
+      "status": "ACCEPTED_REFERENCE_PROFILE"
+    },
+    "P11-ENGINE-02": {
+      "head": "56495500d10a96e55eb1a3aec86676d25e330a04",
+      "manifest_entries": 15,
+      "payload": "e2cf7e93aa136444fcc18cf364b2e124a7c9d260",
+      "receipt": "audit/implementation/P11-ENGINE-02/replay_receipt.json",
+      "status": "ACCEPTED_REFERENCE_PROFILE"
+    }
+  },
+  "protected_records": 158,
+  "reference_sources": {
+    "data/game/social_household.json": "62744b46ed5646a6dde116889d1f67db49b2de6d6628c4ea8d3e9b5e53e7c2ec",
+    "data/game/social_parameters.json": "6b7ab93f724edee04298284874e472252145847cc4f8288a0d8450650ad0e0f9",
+    "worldfit/social_life.py": "5bc01267c0623aeac4596247ffbcea418ecc4a65a2d11dd37fea59ad89288219",
+    "worldfit/world_boundary.py": "925f21592cc16708adce4b02a0ac22b26b52276e6f6d9c3d8940b1a36cd1328a",
+    "worldfit/world_circuits.py": "10bacb0d0cfad1b4d9541676c7a5b320e644655a8cf600fde6183ae022848217",
+    "worldfit/world_ports.py": "f0f0e3946d792c23419416b323361a01b15f7f84763ba30b14e2fe58dfb6a2ed"
+  },
+  "task": {
+    "acceptance": [
+      "Une lecture passive laisse journal et tirages identiques.",
+      "Les droits et l'audience bornent les avis. Les actes actifs passent par la même frontière.",
+      "Comparer soutien, attente, garde et renoncement à départ commun."
+    ],
+    "blockers": [
+      "Délégation étendue et prise institutionnelle à qualifier.",
+      "EXP-09B requiert des sessions consenties."
+    ],
+    "definition_source": "P11.v1 architecture",
+    "evidence": [
+      "P07 v2 et P07-R",
+      "I1 à I10",
+      "Journal et observables avant et après intervention"
+    ],
+    "execution": "NOT_EXECUTED_IN_P11",
+    "files": [
+      "worldfit/world_views.py",
+      "worldfit/world_actions.py",
+      "tests/test_world_views_actions.py"
+    ],
+    "git": "audit/lh-impl-P11-ENGINE-03-v1",
+    "id": "P11-ENGINE-03",
+    "objective": "Donner une prise incarnée sur le foyer et la disponibilité des services dans le même monde.",
+    "owner": "P07 et intégration",
+    "parallel": "Développer les projections et adaptateurs d'actes en consommant le même contrat de commande.",
+    "requires": [
+      "P11-ENGINE-02",
+      "EXP-09A"
+    ],
+    "stage": "PROJECTIONS_AND_ACTIONS",
+    "uids": [
+      "p02:82ebeee0068e4859",
+      "p02:b6974476840d81a4",
+      "p02:a0d471cce587ed78",
+      "p02:ede5e5ed5ccb6386",
+      "p02:e7f1ff88abbdfe9c",
+      "p02:37c2eff01b3b7698"
+    ]
+  }
+}

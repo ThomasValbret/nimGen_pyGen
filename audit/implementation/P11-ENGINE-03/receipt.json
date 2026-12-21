@@ -1,0 +1,94 @@
+{
+  "schema": "LH.P11.implementation_acceptance.v1",
+  "task": "P11-ENGINE-03",
+  "status": "PARTIAL_REFERENCE_PROFILE_EXP_09A_BLOCKED",
+  "branch": "audit/lh-impl-P11-ENGINE-03-v1",
+  "integration_base": "56495500d10a96e55eb1a3aec86676d25e330a04",
+  "g5": "218da050bf0c65ccf1afaca51d7c3493fe75d5c0",
+  "g5_receipt": "d001dfc5dcea3b9fc9e65d136f21263cba75c64e",
+  "uids": [
+    "p02:82ebeee0068e4859",
+    "p02:b6974476840d81a4",
+    "p02:a0d471cce587ed78",
+    "p02:ede5e5ed5ccb6386",
+    "p02:e7f1ff88abbdfe9c",
+    "p02:37c2eff01b3b7698"
+  ],
+  "protected_records": 158,
+  "tests_passed": 181,
+  "new_tests_passed": 10,
+  "witnesses": 30,
+  "acceptance": {
+    "passivity": {
+      "status": "PASS_REFERENCE",
+      "evidence": ["test_passive_views_leave_replay_identical"],
+      "result": "Les vues n'appellent ni tirage ni transition. La tête, les reçus, le livre et les événements sont identiques lorsque les vues sont intercalées."
+    },
+    "situated_access_and_effects": {
+      "status": "PASS_REFERENCE",
+      "evidence": ["test_reception_and_audience", "test_situated_rights_and_unavailable_actions", "test_revocation_between_resolution_and_commit", "test_tick_and_interval_guards", "test_move_and_job_use_socialworld_effects", "test_failure_retry_and_occurrence_conflict", "test_two_proposals_cannot_both_advance_the_hour"],
+      "result": "Engagement sur la frontière commune. Refus atomiques sur droits, mandat, version, interlocuteur, coût et temps. Le déplacement produit une arrivée et la candidature admise produit un état d'emploi. La question et la déclaration reçue ont deux provenances et deux dates distinctes."
+    },
+    "paired_policies": {
+      "status": "PASS_REFERENCE",
+      "evidence": ["test_paired_support_wait_childcare_and_renunciation"],
+      "profile": "P07 garde tardive, graine p11-household, acteur person-0001, h17 à h22",
+      "care_deficit_hours": {"wait": 6, "support": 6, "care": 2, "renounce": 6},
+      "support_actor_tokens_delta": -20,
+      "support_recipient_tokens_delta": 20,
+      "childcare_tokens_delta_actor": -60,
+      "childcare_tokens_delta_provider": 60,
+      "childcare_booked_hours": 4,
+      "wait_and_renounce_same_head": true,
+      "conservation_residuals": {"debt": 0, "energy_kj": 0, "medicine_doses": 0, "money_tokens": 0, "water_ml": 0}
+    },
+    "integrated_leisure": {
+      "status": "BLOCKED_EXP_09A",
+      "evidence": ["test_inherited_agenda_and_household_use_one_journal"],
+      "result": "Le journal reçoit à la fois un engagement D et un engagement P07. Le candidat loisir attend un raccord qualifié entre identité, agenda et effets P07."
+    }
+  },
+  "negative_results": {
+    "authority_inactive": 1,
+    "childcare_inadmissible": 1,
+    "delegation_unqualified": 1,
+    "household_tick_mismatch": 1,
+    "invalid_payload": 1,
+    "occurrence_conflict": 1,
+    "permission_denied": 3,
+    "permission_missing": 1,
+    "stale_permission": 1,
+    "stale_version": 1,
+    "support_unaffordable": 1,
+    "unknown_destination": 1,
+    "unknown_recipient": 1,
+    "unsupported_action": 3,
+    "wrong_jurisdiction": 2
+  },
+  "instruments": {
+    "I1": "Identité du rejeu et reprise du même profil",
+    "I2": "Bilans exacts d'eau, nourriture, médicaments, jetons et dettes",
+    "I3": "Commandes, refus et pas simulés disponibles dans les témoins",
+    "I4": "Importance ressentie ouverte",
+    "I5": "Engagement humain ouvert",
+    "I6": "Effets, réception et provenance instrumentés dans le banc",
+    "I7": "Contrastes appariés avec l'attente",
+    "I8": "Comparaison bornée du contrôle direct et du renoncement",
+    "I9": "Refus et conflits techniques, concurrence métier EXP-09A ouverte",
+    "I10": "Reprise à profil constant, changement de résolution ouvert"
+  },
+  "blocker": {
+    "prerequisite": "EXP-09A",
+    "expected_branch": "audit/lh-impl-P11-EXP-09A-v1",
+    "documentary_head": "0cdfd8f7adc15a1d8b4b454d1fc0dd569bbc9b88",
+    "documentary_status": "BLOCKED_PRECONDITIONS",
+    "missing": [
+      "Autorité d'instance commune SocialWorld/D par personne et créneau, identité et calendrier versionnés",
+      "Consentement sourcé, droit d'annuler, coût et contrepartie par unité, concurrence travail/garde, égalités et option suivante",
+      "Contraste EXP-09A publié avec réservation unique, consommation, annulation et réception, et reçu d'acceptation"
+    ]
+  },
+  "open_scope": ["disponibilité clinique et logement d'instance", "délégation étendue", "prise institutionnelle", "EXP-09B", "D3", "R2", "calibration empirique", "jouabilité humaine"],
+  "evidence": ["inputs-verified.json", "g5-verify.json", "test-results.log", "witnesses.jsonl", "manifest.sha256"],
+  "handoff": "handoff.md"
+}

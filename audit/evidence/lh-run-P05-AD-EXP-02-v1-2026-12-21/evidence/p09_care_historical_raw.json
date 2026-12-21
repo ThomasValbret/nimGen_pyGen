@@ -1,0 +1,667 @@
+{
+  "new_window": [
+    {
+      "committed_agenda": {
+        "authority_transfers": [],
+        "cells": {
+          "agenda": {
+            "epoch": 0,
+            "owner": "D",
+            "since_us": 0,
+            "unit": "fixture-care-window",
+            "value": [
+              {
+                "agent": "helper",
+                "authorized": true,
+                "end": 7,
+                "kind": "care",
+                "priority": 1,
+                "skill": "care",
+                "start": 6,
+                "uid": "new-care-window"
+              }
+            ],
+            "version": 1
+          }
+        },
+        "committed": {
+          "new-care-window": "0e9024de3404691b96ef2ad7ba5beabcdc265ea4888b4a41d97ab8bf465aa900"
+        },
+        "now": [
+          6000000,
+          0,
+          3
+        ],
+        "pending": {}
+      },
+      "effect_parents": [
+        {
+          "node": "A.effect",
+          "observed": {
+            "effects": 1,
+            "stock": 0
+          },
+          "occurrence": "care/1111/9",
+          "reconsidered": null,
+          "time_us": 5000000
+        }
+      ],
+      "pending_original_need": 0,
+      "proposal": {
+        "assigned": [
+          {
+            "agent": "helper",
+            "authorized": true,
+            "end": 7,
+            "kind": "care",
+            "priority": 1,
+            "skill": "care",
+            "start": 6,
+            "uid": "new-care-window"
+          }
+        ],
+        "group": "house",
+        "uncovered": []
+      },
+      "retained_unrelated_need": 1,
+      "variant": "effective"
+    },
+    {
+      "committed_agenda": {
+        "authority_transfers": [],
+        "cells": {
+          "agenda": {
+            "epoch": 0,
+            "owner": "D",
+            "since_us": 0,
+            "unit": "fixture-care-window",
+            "value": [
+              {
+                "agent": "helper",
+                "authorized": true,
+                "end": 8,
+                "kind": "care",
+                "priority": 1,
+                "skill": "care",
+                "start": 6,
+                "uid": "new-care-window"
+              }
+            ],
+            "version": 1
+          }
+        },
+        "committed": {
+          "new-care-window": "c7f53211be725428d051ab511b22da3484c760c7949dd0684cd64ebcee853d0b"
+        },
+        "now": [
+          6000000,
+          0,
+          3
+        ],
+        "pending": {}
+      },
+      "effect_parents": [],
+      "pending_original_need": 1,
+      "proposal": {
+        "assigned": [
+          {
+            "agent": "helper",
+            "authorized": true,
+            "end": 8,
+            "kind": "care",
+            "priority": 1,
+            "skill": "care",
+            "start": 6,
+            "uid": "new-care-window"
+          }
+        ],
+        "group": "house",
+        "uncovered": []
+      },
+      "retained_unrelated_need": 1,
+      "variant": "route_blocked"
+    },
+    {
+      "committed_agenda": {
+        "authority_transfers": [],
+        "cells": {
+          "agenda": {
+            "epoch": 0,
+            "owner": "D",
+            "since_us": 0,
+            "unit": "fixture-care-window",
+            "value": [
+              {
+                "agent": "helper",
+                "authorized": true,
+                "end": 8,
+                "kind": "care",
+                "priority": 1,
+                "skill": "care",
+                "start": 6,
+                "uid": "new-care-window"
+              }
+            ],
+            "version": 1
+          }
+        },
+        "committed": {
+          "new-care-window": "c7f53211be725428d051ab511b22da3484c760c7949dd0684cd64ebcee853d0b"
+        },
+        "now": [
+          6000000,
+          0,
+          3
+        ],
+        "pending": {}
+      },
+      "effect_parents": [],
+      "pending_original_need": 1,
+      "proposal": {
+        "assigned": [
+          {
+            "agent": "helper",
+            "authorized": true,
+            "end": 8,
+            "kind": "care",
+            "priority": 1,
+            "skill": "care",
+            "start": 6,
+            "uid": "new-care-window"
+          }
+        ],
+        "group": "house",
+        "uncovered": []
+      },
+      "retained_unrelated_need": 1,
+      "variant": "before_effect"
+    }
+  ],
+  "scope": "explicit synthetic request bookkeeping",
+  "source": [
+    {
+      "edges": [
+        {
+          "kind": "SAME_TIME",
+          "source": "A.need",
+          "source_occurrence": "care/1111/0",
+          "source_port": "need",
+          "source_time_us": 0,
+          "target": "D.care",
+          "target_occurrence": "care/1111/2",
+          "target_port": "need plus mandate and schedule",
+          "target_time_us": 0
+        },
+        {
+          "kind": "SAME_TIME",
+          "source": "G.right",
+          "source_occurrence": "care/1111/1",
+          "source_port": "permission",
+          "source_time_us": 0,
+          "target": "D.care",
+          "target_occurrence": "care/1111/2",
+          "target_port": "need plus mandate and schedule",
+          "target_time_us": 0
+        },
+        {
+          "kind": "SAME_TIME",
+          "source": "D.care",
+          "source_occurrence": "care/1111/2",
+          "source_port": "scheduled care or uncovered",
+          "source_time_us": 0,
+          "target": "H.dispatch",
+          "target_occurrence": "care/1111/3",
+          "target_port": "valid obligation and typed cargo",
+          "target_time_us": 0
+        },
+        {
+          "kind": "PREVIOUS_OR_DELIVERED",
+          "source": "H.dispatch",
+          "source_occurrence": "care/1111/3",
+          "source_port": "in transit",
+          "source_time_us": 0,
+          "target": "H.advance",
+          "target_occurrence": "care/1111/4",
+          "target_port": "prior trip plus current route",
+          "target_time_us": 1000000
+        },
+        {
+          "kind": "PREVIOUS_OR_DELIVERED",
+          "source": "H.advance",
+          "source_occurrence": "care/1111/4",
+          "source_port": "progress/arrival",
+          "source_time_us": 1000000,
+          "target": "H.advance",
+          "target_occurrence": "care/1111/5",
+          "target_port": "prior trip plus current route",
+          "target_time_us": 2000000
+        },
+        {
+          "kind": "PREVIOUS_OR_DELIVERED",
+          "source": "H.advance",
+          "source_occurrence": "care/1111/5",
+          "source_port": "progress/arrival",
+          "source_time_us": 2000000,
+          "target": "H.advance",
+          "target_occurrence": "care/1111/6",
+          "target_port": "prior trip plus current route",
+          "target_time_us": 3000000
+        },
+        {
+          "kind": "SAME_TIME",
+          "source": "H.advance",
+          "source_occurrence": "care/1111/6",
+          "source_port": "progress/arrival",
+          "source_time_us": 3000000,
+          "target": "E.present",
+          "target_occurrence": "care/1111/7",
+          "target_port": "physical arrival and residence record",
+          "target_time_us": 3000000
+        },
+        {
+          "kind": "PREVIOUS_OR_DELIVERED",
+          "source": "D.care",
+          "source_occurrence": "care/1111/2",
+          "source_port": "scheduled care or uncovered",
+          "source_time_us": 0,
+          "target": "A.care",
+          "target_occurrence": "care/1111/8",
+          "target_port": "scheduled care, material, consent, presence",
+          "target_time_us": 3000000
+        },
+        {
+          "kind": "SAME_TIME",
+          "source": "E.present",
+          "source_occurrence": "care/1111/7",
+          "source_port": "presence and residents",
+          "source_time_us": 3000000,
+          "target": "A.care",
+          "target_occurrence": "care/1111/8",
+          "target_port": "scheduled care, material, consent, presence",
+          "target_time_us": 3000000
+        },
+        {
+          "kind": "SAME_TIME",
+          "source": "H.advance",
+          "source_occurrence": "care/1111/6",
+          "source_port": "progress/arrival",
+          "source_time_us": 3000000,
+          "target": "A.care",
+          "target_occurrence": "care/1111/8",
+          "target_port": "scheduled care, material, consent, presence",
+          "target_time_us": 3000000
+        },
+        {
+          "kind": "PREVIOUS_OR_DELIVERED",
+          "source": "A.care",
+          "source_occurrence": "care/1111/8",
+          "source_port": "pending effect",
+          "source_time_us": 3000000,
+          "target": "A.effect",
+          "target_occurrence": "care/1111/9",
+          "target_port": "pending occurrence and elapsed tick",
+          "target_time_us": 5000000
+        }
+      ],
+      "occurrences": [
+        {
+          "node": "A.need",
+          "observed": {
+            "functional_deficit": "assistance",
+            "quantity": 1
+          },
+          "occurrence": "care/1111/0",
+          "reconsidered": null,
+          "time_us": 0
+        },
+        {
+          "node": "G.right",
+          "observed": true,
+          "occurrence": "care/1111/1",
+          "reconsidered": null,
+          "time_us": 0
+        },
+        {
+          "node": "D.care",
+          "observed": {
+            "assigned": [
+              {
+                "agent": "helper",
+                "authorized": true,
+                "end": 4,
+                "kind": "care",
+                "priority": 1,
+                "skill": "care",
+                "start": 3,
+                "uid": "care01"
+              }
+            ],
+            "group": "house",
+            "uncovered": []
+          },
+          "occurrence": "care/1111/2",
+          "reconsidered": null,
+          "time_us": 0
+        },
+        {
+          "node": "H.dispatch",
+          "observed": {
+            "decision": "committed"
+          },
+          "occurrence": "care/1111/3",
+          "reconsidered": null,
+          "time_us": 0
+        },
+        {
+          "node": "H.advance",
+          "observed": {
+            "at_c": false,
+            "mass": 2
+          },
+          "occurrence": "care/1111/4",
+          "reconsidered": null,
+          "time_us": 1000000
+        },
+        {
+          "node": "H.advance",
+          "observed": {
+            "at_c": false,
+            "mass": 2
+          },
+          "occurrence": "care/1111/5",
+          "reconsidered": null,
+          "time_us": 2000000
+        },
+        {
+          "node": "H.advance",
+          "observed": {
+            "at_c": true,
+            "mass": 2
+          },
+          "occurrence": "care/1111/6",
+          "reconsidered": null,
+          "time_us": 3000000
+        },
+        {
+          "node": "E.present",
+          "observed": {
+            "physical_c": 1,
+            "registered_a": 1
+          },
+          "occurrence": "care/1111/7",
+          "reconsidered": null,
+          "time_us": 3000000
+        },
+        {
+          "node": "A.care",
+          "observed": {
+            "due_us": 5000000
+          },
+          "occurrence": "care/1111/8",
+          "reconsidered": null,
+          "time_us": 3000000
+        },
+        {
+          "node": "A.effect",
+          "observed": {
+            "effects": 1,
+            "stock": 0
+          },
+          "occurrence": "care/1111/9",
+          "reconsidered": null,
+          "time_us": 5000000
+        }
+      ],
+      "state": {
+        "body": {
+          "effects": 1,
+          "stock": 0
+        },
+        "person": {
+          "alive": true,
+          "cohort": "imported",
+          "gestation": null,
+          "in_world": true,
+          "journey": null,
+          "location": "c",
+          "residence": "a"
+        },
+        "state": {
+          "authority_transfers": [
+            {
+              "changes": {
+                "body": {
+                  "new_epoch": 1,
+                  "owner": "A@compact",
+                  "previous_end_us": 4000000,
+                  "previous_owner": "A",
+                  "prior_start_us": 0
+                }
+              },
+              "time": [
+                4000000,
+                0,
+                3
+              ]
+            }
+          ],
+          "cells": {
+            "body": {
+              "epoch": 1,
+              "owner": "A@compact",
+              "since_us": 4000000,
+              "unit": "care/receipt",
+              "value": {
+                "effects": 1,
+                "stock": 0
+              },
+              "version": 2
+            }
+          },
+          "committed": {
+            "care": "09be725354cd1357d1b68421d998b7dbb812634564525113e24bd8af2bca82e4",
+            "effect": "e17449e5d1392a8083364b1f8e7a1ff5f4db21fcc6831eba3ba89e080c870797"
+          },
+          "now": [
+            5000000,
+            0,
+            3
+          ],
+          "pending": {}
+        },
+        "uncovered_effect": false
+      }
+    },
+    {
+      "edges": [
+        {
+          "kind": "SAME_TIME",
+          "source": "A.need",
+          "source_occurrence": "care/1110/0",
+          "source_port": "need",
+          "source_time_us": 0,
+          "target": "D.care",
+          "target_occurrence": "care/1110/2",
+          "target_port": "need plus mandate and schedule",
+          "target_time_us": 0
+        },
+        {
+          "kind": "SAME_TIME",
+          "source": "G.right",
+          "source_occurrence": "care/1110/1",
+          "source_port": "permission",
+          "source_time_us": 0,
+          "target": "D.care",
+          "target_occurrence": "care/1110/2",
+          "target_port": "need plus mandate and schedule",
+          "target_time_us": 0
+        },
+        {
+          "kind": "SAME_TIME",
+          "source": "D.care",
+          "source_occurrence": "care/1110/2",
+          "source_port": "scheduled care or uncovered",
+          "source_time_us": 0,
+          "target": "H.dispatch",
+          "target_occurrence": "care/1110/3",
+          "target_port": "valid obligation and typed cargo",
+          "target_time_us": 0
+        },
+        {
+          "kind": "PREVIOUS_OR_DELIVERED",
+          "source": "H.dispatch",
+          "source_occurrence": "care/1110/3",
+          "source_port": "in transit",
+          "source_time_us": 0,
+          "target": "H.advance",
+          "target_occurrence": "care/1110/4",
+          "target_port": "prior trip plus current route",
+          "target_time_us": 1000000
+        },
+        {
+          "kind": "PREVIOUS_OR_DELIVERED",
+          "source": "H.advance",
+          "source_occurrence": "care/1110/4",
+          "source_port": "progress/arrival",
+          "source_time_us": 1000000,
+          "target": "H.advance",
+          "target_occurrence": "care/1110/5",
+          "target_port": "prior trip plus current route",
+          "target_time_us": 2000000
+        },
+        {
+          "kind": "PREVIOUS_OR_DELIVERED",
+          "source": "H.advance",
+          "source_occurrence": "care/1110/5",
+          "source_port": "progress/arrival",
+          "source_time_us": 2000000,
+          "target": "H.advance",
+          "target_occurrence": "care/1110/6",
+          "target_port": "prior trip plus current route",
+          "target_time_us": 3000000
+        },
+        {
+          "kind": "SAME_TIME",
+          "source": "H.advance",
+          "source_occurrence": "care/1110/6",
+          "source_port": "progress/arrival",
+          "source_time_us": 3000000,
+          "target": "E.present",
+          "target_occurrence": "care/1110/7",
+          "target_port": "physical arrival and residence record",
+          "target_time_us": 3000000
+        }
+      ],
+      "occurrences": [
+        {
+          "node": "A.need",
+          "observed": {
+            "functional_deficit": "assistance",
+            "quantity": 1
+          },
+          "occurrence": "care/1110/0",
+          "reconsidered": null,
+          "time_us": 0
+        },
+        {
+          "node": "G.right",
+          "observed": true,
+          "occurrence": "care/1110/1",
+          "reconsidered": null,
+          "time_us": 0
+        },
+        {
+          "node": "D.care",
+          "observed": {
+            "assigned": [
+              {
+                "agent": "helper",
+                "authorized": true,
+                "end": 4,
+                "kind": "care",
+                "priority": 1,
+                "skill": "care",
+                "start": 3,
+                "uid": "care01"
+              }
+            ],
+            "group": "house",
+            "uncovered": []
+          },
+          "occurrence": "care/1110/2",
+          "reconsidered": null,
+          "time_us": 0
+        },
+        {
+          "node": "H.dispatch",
+          "observed": {
+            "decision": "capacity"
+          },
+          "occurrence": "care/1110/3",
+          "reconsidered": null,
+          "time_us": 0
+        },
+        {
+          "node": "H.advance",
+          "observed": {
+            "at_c": false,
+            "mass": 2
+          },
+          "occurrence": "care/1110/4",
+          "reconsidered": null,
+          "time_us": 1000000
+        },
+        {
+          "node": "H.advance",
+          "observed": {
+            "at_c": false,
+            "mass": 2
+          },
+          "occurrence": "care/1110/5",
+          "reconsidered": null,
+          "time_us": 2000000
+        },
+        {
+          "node": "H.advance",
+          "observed": {
+            "at_c": false,
+            "mass": 2
+          },
+          "occurrence": "care/1110/6",
+          "reconsidered": null,
+          "time_us": 3000000
+        },
+        {
+          "node": "E.present",
+          "observed": {
+            "physical_c": 0,
+            "registered_a": 1
+          },
+          "occurrence": "care/1110/7",
+          "reconsidered": null,
+          "time_us": 3000000
+        }
+      ],
+      "state": {
+        "refusal": "capacity",
+        "schedule": {
+          "assigned": [
+            {
+              "agent": "helper",
+              "authorized": true,
+              "end": 4,
+              "kind": "care",
+              "priority": 1,
+              "skill": "care",
+              "start": 3,
+              "uid": "care01"
+            }
+          ],
+          "group": "house",
+          "uncovered": []
+        },
+        "uncovered_effect": true
+      }
+    }
+  ]
+}

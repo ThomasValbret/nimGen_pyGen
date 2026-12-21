@@ -1,0 +1,52 @@
+{
+  "schema": "LH.EXP-02.handoff.v1",
+  "experiment": "EXP-02",
+  "version": "v1",
+  "producer": "P05-A/D",
+  "g4_parent": {
+    "commit": "61d00c0d6e946a4047dae414fa35951419aeda2a",
+    "path": "audit/evidence/lh-run-P10-v1-2026-12-21",
+    "experiment": "EXP-02"
+  },
+  "disposition": "MAINTAIN_OPEN",
+  "blocking_axes": [
+    "BLOCKS_ACTIVATION",
+    "BLOCKS_VALIDATION"
+  ],
+  "uids": [
+    "p02:0f4a5fc1277326d9",
+    "p02:99158f290e8f7625",
+    "p02:ede5e5ed5ccb6386"
+  ],
+  "ports": [
+    "A.need",
+    "A.effect",
+    "body_after_effect / declared_assistance_need",
+    "D.care"
+  ],
+  "consumer": "P11",
+  "gate": "BLOCKED_PREREQUISITES",
+  "g2_parent": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+  "source_dispositions": {
+    "p02:0f4a5fc1277326d9": "KEEP_PROTECTED",
+    "p02:99158f290e8f7625": "KEEP_PROTECTED",
+    "p02:ede5e5ed5ccb6386": "R_DEPENDENCY_RETAIN"
+  },
+  "source_coverage": {
+    "p02:0f4a5fc1277326d9": "NO_NEW_RUNTIME_COVERAGE",
+    "p02:99158f290e8f7625": "FIXTURE_PORT_ANCHOR_ONLY",
+    "p02:ede5e5ed5ccb6386": "FIXTURE_PORT_ANCHOR_ONLY"
+  },
+  "scope": "Blocage de l’activation et de la validation de la boucle EXP-02. Les décisions de sélection indépendantes peuvent se poursuivre.",
+  "selection_delta": [],
+  "new_runtime_coverage": [],
+  "human_n": 0,
+  "keep_separate": [
+    "besoin",
+    "soin",
+    "créneau",
+    "preuve comptable"
+  ],
+  "decision": "../decision.json",
+  "revision": "P10.json"
+}

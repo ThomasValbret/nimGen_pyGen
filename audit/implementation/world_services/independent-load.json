@@ -1,0 +1,253 @@
+{
+  "command_attempts_measured": 108,
+  "excluded_from_timing": [
+    "construction des commandes",
+    "vues et acquittements",
+    "coupure injectée",
+    "données de charge réseau, mémoire et expérience humaine"
+  ],
+  "grouped_by_cohort_action_and_result": [
+    {
+      "action": "advance",
+      "attempts": 2,
+      "cohort": "control",
+      "cpu_ns_median": 69017339.5,
+      "cpu_ns_total": 138034679,
+      "result": "committed",
+      "wall_ns_median": 70817824.5,
+      "wall_ns_total": 141635649
+    },
+    {
+      "action": "agenda.reserve",
+      "attempts": 3,
+      "cohort": "control",
+      "cpu_ns_median": 63285977,
+      "cpu_ns_total": 206422346,
+      "result": "committed",
+      "wall_ns_median": 64805073,
+      "wall_ns_total": 209721600
+    },
+    {
+      "action": "agenda.reserve",
+      "attempts": 2,
+      "cohort": "control",
+      "cpu_ns_median": 19538680.5,
+      "cpu_ns_total": 39077361,
+      "result": "refused",
+      "wall_ns_median": 19540302.5,
+      "wall_ns_total": 39080605
+    },
+    {
+      "action": "agenda.step",
+      "attempts": 1,
+      "cohort": "control",
+      "cpu_ns_median": 83258942,
+      "cpu_ns_total": 83258942,
+      "result": "committed",
+      "wall_ns_median": 83777369,
+      "wall_ns_total": 83777369
+    },
+    {
+      "action": "dispatch",
+      "attempts": 1,
+      "cohort": "control",
+      "cpu_ns_median": 57047718,
+      "cpu_ns_total": 57047718,
+      "result": "committed",
+      "wall_ns_median": 58958600,
+      "wall_ns_total": 58958600
+    },
+    {
+      "action": "record_arrival",
+      "attempts": 1,
+      "cohort": "control",
+      "cpu_ns_median": 97834900,
+      "cpu_ns_total": 97834900,
+      "result": "committed",
+      "wall_ns_median": 98363040,
+      "wall_ns_total": 98363040
+    },
+    {
+      "action": "record_departure",
+      "attempts": 1,
+      "cohort": "control",
+      "cpu_ns_median": 51292243,
+      "cpu_ns_total": 51292243,
+      "result": "committed",
+      "wall_ns_median": 51906285,
+      "wall_ns_total": 51906285
+    },
+    {
+      "action": "services.set_conditions",
+      "attempts": 2,
+      "cohort": "control",
+      "cpu_ns_median": 33030881.5,
+      "cpu_ns_total": 66061763,
+      "result": "committed",
+      "wall_ns_median": 36325888.5,
+      "wall_ns_total": 72651777
+    },
+    {
+      "action": "agenda.reserve",
+      "attempts": 1,
+      "cohort": "right_censored",
+      "cpu_ns_median": 83320838,
+      "cpu_ns_total": 83320838,
+      "result": "committed",
+      "wall_ns_median": 85802936,
+      "wall_ns_total": 85802936
+    },
+    {
+      "action": "agenda.step",
+      "attempts": 18,
+      "cohort": "right_censored",
+      "cpu_ns_median": 143838339.5,
+      "cpu_ns_total": 2798613600,
+      "result": "committed",
+      "wall_ns_median": 144415494.5,
+      "wall_ns_total": 2815561165
+    },
+    {
+      "action": "agenda.reserve",
+      "attempts": 1,
+      "cohort": "stress",
+      "cpu_ns_median": 51246326,
+      "cpu_ns_total": 51246326,
+      "result": "committed",
+      "wall_ns_median": 52749437,
+      "wall_ns_total": 52749437
+    },
+    {
+      "action": "agenda.step",
+      "attempts": 20,
+      "cohort": "stress",
+      "cpu_ns_median": 159957841.0,
+      "cpu_ns_total": 3401260444,
+      "result": "committed",
+      "wall_ns_median": 161064966.5,
+      "wall_ns_total": 3437416601
+    },
+    {
+      "action": "agenda.step",
+      "attempts": 2,
+      "cohort": "stress",
+      "cpu_ns_median": 74977366.0,
+      "cpu_ns_total": 149954732,
+      "result": "refused",
+      "wall_ns_median": 75097780.0,
+      "wall_ns_total": 150195560
+    },
+    {
+      "action": "agenda.step",
+      "attempts": 1,
+      "cohort": "stress",
+      "cpu_ns_median": 155297023,
+      "cpu_ns_total": 155297023,
+      "result": "replayed",
+      "wall_ns_median": 162119911,
+      "wall_ns_total": 162119911
+    },
+    {
+      "action": "services.inspect",
+      "attempts": 1,
+      "cohort": "stress",
+      "cpu_ns_median": 119341589,
+      "cpu_ns_total": 119341589,
+      "result": "committed",
+      "wall_ns_median": 120426789,
+      "wall_ns_total": 120426789
+    },
+    {
+      "action": "services.inspect",
+      "attempts": 2,
+      "cohort": "stress",
+      "cpu_ns_median": 43449195.5,
+      "cpu_ns_total": 86898391,
+      "result": "refused",
+      "wall_ns_median": 43586471.5,
+      "wall_ns_total": 87172943
+    },
+    {
+      "action": "services.set_conditions",
+      "attempts": 3,
+      "cohort": "stress",
+      "cpu_ns_median": 79535315,
+      "cpu_ns_total": 254579996,
+      "result": "committed",
+      "wall_ns_median": 80041341,
+      "wall_ns_total": 260568229
+    },
+    {
+      "action": "services.set_conditions",
+      "attempts": 4,
+      "cohort": "stress",
+      "cpu_ns_median": 5894962.0,
+      "cpu_ns_total": 26848503,
+      "result": "refused",
+      "wall_ns_median": 5893814.5,
+      "wall_ns_total": 26843403
+    },
+    {
+      "action": "agenda.reserve",
+      "attempts": 1,
+      "cohort": "usual",
+      "cpu_ns_median": 49233113,
+      "cpu_ns_total": 49233113,
+      "result": "committed",
+      "wall_ns_median": 50687416,
+      "wall_ns_total": 50687416
+    },
+    {
+      "action": "agenda.reserve",
+      "attempts": 1,
+      "cohort": "usual",
+      "cpu_ns_median": 9081522,
+      "cpu_ns_total": 9081522,
+      "result": "refused",
+      "wall_ns_median": 9108837,
+      "wall_ns_total": 9108837
+    },
+    {
+      "action": "agenda.step",
+      "attempts": 40,
+      "cohort": "usual",
+      "cpu_ns_median": 139247095.5,
+      "cpu_ns_total": 7020828475,
+      "result": "committed",
+      "wall_ns_median": 140143956.0,
+      "wall_ns_total": 7065008837
+    }
+  ],
+  "main_sqlite_files_at_endpoints": [
+    {
+      "case": "test_interruption_preserves_obligations_and_restoration_has_a_cause",
+      "cohort": "stress",
+      "commits": 24,
+      "hours": 20,
+      "journal_main_file_bytes": 958464
+    },
+    {
+      "case": "test_late_work_refuses_same_offer",
+      "cohort": "usual",
+      "commits": 20,
+      "hours": 20,
+      "journal_main_file_bytes": 131072
+    },
+    {
+      "case": "test_ordinary_work_home_service_and_observers",
+      "cohort": "usual",
+      "commits": 21,
+      "hours": 20,
+      "journal_main_file_bytes": 131072
+    },
+    {
+      "case": "test_right_censored_before_due",
+      "cohort": "right_censored",
+      "commits": 19,
+      "hours": 18,
+      "journal_main_file_bytes": 131072
+    }
+  ],
+  "measurement": "Proposition, résolution et engagement SQLite dans le processus du test. Horloge écoulée perf_counter_ns et CPU process_time_ns. Mesures locales descriptives.",
+  "sample_counts": 112
+}

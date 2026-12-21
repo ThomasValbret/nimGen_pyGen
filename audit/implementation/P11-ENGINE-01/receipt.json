@@ -1,0 +1,116 @@
+{
+  "accepted_checks": [
+    {
+      "cases": [
+        "overlapping_authorities",
+        "foreign_owner",
+        "authority_half_open",
+        "registry_authority_turnover",
+        "registry_version_changed",
+        "agenda_stale_resolution",
+        "concurrent_owner_writes",
+        "precommit_rollback_and_retry"
+      ],
+      "criterion": "Une autorité par clé, version et intervalle."
+    },
+    {
+      "cases": [
+        "agenda_commit_replay",
+        "agenda_foreign_unit",
+        "agenda_occupied",
+        "book_unit_balances",
+        "book_reserved_stock_shortage",
+        "book_unsupported_counterparty_currency",
+        "arrival_without_receipt",
+        "progress_without_arrival",
+        "delayed_arrival_presence",
+        "arrival_receipt_reused",
+        "settlement_authority_open"
+      ],
+      "criterion": "Bilans séparés par unité. Une arrivée exige un reçu. Le résident et le présent peuvent diverger."
+    }
+  ],
+  "branch": "audit/lh-impl-P11-ENGINE-01-v1",
+  "choices": [
+    "Réemploi des cinq références P05-J octet pour octet et du Store P08 livré par ENGINE-00. Une écriture propriétaire et lectures traversantes sur chaque commit.",
+    "D opère sur des créneaux déclarés. F utilise la réserve du banc à une commande. Les dates et règles d’effet G et le pas H sont fournis par le profil de référence.",
+    "E consomme des reçus H de ce journal pour un trajet individuel sans perte de personnes. E retient l’échéance au départ et la date attestée à l’arrivée.",
+    "Les règles de production, la boucle de soin, le marché disputé et l’établissement territorial restent ouverts."
+  ],
+  "deliverables": [
+    "worldfit/world_ports.py",
+    "tests/test_world_ports.py",
+    "audit/implementation/P11-ENGINE-01/instance_contracts.json"
+  ],
+  "evidence": {
+    "engine01_tests_passed": 13,
+    "g5": "g5-verify.json",
+    "inherited_tests_passed": 146,
+    "inputs": "inputs-verified.json",
+    "manifest": "manifest.sha256",
+    "protected_G5_records": 158,
+    "raw": "witnesses.jsonl",
+    "source_lock": "sources.json",
+    "test_command": "python -B -m unittest discover -s tests -v",
+    "tests": "test-results.log",
+    "tests_passed": 159,
+    "witnesses": {
+      "committed": 7,
+      "refused": 18,
+      "refused_then_committed": 1
+    }
+  },
+  "handoff": {
+    "conditional": {
+      "EXP-05": "RUN_OWNER_PORT_CONTRAST"
+    },
+    "direct": [
+      "P11-ENGINE-02",
+      "EXP-01",
+      "EXP-02",
+      "EXP-03",
+      "EXP-04",
+      "EXP-07",
+      "EXP-09A",
+      "IMP-01"
+    ],
+    "path": "handoff.md"
+  },
+  "integration_base": {
+    "commit": "247f159925ceb5580f72d96f09c116f49b7ad8a7",
+    "destination_at_start": "ABSENT",
+    "predecessor_branch": "audit/lh-impl-P11-ENGINE-00-v1",
+    "predecessor_publication_receipt": "audit/implementation/P11-ENGINE-00/publication-verification.json",
+    "predecessor_receipt": "audit/implementation/P11-ENGINE-00/receipt.json",
+    "sealed_G5": "218da050bf0c65ccf1afaca51d7c3493fe75d5c0"
+  },
+  "open": {
+    "D3": "OPEN",
+    "EXP-01": "Règle d’attribution et d’égalité sourcée, UID d’action d’instance et vacance distincte de l’ancre G2.",
+    "EXP-02": "Loi de réévaluation, autorité A, droit, durée et preuves de la boucle propriétaire.",
+    "EXP-04": "Engagement H réel, propriétaire et arbitrage M04/M21, coupure/reprise H→E en production, règle et mandat d’établissement.",
+    "F_delivery": "Raccorder le règlement attesté à la circulation de marché, aux quantités et contreparties dans ENGINE-02.",
+    "R2": "OPEN",
+    "empirical_calibration": "OUT_OF_SCOPE",
+    "human_participants": 0,
+    "production_authority": "Producteurs, clés, instances, propriétaires délégués, durées et succession à déclarer dans le profil cible.",
+    "production_calendar_and_law": "Calendrier, droit et politique de concurrence d’instance. Les fixtures déclarent leurs intervalles et leur règle de révocation."
+  },
+  "production_activation": "BLOCKED_INSTANCE_PREMISES",
+  "profile": "LH.P11-ENGINE-01.owner-ports.v1",
+  "schema": "LH.P11.implementation_receipt.v1",
+  "status": "ACCEPTED_REFERENCE_PROFILE",
+  "task": "P11-ENGINE-01",
+  "uids": [
+    "p02:979224b8110e7840",
+    "p02:0e51afcfd1890036",
+    "p02:1cec65d9d4198051",
+    "p02:fb958233a4dcb932",
+    "p02:d51686138d7fae0e",
+    "p02:1b9cf62c958846ab",
+    "p02:ede5e5ed5ccb6386",
+    "p02:ae008fee71b920e4",
+    "p02:88e84635d2192ff1",
+    "p02:e7f1ff88abbdfe9c"
+  ]
+}

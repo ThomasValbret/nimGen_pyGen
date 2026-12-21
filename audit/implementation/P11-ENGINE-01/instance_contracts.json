@@ -1,0 +1,447 @@
+{
+  "binding_rules": {
+    "arrival": "H atteste l’arrivée physique. E associe reçu, personne, départ, destination et date. Résidence et appartenance exigent des actes propres.",
+    "authority": "Une ligne d’autorité active par clé. Intervalles semi-ouverts disjoints, version d’autorité distincte de la version d’état.",
+    "commit": "Une occurrence, une écriture propriétaire et lectures versionnées. Rejeu du même payload et refus d’un payload contradictoire.",
+    "time": "P03R.time.int64-us.v1. Dates d’effet, de notification et de commit distinctes.",
+    "units": "Capacité D dans son unité déclarée, devise et bien F séparés, garde H dans une unité homogène et énergie en J, E en personnes."
+  },
+  "contracts": [
+    {
+      "g5_port_ids": [
+        "P05J:1229",
+        "P05J:18",
+        "P05J:322",
+        "p02:d42b867a55d69083:reads:5",
+        "p02:d42b867a55d69083:writes:4",
+        "p02:d4358e7a55def2a0:reads:1",
+        "p02:d4358e7a55def2a0:writes:1"
+      ],
+      "g5_production_owner": null,
+      "g5_production_status": "OPEN_INSTANCE_OR_PROJECTION_POLICY",
+      "g5_selection": "R_PROFILE_V1",
+      "historical_authority_contract_preserved": false,
+      "label": "commun.membres[collectif]",
+      "lot": "E",
+      "p05j_bounded_ports": [
+        "E.present"
+      ],
+      "scope": "Le registre E compte présence et résidence séparément. L’appartenance institutionnelle ne découle d’aucune de ces vues.",
+      "status": "OPEN_INSTITUTIONAL_MEMBERSHIP",
+      "uid": "p02:979224b8110e7840"
+    },
+    {
+      "g5_port_ids": [
+        "P05J:1038",
+        "P05J:1451",
+        "P05J:2",
+        "P05J:271",
+        "P05J:755",
+        "p02:d42b8b7a55d69902:writes:3",
+        "p02:d42b8c7a55d69ab5:reads:4",
+        "p02:d42b8c7a55d69ab5:writes:3",
+        "p02:d42b8e7a55d69e1b:writes:2",
+        "p02:d4359a7a55df0704:reads:2",
+        "p02:d4359a7a55df0704:writes:1",
+        "p02:d4359c7a55df0a6a:reads:1",
+        "p02:d4359c7a55df0a6a:writes:4",
+        "p02:d4359d7a55df0c1d:writes:2",
+        "p02:e09f75d6f65c9893:writes:1"
+      ],
+      "g5_production_owner": null,
+      "g5_production_status": "OPEN_INSTANCE_OR_PROJECTION_POLICY",
+      "g5_selection": "R_PROFILE_V1",
+      "historical_authority_contract_preserved": false,
+      "label": "commun.engagements",
+      "lot": "D/F/H",
+      "p05j_bounded_ports": [
+        "F.reserve",
+        "F.delivery"
+      ],
+      "scope": "Les reçus identifient l’occurrence et les versions. F engage une réserve et H conserve le reçu de départ.",
+      "status": "BOUND_REFERENCE",
+      "uid": "p02:0e51afcfd1890036"
+    },
+    {
+      "g5_port_ids": [
+        "P05J:1057",
+        "P05J:386",
+        "P05J:4",
+        "P05J:452",
+        "p02:d42b877a55d69236:writes:5",
+        "p02:d42b8a7a55d6974f:writes:5",
+        "p02:d42e8c7a55d8d08c:writes:4",
+        "p02:d4359c7a55df0a6a:writes:3",
+        "p02:d4359d7a55df0c1d:writes:1"
+      ],
+      "g5_production_owner": null,
+      "g5_production_status": "OPEN_INSTANCE_OR_PROJECTION_POLICY",
+      "g5_selection": "R_PROFILE_V1",
+      "historical_authority_contract_preserved": false,
+      "label": "commun.ecritures_comptables",
+      "lot": "F",
+      "p05j_bounded_ports": [
+        "F.reserve",
+        "F.delivery"
+      ],
+      "scope": "Livre et obligations du banc P05-J, par devise et par bien. Le règlement et les écritures interlivres restent ouverts.",
+      "status": "BOUND_REFERENCE_BOOK",
+      "uid": "p02:1cec65d9d4198051"
+    },
+    {
+      "g5_port_ids": [
+        "P05J:1378",
+        "P05J:332",
+        "P05J:34",
+        "P05J:592",
+        "p02:d4320d7a55dbe196:writes:1",
+        "p02:d4320f7a55dbe4fc:writes:4",
+        "p02:d432127a55dbea15:writes:4",
+        "p02:d4359d7a55df0c1d:writes:3"
+      ],
+      "g5_production_owner": null,
+      "g5_production_status": "OPEN_INSTANCE_OR_PROJECTION_POLICY",
+      "g5_selection": "R_PROFILE_V1",
+      "historical_authority_contract_preserved": false,
+      "label": "extension.registre_localisation_garde[objet]",
+      "lot": "H",
+      "p05j_bounded_ports": [
+        "H.dispatch",
+        "H.advance"
+      ],
+      "scope": "Le transport H conserve la garde, la progression, les pertes et une quantité homogène déclarée.",
+      "status": "BOUND_REFERENCE",
+      "uid": "p02:fb958233a4dcb932"
+    },
+    {
+      "g5_port_ids": [
+        "P05J:1342",
+        "P05J:27",
+        "P05J:560",
+        "p02:d42b867a55d69083:reads:2",
+        "p02:d42b867a55d69083:writes:1",
+        "p02:d4320d7a55dbe196:writes:2"
+      ],
+      "g5_production_owner": null,
+      "g5_production_status": "OPEN_INSTANCE_OR_PROJECTION_POLICY",
+      "g5_selection": "R_PROFILE_V1",
+      "historical_authority_contract_preserved": true,
+      "label": "individu.position",
+      "lot": "E/H",
+      "p05j_bounded_ports": [
+        "H.advance",
+        "E.present"
+      ],
+      "scope": "E projette la position physique du banc sur preuve H datée dans le journal. L’établissement territorial reste ouvert.",
+      "status": "BOUND_REFERENCE",
+      "uid": "p02:d51686138d7fae0e"
+    },
+    {
+      "g5_port_ids": [
+        "P05J:1056",
+        "P05J:299",
+        "P05J:3",
+        "p02:11648d65f8af8590:reads:4",
+        "p02:d42b867a55d69083:reads:1",
+        "p02:d42b867a55d69083:writes:2",
+        "p02:d4320d7a55dbe196:reads:4",
+        "p02:d4320d7a55dbe196:writes:3"
+      ],
+      "g5_production_owner": null,
+      "g5_production_status": "OPEN_INSTANCE_OR_PROJECTION_POLICY",
+      "g5_selection": "R_PROFILE_V1",
+      "historical_authority_contract_preserved": true,
+      "label": "individu.itineraire_engage",
+      "lot": "H",
+      "p05j_bounded_ports": [
+        "H.dispatch"
+      ],
+      "scope": "H produit le trajet, les durées, l’échéance au départ et l’arrivée observée. Le pas H est fourni en microsecondes.",
+      "status": "BOUND_REFERENCE",
+      "uid": "p02:1b9cf62c958846ab"
+    },
+    {
+      "g5_port_ids": [
+        "P05J:31",
+        "P05J:362",
+        "p02:20098f17cd7371c1:writes:1",
+        "p02:d42b877a55d69236:writes:6",
+        "p02:d4320c7a55dbdfe3:writes:5"
+      ],
+      "g5_production_owner": null,
+      "g5_production_status": "OPEN_INSTANCE_OR_PROJECTION_POLICY",
+      "g5_selection": "R_PROFILE_V1",
+      "historical_authority_contract_preserved": false,
+      "label": "foyer_equipage.registre_soins",
+      "lot": "D/A",
+      "p05j_bounded_ports": [
+        "D.care"
+      ],
+      "scope": "Le créneau indépendant existe. Le registre de soin, son droit, son autorité A et sa réévaluation restent soumis à EXP-02.",
+      "status": "OPEN_CARE_LOOP",
+      "uid": "p02:ede5e5ed5ccb6386"
+    },
+    {
+      "g5_port_ids": [
+        "P05J:1255",
+        "P05J:22",
+        "p02:40ac2212b309491b:writes:1",
+        "p02:d42b8b7a55d69902:reads:2",
+        "p02:d42b8c7a55d69ab5:reads:3",
+        "p02:d42b8c7a55d69ab5:writes:2",
+        "p02:d42b8d7a55d69c68:reads:5",
+        "p02:d42b8e7a55d69e1b:reads:5",
+        "p02:d42e897a55d8cb73:reads:1",
+        "p02:d42e897a55d8cb73:writes:1",
+        "p02:d4358e7a55def2a0:reads:5",
+        "p02:d4358e7a55def2a0:writes:3"
+      ],
+      "g5_production_owner": null,
+      "g5_production_status": "OPEN_INSTANCE_OR_PROJECTION_POLICY",
+      "g5_selection": "R_PROFILE_V1",
+      "historical_authority_contract_preserved": false,
+      "label": "commun.mandats",
+      "lot": "G",
+      "p05j_bounded_ports": [
+        "G.right"
+      ],
+      "scope": "Compétence, portée, version de registre et date d’effet du mandat sont lues avant engagement.",
+      "status": "BOUND_REFERENCE",
+      "uid": "p02:ae008fee71b920e4"
+    },
+    {
+      "g5_port_ids": [
+        "P05J:1214",
+        "P05J:16",
+        "p02:d42b867a55d69083:reads:4",
+        "p02:d42b8b7a55d69902:reads:3",
+        "p02:d42e8a7a55d8cd26:reads:4",
+        "p02:d42e8a7a55d8cd26:writes:4",
+        "p02:d4358f7a55def453:writes:3",
+        "p02:d4359a7a55df0704:reads:1"
+      ],
+      "g5_production_owner": null,
+      "g5_production_status": "OPEN_INSTANCE_OR_PROJECTION_POLICY",
+      "g5_selection": "R_PROFILE_V1",
+      "historical_authority_contract_preserved": false,
+      "label": "commun.droits_reconnus",
+      "lot": "G",
+      "p05j_bounded_ports": [
+        "G.right"
+      ],
+      "scope": "Un droit reconnu couvrant l’acte est vérifié à sa date. D exige en plus la couverture du créneau.",
+      "status": "BOUND_REFERENCE",
+      "uid": "p02:88e84635d2192ff1"
+    },
+    {
+      "g5_port_ids": [
+        "P05J:29",
+        "p02:7d130f36e9b46021:writes:1",
+        "p02:d42b877a55d69236:writes:4",
+        "p02:d435987a55df039e:writes:3",
+        "p02:e09f75d6f65c9893:reads:5",
+        "p02:e67d82ebd31620fa:writes:2"
+      ],
+      "g5_production_owner": null,
+      "g5_production_status": "OPEN_INSTANCE_OR_PROJECTION_POLICY",
+      "g5_selection": "R_PROFILE_V1",
+      "historical_authority_contract_preserved": false,
+      "label": "extension.calendrier_operations",
+      "lot": "D",
+      "p05j_bounded_ports": [
+        "D.care"
+      ],
+      "scope": "Agenda de capacité entière pour une clé et unité, créneaux semi-ouverts déclarés par le banc.",
+      "status": "BOUND_REFERENCE",
+      "uid": "p02:e7f1ff88abbdfe9c"
+    }
+  ],
+  "dag": {
+    "acceptance": [
+      "Une autorité par clé, version et intervalle.",
+      "Bilans séparés par unité. Une arrivée exige un reçu. Le résident et le présent peuvent diverger."
+    ],
+    "blockers": [
+      "Droit d'instance, calendrier, loi et autorité établissement.",
+      "EXP-01, EXP-02 et EXP-04 bloquent leurs activations."
+    ],
+    "definition_source": "P11.v1 architecture",
+    "evidence": [
+      "P05-J bound_ports et authority_matrix",
+      "P04 R1 borné",
+      "G3 market et population"
+    ],
+    "execution": "NOT_EXECUTED_IN_P11",
+    "files": [
+      "worldfit/world_ports.py",
+      "tests/test_world_ports.py",
+      "audit/implementation/P11-ENGINE-01/instance_contracts.json"
+    ],
+    "git": "audit/lh-impl-P11-ENGINE-01-v1",
+    "id": "P11-ENGINE-01",
+    "objective": "Lier les états propriétaires des lots D/F/G/H/E au protocole commun.",
+    "owner": "D, F, G, H, E et intégration",
+    "parallel": "Agenda D, registre G, livre F et trajet H/E avancent sur interfaces typées distinctes.",
+    "requires": [
+      "P11-ENGINE-00"
+    ],
+    "stage": "PRODUCERS",
+    "uids": [
+      "p02:979224b8110e7840",
+      "p02:0e51afcfd1890036",
+      "p02:1cec65d9d4198051",
+      "p02:fb958233a4dcb932",
+      "p02:d51686138d7fae0e",
+      "p02:1b9cf62c958846ab",
+      "p02:ede5e5ed5ccb6386",
+      "p02:ae008fee71b920e4",
+      "p02:88e84635d2192ff1",
+      "p02:e7f1ff88abbdfe9c"
+    ]
+  },
+  "open": {
+    "D3": "OPEN",
+    "EXP-01": "Règle d’attribution et d’égalité sourcée, UID d’action d’instance et vacance distincte de l’ancre G2.",
+    "EXP-02": "Loi de réévaluation, autorité A, droit, durée et preuves de la boucle propriétaire.",
+    "EXP-04": "Engagement H réel, propriétaire et arbitrage M04/M21, coupure/reprise H→E en production, règle et mandat d’établissement.",
+    "F_delivery": "Raccorder le règlement attesté à la circulation de marché, aux quantités et contreparties dans ENGINE-02.",
+    "R2": "OPEN",
+    "empirical_calibration": "OUT_OF_SCOPE",
+    "human_participants": 0,
+    "production_authority": "Producteurs, clés, instances, propriétaires délégués, durées et succession à déclarer dans le profil cible.",
+    "production_calendar_and_law": "Calendrier, droit et politique de concurrence d’instance. Les fixtures déclarent leurs intervalles et leur règle de révocation."
+  },
+  "profile": "LH.P11-ENGINE-01.owner-ports.v1",
+  "protected_G5_records": 158,
+  "qualification": "BOUNDED_REFERENCE_ONLY",
+  "schema": "LH.P11.ENGINE-01.instance_contracts.v1",
+  "scoped_decisions": [
+    {
+      "application": "PRESERVE_SOURCE",
+      "disposition": "HISTORICAL_REFERENCE",
+      "local_id": "P05-E-D02",
+      "record_id": "src:audit/P05/P05-E/v1/decision_register.jsonl@fffa5ecb9d0b9a2d59f76cc90801b7e9ee861a32:2",
+      "scope": "interface obligation only; authority instance and legal conventions OPEN"
+    },
+    {
+      "application": "PRESERVE_SOURCE",
+      "disposition": "HISTORICAL_REFERENCE",
+      "local_id": "P05-E-D02",
+      "record_id": "src:audit/P05/P05-E/v1/recovery/zip_original/decision_register.jsonl@a612eef958b13f60e47228e7ce4f7b6541e1f536:2",
+      "scope": "interface obligation only; authority instance and legal conventions OPEN"
+    },
+    {
+      "application": "PRESERVE_SOURCE",
+      "disposition": "HISTORICAL_REFERENCE",
+      "local_id": "P05-H-D08",
+      "record_id": "src:audit/evidence/lh-run-P05-H-v1-2026-12-18-production/decision_register.jsonl@a166ae584bdad3a304bf0e88fe0c292837c39d9e:8",
+      "scope": "frontières contractuelles D/E/F et exposition"
+    },
+    {
+      "application": "PRESERVE_SOURCE",
+      "disposition": "HISTORICAL_REFERENCE",
+      "local_id": "P05-E-D02",
+      "record_id": "src:audit/evidence/lh-run-P05-J-integration-v1-2026-12-18/decision_register.jsonl@04bd87e0636a2c7fc6239e1c941d41ff4b9eec96:92",
+      "scope": "interface obligation only; authority instance and legal conventions OPEN"
+    },
+    {
+      "application": "PRESERVE_SOURCE",
+      "disposition": "HISTORICAL_REFERENCE",
+      "local_id": "P05-E-D02",
+      "record_id": "src:audit/evidence/lh-run-P05-J-integration-v1-2026-12-18/decision_register.jsonl@04bd87e0636a2c7fc6239e1c941d41ff4b9eec96:105",
+      "scope": "interface obligation only; authority instance and legal conventions OPEN"
+    },
+    {
+      "application": "PRESERVE_SOURCE",
+      "disposition": "HISTORICAL_REFERENCE",
+      "local_id": "P05-H-D08",
+      "record_id": "src:audit/evidence/lh-run-P05-J-integration-v1-2026-12-18/decision_register.jsonl@04bd87e0636a2c7fc6239e1c941d41ff4b9eec96:181",
+      "scope": "frontières contractuelles D/E/F et exposition"
+    },
+    {
+      "application": "PRESERVE_SOURCE",
+      "disposition": "HISTORICAL_REFERENCE",
+      "local_id": "P05-E-D02",
+      "record_id": "src:audit/evidence/lh-run-P05-J-integration-v1-2026-12-18/decisions_upstream.jsonl@06dd6920bd27b290e573cf953b9e0a97cf57b893:82",
+      "scope": "interface obligation only; authority instance and legal conventions OPEN"
+    },
+    {
+      "application": "PRESERVE_SOURCE",
+      "disposition": "HISTORICAL_REFERENCE",
+      "local_id": "P05-E-D02",
+      "record_id": "src:audit/evidence/lh-run-P05-J-integration-v1-2026-12-18/decisions_upstream.jsonl@06dd6920bd27b290e573cf953b9e0a97cf57b893:95",
+      "scope": "interface obligation only; authority instance and legal conventions OPEN"
+    },
+    {
+      "application": "PRESERVE_SOURCE",
+      "disposition": "HISTORICAL_REFERENCE",
+      "local_id": "P05-H-D08",
+      "record_id": "src:audit/evidence/lh-run-P05-J-integration-v1-2026-12-18/decisions_upstream.jsonl@06dd6920bd27b290e573cf953b9e0a97cf57b893:171",
+      "scope": "frontières contractuelles D/E/F et exposition"
+    },
+    {
+      "application": "PRESERVE_SOURCE",
+      "disposition": "KEEP_PARENT_WITH_SCOPE",
+      "local_id": "P05-E-D02",
+      "record_id": "src:audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/decision_register.jsonl@a7d18c3e25a6fa68e516bd16b6c9fe6728822510:92",
+      "scope": "interface obligation only; authority instance and legal conventions OPEN"
+    },
+    {
+      "application": "PRESERVE_SOURCE",
+      "disposition": "KEEP_PARENT_WITH_SCOPE",
+      "local_id": "P05-E-D02",
+      "record_id": "src:audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/decision_register.jsonl@a7d18c3e25a6fa68e516bd16b6c9fe6728822510:105",
+      "scope": "interface obligation only; authority instance and legal conventions OPEN"
+    },
+    {
+      "application": "PRESERVE_SOURCE",
+      "disposition": "KEEP_PARENT_WITH_SCOPE",
+      "local_id": "P05-H-D08",
+      "record_id": "src:audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/decision_register.jsonl@a7d18c3e25a6fa68e516bd16b6c9fe6728822510:181",
+      "scope": "frontières contractuelles D/E/F et exposition"
+    },
+    {
+      "application": "PRESERVE_SOURCE",
+      "disposition": "HISTORICAL_REFERENCE",
+      "local_id": "P05-E-D02",
+      "record_id": "src:audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/decisions_upstream.jsonl@06dd6920bd27b290e573cf953b9e0a97cf57b893:82",
+      "scope": "interface obligation only; authority instance and legal conventions OPEN"
+    },
+    {
+      "application": "PRESERVE_SOURCE",
+      "disposition": "HISTORICAL_REFERENCE",
+      "local_id": "P05-E-D02",
+      "record_id": "src:audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/decisions_upstream.jsonl@06dd6920bd27b290e573cf953b9e0a97cf57b893:95",
+      "scope": "interface obligation only; authority instance and legal conventions OPEN"
+    },
+    {
+      "application": "PRESERVE_SOURCE",
+      "disposition": "HISTORICAL_REFERENCE",
+      "local_id": "P05-H-D08",
+      "record_id": "src:audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/decisions_upstream.jsonl@06dd6920bd27b290e573cf953b9e0a97cf57b893:171",
+      "scope": "frontières contractuelles D/E/F et exposition"
+    },
+    {
+      "application": "APPLY_INHERITED_SCOPE",
+      "disposition": "RATIFIED_SCOPED",
+      "local_id": "G4-D01",
+      "record_id": "P10/v1:G4-D01",
+      "scope": "Commande P09 épinglée, SQLite mono-hôte, snapshot période 1 et delta métier période 16; priorité explicite du bras P05-J."
+    },
+    {
+      "application": "APPLY_INHERITED_SCOPE",
+      "disposition": "RATIFIED_SCOPED",
+      "local_id": "G4-D04",
+      "record_id": "P10/v1:G4-D04",
+      "scope": "Contrat de garde pour la vacance disputée de P07 v2. Le test autorise aussi l’admission du candidat unique à préconditions valides."
+    },
+    {
+      "application": "APPLY_INHERITED_SCOPE",
+      "disposition": "RATIFIED_SCOPED",
+      "local_id": "G4-D05",
+      "record_id": "P10/v1:G4-D05",
+      "scope": "Index G4 et relais P11; qualification par UID, port, instance, profil et observable."
+    }
+  ],
+  "task": "P11-ENGINE-01"
+}

@@ -1,0 +1,286 @@
+{
+  "acceptance": {
+    "conservation_and_continuity": {
+      "ENGINE05_exact_100_year_prefixes": 96,
+      "P06_exact_100_year_prefixes": 32,
+      "commitments_pending_at_100": [
+        "E:conception",
+        "D:successor:seat"
+      ],
+      "institution_source": {
+        "addressed_activity": "step:19",
+        "handover_occurrence": "G:handover",
+        "holder": "fixture:next-carrier",
+        "institution_uid": "fixture:utility-institution",
+        "instruments": {
+          "fixture:instrument": {
+            "creditor_uid": "fixture:creditor",
+            "debtor_uid": "fixture:utility-institution",
+            "due_tick": 75600000000,
+            "principal": 17,
+            "source_uid": "fixture:instrument-record",
+            "unit_uid": "fixture:currency"
+          }
+        },
+        "recovery_occurrence": "H:resume",
+        "role": "inherited_receipt_prefix",
+        "source_digest": "64663682b02010d412f47852993f60a0d58f25e73a353f5c2dbf78aac74d526c",
+        "world_uid": "ENGINE-04:reference"
+      },
+      "journal_cut": {
+        "after_years": 100,
+        "duplicate_effects": 0,
+        "journal_and_terminal_state_verified": true,
+        "precommit_failure_year": 101
+      },
+      "population_territorial_research_budget_ecology_residuals": 0,
+      "status": "PASS_BOUNDED"
+    },
+    "distinct_stages": {
+      "evidence": "evidence/annual.jsonl.gz",
+      "field_guide": {
+        "adoption": "service.first_adoption and checkpoint first_adoption",
+        "available": "service.available_service",
+        "capacity": "service.capacity and service.skilled",
+        "knowledge": "research.closing.projects and service.knowledge",
+        "proof": "research.events for candidate, laboratory evidence and corroboration",
+        "use": "ecology.withdrawal"
+      },
+      "status": "PASS_BOUNDED"
+    },
+    "paired_rare_events": {
+      "reference_terminal": {
+        "100": {
+          "arm_minus_reference": {
+            "available_years": 0,
+            "capacity_years": 0,
+            "use_years": 0,
+            "withdrawal_units": 0
+          },
+          "changed_censored_episodes": 0,
+          "changed_interrupted_paths": 0,
+          "common_terminal_exposed_years": 0,
+          "common_terminal_funded_research_years": 98,
+          "matched_pairs": 16,
+          "pairs_with_service_change": 0,
+          "reference_interrupted_paths": 0,
+          "site_years_per_arm": 1600,
+          "terminal_first_candidate_censored_pairs": 0,
+          "terminal_first_candidate_event_pairs": 16,
+          "terminal_first_corroboration_event_pairs": 13
+        },
+        "200": {
+          "arm_minus_reference": {
+            "available_years": -420,
+            "capacity_years": -420,
+            "use_years": -420,
+            "withdrawal_units": -420
+          },
+          "changed_censored_episodes": 14,
+          "changed_interrupted_paths": 14,
+          "common_terminal_exposed_years": 0,
+          "common_terminal_funded_research_years": 98,
+          "matched_pairs": 16,
+          "pairs_with_service_change": 14,
+          "reference_interrupted_paths": 14,
+          "site_years_per_arm": 3200,
+          "terminal_first_candidate_censored_pairs": 0,
+          "terminal_first_candidate_event_pairs": 16,
+          "terminal_first_corroboration_event_pairs": 13
+        }
+      },
+      "source": "EXP-05 P06 v2 complement seeded observation, separate population and local service denominators",
+      "stagnation_terminal": {
+        "100": {
+          "arm_minus_reference": {
+            "available_years": 0,
+            "capacity_years": 0,
+            "use_years": 0,
+            "withdrawal_units": 0
+          },
+          "changed_censored_episodes": 0,
+          "changed_interrupted_paths": 0,
+          "common_terminal_exposed_years": 230,
+          "common_terminal_funded_research_years": 1508,
+          "matched_pairs": 16,
+          "pairs_with_service_change": 0,
+          "reference_interrupted_paths": 0,
+          "site_years_per_arm": 1600,
+          "terminal_first_candidate_censored_pairs": 15,
+          "terminal_first_candidate_event_pairs": 1,
+          "terminal_first_corroboration_event_pairs": 1
+        },
+        "200": {
+          "arm_minus_reference": {
+            "available_years": -90,
+            "capacity_years": -90,
+            "use_years": -90,
+            "withdrawal_units": -90
+          },
+          "changed_censored_episodes": 3,
+          "changed_interrupted_paths": 3,
+          "common_terminal_exposed_years": 387,
+          "common_terminal_funded_research_years": 2859,
+          "matched_pairs": 16,
+          "pairs_with_service_change": 3,
+          "reference_interrupted_paths": 3,
+          "site_years_per_arm": 3200,
+          "terminal_first_candidate_censored_pairs": 11,
+          "terminal_first_candidate_event_pairs": 5,
+          "terminal_first_corroboration_event_pairs": 3
+        }
+      },
+      "status": "PASS_BOUNDED"
+    }
+  },
+  "branch": "audit/lh-impl-P11-ENGINE-05-v1",
+  "contrasts": {
+    "ecological_shortage": {
+      "capacity_years_delta_at_200": 0,
+      "reference_service_years_delta_at_200": -70,
+      "sample": {
+        "interruptions": [
+          {
+            "elapsed": 1,
+            "first_reason": "competence",
+            "recovery": 101,
+            "right_censored": false,
+            "start": 100
+          },
+          {
+            "elapsed": 5,
+            "first_reason": "ecological_stock",
+            "recovery": 109,
+            "right_censored": false,
+            "start": 104
+          },
+          {
+            "elapsed": 69,
+            "first_reason": "competence",
+            "recovery": null,
+            "right_censored": true,
+            "start": 131
+          }
+        ],
+        "seed": 24001
+      },
+      "stagnation_service_years_delta_at_200": -15
+    },
+    "null_100": "All 64 paired endpoints at 100 years agree on capacity, available service, use and withdrawal. Interventions follow the cutoff.",
+    "practice_unavailable": {
+      "reference_service_years_delta_at_200": -420,
+      "sample": {
+        "reference_interruptions": [
+          {
+            "elapsed": 1,
+            "first_reason": "competence",
+            "recovery": 101,
+            "right_censored": false,
+            "start": 100
+          },
+          {
+            "elapsed": 69,
+            "first_reason": "competence",
+            "recovery": null,
+            "right_censored": true,
+            "start": 131
+          }
+        ],
+        "score_if_completed": "2/3",
+        "score_if_unavailable": "1/2",
+        "seed": 24001,
+        "unavailable_interruptions": [
+          {
+            "elapsed": 100,
+            "first_reason": "competence",
+            "recovery": null,
+            "right_censored": true,
+            "start": 100
+          }
+        ]
+      },
+      "stagnation_service_years_delta_at_200": -90
+    }
+  },
+  "deliverables": [
+    "audit/implementation/P11-ENGINE-05/profiles.json",
+    "audit/implementation/P11-ENGINE-05/campaign_receipt.json"
+  ],
+  "execution": {
+    "annual_records": 19200,
+    "arms_per_background": 3,
+    "civilization_prefixes_verified": 96,
+    "durable_reopens_with_rollback_and_retry": 6,
+    "horizons": [
+      100,
+      200
+    ],
+    "locked_sources_verified": 774,
+    "paired_backgrounds": 32,
+    "paired_endpoints": 128,
+    "profile": "LH.P11-ENGINE-05.civilization-reference.v1",
+    "protected_historical_items": 158,
+    "resolution": "KEEP_DETAIL_DEFER_COMPACT"
+  },
+  "g5_publication": "d001dfc5dcea3b9fc9e65d136f21263cba75c64e",
+  "handoff": {
+    "dag_consumers": [],
+    "path": "handoff.md",
+    "scope": "V3 et propriétaires E, I/B, H, P06, P04/P04x"
+  },
+  "integration_base": "bf52800e044b793b8820c84b20c5a1b0515f381f",
+  "open": {
+    "D3": "OPEN",
+    "R2": "OPEN",
+    "dated_initialization": "L’origine civile du scénario est une étiquette documentaire du 21 décembre 2026. Pour l’initialisation contemporaine, il manque une population cible, des données agrégées sourcées et une règle documentée de projection sur des personnes synthétiques.",
+    "domain_coefficients_and_operating_cost": "Il manque des coefficients par domaine, des mesures datées d’adoption, de renouvellement démographique et de dégradation, ainsi que l’unité, le responsable et les observations de coût d’exploitation.",
+    "empirical_calibration": "NOT_RUN",
+    "feedback_and_succession": "Le raccord entre la recherche P06, le service H local et la succession institutionnelle à horizon long requiert un contrat d’instance. Les instruments importés conservent leurs échéances du banc d’origine. Toute adjudication nouvelle exige le porteur habilité et une règle d’instrument.",
+    "human_participants": 0,
+    "human_playability": "NOT_DEMONSTRATED",
+    "intervention_changing_compaction": "EXP-07 conseille le détail. Pour activer une classe de compaction, il manque la classe cible, les ancres et droits, la règle de transfert et de reprises, les observables joints et les marges justifiées.",
+    "owner_bindings": "Pour p02:ce81412eb2c2e7b8, opérateur, conditions de réseau et liaison versionnée au site. Pour p02:979224b8110e7840, reçu d’admission et autorité du registre collectif distinct de E. Pour l’arc EXP-05 g2:edge:15a0f8ddf85761ce647b448d, contrat propriétaire, substitut, seuil, perte et révocation.",
+    "production_activation": "BLOCKED"
+  },
+  "other_lots_run": [],
+  "preregistration_commit": "99cfb3bf44241f8bcd6aa746b95e952789f88ea6",
+  "schema": "LH.P11.ENGINE-05.campaign-receipt.v1",
+  "sealed_g5": "218da050bf0c65ccf1afaca51d7c3493fe75d5c0",
+  "status": "PARTIAL_ACCEPTED_SYNTHETIC_REFERENCE",
+  "task": "P11-ENGINE-05",
+  "uids": [
+    "p02:4480fbe28c4f44fd",
+    "p02:ce81412eb2c2e7b8",
+    "p02:e550a13e26388f36",
+    "p02:979224b8110e7840"
+  ],
+  "verification": {
+    "engine04": {
+      "passed": 5,
+      "raw_replay": "BYTE_IDENTICAL"
+    },
+    "exp05": {
+      "integrated_replay_limitation": "Le manifeste historique ENGINE-01 fixe worldfit/world_ports.py à sa révision. ENGINE-02 a livré une nouvelle version utilisée par la base d’intégration. Les tests EXP-05 sont rejoués au commit de leur propre publication.",
+      "log": "evidence/exp05-pinned-checkout.log",
+      "negative_log": "evidence/exp05-integrated-attempt.log",
+      "passed_at_published_tip": 7
+    },
+    "inputs": "evidence/inputs-verified.json",
+    "manifest_sha256": "manifest.sha256",
+    "new_contrast_tests": {
+      "log": "evidence/contrast-tests.log",
+      "passed": 5
+    },
+    "publication": "publication-verification.json",
+    "raw": {
+      "checkpoints": "evidence/checkpoints.jsonl.gz",
+      "results": "evidence/results.json",
+      "sha256": {
+        "annual.jsonl.gz": "d61e452d8525ba9d8dc8faca50522cb5549d9e8e3d5b3ef44a37244249e1c6a6",
+        "checkpoints.jsonl.gz": "4fec253b1fb885f30dfd295bab93188a91356961851693501d9fe50a7d496a23"
+      },
+      "yearly": "evidence/annual.jsonl.gz"
+    },
+    "sealed_g5_compiled_and_checked": "evidence/g5-verify.json"
+  }
+}

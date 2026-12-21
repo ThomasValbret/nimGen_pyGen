@@ -1,0 +1,24 @@
+worldfit/world_ports.py: FAILED
+sha256sum: WARNING: 1 computed checksum did NOT match
+setUpClass (test_discriminators.CapabilityPortDiscriminators) ... ERROR
+
+======================================================================
+ERROR: setUpClass (test_discriminators.CapabilityPortDiscriminators)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/p11-engine-05/audit/implementation/capability_ports/test_discriminators.py", line 12, in setUpClass
+    cls.evidence = collect()
+                   ^^^^^^^^^
+  File "/workspace/p11-engine-05/audit/implementation/capability_ports/discriminators.py", line 219, in collect
+    return {"inputs": verify_inputs(), "reference": replay_terminal(), "p09_learning": learning_witnesses()}
+                      ^^^^^^^^^^^^^^^
+  File "/workspace/p11-engine-05/audit/implementation/capability_ports/discriminators.py", line 71, in verify_inputs
+    subprocess.run(["sha256sum", "--quiet", "-c", str(folder / "manifest.sha256")], cwd=ROOT, check=True)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['sha256sum', '--quiet', '-c', 'audit/implementation/P11-ENGINE-01/manifest.sha256']' returned non-zero exit status 1.
+
+----------------------------------------------------------------------
+Ran 0 tests in 2.888s
+
+FAILED (errors=1)

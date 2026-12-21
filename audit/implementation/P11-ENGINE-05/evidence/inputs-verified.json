@@ -1,0 +1,314 @@
+{
+  "active_changes_to_g5": 0,
+  "consumers": [],
+  "definitions": {
+    "p02:4480fbe28c4f44fd": {
+      "decisions": [
+        "P10/v1:G4-D02",
+        "P10/v1:G4-D05",
+        "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:1",
+        "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:12",
+        "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:2",
+        "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:22"
+      ],
+      "label": "individu.competence_effective[competence]",
+      "ports": {
+        "P05J:1127": "OPEN",
+        "P05J:1448": "OPEN",
+        "P05J:479": "OPEN",
+        "P05J:69": "OPEN",
+        "P05J:70": "OPEN",
+        "P05J:71": "OPEN",
+        "P05J:72": "OPEN",
+        "P05J:73": "OPEN",
+        "P05J:74": "OPEN",
+        "P05J:75": "OPEN",
+        "P05J:76": "OPEN",
+        "P05J:909": "OPEN",
+        "P06:33": "OPEN",
+        "p02:11648d65f8af8590:reads:2": "OPEN",
+        "p02:20098f17cd7371c1:reads:3": "OPEN",
+        "p02:311369f1cd4d1c7d:reads:5": "OPEN",
+        "p02:311369f1cd4d1c7d:writes:1": "OPEN",
+        "p02:d42b877a55d69236:reads:2": "OPEN",
+        "p02:d42e8e7a55d8d3f2:reads:4": "OPEN",
+        "p02:d42e8f7a55d8d5a5:reads:3": "OPEN",
+        "p02:d4320f7a55dbe4fc:reads:7": "OPEN",
+        "p02:d435997a55df0551:reads:1": "OPEN",
+        "p02:d435997a55df0551:writes:1": "OPEN"
+      },
+      "selection": "DEPENDENCY"
+    },
+    "p02:979224b8110e7840": {
+      "decisions": [
+        "P10/v1:G4-D05",
+        "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:1",
+        "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:12",
+        "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:2"
+      ],
+      "label": "commun.membres[collectif]",
+      "ports": {
+        "P05J:1229": "OPEN",
+        "P05J:18": "OPEN",
+        "P05J:322": "OPEN",
+        "p02:d42b867a55d69083:reads:5": "OPEN",
+        "p02:d42b867a55d69083:writes:4": "OPEN",
+        "p02:d4358e7a55def2a0:reads:1": "OPEN",
+        "p02:d4358e7a55def2a0:writes:1": "OPEN"
+      },
+      "selection": "INDISPENSABLE"
+    },
+    "p02:ce81412eb2c2e7b8": {
+      "decisions": [
+        "P10/v1:G4-D05",
+        "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:1",
+        "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:12",
+        "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:2",
+        "src:audit/evidence/lh-run-P06-v2-2026-12-19/decision_register.jsonl@7b9045585d419077604a205e0c49a7ba07c50417:1",
+        "src:audit/evidence/lh-run-P06-v2-2026-12-19/decision_register.jsonl@7b9045585d419077604a205e0c49a7ba07c50417:2"
+      ],
+      "label": "Réseaux électriques interconnectés",
+      "ports": {},
+      "selection": "OPTIONAL"
+    },
+    "p02:e550a13e26388f36": {
+      "decisions": [
+        "P10/v1:G4-D05",
+        "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:1",
+        "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:12",
+        "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:2",
+        "src:audit/evidence/lh-run-P06-v2-2026-12-19/decision_register.jsonl@7b9045585d419077604a205e0c49a7ba07c50417:1",
+        "src:audit/evidence/lh-run-P06-v2-2026-12-19/decision_register.jsonl@7b9045585d419077604a205e0c49a7ba07c50417:2"
+      ],
+      "label": "Automatisation flexible d'atelier",
+      "ports": {},
+      "selection": "OPTIONAL"
+    }
+  },
+  "exp05_relay": {
+    "binding": null,
+    "bounded_evidence": {
+      "effect": "CONDITIONAL_RESEARCH_RATE_ACCELERATION",
+      "follow_on_practice": "P10/v1:G4-D02 dans le circuit épinglé P09.",
+      "path": "evidence/raw_results.json",
+      "profile": "P06.V2.fixture.complement.1",
+      "scope": "Portefeuilles synthétiques P06, même profil et mêmes graines à 100/200 ans. Conserver exposition, censure, comptes d’événements et années-service par site."
+    },
+    "dag_consumers": [
+      "P11-ENGINE-05"
+    ],
+    "edge_id": "g2:edge:15a0f8ddf85761ce647b448d",
+    "edge_role": null,
+    "edge_role_changes": [],
+    "global_selection_block": false,
+    "instance_binding_changes": [],
+    "port_uid": "p02:1296b188d9b5e2a1",
+    "producer": "EXP-05",
+    "promotion_or_activation_block_classes": [
+      "BLOCKS_SELECTION",
+      "BLOCKS_ACTIVATION"
+    ],
+    "receipt": "acceptance_receipt.json",
+    "resume_on": "Contrat d’instance versionné, autorité effective, substitut recevable, transitions de perte et de révocation, seuil commun et témoins d’admission, délai et service pour l’arc exact. Relais de qualification à P10.",
+    "schema": "LH.P11.EXP-05.handoff.v1",
+    "status": "KEEP_UNPROVEN_ARC_DOCUMENTARY"
+  },
+  "g5": "218da050bf0c65ccf1afaca51d7c3493fe75d5c0",
+  "g5_publication": "d001dfc5dcea3b9fc9e65d136f21263cba75c64e",
+  "integration_base": "bf52800e044b793b8820c84b20c5a1b0515f381f",
+  "locked_files_verified": 774,
+  "p03_g3": {
+    "bytes": 4038,
+    "commit": "edfc153789c692d519543bba7b70b190cb751e46",
+    "common_prefix_events": [
+      227808,
+      227808
+    ],
+    "path": "audit/evidence/lh-run-P09-v1-2026-12-20/evidence/raw/horizons.json",
+    "sha256": "e05f945a6d7c4990bda30009da23855fecf858ee95ffc6cfdbf9ebce7734b108"
+  },
+  "predecessors": {
+    "EXP-05": {
+      "branch": "audit/lh-impl-P11-EXP-05-v1",
+      "head": "862d64c547b8cf0de33545d362e3a0c7a60c1a71",
+      "manifest_entries": {
+        "manifest.sha256": 11
+      },
+      "payload": "68624dec4f3d091bf435596652cdd097749e8b29",
+      "publication_sha256": "a0b169ebcac68f542cc765f9c86e48ad3adad218945b7e13992e537192dd2492",
+      "receipt": "audit/implementation/capability_ports/acceptance_receipt.json",
+      "receipt_sha256": "bef90f0aa1937320097bbda41de696cdf477d9fe04c3dfc54f93a468c18bb9ee",
+      "status": "PARTIAL_REFERENCE_REPLAY_OWNER_BLOCKED"
+    },
+    "EXP-07": {
+      "branch": "audit/lh-impl-P11-EXP-07-v1",
+      "head": "3eb262cd118947e3305a91eb1f88a8396dddb62d",
+      "manifest_entries": {
+        "manifest.sha256": 11
+      },
+      "payload": "c4ba1a8f49532399947c11ccdbb020688dcdf45e",
+      "publication_sha256": "a342baa1612254c77094ac96cdce06a0f382f2f8658c26c686437d5103fec10a",
+      "receipt": "audit/implementation/resolution/acceptance_receipt.json",
+      "receipt_sha256": "6d22585f86d325bb1bcf1575096fad539dbf4bd2bfb8bfcd3518e72c07db5839",
+      "status": "PARTIAL_BOUNDED_REFERENCE_VERIFIED"
+    },
+    "P11-ENGINE-04": {
+      "branch": "audit/lh-impl-P11-ENGINE-04-v1",
+      "head": "09dbebf3216edc0887b8977e2fe21d064315df49",
+      "manifest_entries": {
+        "manifest.sha256": 13,
+        "publication-manifest.sha256": 5
+      },
+      "payload": "710424a802b99353a3198cfdc98d14de869b6c3d",
+      "publication_sha256": "40f138d66a740c9fcc6c6bdcdb5264339f702ca0144f6e4c6bd5b2af6b3f45d1",
+      "receipt": "audit/implementation/P11-ENGINE-04/acceptance_receipt.json",
+      "receipt_sha256": "88314b3c0d9487673437e3cb94583b5d5c81d943c641cde7994317dcb6a70af4",
+      "status": "PARTIAL_ACCEPTED_REFERENCE_PROFILE"
+    }
+  },
+  "protected_records_verified": 158,
+  "registration_commit": "99cfb3bf44241f8bcd6aa746b95e952789f88ea6",
+  "resolution": "KEEP_DETAIL_DEFER_COMPACT",
+  "sealed_files_verified": 79,
+  "task": {
+    "acceptance": [
+      "Séparer preuves, savoir, capacité, usage et adoption.",
+      "Comparer plusieurs trajectoires avec dénominateurs et événements rares distincts.",
+      "Préserver le préfixe et les engagements à résolution et profil fixés."
+    ],
+    "blockers": [
+      "Coefficients par domaine et coût d'exploitation.",
+      "EXP-07 requis pour une classe de compaction qui influe sur l'intervention."
+    ],
+    "definition_source": "P11.v1 architecture",
+    "evidence": [
+      "P06 v2 complément et stagnation",
+      "P03/G3 horizons",
+      "Échantillon nouveau multiport daté"
+    ],
+    "execution": "NOT_EXECUTED_IN_P11",
+    "files": [
+      "audit/implementation/P11-ENGINE-05/profiles.json",
+      "audit/implementation/P11-ENGINE-05/campaign_receipt.json"
+    ],
+    "git": "audit/lh-impl-P11-ENGINE-05-v1",
+    "id": "P11-ENGINE-05",
+    "objective": "Exercer l'émergence et la perte techniques, la démographie et la continuité à 100 et 200 ans.",
+    "owner": "P06/E/I et intégration",
+    "parallel": "Préparer modèles et observables avec des graines et profils communs avant la campagne.",
+    "requires": [
+      "P11-ENGINE-04",
+      "EXP-05"
+    ],
+    "stage": "LONG_HORIZON",
+    "uids": [
+      "p02:4480fbe28c4f44fd",
+      "p02:ce81412eb2c2e7b8",
+      "p02:e550a13e26388f36",
+      "p02:979224b8110e7840"
+    ]
+  },
+  "transitive_predecessors": {
+    "EXP-03": {
+      "head": "d4e53f73bdda728e363bd8960d642da347c22e33",
+      "manifest_entries": {
+        "manifest.sha256": 17
+      },
+      "payload": "b347ba3eb09c17545db5eae656b6d56dd4bf0d23",
+      "publication_sha256": "7fa1e4945032b28313ef18d48df090cff2e0e8014a01cdbcffa375c53ab09af8",
+      "receipt": "audit/implementation/civil_return/acceptance_receipt.json",
+      "receipt_sha256": "4dbb57d34718fe92476776ffa62fbfcefc5d1b8af1efa1fb15a9481aa9799f32",
+      "status": "ACCEPTED_REFERENCE_PROFILE"
+    },
+    "EXP-04": {
+      "head": "e6bed936b3421c3c6732e7c87e4ad95023c71d47",
+      "manifest_entries": {
+        "manifest.sha256": 18
+      },
+      "payload": "e97a16b63911ef94657cc96ca3e01ea878ad669d",
+      "publication_sha256": "0fa61871146b61e74d64828cf625cfdbaa7d856d15d9db6c31c68189cc9de46e",
+      "receipt": "audit/implementation/mobility_presence/acceptance_receipt.json",
+      "receipt_sha256": "e41077f5dddbaf006248aac2eb103f2919d258ac06d1396c1799f808646cd799",
+      "status": "PARTIAL_BOUNDED_REFERENCE_VERIFIED"
+    },
+    "EXP-09A": {
+      "head": "03e1f9fe9c87514b40c72d53ed116f46448f1dc1",
+      "manifest_entries": {
+        "manifest.sha256": 13,
+        "publication-manifest.sha256": 6
+      },
+      "payload": "022012ab03fe6880af4cb3a17d672bda7b7a3279",
+      "publication_sha256": "b07bb429d8f3a1a8cf87e08c9caec8bab9f4ae337b70ffd7723b4eb61a7d3aa1",
+      "receipt": "audit/implementation/shared_agenda/acceptance_receipt.json",
+      "receipt_sha256": "e29650ed79127a25b4e2b4a89a8e7364bac8a00dd8fd4ae48ee215bd181f7165",
+      "status": "PARTIAL_ACCEPTED_REFERENCE_PROFILE"
+    },
+    "IMP-02": {
+      "head": "79b38ee9c9e4484543bb5e8a6bd291afb6e6fadf",
+      "manifest_entries": {
+        "manifest.sha256": 17,
+        "publication-manifest.sha256": 7
+      },
+      "payload": "ad18b310455b37f2ab95d71038157dcdd9d2eea2",
+      "publication_sha256": "3fc5acdefe8b623f3d514c3a05b98cc1c76c6f528fdc457a4feabd3cd7d86ddf",
+      "receipt": "audit/implementation/world_services/acceptance_receipt.json",
+      "receipt_sha256": "d30ec583a1f851701a36bff9168d76023b81c1677a3f852ca15abafcd5d7008a",
+      "status": "PARTIAL_ACCEPTED_REFERENCE_PROFILE"
+    },
+    "META-01": {
+      "head": "00c9fabb3fb8f773d9603af86c5ab45123f4faa3",
+      "manifest_entries": {
+        "manifest.sha256": 10
+      },
+      "payload": "77194e70463f83af76131789e9cd3523cbcdaba3",
+      "publication_sha256": "77e6b28d87d7fd935ed3fda1ea8b3a8947505c012de535797171a9511017621d",
+      "receipt": "audit/implementation/civil_sequence/acceptance_receipt.json",
+      "receipt_sha256": "aff53b725525a13db3fc244674fa970a4c7b0fcf1973e5e59edb829ea53bf9da",
+      "status": "ACCEPTED_REFERENCE_PROFILE"
+    },
+    "META-02": {
+      "head": "df89772fefa153514335cd018df6933a45f020b6",
+      "manifest_entries": {
+        "manifest.sha256": 12
+      },
+      "payload": "a77c9cf37a2b4bff650e7ac74b6f8bfe2ec20819",
+      "publication_sha256": "424e780e18990becbf994a334f7a91e52a7579ce5879e5fc3ce781bafe1fdc10",
+      "receipt": "audit/implementation/civil_jurisdiction/acceptance_receipt.json",
+      "receipt_sha256": "662220c3fda595676d305ecdd8b24e6cc22f29bd98f7f6ed203890e3bc0b0523",
+      "status": "ACCEPTED_REFERENCE_PROFILE"
+    },
+    "P11-ENGINE-00": {
+      "head": "247f159925ceb5580f72d96f09c116f49b7ad8a7",
+      "manifest_entries": {
+        "manifest.sha256": 13
+      },
+      "payload": "57e9fa3d0abf7067e42357efa1aae7baf589d8d4",
+      "publication_sha256": "ae805850808a1adf3db07274ebfb7910f873a0cc626d416b4c322700bdbac81b",
+      "receipt": "audit/implementation/P11-ENGINE-00/receipt.json",
+      "receipt_sha256": "4bb527025e707fde95ca58c500ba80f6d36e008db9f8e915018a2ebf7e6ffe72",
+      "status": "ACCEPTED_REFERENCE_PROFILE"
+    },
+    "P11-ENGINE-01": {
+      "head": "6e7de2d4e9dc362142926db4a9a338eafb815977",
+      "manifest_entries": {
+        "manifest.sha256": 20
+      },
+      "payload": "edb2bc59ecd53e7fdb9642699e89e36d824185f3",
+      "publication_sha256": "c944b35ae99d525dd0f183fd693132ca5b04c8861683316508ab92e6d8c33fe1",
+      "receipt": "audit/implementation/P11-ENGINE-01/receipt.json",
+      "receipt_sha256": "81e326326339f86ab63f127cdb52b4718772defc37724503cde3be31d4de13e8",
+      "status": "ACCEPTED_REFERENCE_PROFILE"
+    },
+    "P11-ENGINE-02": {
+      "head": "56495500d10a96e55eb1a3aec86676d25e330a04",
+      "manifest_entries": {
+        "manifest.sha256": 15
+      },
+      "payload": "e2cf7e93aa136444fcc18cf364b2e124a7c9d260",
+      "publication_sha256": "e97ee08042b61509175950c23fddd1b793c7408944c9a52215ed511b6b52d0cf",
+      "receipt": "audit/implementation/P11-ENGINE-02/replay_receipt.json",
+      "receipt_sha256": "ca2668e6b62105f0ba8bf65ca279610d55ae9559fc12447130b2f3be115801a1",
+      "status": "ACCEPTED_REFERENCE_PROFILE"
+    }
+  }
+}

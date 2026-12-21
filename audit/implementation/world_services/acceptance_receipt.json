@@ -1,0 +1,80 @@
+{
+  "D3": "OPEN",
+  "R2": "OPEN",
+  "acceptance": {
+    "causal_chain": {
+      "result": "Même individu et foyer, emploi actif, travail tardif ou garde concurrente, domicile raccordé et activité engagée. Interruption à 18 h, rétablissement à 19 h et exécution unique. Le port E partage le journal en conservant ses identités propres.",
+      "status": "PASS_REFERENCE"
+    },
+    "embodied_views": {
+      "result": "Relevé de service visible au résident seulement à sa date. Absence, anticipation et réemploi contrôlés. L’événement d’activité est accessible aux participants témoins.",
+      "status": "PASS_REFERENCE"
+    },
+    "load_and_denominators": {
+      "result": "Temps CPU et écoulé sur les tentatives mesurées du banc. Taille SQLite aux points d’arrêt. Une paire usuelle, un bras censuré et un bras d’interruption sont comptés séparément. Les estimations empiriques ou longues restent ouvertes.",
+      "status": "PASS_DESCRIPTIVE_REFERENCE"
+    },
+    "obligations": {
+      "result": "Les deux obligations parentales, la réservation et les comptes restent inchangés à l’interruption. Le refus et la coupure avant commit sont sans mutation. Les soins d’instance et le transfert de dettes demandent leurs contrats.",
+      "status": "PASS_REFERENCE"
+    }
+  },
+  "blockers": "contracts.json#/blockers",
+  "branch": "audit/lh-impl-P11-IMP-02-v1",
+  "consumers": [
+    "P11-ENGINE-04"
+  ],
+  "deliverables": [
+    "audit/implementation/world_services/contracts.json",
+    "audit/implementation/world_services/acceptance_receipt.json",
+    "tests/test_g5_world_services.py"
+  ],
+  "empirical_calibration": "NOT_RUN",
+  "evidence": {
+    "environment": "measurement-environment.json",
+    "independent_publication_receipt": "publication-verification.json",
+    "load_raw": "timings.jsonl",
+    "load_summary": "load.json",
+    "manifest": "manifest.sha256",
+    "raw": "witnesses.jsonl",
+    "raw_sha256": "c85a01b152dbcfc4a8cb07ca9df0a6ce6fdb3e8d93cdd0b242059c53deba8a9e",
+    "results": "results.json",
+    "witness_count": 125
+  },
+  "g5": "218da050bf0c65ccf1afaca51d7c3493fe75d5c0",
+  "g5_receipt": "d001dfc5dcea3b9fc9e65d136f21263cba75c64e",
+  "handoff": "handoff.md",
+  "human_participants": 0,
+  "human_playability": "NOT_DEMONSTRATED",
+  "integration_base": "0af88b741cb44f0a2bd0597bc92176a44bcdd879",
+  "locked_inputs_verified": 774,
+  "other_lots_run": [],
+  "predecessors": {
+    "EXP-04": "e6bed936b3421c3c6732e7c87e4ad95023c71d47",
+    "EXP-09A": "03e1f9fe9c87514b40c72d53ed116f46448f1dc1",
+    "P11-ENGINE-00": "247f159925ceb5580f72d96f09c116f49b7ad8a7",
+    "P11-ENGINE-01": "6e7de2d4e9dc362142926db4a9a338eafb815977",
+    "P11-ENGINE-02": "56495500d10a96e55eb1a3aec86676d25e330a04"
+  },
+  "production_activation": "BLOCKED",
+  "profile": "LH.P11-IMP-02.world-services-reference.v1",
+  "protected_records": 158,
+  "reference_execution": "PASSED",
+  "schema": "LH.P11.implementation_acceptance.v1",
+  "status": "PARTIAL_ACCEPTED_REFERENCE_PROFILE",
+  "task": "IMP-02",
+  "tests": {
+    "imp_02_log": "contrast-tests.log",
+    "imp_02_passed": 9,
+    "suite_log": "full-tests.log",
+    "suite_passed": 191
+  },
+  "uids": [
+    "p02:123aac4728377ecb",
+    "p02:4b80566e6f270c5a",
+    "p02:61036a79ac3ab647",
+    "p02:a0d471cce587ed78",
+    "p02:b67d5379947ca4dd"
+  ],
+  "validation_long_horizon": "BLOCKED"
+}

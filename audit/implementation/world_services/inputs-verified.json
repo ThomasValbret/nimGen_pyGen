@@ -1,0 +1,604 @@
+{
+  "anchors": [
+    {
+      "catalogue_blockages": {
+        "discriminant": "Décès avec deux prétendants incompatibles : titre ne double pas, obligations persistent.",
+        "documented_gaps": [
+          {
+            "experiment": "Décès avec deux prétendants incompatibles : titre ne double pas, obligations persistent.",
+            "issue": "PRODUCER_OR_INITIAL_CONTEXT_UNBOUND",
+            "phase": "P05/P09",
+            "status": "A_OPEN",
+            "uid": "p02:123aac4728377ecb"
+          }
+        ],
+        "g2_open_issues": [
+          "PRODUCER_OR_INITIAL_CONTEXT_UNBOUND"
+        ],
+        "g4_tracking": [
+          "IMP-02"
+        ]
+      },
+      "label": "commun.procedure_de_succession",
+      "ports": [
+        {
+          "definition": {
+            "profile": "initial",
+            "source_id": "35a:variables:commun.procedure_de_succession",
+            "uid": "p02:123aac4728377ecb"
+          },
+          "evidence": {
+            "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+            "key": "p02:d42b8c7a55d69ab5",
+            "path": "audit/P03_reconciliation/v1/mechanism_scheduler_matrix.jsonl"
+          },
+          "id": "p02:d42b8c7a55d69ab5:reads:2",
+          "instance_binding": "OPEN",
+          "mechanism_uid": "p02:d42b8c7a55d69ab5",
+          "owner_candidate": "registre d'actifs, droits, mandats et succession",
+          "production_commit": null,
+          "qualification": "DECLARED_CANDIDATE",
+          "role": "reads"
+        },
+        {
+          "definition": {
+            "profile": "initial",
+            "source_id": "35a:variables:commun.procedure_de_succession",
+            "uid": "p02:123aac4728377ecb"
+          },
+          "evidence": {
+            "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+            "key": "p02:40ac2212b309491b",
+            "path": "audit/P03_reconciliation/v1/mechanism_scheduler_matrix.jsonl"
+          },
+          "id": "p02:40ac2212b309491b:reads:1",
+          "instance_binding": "OPEN",
+          "mechanism_uid": "p02:40ac2212b309491b",
+          "owner_candidate": "owner of explicitly referenced ports, authority binding per instance",
+          "production_commit": null,
+          "qualification": "DECLARED_CANDIDATE",
+          "role": "reads"
+        },
+        {
+          "definition": {
+            "consumer": [
+              "P09"
+            ],
+            "discriminator": "Tester le témoin conditionnel du registre source quand la mesure ou le port est disponible.",
+            "lot": "G",
+            "missing": {
+              "family": "institution_et_succession",
+              "missing": "exact runtime owner/unit/conditions and adapter; empirical data if behavioral output",
+              "next": "Décès avec deux prétendants incompatibles : titre ne double pas, obligations persistent.",
+              "status": "OPEN",
+              "uid": "p02:123aac4728377ecb"
+            },
+            "port": "institution_et_succession",
+            "source": {
+              "bytes": 88842,
+              "commit": "36b2bfec57aa605a7702c86ec8839e8310f3ce8f",
+              "git_blob_oid": "f9b2c59c500831d40e324561fc79246f2b0aba59",
+              "line": 21,
+              "path": "audit/evidence/lh-run-P05-G-v1-2026-12-18-recovery/audit/P05/P05-G/v1/empirical_gaps.csv",
+              "sha256": "7702257caface0c51f58a001f13e97f37e2f8abd892eaff3ee0d557c2f4adac4",
+              "source": "Grec"
+            },
+            "uid": "p02:123aac4728377ecb"
+          },
+          "evidence": {
+            "commit": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+            "data_row": 1042,
+            "path": "audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/open_ports.jsonl"
+          },
+          "id": "P05J:1042",
+          "instance_binding": "OPEN",
+          "production_commit": null,
+          "qualification": "DOCUMENTED_OPEN",
+          "role": "OWNER_OR_INPUT_OPEN"
+        }
+      ],
+      "selection": {
+        "alternatives": [
+          "retain independent identity",
+          "specialization/composition if distinct effects",
+          "derive only if producer and equivalence proven",
+          "defer with explicit condition"
+        ],
+        "authority_contract_preserved": false,
+        "basis": "OWNER_AND_PORT_DEPENDENCY_OPEN",
+        "code": "DEFERRED",
+        "in_v1_inventory": true,
+        "label": "Différé ou bloqué",
+        "motivation": "Conserver la dépendance déclarée. Lier le producteur et l'instance avant de la rendre exécutable.",
+        "source_motivation": "Reverse reachability from protected baseline or explicit M candidate contract; dependency closure is structural, not proof of causal necessity.",
+        "source_status": "R_DEPENDENCY_RETAIN",
+        "status": "A_INSTRUCTED_V1"
+      },
+      "uid": "p02:123aac4728377ecb"
+    },
+    {
+      "catalogue_blockages": {
+        "discriminant": "Deux demandes incompatibles sur une place : au plus une attribution; ordre d'itération ne doit pas décider.",
+        "documented_gaps": [
+          {
+            "experiment": "Deux demandes incompatibles sur une place : au plus une attribution; ordre d'itération ne doit pas décider.",
+            "issue": "PRODUCER_OR_INITIAL_CONTEXT_UNBOUND",
+            "phase": "P05/P09",
+            "status": "A_OPEN",
+            "uid": "p02:4b80566e6f270c5a"
+          }
+        ],
+        "g2_open_issues": [
+          "PRODUCER_OR_INITIAL_CONTEXT_UNBOUND"
+        ],
+        "g4_tracking": [
+          "IMP-02"
+        ]
+      },
+      "label": "ville.regle_attribution_du_logement",
+      "ports": [
+        {
+          "definition": {
+            "consumer": [
+              "P09"
+            ],
+            "discriminator": "Deux demandes incompatibles sur une place : au plus une attribution; ordre d'itération ne doit pas décider.",
+            "lot": "G",
+            "missing": "Loi d’instance, limites de domaine, unités et provenance à qualifier.",
+            "port": "function_registry.jsonl",
+            "record_id": "p05j:record:18cc8be3920a175db1218811",
+            "uid": "p02:4b80566e6f270c5a"
+          },
+          "evidence": {
+            "commit": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+            "data_row": 262,
+            "path": "audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/open_ports.jsonl"
+          },
+          "id": "P05J:262",
+          "instance_binding": "OPEN",
+          "production_commit": null,
+          "qualification": "DOCUMENTED_OPEN",
+          "role": "OWNER_OR_INPUT_OPEN"
+        },
+        {
+          "definition": {
+            "consumer": [
+              "P09"
+            ],
+            "discriminator": "Tester le témoin conditionnel du registre source quand la mesure ou le port est disponible.",
+            "lot": "G",
+            "missing": {
+              "family": "institutions",
+              "missing": "exact runtime owner/unit/conditions and adapter; empirical data if behavioral output",
+              "next": "Deux demandes incompatibles sur une place : au plus une attribution; ordre d'itération ne doit pas décider.",
+              "status": "OPEN",
+              "uid": "p02:4b80566e6f270c5a"
+            },
+            "port": "institutions",
+            "source": {
+              "bytes": 88842,
+              "commit": "36b2bfec57aa605a7702c86ec8839e8310f3ce8f",
+              "git_blob_oid": "f9b2c59c500831d40e324561fc79246f2b0aba59",
+              "line": 121,
+              "path": "audit/evidence/lh-run-P05-G-v1-2026-12-18-recovery/audit/P05/P05-G/v1/empirical_gaps.csv",
+              "sha256": "7702257caface0c51f58a001f13e97f37e2f8abd892eaff3ee0d557c2f4adac4",
+              "source": "Grec"
+            },
+            "uid": "p02:4b80566e6f270c5a"
+          },
+          "evidence": {
+            "commit": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+            "data_row": 1142,
+            "path": "audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/open_ports.jsonl"
+          },
+          "id": "P05J:1142",
+          "instance_binding": "OPEN",
+          "production_commit": null,
+          "qualification": "DOCUMENTED_OPEN",
+          "role": "OWNER_OR_INPUT_OPEN"
+        }
+      ],
+      "selection": {
+        "alternatives": [
+          "retain independent identity",
+          "specialization/composition if distinct effects",
+          "derive only if producer and equivalence proven",
+          "defer with explicit condition"
+        ],
+        "authority_contract_preserved": false,
+        "basis": "FUNCTIONAL_ROLE_REQUIRES_DISCRIMINANT",
+        "code": "DEFERRED",
+        "in_v1_inventory": true,
+        "label": "Différé ou bloqué",
+        "motivation": "Conserver le sens candidat. Instruire le test de rôle et d'incidence avant activation ou changement de catégorie.",
+        "source_motivation": "Source explicitly participates in mapped functional mechanisms; roles/causality to discriminate, not final necessity.",
+        "source_status": "R_RETAIN_FUNCTIONAL_CANDIDATE",
+        "status": "A_INSTRUCTED_V1"
+      },
+      "uid": "p02:4b80566e6f270c5a"
+    },
+    {
+      "catalogue_blockages": {
+        "discriminant": "Un médecin de garde indisponible ne peut soigner simultanément un enfant et assurer un autre acte incompatible; revenu/temps divergent.",
+        "documented_gaps": [
+          {
+            "experiment": "Un médecin de garde indisponible ne peut soigner simultanément un enfant et assurer un autre acte incompatible; revenu/temps divergent.",
+            "issue": "PRODUCER_OR_INITIAL_CONTEXT_UNBOUND",
+            "phase": "P05/P09",
+            "status": "A_OPEN",
+            "uid": "p02:61036a79ac3ab647"
+          }
+        ],
+        "g2_open_issues": [
+          "PRODUCER_OR_INITIAL_CONTEXT_UNBOUND"
+        ],
+        "g4_tracking": [
+          "EXP-01",
+          "IMP-02"
+        ]
+      },
+      "label": "ville.emplois_offerts[competence]",
+      "ports": [
+        {
+          "definition": {
+            "profile": "joint",
+            "source_id": "35a:variables:ville.emplois_offerts[competence]",
+            "uid": "p02:61036a79ac3ab647"
+          },
+          "evidence": {
+            "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+            "key": "p02:d42b877a55d69236",
+            "path": "audit/P03_reconciliation/v1/mechanism_scheduler_matrix.jsonl"
+          },
+          "id": "p02:d42b877a55d69236:reads:6",
+          "instance_binding": "OPEN",
+          "mechanism_uid": "p02:d42b877a55d69236",
+          "owner_candidate": "acteurs et employeur/foyer pour leurs ressources et engagements",
+          "production_commit": null,
+          "qualification": "DECLARED_CANDIDATE",
+          "role": "reads"
+        }
+      ],
+      "selection": {
+        "alternatives": [
+          "retain independent identity",
+          "specialization/composition if distinct effects",
+          "derive only if producer and equivalence proven",
+          "defer with explicit condition"
+        ],
+        "authority_contract_preserved": false,
+        "basis": "OWNER_AND_PORT_DEPENDENCY_OPEN",
+        "code": "DEFERRED",
+        "in_v1_inventory": true,
+        "label": "Différé ou bloqué",
+        "motivation": "Conserver la dépendance déclarée. Lier le producteur et l'instance avant de la rendre exécutable.",
+        "source_motivation": "Reverse reachability from protected baseline or explicit M candidate contract; dependency closure is structural, not proof of causal necessity.",
+        "source_status": "R_DEPENDENCY_RETAIN",
+        "status": "A_INSTRUCTED_V1"
+      },
+      "uid": "p02:61036a79ac3ab647"
+    },
+    {
+      "catalogue_blockages": {
+        "discriminant": "Retirer la redondance commune sans changer la panne : temps de service interrompu diffère.",
+        "documented_gaps": [],
+        "g2_open_issues": [],
+        "g4_tracking": [
+          "IMP-02"
+        ]
+      },
+      "label": "ville.etat_des_reseaux",
+      "ports": [
+        {
+          "definition": {
+            "profile": "view",
+            "source_id": "35a:variables:ville.etat_des_reseaux",
+            "uid": "p02:a0d471cce587ed78"
+          },
+          "evidence": {
+            "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+            "key": "p02:d4320e7a55dbe349",
+            "path": "audit/P03_reconciliation/v1/mechanism_scheduler_matrix.jsonl"
+          },
+          "id": "p02:d4320e7a55dbe349:projections:2",
+          "instance_binding": "OPEN",
+          "mechanism_uid": "p02:d4320e7a55dbe349",
+          "owner_candidate": "propriétaire ou exploitant du composant/canal",
+          "production_commit": null,
+          "qualification": "DECLARED_CANDIDATE",
+          "role": "projections"
+        },
+        {
+          "definition": {
+            "profile": "view",
+            "source_id": "35a:variables:ville.etat_des_reseaux",
+            "uid": "p02:a0d471cce587ed78"
+          },
+          "evidence": {
+            "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+            "key": "p02:d4320b7a55dbde30",
+            "path": "audit/P03_reconciliation/v1/mechanism_scheduler_matrix.jsonl"
+          },
+          "id": "p02:d4320b7a55dbde30:projections:2",
+          "instance_binding": "OPEN",
+          "mechanism_uid": "p02:d4320b7a55dbde30",
+          "owner_candidate": "gestionnaire de l'actif et atelier mandaté",
+          "production_commit": null,
+          "qualification": "DECLARED_CANDIDATE",
+          "role": "projections"
+        },
+        {
+          "definition": {
+            "consumer": [
+              "P08",
+              "P09"
+            ],
+            "discriminator": "Tester deux trajets de même vue mais d’échéances distinctes.",
+            "evidence": "authority_matrix.jsonl",
+            "lot": "H/Xw",
+            "missing": "OPEN_INSTANCE_OR_PROJECTION_POLICY",
+            "port": "ville.etat_des_reseaux",
+            "uid": "p02:a0d471cce587ed78"
+          },
+          "evidence": {
+            "commit": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+            "data_row": 20,
+            "path": "audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/open_ports.jsonl"
+          },
+          "id": "P05J:20",
+          "instance_binding": "OPEN",
+          "production_commit": null,
+          "qualification": "DOCUMENTED_OPEN",
+          "role": "OWNER_OR_INPUT_OPEN"
+        }
+      ],
+      "selection": {
+        "alternatives": [
+          "retain independent identity",
+          "specialization/composition if distinct effects",
+          "derive only if producer and equivalence proven",
+          "defer with explicit condition"
+        ],
+        "authority_contract_preserved": false,
+        "basis": "REFERENCE_PROJECTION",
+        "code": "DERIVED",
+        "in_v1_inventory": true,
+        "label": "Dérivé",
+        "motivation": "Conserver la vue et son producteur de référence sous la portée éprouvée.",
+        "source_motivation": "Source assigns derived role; require unique producer and projection, never independent write.",
+        "source_status": "R_DERIVED_NONSTOCK",
+        "status": "R_PROFILE_V1"
+      },
+      "uid": "p02:a0d471cce587ed78"
+    },
+    {
+      "catalogue_blockages": {
+        "discriminant": "Retirer liquidité à échéance: défaut possible, dette conservée et contrepartie visible.",
+        "documented_gaps": [],
+        "g2_open_issues": [],
+        "g4_tracking": [
+          "IMP-02"
+        ]
+      },
+      "label": "polity_colonie.contrats_de_dette",
+      "ports": [
+        {
+          "definition": {
+            "profile": "joint",
+            "source_id": "35a:variables:polity_colonie.contrats_de_dette",
+            "uid": "p02:b67d5379947ca4dd"
+          },
+          "evidence": {
+            "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+            "key": "p02:d4359c7a55df0a6a",
+            "path": "audit/P03_reconciliation/v1/mechanism_scheduler_matrix.jsonl"
+          },
+          "id": "p02:d4359c7a55df0a6a:writes:1",
+          "instance_binding": "OPEN",
+          "mechanism_uid": "p02:d4359c7a55df0a6a",
+          "owner_candidate": "registre de l'instrument et autorités des comptes",
+          "production_commit": null,
+          "qualification": "DECLARED_CANDIDATE",
+          "role": "writes"
+        }
+      ],
+      "selection": {
+        "alternatives": [
+          "retain independent identity",
+          "specialization/composition if distinct effects",
+          "derive only if producer and equivalence proven",
+          "defer with explicit condition"
+        ],
+        "authority_contract_preserved": false,
+        "basis": "FUNCTIONAL_ROLE_REQUIRES_DISCRIMINANT",
+        "code": "DEFERRED",
+        "in_v1_inventory": true,
+        "label": "Différé ou bloqué",
+        "motivation": "Conserver le sens candidat. Instruire le test de rôle et d'incidence avant activation ou changement de catégorie.",
+        "source_motivation": "Source explicitly participates in mapped functional mechanisms; roles/causality to discriminate, not final necessity.",
+        "source_status": "R_RETAIN_FUNCTIONAL_CANDIDATE",
+        "status": "A_INSTRUCTED_V1"
+      },
+      "uid": "p02:b67d5379947ca4dd"
+    }
+  ],
+  "consumers": [
+    "P11-ENGINE-04"
+  ],
+  "decisions": {
+    "P10/v1:G4-D05": {
+      "application": "APPLY_INHERITED_SCOPE",
+      "scope": "Index G4 et relais P11; qualification par UID, port, instance, profil et observable."
+    },
+    "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:1": {
+      "application": "APPLY_INHERITED_SCOPE",
+      "scope": "UID séparés, immuables, filiation, tombstones, création/extinction et transfert explicite des engagements; pas de clé naturelle ou empreinte de l'état courant."
+    },
+    "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:12": {
+      "application": "APPLY_INHERITED_SCOPE",
+      "scope": "Manifeste versionne données, loi, protocole, résolution, ordre, numérique, RNG et sérialisation; correction, migration et changement de loi distingués. Extension indépendante préserve hors cône déclaré. Historique/branches conservés."
+    },
+    "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:13": {
+      "application": "APPLY_INHERITED_SCOPE",
+      "scope": "Lecture passive sans effet sur futur à livre/politique fixés; R0 replay, R1 exact, R2 fort si commutation, faible seulement sous seuils joints ET interventionnels préenregistrés. Autorité/résidu transférés atomiquement."
+    },
+    "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:2": {
+      "application": "APPLY_INHERITED_SCOPE",
+      "scope": "Objet/relation/processus/agrégat/vue typés selon rôle; une vue ne détient pas une seconde valeur canonique; couche et résolution distinctes."
+    },
+    "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:27": {
+      "application": "APPLY_INHERITED_SCOPE",
+      "scope": "Checkpoint conserve état/journal, ancres, résidus, échéances, occurrences, hazard résiduel, âge actif et versions. Rollback avant commit, notification après. Lecture passive non causale."
+    }
+  },
+  "integration_base": "0af88b741cb44f0a2bd0597bc92176a44bcdd879",
+  "locked_inputs_verified": 774,
+  "predecessors": {
+    "EXP-04": {
+      "head": "e6bed936b3421c3c6732e7c87e4ad95023c71d47",
+      "manifest_entries": {
+        "manifest.sha256": 18
+      },
+      "payload": "e97a16b63911ef94657cc96ca3e01ea878ad669d",
+      "receipt": "audit/implementation/mobility_presence/acceptance_receipt.json",
+      "receipt_sha256": "e41077f5dddbaf006248aac2eb103f2919d258ac06d1396c1799f808646cd799",
+      "status": "PARTIAL_BOUNDED_REFERENCE_VERIFIED"
+    },
+    "EXP-09A": {
+      "head": "03e1f9fe9c87514b40c72d53ed116f46448f1dc1",
+      "manifest_entries": {
+        "manifest.sha256": 13,
+        "publication-manifest.sha256": 6
+      },
+      "payload": "022012ab03fe6880af4cb3a17d672bda7b7a3279",
+      "receipt": "audit/implementation/shared_agenda/acceptance_receipt.json",
+      "receipt_sha256": "e29650ed79127a25b4e2b4a89a8e7364bac8a00dd8fd4ae48ee215bd181f7165",
+      "status": "PARTIAL_ACCEPTED_REFERENCE_PROFILE"
+    },
+    "P11-ENGINE-00": {
+      "head": "247f159925ceb5580f72d96f09c116f49b7ad8a7",
+      "manifest_entries": {
+        "manifest.sha256": 13
+      },
+      "payload": "57e9fa3d0abf7067e42357efa1aae7baf589d8d4",
+      "receipt": "audit/implementation/P11-ENGINE-00/receipt.json",
+      "receipt_sha256": "4bb527025e707fde95ca58c500ba80f6d36e008db9f8e915018a2ebf7e6ffe72",
+      "status": "ACCEPTED_REFERENCE_PROFILE"
+    },
+    "P11-ENGINE-01": {
+      "head": "6e7de2d4e9dc362142926db4a9a338eafb815977",
+      "manifest_entries": {
+        "manifest.sha256": 20
+      },
+      "payload": "edb2bc59ecd53e7fdb9642699e89e36d824185f3",
+      "receipt": "audit/implementation/P11-ENGINE-01/receipt.json",
+      "receipt_sha256": "81e326326339f86ab63f127cdb52b4718772defc37724503cde3be31d4de13e8",
+      "status": "ACCEPTED_REFERENCE_PROFILE"
+    },
+    "P11-ENGINE-02": {
+      "head": "56495500d10a96e55eb1a3aec86676d25e330a04",
+      "manifest_entries": {
+        "manifest.sha256": 15
+      },
+      "payload": "e2cf7e93aa136444fcc18cf364b2e124a7c9d260",
+      "receipt": "audit/implementation/P11-ENGINE-02/replay_receipt.json",
+      "receipt_sha256": "ca2668e6b62105f0ba8bf65ca279610d55ae9559fc12447130b2f3be115801a1",
+      "status": "ACCEPTED_REFERENCE_PROFILE"
+    }
+  },
+  "protected_records_verified": 158,
+  "publication_files_verified": 80,
+  "publication_receipt_commit": "d001dfc5dcea3b9fc9e65d136f21263cba75c64e",
+  "sealed": {
+    "catalogue_selected.version.jsonl": "3c51078b351a6d2e3c5bbfd92f70417c0e6146f186816ec07122c6a9bead1003",
+    "decisions.jsonl": "a6fd80783ee734b94d1ea1980a069f2387563f6f0d47e6d4d211298093645781",
+    "implementation_dag.json": "7713d10ca11319fdfd8c8d2ee41adf2a4eca37b87260e71df4b484c87161b5be",
+    "input_lock.json": "d09fdbad14de812af94a9511afa86ce5d4b9088f928e4f77cac616c8e817cec6",
+    "manifest.json": "11c97d8841918d05147db1127db391986a5709f6e95ed330f85b0ac1c61f1f23",
+    "ports.jsonl": "2db296bf6c8732a42d216ef55d64fc9a10cefa0a3b220091183dbdb5f575f26a",
+    "protected_individual_baseline.jsonl": "c11aede7837a274859221aabdbaf33efac6366d6a7967a9e86b2675a49bf693d"
+  },
+  "sealed_commit": "218da050bf0c65ccf1afaca51d7c3493fe75d5c0",
+  "sealed_files_verified": 79,
+  "source_evidence": [
+    {
+      "bytes": 3032,
+      "commit": "edfc153789c692d519543bba7b70b190cb751e46",
+      "path": "audit/evidence/lh-run-P09-v1-2026-12-20/unresolved.md",
+      "sha256": "d28246df55829fe2cf39f8aeccded3eeb0544bb575e5288841e147d8afeef21b"
+    },
+    {
+      "bytes": 272,
+      "commit": "edfc153789c692d519543bba7b70b190cb751e46",
+      "path": "audit/evidence/lh-run-P09-v1-2026-12-20/coverage_by_layer.csv",
+      "sha256": "dbcd7734f46400aca789d92e3bf9bb3d89abd9b62042bfa0071f6e5f161743e8"
+    },
+    {
+      "bytes": 8171,
+      "commit": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+      "path": "audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/data/reference/h.py",
+      "sha256": "7cbdd176049cd29be0a88f6ebcd141d87fdd799c89d4376decd69aefb77beabb"
+    },
+    {
+      "bytes": 6396,
+      "commit": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+      "path": "audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/data/reference/g.py",
+      "sha256": "805f7e7d70fdae12dbd8d22ae09ea6153065abdfb0c790fbe50fd70d1f0c1883"
+    }
+  ],
+  "task": {
+    "acceptance": [
+      "Relier d’abord individu/foyer à emploi/logement/service, puis interruption de service ou succession. Comparer chaînes d’engagement et vue et mesurer charge réelle. Séparer trajectoires usuelles, censure et stress."
+    ],
+    "blockers": [
+      "Approche par incréments causaux. Aucune exigence de monde complet pour sélectionner.",
+      "Producteurs, autorités et dénominateurs par jonction. Monde multiport et échantillon de trajectoires comparable."
+    ],
+    "classes_g4": [
+      "BLOCKS_VALIDATION",
+      "DEFERRED_IMPLEMENTATION"
+    ],
+    "definition_source": "P10 G4 IMP-02",
+    "evidence": [
+      {
+        "bytes": 3032,
+        "commit": "edfc153789c692d519543bba7b70b190cb751e46",
+        "path": "audit/evidence/lh-run-P09-v1-2026-12-20/unresolved.md",
+        "sha256": "d28246df55829fe2cf39f8aeccded3eeb0544bb575e5288841e147d8afeef21b"
+      },
+      {
+        "bytes": 272,
+        "commit": "edfc153789c692d519543bba7b70b190cb751e46",
+        "path": "audit/evidence/lh-run-P09-v1-2026-12-20/coverage_by_layer.csv",
+        "sha256": "dbcd7734f46400aca789d92e3bf9bb3d89abd9b62042bfa0071f6e5f161743e8"
+      },
+      "Reçu du nouveau contraste borné"
+    ],
+    "execution": "NOT_EXECUTED_IN_P11",
+    "files": [
+      "audit/implementation/world_services/contracts.json",
+      "audit/implementation/world_services/acceptance_receipt.json",
+      "tests/test_g5_world_services.py"
+    ],
+    "git": "audit/lh-impl-P11-IMP-02-v1",
+    "id": "IMP-02",
+    "objective": "Choisir le prochain incrément, sa couverture et les limites de coût/fréquence estimables.",
+    "owner": "Intégration, P02/P04/P05-J, P03/P06/P08",
+    "parallel": "Branche isolée après ses prérequis, avec des preuves réutilisables par jonction.",
+    "requires": [
+      "P11-ENGINE-02",
+      "EXP-04",
+      "EXP-09A"
+    ],
+    "runtime_premises": "Producteurs, autorités et dénominateurs par jonction. Monde multiport et échantillon de trajectoires comparable.",
+    "stage": "INTEGRATION",
+    "uid_selection": "Ancrages G4 et contrats du profil",
+    "uids": [
+      "p02:123aac4728377ecb",
+      "p02:4b80566e6f270c5a",
+      "p02:61036a79ac3ab647",
+      "p02:a0d471cce587ed78",
+      "p02:b67d5379947ca4dd"
+    ]
+  }
+}

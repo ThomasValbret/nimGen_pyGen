@@ -1,0 +1,107 @@
+{
+  "schema": "LH.P11.implementation_contracts.v1",
+  "task": "IMP-02",
+  "branch": "audit/lh-impl-P11-IMP-02-v1",
+  "profile": "LH.P11-IMP-02.world-services-reference.v1",
+  "status": "BOUNDED_REFERENCE_ONLY",
+  "uids": [
+    "p02:123aac4728377ecb",
+    "p02:4b80566e6f270c5a",
+    "p02:61036a79ac3ab647",
+    "p02:a0d471cce587ed78",
+    "p02:b67d5379947ca4dd"
+  ],
+  "basis": {
+    "sealed_G5": "218da050bf0c65ccf1afaca51d7c3493fe75d5c0",
+    "publication_receipt": "d001dfc5dcea3b9fc9e65d136f21263cba75c64e",
+    "decision": "P10/v1:G4-D05",
+    "notion_programme_read_only": "https://app.notion.com/p/43670f92670b81f4a216ea47dc3511c3",
+    "input_and_predecessor_evidence": "inputs-verified.json"
+  },
+  "execution": {
+    "world": "imp-02-reference",
+    "runtime": "worldfit/world_services.py",
+    "journal": "P08 SQLite local, une tête pour D.social, G, H.service et les ports hérités",
+    "time": "Microsecondes écoulées et micro-étapes P08. Une heure sociale vaut 3600000000 µs. Les créneaux commencent à borne incluse et finissent à borne exclue.",
+    "policy_source": "P07 et EXP-09A pour routine, engagements et consentements. P05-J H pour la disponibilité physique et les vues de logement. Le banc déclare le logement déjà construit et les offres qui dépendent du service.",
+    "commands": {
+      "services.set_conditions": "Écriture H.service de puissance entière en W et état booléen d’accès, autorité H versionnée et mandat G sous la juridiction de l’instance. Fait source conservé par occurrence.",
+      "services.inspect": "Inscription D.social d’une observation locale demandée, avec lecture versionnée de H et mandat G. Le demandeur vivant doit occuper le logement comme domicile et y être présent à l’heure exacte du modèle.",
+      "agenda.reserve": "EXP-09A vérifie le temps, les droits et consentements avant l’admission. L’offre liée exige en plus un domicile courant et habitable au commit.",
+      "agenda.step": "EXP-09A exécute la routine et les réservations. Pour chaque exécution liée le pas exige une lecture versionnée du service et l’habitabilité. À défaut le pas est refusé avec journal, réservations, obligations et comptes inchangés."
+    },
+    "embodied_views": {
+      "P08": "Factuel local et audience individuelle à la date de commit de l’inspection. Publication et acquittement idempotent suivent les mécanismes hérités. Le relevé antérieur garde sa valeur après rétablissement.",
+      "P07": "Événement d’activité visible aux participants. La vue ne contient ni entrées brutes du réseau, ni vues privées des tiers.",
+      "operator": "La projection multiport voit les résidents et l’état du réseau du logement raccordé sur une même tête. Le feuillet de service est une projection, sans stock autonome ni écriture de domicile."
+    }
+  },
+  "junctions": [
+    {
+      "junction": "individu/foyer → emploi existant → agenda",
+      "producers": ["P07 SocialWorld.work_window", "P07 SocialWorld._attendance", "EXP-09A SharedAgenda"],
+      "authority": "D.social tient le temps, les comptes et les engagements. G atteste droits, mandats et consentements.",
+      "denominator": "Heures de travail du même acteur prévues dans la fenêtre observée, puis affectation en heures attestées ou manquées. Demandes film comparées sur une personne et un créneau. Revenu et dépense en jetons par heure observée.",
+      "qualified": "Routine d’un emploi actif, travail tardif et garde réservée. Il n’y a pas d’admission à une vacance."
+    },
+    {
+      "junction": "foyer/domicile → logement déjà construit → service",
+      "producers": ["P07 domicile des individus", "P05-J H.dwelling_views", "P05-J H.service_projection"],
+      "authority": "D.social tient les domiciles. H.service tient la puissance et l’accès local. Les deux états sont dans le même journal.",
+      "denominator": "Nombre de logements raccordés et construits observés, par identité de logement. Résidents par UID et logement, distincts des personnes présentes. L’indicateur de vacance demeure distinct de l’occupation et de l’habitabilité.",
+      "qualified": "Un logement occupé et un composant raccordé dans le banc. Une alimentation sous le seuil et un accès fermé sont éprouvés séparément."
+    },
+    {
+      "junction": "interruption/rétablissement → réservation → exécution",
+      "producers": ["H.service", "EXP-09A SharedAgenda", "P08 journal"],
+      "authority": "H change seulement les conditions physiques. D tient la réservation et aucune annulation automatique ne décharge le foyer.",
+      "denominator": "Occurrences admises arrivant à échéance, avec tentatives de la même occurrence comptées séparément. Écart de dates H entre interruption et rétablissement. Les réservations censurées avant échéance restent à risque.",
+      "qualified": "Une interruption de puissance sur une heure simulée, suivie d’un rétablissement au créneau gardé. Le pas précédant l’échéance avance sous interruption. Le pas qui aurait exécuté sans service est refusé."
+    },
+    {
+      "junction": "état local → relevé incarné et réception",
+      "producers": ["D.social position au tick courant", "H.service état local", "P08 audience et acquittement", "P07 observer_events"],
+      "authority": "D inscrit le relevé pour la personne présente au domicile après validation G. H conserve l’état physique.",
+      "denominator": "Tentatives de relevé par couple acteur/logement et réceptions par couple occurrence/destinataire. Pour l’activité, participants témoins distincts des non-participants comparés.",
+      "qualified": "Personne absente et tiers refusés. Aucun relevé anticipé ni acquittement répété."
+    },
+    {
+      "junction": "transport H → présence E",
+      "producers": ["EXP-04 WorldPorts", "EXP-04 mobility_balance"],
+      "authority": "H atteste le mouvement, E enregistre présence et résidence dans le journal commun.",
+      "denominator": "Une personne prise en charge par H, deux personnes E, flux de présence et de résidence calculés séparément.",
+      "qualified": "Au même journal que D.social. La population E et les personnes P07 restent disjointes faute de liaison d’identité qualifiée."
+    }
+  ],
+  "blockers": [
+    {
+      "uid": "p02:61036a79ac3ab647",
+      "scope": "offre d’emploi et attribution en concurrence",
+      "missing": "Employeur et inventaire versionnés dans l’instance, conditions d’admission et choix sous égalité. La routine d’un emploi actif suffit au contraste livré."
+    },
+    {
+      "uid": "p02:4b80566e6f270c5a",
+      "scope": "attribution ou établissement après arrivée",
+      "missing": "Règle d’attribution et d’établissement qualifiée, mandat après l’arrivée, raccord d’identité P07/E, producteur du parc dans l’instance. Une arrivée ou l’habitabilité n’attribue aucun titre."
+    },
+    {
+      "uid": "p02:a0d471cce587ed78",
+      "scope": "réseau de production et interruption durable au moment d’une activité",
+      "missing": "Topologie et opérateur de l’instance, mesure des conditions, contrats de remplacement, annulation ou report lorsqu’un engagement ne peut être exécuté. Le banc conserve l’engagement et refuse le pas dû jusqu’à rétablissement."
+    },
+    {
+      "uid": "p02:123aac4728377ecb",
+      "scope": "succession et changement de porteur",
+      "missing": "Source autorisée d’ouverture de succession, registre des titres, prétendants admissibles, adjudication versionnée et règles d’application. Le modèle G.succession local exige une adjudication fournie."
+    },
+    {
+      "uid": "p02:b67d5379947ca4dd",
+      "scope": "continuité de dette à la succession",
+      "missing": "Instrument de dette d’instance, unités, comptes conjoints, débiteur/créancier, preuves de reprise ou maintien à échéance et autorité correspondante. Les obligations parentales et la réservation ne constituent pas une dette financière."
+    },
+    {
+      "scope": "horizons longs, incidence et coût de production",
+      "missing": "Échantillon apparié par horizon, classes de censure, scénarios réalistes de stress et charge représentative du monde cible. Les temps CPU et écoulés publiés décrivent uniquement les commandes mesurées du banc local."
+    }
+  ]
+}

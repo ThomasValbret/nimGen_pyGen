@@ -1,0 +1,336 @@
+{
+  "schema": "LH.EXP-06.input-lock.v1",
+  "g4": {
+    "version": "v1",
+    "branch_head": "a16c7b633a36636413e32075dd2dc3dc336402ed",
+    "published_payload": "61d00c0d6e946a4047dae414fa35951419aeda2a",
+    "files_verified_against_publication_receipt": [
+      "manifest.json",
+      "unresolved_experiments.csv",
+      "decision_records/openings.json",
+      "ratification_packet.md",
+      "arbitration_register.csv",
+      "gate_receipt.json",
+      "handoffs/P11.json",
+      "validation_matrix.csv",
+      "decision_register.jsonl"
+    ],
+    "source_execution": "FUTURE_TEST",
+    "exact_columns": {
+      "id": "EXP-06",
+      "owner": "P05-C et P07",
+      "classes": "BLOCKS_VALIDATION|BLOCKS_ACTIVATION",
+      "uids": "p02:62bda8e283b2d2d3|p02:f492ae99a1b9da89|p02:d6486ca45c6970d0|p02:a94ad1735174b7c8",
+      "ports": "target/rate/previous | semantic_source_bundle | feedback adressé",
+      "missing_evidence": "Objet/dyade, domaine, horodatage, mesure indépendante et intervention, avec manquants explicites.",
+      "minimal_test": "Comparer retour adressé, tardif et copie à exposition fixe, sur unités/épisodes tenus à part, loi de mesure préenregistrée.",
+      "decision_enabled": "Admettre une loi adressée si identifiée ou conserver mesure ordinale et statut ouvert.",
+      "selection_impact": "Ne bloque pas l’inventaire ni une mesure ordinale déjà qualifiée.",
+      "premises_cost": "Acquisition et analyse ciblées si cette loi est requise.",
+      "proof": "p05j:open_ports.jsonl|p05j:evidence/verification_2026-12-19/p05c_openesm_qualification.json",
+      "proof_refs": "[{\"commit\": \"68cf4aef937da1a4d7f13e7b90efea4dc548ba6d\", \"path\": \"audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/open_ports.jsonl\", \"bytes\": 932238, \"sha256\": \"482cd7684c2d4924b0a6ddd8fe40d4c169854aeb9cac990e6808eb2a6a844449\"}, {\"commit\": \"68cf4aef937da1a4d7f13e7b90efea4dc548ba6d\", \"path\": \"audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/evidence/verification_2026-12-19/p05c_openesm_qualification.json\", \"bytes\": 3028, \"sha256\": \"5cd9c989e97447883b68d51f7f569bdf562d238d68a1ab5b5f46bb425b0de665\"}]",
+      "audit_id": "EXP-06",
+      "execution": "FUTURE_TEST"
+    }
+  },
+  "proof_refs_verified": [
+    {
+      "commit": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+      "path": "audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/open_ports.jsonl",
+      "bytes": 932238,
+      "sha256": "482cd7684c2d4924b0a6ddd8fe40d4c169854aeb9cac990e6808eb2a6a844449"
+    },
+    {
+      "commit": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+      "path": "audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/evidence/verification_2026-12-19/p05c_openesm_qualification.json",
+      "bytes": 3028,
+      "sha256": "5cd9c989e97447883b68d51f7f569bdf562d238d68a1ab5b5f46bb425b0de665"
+    }
+  ],
+  "p05j_exact_lines_extracted": 33,
+  "notion_documentary_checks": [
+    {
+      "url": "https://app.notion.com/p/43670f92670b81f4a216ea47dc3511c3",
+      "role": "programme et notes P10"
+    },
+    {
+      "url": "https://app.notion.com/p/43870f92670b81e38485f69e14c191ff",
+      "role": "P05-C et pièces openESM sous accès privé"
+    }
+  ],
+  "sources": [
+    {
+      "commit": "a16c7b633a36636413e32075dd2dc3dc336402ed",
+      "path": "audit/orchestrator-receipts/P10-v1-2026-12-21/publication_receipt.json",
+      "git_blob": "a360991f920f4654ca85725f97b8a9e939226c62",
+      "bytes": 4896,
+      "sha256": "3b98a2cf937c1e104988d11c313a09db2d7a61ad3d330c1969ea17077792d47d"
+    },
+    {
+      "commit": "a16c7b633a36636413e32075dd2dc3dc336402ed",
+      "path": "audit/evidence/lh-run-P10-v1-2026-12-21/manifest.json",
+      "git_blob": "4d94521684cf3137c47c85822dd703b65eb7bedb",
+      "bytes": 5943,
+      "sha256": "42d251b3d325ae84d1a0d749af6c82316f06c14c87c29cfce682c92bdb3c310c"
+    },
+    {
+      "commit": "a16c7b633a36636413e32075dd2dc3dc336402ed",
+      "path": "audit/evidence/lh-run-P10-v1-2026-12-21/unresolved_experiments.csv",
+      "git_blob": "4db8670bb55ece4717d7f67a3313b3f9c34bed37",
+      "bytes": 19869,
+      "sha256": "3d5cca59586bcd0d3ec33f7f22beecf4aafc7b9040b5062cc7ac863a99e35355"
+    },
+    {
+      "commit": "a16c7b633a36636413e32075dd2dc3dc336402ed",
+      "path": "audit/evidence/lh-run-P10-v1-2026-12-21/decision_records/openings.json",
+      "git_blob": "d75be01d267e5c0e15df3cc9939b6d131a4d0137",
+      "bytes": 14753,
+      "sha256": "8006ec7fc0af515a52921126d7e03412d769b82956571956b86419ca45307f67"
+    },
+    {
+      "commit": "a16c7b633a36636413e32075dd2dc3dc336402ed",
+      "path": "audit/evidence/lh-run-P10-v1-2026-12-21/ratification_packet.md",
+      "git_blob": "de482a9ba48772749e1f3ac5e01a008188b24f6c",
+      "bytes": 5781,
+      "sha256": "0d29dbcde46220baa7b89dc2e7f8c606cd4016e5029f80b390a96afeef7bf6d0"
+    },
+    {
+      "commit": "a16c7b633a36636413e32075dd2dc3dc336402ed",
+      "path": "audit/evidence/lh-run-P10-v1-2026-12-21/arbitration_register.csv",
+      "git_blob": "b3f7aa990d260abef121431230176518f32526c2",
+      "bytes": 1470533,
+      "sha256": "fac69efaca38d033cf9b027cfc4851ff4129a99ca89ed8c6530b467d9909e57f"
+    },
+    {
+      "commit": "a16c7b633a36636413e32075dd2dc3dc336402ed",
+      "path": "audit/evidence/lh-run-P10-v1-2026-12-21/gate_receipt.json",
+      "git_blob": "e9ef5e0360b3a66c840028af5898cb189c865fc7",
+      "bytes": 1676,
+      "sha256": "c147cac39331605a983e98579662c98085a14c77090cbf0c425c6924b844971c"
+    },
+    {
+      "commit": "a16c7b633a36636413e32075dd2dc3dc336402ed",
+      "path": "audit/evidence/lh-run-P10-v1-2026-12-21/handoffs/P11.json",
+      "git_blob": "13e6b2ed1dec808aaf4233b67fb1fabc8dabe7dc",
+      "bytes": 24028,
+      "sha256": "aee1411ff7485c76feb8eb1c79925595ded4e9b57b6a1be3a21d17ae80816783"
+    },
+    {
+      "commit": "a16c7b633a36636413e32075dd2dc3dc336402ed",
+      "path": "audit/evidence/lh-run-P10-v1-2026-12-21/validation_matrix.csv",
+      "git_blob": "c684e7ccc73890d02cdd4475b2345431c9d8e202",
+      "bytes": 940658,
+      "sha256": "2be40841860913a9e830ce7dc3e7cba074af803d0dbe0996e95d874092f96ea9"
+    },
+    {
+      "commit": "a16c7b633a36636413e32075dd2dc3dc336402ed",
+      "path": "audit/evidence/lh-run-P10-v1-2026-12-21/decision_register.jsonl",
+      "git_blob": "b972e153cfa69b7d34702dc891655bf140a73b8c",
+      "bytes": 3331295,
+      "sha256": "e3911b2de719f5b49d6191a8e8dffdc09c5d274da5ea683d13c1314d685c5d1e"
+    },
+    {
+      "commit": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+      "path": "audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/open_ports.jsonl",
+      "git_blob": "7661c59aafccc9cfe8b83e3ffc2ee0b3f26ac734",
+      "bytes": 932238,
+      "sha256": "482cd7684c2d4924b0a6ddd8fe40d4c169854aeb9cac990e6808eb2a6a844449"
+    },
+    {
+      "commit": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+      "path": "audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/evidence/verification_2026-12-19/p05c_openesm_qualification.json",
+      "git_blob": "7727fecd14c3b4a748c808b85f1d4db09cadb339",
+      "bytes": 3028,
+      "sha256": "5cd9c989e97447883b68d51f7f569bdf562d238d68a1ab5b5f46bb425b0de665",
+      "copied_as": "evidence/p05c_openesm_qualification.json"
+    },
+    {
+      "commit": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+      "path": "audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/composition_report.md",
+      "git_blob": "d0734ad975539431806b527ca28bc3196caf5dff",
+      "bytes": 10757,
+      "sha256": "e02aa722adf9de0762530fe7d5d678cd20602896d33ea5ce4a29159a3857ce5c"
+    },
+    {
+      "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "path": "audit/P02/v2/candidate_items.jsonl",
+      "git_blob": "4ef6cdd07b46ee3219f7f72a5d8f391e43eb8b25",
+      "bytes": 1312006,
+      "sha256": "255c4676b02eca753d538ed2dcdd4ebccfd765718f0c5a97879545ecf4240078"
+    },
+    {
+      "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "path": "audit/P02/v2/item_contracts/individu.jsonl",
+      "git_blob": "f7763652f2d6dba4f7841e5a0d40f8e7a239b077",
+      "bytes": 1283907,
+      "sha256": "bfb9dc1a655299a1f822e223643f41eef7fd5554aebdac0979e797f5cf22d59a"
+    },
+    {
+      "commit": "4f0a16c2a1e211b544d553928d9fac6d9fa3c073",
+      "path": "audit/P05-C/v1/function_registry.jsonl",
+      "git_blob": "3abc8194258e6bffdcfdd4e6eadb2b8baae85508",
+      "bytes": 91228,
+      "sha256": "7e982ee91093bdcc5e5ffff9878fa088d98082862b244d273e350226506fa84d"
+    },
+    {
+      "commit": "4f0a16c2a1e211b544d553928d9fac6d9fa3c073",
+      "path": "audit/P05-C/v1/decisions.jsonl",
+      "git_blob": "1cbf64545c7fe11334cdb70b530d4ea3482391b6",
+      "bytes": 3230,
+      "sha256": "d7c399e5a3875a97aa3dcc5a232491ea9a84015435ed5d3efa78cb0beb0c3490"
+    },
+    {
+      "commit": "4f0a16c2a1e211b544d553928d9fac6d9fa3c073",
+      "path": "audit/P05-C/v1/empirical_gaps.csv",
+      "git_blob": "a6ba8280eddb129b1913ade9ec7d0fc2c5a5c2ca",
+      "bytes": 10547,
+      "sha256": "68309177a58c76f929550270a1ac204f7ab9dde50efed9cd9dc8c27259fdc604"
+    },
+    {
+      "commit": "4f0a16c2a1e211b544d553928d9fac6d9fa3c073",
+      "path": "audit/P05-C/v1/results/checks.json",
+      "git_blob": "9969ca58264a8f83e22e26b26c1074ebde748013",
+      "bytes": 2344,
+      "sha256": "ab5fcc03659e1143e26f6c164251c6e2dc8067466ff0fc3122b455f95eea97f2",
+      "copied_as": "evidence/p05c_v1_checks.json"
+    },
+    {
+      "commit": "4f0a16c2a1e211b544d553928d9fac6d9fa3c073",
+      "path": "audit/P05-C/v1/results/composition_trace.json",
+      "git_blob": "a59b09e09925d3e4924e912698fdf0f68127459a",
+      "bytes": 1448,
+      "sha256": "b63fd95caeb2347dcf375e99d6755b62ec4e0b5967840c5bb780b037a09cf15c",
+      "copied_as": "evidence/p05c_v1_composition_trace.json"
+    },
+    {
+      "commit": "4f0a16c2a1e211b544d553928d9fac6d9fa3c073",
+      "path": "audit/P05-C/v1/results/counterexamples.json",
+      "git_blob": "c90a5fed3fabf65f136c69071d8d7df12af722fc",
+      "bytes": 1302,
+      "sha256": "cecd97398dea6e88493c081b82adea158a3c9dc8394d9fb1a314c13581d1a226",
+      "copied_as": "evidence/p05c_v1_counterexamples.json"
+    },
+    {
+      "commit": "4f0a16c2a1e211b544d553928d9fac6d9fa3c073",
+      "path": "audit/P05-C/v1/results/raw_synthetic_inputs.csv",
+      "git_blob": "07753e9d1c58604d989c8e05dd2af9e3f0686a71",
+      "bytes": 12553381,
+      "sha256": "b16434e6576d1d22a8fbc84f67d76c91c3ff60815c2675d0028bbce791c8c22d"
+    },
+    {
+      "commit": "4f0a16c2a1e211b544d553928d9fac6d9fa3c073",
+      "path": "audit/P05-C/v1/results/predictions.csv",
+      "git_blob": "6d21b37ffb7fbaad1e18f9ab1609df8c9bf1fb25",
+      "bytes": 9764246,
+      "sha256": "48588ea2d95d0eea27191204b4d53662debf6910197c68680ee6fb4bc8ba55b4"
+    },
+    {
+      "commit": "4f0a16c2a1e211b544d553928d9fac6d9fa3c073",
+      "path": "audit/P05-C/v1/results/execution_receipt.json",
+      "git_blob": "dc4785cd2ee87d55a7bda0b601fa3845da8cb0d3",
+      "bytes": 407,
+      "sha256": "ee39e6cfce0984917da96860fd9812db9c9d564fbd4eba5611d8d19acc2bee0c"
+    },
+    {
+      "commit": "4f0a16c2a1e211b544d553928d9fac6d9fa3c073",
+      "path": "audit/P05-C/v1/results/initial_run/checks.json",
+      "git_blob": "1121ce048fedf278b1437f5a05b67b7af336b72e",
+      "bytes": 2344,
+      "sha256": "e01877f5235c64502872bcc23c03054f4a2dd81bea7e1e7b006aa17cf2c8d8ab"
+    },
+    {
+      "commit": "dd7a797424ef811451219a5c419b15bd8b7ca685",
+      "path": "audit/P05-C/v1/followup/2026-12-18/results/pilot_failed/execution_receipt.json",
+      "git_blob": "5ca2ceae0ea44cbc1770e53bb5470a75007f76f2",
+      "bytes": 279,
+      "sha256": "1865f2ed37d09c69348d36d781e21640667af27c5065e20721f006d63c10408a",
+      "copied_as": "evidence/p05c_pass2_pilot_failed.json"
+    },
+    {
+      "commit": "dd7a797424ef811451219a5c419b15bd8b7ca685",
+      "path": "audit/P05-C/v1/followup/2026-12-18/results/execution_receipt.json",
+      "git_blob": "cd1c0d6731bcf52b7dddf0c25c1ee05ca6afae0c",
+      "bytes": 292,
+      "sha256": "ea90eb4c9651589dedc4e68d1dfad7ca04d02c29ad88c120e0706f71f228a438",
+      "copied_as": "evidence/p05c_pass2_execution.json"
+    },
+    {
+      "commit": "dd7a797424ef811451219a5c419b15bd8b7ca685",
+      "path": "audit/P05-C/v1/followup/2026-12-18/publication_subset_manifest.json",
+      "git_blob": "18a8dda91aad9b775a94bd9a9807e2f7cf0a8edd",
+      "bytes": 2262,
+      "sha256": "c311b492e88d2b195c289c68f7044a9a39097dc524f3e5482eb058a3c0accabc",
+      "copied_as": "evidence/p05c_pass2_publication_subset.json"
+    },
+    {
+      "commit": "dd7a797424ef811451219a5c419b15bd8b7ca685",
+      "path": "audit/P05-C/v1/followup/2026-12-18/gate_receipt.json",
+      "git_blob": "b08bb2633aac6038165f04e559e067b6376e14f3",
+      "bytes": 862,
+      "sha256": "2007c303c0cda1634b69e56cd280f4114129bfa805bb643844084fc190fcb532"
+    },
+    {
+      "commit": "dd7a797424ef811451219a5c419b15bd8b7ca685",
+      "path": "audit/P05-C/v1/followup/2026-12-18/preregistration.json",
+      "git_blob": "919a359888a38df800599280874b02d8af56a1a3",
+      "bytes": 1876,
+      "sha256": "5ca648409179f8db5fab422922052f8c4318f8ab66d25674c80fb6266ac94480"
+    },
+    {
+      "commit": "dd7a797424ef811451219a5c419b15bd8b7ca685",
+      "path": "audit/P05-C/v1/followup/2026-12-18/functions_delta.py",
+      "git_blob": "3cb977cd3d6143e252ebdc91ae85b2321bbfcb0e",
+      "bytes": 3365,
+      "sha256": "40d7d7791394daf4cd17a67c177fef415cb9c078270a4f042981664305b3bb76"
+    },
+    {
+      "commit": "fbc61186086e2ac2f96e385be7e7a15631e17f28",
+      "path": "audit/evidence/lh-run-P07-v2-reprise-codex-2026-12-20/decision_P07.md",
+      "git_blob": "1200e28049f53a5b5d9961b584007242aa0d2acd",
+      "bytes": 4035,
+      "sha256": "e9d94b732e816058aeb2e4400efb4a872c00103e3f7ca4f09dfd7ed6ff7f923c"
+    },
+    {
+      "commit": "fbc61186086e2ac2f96e385be7e7a15631e17f28",
+      "path": "audit/evidence/lh-run-P07-v2-reprise-codex-2026-12-20/handoffs/P09.json",
+      "git_blob": "1dfdcfb7e340c9634fb096738da74a6a49007041",
+      "bytes": 2509,
+      "sha256": "175135da6901731da72bf9a5ccf8119c524f0fafc9a7d432291bc7161deff2a1"
+    },
+    {
+      "commit": "fbc61186086e2ac2f96e385be7e7a15631e17f28",
+      "path": "audit/evidence/lh-run-P07-v2-reprise-codex-2026-12-20/gate_receipt.json",
+      "git_blob": "716d10038e5978a6e829ee989eb839c7471659c0",
+      "bytes": 925,
+      "sha256": "4c02061ef8055007900eb308586dab66f204f13fa1d49542816d66ec148969ad"
+    },
+    {
+      "commit": "fbc61186086e2ac2f96e385be7e7a15631e17f28",
+      "path": "audit/evidence/lh-run-P07-v2-reprise-codex-2026-12-20/playtest_protocol.md",
+      "git_blob": "afc0b1d1d9a3c6fdf41ef32a35b77108c06aecca",
+      "bytes": 4795,
+      "sha256": "1e3f39069c57e25e06f39e1007075fb8c569046d2914de018d1984dd45ea23e4"
+    },
+    {
+      "commit": "0dc70931f74758664d29ddd1b7a507c589bfb422",
+      "path": "audit/evidence/lh-run-P07-v2-consolidation-2026-12-20/gate_receipt.json",
+      "git_blob": "1840b7e838a5038be564095ba79a74f3e113be39",
+      "bytes": 659,
+      "sha256": "644a0940230f4d02f124461a6ce7758c07bc1f61ab6a4b988004c31e71aee0fc"
+    },
+    {
+      "commit": "d001dfc5dcea3b9fc9e65d136f21263cba75c64e",
+      "path": "audit/evidence/lh-run-P11-v1-2026-12-21/g4_handoff.json",
+      "git_blob": "b12098eca402901d691d4d90185c4b0580e0ed0d",
+      "bytes": 24028,
+      "sha256": "20a0bb596bbc1b5ceb666ab52881676910934b8a7efec1713dedc09e248807e8"
+    },
+    {
+      "commit": "d001dfc5dcea3b9fc9e65d136f21263cba75c64e",
+      "path": "audit/evidence/lh-run-P11-v1-2026-12-21/selection_diff.csv",
+      "git_blob": "c45150298fba8b710cc3506a3682a4d1fdba48d5",
+      "bytes": 1375646,
+      "sha256": "6011643297338e447bbe371be45c6810083fe4ca9aa9222c0ff6db18d10c04ad"
+    }
+  ]
+}

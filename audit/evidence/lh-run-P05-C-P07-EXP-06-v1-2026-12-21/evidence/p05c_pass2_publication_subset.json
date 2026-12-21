@@ -1,0 +1,67 @@
+{
+  "status": "PARTIAL_PUBLICATION_EXACT_SUBSET",
+  "job": "P05-C",
+  "date": "2026-12-18",
+  "local_report": {
+    "name": "analysis_pass1.md",
+    "bytes": 43785,
+    "sha256": "0c626fea5a10380016f4fc955e0494f8be77299875e541acb610ddba932802a8",
+    "git_blob_sha": "72261ff02cefb14b8c72e4d73e25265a61d0ac14",
+    "published": false
+  },
+  "local_full_manifest_available_in_chat": true,
+  "verified_blobs": [
+    {
+      "path": "results/execution_receipt.json",
+      "expected": "cd1c0d6731bcf52b7dddf0c25c1ee05ca6afae0c",
+      "sha": "cd1c0d6731bcf52b7dddf0c25c1ee05ca6afae0c",
+      "match": true
+    },
+    {
+      "path": "results/pilot_failed/execution_receipt.json",
+      "expected": "5ca2ceae0ea44cbc1770e53bb5470a75007f76f2",
+      "sha": "5ca2ceae0ea44cbc1770e53bb5470a75007f76f2",
+      "match": true
+    },
+    {
+      "path": "results/input_verification.json",
+      "expected": "212bddfec21eb47dd229d490c911f0c0eb881dde",
+      "sha": "212bddfec21eb47dd229d490c911f0c0eb881dde",
+      "match": true
+    },
+    {
+      "path": "results/replay_receipt.json",
+      "expected": "9768f51cda01ba1c6afb29b9e28de1d52061d54b",
+      "sha": "9768f51cda01ba1c6afb29b9e28de1d52061d54b",
+      "match": true
+    },
+    {
+      "path": "gate_receipt.json",
+      "expected": "b08bb2633aac6038165f04e559e067b6376e14f3",
+      "sha": "b08bb2633aac6038165f04e559e067b6376e14f3",
+      "match": true
+    },
+    {
+      "path": "preregistration.json",
+      "expected": "919a359888a38df800599280874b02d8af56a1a3",
+      "sha": "919a359888a38df800599280874b02d8af56a1a3",
+      "match": true
+    },
+    {
+      "path": "functions_delta.py",
+      "expected": "3cb977cd3d6143e252ebdc91ae85b2321bbfcb0e",
+      "sha": "3cb977cd3d6143e252ebdc91ae85b2321bbfcb0e",
+      "match": true
+    }
+  ],
+  "unpublished_or_mismatch": [
+    {
+      "path": "results/metrics.csv",
+      "expected": "13e73949d16c2f5029e27def1c605df2fd9a8ded",
+      "sha": "41158dfc6c5029484816d7f5ba03993b45953c54",
+      "match": false
+    }
+  ],
+  "historical_original": "audit/P05-C/v1/analysis_pass1.md remains unchanged",
+  "remaining": "Full original new report, raw synthetic data, campaign source and other exact local files still local; do not treat this subset as full publication."
+}

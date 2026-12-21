@@ -1,0 +1,72 @@
+{
+  "schema": "LH.EXP-06.decision.v1",
+  "id": "EXP-06",
+  "version": "v1",
+  "recorded_at_utc": "2026-12-21T01:32:19+00:00",
+  "owners": [
+    "P05-C",
+    "P07"
+  ],
+  "g4_opening_source": "evidence/unresolved_experiments_EXP-06.csv",
+  "g4_parent_commit": "61d00c0d6e946a4047dae414fa35951419aeda2a",
+  "disposition": "MAINTAIN_OPEN",
+  "ratifiable_now": false,
+  "activation": "BLOCKED",
+  "validation": "BLOCKED",
+  "classes": [
+    "BLOCKS_VALIDATION",
+    "BLOCKS_ACTIVATION"
+  ],
+  "uids": [
+    "p02:62bda8e283b2d2d3",
+    "p02:f492ae99a1b9da89",
+    "p02:d6486ca45c6970d0",
+    "p02:a94ad1735174b7c8"
+  ],
+  "ports": "target/rate/previous | semantic_source_bundle | feedback adressé",
+  "blockers": [
+    {
+      "id": "ADDRESSED_INSTANCE",
+      "need": "Objet ou dyade dirigée, domaine, producteur habilité, versions, destinataire et provenance de réception."
+    },
+    {
+      "id": "INTERVENTION_AT_FIXED_EXPOSURE",
+      "need": "Intervention et issue avec occurrences datées. Exposition, action, valeur initiale, contexte et fenêtres appariés."
+    },
+    {
+      "id": "INDEPENDENT_MEASUREMENT",
+      "need": "Mesure indépendante, loi de mesure et traitement des manquants fixés avant essai. Validation de l’échelle dans son domaine."
+    },
+    {
+      "id": "HELD_OUT_EVALUATION",
+      "need": "Unités, personnes, périodes et épisodes tenus à part selon le contraste. Alternatives, incertitude et marges fixées avant consultation."
+    }
+  ],
+  "keep": [
+    "P01-D02",
+    "P05C-D01",
+    "P05C-D02",
+    "P05C-D03",
+    "P05C-D04",
+    "P10/v1:G4-D05",
+    "Identités, définitions et autorités héritées des quatre UID.",
+    "Mesures ordinales openESM dans leur domaine observé."
+  ],
+  "preferences": {
+    "g4_preferences_reviewed": [
+      "PREF-01",
+      "PREF-02",
+      "PREF-03"
+    ],
+    "applicable_to_minimal_contrast": [],
+    "instance_choices_pending": [
+      "domaine",
+      "fenêtre",
+      "profil de mesure"
+    ],
+    "choices_made": []
+  },
+  "catalogue_delta": [],
+  "production_parameter_delta": [],
+  "experimental_execution": "NOT_RUN"
+}

@@ -1,0 +1,39 @@
+{
+  "schema": "LH.EXP-06.handoff.v1",
+  "producer": "P05-C/P07",
+  "experiment_id": "EXP-06",
+  "version": "v1",
+  "disposition": "MAINTAIN_OPEN",
+  "consumers": [
+    "P10",
+    "P11"
+  ],
+  "decision": "decision.json",
+  "receipt": "gate_receipt.json",
+  "consumer": "P10",
+  "parent": "61d00c0d6e946a4047dae414fa35951419aeda2a",
+  "classes": [
+    "BLOCKS_VALIDATION",
+    "BLOCKS_ACTIVATION"
+  ],
+  "requested_disposition": "Garder EXP-06 ouvert pour activation et validation. Conserver la qualification ordinale existante.",
+  "resume_when": [
+    {
+      "id": "ADDRESSED_INSTANCE",
+      "need": "Objet ou dyade dirigée, domaine, producteur habilité, versions, destinataire et provenance de réception."
+    },
+    {
+      "id": "INTERVENTION_AT_FIXED_EXPOSURE",
+      "need": "Intervention et issue avec occurrences datées. Exposition, action, valeur initiale, contexte et fenêtres appariés."
+    },
+    {
+      "id": "INDEPENDENT_MEASUREMENT",
+      "need": "Mesure indépendante, loi de mesure et traitement des manquants fixés avant essai. Validation de l’échelle dans son domaine."
+    },
+    {
+      "id": "HELD_OUT_EVALUATION",
+      "need": "Unités, personnes, périodes et épisodes tenus à part selon le contraste. Alternatives, incertitude et marges fixées avant consultation."
+    }
+  ],
+  "preregistration": "preregistration.md"
+}

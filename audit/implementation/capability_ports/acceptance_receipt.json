@@ -1,0 +1,123 @@
+{
+  "schema": "LH.P11.EXP-05.acceptance_receipt.v1",
+  "task": "EXP-05",
+  "branch": "audit/lh-impl-P11-EXP-05-v1",
+  "status": "PARTIAL_REFERENCE_REPLAY_OWNER_BLOCKED",
+  "uids": [
+    "p02:07bfcd3e39a9b432",
+    "p02:1296b188d9b5e2a1",
+    "p02:37c2eff01b3b7698",
+    "p02:4480fbe28c4f44fd",
+    "p02:e550a13e26388f36"
+  ],
+  "integration_base": "6e7de2d4e9dc362142926db4a9a338eafb815977",
+  "contract_commit_before_measurement": "54cec8c2083e6af565f33c2bed05c75bd8d70bff",
+  "sealed_g5": "218da050bf0c65ccf1afaca51d7c3493fe75d5c0",
+  "protected_records": 158,
+  "open_documentary_ports": 32,
+  "historical_preflight_reused_from": "fa588817f949f78b1bb0461a5248350ce5be6c07",
+  "selected_arc": "g2:edge:15a0f8ddf85761ce647b448d",
+  "owner_port": {
+    "uid": "p02:1296b188d9b5e2a1",
+    "role": null,
+    "binding": null,
+    "service_threshold": null,
+    "block_classes": [
+      "BLOCKS_SELECTION",
+      "BLOCKS_ACTIVATION"
+    ],
+    "arms": {
+      "N1_SOURCE_ABSENT": {
+        "reason": "Même demande et état, ensemble des chemins autorisés, règle de refus et censure à établir.",
+        "status": "NOT_RUN"
+      },
+      "N3_LOSS": {
+        "reason": "Transition effective de perte, date et maintien des effets déjà engagés à établir.",
+        "status": "NOT_RUN"
+      },
+      "N3_REVOCATION": {
+        "reason": "Acte de révocation, autorité, date d’effet et régime des obligations pendantes à établir.",
+        "status": "NOT_RUN"
+      },
+      "T0_SOURCE_AVAILABLE": {
+        "reason": "Contrat propriétaire versionné du port, source identifiable et valide sous autorité F/H, demande et reçus directs manquants.",
+        "status": "NOT_RUN"
+      },
+      "T2_VALID_SUBSTITUTE": {
+        "reason": "Identité, compatibilité, versions et autorité du substitut pour la même obligation manquantes.",
+        "status": "NOT_RUN"
+      }
+    },
+    "arms_executed": 0,
+    "condition": "KEEP_UNPROVEN_ARC_DOCUMENTARY",
+    "exact_owner_contract_matches": 0,
+    "owner_contracts_checked": 10,
+    "owner_profile": "LH.P11-ENGINE-01.owner-ports.v1",
+    "additional_missing": [
+      "Contrat du producteur et du consommateur avec recettes, clés, instances, droits, mandats et versions cohérents.",
+      "Demande et contexte communs, mesure de fraction traçable et durée, unité, fenêtre, censure, minimum et délai maximal, marges de neutralité avant mesure.",
+      "Arbitrage métier sourcé si plusieurs chemins recevables exigent un choix."
+    ]
+  },
+  "reference_replay": {
+    "profile": "P06.V2.fixture.complement.1",
+    "effect": "CONDITIONAL_RESEARCH_RATE_ACCELERATION",
+    "matched_trajectories": 32,
+    "matched_endpoints": 64,
+    "active_intervals": 5973,
+    "archive_matches": [
+      "paired endpoints",
+      "active intervals",
+      "trajectories"
+    ],
+    "positive": {
+      "stagnation_200_candidate_years": {
+        "24009": [
+          123,
+          100
+        ],
+        "24015": [
+          191,
+          155
+        ]
+      },
+      "stagnation_200_service_years_delta_by_site": {
+        "N": 59,
+        "S": 59
+      },
+      "numeric_first_crossing": "9/10"
+    },
+    "negative": {
+      "reference_shared_exposed_intervals": 0,
+      "reference_endpoints_equal": true,
+      "control_event_after_unit_deadline": null,
+      "control_residual": "1/8"
+    }
+  },
+  "g4_d02": {
+    "profile": "P09 learning",
+    "threshold": "2/3",
+    "positive": "completed",
+    "negative": [
+      "new_enrollment_required",
+      "stale_skill",
+      "practice_unavailable"
+    ]
+  },
+  "verification": {
+    "tests_passed": 7,
+    "inherited_tests_passed": 159,
+    "test_log": "evidence/contrast-tests.log",
+    "inherited_test_log": "evidence/full-tests.log",
+    "g5_validation": "evidence/g5-verify.json",
+    "raw": "evidence/raw_results.json",
+    "manifest_sha256": "manifest.sha256"
+  },
+  "handoff": "handoff.json",
+  "open": {
+    "D3": "OPEN",
+    "R2": "OPEN",
+    "empirical_calibration": "OUT_OF_SCOPE",
+    "human_participants": 0
+  }
+}

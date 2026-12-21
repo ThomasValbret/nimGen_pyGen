@@ -1,0 +1,53 @@
+{
+  "schema": "LH.P11.implementation_receipt.v1",
+  "task": "META-01",
+  "branch": "audit/lh-impl-P11-META-01-v1",
+  "status": "ACCEPTED_REFERENCE_PROFILE",
+  "uids": ["p02:3f39616a4b90fca7"],
+  "integration_base": {
+    "commit": "247f159925ceb5580f72d96f09c116f49b7ad8a7",
+    "sealed_G5": "218da050bf0c65ccf1afaca51d7c3493fe75d5c0",
+    "G5_publication": "d001dfc5dcea3b9fc9e65d136f21263cba75c64e",
+    "dag_prerequisites": ["P11-ENGINE-00"],
+    "predecessor_branch": "audit/lh-impl-P11-ENGINE-00-v1",
+    "predecessor_receipt": "audit/implementation/P11-ENGINE-00/receipt.json",
+    "predecessor_publication_receipt": "audit/implementation/P11-ENGINE-00/publication-verification.json",
+    "destination_at_start": "ABSENT"
+  },
+  "deliverables": [
+    "audit/implementation/civil_sequence/contracts.json",
+    "audit/implementation/civil_sequence/acceptance_receipt.json",
+    "tests/test_g5_civil_sequence.py"
+  ],
+  "checks": {
+    "type": "ORDERED_CASE_SEQUENCE_WITHOUT_PHYSICAL_UNIT",
+    "ordered_read_and_write": "Deux écritures du banc G dans le Store P08. Lecture passive entre l’admission et le traitement.",
+    "lossless_roundtrip": "Après réouverture SQLite et vérification du journal, les valeurs, l’ordre, les identifiants et les octets sont identiques au dernier écrit.",
+    "negative_controls": "Refus d’une unité physique dans l’enveloppe, d’une identité dupliquée et d’une écriture périmée. État durable identique après ces refus.",
+    "historical_records": "158 fiches protégées vérifiées par G5. Le candidat area reste traçable dans G2 et G5."
+  },
+  "verification": {
+    "source_and_reference_command": "python -B -m audit.implementation.civil_sequence.verify_reference",
+    "witnesses": "witnesses.json",
+    "test_command": "python -B -m unittest discover -s tests -v",
+    "test_log": "test-results.log",
+    "g5_validation": "g5-verify.json",
+    "tests_passed": 151,
+    "civil_sequence_tests_passed": 5,
+    "inherited_tests_passed": 146
+  },
+  "open": {
+    "production_binding": "BLOCKS_ACTIVATION",
+    "missing": "Une autorité de greffe habilitée pour une juridiction et un intervalle, une liaison des producteurs M18/M26 au registre, et l’adoption du format par ce propriétaire en instance de production.",
+    "production_conditions": "Éprouver compétence contestée, signalement dupliqué et échéance dans ce greffe. EXP-03 requiert aussi le mandat, le consentement et l’autorité du second acte dans l’état commun.",
+    "D3": "OPEN",
+    "R2": "OPEN",
+    "empirical_calibration": "OUT_OF_SCOPE",
+    "human_participants": 0
+  },
+  "handoff": {
+    "path": "handoff.md",
+    "dag_consumers": ["EXP-03"]
+  },
+  "manifest": "manifest.sha256"
+}

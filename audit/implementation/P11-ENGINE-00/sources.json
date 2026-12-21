@@ -1,0 +1,346 @@
+{
+  "EXP-08": {
+    "blocking_premises": [
+      "COMMON_EXECUTABLE_CIRCUIT",
+      "NATIVE_BOUNDARY",
+      "CIRCUIT_PORTS_AND_AUTHORITY"
+    ],
+    "commit": "732585f7867a7d10f5b628e917e7622b1bf87758",
+    "head": "0add1e4e714de01dcb7b277ea948edf20f1cacbb",
+    "path": "audit/evidence/lh-run-P03-P08-P07-EXP-08-v1-2026-12-21",
+    "receipt": "audit/orchestrator-receipts/P03-P08-P07-EXP-08-v1-2026-12-21/publication_receipt.json",
+    "receipt_sha256": "09076eaebdfcd29e475d69feb5ec84457d82103945592b3975f3d121341ae87b",
+    "ref": "refs/heads/audit/lh-run-P03-P08-P07-EXP-08-v1-2026-12-21",
+    "status": "BLOCKED_PRECONDITIONS",
+    "verified_files_including_manifest": 27
+  },
+  "G1R": {
+    "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+    "imported_sources": {
+      "G1R/identity_and_authority.schema.json": "183981f9be9a8f3f8218a453cb3c0cc527dd57c9a92a07302cf9a8bd3b364396",
+      "G1R/transition_contract.schema.json": "ae642c6cef7b06fe60ece64adb772e00696e989579f489b71101f7a55ea65cd3",
+      "contracts/execution_contract.json": "421fc5447f4c4ffdc88940a0212526c9b4c82eaa94093c71e5341f4b7dbf24cf",
+      "contracts/replay_contract.json": "88dece5f3a7ee2d60e73893ffc7501fb4958d57ef49e7e3245af963828afb6cc",
+      "contracts/time_contract.json": "40c40d98de5c15ac533bd2a8b2927108257064b90e3d482694a2568ce9205b29",
+      "test_vectors.json": "490848d7d396e33eb1285ca65d77196c1c2d9918befceb4f714e660c5d8cd772"
+    },
+    "path": "audit/P03_reconciliation/v1",
+    "time_profile": "P03R.time.int64-us.v1",
+    "time_vector": {
+      "microstep": "0",
+      "phase": "commit",
+      "tick": "6307200000000000"
+    },
+    "verified_files": 47
+  },
+  "G5": {
+    "commit": "218da050bf0c65ccf1afaca51d7c3493fe75d5c0",
+    "head": "d001dfc5dcea3b9fc9e65d136f21263cba75c64e",
+    "path": "audit/evidence/lh-run-P11-v1-2026-12-21",
+    "receipt": "audit/orchestrator-receipts/P11-v1-2026-12-21/publication_receipt.json",
+    "receipt_sha256": "579d82ec52bcd715f64961ed1dc6d89817d71299e68cfad8b7e8b4a610ccc7a9",
+    "ref": "refs/heads/audit/lh-run-P11-v1-2026-12-21",
+    "verified_files_including_manifest": 80
+  },
+  "P08_store": {
+    "commit": "7dc8988f7d4a9c2351cd52c7734c1c22a1a53d81",
+    "file": "scripts/store.py",
+    "head": "f03a36b607c3efd380147104cb0ae470e6391ff9",
+    "local_path": "worldfit/_p08_store.py",
+    "path": "audit/evidence/lh-run-P08-v2-2026-12-19",
+    "receipt": "audit/orchestrator-receipts/P08-v2-2026-12-19/publication_receipt.json",
+    "receipt_sha256": "073cee3cfd96f43d382ddf21afa96be3fb714f29210e5ed3ae2cc2c0b3e582d3",
+    "ref": "refs/heads/audit/lh-run-P08-v2-2026-12-19",
+    "sha256": "882e806c20d87348216e867ce4b7f534595d5b32307bcac4cdad554ff2bac0ff",
+    "verified_files_including_manifest": 138
+  },
+  "base": "d001dfc5dcea3b9fc9e65d136f21263cba75c64e",
+  "bindings": [
+    {
+      "g5_disposition": "INDISPENSABLE",
+      "g5_ports": [
+        {
+          "binding": "OPEN",
+          "count": 5,
+          "role": "OWNER_OR_INPUT_OPEN"
+        },
+        {
+          "binding": "OPEN",
+          "count": 3,
+          "role": "reads"
+        },
+        {
+          "binding": "OPEN",
+          "count": 7,
+          "role": "writes"
+        }
+      ],
+      "label": "commun.engagements",
+      "production_binding": "OPEN_PRODUCTION_INSTANCE",
+      "source_fixture_ids": [
+        "F.reserve",
+        "F.delivery"
+      ],
+      "uid": "p02:0e51afcfd1890036"
+    },
+    {
+      "g5_disposition": "INDISPENSABLE",
+      "g5_ports": [
+        {
+          "binding": "OPEN",
+          "count": 2,
+          "role": "OWNER_OR_INPUT_OPEN"
+        },
+        {
+          "binding": "OPEN",
+          "count": 6,
+          "role": "reads"
+        },
+        {
+          "binding": "OPEN",
+          "count": 4,
+          "role": "writes"
+        }
+      ],
+      "label": "commun.mandats",
+      "production_binding": "OPEN_PRODUCTION_INSTANCE",
+      "source_fixture_ids": [
+        "G.right"
+      ],
+      "uid": "p02:ae008fee71b920e4"
+    },
+    {
+      "g5_disposition": "INDISPENSABLE",
+      "g5_ports": [
+        {
+          "binding": "OPEN",
+          "count": 2,
+          "role": "OWNER_OR_INPUT_OPEN"
+        },
+        {
+          "binding": "OPEN",
+          "count": 4,
+          "role": "reads"
+        },
+        {
+          "binding": "OPEN",
+          "count": 2,
+          "role": "writes"
+        }
+      ],
+      "label": "commun.droits_reconnus",
+      "production_binding": "OPEN_PRODUCTION_INSTANCE",
+      "source_fixture_ids": [
+        "G.right"
+      ],
+      "uid": "p02:88e84635d2192ff1"
+    },
+    {
+      "g5_disposition": "INDISPENSABLE",
+      "g5_ports": [
+        {
+          "binding": "OPEN",
+          "count": 4,
+          "role": "OWNER_OR_INPUT_OPEN"
+        },
+        {
+          "binding": "OPEN",
+          "count": 1,
+          "role": "reads"
+        },
+        {
+          "binding": "OPEN",
+          "count": 4,
+          "role": "writes"
+        }
+      ],
+      "label": "extension.activites_executees[personne]",
+      "production_binding": "OPEN_PRODUCTION_INSTANCE",
+      "source_fixture_ids": [
+        "I.practice",
+        "D.activity"
+      ],
+      "uid": "p02:37c2eff01b3b7698"
+    },
+    {
+      "g5_disposition": "INDISPENSABLE",
+      "g5_ports": [
+        {
+          "binding": "OPEN",
+          "count": 1,
+          "role": "OWNER_OR_INPUT_OPEN"
+        },
+        {
+          "binding": "OPEN",
+          "count": 1,
+          "role": "reads"
+        },
+        {
+          "binding": "OPEN",
+          "count": 4,
+          "role": "writes"
+        }
+      ],
+      "label": "extension.calendrier_operations",
+      "production_binding": "OPEN_PRODUCTION_INSTANCE",
+      "source_fixture_ids": [
+        "D.care"
+      ],
+      "uid": "p02:e7f1ff88abbdfe9c"
+    },
+    {
+      "g5_disposition": "INDISPENSABLE",
+      "g5_ports": [
+        {
+          "binding": "OPEN",
+          "count": 3,
+          "role": "OWNER_OR_INPUT_OPEN"
+        },
+        {
+          "binding": "OPEN",
+          "count": 4,
+          "role": "reads"
+        },
+        {
+          "binding": "OPEN",
+          "count": 3,
+          "role": "writes"
+        }
+      ],
+      "label": "commun.observations_disponibles[agent]",
+      "production_binding": "OPEN_PRODUCTION_INSTANCE",
+      "source_fixture_ids": [
+        "C.receive"
+      ],
+      "uid": "p02:82ebeee0068e4859"
+    }
+  ],
+  "catalogue_uids": 3632,
+  "consumers": [
+    "P11-ENGINE-01",
+    "EXP-05",
+    "EXP-06",
+    "META-01",
+    "META-02"
+  ],
+  "decisions": [
+    {
+      "disposition": "APPLY_SCOPED",
+      "local_id": "P05-J-D01",
+      "record_id": "src:audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/decision_register.jsonl@a7d18c3e25a6fa68e516bd16b6c9fe6728822510:1",
+      "scope": "frontières contractuelles démontrées du profil P05-J v1"
+    },
+    {
+      "disposition": "APPLY_SCOPED",
+      "local_id": "P05-J-D04",
+      "record_id": "src:audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/decision_register.jsonl@a7d18c3e25a6fa68e516bd16b6c9fe6728822510:4",
+      "scope": "frontières contractuelles démontrées du profil P05-J v1"
+    },
+    {
+      "disposition": "APPLY_SCOPED",
+      "local_id": "P05-J-D08",
+      "record_id": "src:audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/decision_register.jsonl@a7d18c3e25a6fa68e516bd16b6c9fe6728822510:277",
+      "scope": "Reprise exacte dans le registre d'essai P05-J, avec empreinte source fournie"
+    },
+    {
+      "disposition": "RATIFIED_SCOPED",
+      "local_id": "G4-D01",
+      "record_id": "P10/v1:G4-D01",
+      "scope": "Commande P09 épinglée, SQLite mono-hôte, snapshot période 1 et delta métier période 16; priorité explicite du bras P05-J."
+    },
+    {
+      "disposition": "RATIFIED_SCOPED",
+      "local_id": "G4-D05",
+      "record_id": "P10/v1:G4-D05",
+      "scope": "Index G4 et relais P11; qualification par UID, port, instance, profil et observable."
+    }
+  ],
+  "protected_uids": 158,
+  "references": {
+    "G4": {
+      "commit": "61d00c0d6e946a4047dae414fa35951419aeda2a",
+      "g5_lock_revision": "61d00c0d6e946a4047dae414fa35951419aeda2a",
+      "head": "a16c7b633a36636413e32075dd2dc3dc336402ed",
+      "matching_g5_lock_rows": 28,
+      "path": "audit/evidence/lh-run-P10-v1-2026-12-21",
+      "receipt": "audit/orchestrator-receipts/P10-v1-2026-12-21/publication_receipt.json",
+      "receipt_sha256": "3b98a2cf937c1e104988d11c313a09db2d7a61ad3d330c1969ea17077792d47d",
+      "ref": "refs/heads/audit/lh-run-P10-v1-2026-12-21",
+      "runtime_changes_from_main": [],
+      "verified_files_including_manifest": 28
+    },
+    "P05-J": {
+      "commit": "75a0973679ec9789924a6cc7ff92864a76557953",
+      "g5_lock_revision": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+      "head": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+      "matching_g5_lock_rows": 108,
+      "path": "audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19",
+      "receipt": "audit/orchestrator-receipts/P05-J-integration-v1-verification-2026-12-19/publication_receipt.json",
+      "receipt_sha256": "f084b094a51f943714314dcdecd31285ffcab2df1762f0ae8043e3a94e9e9bd9",
+      "ref": "refs/heads/audit/lh-run-P05-J-integration-v1-verification-2026-12-19",
+      "runtime_changes_from_main": [],
+      "verified_files_including_manifest": 108
+    },
+    "P08": {
+      "commit": "02b6e7658f5dc1d55cb95829623a24e0f441566c",
+      "g5_lock_revision": "eb6d22b5770553a0585dac032b0dd1ff97376705",
+      "head": "eb6d22b5770553a0585dac032b0dd1ff97376705",
+      "matching_g5_lock_rows": 84,
+      "path": "audit/evidence/lh-run-P08-v2-verification-2026-12-19",
+      "receipt": "audit/orchestrator-receipts/P08-v2-verification-2026-12-19/publication_receipt.json",
+      "receipt_sha256": "5ac2600782c83248b1f0f02b8e0e7595bdc1c5816a6c54c8c556f03693da30a9",
+      "ref": "refs/heads/audit/lh-run-P08-v2-verification-2026-12-19",
+      "runtime_changes_from_main": [],
+      "verified_files_including_manifest": 84
+    }
+  },
+  "sealed_working_inputs": {
+    "catalogue_selected.version.jsonl": "3c51078b351a6d2e3c5bbfd92f70417c0e6146f186816ec07122c6a9bead1003",
+    "decisions.jsonl": "a6fd80783ee734b94d1ea1980a069f2387563f6f0d47e6d4d211298093645781",
+    "implementation_dag.json": "7713d10ca11319fdfd8c8d2ee41adf2a4eca37b87260e71df4b484c87161b5be",
+    "input_lock.json": "d09fdbad14de812af94a9511afa86ce5d4b9088f928e4f77cac616c8e817cec6",
+    "manifest.json": "11c97d8841918d05147db1127db391986a5709f6e95ed330f85b0ac1c61f1f23",
+    "ports.jsonl": "2db296bf6c8732a42d216ef55d64fc9a10cefa0a3b220091183dbdb5f575f26a",
+    "protected_individual_baseline.jsonl": "c11aede7837a274859221aabdbaf33efac6366d6a7967a9e86b2675a49bf693d"
+  },
+  "task": {
+    "acceptance": [
+      "Rejeu d'une même occurrence identique puis conflit de payload refusé.",
+      "Version, mandat, unité ou créneau périmés et panne avant commit sans mutation.",
+      "Notification seulement après commit et lecture passive neutre.",
+      "Unicité d'autorité par clé et intervalle, une seule réservation et bilan exact."
+    ],
+    "blockers": [
+      "La loi d'instance de production et le choix de backend restent ouverts."
+    ],
+    "definition_source": "P11.v1 architecture",
+    "evidence": [
+      "G1R contrats et vecteurs",
+      "P05-J D01/D04/D08",
+      "P08 référence Store et reprise",
+      "G4-D01/D05",
+      "Diff de journal et tests de non-régression"
+    ],
+    "execution": "NOT_EXECUTED_IN_P11",
+    "files": [
+      "worldfit/world_boundary.py",
+      "tests/test_world_boundary.py",
+      "audit/implementation/P11-ENGINE-00/receipt.json"
+    ],
+    "git": "audit/lh-impl-P11-ENGINE-00-v1",
+    "id": "P11-ENGINE-00",
+    "objective": "Importer les contrats G1R/G5 utiles et poser la frontière commune proposer, résoudre, engager, notifier pour une réservation ordinaire.",
+    "owner": "Équipe moteur",
+    "parallel": "Préparer séparément les fixtures de refus et les correspondances G1R/G5. Lier une seule frontière de commit.",
+    "requires": [],
+    "stage": "CONTRACTS",
+    "uids": [
+      "p02:0e51afcfd1890036",
+      "p02:ae008fee71b920e4",
+      "p02:88e84635d2192ff1",
+      "p02:37c2eff01b3b7698",
+      "p02:e7f1ff88abbdfe9c",
+      "p02:82ebeee0068e4859"
+    ]
+  }
+}

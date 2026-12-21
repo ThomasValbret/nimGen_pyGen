@@ -1,0 +1,140 @@
+{
+  "schema": "LH.P11.implementation_receipt.v1",
+  "task": "P11-ENGINE-00",
+  "branch": "audit/lh-impl-P11-ENGINE-00-v1",
+  "status": "ACCEPTED_REFERENCE_PROFILE",
+  "profile": "LH.P11-ENGINE-00.ordinary-reservation.v1",
+  "integration_base": {
+    "commit": "d001dfc5dcea3b9fc9e65d136f21263cba75c64e",
+    "worldfit_parent": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29",
+    "sealed_G5": "218da050bf0c65ccf1afaca51d7c3493fe75d5c0",
+    "dag_prerequisites": [],
+    "destination_at_start": "ABSENT",
+    "reason": "Base G5 avec son reçu de publication et le runtime hérité. Aucun lot moteur requis. Les références G1R, P05-J, P08 et G4 sont vérifiées dans leurs révisions épinglées."
+  },
+  "deliverables": [
+    "worldfit/world_boundary.py",
+    "tests/test_world_boundary.py",
+    "audit/implementation/P11-ENGINE-00/receipt.json"
+  ],
+  "uids": [
+    "p02:0e51afcfd1890036",
+    "p02:ae008fee71b920e4",
+    "p02:88e84635d2192ff1",
+    "p02:37c2eff01b3b7698",
+    "p02:e7f1ff88abbdfe9c",
+    "p02:82ebeee0068e4859"
+  ],
+  "source_verification": "sources.json",
+  "binding_evidence": {
+    "p02:0e51afcfd1890036": {
+      "role": "engagement et reçu",
+      "instance": "fixture:request",
+      "observable": "Une ligne et même reçu au rejeu."
+    },
+    "p02:ae008fee71b920e4": {
+      "role": "lecture préalable versionnée",
+      "instance": "fixture:mandate",
+      "observable": "Refus si absent, expiré ou révoqué à l'engagement."
+    },
+    "p02:88e84635d2192ff1": {
+      "role": "lecture préalable versionnée",
+      "instance": "fixture:right",
+      "observable": "Refus si absent, révoqué ou incomplet sur le créneau."
+    },
+    "p02:37c2eff01b3b7698": {
+      "role": "ancrage aval",
+      "instance": null,
+      "observable": "Ouvert. L'exécution et son port propriétaire restent à lier."
+    },
+    "p02:e7f1ff88abbdfe9c": {
+      "role": "lecture et écriture du créneau de référence",
+      "instance": "fixture:slot",
+      "observable": "Version, capacité entière et intervalle exacts."
+    },
+    "p02:82ebeee0068e4859": {
+      "role": "fait visible et notification",
+      "instance": "fixture:actor",
+      "observable": "Audience et date filtrées, réception locale après commit."
+    }
+  },
+  "accepted_checks": [
+    {
+      "criterion": "Rejeu d'une même occurrence identique puis conflit de payload refusé.",
+      "cases": [
+        "commit_and_replay",
+        "concurrent_retry"
+      ]
+    },
+    {
+      "criterion": "Version, mandat, unité ou créneau périmés et panne avant commit sans mutation.",
+      "cases": [
+        "stale_version",
+        "mandate_missing",
+        "commit_guard/mandate_revoked",
+        "unit_mismatch",
+        "slot_expired",
+        "sigkill/before_commit"
+      ]
+    },
+    {
+      "criterion": "Notification seulement après commit et lecture passive neutre.",
+      "cases": [
+        "notification_and_passive_reads",
+        "sigkill/after_commit",
+        "sigkill/after_receipt"
+      ]
+    },
+    {
+      "criterion": "Unicité d'autorité par clé et intervalle, une seule réservation et bilan exact.",
+      "cases": [
+        "authority_turnover",
+        "concurrent_distinct",
+        "reservation_conflict",
+        "checkpoint_recovery"
+      ]
+    }
+  ],
+  "verification": {
+    "test_command": "python -B -m unittest discover -s tests -v",
+    "test_log": "test-results.log",
+    "tests_passed": 146,
+    "boundary_tests_passed": 11,
+    "inherited_tests_passed": 135,
+    "raw_results": "witnesses.jsonl",
+    "raw_witness_count": 27,
+    "g5_validation": "g5-verify.json",
+    "protected_G5_records": 158,
+    "system": "Linux",
+    "machine": "x86_64",
+    "python": "3.12.14",
+    "sqlite": "3.53.1",
+    "persistence": "SQLite WAL, synchronous FULL, checkpoint tous les 16 commits et delta P08",
+    "interruptions": "SIGKILL du processus avant commit, après commit et après insertion de réception"
+  },
+  "open": {
+    "production_law": "Loi d'instance de réservation et politique métier de résolution des conflits à établir.",
+    "production_ports": "Les six UID gardent le statut OPEN_PRODUCTION_INSTANCE de G5. Fournir producteurs, clés, instances, propriétaires, droits, unités et dates dans le profil cible.",
+    "production_backend": "Choix du backend, reprise après panne système, multifôte et effets externes ouverts.",
+    "D3": "OPEN",
+    "R2": "OPEN",
+    "empirical_calibration": "OUT_OF_SCOPE",
+    "human_participants": 0
+  },
+  "choices": [
+    "Profil de référence à créneaux déclarés et quantités entières exactes par unité. Intervalles d'autorité, de créneau et de droit semi-ouverts. Échéance de proposition inclusive.",
+    "Un droit couvre l'acte et l'intervalle réservé. Les révocations et la succession d'autorité sont fournies par les fixtures. Leur production et les transferts en cours d'engagement restent à lier.",
+    "Adaptation locale des contrats G1R d'exécution, de temps et de rejeu. Le vecteur de temps est vérifié dans ce profil. Les preuves P05-J et G4 restent dans leur domaine source."
+  ],
+  "handoff": {
+    "path": "handoff.md",
+    "dag_consumers": [
+      "P11-ENGINE-01",
+      "EXP-05",
+      "EXP-06",
+      "META-01",
+      "META-02"
+    ]
+  },
+  "manifest": "manifest.sha256"
+}

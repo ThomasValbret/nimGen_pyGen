@@ -1,0 +1,94 @@
+{
+  "D3": "OPEN",
+  "R2": "OPEN",
+  "acceptance": {
+    "annulation": {
+      "result": "Le retrait mandaté du film gratuit libère la place et garde un coût net nul. Annulation payante et substitution hors mandat refusées.",
+      "status": "PASS_FREE_OFFER_PAID_UNBOUND"
+    },
+    "concurrence": {
+      "result": "Même personne au même créneau. Film exécuté dans le profil ordinaire, refusé face au travail tardif ou à la garde déjà engagée.",
+      "status": "PASS_COMMITTED_WORK_AND_CARE"
+    },
+    "coût": {
+      "result": "Six jetons débités et crédités exactement une fois. Le budget insuffisant et la coupure avant commit laissent l’état identique.",
+      "status": "PASS_REFERENCE"
+    },
+    "option_suivante": {
+      "result": "Après annulation, la garde est la seule option admissible de la liste comparée. L’appel est déjà engagé. Deux options admissibles ne déclenchent pas de choix.",
+      "status": "PASS_UNIQUE_FEASIBLE_OPTION"
+    },
+    "réception": {
+      "result": "Avis daté à l’acteur, acquittement unique, événement SocialWorld causal pour les participants présents, consentement révoqué refusé.",
+      "status": "PASS_REFERENCE"
+    },
+    "réservation_unique": {
+      "result": "Rejeu exact après reprise, un passage de version sous concurrence de deux écrivains et refus d’un accès D parallèle.",
+      "status": "PASS_REFERENCE"
+    }
+  },
+  "branch": "audit/lh-impl-P11-EXP-09A-v1",
+  "consumers": [
+    "P11-ENGINE-03",
+    "EXP-09B",
+    "IMP-02"
+  ],
+  "empirical_calibration": "NOT_RUN",
+  "exp09a_tests_passed": 7,
+  "g5": "218da050bf0c65ccf1afaca51d7c3493fe75d5c0",
+  "g5_receipt": "d001dfc5dcea3b9fc9e65d136f21263cba75c64e",
+  "human_participants": 0,
+  "integration_base": "56495500d10a96e55eb1a3aec86676d25e330a04",
+  "locked_inputs_verified": 774,
+  "open": [
+    "production-instance",
+    "concurrent-business-choice",
+    "paid-cancellation-and-recovery",
+    "situated-consent-and-reception"
+  ],
+  "other_lots_run": [],
+  "production_activation": "BLOCKED",
+  "profile": "LH.P11-EXP-09A.shared-agenda-reference.v1",
+  "protected_records": 158,
+  "reference_execution": "PASSED",
+  "results": {
+    "manifest": "manifest.sha256",
+    "negative_results": {
+      "cancellation_terms_unbound": 1,
+      "consent_unavailable": 2,
+      "cost_unavailable": 1,
+      "occurrence_conflict": 1,
+      "permission_denied": 1,
+      "permission_missing": 1,
+      "person_conflict": 2,
+      "reservation_unavailable": 1,
+      "stale_permission": 1,
+      "stale_version_in_race": 1,
+      "use_shared_agenda": 1,
+      "work_conflict": 1
+    },
+    "raw": "witnesses.jsonl",
+    "raw_sha256": "ab36490309d9ce92cb022c48817afa6e93f86c71ffa40119efc9297dcf6c4432",
+    "reproduction": "handoff.md",
+    "test_log": "test-results.log",
+    "witness_counts": {
+      "committed": 14,
+      "options": 1,
+      "race": 1,
+      "received": 1,
+      "refused": 13,
+      "replayed": 1,
+      "rolled_back": 1
+    }
+  },
+  "schema": "LH.P11.implementation_acceptance.v1",
+  "status": "PARTIAL_ACCEPTED_REFERENCE_PROFILE",
+  "task": "EXP-09A",
+  "tests_passed": 178,
+  "uids": [
+    "p02:37c2eff01b3b7698",
+    "p02:82ebeee0068e4859",
+    "p02:e7f1ff88abbdfe9c",
+    "p02:ede5e5ed5ccb6386"
+  ]
+}

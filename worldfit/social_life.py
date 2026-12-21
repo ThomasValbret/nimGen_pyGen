@@ -165,6 +165,14 @@ class SocialWorld(GameWorld):
         work = self.profile(uid)["work"]
         return work["active"] and self.tick // 24 % 7 in work["weekdays"]
 
+    def work_window(self, uid, day):
+        """Return the declared work and outbound travel window in local hours."""
+        work = self.profile(uid)["work"]
+        if work["active"] and day % 7 in work["weekdays"]:
+            start = max(0, work["start"] - self.social_parameters["travel_hours"])
+            return (day * 24 + start, day * 24 + work["end"])
+        return None
+
     def _known_workday(self, observer, subject):
         work = self.social["known_routines"][observer][subject]
         return work["active"] and self.tick // 24 % 7 in work["weekdays"]
@@ -930,7 +938,8 @@ class SocialWorld(GameWorld):
                     p["activity"]["current"] = "socialize"
                 continue
             work = pr["work"]
-            if self._is_workday(uid) and work["start"] - self.social_parameters["travel_hours"] <= hour < work["end"]:
+            window = self.work_window(uid, self.tick // 24)
+            if window is not None and window[0] <= self.tick < window[1]:
                 if p["body"]["integrity"] < self.social_parameters["illness_incapacitation"]:
                     p["activity"]["current"] = "rest"
                     continue

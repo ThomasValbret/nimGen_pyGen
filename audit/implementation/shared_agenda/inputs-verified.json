@@ -1,0 +1,342 @@
+{
+  "anchors": [
+    {
+      "authority": {
+        "domain": "Épisodes réellement exécutés : acteur, action, ressource, début, fin, résultats, provenance",
+        "fixture_scope": "relevant bounded adapter exists",
+        "instance_bindings": [
+          "I.practice",
+          "D.activity"
+        ],
+        "lot": "D/B/I/Xp",
+        "mechanisms": [
+          "M01",
+          "M12",
+          "M22",
+          "M34"
+        ],
+        "missing_or_test": "Tester exécution concurrente, annulation et copie du même retour.",
+        "owner_candidate": "journal d’activité",
+        "production_owner": null,
+        "production_status": "OPEN_INSTANCE_OR_PROJECTION_POLICY",
+        "role": "PROPOSAL",
+        "rule": "Une exécution attestée et des lecteurs distincts pour temps, retour et apprentissage.",
+        "schema": "extension.activites_executees[personne]",
+        "scope_key": "personne, occurrence",
+        "time": "versioned state/occurrence; temporal contract to bind",
+        "uid": "p02:37c2eff01b3b7698",
+        "unit_candidate": "unit_unbound"
+      },
+      "label": "extension.activites_executees[personne]",
+      "ports": [
+        "p02:d432127a55dbea15:writes:3",
+        "p02:d435997a55df0551:writes:3",
+        "p02:d42b877a55d69236:writes:3",
+        "p02:d42e887a55d8c9c0:reads:6",
+        "p02:d42e8f7a55d8d5a5:writes:1",
+        "P05J:9",
+        "P05J:238",
+        "P05J:1096",
+        "P05J:1449"
+      ],
+      "selection": "R_PROFILE_V1",
+      "uid": "p02:37c2eff01b3b7698"
+    },
+    {
+      "authority": {
+        "domain": "Ensemble d'observations recues",
+        "fixture_scope": "relevant bounded adapter exists",
+        "instance_bindings": [
+          "C.receive"
+        ],
+        "lot": "B/C/I",
+        "mechanisms": [
+          "M10",
+          "M11",
+          "M35"
+        ],
+        "missing_or_test": "Tester refus avant réception et provenance contradictoire.",
+        "owner_candidate": "registre de réception",
+        "production_owner": null,
+        "production_status": "OPEN_INSTANCE_OR_PROJECTION_POLICY",
+        "role": "PROPOSAL",
+        "rule": "Les faits, notifications reçues et mises à jour de croyance restent distincts.",
+        "schema": "commun.observations_disponibles[agent]",
+        "scope_key": "agent, source, occurrence",
+        "time": "versioned state/occurrence; temporal contract to bind",
+        "uid": "p02:82ebeee0068e4859",
+        "unit_candidate": "typed_non_scalar"
+      },
+      "label": "commun.observations_disponibles[agent]",
+      "ports": [
+        "p02:d435977a55df01eb:writes:1",
+        "p02:d435967a55df0038:writes:2",
+        "p02:d4358f7a55def453:reads:4",
+        "p02:d42b8e7a55d69e1b:reads:2",
+        "p02:d42e897a55d8cb73:reads:4",
+        "p02:d42e8e7a55d8d3f2:writes:3",
+        "p02:d42e8c7a55d8d08c:reads:5",
+        "P05J:15",
+        "P05J:346",
+        "P05J:1208"
+      ],
+      "selection": "R_PROFILE_V1",
+      "uid": "p02:82ebeee0068e4859"
+    },
+    {
+      "authority": {
+        "domain": "Opérations engagées, étapes, échéances, réservations, dépendances et états d’exécution",
+        "fixture_scope": "relevant bounded adapter exists",
+        "instance_bindings": [
+          "D.care"
+        ],
+        "lot": "D/B",
+        "mechanisms": [
+          "M13",
+          "M22"
+        ],
+        "missing_or_test": "Tester opération concurrente, ressources compatibles et égalité de priorité.",
+        "owner_candidate": "agenda du porteur",
+        "production_owner": null,
+        "production_status": "OPEN_INSTANCE_OR_PROJECTION_POLICY",
+        "role": "PROPOSAL",
+        "rule": "Capacité et intervalle exclusif sont déclarés dans le contexte.",
+        "schema": "extension.calendrier_operations",
+        "scope_key": "personne, créneau",
+        "time": "versioned state/occurrence; temporal contract to bind",
+        "uid": "p02:e7f1ff88abbdfe9c",
+        "unit_candidate": "unit_unbound"
+      },
+      "label": "extension.calendrier_operations",
+      "ports": [
+        "p02:d435987a55df039e:writes:3",
+        "p02:d42b877a55d69236:writes:4",
+        "p02:7d130f36e9b46021:writes:1",
+        "p02:e67d82ebd31620fa:writes:2",
+        "p02:e09f75d6f65c9893:reads:5",
+        "P05J:29"
+      ],
+      "selection": "R_PROFILE_V1",
+      "uid": "p02:e7f1ff88abbdfe9c"
+    },
+    {
+      "authority": {
+        "domain": "SET[besoin, acte, bénéficiaire, aidant, date, droits d'accès]",
+        "fixture_scope": "relevant bounded adapter exists",
+        "instance_bindings": [
+          "D.care"
+        ],
+        "lot": "A/D",
+        "mechanisms": [
+          "M07",
+          "M22"
+        ],
+        "missing_or_test": "Lier consentement, qualité, durée, compétence et effet après échéance.",
+        "owner_candidate": "teneur du registre de soin",
+        "production_owner": null,
+        "production_status": "OPEN_INSTANCE_OR_PROJECTION_POLICY",
+        "role": "PROPOSAL",
+        "rule": "Le registre D porte l’organisation du soin. A reçoit une occurrence d’effet différé sur sa propre clé.",
+        "schema": "foyer_equipage.registre_soins",
+        "scope_key": "foyer, bénéficiaire, occurrence",
+        "time": "versioned state/occurrence; temporal contract to bind",
+        "uid": "p02:ede5e5ed5ccb6386",
+        "unit_candidate": "area"
+      },
+      "label": "foyer_equipage.registre_soins",
+      "ports": [
+        "p02:d4320c7a55dbdfe3:writes:5",
+        "p02:d42b877a55d69236:writes:6",
+        "p02:20098f17cd7371c1:writes:1",
+        "P05J:31",
+        "P05J:362"
+      ],
+      "selection": "R_PROFILE_V1",
+      "uid": "p02:ede5e5ed5ccb6386"
+    }
+  ],
+  "base": "56495500d10a96e55eb1a3aec86676d25e330a04",
+  "consumers": [
+    "P11-ENGINE-03",
+    "EXP-09B",
+    "IMP-02"
+  ],
+  "engine03_reference": {
+    "commit": "8d4b28b21b475d1ff185bed5c3c0f7cfbc184a4a",
+    "status": "PARTIAL_REFERENCE_PROFILE_EXP_09A_BLOCKED"
+  },
+  "g5": "218da050bf0c65ccf1afaca51d7c3493fe75d5c0",
+  "g5_locked_inputs_verified": 774,
+  "g5_publication": "d001dfc5dcea3b9fc9e65d136f21263cba75c64e",
+  "g5_published_entries": 80,
+  "p07_exp09_receipt": {
+    "commit": "0cdfd8f7adc15a1d8b4b454d1fc0dd569bbc9b88",
+    "entries": 33
+  },
+  "predecessors": {
+    "P11-ENGINE-00": {
+      "head": "247f159925ceb5580f72d96f09c116f49b7ad8a7",
+      "manifest_entries": 13,
+      "payload": "57e9fa3d0abf7067e42357efa1aae7baf589d8d4",
+      "receipt_sha256": "4bb527025e707fde95ca58c500ba80f6d36e008db9f8e915018a2ebf7e6ffe72"
+    },
+    "P11-ENGINE-01": {
+      "head": "6e7de2d4e9dc362142926db4a9a338eafb815977",
+      "manifest_entries": 20,
+      "payload": "edb2bc59ecd53e7fdb9642699e89e36d824185f3",
+      "receipt_sha256": "81e326326339f86ab63f127cdb52b4718772defc37724503cde3be31d4de13e8"
+    },
+    "P11-ENGINE-02": {
+      "head": "56495500d10a96e55eb1a3aec86676d25e330a04",
+      "manifest_entries": 15,
+      "payload": "e2cf7e93aa136444fcc18cf364b2e124a7c9d260",
+      "receipt_sha256": "ca2668e6b62105f0ba8bf65ca279610d55ae9559fc12447130b2f3be115801a1"
+    }
+  },
+  "protected_records": 158,
+  "scoped_decisions": {
+    "P10/v1:G4-D02": "APPLY_INHERITED_SCOPE",
+    "P10/v1:G4-D04": "APPLY_INHERITED_SCOPE",
+    "P10/v1:G4-D05": "APPLY_INHERITED_SCOPE",
+    "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:1": "APPLY_INHERITED_SCOPE",
+    "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:12": "APPLY_INHERITED_SCOPE",
+    "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:2": "APPLY_INHERITED_SCOPE",
+    "src:audit/evidence/lh-run-P07-v2-reprise-codex-2026-12-20/decision_register.jsonl@e418fd0016852c63cf20ba1442ec9884a13cc2f4:1": "APPLY_INHERITED_SCOPE"
+  },
+  "sealed": {
+    "catalogue_selected.version.jsonl": "3c51078b351a6d2e3c5bbfd92f70417c0e6146f186816ec07122c6a9bead1003",
+    "decisions.jsonl": "a6fd80783ee734b94d1ea1980a069f2387563f6f0d47e6d4d211298093645781",
+    "implementation_dag.json": "7713d10ca11319fdfd8c8d2ee41adf2a4eca37b87260e71df4b484c87161b5be",
+    "input_lock.json": "d09fdbad14de812af94a9511afa86ce5d4b9088f928e4f77cac616c8e817cec6",
+    "manifest.json": "11c97d8841918d05147db1127db391986a5709f6e95ed330f85b0ac1c61f1f23",
+    "ports.jsonl": "2db296bf6c8732a42d216ef55d64fc9a10cefa0a3b220091183dbdb5f575f26a",
+    "protected_individual_baseline.jsonl": "c11aede7837a274859221aabdbaf33efac6366d6a7967a9e86b2675a49bf693d"
+  },
+  "sources": {
+    "audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/data/reference/d.py": {
+      "bytes": 7639,
+      "commit": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+      "path": "audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/data/reference/d.py",
+      "sha256": "86b4428ab382e7d9cb42b5f14a0d98adaa8fae070ce19682f12f939f24daa69d"
+    },
+    "audit/evidence/lh-run-P07-EXP-09-v1-2026-12-21/decision_register.jsonl": {
+      "bytes": 4599,
+      "commit": "0cdfd8f7adc15a1d8b4b454d1fc0dd569bbc9b88",
+      "path": "audit/evidence/lh-run-P07-EXP-09-v1-2026-12-21/decision_register.jsonl",
+      "sha256": "d54019dc803315498873645c95f4d3cf75ca19b91cfeafd0c76836554d23968d"
+    },
+    "audit/evidence/lh-run-P07-EXP-09-v1-2026-12-21/handoffs/P11.json": {
+      "bytes": 1126,
+      "commit": "0cdfd8f7adc15a1d8b4b454d1fc0dd569bbc9b88",
+      "path": "audit/evidence/lh-run-P07-EXP-09-v1-2026-12-21/handoffs/P11.json",
+      "sha256": "077d1bf932989a4d35ae9a3e4cacd01b4f8896e28777d0f9cc613bbf0d9db7d0"
+    },
+    "audit/evidence/lh-run-P07-EXP-09-v1-2026-12-21/preregistration.md": {
+      "bytes": 5671,
+      "commit": "0cdfd8f7adc15a1d8b4b454d1fc0dd569bbc9b88",
+      "path": "audit/evidence/lh-run-P07-EXP-09-v1-2026-12-21/preregistration.md",
+      "sha256": "22ad4501136559ef415dc3bf831ddb2fbf74802e3457c6901821d9496291f3ec"
+    },
+    "audit/evidence/lh-run-P07-v2-consolidation-2026-12-20/evidence/upstream/p05j_d.py": {
+      "bytes": 7639,
+      "commit": "0dc70931f74758664d29ddd1b7a507c589bfb422",
+      "path": "audit/evidence/lh-run-P07-v2-consolidation-2026-12-20/evidence/upstream/p05j_d.py",
+      "sha256": "86b4428ab382e7d9cb42b5f14a0d98adaa8fae070ce19682f12f939f24daa69d"
+    },
+    "audit/evidence/lh-run-P07-v2-consolidation-2026-12-20/results/agenda.json": {
+      "bytes": 19792,
+      "commit": "0dc70931f74758664d29ddd1b7a507c589bfb422",
+      "path": "audit/evidence/lh-run-P07-v2-consolidation-2026-12-20/results/agenda.json",
+      "sha256": "e8fa9f149e6e5d47eacd0fc3194261497686853ddb0c59f9e52b8aebbe6e86ac"
+    },
+    "audit/evidence/lh-run-P07-v2-consolidation-2026-12-20/scripts/agenda.py": {
+      "bytes": 6337,
+      "commit": "0dc70931f74758664d29ddd1b7a507c589bfb422",
+      "path": "audit/evidence/lh-run-P07-v2-consolidation-2026-12-20/scripts/agenda.py",
+      "sha256": "953ad2be21d5bc1c8dfe0e27494437855116161eb7622f1e893a06af49620ba8"
+    },
+    "audit/evidence/lh-run-P07-v2-reprise-codex-2026-12-20/decision_P07.md": {
+      "bytes": 4035,
+      "commit": "fbc61186086e2ac2f96e385be7e7a15631e17f28",
+      "path": "audit/evidence/lh-run-P07-v2-reprise-codex-2026-12-20/decision_P07.md",
+      "sha256": "e9d94b732e816058aeb2e4400efb4a872c00103e3f7ca4f09dfd7ed6ff7f923c"
+    },
+    "audit/evidence/lh-run-P07-v2-reprise-codex-2026-12-20/handoffs/P09.json": {
+      "bytes": 2509,
+      "commit": "fbc61186086e2ac2f96e385be7e7a15631e17f28",
+      "path": "audit/evidence/lh-run-P07-v2-reprise-codex-2026-12-20/handoffs/P09.json",
+      "sha256": "175135da6901731da72bf9a5ccf8119c524f0fafc9a7d432291bc7161deff2a1"
+    },
+    "audit/evidence/lh-run-P07-v2-reprise-codex-2026-12-20/scripts/prototype.py": {
+      "bytes": 4728,
+      "commit": "fbc61186086e2ac2f96e385be7e7a15631e17f28",
+      "path": "audit/evidence/lh-run-P07-v2-reprise-codex-2026-12-20/scripts/prototype.py",
+      "sha256": "4f7d89ceb00ed92be679e6dfd63ff1406020c0c39a1735fc056667296ab9c387"
+    },
+    "audit/evidence/lh-run-P09-v1-2026-12-20/evidence/p07-v2-addendum/agenda.json": {
+      "bytes": 19792,
+      "commit": "edfc153789c692d519543bba7b70b190cb751e46",
+      "path": "audit/evidence/lh-run-P09-v1-2026-12-20/evidence/p07-v2-addendum/agenda.json",
+      "sha256": "e8fa9f149e6e5d47eacd0fc3194261497686853ddb0c59f9e52b8aebbe6e86ac"
+    },
+    "audit/evidence/lh-run-P09-v1-2026-12-20/evidence/p07-v2-addendum/p07_recent_receipt.json": {
+      "bytes": 983,
+      "commit": "edfc153789c692d519543bba7b70b190cb751e46",
+      "path": "audit/evidence/lh-run-P09-v1-2026-12-20/evidence/p07-v2-addendum/p07_recent_receipt.json",
+      "sha256": "879e4e8ee42a69899f4a0de121fc306d8fcf752ca37f4b9a81115110676cd403"
+    }
+  },
+  "task": {
+    "acceptance": [
+      "Même personne, activité ordinaire et concurrence travail/garde. Vérifier réservation unique, coût, annulation et option suivante."
+    ],
+    "blockers": [
+      "Garder les deux preuves séparées et le loisir candidat.",
+      "SocialWorld et agenda reliés à une seule autorité d’instance de réservation."
+    ],
+    "classes_g4": [
+      "BLOCKS_ACTIVATION",
+      "DEFERRED_IMPLEMENTATION"
+    ],
+    "definition_source": "P10 G4 EXP-09A",
+    "evidence": [
+      {
+        "bytes": 2509,
+        "commit": "fbc61186086e2ac2f96e385be7e7a15631e17f28",
+        "path": "audit/evidence/lh-run-P07-v2-reprise-codex-2026-12-20/handoffs/P09.json",
+        "sha256": "175135da6901731da72bf9a5ccf8119c524f0fafc9a7d432291bc7161deff2a1"
+      },
+      {
+        "bytes": 4035,
+        "commit": "fbc61186086e2ac2f96e385be7e7a15631e17f28",
+        "path": "audit/evidence/lh-run-P07-v2-reprise-codex-2026-12-20/decision_P07.md",
+        "sha256": "e9d94b732e816058aeb2e4400efb4a872c00103e3f7ca4f09dfd7ed6ff7f923c"
+      },
+      "Reçu du nouveau contraste borné"
+    ],
+    "execution": "NOT_EXECUTED_IN_P11",
+    "files": [
+      "audit/implementation/shared_agenda/contracts.json",
+      "audit/implementation/shared_agenda/acceptance_receipt.json",
+      "tests/test_g5_shared_agenda.py"
+    ],
+    "git": "audit/lh-impl-P11-EXP-09A-v1",
+    "id": "EXP-09A",
+    "objective": "Lier le loisir au monde effectivement joué.",
+    "owner": "P07 et intégration",
+    "parallel": "Branche isolée après ses prérequis, avec des preuves réutilisables par jonction.",
+    "requires": [
+      "P11-ENGINE-01",
+      "P11-ENGINE-02"
+    ],
+    "runtime_premises": "SocialWorld et agenda reliés à une seule autorité d’instance de réservation.",
+    "stage": "ACTIVATION",
+    "uid_selection": "Ancrages G4 et contrats du profil",
+    "uids": [
+      "p02:37c2eff01b3b7698",
+      "p02:82ebeee0068e4859",
+      "p02:e7f1ff88abbdfe9c",
+      "p02:ede5e5ed5ccb6386"
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "schema": "LH.EXP-08.portable_reference.v1",
+  "task": "EXP-08",
+  "branch": "audit/lh-impl-P11-EXP-08-v1",
+  "integration_base": "56495500d10a96e55eb1a3aec86676d25e330a04",
+  "g5": "218da050bf0c65ccf1afaca51d7c3493fe75d5c0",
+  "g5_publication": "d001dfc5dcea3b9fc9e65d136f21263cba75c64e",
+  "uids": {
+    "engagements": "p02:0e51afcfd1890036",
+    "authorized_observations": "p02:82ebeee0068e4859",
+    "passive_replay_I1": "p02:c8710fd8bfccdb1e"
+  },
+  "history": {
+    "preflight": "0add1e4e714de01dcb7b277ea948edf20f1cacbb",
+    "preregistration_sha256": "86e818950a5d5ae82ab11ac73c9855e99801443404a5f2e555b9066aeb45aa9e",
+    "p08_native": {
+      "commit": "f03a36b607c3efd380147104cb0ae470e6391ff9",
+      "path": "audit/evidence/lh-run-P08-v2-2026-12-19/scripts/native.nim",
+      "sha256": "6720c49767361f1dd5dd1ae7334eee23b7d9cc598fa648756707a6e83bc38bb6"
+    },
+    "p08_contention": {
+      "commit": "eb6d22b5770553a0585dac032b0dd1ff97376705",
+      "path": "audit/evidence/lh-run-P08-v2-verification-2026-12-19/evidence/raw/contention.json",
+      "sha256": "46ff1a17ad3bcd5ae278a77aa30b597112e6ea04ad4ca2dfbc0b53ef58b77389"
+    }
+  },
+  "reference": {
+    "engine": "LH.P11-ENGINE-02.circuits.v1",
+    "storage": "p08-experimental-json-sqlite-v1",
+    "time": "P03R.time.int64-us.v1",
+    "tick_unit": "us",
+    "freight_clock_conversion": "origin=1 + transport_step * quantum_us=1",
+    "route": ["ab", "bc"],
+    "contention": {
+      "resolver": "worldfit._p05j_market_fixture.propose",
+      "priority": ["order-b", "order-c"],
+      "stock_food": 1,
+      "buyer_cash_X": 8,
+      "price_X": 3,
+      "order_food": 1,
+      "admitted": ["order-b"],
+      "without_priority": "nonunique"
+    },
+    "cut": {"tick": 3, "after_occurrence": "h3"},
+    "earliest_arrival_tick": 4,
+    "actual_arrival_tick_with_bc_pause": 5,
+    "settlement": {"tick": 5, "receipt": "h5", "amount_X": 3},
+    "readers": {"b": "audience freight buyer", "outside": "unbound observer"},
+    "observe_ticks": [3, 4, 5]
+  },
+  "native_profile": {
+    "kind": "P08 committed-delta replay",
+    "inputs": ["initial or restored snapshot", "ordered Python-committed set/del operations", "audience and as_of"],
+    "outputs": ["reconstructed state", "authorized projection"],
+    "comparison": "strict JSON type/value equality using P08 canonical bytes on decoded objects, raw Nim bytes retained",
+    "scope": "bounded, producer-emitted UTF-8 JSON with int64 integers, booleans, null, strings, arrays and objects"
+  },
+  "contrasts": {
+    "python": ["continuous", "compaction and reopen while freight in transit", "permuted input only to the same declared contention resolver"],
+    "nim": ["continuous delta application", "prefix and suffix in separate processes", "cutoff and outsider views", "root deletion refusal"]
+  },
+  "blocked_premises": [
+    "Independent Nim execution from undecided commands with owner/mandate and occurrence checks",
+    "An admitted shared C emission/wait/reception binding with its clock, versioned audience and effect guard",
+    "A distribution effectively consumed by that same circuit in both runtimes, with shared RNG address and checked conversions",
+    "Native semantic deadline, durable checkpoint and journal verification from its own commits",
+    "Isolated worker count and transport rename contrasts on the integrated profiles"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schema": "LH.EXP-08.handoff.v1",
+  "from": "EXP-08",
+  "status": "PARTIAL_DELTA_WITH_INTEGRATED_D3_BLOCKED",
+  "branch": "audit/lh-impl-P11-EXP-08-v1",
+  "direct_dag_consumers": [],
+  "relay": [
+    {
+      "to": "P11 integration and G1R/P03/P08 with P07",
+      "available": "Python F/H trace, checkpoint, and pinned Nim projection of committed deltas",
+      "required": "Supply and pin an independent native causal boundary that runs the same policy, clock, admission and auditable commits from the same semantic inputs. Bind C send/wait/receive and a consumed distribution before the integrated contrast."
+    },
+    {
+      "to": "IMP-01",
+      "available": "Single-host Python checkpoint, source anchor, exact causal prefix and replay head",
+      "required": "Qualify recovery for the backend and failure class of IMP-01."
+    },
+    {
+      "to": "IMP-02",
+      "available": "Reproducible bounded comparison for provenance and exactness",
+      "required": "Use a separately pinned workload for cost, concurrency and scale claims."
+    }
+  ],
+  "files": ["contracts.json", "acceptance_receipt.json", "native_scope.md", "manifest.sha256",
+            "evidence/python.json", "evidence/nim.json"]
+}

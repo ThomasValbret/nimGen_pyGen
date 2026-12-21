@@ -1,0 +1,51 @@
+{
+  "schema": "LH.EXP-08.acceptance_receipt.v1",
+  "task": "EXP-08",
+  "branch": "audit/lh-impl-P11-EXP-08-v1",
+  "technical_status": "PASS_SCOPED_PYTHON_REPLAY_AND_NIM_DELTA_PROJECTION",
+  "acceptance_status": "PARTIAL_DELTA_WITH_INTEGRATED_D3_BLOCKED",
+  "integrated_d3_gate": "BLOCKED_PRECONDITIONS",
+  "integrated_python_nim_trials": 0,
+  "protected_records_verified": 158,
+  "integration_base": "56495500d10a96e55eb1a3aec86676d25e330a04",
+  "uids": ["p02:0e51afcfd1890036", "p02:82ebeee0068e4859", "p02:c8710fd8bfccdb1e"],
+  "checks": {
+    "codec": "PASS for the JSON values emitted in the bounded P08 packets, after canonical comparison of parsed native output",
+    "distributions": "BLOCKED: no bound draw and distribution consumed by the same circuit in both runtimes",
+    "conversions": "PASS Python reduced transport clock and exact-integer guards; native checks and common distribution conversions unqualified",
+    "state": "PASS exact Python uninterrupted/reopened/permuted comparison and Nim state reconstruction at cut and final",
+    "deadline": "PASS in Python on pause, skipped step refusal and release only after arrival; native receives committed effects",
+    "journal": "PASS Python P08 archive, checkpoint and stable replay head; Nim consumes deltas and does not seal a journal",
+    "authorized_view": "PASS reader/time projections for transmitted facts; the common C send/wait/receive binding is still absent",
+    "isolated_factors": "PASS Python proposal permutation; integrated native permutation, worker count and transport rename unqualified"
+  },
+  "results": {
+    "python_suite_passed": 173,
+    "python_reference_commits": 7,
+    "python_cut_sequence": 4,
+    "python_cut_tick_us": 3,
+    "earliest_arrival_tick_us": 4,
+    "actual_arrival_tick_us": 5,
+    "quantity_food": 1,
+    "payment_X": 3,
+    "admitted": ["order-b"],
+    "python_refusals": ["contention_without_priority", "noninteger_tick", "out_of_range_tick",
+                         "skipped_transport_tick", "settlement_without_arrival", "changed_occurrence",
+                         "wrong_source_anchor"],
+    "nim_successful_process_runs": 18,
+    "nim_refused_process_runs": 1,
+    "nim_refusal": "root_deletion"
+  },
+  "harness_correction": "The initial skipped-tick probe hit stale_version first. It was rerun with the current cargo version, exercising transport_tick.",
+  "blockers": "See contracts.json and native_scope.md for the missing interfaces and admission conditions.",
+  "scope": {
+    "D3_integrated": "OPEN",
+    "R2": "OPEN",
+    "empirical_calibration": "UNTESTED",
+    "human_playability": "UNTESTED",
+    "other_DAG_tasks_executed": 0
+  },
+  "evidence": ["evidence/python.json", "evidence/nim.json", "evidence/inputs.json",
+               "evidence/g5.json", "evidence/tests.log", "manifest.sha256"],
+  "handoff": "handoff.json"
+}

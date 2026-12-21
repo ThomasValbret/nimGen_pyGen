@@ -1,0 +1,2426 @@
+{
+  "inputs": {
+    "dag_uids": [
+      "p02:07bfcd3e39a9b432",
+      "p02:1296b188d9b5e2a1",
+      "p02:37c2eff01b3b7698",
+      "p02:4480fbe28c4f44fd",
+      "p02:e550a13e26388f36"
+    ],
+    "edge": {
+      "causal_validated": "false",
+      "edge_id": "g2:edge:15a0f8ddf85761ce647b448d",
+      "from_uid": "p02:1296b188d9b5e2a1",
+      "locator": {
+        "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+        "data_row": 12587,
+        "path": "audit/P02/v2/dependency_edges.csv"
+      },
+      "phase_g5": "TEMPORAL_OR_BINDING_CANDIDATE",
+      "proof": "unresolved_named_capability",
+      "runtime_production": "NOT_PROVEN",
+      "selection_force": "NONE_WITHOUT_SCOPED_OWNER_CONTRACT",
+      "source": "35i:286",
+      "temporal": "before_eligibility_or_rate",
+      "temporal_roles_g1r": [],
+      "to_uid": "p02:07bfcd3e39a9b432",
+      "type": "candidate_accelerator_port"
+    },
+    "g5_file_count": 80,
+    "historical_file_count": 20,
+    "historical_payload": "4b68d61cd3508ea64c7a6d3f00bd99413e3947f4",
+    "open_documentary_ports": 32,
+    "other_p06_ports": [
+      {
+        "evidence": "bounded_v2_follow_on_witness",
+        "missing": "typed instance and competence validity rule",
+        "owner": "P05-I/P05-B",
+        "source": "P05-J-OPEN-I-FOLLOW-ON",
+        "status": "OPEN_PRODUCTION",
+        "uid": "p02:4480fbe28c4f44fd"
+      }
+    ],
+    "owner_gate": {
+      "arms": {
+        "N1_SOURCE_ABSENT": {
+          "reason": "Même demande et état, ensemble des chemins autorisés, règle de refus et censure à établir.",
+          "status": "NOT_RUN"
+        },
+        "N3_LOSS": {
+          "reason": "Transition effective de perte, date et maintien des effets déjà engagés à établir.",
+          "status": "NOT_RUN"
+        },
+        "N3_REVOCATION": {
+          "reason": "Acte de révocation, autorité, date d’effet et régime des obligations pendantes à établir.",
+          "status": "NOT_RUN"
+        },
+        "T0_SOURCE_AVAILABLE": {
+          "reason": "Contrat propriétaire versionné du port, source identifiable et valide sous autorité F/H, demande et reçus directs manquants.",
+          "status": "NOT_RUN"
+        },
+        "T2_VALID_SUBSTITUTE": {
+          "reason": "Identité, compatibilité, versions et autorité du substitut pour la même obligation manquantes.",
+          "status": "NOT_RUN"
+        }
+      },
+      "arms_executed": 0,
+      "condition": "KEEP_UNPROVEN_ARC_DOCUMENTARY",
+      "exact_owner_contract_matches": 0,
+      "owner_contracts_checked": 10,
+      "owner_profile": "LH.P11-ENGINE-01.owner-ports.v1"
+    },
+    "port": {
+      "definition": {
+        "authority_key": null,
+        "binding": null,
+        "condition": "automatisation et traçage conditionnels",
+        "documentary_label": "Automatisation portuaire (ARC-T-012), traçage des flux",
+        "enforce_runtime": false,
+        "missing": "effet isolé sous interruption et congestion",
+        "owner": "H terminal | F exploitant",
+        "relationship": "candidate_accelerator_port",
+        "representation": "journal de garde",
+        "source": "35i:286",
+        "status": "OPEN",
+        "technology_uid": "p02:07bfcd3e39a9b432",
+        "temporal": "obligation engagée et transferts",
+        "uid": "p02:1296b188d9b5e2a1",
+        "unit": "fraction traçable; durée"
+      },
+      "evidence": {
+        "commit": "13af7527701d9631759e9b4001c3ad802fedf6ab",
+        "data_row": 32,
+        "path": "audit/evidence/lh-run-P06-v2-2026-12-19/open_ports.jsonl"
+      },
+      "id": "P06:32",
+      "instance_binding": "OPEN",
+      "production_commit": null,
+      "qualification": "DOCUMENTED_OPEN",
+      "role": "OWNER_OR_INPUT_OPEN"
+    },
+    "predecessors": {
+      "P11-ENGINE-00": {
+        "branch": "audit/lh-impl-P11-ENGINE-00-v1",
+        "head": "247f159925ceb5580f72d96f09c116f49b7ad8a7"
+      },
+      "P11-ENGINE-01": {
+        "branch": "audit/lh-impl-P11-ENGINE-01-v1",
+        "head": "6e7de2d4e9dc362142926db4a9a338eafb815977"
+      }
+    },
+    "protected_records": 158
+  },
+  "p09_learning": [
+    {
+      "occurrences": [
+        "enroll",
+        "learn"
+      ],
+      "parents": [
+        {
+          "node": "I.practice",
+          "observed": {
+            "due": 5,
+            "practice": "completed"
+          },
+          "occurrence": "learning/111010/2",
+          "reconsidered": null,
+          "time_us": 5000000
+        }
+      ],
+      "practice": "new_enrollment_required",
+      "right_at_effect": true,
+      "score": {
+        "epoch": 0,
+        "owner": "B",
+        "since_us": 0,
+        "unit": "fixture/score",
+        "value": 0.5,
+        "version": 1
+      },
+      "seat": {
+        "epoch": 1,
+        "owner": "I@compact",
+        "since_us": 5000000,
+        "unit": "reservation",
+        "value": [
+          {
+            "authorized": true,
+            "end": 5,
+            "quantity": 1,
+            "start": 1,
+            "uid": "seat1"
+          }
+        ],
+        "version": 1
+      },
+      "service": {
+        "adopted": false,
+        "available_service": false,
+        "capacity": false,
+        "reason": "competence"
+      },
+      "variant": "absent"
+    },
+    {
+      "occurrences": [
+        "enroll",
+        "learn",
+        "second-seat"
+      ],
+      "parents": [
+        {
+          "node": "I.practice",
+          "observed": {
+            "due": 5,
+            "practice": "completed"
+          },
+          "occurrence": "learning/111010/2",
+          "reconsidered": null,
+          "time_us": 5000000
+        }
+      ],
+      "practice": "stale_skill",
+      "right_at_effect": true,
+      "score": {
+        "epoch": 0,
+        "owner": "B",
+        "since_us": 0,
+        "unit": "fixture/score",
+        "value": 0.5,
+        "version": 1
+      },
+      "seat": {
+        "epoch": 1,
+        "owner": "I@compact",
+        "since_us": 5000000,
+        "unit": "reservation",
+        "value": [
+          {
+            "authorized": true,
+            "end": 5,
+            "quantity": 1,
+            "start": 1,
+            "uid": "seat1"
+          },
+          {
+            "authorized": true,
+            "end": 9,
+            "quantity": 1,
+            "start": 6,
+            "uid": "second-seat"
+          }
+        ],
+        "version": 2
+      },
+      "service": {
+        "adopted": false,
+        "available_service": false,
+        "capacity": false,
+        "reason": "competence"
+      },
+      "variant": "stale"
+    },
+    {
+      "occurrences": [
+        "enroll",
+        "learn",
+        "second-seat"
+      ],
+      "parents": [
+        {
+          "node": "I.practice",
+          "observed": {
+            "due": 5,
+            "practice": "completed"
+          },
+          "occurrence": "learning/111010/2",
+          "reconsidered": null,
+          "time_us": 5000000
+        }
+      ],
+      "practice": "practice_unavailable",
+      "right_at_effect": false,
+      "score": {
+        "epoch": 0,
+        "owner": "B",
+        "since_us": 0,
+        "unit": "fixture/score",
+        "value": 0.5,
+        "version": 1
+      },
+      "seat": {
+        "epoch": 1,
+        "owner": "I@compact",
+        "since_us": 5000000,
+        "unit": "reservation",
+        "value": [
+          {
+            "authorized": true,
+            "end": 5,
+            "quantity": 1,
+            "start": 1,
+            "uid": "seat1"
+          },
+          {
+            "authorized": true,
+            "end": 9,
+            "quantity": 1,
+            "start": 6,
+            "uid": "second-seat"
+          }
+        ],
+        "version": 2
+      },
+      "service": {
+        "adopted": false,
+        "available_service": false,
+        "capacity": false,
+        "reason": "right"
+      },
+      "variant": "revoked"
+    },
+    {
+      "occurrences": [
+        "enroll",
+        "learn",
+        "second-practice",
+        "second-seat"
+      ],
+      "parents": [
+        {
+          "node": "I.practice",
+          "observed": {
+            "due": 5,
+            "practice": "completed"
+          },
+          "occurrence": "learning/111010/2",
+          "reconsidered": null,
+          "time_us": 5000000
+        }
+      ],
+      "practice": "completed",
+      "right_at_effect": true,
+      "score": {
+        "epoch": 0,
+        "owner": "B",
+        "since_us": 0,
+        "unit": "fixture/score",
+        "value": "2/3",
+        "version": 2
+      },
+      "seat": {
+        "epoch": 1,
+        "owner": "I@compact",
+        "since_us": 5000000,
+        "unit": "reservation",
+        "value": [
+          {
+            "authorized": true,
+            "end": 5,
+            "quantity": 1,
+            "start": 1,
+            "uid": "seat1"
+          },
+          {
+            "authorized": true,
+            "end": 9,
+            "quantity": 1,
+            "start": 6,
+            "uid": "second-seat"
+          }
+        ],
+        "version": 2
+      },
+      "service": {
+        "adopted": true,
+        "available_service": true,
+        "capacity": true,
+        "reason": "available"
+      },
+      "variant": "valid"
+    }
+  ],
+  "reference": {
+    "active_intervals": 5973,
+    "archived_products_reproduced": [
+      "paired endpoints",
+      "active intervals",
+      "trajectories"
+    ],
+    "numeric_witness": {
+      "crossings": {
+        "off": {
+          "elapsed": "1",
+          "event_time": null,
+          "remaining": "1/8"
+        },
+        "on": {
+          "elapsed": "9/10",
+          "event_time": "9/10",
+          "remaining": "0"
+        }
+      },
+      "input": {
+        "duration": 1,
+        "initial_remaining": "9/8"
+      }
+    },
+    "paired_endpoints": [
+      {
+        "common_exposed_intervals": 0,
+        "horizon": 100,
+        "off": {
+          "adoption_sites": [],
+          "candidate_count": 0,
+          "corroborations": 0,
+          "credits": 200,
+          "first_candidate_year": null,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "on": {
+          "adoption_sites": [],
+          "candidate_count": 0,
+          "corroborations": 0,
+          "credits": 200,
+          "first_candidate_year": null,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "scenario": "stagnation",
+        "seed": 24001
+      },
+      {
+        "common_exposed_intervals": 0,
+        "horizon": 200,
+        "off": {
+          "adoption_sites": [],
+          "candidate_count": 0,
+          "corroborations": 0,
+          "credits": 400,
+          "first_candidate_year": null,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "on": {
+          "adoption_sites": [],
+          "candidate_count": 0,
+          "corroborations": 0,
+          "credits": 400,
+          "first_candidate_year": null,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "scenario": "stagnation",
+        "seed": 24001
+      },
+      {
+        "common_exposed_intervals": 0,
+        "horizon": 100,
+        "off": {
+          "adoption_sites": [],
+          "candidate_count": 0,
+          "corroborations": 0,
+          "credits": 200,
+          "first_candidate_year": null,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "on": {
+          "adoption_sites": [],
+          "candidate_count": 0,
+          "corroborations": 0,
+          "credits": 200,
+          "first_candidate_year": null,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "scenario": "stagnation",
+        "seed": 24002
+      },
+      {
+        "common_exposed_intervals": 0,
+        "horizon": 200,
+        "off": {
+          "adoption_sites": [],
+          "candidate_count": 0,
+          "corroborations": 0,
+          "credits": 400,
+          "first_candidate_year": null,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "on": {
+          "adoption_sites": [],
+          "candidate_count": 0,
+          "corroborations": 0,
+          "credits": 400,
+          "first_candidate_year": null,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "scenario": "stagnation",
+        "seed": 24002
+      },
+      {
+        "common_exposed_intervals": 0,
+        "horizon": 100,
+        "off": {
+          "adoption_sites": [],
+          "candidate_count": 0,
+          "corroborations": 0,
+          "credits": 200,
+          "first_candidate_year": null,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "on": {
+          "adoption_sites": [],
+          "candidate_count": 0,
+          "corroborations": 0,
+          "credits": 200,
+          "first_candidate_year": null,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "scenario": "stagnation",
+        "seed": 24003
+      },
+      {
+        "common_exposed_intervals": 0,
+        "horizon": 200,
+        "off": {
+          "adoption_sites": [],
+          "candidate_count": 0,
+          "corroborations": 0,
+          "credits": 400,
+          "first_candidate_year": null,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "on": {
+          "adoption_sites": [],
+          "candidate_count": 0,
+          "corroborations": 0,
+          "credits": 400,
+          "first_candidate_year": null,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "scenario": "stagnation",
+        "seed": 24003
+      },
+      {
+        "common_exposed_intervals": 0,
+        "horizon": 100,
+        "off": {
+          "adoption_sites": [
+            "N",
+            "S"
+          ],
+          "candidate_count": 1,
+          "corroborations": 1,
+          "credits": 28,
+          "first_candidate_year": 7,
+          "service_years": {
+            "N": 86,
+            "S": 86
+          }
+        },
+        "on": {
+          "adoption_sites": [
+            "N",
+            "S"
+          ],
+          "candidate_count": 1,
+          "corroborations": 1,
+          "credits": 28,
+          "first_candidate_year": 7,
+          "service_years": {
+            "N": 86,
+            "S": 86
+          }
+        },
+        "scenario": "stagnation",
+        "seed": 24004
+      },
+      {
+        "common_exposed_intervals": 0,
+        "horizon": 200,
+        "off": {
+          "adoption_sites": [
+            "N",
+            "S"
+          ],
+          "candidate_count": 1,
+          "corroborations": 1,
+          "credits": 28,
+          "first_candidate_year": 7,
+          "service_years": {
+            "N": 186,
+            "S": 186
+          }
+        },
+        "on": {
+          "adoption_sites": [
+            "N",
+            "S"
+          ],
+          "candidate_count": 1,
+          "corroborations": 1,
+          "credits": 28,
+          "first_candidate_year": 7,
+          "service_years": {
+            "N": 186,
+            "S": 186
+          }
+        },
+        "scenario": "stagnation",
+        "seed": 24004
+      },
+      {
+        "common_exposed_intervals": 0,
+        "horizon": 100,
+        "off": {
+          "adoption_sites": [],
+          "candidate_count": 0,
+          "corroborations": 0,
+          "credits": 200,
+          "first_candidate_year": null,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "on": {
+          "adoption_sites": [],
+          "candidate_count": 0,
+          "corroborations": 0,
+          "credits": 200,
+          "first_candidate_year": null,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "scenario": "stagnation",
+        "seed": 24005
+      },
+      {
+        "common_exposed_intervals": 0,
+        "horizon": 200,
+        "off": {
+          "adoption_sites": [],
+          "candidate_count": 0,
+          "corroborations": 0,
+          "credits": 400,
+          "first_candidate_year": null,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "on": {
+          "adoption_sites": [],
+          "candidate_count": 0,
+          "corroborations": 0,
+          "credits": 400,
+          "first_candidate_year": null,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "scenario": "stagnation",
+        "seed": 24005
+      },
+      {
+        "common_exposed_intervals": 0,
+        "horizon": 100,
+        "off": {
+          "adoption_sites": [],
+          "candidate_count": 0,
+          "corroborations": 0,
+          "credits": 200,
+          "first_candidate_year": null,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "on": {
+          "adoption_sites": [],
+          "candidate_count": 0,
+          "corroborations": 0,
+          "credits": 200,
+          "first_candidate_year": null,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "scenario": "stagnation",
+        "seed": 24006
+      },
+      {
+        "common_exposed_intervals": 0,
+        "horizon": 200,
+        "off": {
+          "adoption_sites": [],
+          "candidate_count": 1,
+          "corroborations": 0,
+          "credits": 400,
+          "first_candidate_year": 118,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "on": {
+          "adoption_sites": [],
+          "candidate_count": 1,
+          "corroborations": 0,
+          "credits": 400,
+          "first_candidate_year": 118,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "scenario": "stagnation",
+        "seed": 24006
+      },
+      {
+        "common_exposed_intervals": 0,
+        "horizon": 100,
+        "off": {
+          "adoption_sites": [],
+          "candidate_count": 0,
+          "corroborations": 0,
+          "credits": 200,
+          "first_candidate_year": null,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "on": {
+          "adoption_sites": [],
+          "candidate_count": 0,
+          "corroborations": 0,
+          "credits": 200,
+          "first_candidate_year": null,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "scenario": "stagnation",
+        "seed": 24007
+      },
+      {
+        "common_exposed_intervals": 0,
+        "horizon": 200,
+        "off": {
+          "adoption_sites": [],
+          "candidate_count": 0,
+          "corroborations": 0,
+          "credits": 400,
+          "first_candidate_year": null,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "on": {
+          "adoption_sites": [],
+          "candidate_count": 0,
+          "corroborations": 0,
+          "credits": 400,
+          "first_candidate_year": null,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "scenario": "stagnation",
+        "seed": 24007
+      },
+      {
+        "common_exposed_intervals": 0,
+        "horizon": 100,
+        "off": {
+          "adoption_sites": [],
+          "candidate_count": 0,
+          "corroborations": 0,
+          "credits": 200,
+          "first_candidate_year": null,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "on": {
+          "adoption_sites": [],
+          "candidate_count": 0,
+          "corroborations": 0,
+          "credits": 200,
+          "first_candidate_year": null,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "scenario": "stagnation",
+        "seed": 24008
+      },
+      {
+        "common_exposed_intervals": 0,
+        "horizon": 200,
+        "off": {
+          "adoption_sites": [],
+          "candidate_count": 0,
+          "corroborations": 0,
+          "credits": 400,
+          "first_candidate_year": null,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "on": {
+          "adoption_sites": [],
+          "candidate_count": 0,
+          "corroborations": 0,
+          "credits": 400,
+          "first_candidate_year": null,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "scenario": "stagnation",
+        "seed": 24008
+      },
+      {
+        "common_exposed_intervals": 90,
+        "horizon": 100,
+        "off": {
+          "adoption_sites": [],
+          "candidate_count": 0,
+          "corroborations": 0,
+          "credits": 200,
+          "first_candidate_year": null,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "on": {
+          "adoption_sites": [],
+          "candidate_count": 0,
+          "corroborations": 0,
+          "credits": 200,
+          "first_candidate_year": null,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "scenario": "stagnation",
+        "seed": 24009
+      },
+      {
+        "common_exposed_intervals": 91,
+        "horizon": 200,
+        "off": {
+          "adoption_sites": [
+            "N",
+            "S"
+          ],
+          "candidate_count": 1,
+          "corroborations": 1,
+          "credits": 260,
+          "first_candidate_year": 123,
+          "service_years": {
+            "N": 70,
+            "S": 70
+          }
+        },
+        "on": {
+          "adoption_sites": [
+            "N",
+            "S"
+          ],
+          "candidate_count": 1,
+          "corroborations": 1,
+          "credits": 214,
+          "first_candidate_year": 100,
+          "service_years": {
+            "N": 93,
+            "S": 93
+          }
+        },
+        "scenario": "stagnation",
+        "seed": 24009
+      },
+      {
+        "common_exposed_intervals": 53,
+        "horizon": 100,
+        "off": {
+          "adoption_sites": [],
+          "candidate_count": 0,
+          "corroborations": 0,
+          "credits": 200,
+          "first_candidate_year": null,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "on": {
+          "adoption_sites": [],
+          "candidate_count": 0,
+          "corroborations": 0,
+          "credits": 200,
+          "first_candidate_year": null,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "scenario": "stagnation",
+        "seed": 24010
+      },
+      {
+        "common_exposed_intervals": 153,
+        "horizon": 200,
+        "off": {
+          "adoption_sites": [],
+          "candidate_count": 0,
+          "corroborations": 0,
+          "credits": 400,
+          "first_candidate_year": null,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "on": {
+          "adoption_sites": [],
+          "candidate_count": 0,
+          "corroborations": 0,
+          "credits": 400,
+          "first_candidate_year": null,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "scenario": "stagnation",
+        "seed": 24010
+      },
+      {
+        "common_exposed_intervals": 0,
+        "horizon": 100,
+        "off": {
+          "adoption_sites": [],
+          "candidate_count": 0,
+          "corroborations": 0,
+          "credits": 200,
+          "first_candidate_year": null,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "on": {
+          "adoption_sites": [],
+          "candidate_count": 0,
+          "corroborations": 0,
+          "credits": 200,
+          "first_candidate_year": null,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "scenario": "stagnation",
+        "seed": 24011
+      },
+      {
+        "common_exposed_intervals": 0,
+        "horizon": 200,
+        "off": {
+          "adoption_sites": [],
+          "candidate_count": 1,
+          "corroborations": 0,
+          "credits": 400,
+          "first_candidate_year": 169,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "on": {
+          "adoption_sites": [],
+          "candidate_count": 1,
+          "corroborations": 0,
+          "credits": 400,
+          "first_candidate_year": 169,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "scenario": "stagnation",
+        "seed": 24011
+      },
+      {
+        "common_exposed_intervals": 0,
+        "horizon": 100,
+        "off": {
+          "adoption_sites": [],
+          "candidate_count": 0,
+          "corroborations": 0,
+          "credits": 200,
+          "first_candidate_year": null,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "on": {
+          "adoption_sites": [],
+          "candidate_count": 0,
+          "corroborations": 0,
+          "credits": 200,
+          "first_candidate_year": null,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "scenario": "stagnation",
+        "seed": 24012
+      },
+      {
+        "common_exposed_intervals": 0,
+        "horizon": 200,
+        "off": {
+          "adoption_sites": [],
+          "candidate_count": 0,
+          "corroborations": 0,
+          "credits": 400,
+          "first_candidate_year": null,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "on": {
+          "adoption_sites": [],
+          "candidate_count": 0,
+          "corroborations": 0,
+          "credits": 400,
+          "first_candidate_year": null,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "scenario": "stagnation",
+        "seed": 24012
+      },
+      {
+        "common_exposed_intervals": 0,
+        "horizon": 100,
+        "off": {
+          "adoption_sites": [],
+          "candidate_count": 0,
+          "corroborations": 0,
+          "credits": 200,
+          "first_candidate_year": null,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "on": {
+          "adoption_sites": [],
+          "candidate_count": 0,
+          "corroborations": 0,
+          "credits": 200,
+          "first_candidate_year": null,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "scenario": "stagnation",
+        "seed": 24013
+      },
+      {
+        "common_exposed_intervals": 0,
+        "horizon": 200,
+        "off": {
+          "adoption_sites": [],
+          "candidate_count": 0,
+          "corroborations": 0,
+          "credits": 400,
+          "first_candidate_year": null,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "on": {
+          "adoption_sites": [],
+          "candidate_count": 0,
+          "corroborations": 0,
+          "credits": 400,
+          "first_candidate_year": null,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "scenario": "stagnation",
+        "seed": 24013
+      },
+      {
+        "common_exposed_intervals": 0,
+        "horizon": 100,
+        "off": {
+          "adoption_sites": [],
+          "candidate_count": 0,
+          "corroborations": 0,
+          "credits": 200,
+          "first_candidate_year": null,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "on": {
+          "adoption_sites": [],
+          "candidate_count": 0,
+          "corroborations": 0,
+          "credits": 200,
+          "first_candidate_year": null,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "scenario": "stagnation",
+        "seed": 24014
+      },
+      {
+        "common_exposed_intervals": 0,
+        "horizon": 200,
+        "off": {
+          "adoption_sites": [],
+          "candidate_count": 0,
+          "corroborations": 0,
+          "credits": 400,
+          "first_candidate_year": null,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "on": {
+          "adoption_sites": [],
+          "candidate_count": 0,
+          "corroborations": 0,
+          "credits": 400,
+          "first_candidate_year": null,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "scenario": "stagnation",
+        "seed": 24014
+      },
+      {
+        "common_exposed_intervals": 87,
+        "horizon": 100,
+        "off": {
+          "adoption_sites": [],
+          "candidate_count": 0,
+          "corroborations": 0,
+          "credits": 200,
+          "first_candidate_year": null,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "on": {
+          "adoption_sites": [],
+          "candidate_count": 0,
+          "corroborations": 0,
+          "credits": 200,
+          "first_candidate_year": null,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "scenario": "stagnation",
+        "seed": 24015
+      },
+      {
+        "common_exposed_intervals": 143,
+        "horizon": 200,
+        "off": {
+          "adoption_sites": [
+            "N",
+            "S"
+          ],
+          "candidate_count": 1,
+          "corroborations": 1,
+          "credits": 396,
+          "first_candidate_year": 191,
+          "service_years": {
+            "N": 2,
+            "S": 2
+          }
+        },
+        "on": {
+          "adoption_sites": [
+            "N",
+            "S"
+          ],
+          "candidate_count": 1,
+          "corroborations": 1,
+          "credits": 324,
+          "first_candidate_year": 155,
+          "service_years": {
+            "N": 38,
+            "S": 38
+          }
+        },
+        "scenario": "stagnation",
+        "seed": 24015
+      },
+      {
+        "common_exposed_intervals": 0,
+        "horizon": 100,
+        "off": {
+          "adoption_sites": [],
+          "candidate_count": 0,
+          "corroborations": 0,
+          "credits": 200,
+          "first_candidate_year": null,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "on": {
+          "adoption_sites": [],
+          "candidate_count": 0,
+          "corroborations": 0,
+          "credits": 200,
+          "first_candidate_year": null,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "scenario": "stagnation",
+        "seed": 24016
+      },
+      {
+        "common_exposed_intervals": 0,
+        "horizon": 200,
+        "off": {
+          "adoption_sites": [],
+          "candidate_count": 0,
+          "corroborations": 0,
+          "credits": 400,
+          "first_candidate_year": null,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "on": {
+          "adoption_sites": [],
+          "candidate_count": 0,
+          "corroborations": 0,
+          "credits": 400,
+          "first_candidate_year": null,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "scenario": "stagnation",
+        "seed": 24016
+      },
+      {
+        "common_exposed_intervals": 0,
+        "horizon": 100,
+        "off": {
+          "adoption_sites": [
+            "N",
+            "S"
+          ],
+          "candidate_count": 1,
+          "corroborations": 1,
+          "credits": 22,
+          "first_candidate_year": 4,
+          "service_years": {
+            "N": 89,
+            "S": 89
+          }
+        },
+        "on": {
+          "adoption_sites": [
+            "N",
+            "S"
+          ],
+          "candidate_count": 1,
+          "corroborations": 1,
+          "credits": 22,
+          "first_candidate_year": 4,
+          "service_years": {
+            "N": 89,
+            "S": 89
+          }
+        },
+        "scenario": "reference",
+        "seed": 24001
+      },
+      {
+        "common_exposed_intervals": 0,
+        "horizon": 200,
+        "off": {
+          "adoption_sites": [
+            "N",
+            "S"
+          ],
+          "candidate_count": 1,
+          "corroborations": 1,
+          "credits": 22,
+          "first_candidate_year": 4,
+          "service_years": {
+            "N": 189,
+            "S": 189
+          }
+        },
+        "on": {
+          "adoption_sites": [
+            "N",
+            "S"
+          ],
+          "candidate_count": 1,
+          "corroborations": 1,
+          "credits": 22,
+          "first_candidate_year": 4,
+          "service_years": {
+            "N": 189,
+            "S": 189
+          }
+        },
+        "scenario": "reference",
+        "seed": 24001
+      },
+      {
+        "common_exposed_intervals": 0,
+        "horizon": 100,
+        "off": {
+          "adoption_sites": [
+            "N",
+            "S"
+          ],
+          "candidate_count": 1,
+          "corroborations": 1,
+          "credits": 24,
+          "first_candidate_year": 5,
+          "service_years": {
+            "N": 88,
+            "S": 88
+          }
+        },
+        "on": {
+          "adoption_sites": [
+            "N",
+            "S"
+          ],
+          "candidate_count": 1,
+          "corroborations": 1,
+          "credits": 24,
+          "first_candidate_year": 5,
+          "service_years": {
+            "N": 88,
+            "S": 88
+          }
+        },
+        "scenario": "reference",
+        "seed": 24002
+      },
+      {
+        "common_exposed_intervals": 0,
+        "horizon": 200,
+        "off": {
+          "adoption_sites": [
+            "N",
+            "S"
+          ],
+          "candidate_count": 1,
+          "corroborations": 1,
+          "credits": 24,
+          "first_candidate_year": 5,
+          "service_years": {
+            "N": 188,
+            "S": 188
+          }
+        },
+        "on": {
+          "adoption_sites": [
+            "N",
+            "S"
+          ],
+          "candidate_count": 1,
+          "corroborations": 1,
+          "credits": 24,
+          "first_candidate_year": 5,
+          "service_years": {
+            "N": 188,
+            "S": 188
+          }
+        },
+        "scenario": "reference",
+        "seed": 24002
+      },
+      {
+        "common_exposed_intervals": 0,
+        "horizon": 100,
+        "off": {
+          "adoption_sites": [
+            "N",
+            "S"
+          ],
+          "candidate_count": 1,
+          "corroborations": 1,
+          "credits": 18,
+          "first_candidate_year": 2,
+          "service_years": {
+            "N": 91,
+            "S": 91
+          }
+        },
+        "on": {
+          "adoption_sites": [
+            "N",
+            "S"
+          ],
+          "candidate_count": 1,
+          "corroborations": 1,
+          "credits": 18,
+          "first_candidate_year": 2,
+          "service_years": {
+            "N": 91,
+            "S": 91
+          }
+        },
+        "scenario": "reference",
+        "seed": 24003
+      },
+      {
+        "common_exposed_intervals": 0,
+        "horizon": 200,
+        "off": {
+          "adoption_sites": [
+            "N",
+            "S"
+          ],
+          "candidate_count": 1,
+          "corroborations": 1,
+          "credits": 18,
+          "first_candidate_year": 2,
+          "service_years": {
+            "N": 191,
+            "S": 191
+          }
+        },
+        "on": {
+          "adoption_sites": [
+            "N",
+            "S"
+          ],
+          "candidate_count": 1,
+          "corroborations": 1,
+          "credits": 18,
+          "first_candidate_year": 2,
+          "service_years": {
+            "N": 191,
+            "S": 191
+          }
+        },
+        "scenario": "reference",
+        "seed": 24003
+      },
+      {
+        "common_exposed_intervals": 0,
+        "horizon": 100,
+        "off": {
+          "adoption_sites": [
+            "N",
+            "S"
+          ],
+          "candidate_count": 1,
+          "corroborations": 1,
+          "credits": 14,
+          "first_candidate_year": 0,
+          "service_years": {
+            "N": 93,
+            "S": 93
+          }
+        },
+        "on": {
+          "adoption_sites": [
+            "N",
+            "S"
+          ],
+          "candidate_count": 1,
+          "corroborations": 1,
+          "credits": 14,
+          "first_candidate_year": 0,
+          "service_years": {
+            "N": 93,
+            "S": 93
+          }
+        },
+        "scenario": "reference",
+        "seed": 24004
+      },
+      {
+        "common_exposed_intervals": 0,
+        "horizon": 200,
+        "off": {
+          "adoption_sites": [
+            "N",
+            "S"
+          ],
+          "candidate_count": 1,
+          "corroborations": 1,
+          "credits": 14,
+          "first_candidate_year": 0,
+          "service_years": {
+            "N": 193,
+            "S": 193
+          }
+        },
+        "on": {
+          "adoption_sites": [
+            "N",
+            "S"
+          ],
+          "candidate_count": 1,
+          "corroborations": 1,
+          "credits": 14,
+          "first_candidate_year": 0,
+          "service_years": {
+            "N": 193,
+            "S": 193
+          }
+        },
+        "scenario": "reference",
+        "seed": 24004
+      },
+      {
+        "common_exposed_intervals": 0,
+        "horizon": 100,
+        "off": {
+          "adoption_sites": [
+            "N",
+            "S"
+          ],
+          "candidate_count": 1,
+          "corroborations": 1,
+          "credits": 22,
+          "first_candidate_year": 4,
+          "service_years": {
+            "N": 89,
+            "S": 89
+          }
+        },
+        "on": {
+          "adoption_sites": [
+            "N",
+            "S"
+          ],
+          "candidate_count": 1,
+          "corroborations": 1,
+          "credits": 22,
+          "first_candidate_year": 4,
+          "service_years": {
+            "N": 89,
+            "S": 89
+          }
+        },
+        "scenario": "reference",
+        "seed": 24005
+      },
+      {
+        "common_exposed_intervals": 0,
+        "horizon": 200,
+        "off": {
+          "adoption_sites": [
+            "N",
+            "S"
+          ],
+          "candidate_count": 1,
+          "corroborations": 1,
+          "credits": 22,
+          "first_candidate_year": 4,
+          "service_years": {
+            "N": 189,
+            "S": 189
+          }
+        },
+        "on": {
+          "adoption_sites": [
+            "N",
+            "S"
+          ],
+          "candidate_count": 1,
+          "corroborations": 1,
+          "credits": 22,
+          "first_candidate_year": 4,
+          "service_years": {
+            "N": 189,
+            "S": 189
+          }
+        },
+        "scenario": "reference",
+        "seed": 24005
+      },
+      {
+        "common_exposed_intervals": 0,
+        "horizon": 100,
+        "off": {
+          "adoption_sites": [
+            "N",
+            "S"
+          ],
+          "candidate_count": 2,
+          "corroborations": 1,
+          "credits": 28,
+          "first_candidate_year": 1,
+          "service_years": {
+            "N": 86,
+            "S": 86
+          }
+        },
+        "on": {
+          "adoption_sites": [
+            "N",
+            "S"
+          ],
+          "candidate_count": 2,
+          "corroborations": 1,
+          "credits": 28,
+          "first_candidate_year": 1,
+          "service_years": {
+            "N": 86,
+            "S": 86
+          }
+        },
+        "scenario": "reference",
+        "seed": 24006
+      },
+      {
+        "common_exposed_intervals": 0,
+        "horizon": 200,
+        "off": {
+          "adoption_sites": [
+            "N",
+            "S"
+          ],
+          "candidate_count": 2,
+          "corroborations": 1,
+          "credits": 28,
+          "first_candidate_year": 1,
+          "service_years": {
+            "N": 186,
+            "S": 186
+          }
+        },
+        "on": {
+          "adoption_sites": [
+            "N",
+            "S"
+          ],
+          "candidate_count": 2,
+          "corroborations": 1,
+          "credits": 28,
+          "first_candidate_year": 1,
+          "service_years": {
+            "N": 186,
+            "S": 186
+          }
+        },
+        "scenario": "reference",
+        "seed": 24006
+      },
+      {
+        "common_exposed_intervals": 0,
+        "horizon": 100,
+        "off": {
+          "adoption_sites": [],
+          "candidate_count": 3,
+          "corroborations": 0,
+          "credits": 38,
+          "first_candidate_year": 5,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "on": {
+          "adoption_sites": [],
+          "candidate_count": 3,
+          "corroborations": 0,
+          "credits": 38,
+          "first_candidate_year": 5,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "scenario": "reference",
+        "seed": 24007
+      },
+      {
+        "common_exposed_intervals": 0,
+        "horizon": 200,
+        "off": {
+          "adoption_sites": [],
+          "candidate_count": 3,
+          "corroborations": 0,
+          "credits": 38,
+          "first_candidate_year": 5,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "on": {
+          "adoption_sites": [],
+          "candidate_count": 3,
+          "corroborations": 0,
+          "credits": 38,
+          "first_candidate_year": 5,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "scenario": "reference",
+        "seed": 24007
+      },
+      {
+        "common_exposed_intervals": 0,
+        "horizon": 100,
+        "off": {
+          "adoption_sites": [
+            "N",
+            "S"
+          ],
+          "candidate_count": 3,
+          "corroborations": 1,
+          "credits": 40,
+          "first_candidate_year": 3,
+          "service_years": {
+            "N": 80,
+            "S": 80
+          }
+        },
+        "on": {
+          "adoption_sites": [
+            "N",
+            "S"
+          ],
+          "candidate_count": 3,
+          "corroborations": 1,
+          "credits": 40,
+          "first_candidate_year": 3,
+          "service_years": {
+            "N": 80,
+            "S": 80
+          }
+        },
+        "scenario": "reference",
+        "seed": 24008
+      },
+      {
+        "common_exposed_intervals": 0,
+        "horizon": 200,
+        "off": {
+          "adoption_sites": [
+            "N",
+            "S"
+          ],
+          "candidate_count": 3,
+          "corroborations": 1,
+          "credits": 40,
+          "first_candidate_year": 3,
+          "service_years": {
+            "N": 180,
+            "S": 180
+          }
+        },
+        "on": {
+          "adoption_sites": [
+            "N",
+            "S"
+          ],
+          "candidate_count": 3,
+          "corroborations": 1,
+          "credits": 40,
+          "first_candidate_year": 3,
+          "service_years": {
+            "N": 180,
+            "S": 180
+          }
+        },
+        "scenario": "reference",
+        "seed": 24008
+      },
+      {
+        "common_exposed_intervals": 0,
+        "horizon": 100,
+        "off": {
+          "adoption_sites": [
+            "N",
+            "S"
+          ],
+          "candidate_count": 1,
+          "corroborations": 1,
+          "credits": 16,
+          "first_candidate_year": 1,
+          "service_years": {
+            "N": 92,
+            "S": 92
+          }
+        },
+        "on": {
+          "adoption_sites": [
+            "N",
+            "S"
+          ],
+          "candidate_count": 1,
+          "corroborations": 1,
+          "credits": 16,
+          "first_candidate_year": 1,
+          "service_years": {
+            "N": 92,
+            "S": 92
+          }
+        },
+        "scenario": "reference",
+        "seed": 24009
+      },
+      {
+        "common_exposed_intervals": 0,
+        "horizon": 200,
+        "off": {
+          "adoption_sites": [
+            "N",
+            "S"
+          ],
+          "candidate_count": 1,
+          "corroborations": 1,
+          "credits": 16,
+          "first_candidate_year": 1,
+          "service_years": {
+            "N": 192,
+            "S": 192
+          }
+        },
+        "on": {
+          "adoption_sites": [
+            "N",
+            "S"
+          ],
+          "candidate_count": 1,
+          "corroborations": 1,
+          "credits": 16,
+          "first_candidate_year": 1,
+          "service_years": {
+            "N": 192,
+            "S": 192
+          }
+        },
+        "scenario": "reference",
+        "seed": 24009
+      },
+      {
+        "common_exposed_intervals": 0,
+        "horizon": 100,
+        "off": {
+          "adoption_sites": [
+            "N",
+            "S"
+          ],
+          "candidate_count": 1,
+          "corroborations": 1,
+          "credits": 24,
+          "first_candidate_year": 5,
+          "service_years": {
+            "N": 88,
+            "S": 88
+          }
+        },
+        "on": {
+          "adoption_sites": [
+            "N",
+            "S"
+          ],
+          "candidate_count": 1,
+          "corroborations": 1,
+          "credits": 24,
+          "first_candidate_year": 5,
+          "service_years": {
+            "N": 88,
+            "S": 88
+          }
+        },
+        "scenario": "reference",
+        "seed": 24010
+      },
+      {
+        "common_exposed_intervals": 0,
+        "horizon": 200,
+        "off": {
+          "adoption_sites": [
+            "N",
+            "S"
+          ],
+          "candidate_count": 1,
+          "corroborations": 1,
+          "credits": 24,
+          "first_candidate_year": 5,
+          "service_years": {
+            "N": 188,
+            "S": 188
+          }
+        },
+        "on": {
+          "adoption_sites": [
+            "N",
+            "S"
+          ],
+          "candidate_count": 1,
+          "corroborations": 1,
+          "credits": 24,
+          "first_candidate_year": 5,
+          "service_years": {
+            "N": 188,
+            "S": 188
+          }
+        },
+        "scenario": "reference",
+        "seed": 24010
+      },
+      {
+        "common_exposed_intervals": 0,
+        "horizon": 100,
+        "off": {
+          "adoption_sites": [],
+          "candidate_count": 3,
+          "corroborations": 0,
+          "credits": 44,
+          "first_candidate_year": 1,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "on": {
+          "adoption_sites": [],
+          "candidate_count": 3,
+          "corroborations": 0,
+          "credits": 44,
+          "first_candidate_year": 1,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "scenario": "reference",
+        "seed": 24011
+      },
+      {
+        "common_exposed_intervals": 0,
+        "horizon": 200,
+        "off": {
+          "adoption_sites": [],
+          "candidate_count": 3,
+          "corroborations": 0,
+          "credits": 44,
+          "first_candidate_year": 1,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "on": {
+          "adoption_sites": [],
+          "candidate_count": 3,
+          "corroborations": 0,
+          "credits": 44,
+          "first_candidate_year": 1,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "scenario": "reference",
+        "seed": 24011
+      },
+      {
+        "common_exposed_intervals": 0,
+        "horizon": 100,
+        "off": {
+          "adoption_sites": [
+            "N",
+            "S"
+          ],
+          "candidate_count": 2,
+          "corroborations": 1,
+          "credits": 30,
+          "first_candidate_year": 3,
+          "service_years": {
+            "N": 85,
+            "S": 85
+          }
+        },
+        "on": {
+          "adoption_sites": [
+            "N",
+            "S"
+          ],
+          "candidate_count": 2,
+          "corroborations": 1,
+          "credits": 30,
+          "first_candidate_year": 3,
+          "service_years": {
+            "N": 85,
+            "S": 85
+          }
+        },
+        "scenario": "reference",
+        "seed": 24012
+      },
+      {
+        "common_exposed_intervals": 0,
+        "horizon": 200,
+        "off": {
+          "adoption_sites": [
+            "N",
+            "S"
+          ],
+          "candidate_count": 2,
+          "corroborations": 1,
+          "credits": 30,
+          "first_candidate_year": 3,
+          "service_years": {
+            "N": 185,
+            "S": 185
+          }
+        },
+        "on": {
+          "adoption_sites": [
+            "N",
+            "S"
+          ],
+          "candidate_count": 2,
+          "corroborations": 1,
+          "credits": 30,
+          "first_candidate_year": 3,
+          "service_years": {
+            "N": 185,
+            "S": 185
+          }
+        },
+        "scenario": "reference",
+        "seed": 24012
+      },
+      {
+        "common_exposed_intervals": 0,
+        "horizon": 100,
+        "off": {
+          "adoption_sites": [
+            "N",
+            "S"
+          ],
+          "candidate_count": 1,
+          "corroborations": 1,
+          "credits": 20,
+          "first_candidate_year": 3,
+          "service_years": {
+            "N": 90,
+            "S": 90
+          }
+        },
+        "on": {
+          "adoption_sites": [
+            "N",
+            "S"
+          ],
+          "candidate_count": 1,
+          "corroborations": 1,
+          "credits": 20,
+          "first_candidate_year": 3,
+          "service_years": {
+            "N": 90,
+            "S": 90
+          }
+        },
+        "scenario": "reference",
+        "seed": 24013
+      },
+      {
+        "common_exposed_intervals": 0,
+        "horizon": 200,
+        "off": {
+          "adoption_sites": [
+            "N",
+            "S"
+          ],
+          "candidate_count": 1,
+          "corroborations": 1,
+          "credits": 20,
+          "first_candidate_year": 3,
+          "service_years": {
+            "N": 190,
+            "S": 190
+          }
+        },
+        "on": {
+          "adoption_sites": [
+            "N",
+            "S"
+          ],
+          "candidate_count": 1,
+          "corroborations": 1,
+          "credits": 20,
+          "first_candidate_year": 3,
+          "service_years": {
+            "N": 190,
+            "S": 190
+          }
+        },
+        "scenario": "reference",
+        "seed": 24013
+      },
+      {
+        "common_exposed_intervals": 0,
+        "horizon": 100,
+        "off": {
+          "adoption_sites": [],
+          "candidate_count": 3,
+          "corroborations": 0,
+          "credits": 48,
+          "first_candidate_year": 6,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "on": {
+          "adoption_sites": [],
+          "candidate_count": 3,
+          "corroborations": 0,
+          "credits": 48,
+          "first_candidate_year": 6,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "scenario": "reference",
+        "seed": 24014
+      },
+      {
+        "common_exposed_intervals": 0,
+        "horizon": 200,
+        "off": {
+          "adoption_sites": [],
+          "candidate_count": 3,
+          "corroborations": 0,
+          "credits": 48,
+          "first_candidate_year": 6,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "on": {
+          "adoption_sites": [],
+          "candidate_count": 3,
+          "corroborations": 0,
+          "credits": 48,
+          "first_candidate_year": 6,
+          "service_years": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "scenario": "reference",
+        "seed": 24014
+      },
+      {
+        "common_exposed_intervals": 0,
+        "horizon": 100,
+        "off": {
+          "adoption_sites": [
+            "N",
+            "S"
+          ],
+          "candidate_count": 1,
+          "corroborations": 1,
+          "credits": 16,
+          "first_candidate_year": 1,
+          "service_years": {
+            "N": 92,
+            "S": 92
+          }
+        },
+        "on": {
+          "adoption_sites": [
+            "N",
+            "S"
+          ],
+          "candidate_count": 1,
+          "corroborations": 1,
+          "credits": 16,
+          "first_candidate_year": 1,
+          "service_years": {
+            "N": 92,
+            "S": 92
+          }
+        },
+        "scenario": "reference",
+        "seed": 24015
+      },
+      {
+        "common_exposed_intervals": 0,
+        "horizon": 200,
+        "off": {
+          "adoption_sites": [
+            "N",
+            "S"
+          ],
+          "candidate_count": 1,
+          "corroborations": 1,
+          "credits": 16,
+          "first_candidate_year": 1,
+          "service_years": {
+            "N": 192,
+            "S": 192
+          }
+        },
+        "on": {
+          "adoption_sites": [
+            "N",
+            "S"
+          ],
+          "candidate_count": 1,
+          "corroborations": 1,
+          "credits": 16,
+          "first_candidate_year": 1,
+          "service_years": {
+            "N": 192,
+            "S": 192
+          }
+        },
+        "scenario": "reference",
+        "seed": 24015
+      },
+      {
+        "common_exposed_intervals": 0,
+        "horizon": 100,
+        "off": {
+          "adoption_sites": [
+            "N",
+            "S"
+          ],
+          "candidate_count": 1,
+          "corroborations": 1,
+          "credits": 24,
+          "first_candidate_year": 5,
+          "service_years": {
+            "N": 88,
+            "S": 88
+          }
+        },
+        "on": {
+          "adoption_sites": [
+            "N",
+            "S"
+          ],
+          "candidate_count": 1,
+          "corroborations": 1,
+          "credits": 24,
+          "first_candidate_year": 5,
+          "service_years": {
+            "N": 88,
+            "S": 88
+          }
+        },
+        "scenario": "reference",
+        "seed": 24016
+      },
+      {
+        "common_exposed_intervals": 0,
+        "horizon": 200,
+        "off": {
+          "adoption_sites": [
+            "N",
+            "S"
+          ],
+          "candidate_count": 1,
+          "corroborations": 1,
+          "credits": 24,
+          "first_candidate_year": 5,
+          "service_years": {
+            "N": 188,
+            "S": 188
+          }
+        },
+        "on": {
+          "adoption_sites": [
+            "N",
+            "S"
+          ],
+          "candidate_count": 1,
+          "corroborations": 1,
+          "credits": 24,
+          "first_candidate_year": 5,
+          "service_years": {
+            "N": 188,
+            "S": 188
+          }
+        },
+        "scenario": "reference",
+        "seed": 24016
+      }
+    ],
+    "paired_trajectories": 32,
+    "profile": "P06.V2.fixture.complement.1",
+    "scenarios": [
+      "stagnation",
+      "reference"
+    ],
+    "seeds": [
+      24001,
+      24002,
+      24003,
+      24004,
+      24005,
+      24006,
+      24007,
+      24008,
+      24009,
+      24010,
+      24011,
+      24012,
+      24013,
+      24014,
+      24015,
+      24016
+    ],
+    "summary": {
+      "reference": {
+        "100": {
+          "candidate_count_delta": 0,
+          "common_exposed_intervals": 0,
+          "corroboration_count_delta": 0,
+          "first_candidate_earlier": 0,
+          "first_candidate_only_on": 0,
+          "pairs": 16,
+          "pairs_with_exposure": 0,
+          "service_years_delta": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "200": {
+          "candidate_count_delta": 0,
+          "common_exposed_intervals": 0,
+          "corroboration_count_delta": 0,
+          "first_candidate_earlier": 0,
+          "first_candidate_only_on": 0,
+          "pairs": 16,
+          "pairs_with_exposure": 0,
+          "service_years_delta": {
+            "N": 0,
+            "S": 0
+          }
+        }
+      },
+      "stagnation": {
+        "100": {
+          "candidate_count_delta": 0,
+          "common_exposed_intervals": 230,
+          "corroboration_count_delta": 0,
+          "first_candidate_earlier": 0,
+          "first_candidate_only_on": 0,
+          "pairs": 16,
+          "pairs_with_exposure": 3,
+          "service_years_delta": {
+            "N": 0,
+            "S": 0
+          }
+        },
+        "200": {
+          "candidate_count_delta": 0,
+          "common_exposed_intervals": 387,
+          "corroboration_count_delta": 0,
+          "first_candidate_earlier": 2,
+          "first_candidate_only_on": 0,
+          "pairs": 16,
+          "pairs_with_exposure": 3,
+          "service_years_delta": {
+            "N": 59,
+            "S": 59
+          }
+        }
+      }
+    }
+  }
+}

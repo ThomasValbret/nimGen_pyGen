@@ -1,0 +1,72 @@
+{
+  "schema": "LH.P11.EXP-06.contracts.v1",
+  "task": "EXP-06",
+  "branch": "audit/lh-impl-P11-EXP-06-v1",
+  "integration_base": "247f159925ceb5580f72d96f09c116f49b7ad8a7",
+  "sealed_g5": "218da050bf0c65ccf1afaca51d7c3493fe75d5c0",
+  "g5_publication_head": "d001dfc5dcea3b9fc9e65d136f21263cba75c64e",
+  "preflight_head": "8a237a2e6079d544274f371a4767bb1cf743068c",
+  "bindings": [
+    {
+      "uid": "p02:62bda8e283b2d2d3",
+      "label": "individu.attachement[objet]",
+      "authority": "canonique",
+      "g5_selection": "DEPENDENCY",
+      "production_binding": "OPEN_PRODUCTION_INSTANCE",
+      "candidate_ports": ["previous", "target", "rate"],
+      "needed": "Objet adressé, correspondance d’échelle, fenêtre de réponse et validation humaine externe."
+    },
+    {
+      "uid": "p02:a94ad1735174b7c8",
+      "label": "individu.confiance[personne,domaine]",
+      "authority": "canonique",
+      "g5_selection": "DEPENDENCY",
+      "production_binding": "OPEN_PRODUCTION_INSTANCE",
+      "candidate_ports": ["semantic_source_bundle", "feedback observé"],
+      "needed": "Dyade dirigée, domaine, adaptateur du bundle, provenance de réception, issue indépendante datée et validation causale."
+    },
+    {
+      "uid": "p02:d6486ca45c6970d0",
+      "label": "individu.plasticite_attachement[objet]",
+      "authority": "vue",
+      "g5_selection": "DERIVED",
+      "production_binding": "OPEN_PRODUCTION_INSTANCE",
+      "candidate_ports": ["rate[objet]"],
+      "needed": "Source de la vue, provenance et unité en temps inverse du taux, perturbation datée et comparateurs du propriétaire."
+    },
+    {
+      "uid": "p02:f492ae99a1b9da89",
+      "label": "individu.sentiment_securite",
+      "authority": "canonique",
+      "g5_selection": "DEPENDENCY",
+      "production_binding": "OPEN_PRODUCTION_INSTANCE",
+      "candidate_ports": ["previous", "target", "rate"],
+      "needed": "Mesure indépendante de sécurité situationnelle, correspondance d’échelle dans son contexte et perturbation d’accès."
+    }
+  ],
+  "interfaces": {
+    "receipt_view": {
+      "entry_point": "worldfit.relational_feedback.feedback_as_of",
+      "scope": "Projection passive d’un journal de rapports binaires, avec destinataire, objet ou partenaire, domaine et version déclarés. Le producteur propriétaire atteste l’adresse et la réception en amont.",
+      "clock": "P03R.time.int64-us.v1. La date de réception effective doit être fournie. Pour le témoin ENGINE-00, le banc capture le tick du premier notify qui répond received. observe et notification_at renseignent la visibilité ou l’échéance.",
+      "provenance": "À adresse fixée, la paire origine et proposition lie l’information. L’identifiant de livraison lie le rejeu exact. Une copie est conservée à part avec sa date de réception. Une origine distincte donne un autre rapport de dépendance inconnue.",
+      "missing": "received_at null conserve une réception inconnue dans le journal d’entrée.",
+      "conflicts": "Refuser la projection au tick où deux livraisons visibles réutilisent une identité avec un contenu divergent, ou une provenance avec une valeur ou une émission divergente."
+    },
+    "ordinal": {
+      "entry_point": "worldfit.relational_feedback.OrdinalObservation",
+      "source": "openESM 0054 Tammilehto v2.0.0, Zenodo 22953122",
+      "scale_1_to_7": ["feel_loved", "rely_on", "need_love", "share_feelings", "keep_distance", "closeness_nervous"],
+      "scale_1_to_5": ["reappraisal", "rumination", "suppression"],
+      "missing": "Conserver le bloc, l’item, null et son motif si connu.",
+      "clock": "Heures écoulées jusqu’à la réception du questionnaire. Les lacunes du questionnaire restent explicites."
+    },
+    "held_out": {
+      "entry_point": "worldfit.relational_feedback.require_held_out",
+      "scope": "Contrôle des recouvrements entre développement et évaluation selon les UID d’unité, d’épisode, de toutes les personnes concernées et les périodes semi-ouvertes sur une horloge commune déclarée.",
+      "premise": "Le plan de partition, les liens de dépendance, la loi de mesure et les critères d’admission relèvent du dossier de préinscription propriétaire."
+    }
+  },
+  "evidence_scope": "STRUCTURAL_SYNTHETIC_REFERENCE",
+  "law_disposition": "MAINTAIN_OPEN"
+}

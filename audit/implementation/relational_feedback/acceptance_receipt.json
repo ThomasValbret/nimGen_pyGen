@@ -1,0 +1,76 @@
+{
+  "schema": "LH.P11.implementation_receipt.v1",
+  "task": "EXP-06",
+  "branch": "audit/lh-impl-P11-EXP-06-v1",
+  "status": "PARTIAL_STRUCTURAL_REFERENCE",
+  "integration_base": "247f159925ceb5580f72d96f09c116f49b7ad8a7",
+  "prerequisites": {
+    "P11-ENGINE-00": "VERIFIED_ACCEPTED_REFERENCE_PROFILE",
+    "addressed_data_and_independent_measures": "MISSING_FOR_TARGET_INSTANCE"
+  },
+  "uids": [
+    "p02:62bda8e283b2d2d3",
+    "p02:a94ad1735174b7c8",
+    "p02:d6486ca45c6970d0",
+    "p02:f492ae99a1b9da89"
+  ],
+  "preserved_historical_records": 158,
+  "deliverables": [
+    "audit/implementation/relational_feedback/contracts.json",
+    "audit/implementation/relational_feedback/acceptance_receipt.json",
+    "tests/test_g5_relational_feedback.py"
+  ],
+  "implementation": "worldfit/relational_feedback.py",
+  "results": {
+    "addressed": "PASS_REFERENCE",
+    "late": "PASS_REFERENCE",
+    "same_origin_copy": "PASS_REFERENCE",
+    "fixed_exposure": "PASS_MATCHED_FIXTURE",
+    "held_out_partition": "PASS_STRUCTURAL_FIXTURE",
+    "ordinal_and_missingness": "PASS_SYNTHETIC_ENCODING",
+    "scientific_arms": "NOT_RUN",
+    "addressed_law_identification": "BLOCKED",
+    "addressed_law_validation": "BLOCKED",
+    "addressed_law_activation": "BLOCKED",
+    "empirical_calibration": "NOT_RUN",
+    "human_playability": "NOT_RUN",
+    "human_participants_in_this_lot": 0,
+    "D3": "OPEN",
+    "R2": "OPEN"
+  },
+  "blockers": [
+    {
+      "id": "ADDRESSED_INSTANCE",
+      "need": "Dossier d’instance P05-C/P07 avec objet ou dyade dirigée, domaine, autorité d’instance et validité de version, origine et destinataire, occurrence, émission et réception effective datées."
+    },
+    {
+      "id": "INTERVENTION_AT_FIXED_EXPOSURE",
+      "need": "Intervention et assignation observées avec action, contexte, valeur initiale, exposition et fenêtres comparables, puis issue datée."
+    },
+    {
+      "id": "INDEPENDENT_MEASUREMENT",
+      "need": "Source indépendante et loi de mesure préenregistrée dans le domaine. Définir l’issue, ses fenêtres, la censure et le traitement des manquants. Les items openESM sont ordinaux et datés à la réception du questionnaire."
+    },
+    {
+      "id": "HELD_OUT_EVALUATION",
+      "need": "Partition réelle verrouillée par unités, personnes, périodes et épisodes avant lecture des résultats, avec dépendances, alternatives, estimand, incertitude et marges d’admission déclarés."
+    }
+  ],
+  "choices": [
+    "Raccorder la projection à la frontière de réservation uniquement dans le banc de référence. Le tick réel est saisi lorsque notify confirme la première réception. Le reçu durable ENGINE-00 conserve l’identité de réception et l’ordre du journal.",
+    "Représenter un rapport binaire sans mise à jour d’état relationnel. Conserver les copies séparément avec leurs dates et garder la dépendance entre origines ouverte.",
+    "Déclarer des UID et périodes disjoints dans le banc sans estimer d’effet. Les ticks et les identités synthétiques servent uniquement au contraste structurel."
+  ],
+  "verification": {
+    "suite": "python -B -m unittest discover -s tests -v",
+    "tests_passed": 154,
+    "exp06_tests_passed": 8,
+    "raw_witness_count": 19,
+    "raw_witnesses": "witnesses.jsonl",
+    "test_log": "test-results.log",
+    "sources": "source-verification.json",
+    "g5": "g5-verification.json",
+    "manifest": "manifest.sha256"
+  },
+  "handoff": "handoff.json"
+}

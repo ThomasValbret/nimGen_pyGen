@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "g5": {
+    "publication_files": 80,
+    "manifest_entries": 79,
+    "protected_records": 158,
+    "anchors": [
+      "p02:0e51afcfd1890036",
+      "p02:4480fbe28c4f44fd",
+      "p02:64f91b4de9186f2a",
+      "p02:ae008fee71b920e4",
+      "p02:fb958233a4dcb932"
+    ],
+    "linked_ports": 58
+  },
+  "predecessors": {
+    "P11-ENGINE-00": {
+      "published": "247f159925ceb5580f72d96f09c116f49b7ad8a7",
+      "payload": "57e9fa3d0abf7067e42357efa1aae7baf589d8d4",
+      "manifest_entries": 13
+    },
+    "P11-ENGINE-01": {
+      "published": "6e7de2d4e9dc362142926db4a9a338eafb815977",
+      "payload": "edb2bc59ecd53e7fdb9642699e89e36d824185f3",
+      "manifest_entries": 20
+    }
+  },
+  "p04_replay": {
+    "scope": "synthetic two-key whole-representation transfer only; no production or R2 proof",
+    "multikey_checks": 15,
+    "multikey_passed": 15,
+    "multikey_reproduction": "BYTE_IDENTICAL",
+    "historical_dtmc_reproduction": "BYTE_IDENTICAL",
+    "historical_promotion_and_return_reproduction": "BYTE_IDENTICAL"
+  },
+  "preflight_publication_files": 26,
+  "adjacent_receipts_consulted": {
+    "EXP-04": "PARTIAL_BOUNDED_REFERENCE_VERIFIED",
+    "EXP-05": "PARTIAL_REFERENCE_REPLAY_OWNER_BLOCKED",
+    "P11-ENGINE-02": "ACCEPTED_REFERENCE_PROFILE",
+    "P11-ENGINE-03": "PARTIAL_REFERENCE_PROFILE_EXP_09A_BLOCKED"
+  }
+}

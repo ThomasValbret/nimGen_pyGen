@@ -1,0 +1,56 @@
+{
+  "schema": "LH.P11.implementation_receipt.v1",
+  "task": "EXP-07",
+  "branch": "audit/lh-impl-P11-EXP-07-v1",
+  "status": "PARTIAL_BOUNDED_REFERENCE_VERIFIED",
+  "target_execution": "BLOCKED_PRECONDITIONS",
+  "target_trials": 0,
+  "target_operational_disposition": "KEEP_DETAIL_DEFER_COMPACT",
+  "g4_block_classes": ["BLOCKS_ACTIVATION", "BLOCKS_VALIDATION"],
+  "integration_base": "6e7de2d4e9dc362142926db4a9a338eafb815977",
+  "g5_sealed": "218da050bf0c65ccf1afaca51d7c3493fe75d5c0",
+  "g5_publication": "d001dfc5dcea3b9fc9e65d136f21263cba75c64e",
+  "preregistration_commit": "627f271242ab9d6de487a38bfc7a6ecf0aaab5d1",
+  "uids": [
+    "p02:0e51afcfd1890036",
+    "p02:4480fbe28c4f44fd",
+    "p02:64f91b4de9186f2a",
+    "p02:ae008fee71b920e4",
+    "p02:fb958233a4dcb932"
+  ],
+  "deliverables": [
+    "audit/implementation/resolution/contracts.json",
+    "audit/implementation/resolution/acceptance_receipt.json",
+    "tests/test_g5_resolution.py"
+  ],
+  "reference_acceptance": {
+    "profile": "LH.P11-ENGINE-01.owner-ports.v1",
+    "continuous_arms": 4,
+    "recovered_arms": 4,
+    "detailed_positive": "G autorise H, E inscrit le départ, puis applique à 31 µs le reçu H d’arrivée effective à 30 µs. Le retard laisse l’échéance de départ à 20 µs et la résidence à N.",
+    "detailed_negative": "Même commande, mêmes marges, mandat valide, autre appariement sujet/cible. Refus permission_denied sans mutation. Sur le bras admis le réemploi du reçu avec une nouvelle occurrence est refusé.",
+    "marginal_projection": "REJECT_MARGINAL_CANDIDATE_EXACT",
+    "observables": ["dispatch_committed@0", "b_in_transit@10", "b_physically_at_S_in_E@31"],
+    "treatment_minus_control": {"aligned": [1, 1, 1], "crossed": [0, 0, 0]},
+    "absolute_error_lower_bound_for_common_scalar_prediction": ["1/2", "1/2", "1/2"],
+    "exact_error_budget": 0,
+    "target_approximation_budget": null,
+    "local_cut": "Interruption avant commit du checkpoint à 10 µs, réouverture, checkpoint réussi et réouverture depuis l’ancre. États, bilans et journal égaux à la continuation détaillée pour les quatre bras.",
+    "transfer_and_refinement": "Reçu H→E versionné dans ENGINE-01. Dans le banc historique P04, rejeu identique de la promotion et du retour à une clé et des 15 contrôles de transfert multiclés. Dans le banc G/H/E seul le checkpoint détaillé est restauré."
+  },
+  "target_blocker": "Il manque une classe d’intervention réellement requise dans le profil cible et validée par son propriétaire, sa loi et son oracle, la liaison d’autorité et la politique de promotion/démotion avec transfert du résidu et reprise, et ses observables joints avec marges justifiées ou commutation exacte.",
+  "evidence": {
+    "raw": "witnesses.json",
+    "preregistration": "preregistration.json",
+    "source_lock": "sources.json",
+    "source_verification_and_historical_replays": "inputs-verified.json",
+    "sealed_G5_verification": "g5.json",
+    "tests": "test-results.log",
+    "tests_passed": 160,
+    "protected_G5_records": 158,
+    "manifest": "manifest.sha256",
+    "publication": "publication-verification.json",
+    "handoff": "handoff.md"
+  },
+  "open": {"D3": "OPEN", "R2": "OPEN", "empirical_calibration": "OUT_OF_SCOPE", "human_playability": "OUT_OF_SCOPE"}
+}

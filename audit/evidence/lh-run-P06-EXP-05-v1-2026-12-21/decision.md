@@ -1,0 +1,19 @@
+# EXP-05 v1 — Décision après vérification des prémisses
+
+**Blocage maintenu. La classification de l’arc et son raccordement restent non ratifiables dans le domaine demandé.** La ligne G4 impose un port effectivement requis. Les publications examinées n’établissent pour aucun port candidat du périmètre la conjonction d’un contrat d’instance, d’une autorité effective, d’un substitut recevable et d’un seuil de service fixé par le métier. Le test à quatre bras reste en attente avant exécution.
+
+| Prémisse | État après lecture |
+| --- | --- |
+| Un arc et un port effectivement requis dans une instance propriétaire identifiable | G4 indique la famille et les UID. P06 et P11 gardent les quatre arcs d’atelier et de terminal comme candidats documentaires. Le présent delta examine en priorité l’arc `g2:edge:15a0f8ddf85761ce647b448d`, dont les deux extrémités figurent dans EXP-05. Cette priorité de lecture ne vaut pas choix du port pour un essai. |
+| Autorités, politique, clés et versions cohérentes du producteur à l’effet | Les rôles documentaires sont disponibles. Les quatre `authority_key` et `binding` restent à `null` dans P06. P11 ne donne aucun `production_commit` pour ces ports. P05-J laisse l’instance de pratique et la durée de validité de compétence ouvertes. |
+| Source, alternative recevable et transition de perte ou révocation | P06 documente un changement de taux de recherche en présence de l’atelier. L’identité et le contrat d’un substitut admissible, la preuve de compatibilité et le traitement de la perte ou révocation du port candidat restent à établir dans la même instance. |
+| Admission, délai, métrique de service et seuil commun | Les unités documentaires par port sont disponibles. Le scénario de demande, la fenêtre, le seuil minimal de service, le délai admis et les marges d’interprétation du contraste restent à sourcer. |
+| Préférence métier éventuellement déterminante | Le dossier G4 ne rattache aucun de ses trois `PREF-*` à EXP-05. Le programme et les sources consultées ne donnent pas de choix d’instance ni de préférence applicable entre disponibilité, délai et niveau de service. Si le propriétaire a déjà fixé ces critères, son contrat suffit. Si un arbitrage reste nécessaire, publier sa décision avant l’essai. |
+
+Le rattachement demandé pour le terminal porte sur des obligations engagées et des transferts, avec observables « fraction traçable » et « durée ». Le gain de délai sur le premier candidat observé par P06 s’exprime en années du banc de recherche. Les années-service de ce banc sont des sorties historiques distinctes d’un seuil de service propriétaire. À 200 ans, dans le scénario de stagnation, les premiers candidats avancent pour deux graines et le total agrégé augmente de 59 années-service à chacun des sites N et S. Le scénario de référence reste le témoin sans exposition. P06 décrit ces résultats et maintient l’instance ouverte.
+
+## Effet sur G4 et P11
+
+- G4-D02 reste applicable dans son circuit épinglé. Une deuxième pratique demande une nouvelle inscription versionnée et effective, puis un reçu unique d’activité. G4-D05 continue d’exiger un témoin direct du producteur, de l’autorité, du port et de l’observable.
+- Maintenir `BLOCKS_SELECTION|BLOCKS_ACTIVATION` pour EXP-05, sur la promotion et l’activation du seul arc concerné par une éventuelle demande de promotion. L’inventaire et les dispositions indépendantes de P11 peuvent se poursuivre. Les 32 ports documentaires conservent leurs statuts individuels ouverts.
+- Pour rouvrir EXP-05, P06 et les propriétaires concernés fournissent le contrat versionné du port effectivement requis, la source et le substitut autorisés, la transition de perte ou de révocation et les critères de service. P10 peut alors recevoir le résultat du seul contraste préenregistré. P11 peut appliquer une décision P10 à l’arc et au profil attestés.

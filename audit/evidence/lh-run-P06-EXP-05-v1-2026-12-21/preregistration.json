@@ -1,0 +1,56 @@
+{
+  "schema": "LH.EXP-05.preregistration.v1",
+  "experiment": "EXP-05",
+  "version": "v1",
+  "date_utc": "2026-12-21",
+  "status": "REGISTERED_BEFORE_EXECUTION_HOLD",
+  "authority": "P10 G4 v1, unresolved_experiments.csv, EXP-05 et G4-D02/D05",
+  "scope": "Un arc et un port effectivement requis dans une instance propriétaire. Comparaison appariée de disponibilité, absence, substitution recevable et perte ou révocation.",
+  "start_gate": "Épingler tous les champs d'instance dans une révision préexécution. Une prémisse manquante maintient le blocage. Consommer le reçu historique de deuxième inscription si l'instance requiert la pratique suivante. La règle de validité propre à l'instance reste à prouver.",
+  "required_instance_inputs": {
+    "selected_arc_id_and_required_port_uid": null,
+    "demand_service_domain_and_observation_window": null,
+    "producer_admission_and_service_authority_keys": null,
+    "rights_and_mandate_validity_and_versions": null,
+    "consumer_producer_profile_and_recipe_commits": null,
+    "source_and_accepted_substitute_identity_version_and_proof": null,
+    "loss_or_revocation_transition_and_date": null,
+    "admission_rule_and_rejection_reasons": null,
+    "service_units_metric_minimum_and_maximum_delay": null,
+    "delay_origin_time_quantum_and_censoring_rule": null,
+    "neutral_interpretation_tolerances_fixed_before_measurement": null,
+    "business_policy_or_preference_if_the_choice_depends_on_it": null
+  },
+  "fixed_across_arms": "Même demande, instance, état initial et fenêtre. Même demandeur, profil, horloge, unités, seuil, règles, capacités hors du port et tirages s'il y en a. Tout changement nécessaire au substitut se limite au port, à sa preuve et à son autorité recevable.",
+  "arms": [
+    {
+      "id": "T0_SOURCE_AVAILABLE",
+      "procedure": "Présenter la source de référence disponible, dans sa fenêtre, avec droit et contrat valides.",
+      "reject_if": "Le témoin positif ne démontre pas l'admission et le service au seuil et dans le délai, avec le bon producteur et l'autorité effective. Dans ce cas aucun contraste de rôle n'est interprétable."
+    },
+    {
+      "id": "N1_SOURCE_ABSENT",
+      "procedure": "Retirer la source et tout substitut désigné pour ce bras, garder les autres entrées et enregistrer tout autre chemin déjà autorisé.",
+      "reject_if": "La source reste lue ou remplacée implicitement, la demande change, un refus produit une admission ou un effet non autorisé, ou l'absence de service reste indiscernable d'une censure à l'échéance."
+    },
+    {
+      "id": "T2_VALID_SUBSTITUTE",
+      "procedure": "Installer le substitut documenté et autorisé pour le même service, avec source de référence toujours absente.",
+      "reject_if": "Le droit, l'origine, la compatibilité ou la version du substitut manque, ou le seuil, les unités ou la fenêtre diffèrent. Si le substitut admissible ne tient pas le service ou le délai, conserver cet échec de substitution comme résultat du contraste."
+    },
+    {
+      "id": "N3_LOSS_OR_REVOCATION",
+      "procedure": "Appliquer au temps épinglé la seule perte ou révocation définie par le contrat propriétaire. Conserver les actes antérieurs et observer les décisions à la frontière de validité.",
+      "reject_if": "Le port invalide est encore consommé, l'effet antérieur est effacé, un nouvel effet est compté deux fois ou la réaction en cas d'obligation pendante contredit le contrat. Journaliser tout chemin alternatif effectif avec sa propre autorité."
+    }
+  ],
+  "observables": "Pour chaque bras, admission datée et motivée, délai entre les deux événements préspecifiés, quantité et qualité de service au seuil commun. Enregistrer toute censure, preuve de disponibilité, clés, versions, dates, occurrences, états avant/après, conservation exigée, commande, code de sortie et résultats bruts. Garder les refus, échecs et tentatives distincts.",
+  "decision_rules": {
+    "hard": "L'absence de capacité requise empêche l'admission ou le service minimal dans le domaine. L'échec d'un seul substitut borne les alternatives évaluées. Si la substitution réussit, rejeter le caractère dur de la source particulière. Une nécessité au niveau de la capacité commune exige la preuve des conditions de service et la formulation explicite des alternatives recevables.",
+    "accelerator": "Un chemin valide tient le même niveau minimal d'admission et de service sans la source candidate. La source améliore un observable préspecifié au-delà de la marge enregistrée, sous les mêmes conditions.",
+    "context": "Les bras comparables respectent les invariants et les observables restent dans les marges de neutralité enregistrées sur l'intégralité du domaine exercé. Un contraste sans exposition ou sous-informatif laisse le rôle ouvert.",
+    "binding": "Une classification interprétable autorise seulement une proposition à P10 pour l'UID, le port, l'instance et le profil attestés. Toute liaison exige la preuve directe du producteur, de l'autorité, du port, des versions et de l'observable. Une préférence métier qui tranche entre variantes recevables doit être sourcée avant décision."
+  },
+  "new_substantive_scientific_study": false,
+  "human_playtest": false
+}

@@ -1,0 +1,1028 @@
+{
+  "g4_opening": {
+    "id": "EXP-05",
+    "owner": "P06 et P05-I/B/D/G/F/H",
+    "classes": "BLOCKS_SELECTION|BLOCKS_ACTIVATION",
+    "uids": "p02:4480fbe28c4f44fd|p02:37c2eff01b3b7698|p02:e550a13e26388f36|p02:07bfcd3e39a9b432|p02:1296b188d9b5e2a1",
+    "ports": "D.activity | I.capacity | I.practice | B.learning | fournisseur, mandat, équipement, preuve et service",
+    "missing_evidence": "Nécessité ou substituabilité et autorité d’un port candidat. Les 32 ports documentaires restent ouverts individuellement.",
+    "minimal_test": "Pour le port requis, comparer source disponible, absente, substitut valide, perte ou révocation. Mesurer admission, délai et service au même seuil fixé avant essai.",
+    "decision_enabled": "Choisir rôle dur, accélérateur ou contexte pour un arc choisi, puis décider du binding.",
+    "selection_impact": "Bloque seulement la promotion en dépendance dure de l’arc concerné. Garder les items et arcs documentaires candidats.",
+    "premises_cost": "Petit banc par port réellement requis. Consommer la deuxième inscription déjà démontrée.",
+    "proof": "p06:open_ports.jsonl|p06c:composition_report.md|p09:evidence/raw/learning.json"
+  },
+  "g4_matrix": [
+    {
+      "kind": "G2_UID",
+      "id": "p02:4480fbe28c4f44fd",
+      "source_id": "35a:variables:individu.competence_effective[competence]",
+      "layer": "individu",
+      "catalogue": "KEEP_PROTECTED",
+      "selection_final": "False",
+      "execution": "FIXTURE_PORT_ANCHOR_ONLY",
+      "scientific": "SEE_SCOPED_PARENT_EVIDENCE",
+      "human": "NOT_TESTED_IN_P07_P09",
+      "ports": "B.learning",
+      "tracking": "EXP-05|EXP-07",
+      "g2_ref": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "p09_ref": "edfc153789c692d519543bba7b70b190cb751e46",
+      "requirement": "",
+      "decisions": ""
+    },
+    {
+      "kind": "G2_UID",
+      "id": "p02:37c2eff01b3b7698",
+      "source_id": "arbitrage:new_schema_interfaces:extension.activites_executees[personne]",
+      "layer": "commun",
+      "catalogue": "R_DEPENDENCY_RETAIN",
+      "selection_final": "False",
+      "execution": "FIXTURE_PORT_ANCHOR_ONLY",
+      "scientific": "SEE_SCOPED_PARENT_EVIDENCE",
+      "human": "NOT_TESTED_IN_P07_P09",
+      "ports": "D.activity|I.practice",
+      "tracking": "EXP-03|EXP-05|EXP-09A",
+      "g2_ref": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "p09_ref": "edfc153789c692d519543bba7b70b190cb751e46",
+      "requirement": "",
+      "decisions": ""
+    },
+    {
+      "kind": "G2_UID",
+      "id": "p02:e550a13e26388f36",
+      "source_id": "35i:candidate:line282:1",
+      "layer": "layer_unspecified",
+      "catalogue": "A_TECH_CANDIDATE",
+      "selection_final": "False",
+      "execution": "NO_NEW_RUNTIME_COVERAGE",
+      "scientific": "SEE_SCOPED_PARENT_EVIDENCE",
+      "human": "NOT_TESTED_IN_P07_P09",
+      "ports": "",
+      "tracking": "EXP-05",
+      "g2_ref": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "p09_ref": "edfc153789c692d519543bba7b70b190cb751e46",
+      "requirement": "",
+      "decisions": ""
+    },
+    {
+      "kind": "G2_UID",
+      "id": "p02:07bfcd3e39a9b432",
+      "source_id": "35i:candidate:line286:1",
+      "layer": "layer_unspecified",
+      "catalogue": "A_TECH_CANDIDATE",
+      "selection_final": "False",
+      "execution": "NO_NEW_RUNTIME_COVERAGE",
+      "scientific": "SEE_SCOPED_PARENT_EVIDENCE",
+      "human": "NOT_TESTED_IN_P07_P09",
+      "ports": "",
+      "tracking": "EXP-05",
+      "g2_ref": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "p09_ref": "edfc153789c692d519543bba7b70b190cb751e46",
+      "requirement": "",
+      "decisions": ""
+    },
+    {
+      "kind": "G2_UID",
+      "id": "p02:1296b188d9b5e2a1",
+      "source_id": "35i:candidate:line286:1:accelerators:1",
+      "layer": "commun",
+      "catalogue": "A_DEFER_BINDING_NOT_DELETE",
+      "selection_final": "False",
+      "execution": "NO_NEW_RUNTIME_COVERAGE",
+      "scientific": "SEE_SCOPED_PARENT_EVIDENCE",
+      "human": "NOT_TESTED_IN_P07_P09",
+      "ports": "",
+      "tracking": "EXP-05",
+      "g2_ref": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "p09_ref": "edfc153789c692d519543bba7b70b190cb751e46",
+      "requirement": "",
+      "decisions": ""
+    }
+  ],
+  "g4_ratifications": [
+    {
+      "local_id": "G4-D02",
+      "alias": "P09-v1-D02",
+      "requirement": "E1 E5 E8 E9 E10 / Q2 Q5 Q13",
+      "subject": "Nouvelle inscription et pratique unique",
+      "scope": "Ports D, I/B et P06 dans le circuit épinglé, comme application de P06-D05.",
+      "decision": "Pour une deuxième pratique, exiger une inscription versionnée et effective et un reçu unique d’activité. Préserver la distinction option, inscription, pratique, compétence et service.",
+      "alternatives": [
+        "Nouvelle inscription effective et occurrence unique admises.",
+        "Vue d’éligibilité seule, version périmée, révocation ou doublon écartés comme admission effective."
+      ],
+      "criteria": "Refus des quatre témoins négatifs, aucune répétition d’effet. Admission effective et franchissement du seuil du banc.",
+      "result": "Score rationnel 1/2 → 2/3 dans le bras valide, service admis au seuil 2/3 de la fixture.",
+      "limits": "Seuil, module de progression et fournisseurs d’instance propres au banc. Aucune calibration empirique.",
+      "revision": "Pratique accordée sans inscription effective, effet absent à paramètres fixes, ou autre contrat propriétaire démontrant les mêmes garanties.",
+      "reversibility": "Faible pour l’adaptateur si les versions, occurrences et mesures historiques restent lisibles.",
+      "simulation": "Sépare le droit, le temps et la compétence, maintient un causal parent observable.",
+      "game": "Une place ou une option affichée ne consomme pas le temps de pratique et le progrès reste explicable.",
+      "parents": [
+        "P05-J-D03",
+        "P05-J-D06",
+        "P06-D05"
+      ],
+      "uids": [
+        "p02:4480fbe28c4f44fd",
+        "p02:37c2eff01b3b7698"
+      ],
+      "ports": [
+        "D.activity",
+        "I.capacity",
+        "I.practice",
+        "B.learning",
+        "enrolled_place"
+      ],
+      "proof": [
+        [
+          "p09",
+          "handoffs/P10.json"
+        ],
+        [
+          "p09",
+          "evidence/raw/learning.json"
+        ],
+        [
+          "p09",
+          "invariant_receipts.json"
+        ],
+        [
+          "p06",
+          "decision_register.jsonl"
+        ]
+      ]
+    },
+    {
+      "local_id": "G4-D05",
+      "alias": "G4-CAND-COUV",
+      "requirement": "E2 E6 E9 E10 E11 / Q2 Q5 Q8 Q11 Q14",
+      "subject": "Inventaire, sélection, exécution et témoin joueur",
+      "scope": "Index G4 et relais P11; qualification par UID, port, instance, profil et observable.",
+      "decision": "Séparer provenance/inventaire, disposition du catalogue, qualification d’exécution, validation scientifique et témoin joueur. Toute revendication d’exécution exige un témoin direct du producteur, de l’autorité, du port et de l’observable. Toute revendication jouable exige un contraste incarné admissible.",
+      "alternatives": [
+        "Qualification orthogonale adoptée.",
+        "Propagation de couverture par couche, proximité, score ou nombre de contrôles écartée.",
+        "Maintien sélectionnable ou différé avec blocage enregistré lorsqu’une preuve d’instance manque."
+      ],
+      "criteria": "Pas de perte d’UID, traçabilité explicite, preuve dans le domaine, autorisation et témoin exigés pour une revendication positive.",
+      "result": "3 632 UID dont 158 protégés et 19 ancrages de fixture. G2 v2 reste le parent.",
+      "limits": "Décision d’indexation et de validation; aucun changement d’identité, de valeur ou de disposition P11.",
+      "revision": "Une preuve directe ou une décision de source justifie une mise à jour versionnée de l’axe concerné.",
+      "reversibility": "Faible avec colonnes orthogonales et historique. Toute fusion requiert une preuve d’équivalence et une table de passage.",
+      "simulation": "Empêche d’installer une autorité, une loi ou une conservation sur preuve documentaire seule.",
+      "game": "Évite de déduire une affordance jouable d’une proximité de schéma ou d’une métrique de harnais.",
+      "parents": [
+        "P01-A02",
+        "P01-A11",
+        "P01-A14",
+        "P05-J-D06"
+      ],
+      "uids": [],
+      "ports": [
+        "index G2/port/instance",
+        "validation_matrix"
+      ],
+      "proof": [
+        [
+          "p09",
+          "coverage_by_item.csv"
+        ],
+        [
+          "p09",
+          "coverage_by_layer.csv"
+        ],
+        [
+          "g2",
+          "gate_receipt.json"
+        ],
+        [
+          "g1r",
+          "decision_register.jsonl"
+        ]
+      ]
+    }
+  ],
+  "g2_contracts": {
+    "p02:4480fbe28c4f44fd": [
+      {
+        "line": 147,
+        "layer": "individu",
+        "record": {
+          "uid": "p02:4480fbe28c4f44fd",
+          "source_id": "35a:variables:individu.competence_effective[competence]",
+          "kind": "schema_variable",
+          "semantic_type": "relation_or_record",
+          "layer": "individu",
+          "scope": "individu",
+          "source_locator": "table_passage_693.csv / https://app.notion.com/p/43470f92670b8171997bd8055b3c7460",
+          "source_family": "stocks_materiels_et_engagements",
+          "domain": "[0,1] par compétence et protocole de tâches, maîtrise latente de conception ; performances mesurées et modèle de mesure conservés séparément.",
+          "domain_evidence": "historical 158 selected domain",
+          "original_domain": "S_competence ordonné",
+          "dimension_candidate": "dimensionless_or_probability",
+          "shape_candidate": "scalar_or_other",
+          "index_tokens": [
+            "[competence]"
+          ],
+          "authority_original": "canonique",
+          "authority_candidate": "canonique",
+          "owner_candidate": "identified relation/record with parties and interval ; source indices [competence] ; logical owner per key and valid interval",
+          "horizon": "États lus au début de la transition, états antérieurs conservés pour mémoire; vues calculées depuis sources du même instant. Boucles physiologiques couplées résolues ensemble, pas par dépendance arbitraire à l’ordre des colonnes.",
+          "preconditions": "type, owner, admissibility and source scope; specific guard from mechanism contract",
+          "effect_candidates": [
+            "p02:205641b910130500",
+            "p02:9b0851cea754b0b1",
+            "p02:faddf2f917122b8c",
+            "p02:20098f17cd7371c1",
+            "p02:311369f1cd4d1c7d",
+            "p02:11648d65f8af8590",
+            "p02:d4320f7a55dbe4fc",
+            "p02:d435997a55df0551",
+            "p02:d42b877a55d69236",
+            "p02:d42e8f7a55d8d5a5",
+            "p02:d42e8e7a55d8d3f2"
+          ],
+          "parents": [
+            "p02:205641b910130500",
+            "p02:9b0851cea754b0b1",
+            "p02:4a125bdcef652a7b",
+            "p02:0ddbc1aab64bd87b",
+            "p02:37c2eff01b3b7698",
+            "p02:48df6d526ee93b1d",
+            "p02:57ea7bed56e0643a",
+            "p02:53685b92bc95b0e3",
+            "p02:c327f7413d0a40e8",
+            "p02:82ebeee0068e4859",
+            "p02:e1ec3bf5885e4e93",
+            "p02:979224b8110e7840",
+            "p02:02c383b375be6d3f",
+            "p02:f5bb91e54492b548",
+            "p02:49108dc08e991dfa",
+            "p02:30284561cdd1ee7b",
+            "p02:205641b910130500",
+            "p02:9b0851cea754b0b1",
+            "p02:4a125bdcef652a7b",
+            "p02:0ddbc1aab64bd87b",
+            "p02:37c2eff01b3b7698",
+            "p02:48df6d526ee93b1d",
+            "p02:57ea7bed56e0643a",
+            "p02:53685b92bc95b0e3",
+            "p02:37c2eff01b3b7698",
+            "p02:0ddbc1aab64bd87b",
+            "p02:30284561cdd1ee7b",
+            "p02:49108dc08e991dfa",
+            "p02:53685b92bc95b0e3",
+            "p02:57ea7bed56e0643a",
+            "p02:4a125bdcef652a7b",
+            "p02:48df6d526ee93b1d",
+            "p02:205641b910130500",
+            "p02:9b0851cea754b0b1",
+            "p02:311369f1cd4d1c7d",
+            "p02:d435997a55df0551"
+          ],
+          "mechanism_families": [
+            "M02",
+            "M12",
+            "M13"
+          ],
+          "typed_mechanism_roles": [
+            {
+              "mechanism": "M02",
+              "role": "R"
+            },
+            {
+              "mechanism": "M12",
+              "role": "R"
+            },
+            {
+              "mechanism": "M12",
+              "role": "W"
+            },
+            {
+              "mechanism": "M22",
+              "role": "R"
+            },
+            {
+              "mechanism": "M34",
+              "role": "R"
+            },
+            {
+              "mechanism": "M35",
+              "role": "R"
+            }
+          ],
+          "initialization": "observée/estimée ou reconstruite conditionnellement; provenance à renseigner",
+          "selection_candidate": "R_PROTECTED_BASELINE",
+          "justification": "D02 historical decision and full 158 record protected. Preserve original and selected authority, no P02 change.",
+          "proofs": {
+            "baseline": "D02",
+            "baseline_ref": "individu.competence_effective[competence]",
+            "baseline_validation": "Décision de conception maintenant; coefficients, adéquation empirique, incidence et exécution non validés.",
+            "decision_status": "retenue_conception_non_implementee",
+            "empirical_validation": "non_effectuee",
+            "incidence_validation": "temoin_execution_requis_non_execute",
+            "source_domain": "exact_original_CSV",
+            "source_validation": "non_testee",
+            "source_origin": "E"
+          },
+          "discriminating_test": "Ablater un intrant limitant à compétence égale : la conversion ne peut plus fournir le lot.",
+          "alternatives": [
+            "retain independent identity",
+            "specialization/composition if distinct effects",
+            "derive only if producer and equivalence proven",
+            "defer with explicit condition"
+          ],
+          "open_issues": [],
+          "selection_final": false
+        }
+      }
+    ],
+    "p02:37c2eff01b3b7698": [
+      {
+        "line": 140,
+        "layer": "commun",
+        "record": {
+          "uid": "p02:37c2eff01b3b7698",
+          "source_id": "arbitrage:new_schema_interfaces:extension.activites_executees[personne]",
+          "kind": "extension_schema",
+          "semantic_type": "state_or_semantic_candidate",
+          "layer": "commun",
+          "scope": "transversal (six layers where instance roles bind)",
+          "source_locator": "data/catalogue/registre_individu_arbitre.json#new_schema_interfaces / https://app.notion.com/p/43470f92670b8171997bd8055b3c7460",
+          "source_family": null,
+          "domain": "Épisodes réellement exécutés : acteur, action, ressource, début, fin, résultats, provenance",
+          "domain_evidence": "source row (shared domain if several fields)",
+          "original_domain": null,
+          "dimension_candidate": "unit_unbound",
+          "shape_candidate": "scalar_or_other",
+          "index_tokens": [
+            "[personne]"
+          ],
+          "authority_original": "canonique",
+          "authority_candidate": "canonique",
+          "owner_candidate": "explicit bearer/owner binding required for transversal interface ; source indices [personne] ; logical owner per key and valid interval",
+          "horizon": "versioned state/occurrence; temporal contract to bind",
+          "preconditions": "type, owner, admissibility and source scope; specific guard from mechanism contract",
+          "effect_candidates": [
+            "p02:9b0851cea754b0b1",
+            "p02:e63a10c86e0394b8",
+            "p02:5ec26a0f20c21ebf",
+            "p02:1eeaf05d4af0603e",
+            "p02:a818fef90ed5b11f",
+            "p02:e8252bf55b754034",
+            "p02:8d442ff8da7b3312",
+            "p02:893438b199306b37",
+            "p02:f270d8c30422eb47",
+            "p02:629f766241361774",
+            "p02:32c4273c85d96186",
+            "p02:4480fbe28c4f44fd",
+            "p02:48df6d526ee93b1d",
+            "p02:08b560e3d3140b09",
+            "p02:93c6332590cc7990",
+            "p02:010012a44a0a0434",
+            "p02:311264a54ddaa297",
+            "p02:0ddbc1aab64bd87b",
+            "p02:36ad5fdc8523fd26",
+            "p02:82f3f91f18554ed5",
+            "p02:83bdc72d9236e488",
+            "p02:612dddc245d8e927",
+            "p02:28d2510baded592e",
+            "p02:731fae1660fcdf67",
+            "p02:c2a0600013e58097",
+            "p02:78c7acf54dc43c54",
+            "p02:3e4171671302bd11",
+            "p02:9e6699b6f2c5cc26",
+            "p02:4480fbe28c4f44fd",
+            "p02:f270d8c30422eb47",
+            "p02:e63a10c86e0394b8",
+            "p02:5ec26a0f20c21ebf",
+            "p02:1eeaf05d4af0603e",
+            "p02:a818fef90ed5b11f",
+            "p02:e8252bf55b754034",
+            "p02:8d442ff8da7b3312",
+            "p02:4480fbe28c4f44fd",
+            "p02:f270d8c30422eb47",
+            "p02:e63a10c86e0394b8",
+            "p02:5ec26a0f20c21ebf",
+            "p02:1eeaf05d4af0603e",
+            "p02:a818fef90ed5b11f",
+            "p02:e8252bf55b754034",
+            "p02:8d442ff8da7b3312",
+            "p02:d42e887a55d8c9c0"
+          ],
+          "parents": [
+            "p02:e7f1ff88abbdfe9c",
+            "p02:95432617535d556a",
+            "p02:78d7ad7d62cce2dc",
+            "p02:c327f7413d0a40e8",
+            "p02:d432127a55dbea15",
+            "p02:d435997a55df0551",
+            "p02:d42b877a55d69236",
+            "p02:d42e8f7a55d8d5a5"
+          ],
+          "mechanism_families": [],
+          "typed_mechanism_roles": [
+            {
+              "mechanism": "M01",
+              "role": "W"
+            },
+            {
+              "mechanism": "M12",
+              "role": "W"
+            },
+            {
+              "mechanism": "M22",
+              "role": "W"
+            },
+            {
+              "mechanism": "M33",
+              "role": "R"
+            },
+            {
+              "mechanism": "M34",
+              "role": "W"
+            }
+          ],
+          "initialization": null,
+          "selection_candidate": "R_DEPENDENCY_RETAIN",
+          "justification": "Reverse reachability from protected baseline or explicit M candidate contract; dependency closure is structural, not proof of causal necessity.",
+          "proofs": {
+            "source": "declared source item",
+            "empirical": "not established"
+          },
+          "discriminating_test": "À besoin égal, supprimer le droit ou le lot : consommation refusée, pas de création de matière.",
+          "alternatives": [
+            "retain independent identity",
+            "specialization/composition if distinct effects",
+            "derive only if producer and equivalence proven",
+            "defer with explicit condition"
+          ],
+          "open_issues": [],
+          "selection_final": false
+        }
+      }
+    ],
+    "p02:e550a13e26388f36": [
+      {
+        "line": 258,
+        "layer": "unscoped",
+        "record": {
+          "uid": "p02:e550a13e26388f36",
+          "source_id": "35i:candidate:line282:1",
+          "kind": "technology_or_arc_candidate",
+          "semantic_type": "technology",
+          "layer": null,
+          "scope": "instance scope open",
+          "source_locator": "35i:282",
+          "source_family": null,
+          "domain": null,
+          "domain_evidence": "A_DOMAIN_NOT_EXPLICIT",
+          "original_domain": null,
+          "dimension_candidate": "unit_unbound",
+          "shape_candidate": "unknown",
+          "index_tokens": [],
+          "authority_original": null,
+          "authority_candidate": null,
+          "owner_candidate": "explicit bearer/owner binding required for transversal interface ; logical owner per key and valid interval",
+          "horizon": "versioned state/occurrence; temporal contract to bind",
+          "preconditions": "type, owner, admissibility and source scope; specific guard from mechanism contract",
+          "effect_candidates": [],
+          "parents": [
+            "p02:530816831921809e",
+            "p02:01ec15fe0a1cea05"
+          ],
+          "mechanism_families": [],
+          "typed_mechanism_roles": [],
+          "initialization": null,
+          "selection_candidate": "A_TECH_CANDIDATE",
+          "justification": "Technology or research context retained for P06; discovery, validation, capacity and adoption distinct.",
+          "proofs": {
+            "source": "declared source item",
+            "empirical": "not established"
+          },
+          "discriminating_test": "Compare source scope/domain, bearer and candidate effects; remove item at fixed admissible fixture, keep all other ports; absence of observed effect is not proof of irrelevance.",
+          "alternatives": [
+            "retain independent identity",
+            "specialization/composition if distinct effects",
+            "derive only if producer and equivalence proven",
+            "defer with explicit condition"
+          ],
+          "open_issues": [
+            "AUTHORITY_CLASSIFICATION_OPEN"
+          ],
+          "selection_final": false
+        }
+      }
+    ],
+    "p02:07bfcd3e39a9b432": [
+      {
+        "line": 262,
+        "layer": "unscoped",
+        "record": {
+          "uid": "p02:07bfcd3e39a9b432",
+          "source_id": "35i:candidate:line286:1",
+          "kind": "technology_or_arc_candidate",
+          "semantic_type": "technology",
+          "layer": null,
+          "scope": "instance scope open",
+          "source_locator": "35i:286",
+          "source_family": null,
+          "domain": null,
+          "domain_evidence": "A_DOMAIN_NOT_EXPLICIT",
+          "original_domain": null,
+          "dimension_candidate": "unit_unbound",
+          "shape_candidate": "unknown",
+          "index_tokens": [],
+          "authority_original": null,
+          "authority_candidate": null,
+          "owner_candidate": "explicit bearer/owner binding required for transversal interface ; logical owner per key and valid interval",
+          "horizon": "versioned state/occurrence; temporal contract to bind",
+          "preconditions": "type, owner, admissibility and source scope; specific guard from mechanism contract",
+          "effect_candidates": [],
+          "parents": [
+            "p02:c3f3ad10b1216e42",
+            "p02:1296b188d9b5e2a1"
+          ],
+          "mechanism_families": [],
+          "typed_mechanism_roles": [],
+          "initialization": null,
+          "selection_candidate": "A_TECH_CANDIDATE",
+          "justification": "Technology or research context retained for P06; discovery, validation, capacity and adoption distinct.",
+          "proofs": {
+            "source": "declared source item",
+            "empirical": "not established"
+          },
+          "discriminating_test": "Compare source scope/domain, bearer and candidate effects; remove item at fixed admissible fixture, keep all other ports; absence of observed effect is not proof of irrelevance.",
+          "alternatives": [
+            "retain independent identity",
+            "specialization/composition if distinct effects",
+            "derive only if producer and equivalence proven",
+            "defer with explicit condition"
+          ],
+          "open_issues": [
+            "AUTHORITY_CLASSIFICATION_OPEN"
+          ],
+          "selection_final": false
+        }
+      }
+    ],
+    "p02:1296b188d9b5e2a1": [
+      {
+        "line": 804,
+        "layer": "commun",
+        "record": {
+          "uid": "p02:1296b188d9b5e2a1",
+          "source_id": "35i:candidate:line286:1:accelerators:1",
+          "kind": "technology_prerequisite_port",
+          "semantic_type": "data_port",
+          "layer": "commun",
+          "scope": "transversal (six layers where instance roles bind)",
+          "source_locator": "35i:286",
+          "source_family": null,
+          "domain": "Automatisation portuaire (ARC-T-012), traçage des flux",
+          "domain_evidence": "A_DOMAIN_NOT_EXPLICIT",
+          "original_domain": null,
+          "dimension_candidate": "area",
+          "shape_candidate": "scalar_or_other",
+          "index_tokens": [],
+          "authority_original": null,
+          "authority_candidate": null,
+          "owner_candidate": "explicit bearer/owner binding required for transversal interface ; logical owner per key and valid interval",
+          "horizon": "versioned state/occurrence; temporal contract to bind",
+          "preconditions": "type, owner, admissibility and source scope; specific guard from mechanism contract",
+          "effect_candidates": [
+            "p02:07bfcd3e39a9b432"
+          ],
+          "parents": [],
+          "mechanism_families": [],
+          "typed_mechanism_roles": [],
+          "initialization": null,
+          "selection_candidate": "A_DEFER_BINDING_NOT_DELETE",
+          "justification": "Explicit unresolved source/reference/field; preserve original and test binding before selection.",
+          "proofs": {
+            "source": "declared source item",
+            "empirical": "not established"
+          },
+          "discriminating_test": "Distinguish hard necessary physical condition from soft organizational accelerator; removal/substitution experiment P06.",
+          "alternatives": [
+            "retain independent identity",
+            "specialization/composition if distinct effects",
+            "derive only if producer and equivalence proven",
+            "defer with explicit condition"
+          ],
+          "open_issues": [
+            "AUTHORITY_CLASSIFICATION_OPEN",
+            "NAMED_CAPABILITY_AND_LOGICAL_FORM_OPEN"
+          ],
+          "selection_final": false
+        }
+      }
+    ]
+  },
+  "p06_documentary_port_count": 32,
+  "p06_named_technology_ports": [
+    {
+      "authority_key": null,
+      "binding": null,
+      "condition": "opération pilotée et mesurée dans sa fenêtre",
+      "documentary_label": "Calculateurs embarqués, capteurs, asservissements",
+      "enforce_runtime": false,
+      "missing": "répétabilité et fonctionnement dégradé",
+      "owner": "F atelier | H état de l’actif",
+      "relationship": "candidate_prerequisite_port",
+      "representation": "graphe de cellule",
+      "source": "35i:282",
+      "status": "OPEN",
+      "technology_uid": "p02:e550a13e26388f36",
+      "temporal": "mise en service et série",
+      "uid": "p02:530816831921809e",
+      "unit": "pièces/heure; tolérance"
+    },
+    {
+      "authority_key": null,
+      "binding": null,
+      "condition": "vision ou matériaux propres à la tâche",
+      "documentary_label": "Vision artificielle (ARC-T-011), matériaux légers",
+      "enforce_runtime": false,
+      "missing": "coût et qualité à tâche fixée",
+      "owner": "F intégrateur | H entretien",
+      "relationship": "candidate_accelerator_port",
+      "representation": "variante d’atelier",
+      "source": "35i:282",
+      "status": "OPEN",
+      "technology_uid": "p02:e550a13e26388f36",
+      "temporal": "essais de série",
+      "uid": "p02:01ec15fe0a1cea05",
+      "unit": "temps de cycle; fraction de rebut"
+    },
+    {
+      "authority_key": null,
+      "binding": null,
+      "condition": "interfaces compatibles et manutention effective",
+      "documentary_label": "Standardisation des unités (normes versionnées), grues, calculateurs de dispatch",
+      "enforce_runtime": false,
+      "missing": "compatibilités et congestion",
+      "owner": "H garde et passage | F réservation | G normes",
+      "relationship": "candidate_prerequisite_port",
+      "representation": "graphe de terminal",
+      "source": "35i:286",
+      "status": "OPEN",
+      "technology_uid": "p02:07bfcd3e39a9b432",
+      "temporal": "réservation, transfert et arrivée",
+      "uid": "p02:c3f3ad10b1216e42",
+      "unit": "conteneurs/heure; tonnes; créneaux"
+    },
+    {
+      "authority_key": null,
+      "binding": null,
+      "condition": "automatisation et traçage conditionnels",
+      "documentary_label": "Automatisation portuaire (ARC-T-012), traçage des flux",
+      "enforce_runtime": false,
+      "missing": "effet isolé sous interruption et congestion",
+      "owner": "H terminal | F exploitant",
+      "relationship": "candidate_accelerator_port",
+      "representation": "journal de garde",
+      "source": "35i:286",
+      "status": "OPEN",
+      "technology_uid": "p02:07bfcd3e39a9b432",
+      "temporal": "obligation engagée et transferts",
+      "uid": "p02:1296b188d9b5e2a1",
+      "unit": "fraction traçable; durée"
+    }
+  ],
+  "p06_additional_open_entry": {
+    "evidence": "bounded_v2_follow_on_witness",
+    "missing": "typed instance and competence validity rule",
+    "owner": "P05-I/P05-B",
+    "source": "P05-J-OPEN-I-FOLLOW-ON",
+    "status": "OPEN_PRODUCTION",
+    "uid": "p02:4480fbe28c4f44fd"
+  },
+  "p11_ports": [
+    {
+      "definition": {
+        "authority_key": null,
+        "binding": null,
+        "condition": "opération pilotée et mesurée dans sa fenêtre",
+        "documentary_label": "Calculateurs embarqués, capteurs, asservissements",
+        "enforce_runtime": false,
+        "missing": "répétabilité et fonctionnement dégradé",
+        "owner": "F atelier | H état de l’actif",
+        "relationship": "candidate_prerequisite_port",
+        "representation": "graphe de cellule",
+        "source": "35i:282",
+        "status": "OPEN",
+        "technology_uid": "p02:e550a13e26388f36",
+        "temporal": "mise en service et série",
+        "uid": "p02:530816831921809e",
+        "unit": "pièces/heure; tolérance"
+      },
+      "evidence": {
+        "commit": "13af7527701d9631759e9b4001c3ad802fedf6ab",
+        "data_row": 23,
+        "path": "audit/evidence/lh-run-P06-v2-2026-12-19/open_ports.jsonl"
+      },
+      "id": "P06:23",
+      "instance_binding": "OPEN",
+      "production_commit": null,
+      "qualification": "DOCUMENTED_OPEN",
+      "role": "OWNER_OR_INPUT_OPEN"
+    },
+    {
+      "definition": {
+        "authority_key": null,
+        "binding": null,
+        "condition": "vision ou matériaux propres à la tâche",
+        "documentary_label": "Vision artificielle (ARC-T-011), matériaux légers",
+        "enforce_runtime": false,
+        "missing": "coût et qualité à tâche fixée",
+        "owner": "F intégrateur | H entretien",
+        "relationship": "candidate_accelerator_port",
+        "representation": "variante d’atelier",
+        "source": "35i:282",
+        "status": "OPEN",
+        "technology_uid": "p02:e550a13e26388f36",
+        "temporal": "essais de série",
+        "uid": "p02:01ec15fe0a1cea05",
+        "unit": "temps de cycle; fraction de rebut"
+      },
+      "evidence": {
+        "commit": "13af7527701d9631759e9b4001c3ad802fedf6ab",
+        "data_row": 24,
+        "path": "audit/evidence/lh-run-P06-v2-2026-12-19/open_ports.jsonl"
+      },
+      "id": "P06:24",
+      "instance_binding": "OPEN",
+      "production_commit": null,
+      "qualification": "DOCUMENTED_OPEN",
+      "role": "OWNER_OR_INPUT_OPEN"
+    },
+    {
+      "definition": {
+        "authority_key": null,
+        "binding": null,
+        "condition": "interfaces compatibles et manutention effective",
+        "documentary_label": "Standardisation des unités (normes versionnées), grues, calculateurs de dispatch",
+        "enforce_runtime": false,
+        "missing": "compatibilités et congestion",
+        "owner": "H garde et passage | F réservation | G normes",
+        "relationship": "candidate_prerequisite_port",
+        "representation": "graphe de terminal",
+        "source": "35i:286",
+        "status": "OPEN",
+        "technology_uid": "p02:07bfcd3e39a9b432",
+        "temporal": "réservation, transfert et arrivée",
+        "uid": "p02:c3f3ad10b1216e42",
+        "unit": "conteneurs/heure; tonnes; créneaux"
+      },
+      "evidence": {
+        "commit": "13af7527701d9631759e9b4001c3ad802fedf6ab",
+        "data_row": 31,
+        "path": "audit/evidence/lh-run-P06-v2-2026-12-19/open_ports.jsonl"
+      },
+      "id": "P06:31",
+      "instance_binding": "OPEN",
+      "production_commit": null,
+      "qualification": "DOCUMENTED_OPEN",
+      "role": "OWNER_OR_INPUT_OPEN"
+    },
+    {
+      "definition": {
+        "authority_key": null,
+        "binding": null,
+        "condition": "automatisation et traçage conditionnels",
+        "documentary_label": "Automatisation portuaire (ARC-T-012), traçage des flux",
+        "enforce_runtime": false,
+        "missing": "effet isolé sous interruption et congestion",
+        "owner": "H terminal | F exploitant",
+        "relationship": "candidate_accelerator_port",
+        "representation": "journal de garde",
+        "source": "35i:286",
+        "status": "OPEN",
+        "technology_uid": "p02:07bfcd3e39a9b432",
+        "temporal": "obligation engagée et transferts",
+        "uid": "p02:1296b188d9b5e2a1",
+        "unit": "fraction traçable; durée"
+      },
+      "evidence": {
+        "commit": "13af7527701d9631759e9b4001c3ad802fedf6ab",
+        "data_row": 32,
+        "path": "audit/evidence/lh-run-P06-v2-2026-12-19/open_ports.jsonl"
+      },
+      "id": "P06:32",
+      "instance_binding": "OPEN",
+      "production_commit": null,
+      "qualification": "DOCUMENTED_OPEN",
+      "role": "OWNER_OR_INPUT_OPEN"
+    }
+  ],
+  "p11_edges": [
+    {
+      "causal_validated": "false",
+      "edge_id": "g2:edge:d8782e7f47e9052440d6f9ad",
+      "from_uid": "p02:530816831921809e",
+      "locator": {
+        "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+        "data_row": 12578,
+        "path": "audit/P02/v2/dependency_edges.csv"
+      },
+      "phase_g5": "TEMPORAL_OR_BINDING_CANDIDATE",
+      "proof": "unresolved_named_capability",
+      "runtime_production": "NOT_PROVEN",
+      "selection_force": "NONE_WITHOUT_SCOPED_OWNER_CONTRACT",
+      "source": "35i:282",
+      "temporal": "before_eligibility_or_rate",
+      "temporal_roles_g1r": [],
+      "to_uid": "p02:e550a13e26388f36",
+      "type": "candidate_prerequisite_port"
+    },
+    {
+      "causal_validated": "false",
+      "edge_id": "g2:edge:636e539f6f961ddfb97b5f75",
+      "from_uid": "p02:01ec15fe0a1cea05",
+      "locator": {
+        "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+        "data_row": 12579,
+        "path": "audit/P02/v2/dependency_edges.csv"
+      },
+      "phase_g5": "TEMPORAL_OR_BINDING_CANDIDATE",
+      "proof": "unresolved_named_capability",
+      "runtime_production": "NOT_PROVEN",
+      "selection_force": "NONE_WITHOUT_SCOPED_OWNER_CONTRACT",
+      "source": "35i:282",
+      "temporal": "before_eligibility_or_rate",
+      "temporal_roles_g1r": [],
+      "to_uid": "p02:e550a13e26388f36",
+      "type": "candidate_accelerator_port"
+    },
+    {
+      "causal_validated": "false",
+      "edge_id": "g2:edge:ee4a1ecbe7ff4bb7669c7929",
+      "from_uid": "p02:c3f3ad10b1216e42",
+      "locator": {
+        "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+        "data_row": 12586,
+        "path": "audit/P02/v2/dependency_edges.csv"
+      },
+      "phase_g5": "TEMPORAL_OR_BINDING_CANDIDATE",
+      "proof": "unresolved_named_capability",
+      "runtime_production": "NOT_PROVEN",
+      "selection_force": "NONE_WITHOUT_SCOPED_OWNER_CONTRACT",
+      "source": "35i:286",
+      "temporal": "before_eligibility_or_rate",
+      "temporal_roles_g1r": [],
+      "to_uid": "p02:07bfcd3e39a9b432",
+      "type": "candidate_prerequisite_port"
+    },
+    {
+      "causal_validated": "false",
+      "edge_id": "g2:edge:15a0f8ddf85761ce647b448d",
+      "from_uid": "p02:1296b188d9b5e2a1",
+      "locator": {
+        "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+        "data_row": 12587,
+        "path": "audit/P02/v2/dependency_edges.csv"
+      },
+      "phase_g5": "TEMPORAL_OR_BINDING_CANDIDATE",
+      "proof": "unresolved_named_capability",
+      "runtime_production": "NOT_PROVEN",
+      "selection_force": "NONE_WITHOUT_SCOPED_OWNER_CONTRACT",
+      "source": "35i:286",
+      "temporal": "before_eligibility_or_rate",
+      "temporal_roles_g1r": [],
+      "to_uid": "p02:07bfcd3e39a9b432",
+      "type": "candidate_accelerator_port"
+    }
+  ],
+  "p11_blocked_items": [
+    {
+      "id": "p02:4480fbe28c4f44fd",
+      "uid": "p02:4480fbe28c4f44fd",
+      "block_kind": "PRODUCTION_BOUNDARY_OPEN",
+      "selection": "DEPENDENCY",
+      "owner": "identified relation/record with parties and interval ; source indices [competence] ; logical owner per key and valid interval",
+      "premise": "Conserver l'identité, l'autorité et la définition protégées par P01-D02.",
+      "test": "\"Ablater un intrant limitant à compétence égale : la conversion ne peut plus fournir le lot.\"",
+      "next_task": "EXP-05|EXP-07",
+      "source": "{\"commit\": \"94fd654febe73f0c54c094fbd17e37aec80f8662\", \"key\": \"p02:4480fbe28c4f44fd\", \"path\": \"audit/P02/v2/item_contracts/individu.jsonl\"}"
+    },
+    {
+      "id": "p02:37c2eff01b3b7698",
+      "uid": "p02:37c2eff01b3b7698",
+      "block_kind": "PRODUCTION_BOUNDARY_OPEN",
+      "selection": "INDISPENSABLE",
+      "owner": "explicit bearer/owner binding required for transversal interface ; source indices [personne] ; logical owner per key and valid interval",
+      "premise": "Contrat nécessaire au parcours retenu dans le profil proposé. L'ancrage en banc conserve sa portée.",
+      "test": "\"À besoin égal, supprimer le droit ou le lot : consommation refusée, pas de création de matière.\"",
+      "next_task": "EXP-03|EXP-05|EXP-09A",
+      "source": "{\"commit\": \"94fd654febe73f0c54c094fbd17e37aec80f8662\", \"key\": \"p02:37c2eff01b3b7698\", \"path\": \"audit/P02/v2/item_contracts/commun.jsonl\"}"
+    },
+    {
+      "id": "p02:e550a13e26388f36",
+      "uid": "p02:e550a13e26388f36",
+      "block_kind": "PRODUCTION_BOUNDARY_OPEN",
+      "selection": "OPTIONAL",
+      "owner": "explicit bearer/owner binding required for transversal interface ; logical owner per key and valid interval",
+      "premise": "AUTHORITY_CLASSIFICATION_OPEN",
+      "test": "\"Compare source scope/domain, bearer and candidate effects; remove item at fixed admissible fixture, keep all other ports; absence of observed effect is not proof of irrelevance.\"",
+      "next_task": "EXP-05",
+      "source": "{\"commit\": \"94fd654febe73f0c54c094fbd17e37aec80f8662\", \"key\": \"p02:e550a13e26388f36\", \"path\": \"audit/P02/v2/item_contracts/unscoped.jsonl\"}"
+    },
+    {
+      "id": "p02:07bfcd3e39a9b432",
+      "uid": "p02:07bfcd3e39a9b432",
+      "block_kind": "PRODUCTION_BOUNDARY_OPEN",
+      "selection": "OPTIONAL",
+      "owner": "explicit bearer/owner binding required for transversal interface ; logical owner per key and valid interval",
+      "premise": "AUTHORITY_CLASSIFICATION_OPEN",
+      "test": "\"Compare source scope/domain, bearer and candidate effects; remove item at fixed admissible fixture, keep all other ports; absence of observed effect is not proof of irrelevance.\"",
+      "next_task": "EXP-05",
+      "source": "{\"commit\": \"94fd654febe73f0c54c094fbd17e37aec80f8662\", \"key\": \"p02:07bfcd3e39a9b432\", \"path\": \"audit/P02/v2/item_contracts/unscoped.jsonl\"}"
+    },
+    {
+      "id": "p02:1296b188d9b5e2a1",
+      "uid": "p02:1296b188d9b5e2a1",
+      "block_kind": "BINDING_OPEN",
+      "selection": "DEFERRED",
+      "owner": "explicit bearer/owner binding required for transversal interface ; logical owner per key and valid interval",
+      "premise": "AUTHORITY_CLASSIFICATION_OPEN | NAMED_CAPABILITY_AND_LOGICAL_FORM_OPEN",
+      "test": "\"Distinguish hard necessary physical condition from soft organizational accelerator; removal/substitution experiment P06.\"",
+      "next_task": "EXP-05",
+      "source": "{\"commit\": \"94fd654febe73f0c54c094fbd17e37aec80f8662\", \"key\": \"p02:1296b188d9b5e2a1\", \"path\": \"audit/P02/v2/item_contracts/commun.jsonl\"}"
+    }
+  ],
+  "p05j_open_follow_on": {
+    "consumer": [
+      "P06",
+      "P09"
+    ],
+    "discriminator": "Enchaîner une seconde pratique après mise à jour, refuser une lecture de compétence périmée puis reprendre avec une nouvelle version.",
+    "evidence": "evidence/verification_2026-12-19/linked_port_graph.json",
+    "id": "P05-J-OPEN-I-FOLLOW-ON",
+    "lot": "I/B",
+    "missing": "Nouvelle occurrence d'inscription engageable et fenêtre de validité explicite de la compétence.",
+    "port": "prior_skill_for_follow_on_view / enrolled_place",
+    "uid": "p02:4480fbe28c4f44fd"
+  },
+  "p05j_activity_authority": {
+    "domain": "Épisodes réellement exécutés : acteur, action, ressource, début, fin, résultats, provenance",
+    "fixture_scope": "relevant bounded adapter exists",
+    "instance_bindings": [
+      "I.practice",
+      "D.activity"
+    ],
+    "lot": "D/B/I/Xp",
+    "mechanisms": [
+      "M01",
+      "M12",
+      "M22",
+      "M34"
+    ],
+    "missing_or_test": "Tester exécution concurrente, annulation et copie du même retour.",
+    "owner_candidate": "journal d’activité",
+    "production_owner": null,
+    "production_status": "OPEN_INSTANCE_OR_PROJECTION_POLICY",
+    "role": "PROPOSAL",
+    "rule": "Une exécution attestée et des lecteurs distincts pour temps, retour et apprentissage.",
+    "schema": "extension.activites_executees[personne]",
+    "scope_key": "personne, occurrence",
+    "time": "versioned state/occurrence; temporal contract to bind",
+    "uid": "p02:37c2eff01b3b7698",
+    "unit_candidate": "unit_unbound"
+  },
+  "p05i_decision": {
+    "decision_mode": "LOGICAL_DELEGATION_SCOPED",
+    "evidence": {
+      "groups": [
+        "A05",
+        "rights"
+      ],
+      "path": "results/contracts_raw.json"
+    },
+    "game_justification": "reading, recruiting and licensing remain distinct possible actions",
+    "id": "P05-I-C1-D01",
+    "limits": "No legal regime, probability, royalty rate, competency law or canonical port instance is ratified.",
+    "necessity": "Otherwise an informational observation becomes a right grant or competence write, contradicting external ownership and typed state separation.",
+    "revision_condition": "explicit scoped contrary contract and reproducing counterexample",
+    "scope": "conditional read/instance boundary, not a patent policy or empirical diffusion law",
+    "simulation_justification": "preserve separate information, ability and authority facts",
+    "statement": "Access to a codified document does not supply a legal authorization or a practical competence. P05-I must consume the effective rights/competence snapshots from their external owners; unknown permissions stay OPEN.",
+    "status": "D",
+    "uid_reference": "p02:9825a402461d1733"
+  },
+  "p09_learning_counterexamples": [
+    {
+      "category": "revoked-right",
+      "oracle": {
+        "actual": "practice_unavailable",
+        "expected": "practice_unavailable",
+        "pass": true,
+        "test": "learning/revoked/practice"
+      },
+      "raw": "evidence/raw/learning.json",
+      "section": "learning"
+    }
+  ],
+  "source_scope_note": "Les extraits d'autorité sont des contrats candidats ou des portées de banc. Les versions d'instance EXP-05 restent ouvertes."
+}

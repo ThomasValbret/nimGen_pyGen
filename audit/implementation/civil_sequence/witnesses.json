@@ -1,0 +1,156 @@
+{
+  "inputs": {
+    "sealed_commit": "218da050bf0c65ccf1afaca51d7c3493fe75d5c0",
+    "publication_commit": "d001dfc5dcea3b9fc9e65d136f21263cba75c64e",
+    "sealed_manifest_sha256": "11c97d8841918d05147db1127db391986a5709f6e95ed330f85b0ac1c61f1f23",
+    "sealed_files": {
+      "input_lock.json": "d09fdbad14de812af94a9511afa86ce5d4b9088f928e4f77cac616c8e817cec6",
+      "implementation_dag.json": "7713d10ca11319fdfd8c8d2ee41adf2a4eca37b87260e71df4b484c87161b5be",
+      "catalogue_selected.version.jsonl": "3c51078b351a6d2e3c5bbfd92f70417c0e6146f186816ec07122c6a9bead1003",
+      "ports.jsonl": "2db296bf6c8732a42d216ef55d64fc9a10cefa0a3b220091183dbdb5f575f26a",
+      "decisions.jsonl": "a6fd80783ee734b94d1ea1980a069f2387563f6f0d47e6d4d211298093645781",
+      "protected_individual_baseline.jsonl": "c11aede7837a274859221aabdbaf33efac6366d6a7967a9e86b2675a49bf693d"
+    },
+    "upstream_sha256": {
+      "commun.jsonl": "45ef0d302e478099bb3b5d3b0574919647a01ecfa08cf9a7edbc55742c3b1b0d",
+      "g2_delta_index.json": "a31969b4cfe0ff9fc69f11df452ae5be42e6ce5066da6a51d22f750d7f17b3c9",
+      "unresolved_experiments.csv": "3d5cca59586bcd0d3ec33f7f22beecf4aafc7b9040b5062cc7ac863a99e35355"
+    },
+    "engine_00": "247f159925ceb5580f72d96f09c116f49b7ad8a7",
+    "producer": {
+      "commit": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+      "path": "audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/data/reference/g.py",
+      "sha256": "805f7e7d70fdae12dbd8d22ae09ea6153065abdfb0c790fbe50fd70d1f0c1883"
+    },
+    "protected_records": 158,
+    "historical_candidate": "area",
+    "port_ids": [
+      "P05J:11",
+      "P05J:1110",
+      "p02:d42b8b7a55d69902:writes:2",
+      "p02:d4358f7a55def453:writes:1",
+      "p05j:fixture:G.process",
+      "p05j:fixture:Xp.report"
+    ],
+    "scoped_decisions": [
+      "P10/v1:G4-D05",
+      "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:1",
+      "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:12",
+      "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:2"
+    ],
+    "dag_consumers": [
+      "EXP-03"
+    ]
+  },
+  "results": {
+    "submitted_cases": [
+      {
+        "id": "z-dépôt",
+        "arrival": 2,
+        "remaining": 1,
+        "origin": [
+          "fait:ζ",
+          9007199254740993
+        ]
+      },
+      {
+        "id": "a-recours",
+        "arrival": 2,
+        "remaining": 1,
+        "attributes": {
+          "contested": true
+        }
+      }
+    ],
+    "passive_read_head": [
+      1,
+      "9ea1de7e73059414bfdee5378427fab5e9006d6b9b7b19a0c42243635131d906",
+      "be208e02b6da16d33e6f3477c74dacd3a0e61b698c3b87a4d4d5b54eaddd7c63"
+    ],
+    "passive_read": [
+      {
+        "arrival": 2,
+        "id": "z-dépôt",
+        "origin": [
+          "fait:ζ",
+          9007199254740993
+        ],
+        "remaining": 1
+      },
+      {
+        "arrival": 2,
+        "attributes": {
+          "contested": true
+        },
+        "id": "a-recours",
+        "remaining": 1
+      }
+    ],
+    "producer_result": {
+      "queue": [
+        {
+          "arrival": 2,
+          "id": "z-dépôt",
+          "origin": [
+            "fait:ζ",
+            9007199254740993
+          ],
+          "remaining": 1
+        },
+        {
+          "arrival": 2,
+          "attributes": {
+            "contested": true
+          },
+          "id": "a-recours",
+          "remaining": 0
+        }
+      ],
+      "completed": [
+        "a-recours"
+      ],
+      "used": 1,
+      "unused": 0
+    },
+    "write_results": [
+      "committed",
+      "committed"
+    ],
+    "serialized_utf8": "{\"cases\":[{\"arrival\":2,\"id\":\"z-dépôt\",\"origin\":[\"fait:ζ\",9007199254740993],\"remaining\":1},{\"arrival\":2,\"attributes\":{\"contested\":true},\"id\":\"a-recours\",\"remaining\":0}],\"port_uid\":\"p02:3f39616a4b90fca7\",\"schema\":\"LH.P11.civil_sequence.v1\"}",
+    "serialized_sha256": "bb28d560993759e9e1c0a17f5daa79601c40069eb620b3420fd92823718aef03",
+    "reopened_cases": [
+      {
+        "arrival": 2,
+        "id": "z-dépôt",
+        "origin": [
+          "fait:ζ",
+          9007199254740993
+        ],
+        "remaining": 1
+      },
+      {
+        "arrival": 2,
+        "attributes": {
+          "contested": true
+        },
+        "id": "a-recours",
+        "remaining": 0
+      }
+    ],
+    "reopened_head": [
+      2,
+      "498f1129a4a0640e9ee8e9daedf45dc1b3c33bcb911d5febe8b1e3705f4f77ee",
+      "bb28d560993759e9e1c0a17f5daa79601c40069eb620b3420fd92823718aef03"
+    ],
+    "negative_controls": {
+      "physical_unit_on_sequence": "unsupported civil sequence envelope",
+      "duplicate_case": "duplicate case id",
+      "stale_write": "stale state or commit date"
+    },
+    "head_after_negative_controls": [
+      2,
+      "498f1129a4a0640e9ee8e9daedf45dc1b3c33bcb911d5febe8b1e3705f4f77ee",
+      "bb28d560993759e9e1c0a17f5daa79601c40069eb620b3420fd92823718aef03"
+    ]
+  }
+}

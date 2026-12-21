@@ -1,0 +1,255 @@
+{
+  "dag_consumers": [
+    "EXP-03"
+  ],
+  "engine_00": "247f159925ceb5580f72d96f09c116f49b7ad8a7",
+  "engine_00_files": {
+    "audit/implementation/P11-ENGINE-00/manifest.sha256": "4771172fec08f28fb7fa5bc40f6bf73484e4cae6d55bd5624be6ee9b0b7c5ba9",
+    "audit/implementation/P11-ENGINE-00/publication-verification.json": "ae805850808a1adf3db07274ebfb7910f873a0cc626d416b4c322700bdbac81b",
+    "audit/implementation/P11-ENGINE-00/receipt.json": "4bb527025e707fde95ca58c500ba80f6d36e008db9f8e915018a2ebf7e6ffe72",
+    "worldfit/_p08_store.py": "882e806c20d87348216e867ce4b7f534595d5b32307bcac4cdad554ff2bac0ff",
+    "worldfit/world_boundary.py": "925f21592cc16708adce4b02a0ac22b26b52276e6f6d9c3d8940b1a36cd1328a"
+  },
+  "g5_ports": {
+    "P05J:1033": {
+      "definition": {
+        "consumer": [
+          "P09"
+        ],
+        "discriminator": "Tester le témoin conditionnel du registre source quand la mesure ou le port est disponible.",
+        "lot": "G",
+        "missing": {
+          "family": "institutions",
+          "missing": "exact runtime owner/unit/conditions and adapter; empirical data if behavioral output",
+          "next": "Supprimer l'alternative de sortie sans imposer l'accord; comparer offres et refus.",
+          "status": "OPEN",
+          "uid": "p02:08a96af393fe8de0"
+        },
+        "port": "institutions",
+        "source": {
+          "bytes": 88842,
+          "commit": "36b2bfec57aa605a7702c86ec8839e8310f3ce8f",
+          "git_blob_oid": "f9b2c59c500831d40e324561fc79246f2b0aba59",
+          "line": 12,
+          "path": "audit/evidence/lh-run-P05-G-v1-2026-12-18-recovery/audit/P05/P05-G/v1/empirical_gaps.csv",
+          "sha256": "7702257caface0c51f58a001f13e97f37e2f8abd892eaff3ee0d557c2f4adac4",
+          "source": "Grec"
+        },
+        "uid": "p02:08a96af393fe8de0"
+      },
+      "evidence": {
+        "commit": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+        "data_row": 1033,
+        "path": "audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/open_ports.jsonl"
+      },
+      "id": "P05J:1033",
+      "instance_binding": "OPEN",
+      "production_commit": null,
+      "qualification": "DOCUMENTED_OPEN",
+      "role": "OWNER_OR_INPUT_OPEN"
+    },
+    "P05J:569": {
+      "definition": {
+        "consumer": [
+          "P09"
+        ],
+        "discriminator": "Supprimer l'alternative de sortie sans imposer l'accord; comparer offres et refus.",
+        "lot": "G",
+        "missing": "Loi d’instance, limites de domaine, unités et provenance à qualifier.",
+        "port": "function_registry.jsonl",
+        "record_id": "p05j:record:9283a9a078824c82b2d306e1",
+        "uid": "p02:08a96af393fe8de0"
+      },
+      "evidence": {
+        "commit": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+        "data_row": 569,
+        "path": "audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/open_ports.jsonl"
+      },
+      "id": "P05J:569",
+      "instance_binding": "OPEN",
+      "production_commit": null,
+      "qualification": "DOCUMENTED_OPEN",
+      "role": "OWNER_OR_INPUT_OPEN"
+    },
+    "p05j:fixture:G.process": {
+      "definition": {
+        "binding_status": "BOUNDED_INSTANCE_ADAPTER",
+        "fixture_owner": "G case register",
+        "implementation": "g.py:case_service",
+        "inputs": "case property and explicit jurisdiction",
+        "lot": "G",
+        "node": "G.process",
+        "output": "dated decision or execution",
+        "schema_anchors": [
+          "commun.affaires_en_instance"
+        ],
+        "uid_anchors": [
+          "p02:3f39616a4b90fca7"
+        ]
+      },
+      "evidence": {
+        "commit": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+        "data_row": 20,
+        "path": "audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/bound_ports.json"
+      },
+      "id": "p05j:fixture:G.process",
+      "instance_binding": "OPEN_PRODUCTION",
+      "production_commit": null,
+      "qualification": "FIXTURE_ONLY",
+      "role": "BOUND_REFERENCE_ADAPTER"
+    },
+    "p05j:fixture:G.right": {
+      "definition": {
+        "binding_status": "BOUNDED_INSTANCE_ADAPTER",
+        "fixture_owner": "G registry",
+        "implementation": "g.py:rights_at+competence",
+        "inputs": "recognized, mandate, effective time",
+        "lot": "G",
+        "node": "G.right",
+        "output": "permission",
+        "schema_anchors": [
+          "commun.droits_reconnus",
+          "commun.mandats"
+        ],
+        "uid_anchors": [
+          "p02:88e84635d2192ff1",
+          "p02:ae008fee71b920e4"
+        ]
+      },
+      "evidence": {
+        "commit": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+        "data_row": 1,
+        "path": "audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/bound_ports.json"
+      },
+      "id": "p05j:fixture:G.right",
+      "instance_binding": "OPEN_PRODUCTION",
+      "production_commit": null,
+      "qualification": "FIXTURE_ONLY",
+      "role": "BOUND_REFERENCE_ADAPTER"
+    }
+  },
+  "g5_production_binding": "OPEN_PRODUCTION_INSTANCE",
+  "g5_production_owner": null,
+  "m18_discriminator": "Même fait, juridiction/mandat différent : décision admissible peut différer, fait non réécrit.",
+  "p05g_ast_identical": [
+    "active",
+    "competence",
+    "mandate_valid",
+    "require",
+    "revoke",
+    "rights_at",
+    "tick"
+  ],
+  "protected_records": 158,
+  "publication_commit": "d001dfc5dcea3b9fc9e65d136f21263cba75c64e",
+  "publication_receipt_sha256": "579d82ec52bcd715f64961ed1dc6d89817d71299e68cfad8b7e8b4a610ccc7a9",
+  "reference_profile": "LH.P11-META-02.civil-jurisdiction.reference.v1",
+  "scoped_decisions": [
+    "P10/v1:G4-D05",
+    "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:1",
+    "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:12",
+    "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:2"
+  ],
+  "sealed_g5": "218da050bf0c65ccf1afaca51d7c3493fe75d5c0",
+  "sealed_inputs": {
+    "catalogue_selected.version.jsonl": "3c51078b351a6d2e3c5bbfd92f70417c0e6146f186816ec07122c6a9bead1003",
+    "decisions.jsonl": "a6fd80783ee734b94d1ea1980a069f2387563f6f0d47e6d4d211298093645781",
+    "implementation_dag.json": "7713d10ca11319fdfd8c8d2ee41adf2a4eca37b87260e71df4b484c87161b5be",
+    "input_lock.json": "d09fdbad14de812af94a9511afa86ce5d4b9088f928e4f77cac616c8e817cec6",
+    "manifest.json": "11c97d8841918d05147db1127db391986a5709f6e95ed330f85b0ac1c61f1f23",
+    "ports.jsonl": "2db296bf6c8732a42d216ef55d64fc9a10cefa0a3b220091183dbdb5f575f26a",
+    "protected_individual_baseline.jsonl": "c11aede7837a274859221aabdbaf33efac6366d6a7967a9e86b2675a49bf693d"
+  },
+  "source_entries": [
+    {
+      "bytes": 633747,
+      "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "path": "audit/P02/v2/item_contracts/village_ilot.jsonl",
+      "sha256": "bc6cb76bc0c71fb37f12424285e815eb9341ad1cd49f435f11682556dcfdd26c"
+    },
+    {
+      "bytes": 79589,
+      "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "path": "audit/P02/v2/M40_port_spec.json",
+      "sha256": "fec337cc87943fc928491bb5d17dde303b278a19e3efc1d683bfba36fc92ff52"
+    },
+    {
+      "bytes": 8922,
+      "commit": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+      "path": "audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/g2_delta_index.json",
+      "sha256": "a31969b4cfe0ff9fc69f11df452ae5be42e6ce5066da6a51d22f750d7f17b3c9"
+    },
+    {
+      "bytes": 19869,
+      "commit": "61d00c0d6e946a4047dae414fa35951419aeda2a",
+      "path": "audit/evidence/lh-run-P10-v1-2026-12-21/unresolved_experiments.csv",
+      "sha256": "3d5cca59586bcd0d3ec33f7f22beecf4aafc7b9040b5062cc7ac863a99e35355"
+    },
+    {
+      "bytes": 14991,
+      "commit": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+      "path": "audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/data/reference/xp.py",
+      "sha256": "6eb533f0cd3a296028a1c5a97e0e2faa7ff6e3e200ff69d1b9b259066a406e8d"
+    },
+    {
+      "bytes": 9151,
+      "commit": "edfc153789c692d519543bba7b70b190cb751e46",
+      "path": "audit/evidence/lh-run-P09-v1-2026-12-20/evidence/raw/civil.json",
+      "sha256": "2830f2b2cc3cd7781bdfdcaae1ccece5380ba78a096ad112248731261cd82f99"
+    },
+    {
+      "bytes": 6396,
+      "commit": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+      "path": "audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/data/reference/g.py",
+      "sha256": "805f7e7d70fdae12dbd8d22ae09ea6153065abdfb0c790fbe50fd70d1f0c1883"
+    }
+  ],
+  "task": {
+    "acceptance": [
+      "Comparer relation datée admise dans la juridiction et refus hors juridiction ou après révocation. Vérifier unicité du commit et conservation du fait initial."
+    ],
+    "blockers": [
+      "Conserver le type relationnel et traiter l’étiquette de propriétaire historique comme proposition; aucune promotion de l’instance.",
+      "Autorité d’instance et frontière de juridiction exploitable."
+    ],
+    "classes_g4": [
+      "BLOCKS_ACTIVATION"
+    ],
+    "definition_source": "P10 G4 META-02",
+    "evidence": [
+      {
+        "bytes": 633747,
+        "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+        "path": "audit/P02/v2/item_contracts/village_ilot.jsonl",
+        "sha256": "bc6cb76bc0c71fb37f12424285e815eb9341ad1cd49f435f11682556dcfdd26c"
+      },
+      {
+        "bytes": 8922,
+        "commit": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+        "path": "audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/g2_delta_index.json",
+        "sha256": "a31969b4cfe0ff9fc69f11df452ae5be42e6ce5066da6a51d22f750d7f17b3c9"
+      },
+      "Reçu du nouveau contraste borné"
+    ],
+    "execution": "NOT_EXECUTED_IN_P11",
+    "files": [
+      "audit/implementation/civil_jurisdiction/contracts.json",
+      "audit/implementation/civil_jurisdiction/acceptance_receipt.json",
+      "tests/test_g5_civil_jurisdiction.py"
+    ],
+    "git": "audit/lh-impl-P11-META-02-v1",
+    "id": "META-02",
+    "objective": "Accepter le delta de propriétaire et l’activation dans la juridiction éprouvée.",
+    "owner": "P02/P04/P05-G et juridiction",
+    "parallel": "Branche isolée après ses prérequis, avec des preuves réutilisables par jonction.",
+    "requires": [
+      "P11-ENGINE-00"
+    ],
+    "runtime_premises": "Autorité d’instance et frontière de juridiction exploitable.",
+    "stage": "CONTRACTS",
+    "uid_selection": "Ancrages G4 et contrats du profil",
+    "uids": [
+      "p02:08a96af393fe8de0"
+    ]
+  }
+}

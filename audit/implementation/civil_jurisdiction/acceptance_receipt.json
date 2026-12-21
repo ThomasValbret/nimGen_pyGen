@@ -1,0 +1,55 @@
+{
+  "schema": "LH.P11.implementation_receipt.v1",
+  "task": "META-02",
+  "branch": "audit/lh-impl-P11-META-02-v1",
+  "status": "ACCEPTED_REFERENCE_PROFILE",
+  "profile": "LH.P11-META-02.civil-jurisdiction.reference.v1",
+  "uids": ["p02:08a96af393fe8de0"],
+  "integration_base": {
+    "commit": "247f159925ceb5580f72d96f09c116f49b7ad8a7",
+    "sealed_G5": "218da050bf0c65ccf1afaca51d7c3493fe75d5c0",
+    "G5_publication": "d001dfc5dcea3b9fc9e65d136f21263cba75c64e",
+    "dag_prerequisites": ["P11-ENGINE-00"],
+    "predecessor_branch": "audit/lh-impl-P11-ENGINE-00-v1",
+    "predecessor_receipt": "audit/implementation/P11-ENGINE-00/receipt.json",
+    "predecessor_publication_receipt": "audit/implementation/P11-ENGINE-00/publication-verification.json",
+    "destination_at_start": "ABSENT"
+  },
+  "deliverables": [
+    "audit/implementation/civil_jurisdiction/contracts.json",
+    "audit/implementation/civil_jurisdiction/acceptance_receipt.json",
+    "tests/test_g5_civil_jurisdiction.py"
+  ],
+  "accepted_checks": {
+    "admission": "Même fait et relation admis avec propriétaire actif, droit reconnu et mandat valide dans la juridiction du banc. Le reçu nomme l’autorité, sa version, sa source et la date d’engagement.",
+    "outside_jurisdiction": "Changer uniquement la juridiction conduit à outside_jurisdiction. La tête et le fait restent identiques.",
+    "revocation": "Qualification au tick précédant l’effet. Écriture refusée à la date d’effet et après, pour chacun des profils P05-G avec effet à émission ou réception. Le refus ne crée aucune ligne.",
+    "unique_commit": "Un seul commit malgré rejeu, réouverture et deux écrivains de même occurrence. Le conflit de contenu et la réinscription de la même relation sont refusés.",
+    "immutable_fact": "Le fait initial, sa date et sa provenance sont égaux avant et après commit, après refus et après réouverture. Une interruption avant commit laisse le préfixe intact et le rejeu peut ensuite aboutir."
+  },
+  "verification": {
+    "source_command": "python -B -m audit.implementation.civil_jurisdiction.verify_reference",
+    "source_checks": "sources.json",
+    "witnesses": "witnesses.jsonl",
+    "raw_witness_count": 17,
+    "test_command": "python -B -m unittest discover -s tests -v",
+    "test_log": "test-results.log",
+    "tests_passed": 154,
+    "civil_jurisdiction_tests_passed": 8,
+    "inherited_tests_passed": 146,
+    "g5_validation": "g5-verify.json",
+    "protected_G5_records": 158
+  },
+  "open": {
+    "production_status": "BLOCKS_ACTIVATION",
+    "production_binding": "OPEN_PRODUCTION_INSTANCE",
+    "missing": "Propriétaire réel du registre par clé d’affaire et intervalle, frontières de juridiction publiées, mandat et droit reconnus versionnés, source de la date effective de révocation, et port autorisé de G.process qui lit ces prémisses au commit. Les données de compétence de référence sont initialisées explicitement dans le Store du témoin.",
+    "exp03": "Jonction avec les autres prérequis, autorité d’instance, effet, information et second acte sous mandat et consentement.",
+    "D3": "OPEN",
+    "R2": "OPEN",
+    "empirical_calibration": "OUT_OF_SCOPE",
+    "human_participants": 0
+  },
+  "handoff": {"path": "handoff.md", "dag_consumers": ["EXP-03"]},
+  "manifest": "manifest.sha256"
+}

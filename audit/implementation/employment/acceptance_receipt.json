@@ -1,0 +1,69 @@
+{
+  "schema": "LH.P11.EmploymentAcceptance.v1",
+  "task": "EXP-01",
+  "branch": "audit/lh-impl-P11-EXP-01-v1",
+  "integration_base": "6e7de2d4e9dc362142926db4a9a338eafb815977",
+  "status": "PARTIAL_REFERENCE_GUARD_VERIFIED",
+  "contested_employment_activation": "BLOCKED_PRECONDITIONS",
+  "owner_policy_runs": 0,
+  "deliverables": [
+    "audit/implementation/employment/contracts.json",
+    "audit/implementation/employment/acceptance_receipt.json",
+    "tests/test_g5_employment.py"
+  ],
+  "criteria": {
+    "C1_single_candidate": {
+      "status": "PASS_REFERENCE",
+      "evidence": "Les deux personnes sont admissibles chacune seule sous deux noms de transport. Une attribution, une place consommée et un événement visible par le titulaire."
+    },
+    "C2_distinct_priorities": {
+      "status": "BLOCKED_PREF_01",
+      "missing": "Source de la règle et oracle préfixé pour les priorités distinctes."
+    },
+    "C3_equality": {
+      "status": "BLOCKED_PREF_01",
+      "missing": "Définition métier de l’égalité, traitement prévu et suivi attendu."
+    },
+    "C4_atomic_refusal": {
+      "status": "PASS_REFERENCE",
+      "evidence": "Plan factoriel 2 × 2 des ordres et des noms. Le snapshot complet, y compris horloge, file, compteurs, journal, contrats et événements, est identique après le refus. Le lot mixte et les changements simultanés de lieu sont couverts."
+    },
+    "C5_at_most_one_award_and_authority": {
+      "status": "PARTIAL_REFERENCE",
+      "evidence": "Une attribution au plus pour la vacance du banc. Le rejeu d’une entrée consommée est refusé et une autre demande reçoit un refus métier après épuisement. Une réservation D avec mandat G laisse social.job_join non pris en charge dans ENGINE-01.",
+      "missing": "UID d’action et autorités d’instance d’admission, de capacité et de commit."
+    },
+    "C6_progression_and_resume": {
+      "status": "PARTIAL_REFERENCE",
+      "evidence": "Même progression et même attribution pour une demande unique en attente après reprise. Une contention devenue due conserve le même refus et la même file après reprise et nouvel essai.",
+      "missing": "Échéance de progression, traitement et devenir des demandes en attente selon la politique propriétaire."
+    }
+  },
+  "evidence": {
+    "test_command": "python -B -m unittest discover -s tests -v",
+    "tests_passed": 167,
+    "exp01_tests_passed": 8,
+    "inherited_tests_passed": 159,
+    "test_log": "test-results.log",
+    "runtime_witnesses": "witnesses.jsonl",
+    "runtime_witness_counts": {"awarded": 7, "refused": 14, "application_rejected": 1},
+    "legacy_witnesses": "legacy-witnesses.jsonl",
+    "legacy_counterexamples_replayed": 4,
+    "legacy_finding": "Deux titulaires différents pour les mêmes candidats et la même vacance, selon le nom de transport. Le changement de l’ordre d’arrivée seul ne change pas le titulaire de cet ancien chemin.",
+    "verified_inputs": "inputs-verified.json",
+    "g5_verification": "g5-verify.json",
+    "protected_G5_records": 158,
+    "manifest": "manifest.sha256",
+    "handoff": "handoff.md"
+  },
+  "open": {
+    "PREF-01": "OPEN",
+    "ACTION_INSTANCE_UID": "UNBOUND",
+    "INSTANCE_AUTHORITIES": "UNBOUND",
+    "general_D2": "OPEN",
+    "D3": "OPEN",
+    "R2": "OPEN",
+    "empirical_calibration": "OUT_OF_SCOPE",
+    "human_participants": 0
+  }
+}

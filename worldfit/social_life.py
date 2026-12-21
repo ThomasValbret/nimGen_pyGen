@@ -27,6 +27,10 @@ SOCIAL_ACTIONS = {
 }
 
 
+class EmploymentContention(ValueError):
+    """The due applications exceed capacity without an instance policy."""
+
+
 class SocialWorld(GameWorld):
     VERSION = "individual-social-life-prototype-1"
 
@@ -213,6 +217,30 @@ class SocialWorld(GameWorld):
                 if k not in self.social_parameters["defaults"] or type(v) is not int or not 0 <= v <= SCALE:
                     raise ValueError("Unknown value or value outside 0..1000")
         return {**deepcopy(action), "kind": kind, "tick": tick}
+
+    def _prepare_inputs(self, actions):
+        new, next_seq = super()._prepare_inputs(actions)
+        due = [action for batch in (self.scheduled_inputs, new) for action in batch
+               if action["tick"] == self.tick]
+        self._check_employment_contention(due)
+        return new, next_seq
+
+    def _check_employment_contention(self, due):
+        # G4-D04: refuse before applying any inputs when the P07 capacity
+        # guard would otherwise leave the choice to transport order.
+        applicants = [action["actor"] for action in due if action["kind"] == "social.job_join"]
+        if len(applicants) < 2:
+            return
+        workplaces = {uid: {self.profile(uid)["work"]["place"]} for uid in applicants}
+        for action in due:
+            if (action["kind"] == "social.change_schedule" and action["actor"] in workplaces
+                    and "place" in action):
+                # Check all destinations the applicant could use within this tick.
+                workplaces[action["actor"]].add(action["place"])
+        demand = Counter(place for uid in applicants for place in workplaces[uid])
+        for place, count in demand.items():
+            if count > 1 and count > self.social["jobs"].get(place, {}).get("vacancies", 0):
+                raise EmploymentContention("contention de poste sans politique ratifiée")
 
     def _apply_input(self, a):
         if a["kind"] == "move":
@@ -1017,9 +1045,11 @@ class SocialWorld(GameWorld):
     def step(self, actions=None):
         if actions:
             self.schedule_inputs(actions)
+        due = [a for a in self.scheduled_inputs if a["tick"] == self.tick]
+        if not actions:
+            self._check_employment_contention(due)
         for p in self.persons.values():
             self._reset_flows(p)
-        due = [a for a in self.scheduled_inputs if a["tick"] == self.tick]
         self.scheduled_inputs = [a for a in self.scheduled_inputs if a["tick"] != self.tick]
         for a in sorted(due, key=lambda x: x["id"]):
             self.book.append(deepcopy(a))

@@ -1,0 +1,346 @@
+{
+  "anchors": [
+    {
+      "binding": "OPEN_PRODUCTION_INSTANCE",
+      "label": "extension.activites_executees[personne]",
+      "port_ids": [
+        "P05J:1096",
+        "P05J:1449",
+        "P05J:238",
+        "P05J:9",
+        "p02:d42b877a55d69236:writes:3",
+        "p02:d42e887a55d8c9c0:reads:6",
+        "p02:d42e8f7a55d8d5a5:writes:1",
+        "p02:d432127a55dbea15:writes:3",
+        "p02:d435997a55df0551:writes:3"
+      ],
+      "selection": "INDISPENSABLE",
+      "source_identity": "arbitrage:new_schema_interfaces:extension.activites_executees[personne]",
+      "uid": "p02:37c2eff01b3b7698"
+    },
+    {
+      "binding": "OPEN_PRODUCTION_INSTANCE",
+      "label": "ville.emplois_offerts[competence]",
+      "port_ids": [
+        "p02:d42b877a55d69236:reads:6"
+      ],
+      "selection": "DEFERRED",
+      "source_identity": "35a:variables:ville.emplois_offerts[competence]",
+      "uid": "p02:61036a79ac3ab647"
+    },
+    {
+      "binding": "OPEN_PRODUCTION_INSTANCE",
+      "label": "commun.mandats",
+      "port_ids": [
+        "P05J:1255",
+        "P05J:22",
+        "p02:40ac2212b309491b:writes:1",
+        "p02:d42b8b7a55d69902:reads:2",
+        "p02:d42b8c7a55d69ab5:reads:3",
+        "p02:d42b8c7a55d69ab5:writes:2",
+        "p02:d42b8d7a55d69c68:reads:5",
+        "p02:d42b8e7a55d69e1b:reads:5",
+        "p02:d42e897a55d8cb73:reads:1",
+        "p02:d42e897a55d8cb73:writes:1",
+        "p02:d4358e7a55def2a0:reads:5",
+        "p02:d4358e7a55def2a0:writes:3"
+      ],
+      "selection": "INDISPENSABLE",
+      "source_identity": "35a:variables:commun.mandats",
+      "uid": "p02:ae008fee71b920e4"
+    }
+  ],
+  "branch": "audit/lh-impl-P11-EXP-01-v1",
+  "dag": {
+    "acceptance": [
+      "Candidat unique, priorités distinctes et égalité. Permuter arrivée et renommer transport séparément. Vérifier résultat métier, refus sans mutation, au plus une attribution et progression/reprise."
+    ],
+    "blockers": [
+      "Garder l’emploi et le garde-fou; dépend de PREF-01 après recherche de règle existante.",
+      "Politique métier et égalité sourcées, UID d’action d’instance. Ancrage emplois distinct de l’action."
+    ],
+    "classes_g4": [
+      "BLOCKS_ACTIVATION"
+    ],
+    "definition_source": "P10 G4 EXP-01",
+    "evidence": [
+      {
+        "bytes": 2509,
+        "commit": "fbc61186086e2ac2f96e385be7e7a15631e17f28",
+        "path": "audit/evidence/lh-run-P07-v2-reprise-codex-2026-12-20/handoffs/P09.json",
+        "sha256": "175135da6901731da72bf9a5ccf8119c524f0fafc9a7d432291bc7161deff2a1"
+      },
+      {
+        "bytes": 983,
+        "commit": "edfc153789c692d519543bba7b70b190cb751e46",
+        "path": "audit/evidence/lh-run-P09-v1-2026-12-20/evidence/p07-v2-addendum/p07_recent_receipt.json",
+        "sha256": "879e4e8ee42a69899f4a0de121fc306d8fcf752ca37f4b9a81115110676cd403"
+      },
+      "Reçu du nouveau contraste borné"
+    ],
+    "execution": "NOT_EXECUTED_IN_P11",
+    "files": [
+      "audit/implementation/employment/contracts.json",
+      "audit/implementation/employment/acceptance_receipt.json",
+      "tests/test_g5_employment.py"
+    ],
+    "git": "audit/lh-impl-P11-EXP-01-v1",
+    "id": "EXP-01",
+    "objective": "Admettre une règle D2 pour cette instance.",
+    "owner": "P07 + propriétaire de l’emploi",
+    "parallel": "Branche isolée après ses prérequis, avec des preuves réutilisables par jonction.",
+    "requires": [
+      "P11-ENGINE-01"
+    ],
+    "runtime_premises": "Politique métier et égalité sourcées, UID d’action d’instance. Ancrage emplois distinct de l’action.",
+    "stage": "ACTIVATION",
+    "uid_selection": "Ancrages G4 et contrats du profil",
+    "uids": [
+      "p02:37c2eff01b3b7698",
+      "p02:61036a79ac3ab647",
+      "p02:ae008fee71b920e4"
+    ]
+  },
+  "engine01_interface": {
+    "available": [
+      "D reserve_slot",
+      "G droit et mandat versionnés",
+      "propose → resolve → engage",
+      "Receipt, observe et notification après engagement"
+    ],
+    "employment_binding": "OPEN",
+    "producer_contracts": "audit/implementation/P11-ENGINE-01/instance_contracts.json",
+    "reference_boundary": "Une réservation D autorisée par G ne suffit pas à admettre social.job_join. WorldPorts le refuse avec unsupported_action.",
+    "runtime": "worldfit.world_ports.WorldPorts"
+  },
+  "fixture_action": {
+    "production_binding": "OPEN",
+    "record": {
+      "binding_status": "FIXTURE_ONLY_OPEN_INSTANCE",
+      "effect": "admission vs actual employment",
+      "g2_action_uid": null,
+      "legacy_profile": "SocialWorld",
+      "owner_fixture": "SocialWorld._apply_input",
+      "related_g2_anchors": [],
+      "source_commit": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29",
+      "verb": "social.job_join",
+      "witness": "results/contention.json; parent ordinary_life.json"
+    },
+    "related_g2_uids": [],
+    "selection": "DEPENDENCY",
+    "source": {
+      "commit": "0dc70931f74758664d29ddd1b7a507c589bfb422",
+      "data_row": 3,
+      "path": "audit/evidence/lh-run-P07-v2-consolidation-2026-12-20/worldfit_primitives.jsonl"
+    },
+    "uid": "p07_fixture:8bc884657295814bf5699134"
+  },
+  "g5": {
+    "commit": "218da050bf0c65ccf1afaca51d7c3493fe75d5c0",
+    "inputs": [
+      {
+        "bytes": 48504,
+        "commit": "218da050bf0c65ccf1afaca51d7c3493fe75d5c0",
+        "path": "audit/evidence/lh-run-P11-v1-2026-12-21/implementation_dag.json",
+        "sha256": "7713d10ca11319fdfd8c8d2ee41adf2a4eca37b87260e71df4b484c87161b5be"
+      },
+      {
+        "bytes": 222310,
+        "commit": "218da050bf0c65ccf1afaca51d7c3493fe75d5c0",
+        "path": "audit/evidence/lh-run-P11-v1-2026-12-21/input_lock.json",
+        "sha256": "d09fdbad14de812af94a9511afa86ce5d4b9088f928e4f77cac616c8e817cec6"
+      },
+      {
+        "bytes": 19911838,
+        "commit": "218da050bf0c65ccf1afaca51d7c3493fe75d5c0",
+        "path": "audit/evidence/lh-run-P11-v1-2026-12-21/catalogue_selected.version.jsonl",
+        "sha256": "3c51078b351a6d2e3c5bbfd92f70417c0e6146f186816ec07122c6a9bead1003"
+      },
+      {
+        "bytes": 2212043,
+        "commit": "218da050bf0c65ccf1afaca51d7c3493fe75d5c0",
+        "path": "audit/evidence/lh-run-P11-v1-2026-12-21/ports.jsonl",
+        "sha256": "2db296bf6c8732a42d216ef55d64fc9a10cefa0a3b220091183dbdb5f575f26a"
+      },
+      {
+        "bytes": 3393347,
+        "commit": "218da050bf0c65ccf1afaca51d7c3493fe75d5c0",
+        "path": "audit/evidence/lh-run-P11-v1-2026-12-21/decisions.jsonl",
+        "sha256": "a6fd80783ee734b94d1ea1980a069f2387563f6f0d47e6d4d211298093645781"
+      },
+      {
+        "bytes": 17022,
+        "commit": "218da050bf0c65ccf1afaca51d7c3493fe75d5c0",
+        "path": "audit/evidence/lh-run-P11-v1-2026-12-21/manifest.json",
+        "sha256": "11c97d8841918d05147db1127db391986a5709f6e95ed330f85b0ac1c61f1f23"
+      },
+      {
+        "bytes": 3824,
+        "commit": "218da050bf0c65ccf1afaca51d7c3493fe75d5c0",
+        "path": "audit/evidence/lh-run-P11-v1-2026-12-21/fixture_actions.jsonl",
+        "sha256": "721ce4f2698ff168466b91f3df56953eeb1d8cbc766debf6192f8df8d2cb4a85"
+      },
+      {
+        "bytes": 528415,
+        "commit": "218da050bf0c65ccf1afaca51d7c3493fe75d5c0",
+        "path": "audit/evidence/lh-run-P11-v1-2026-12-21/protected_individual_baseline.jsonl",
+        "sha256": "c11aede7837a274859221aabdbaf33efac6366d6a7967a9e86b2675a49bf693d"
+      }
+    ],
+    "path": "audit/evidence/lh-run-P11-v1-2026-12-21",
+    "protected_records": 158,
+    "publication": {
+      "bytes": 13064,
+      "commit": "d001dfc5dcea3b9fc9e65d136f21263cba75c64e",
+      "path": "audit/orchestrator-receipts/P11-v1-2026-12-21/publication_receipt.json",
+      "sha256": "579d82ec52bcd715f64961ed1dc6d89817d71299e68cfad8b7e8b4a610ccc7a9"
+    }
+  },
+  "guard": {
+    "criterion": "Au tick courant, compter les demandes dues par lieu de travail. Refuser avant mutation lorsque plusieurs demandes au même lieu dépassent la capacité du banc P07.",
+    "entry_points": [
+      "SocialWorld.schedule_inputs",
+      "SocialWorld.step",
+      "SocialWorld.run"
+    ],
+    "future_inputs": "Conserver la file existante. Contrôler les entrées futures à échéance selon l’état alors disponible. Reprise via le snapshot SocialWorld.",
+    "reason": "contention de poste sans politique ratifiée",
+    "refusal": "EmploymentContention",
+    "scope": "Admission locale P07 et garde-fou G4-D04. L’ordre technique peut servir au journal des entrées admissibles.",
+    "simultaneous_schedule_changes": "Compter les lieux possibles si un changement de lieu est dû au même tick. Le verdict ne dépend ainsi pas de la position de ce changement dans le lot."
+  },
+  "historical_guard": {
+    "bytes": 11090,
+    "commit": "0dc70931f74758664d29ddd1b7a507c589bfb422",
+    "path": "audit/evidence/lh-run-P07-v2-consolidation-2026-12-20/scripts/p07_delta.py",
+    "sha256": "86d0efeecae155e731a1de1e1a319596f831944ce262994184feded561dbe9b3"
+  },
+  "historical_preflight": {
+    "branch": "audit/lh-run-P07-EXP-01-v1-2026-12-21",
+    "execution": "NOT_RUN",
+    "head": "db7a3280da4c66b059a2ab37dd3884eab50bb31d",
+    "publication": {
+      "bytes": 2863,
+      "commit": "db7a3280da4c66b059a2ab37dd3884eab50bb31d",
+      "path": "audit/orchestrator-receipts/P07-EXP-01-v1-2026-12-21/publication_receipt.json",
+      "sha256": "dc43ca492a3ff7d7e716553af0344f75369f980b75f928ad83d7e56c6ea1e0ee"
+    },
+    "verification": {
+      "bytes": 825,
+      "commit": "db7a3280da4c66b059a2ab37dd3884eab50bb31d",
+      "path": "audit/orchestrator-receipts/P07-EXP-01-v1-2026-12-21/verification_receipt.json",
+      "sha256": "e323f7a35ffabbb9ee884e5893e29c4dcc08e0b9f7c10dab5b8e05ab17d3ec9c"
+    }
+  },
+  "instance": {
+    "availability_anchor": "p02:61036a79ac3ab647",
+    "policy": null,
+    "production_action_uid": null,
+    "production_instance_uid": null,
+    "production_status": "BLOCKED_PRECONDITIONS",
+    "scope": "SocialWorld, offre studio de data/game/social_household.json et tick horaire du profil P07"
+  },
+  "integration_base": "6e7de2d4e9dc362142926db4a9a338eafb815977",
+  "predecessors": [
+    {
+      "branch": "audit/lh-impl-P11-ENGINE-00-v1",
+      "head": "247f159925ceb5580f72d96f09c116f49b7ad8a7",
+      "path": "audit/implementation/P11-ENGINE-00",
+      "payload": "57e9fa3d0abf7067e42357efa1aae7baf589d8d4",
+      "payload_field": "verified_commit",
+      "receipts": [
+        {
+          "bytes": 5297,
+          "commit": "247f159925ceb5580f72d96f09c116f49b7ad8a7",
+          "path": "audit/implementation/P11-ENGINE-00/receipt.json",
+          "sha256": "4bb527025e707fde95ca58c500ba80f6d36e008db9f8e915018a2ebf7e6ffe72"
+        },
+        {
+          "bytes": 1303,
+          "commit": "247f159925ceb5580f72d96f09c116f49b7ad8a7",
+          "path": "audit/implementation/P11-ENGINE-00/publication-verification.json",
+          "sha256": "ae805850808a1adf3db07274ebfb7910f873a0cc626d416b4c322700bdbac81b"
+        }
+      ],
+      "task": "P11-ENGINE-00"
+    },
+    {
+      "branch": "audit/lh-impl-P11-ENGINE-01-v1",
+      "head": "6e7de2d4e9dc362142926db4a9a338eafb815977",
+      "path": "audit/implementation/P11-ENGINE-01",
+      "payload": "edb2bc59ecd53e7fdb9642699e89e36d824185f3",
+      "payload_field": "verified_payload",
+      "receipts": [
+        {
+          "bytes": 4525,
+          "commit": "6e7de2d4e9dc362142926db4a9a338eafb815977",
+          "path": "audit/implementation/P11-ENGINE-01/receipt.json",
+          "sha256": "81e326326339f86ab63f127cdb52b4718772defc37724503cde3be31d4de13e8"
+        },
+        {
+          "bytes": 1439,
+          "commit": "6e7de2d4e9dc362142926db4a9a338eafb815977",
+          "path": "audit/implementation/P11-ENGINE-01/publication-verification.json",
+          "sha256": "c944b35ae99d525dd0f183fd693132ca5b04c8861683316508ab92e6d8c33fe1"
+        }
+      ],
+      "task": "P11-ENGINE-01"
+    }
+  ],
+  "preferences": {
+    "ACTION_INSTANCE_UID": {
+      "missing": "UID stable et déclaration de liaison à la primitive pour l’instance d’emploi désignée.",
+      "status": "UNBOUND"
+    },
+    "INSTANCE_AUTHORITIES": {
+      "missing": "Vacance d’instance, droits, mandat, autorités versionnées d’admission, de capacité et de commit, et horloge de l’instance.",
+      "status": "UNBOUND"
+    },
+    "PREF-01": {
+      "consulted": [
+        "G5 et décision G4-D04",
+        "Reçu et préenregistrement P07 EXP-01",
+        "Relais P07/P09",
+        "Reçus d’ENGINE-00 et ENGINE-01",
+        "Programme Notion et recherche PREF-01",
+        "Branches distantes EXP-01/PREF"
+      ],
+      "missing": "Source propriétaire datée et versionnée pour droits, éligibilité, priorité ou décision conjointe, égalité, fenêtre de simultanéité, délais et progression, reprise des candidatures pendantes.",
+      "owner": "Propriétaire emploi, puis auteur si nécessaire",
+      "status": "OPEN"
+    }
+  },
+  "ratification": {
+    "application": "APPLY_INHERITED_SCOPE",
+    "disposition": "RATIFIED_SCOPED",
+    "proof": [
+      {
+        "bytes": 983,
+        "commit": "edfc153789c692d519543bba7b70b190cb751e46",
+        "path": "audit/evidence/lh-run-P09-v1-2026-12-20/evidence/p07-v2-addendum/p07_recent_receipt.json",
+        "sha256": "879e4e8ee42a69899f4a0de121fc306d8fcf752ca37f4b9a81115110676cd403"
+      },
+      {
+        "bytes": 3090,
+        "commit": "edfc153789c692d519543bba7b70b190cb751e46",
+        "path": "audit/evidence/lh-run-P09-v1-2026-12-20/counterexamples.jsonl",
+        "sha256": "b16b18f006b8922e03a664159db815a47c59ef50721e02b8dfabe534e448de39"
+      },
+      {
+        "bytes": 627,
+        "commit": "0dc70931f74758664d29ddd1b7a507c589bfb422",
+        "path": "audit/evidence/lh-run-P07-v2-consolidation-2026-12-20/results/contention.json",
+        "sha256": "8285c2eb9c68151954749a9a52e8371c45e40c7c344f904ac9fea4966e8eef1e"
+      },
+      {
+        "bytes": 708,
+        "commit": "eb6d22b5770553a0585dac032b0dd1ff97376705",
+        "path": "audit/orchestrator-receipts/P08-v2-verification-2026-12-19/independent-comparison.json",
+        "sha256": "51abb3b51df4d25e9dee3e3e72917d0ae01c9c60329bd5a1b3dc64cefef7ba1f"
+      }
+    ],
+    "record_id": "P10/v1:G4-D04"
+  },
+  "schema": "LH.P11.EmploymentContracts.v1",
+  "task": "EXP-01"
+}

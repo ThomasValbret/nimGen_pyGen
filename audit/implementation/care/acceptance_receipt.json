@@ -1,0 +1,47 @@
+{
+  "schema": "LH.P11.EXP-02.acceptance_receipt.v1",
+  "task": "EXP-02",
+  "branch": "audit/lh-impl-P11-EXP-02-v1",
+  "integration_base": "56495500d10a96e55eb1a3aec86676d25e330a04",
+  "status": "PARTIAL_BLOCKED_PREREQUISITES",
+  "blocking_axes": ["BLOCKS_ACTIVATION", "BLOCKS_VALIDATION"],
+  "uids": ["p02:0f4a5fc1277326d9", "p02:99158f290e8f7625", "p02:ede5e5ed5ccb6386"],
+  "protected_g5_records": 158,
+  "scientific_contrast": {
+    "status": "NOT_RUN",
+    "fixed_conditions": ["accès", "ressource offerte", "capacité", "fenêtre", "mandat", "consentement", "compétence"],
+    "arms": {
+      "effet_utile": "NOT_RUN",
+      "effet_nul": "NOT_RUN",
+      "annulation": "NOT_RUN",
+      "nouvel_episode": "NOT_RUN"
+    },
+    "resume_when": "Règle de réévaluation A, autorité A et règle de créneau D effectivement liées. Voir missing_runtime_premises dans contracts.json et le préenregistrement P05-A/D."
+  },
+  "independent_checks": {
+    "status": "PASS_REFERENCE_ONLY",
+    "positive": [
+      "Deux demandes déclarées de même fonction restent identifiables. Avec le gabarit P05-J/P09, les durées exactes sont 120 000 000 et 60 000 000 µs.",
+      "À capacité D égale à une place, deux créneaux contigus se réservent et se rejouent sans duplication. Les reçus D et F demeurent distincts après réouverture du journal. Les bilans F par devise et par bien sont identiques avant et après les réservations D.",
+      "Un compte déclaré à zéro ne génère pas de tâche."
+    ],
+    "negative": [
+      "Gabarit manquant, type invalide, date prématurée, débordement et créneau hors fenêtre.",
+      "Saturation, propriétaire étranger, unité incompatible, version de mandat périmée et mandat révoqué.",
+      "Introduction d'un reçu F dans la demande de réservation et appel à la réévaluation dans le journal courant refusés sans mutation."
+    ],
+    "tests_passed": 178,
+    "exp02_tests_passed": 7,
+    "new_witnesses": 19,
+    "witness_classification": {"refused": 12, "invalid_input": 3, "proposed": 1, "no_task": 1, "committed_and_replayed": 1, "uncovered": 1},
+    "report": "test-results.log",
+    "raw": "witnesses.jsonl"
+  },
+  "historical_scope": "P09 conserve ses témoins d'agenda et de comptabilité. Son adaptateur ferme la demande initiale sur observation d'un reçu. Les bras historiques route_blocked et before_effect caractérisent l'accès et la date d'observation.",
+  "g5_verification": "g5-verify.json",
+  "source_verification": "inputs-verified.json",
+  "manifest": "manifest.sha256",
+  "handoff": "handoff.md",
+  "publication_verification": "publication-verification.json",
+  "qualification": {"D3": "OPEN", "R2": "OPEN", "empirical_calibration": "OUT_OF_SCOPE", "human_gameplay": "OUT_OF_SCOPE", "human_participants": 0}
+}

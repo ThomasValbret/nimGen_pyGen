@@ -1,0 +1,50 @@
+{
+  "schema": "LH.P11.EXP-02.contracts.v1",
+  "task": "EXP-02",
+  "branch": "audit/lh-impl-P11-EXP-02-v1",
+  "integration_base": "56495500d10a96e55eb1a3aec86676d25e330a04",
+  "status": "PARTIAL_INDEPENDENT_D_PLANNING",
+  "g5_decision": "P10/v1:G4-D05",
+  "bindings": [
+    {
+      "uid": "p02:0f4a5fc1277326d9",
+      "label": "individu.besoin_actif[besoin]",
+      "g5_status": "D_INHERITED_AUTHORITY_ONLY",
+      "owner": "Vue historique à préserver. A détient le besoin sous-jacent dans le domaine démontré.",
+      "binding": "La proposition D reçoit une demande fonctionnelle externe et conserve ses identités et sa date. Le producteur A de la demande réévaluée reste à lier."
+    },
+    {
+      "uid": "p02:99158f290e8f7625",
+      "label": "individu.integrite_organe[organe]",
+      "g5_status": "D_INHERITED_AUTHORITY_ONLY",
+      "owner": "A, porteur de l'état corporel dans P05-A/J.",
+      "binding": "Le retour P05-J-OPEN-CARE-RETURN porte sur body_after_effect → declared_assistance_need. L'instance, la mesure et la loi de réévaluation restent ouvertes."
+    },
+    {
+      "uid": "p02:ede5e5ed5ccb6386",
+      "label": "foyer_equipage.registre_soins",
+      "g5_status": "R_PROFILE_V1",
+      "owner": "D pour la demande planifiée et le créneau. A pour l'effet corporel.",
+      "binding": "D.care reste un adaptateur borné P05-J. Le registre de soins d'instance reste ouvert. Le journal ENGINE-02 réserve le créneau de référence sous l'UID de calendrier p02:e7f1ff88abbdfe9c."
+    }
+  ],
+  "implemented_contract": {
+    "entry_point": "worldfit.world_care.propose_care_window",
+    "scope": "Proposition de créneau en lecture seule pour une demande fonctionnelle déjà déclarée.",
+    "inputs": [
+      "Identités fournies de la demande, de la personne et de l'épisode, fonction, compte entier et date de déclaration.",
+      "Gabarit D explicite par fonction avec compétence et durée entière positive en minutes par unité de demande.",
+      "Début fourni et fenêtre semi-ouverte P03R.time.int64-us.v1."
+    ],
+    "operator": "P05-D.F07 / care_tasks repris par P05-J. Conversion exacte de la durée en microsecondes.",
+    "output": "Demande d'origine, compétence requise et intervalle proposé. Un compte nul produit zéro tâche. Un gabarit absent, une date prématurée ou une durée hors fenêtre produisent un refus explicite.",
+    "journal_witness": "Le test présente l'intervalle à reserve_slot sous l'autorité D avec droit et mandat G en vigueur. L'occurrence du créneau et la réservation de stock F gardent leurs propres reçus. Toute admission de soin reste soumise au contrat d'instance A/D."
+  },
+  "missing_runtime_premises": {
+    "A": "Épingler une loi du porteur A qui relie l'état post-effet au besoin daté. Fournir l'organe ou la fonction, la mesure et son unité, les gardes, la fin de l'épisode, l'identité d'un épisode distinct et les dates. Lier la clé, la version, le détenteur et l'intervalle de l'autorité A.",
+    "D": "Épingler la règle de durée et d'unité qui relie la demande versionnée d'A au créneau D. Fournir capacité, droit, mandat, consentement, qualité et compétence à la date d'effet. Préciser le bilan d'annulation et le traitement d'une demande non couverte.",
+    "H_E": "Si causal pour l'accès, attester la présence et le trajet dans H/E et maintenir la même preuve d'accès dans les quatre bras."
+  },
+  "evidence": "inputs-verified.json",
+  "handoff": "handoff.md"
+}

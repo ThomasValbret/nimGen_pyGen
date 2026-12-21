@@ -1,0 +1,170 @@
+{
+  "base": "56495500d10a96e55eb1a3aec86676d25e330a04",
+  "dag_task": {
+    "acceptance": [
+      "À accès, ressource et fenêtre fixes comparer effet utile, effet nul, annulation et nouvel épisode. Conserver demande indépendante, bilan et date."
+    ],
+    "blockers": [
+      "Garder besoin, soin, créneau et preuve comptable séparés.",
+      "Loi de réévaluation, autorité A et durée du créneau réellement liées."
+    ],
+    "classes_g4": [
+      "BLOCKS_ACTIVATION",
+      "BLOCKS_VALIDATION"
+    ],
+    "definition_source": "P10 G4 EXP-02",
+    "evidence": [
+      {
+        "bytes": 932238,
+        "commit": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+        "path": "audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/open_ports.jsonl",
+        "sha256": "482cd7684c2d4924b0a6ddd8fe40d4c169854aeb9cac990e6808eb2a6a844449"
+      },
+      {
+        "bytes": 18270,
+        "commit": "edfc153789c692d519543bba7b70b190cb751e46",
+        "path": "audit/evidence/lh-run-P09-v1-2026-12-20/evidence/raw/care.json",
+        "sha256": "fa71519eb347936f7cce9d72a2ffbfb42021509f788e49f45d942492e1254ea6"
+      },
+      "Reçu du nouveau contraste borné"
+    ],
+    "execution": "NOT_EXECUTED_IN_P11",
+    "files": [
+      "audit/implementation/care/contracts.json",
+      "audit/implementation/care/acceptance_receipt.json",
+      "tests/test_g5_care.py"
+    ],
+    "git": "audit/lh-impl-P11-EXP-02-v1",
+    "id": "EXP-02",
+    "objective": "Admettre la boucle propriétaire pour les cas démontrés.",
+    "owner": "P05-A/D, H/E si accès causal",
+    "parallel": "Branche isolée après ses prérequis, avec des preuves réutilisables par jonction.",
+    "requires": [
+      "P11-ENGINE-01",
+      "P11-ENGINE-02"
+    ],
+    "runtime_premises": "Loi de réévaluation, autorité A et durée du créneau réellement liées.",
+    "stage": "ACTIVATION",
+    "uid_selection": "Ancrages G4 et contrats du profil",
+    "uids": [
+      "p02:0f4a5fc1277326d9",
+      "p02:99158f290e8f7625",
+      "p02:ede5e5ed5ccb6386"
+    ]
+  },
+  "g5": {
+    "commit": "218da050bf0c65ccf1afaca51d7c3493fe75d5c0",
+    "decision": "P10/v1:G4-D05",
+    "ports": [
+      "p05j:fixture:D.care",
+      "p05j:fixture:A.effect",
+      "P05J:1450"
+    ],
+    "publication": "d001dfc5dcea3b9fc9e65d136f21263cba75c64e",
+    "required_inputs": {
+      "catalogue_selected.version.jsonl": "3c51078b351a6d2e3c5bbfd92f70417c0e6146f186816ec07122c6a9bead1003",
+      "decisions.jsonl": "a6fd80783ee734b94d1ea1980a069f2387563f6f0d47e6d4d211298093645781",
+      "input_lock.json": "d09fdbad14de812af94a9511afa86ce5d4b9088f928e4f77cac616c8e817cec6",
+      "manifest.json": "11c97d8841918d05147db1127db391986a5709f6e95ed330f85b0ac1c61f1f23",
+      "ports.jsonl": "2db296bf6c8732a42d216ef55d64fc9a10cefa0a3b220091183dbdb5f575f26a"
+    },
+    "verified_files": 80
+  },
+  "historical_p09": [
+    {
+      "effect_parents": [
+        {
+          "node": "A.effect",
+          "observed": {
+            "effects": 1,
+            "stock": 0
+          },
+          "occurrence": "care/1111/9",
+          "reconsidered": null,
+          "time_us": 5000000
+        }
+      ],
+      "independent_demand": 1,
+      "slot": {
+        "agent": "helper",
+        "authorized": true,
+        "end": 7,
+        "kind": "care",
+        "priority": 1,
+        "skill": "care",
+        "start": 6,
+        "uid": "new-care-window"
+      },
+      "variant": "effective"
+    },
+    {
+      "effect_parents": [],
+      "independent_demand": 1,
+      "slot": {
+        "agent": "helper",
+        "authorized": true,
+        "end": 8,
+        "kind": "care",
+        "priority": 1,
+        "skill": "care",
+        "start": 6,
+        "uid": "new-care-window"
+      },
+      "variant": "route_blocked"
+    },
+    {
+      "effect_parents": [],
+      "independent_demand": 1,
+      "slot": {
+        "agent": "helper",
+        "authorized": true,
+        "end": 8,
+        "kind": "care",
+        "priority": 1,
+        "skill": "care",
+        "start": 6,
+        "uid": "new-care-window"
+      },
+      "variant": "before_effect"
+    }
+  ],
+  "open_port": {
+    "consumer": [
+      "P09"
+    ],
+    "discriminator": "Avec même accès et agenda, comparer besoin réévalué après effet, effet nul et soin annulé sur une nouvelle fenêtre, avec témoin de traitement non couvert.",
+    "evidence": "evidence/verification_2026-12-19/linked_port_graph.json",
+    "id": "P05-J-OPEN-CARE-RETURN",
+    "lot": "A/D/H/E",
+    "missing": "Loi d'évaluation du besoin après effet et durée de la nouvelle garde.",
+    "port": "body_after_effect / declared_assistance_need",
+    "uid": "p02:99158f290e8f7625"
+  },
+  "predecessors": {
+    "P11-ENGINE-00": {
+      "head": "247f159925ceb5580f72d96f09c116f49b7ad8a7",
+      "manifest_entries": 13,
+      "payload": "57e9fa3d0abf7067e42357efa1aae7baf589d8d4",
+      "status": "ACCEPTED_REFERENCE_PROFILE"
+    },
+    "P11-ENGINE-01": {
+      "head": "6e7de2d4e9dc362142926db4a9a338eafb815977",
+      "manifest_entries": 20,
+      "payload": "edb2bc59ecd53e7fdb9642699e89e36d824185f3",
+      "status": "ACCEPTED_REFERENCE_PROFILE"
+    },
+    "P11-ENGINE-02": {
+      "head": "56495500d10a96e55eb1a3aec86676d25e330a04",
+      "manifest_entries": 15,
+      "payload": "e2cf7e93aa136444fcc18cf364b2e124a7c9d260",
+      "status": "ACCEPTED_REFERENCE_PROFILE"
+    }
+  },
+  "preflight": {
+    "commit": "c161ae30b454225cdf0c4985341fec21da7b592e",
+    "publication": "c893687e8210e1886c5092f0f9552681143dc4b5",
+    "verified_files": 14,
+    "verified_locked_sources": 30
+  },
+  "protected_records": 158
+}

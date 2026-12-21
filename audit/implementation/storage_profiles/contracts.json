@@ -1,0 +1,70 @@
+{
+  "schema": "LH.P11.IMP-01.storage_profiles.v1",
+  "task": "IMP-01",
+  "branch": "audit/lh-impl-P11-IMP-01-v1",
+  "integration_base": "56495500d10a96e55eb1a3aec86676d25e330a04",
+  "uids": [
+    "p02:0e51afcfd1890036",
+    "p02:1cec65d9d4198051",
+    "p02:b6974476840d81a4"
+  ],
+  "source_verification": "inputs-verified.json",
+  "engine_entry_points": [
+    "worldfit.world_circuits.WorldCircuits.create",
+    "WorldPorts.propose",
+    "WorldPorts.resolve",
+    "WorldPorts.engage",
+    "WorldPorts.notify",
+    "WorldPorts.observe"
+  ],
+  "storage": {
+    "format": "p08-experimental-json-sqlite-v1",
+    "backend": "SQLite WAL",
+    "synchronous": "FULL",
+    "wal_autocheckpoint": 0,
+    "audience_index": true,
+    "profiles": {
+      "snapshot": {"checkpoint_period": 1, "boundary_deltas": false, "role": "oracle"},
+      "diff": {"checkpoint_period": 16, "boundary_deltas": false, "role": "profil par défaut hérité"},
+      "frontiere": {"checkpoint_period": 16, "boundary_deltas": true, "role": "candidat P08-V2-D01"}
+    },
+    "equivalence": {
+      "across_profiles": ["état après chaque commande", "résultats métier", "faits, ordres et dates", "bilans", "audiences", "réception locale"],
+      "within_profile": ["tête causale", "préfixe vérifié depuis l'ancre 0", "tête d'état", "reprise avant et après compaction"],
+      "physical_hashes": "Les empreintes de ligne sont propres au payload encodé. Le hash d'état est commun aux profils à charge identique."
+    },
+    "boundary_delta": "Le producteur déclare l'horloge, l'occurrence et l'enveloppe versionnée de chaque port effectivement écrit. Store.append applique le delta, confronte l'état complet et vérifie la tête concurrente avant insertion.",
+    "compaction": "Conserver l'ancre, tout le journal et un checkpoint de tête. TRUNCATE du WAL avec écrivain seul dans le banc."
+  },
+  "failure_model": {
+    "scope": "Processus Linux interrompu en SIGKILL sur le même hôte.",
+    "cuts": ["after_journal", "before_commit", "after_commit", "after_receipt", "after_acknowledgement"],
+    "commit": "Les écritures métier, le fait, l'index d'audience, la notification en attente et la tête partagent une transaction.",
+    "acknowledgement": "La réception locale dédupliquée et le marquage de l'acquittement sont deux écritures durables. Un retry entre les deux retrouve la réception et complète le marquage.",
+    "cold_recovery": "Processus neuf après fermeture ou redémarrage depuis une copie distincte du fichier SQLite et de son WAL après SIGKILL. Le lecteur vérifie l'ancre initiale, toute la chaîne, l'état et la tête attendue issue d'un témoin. Le banc confronte l'index de vues aux faits.",
+    "storage_loss": "Une image DB seule après commit peut ouvrir sur une ancienne tête valide liée à la même ancre. Le contrôle IMP-01 la refuse par comparaison à la tête attendue.",
+    "unqualified": ["panne OS", "coupure électrique", "perte d'hôte", "sauvegarde distante", "stockage froid indépendant de l'hôte", "multifôte", "récepteur externe"]
+  },
+  "workloads": {
+    "fret_pratiques": "Route ouverte, règlement attesté et deux pratiques sur des inscriptions versionnées dans le même journal. Coupure sur la seconde pratique.",
+    "fret_retarde": "Départ et réservation atomiques F/H, révocation après départ, fermeture puis arrivée retardée, règlement attesté. Coupure sur le départ F/H."
+  },
+  "measurement_scope": {
+    "pairing": "Mêmes commandes et dates, bases neuves, ordre des trois profils alterné, six répétitions par charge.",
+    "elapsed_time": "perf_counter_ns par étape. Les marqueurs SQLite isolent commit et acquittement local. L'ouverture froide inclut la vérification d'archive et la restauration de WorldPorts.",
+    "io": "Différence de compteurs /proc/self/io du processus par étape, octets des fichiers SQLite/WAL/SHM et octets de payload en base. Les compteurs noyau reflètent les caches de l'hôte. rchar et syscr comprennent une lecture de mesure.",
+    "rss": "ru_maxrss cumulatif en Kio par processus, incluant le démarrage de Python et du banc.",
+    "limits": "Charges bornées de 8 et 10 commits. Les profils à cadence 16 ne franchissent pas leur premier checkpoint périodique dans ces charges. La compaction exerce une autre frontière. Le cache OS n'est pas vidé."
+  },
+  "deployment": {
+    "status": "BLOCKED_PREF_03",
+    "missing": [
+      "Profil de charge cible et volumétrie",
+      "Matériel, mémoire, stockage et topologie retenus",
+      "Enveloppe de latence, RPO et RTO validés par l'exploitant et l'auteur",
+      "Modèle de perte d'hôte et procédure de restauration depuis le stockage froid cible",
+      "Banc de concurrence inter-hôtes si la topologie retenue prévoit plusieurs hôtes"
+    ],
+    "selection": null
+  }
+}

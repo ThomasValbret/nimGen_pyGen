@@ -1,0 +1,243 @@
+{
+  "acceptance": {
+    "audience": {
+      "actors": [
+        "b",
+        "registrar",
+        "fixture:outsider"
+      ],
+      "index_completeness": "Contrôlée par le banc de reprise.",
+      "status": "PASS_WITH_JOURNAL_ORACLE"
+    },
+    "cold_recovery": {
+      "after_compaction": 36,
+      "after_sigkill": 30,
+      "before_compaction": 36,
+      "parent": "checkpoint initial et chaîne locale",
+      "status": "PASS_LOCAL"
+    },
+    "commit": {
+      "commit_survived": 18,
+      "rolled_back": 12,
+      "status": "PASS",
+      "trials_per_cut": {
+        "after_acknowledgement": 6,
+        "after_commit": 6,
+        "after_journal": 6,
+        "after_receipt": 6,
+        "before_commit": 6
+      }
+    },
+    "io_rss_latency": {
+      "metrics": "raw_results.json#/summary",
+      "status": "MEASURED"
+    },
+    "local_acknowledgement": {
+      "retry_duplicate": 12,
+      "retry_received": 18,
+      "status": "PASS"
+    },
+    "multi_host": "NOT_TESTED"
+  },
+  "blockers": [
+    "Profil de charge cible et volumétrie",
+    "Matériel, mémoire, stockage et topologie retenus",
+    "Enveloppe de latence, RPO et RTO validés par l'exploitant et l'auteur",
+    "Modèle de perte d'hôte et procédure de restauration depuis le stockage froid cible",
+    "Banc de concurrence inter-hôtes si la topologie retenue prévoit plusieurs hôtes"
+  ],
+  "branch": "audit/lh-impl-P11-IMP-01-v1",
+  "cut_trials": 30,
+  "dag_successors": [],
+  "deployment_status": "BLOCKED_PREF_03",
+  "environment": {
+    "filesystem": "overlayfs",
+    "kernel": "6.18.64",
+    "machine": "x86_64",
+    "python": "3.12.14",
+    "sqlite": "3.53.1",
+    "system": "Linux"
+  },
+  "evidence": [
+    "inputs-verified.json",
+    "g5-verify.json",
+    "raw_results.json",
+    "test-results.log",
+    "manifest.sha256"
+  ],
+  "g5": "218da050bf0c65ccf1afaca51d7c3493fe75d5c0",
+  "g5_receipt": "d001dfc5dcea3b9fc9e65d136f21263cba75c64e",
+  "handoff": "handoff.md",
+  "historical_circuit_witnesses_byte_identical": 70,
+  "integration_base": "56495500d10a96e55eb1a3aec86676d25e330a04",
+  "negative_results": {
+    "incomplete_boundary_delta": "test_g5_storage_profiles.StorageProfiles.test_incomplete_business_delta_is_atomic",
+    "matched_refusals_per_workload": {
+      "fret_pratiques": [
+        "new_enrollment_required",
+        "practice_unavailable"
+      ],
+      "fret_retarde": [
+        "arrival_unconfirmed"
+      ]
+    },
+    "missing_audience_detected_by_harness": 3,
+    "missing_journal": 3,
+    "missing_wal_with_expected_commit": 18,
+    "wrong_parent": 3
+  },
+  "observations": {
+    "fret_pratiques": {
+      "diff": {
+        "median_db_wal_bytes": 490024.0,
+        "median_kernel_write_bytes_create_through_observe": 811008.0,
+        "median_ms": {
+          "cold_open": 9.275,
+          "compact": 13.227,
+          "compact_cold_open": 2.681,
+          "create": 12.204,
+          "engage": 6.436,
+          "local_ack": 0.451,
+          "notify": 5.054,
+          "observe": 0.004,
+          "propose": 3.68,
+          "resolve": 0.261,
+          "restore": 7.5,
+          "sqlite_commit": 0.755,
+          "verify_archive": 0.744
+        },
+        "rss_peak_kib": 19384
+      },
+      "frontiere": {
+        "median_db_wal_bytes": 490024.0,
+        "median_kernel_write_bytes_create_through_observe": 811008.0,
+        "median_ms": {
+          "cold_open": 10.257,
+          "compact": 10.842,
+          "compact_cold_open": 2.305,
+          "create": 10.049,
+          "engage": 6.314,
+          "local_ack": 0.432,
+          "notify": 5.27,
+          "observe": 0.005,
+          "propose": 3.882,
+          "resolve": 0.264,
+          "restore": 7.124,
+          "sqlite_commit": 0.77,
+          "verify_archive": 0.801
+        },
+        "rss_peak_kib": 19256
+      },
+      "snapshot": {
+        "median_db_wal_bytes": 642464.0,
+        "median_kernel_write_bytes_create_through_observe": 962560.0,
+        "median_ms": {
+          "cold_open": 1.872,
+          "compact": 3.985,
+          "compact_cold_open": 1.847,
+          "create": 12.815,
+          "engage": 2.837,
+          "local_ack": 0.416,
+          "notify": 1.654,
+          "observe": 0.006,
+          "propose": 0.679,
+          "resolve": 0.254,
+          "restore": 0.732,
+          "sqlite_commit": 0.729,
+          "verify_archive": 0.219
+        },
+        "rss_peak_kib": 19384
+      }
+    },
+    "fret_retarde": {
+      "diff": {
+        "median_db_wal_bytes": 391144.0,
+        "median_kernel_write_bytes_create_through_observe": 688128.0,
+        "median_ms": {
+          "cold_open": 7.472,
+          "compact": 8.334,
+          "compact_cold_open": 1.97,
+          "create": 9.598,
+          "engage": 5.356,
+          "local_ack": 0.452,
+          "notify": 4.018,
+          "observe": 0.01,
+          "propose": 2.637,
+          "resolve": 0.223,
+          "restore": 4.685,
+          "sqlite_commit": 0.807,
+          "verify_archive": 0.575
+        },
+        "rss_peak_kib": 22816
+      },
+      "frontiere": {
+        "median_db_wal_bytes": 391144.0,
+        "median_kernel_write_bytes_create_through_observe": 688128.0,
+        "median_ms": {
+          "cold_open": 6.786,
+          "compact": 8.459,
+          "compact_cold_open": 2.113,
+          "create": 10.32,
+          "engage": 4.834,
+          "local_ack": 0.426,
+          "notify": 3.636,
+          "observe": 0.009,
+          "propose": 2.98,
+          "resolve": 0.24,
+          "restore": 5.658,
+          "sqlite_commit": 0.691,
+          "verify_archive": 0.624
+        },
+        "rss_peak_kib": 22688
+      },
+      "snapshot": {
+        "median_db_wal_bytes": 510624.0,
+        "median_kernel_write_bytes_create_through_observe": 806912.0,
+        "median_ms": {
+          "cold_open": 1.972,
+          "compact": 4.092,
+          "compact_cold_open": 1.867,
+          "create": 10.843,
+          "engage": 2.409,
+          "local_ack": 0.428,
+          "notify": 1.476,
+          "observe": 0.009,
+          "propose": 0.588,
+          "resolve": 0.205,
+          "restore": 0.453,
+          "sqlite_commit": 0.675,
+          "verify_archive": 0.196
+        },
+        "rss_peak_kib": 22688
+      }
+    }
+  },
+  "pairs_per_workload": 6,
+  "preference_search": {
+    "notion": "https://app.notion.com/p/43670f92670b81f4a216ea47dc3511c3",
+    "sources": [
+      "P10 ratification_packet.md",
+      "G5 implementation_dag.json",
+      "publication et branches GitHub",
+      "programme Notion en lecture",
+      "pièces accessibles dans le workspace"
+    ],
+    "status": "NO_TARGET_ENVELOPE_LOCATED"
+  },
+  "profile_runs": 36,
+  "profiles": [
+    "snapshot",
+    "diff",
+    "frontiere"
+  ],
+  "protected_records": 158,
+  "schema": "LH.P11.IMP-01.acceptance_receipt.v1",
+  "status": "ACCEPTED_LOCAL_COMPARISON",
+  "task": "IMP-01",
+  "tests_passed": 176,
+  "uids": [
+    "p02:0e51afcfd1890036",
+    "p02:1cec65d9d4198051",
+    "p02:b6974476840d81a4"
+  ]
+}

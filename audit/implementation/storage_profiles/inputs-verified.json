@@ -1,0 +1,211 @@
+{
+  "anchors": [
+    {
+      "binding": "OPEN_PRODUCTION_INSTANCE",
+      "decisions": [
+        "P10/v1:G4-D01",
+        "P10/v1:G4-D05",
+        "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:1",
+        "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:12",
+        "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:2"
+      ],
+      "label": "commun.engagements",
+      "ports": [
+        "p02:d4359a7a55df0704:reads:2",
+        "p02:d4359a7a55df0704:writes:1",
+        "p02:d4359d7a55df0c1d:writes:2",
+        "p02:d4359c7a55df0a6a:reads:1",
+        "p02:d4359c7a55df0a6a:writes:4",
+        "p02:d42b8b7a55d69902:writes:3",
+        "p02:d42b8c7a55d69ab5:reads:4",
+        "p02:d42b8c7a55d69ab5:writes:3",
+        "p02:d42b8e7a55d69e1b:writes:2",
+        "p02:e09f75d6f65c9893:writes:1",
+        "P05J:2",
+        "P05J:271",
+        "P05J:755",
+        "P05J:1038",
+        "P05J:1451"
+      ],
+      "selection": "R_PROFILE_V1",
+      "uid": "p02:0e51afcfd1890036"
+    },
+    {
+      "binding": "OPEN_PRODUCTION_INSTANCE",
+      "decisions": [
+        "P10/v1:G4-D01",
+        "P10/v1:G4-D05",
+        "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:1",
+        "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:12",
+        "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:2"
+      ],
+      "label": "commun.ecritures_comptables",
+      "ports": [
+        "p02:d4359d7a55df0c1d:writes:1",
+        "p02:d4359c7a55df0a6a:writes:3",
+        "p02:d42b877a55d69236:writes:5",
+        "p02:d42b8a7a55d6974f:writes:5",
+        "p02:d42e8c7a55d8d08c:writes:4",
+        "P05J:4",
+        "P05J:386",
+        "P05J:452",
+        "P05J:1057"
+      ],
+      "selection": "R_PROFILE_V1",
+      "uid": "p02:1cec65d9d4198051"
+    },
+    {
+      "binding": "OPEN_PRODUCTION_INSTANCE",
+      "decisions": [
+        "P10/v1:G4-D05",
+        "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:1",
+        "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:12",
+        "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:2"
+      ],
+      "label": "commun.messages_en_transit",
+      "ports": [
+        "p02:d435967a55df0038:writes:1",
+        "p02:d42e897a55d8cb73:writes:4",
+        "P05J:25",
+        "P05J:260",
+        "P05J:1262"
+      ],
+      "selection": "R_PROFILE_V1",
+      "uid": "p02:b6974476840d81a4"
+    }
+  ],
+  "base": "56495500d10a96e55eb1a3aec86676d25e330a04",
+  "consumers": [],
+  "decisions": {
+    "G4-D05": "P10/v1:G4-D05",
+    "P08-V1-D01": "prose:0ebdec19490e712d6ba10abae07168f561ba487d:audit/evidence/lh-run-P08-v1-2026-12-18/decision_P08.md:12",
+    "P08-V1-D02": "prose:0ebdec19490e712d6ba10abae07168f561ba487d:audit/evidence/lh-run-P08-v1-2026-12-18/decision_P08.md:18",
+    "P08-V2-D01": "prose:eb6d22b5770553a0585dac032b0dd1ff97376705:audit/evidence/lh-run-P08-v2-verification-2026-12-19/decision_P08.md:5"
+  },
+  "g5": "218da050bf0c65ccf1afaca51d7c3493fe75d5c0",
+  "g5_manifest_files": 79,
+  "g5_receipt_files": 80,
+  "predecessors": {
+    "P11-ENGINE-00": {
+      "branch": "audit/lh-impl-P11-ENGINE-00-v1",
+      "entries": 13,
+      "head": "247f159925ceb5580f72d96f09c116f49b7ad8a7",
+      "payload": "57e9fa3d0abf7067e42357efa1aae7baf589d8d4",
+      "receipt_sha256": "4bb527025e707fde95ca58c500ba80f6d36e008db9f8e915018a2ebf7e6ffe72"
+    },
+    "P11-ENGINE-01": {
+      "branch": "audit/lh-impl-P11-ENGINE-01-v1",
+      "entries": 20,
+      "head": "6e7de2d4e9dc362142926db4a9a338eafb815977",
+      "payload": "edb2bc59ecd53e7fdb9642699e89e36d824185f3",
+      "receipt_sha256": "81e326326339f86ab63f127cdb52b4718772defc37724503cde3be31d4de13e8"
+    },
+    "P11-ENGINE-02": {
+      "branch": "audit/lh-impl-P11-ENGINE-02-v1",
+      "entries": 15,
+      "head": "56495500d10a96e55eb1a3aec86676d25e330a04",
+      "payload": "e2cf7e93aa136444fcc18cf364b2e124a7c9d260",
+      "receipt_sha256": "ca2668e6b62105f0ba8bf65ca279610d55ae9559fc12447130b2f3be115801a1"
+    }
+  },
+  "preference": {
+    "id": "PREF-03",
+    "needed_when": "Dimensionnement réel, objectifs de reprise et choix du backend",
+    "owner": "Exploitant et auteur"
+  },
+  "protected_records": 158,
+  "publication": "d001dfc5dcea3b9fc9e65d136f21263cba75c64e",
+  "sealed": {
+    "catalogue_selected.version.jsonl": "3c51078b351a6d2e3c5bbfd92f70417c0e6146f186816ec07122c6a9bead1003",
+    "decisions.jsonl": "a6fd80783ee734b94d1ea1980a069f2387563f6f0d47e6d4d211298093645781",
+    "implementation_dag.json": "7713d10ca11319fdfd8c8d2ee41adf2a4eca37b87260e71df4b484c87161b5be",
+    "input_lock.json": "d09fdbad14de812af94a9511afa86ce5d4b9088f928e4f77cac616c8e817cec6",
+    "manifest.json": "11c97d8841918d05147db1127db391986a5709f6e95ed330f85b0ac1c61f1f23",
+    "ports.jsonl": "2db296bf6c8732a42d216ef55d64fc9a10cefa0a3b220091183dbdb5f575f26a",
+    "protected_individual_baseline.jsonl": "c11aede7837a274859221aabdbaf33efac6366d6a7967a9e86b2675a49bf693d"
+  },
+  "sources": {
+    "decision_P08.md": {
+      "bytes": 5062,
+      "commit": "eb6d22b5770553a0585dac032b0dd1ff97376705",
+      "path": "audit/evidence/lh-run-P08-v2-verification-2026-12-19/decision_P08.md",
+      "sha256": "0d058e68190a521bc764c6b1e2b8766bef1ab64af65eebd69f4f465a3ffe5238"
+    },
+    "evidence/raw/storage_raw.json": {
+      "bytes": 1448937,
+      "commit": "eb6d22b5770553a0585dac032b0dd1ff97376705",
+      "path": "audit/evidence/lh-run-P08-v2-verification-2026-12-19/evidence/raw/storage_raw.json",
+      "sha256": "6d93ab3372d690fa7ff5b6e2448256c32f4ecbf064f36fab3a052c6bcfcb77ed"
+    },
+    "gate_receipt.json": {
+      "bytes": 2908,
+      "commit": "eb6d22b5770553a0585dac032b0dd1ff97376705",
+      "path": "audit/evidence/lh-run-P08-v2-verification-2026-12-19/gate_receipt.json",
+      "sha256": "70d2afbff006713d0912f748528ea5e0fcc30644be2dc12c1a768b9467566e88"
+    },
+    "persistence_contract.md": {
+      "bytes": 5092,
+      "commit": "eb6d22b5770553a0585dac032b0dd1ff97376705",
+      "path": "audit/evidence/lh-run-P08-v2-verification-2026-12-19/persistence_contract.md",
+      "sha256": "3e3e6b6ed926dff836f38770b6e6b9f5006ec9800f05d84905d859f0db4ca325"
+    },
+    "ratification_packet.md": {
+      "bytes": 5781,
+      "commit": "61d00c0d6e946a4047dae414fa35951419aeda2a",
+      "path": "audit/evidence/lh-run-P10-v1-2026-12-21/ratification_packet.md",
+      "sha256": "0d29dbcde46220baa7b89dc2e7f8c606cd4016e5029f80b390a96afeef7bf6d0"
+    }
+  },
+  "task": {
+    "acceptance": [
+      "Coupures autour du commit et de l’acquittement, reprise froide incluant parent et audience, concurrence inter-hôtes si cible. Mesurer I/O, RSS et latence par étape à charge appariée."
+    ],
+    "blockers": [
+      "Garder snapshot en oracle et options de deltas; dépend de PREF-03 pour le déploiement.",
+      "Profil cible, panne d’hôte, stockage froid et multifôte si retenu."
+    ],
+    "classes_g4": [
+      "BLOCKS_DEPLOYMENT",
+      "DEFERRED_IMPLEMENTATION"
+    ],
+    "definition_source": "P10 G4 IMP-01",
+    "evidence": [
+      {
+        "bytes": 2908,
+        "commit": "eb6d22b5770553a0585dac032b0dd1ff97376705",
+        "path": "audit/evidence/lh-run-P08-v2-verification-2026-12-19/gate_receipt.json",
+        "sha256": "70d2afbff006713d0912f748528ea5e0fcc30644be2dc12c1a768b9467566e88"
+      },
+      {
+        "bytes": 5062,
+        "commit": "eb6d22b5770553a0585dac032b0dd1ff97376705",
+        "path": "audit/evidence/lh-run-P08-v2-verification-2026-12-19/decision_P08.md",
+        "sha256": "0d058e68190a521bc764c6b1e2b8766bef1ab64af65eebd69f4f465a3ffe5238"
+      },
+      "Reçu du nouveau contraste borné"
+    ],
+    "execution": "NOT_EXECUTED_IN_P11",
+    "files": [
+      "audit/implementation/storage_profiles/contracts.json",
+      "audit/implementation/storage_profiles/acceptance_receipt.json",
+      "tests/test_g5_storage_profiles.py"
+    ],
+    "git": "audit/lh-impl-P11-IMP-01-v1",
+    "id": "IMP-01",
+    "objective": "Choisir backend, cadence, objectifs de reprise et frontière durable déclarée.",
+    "owner": "P08 et intégration",
+    "parallel": "Branche isolée après ses prérequis, avec des preuves réutilisables par jonction.",
+    "requires": [
+      "P11-ENGINE-01",
+      "P11-ENGINE-02"
+    ],
+    "runtime_premises": "Profil cible, panne d’hôte, stockage froid et multifôte si retenu.",
+    "stage": "DEPLOYMENT",
+    "uid_selection": "Ancrages G4 et contrats du profil",
+    "uids": [
+      "p02:0e51afcfd1890036",
+      "p02:1cec65d9d4198051",
+      "p02:b6974476840d81a4"
+    ]
+  }
+}

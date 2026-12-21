@@ -1,0 +1,46 @@
+{
+  "producer": "P07",
+  "consumer": "P10",
+  "version": "v1",
+  "G4_parent": "61d00c0d6e946a4047dae414fa35951419aeda2a",
+  "status": "KEEP_BOTH_OPEN",
+  "openings": [
+    {
+      "id": "EXP-09A",
+      "g4_classes": [
+        "BLOCKS_ACTIVATION",
+        "DEFERRED_IMPLEMENTATION"
+      ],
+      "action": "KEEP_OPEN",
+      "execution": "NOT_RUN",
+      "decision": "A",
+      "ratifiable_in_scope": false,
+      "resume_when": "P07 et intégration lient les instances et les autorités selon G1R et G5 P11-ENGINE-01/02. Figer les règles métier et n’exécuter que le contraste préenregistré."
+    },
+    {
+      "id": "EXP-09B",
+      "g4_classes": [
+        "BLOCKS_VALIDATION"
+      ],
+      "action": "KEEP_OPEN",
+      "execution": "NOT_RUN",
+      "decision": "A",
+      "ratifiable_in_scope": false,
+      "resume_when": "P07 ouvre le pilote des deux scènes lorsque les participants réels ont consenti et que le plan de séance est figé. Le pilote G5 n’a aucune dépendance à EXP-09A. Le confirmatoire intégré dépend de EXP-09A et P11-ENGINE-03."
+    }
+  ],
+  "keep": [
+    "G4-D04 dans le domaine de la vacance disputée",
+    "G4-D05",
+    "P07-V2-D01",
+    "G3 PARTIAL"
+  ],
+  "consume": [
+    "../decision_register.jsonl",
+    "../preregistration.md",
+    "../gate_receipt.json",
+    "../evidence/prerequisites.json",
+    "../input_lock.json",
+    "../manifest.json"
+  ]
+}

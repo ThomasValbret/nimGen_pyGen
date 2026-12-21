@@ -1,0 +1,273 @@
+[
+  {
+    "acceptance": [
+      "Rejeu d'une même occurrence identique puis conflit de payload refusé.",
+      "Version, mandat, unité ou créneau périmés et panne avant commit sans mutation.",
+      "Notification seulement après commit et lecture passive neutre.",
+      "Unicité d'autorité par clé et intervalle, une seule réservation et bilan exact."
+    ],
+    "blockers": [
+      "La loi d'instance de production et le choix de backend restent ouverts."
+    ],
+    "definition_source": "P11.v1 architecture",
+    "evidence": [
+      "G1R contrats et vecteurs",
+      "P05-J D01/D04/D08",
+      "P08 référence Store et reprise",
+      "G4-D01/D05",
+      "Diff de journal et tests de non-régression"
+    ],
+    "execution": "NOT_EXECUTED_IN_P11",
+    "files": [
+      "worldfit/world_boundary.py",
+      "tests/test_world_boundary.py",
+      "audit/implementation/P11-ENGINE-00/receipt.json"
+    ],
+    "git": "audit/lh-impl-P11-ENGINE-00-v1",
+    "id": "P11-ENGINE-00",
+    "objective": "Importer les contrats G1R/G5 utiles et poser la frontière commune proposer, résoudre, engager, notifier pour une réservation ordinaire.",
+    "owner": "Équipe moteur",
+    "parallel": "Préparer séparément les fixtures de refus et les correspondances G1R/G5. Lier une seule frontière de commit.",
+    "requires": [],
+    "stage": "CONTRACTS",
+    "uids": [
+      "p02:0e51afcfd1890036",
+      "p02:ae008fee71b920e4",
+      "p02:88e84635d2192ff1",
+      "p02:37c2eff01b3b7698",
+      "p02:e7f1ff88abbdfe9c",
+      "p02:82ebeee0068e4859"
+    ]
+  },
+  {
+    "acceptance": [
+      "Une autorité par clé, version et intervalle.",
+      "Bilans séparés par unité. Une arrivée exige un reçu. Le résident et le présent peuvent diverger."
+    ],
+    "blockers": [
+      "Droit d'instance, calendrier, loi et autorité établissement.",
+      "EXP-01, EXP-02 et EXP-04 bloquent leurs activations."
+    ],
+    "definition_source": "P11.v1 architecture",
+    "evidence": [
+      "P05-J bound_ports et authority_matrix",
+      "P04 R1 borné",
+      "G3 market et population"
+    ],
+    "execution": "NOT_EXECUTED_IN_P11",
+    "files": [
+      "worldfit/world_ports.py",
+      "tests/test_world_ports.py",
+      "audit/implementation/P11-ENGINE-01/instance_contracts.json"
+    ],
+    "git": "audit/lh-impl-P11-ENGINE-01-v1",
+    "id": "P11-ENGINE-01",
+    "objective": "Lier les états propriétaires des lots D/F/G/H/E au protocole commun.",
+    "owner": "D, F, G, H, E et intégration",
+    "parallel": "Agenda D, registre G, livre F et trajet H/E avancent sur interfaces typées distinctes.",
+    "requires": [
+      "P11-ENGINE-00"
+    ],
+    "stage": "PRODUCERS",
+    "uids": [
+      "p02:979224b8110e7840",
+      "p02:0e51afcfd1890036",
+      "p02:1cec65d9d4198051",
+      "p02:fb958233a4dcb932",
+      "p02:d51686138d7fae0e",
+      "p02:1b9cf62c958846ab",
+      "p02:ede5e5ed5ccb6386",
+      "p02:ae008fee71b920e4",
+      "p02:88e84635d2192ff1",
+      "p02:e7f1ff88abbdfe9c"
+    ]
+  },
+  {
+    "acceptance": [
+      "Rejouer les contre-exemples de règlement et d'occurrence.",
+      "La seconde pratique consomme une inscription versionnée. La révocation ferme l'admission."
+    ],
+    "blockers": [
+      "Les changements de loi et les profils de production demandent des preuves propres."
+    ],
+    "definition_source": "P11.v1 architecture",
+    "evidence": [
+      "G4-D01/D02/D03",
+      "P09 market, learning et scheduler",
+      "Témoins de frontière dans le même journal"
+    ],
+    "execution": "NOT_EXECUTED_IN_P11",
+    "files": [
+      "worldfit/world_circuits.py",
+      "tests/test_world_circuits.py",
+      "audit/implementation/P11-ENGINE-02/replay_receipt.json"
+    ],
+    "git": "audit/lh-impl-P11-ENGINE-02-v1",
+    "id": "P11-ENGINE-02",
+    "objective": "Composer marché, transport et règlement puis inscription et pratique sur états communs.",
+    "owner": "Intégration et porteurs P05-J",
+    "parallel": "Marché/transport et formation sont deux branches compatibles sur l'autorité commune.",
+    "requires": [
+      "P11-ENGINE-01"
+    ],
+    "stage": "TRANSITIONS",
+    "uids": [
+      "p02:0e51afcfd1890036",
+      "p02:fb958233a4dcb932",
+      "p02:d51686138d7fae0e",
+      "p02:e93b5540afe68eb5",
+      "p02:37c2eff01b3b7698",
+      "p02:4480fbe28c4f44fd"
+    ]
+  },
+  {
+    "acceptance": [
+      "Une lecture passive laisse journal et tirages identiques.",
+      "Les droits et l'audience bornent les avis. Les actes actifs passent par la même frontière.",
+      "Comparer soutien, attente, garde et renoncement à départ commun."
+    ],
+    "blockers": [
+      "Délégation étendue et prise institutionnelle à qualifier.",
+      "EXP-09B requiert des sessions consenties."
+    ],
+    "definition_source": "P11.v1 architecture",
+    "evidence": [
+      "P07 v2 et P07-R",
+      "I1 à I10",
+      "Journal et observables avant et après intervention"
+    ],
+    "execution": "NOT_EXECUTED_IN_P11",
+    "files": [
+      "worldfit/world_views.py",
+      "worldfit/world_actions.py",
+      "tests/test_world_views_actions.py"
+    ],
+    "git": "audit/lh-impl-P11-ENGINE-03-v1",
+    "id": "P11-ENGINE-03",
+    "objective": "Donner une prise incarnée sur le foyer et la disponibilité des services dans le même monde.",
+    "owner": "P07 et intégration",
+    "parallel": "Développer les projections et adaptateurs d'actes en consommant le même contrat de commande.",
+    "requires": [
+      "P11-ENGINE-02",
+      "EXP-09A"
+    ],
+    "stage": "PROJECTIONS_AND_ACTIONS",
+    "uids": [
+      "p02:82ebeee0068e4859",
+      "p02:b6974476840d81a4",
+      "p02:a0d471cce587ed78",
+      "p02:ede5e5ed5ccb6386",
+      "p02:e7f1ff88abbdfe9c",
+      "p02:37c2eff01b3b7698"
+    ]
+  },
+  {
+    "acceptance": [
+      "Même personne, activité ordinaire et concurrence travail/garde. Vérifier réservation unique, coût, annulation et option suivante."
+    ],
+    "blockers": [
+      "Garder les deux preuves séparées et le loisir candidat.",
+      "SocialWorld et agenda reliés à une seule autorité d’instance de réservation."
+    ],
+    "classes_g4": [
+      "BLOCKS_ACTIVATION",
+      "DEFERRED_IMPLEMENTATION"
+    ],
+    "definition_source": "P10 G4 EXP-09A",
+    "evidence": [
+      {
+        "bytes": 2509,
+        "commit": "fbc61186086e2ac2f96e385be7e7a15631e17f28",
+        "path": "audit/evidence/lh-run-P07-v2-reprise-codex-2026-12-20/handoffs/P09.json",
+        "sha256": "175135da6901731da72bf9a5ccf8119c524f0fafc9a7d432291bc7161deff2a1"
+      },
+      {
+        "bytes": 4035,
+        "commit": "fbc61186086e2ac2f96e385be7e7a15631e17f28",
+        "path": "audit/evidence/lh-run-P07-v2-reprise-codex-2026-12-20/decision_P07.md",
+        "sha256": "e9d94b732e816058aeb2e4400efb4a872c00103e3f7ca4f09dfd7ed6ff7f923c"
+      },
+      "Reçu du nouveau contraste borné"
+    ],
+    "execution": "NOT_EXECUTED_IN_P11",
+    "files": [
+      "audit/implementation/shared_agenda/contracts.json",
+      "audit/implementation/shared_agenda/acceptance_receipt.json",
+      "tests/test_g5_shared_agenda.py"
+    ],
+    "git": "audit/lh-impl-P11-EXP-09A-v1",
+    "id": "EXP-09A",
+    "objective": "Lier le loisir au monde effectivement joué.",
+    "owner": "P07 et intégration",
+    "parallel": "Branche isolée après ses prérequis, avec des preuves réutilisables par jonction.",
+    "requires": [
+      "P11-ENGINE-01",
+      "P11-ENGINE-02"
+    ],
+    "runtime_premises": "SocialWorld et agenda reliés à une seule autorité d’instance de réservation.",
+    "stage": "ACTIVATION",
+    "uid_selection": "Ancrages G4 et contrats du profil",
+    "uids": [
+      "p02:37c2eff01b3b7698",
+      "p02:82ebeee0068e4859",
+      "p02:e7f1ff88abbdfe9c",
+      "p02:ede5e5ed5ccb6386"
+    ]
+  },
+  {
+    "acceptance": [
+      "Sur scènes déjà jouables, contrebalancer ordre et comparer attribution, reprise, alternatives, attention et continuation. Séparer temps actif, exposition et aide."
+    ],
+    "blockers": [
+      "Pilote faisable sur scènes existantes lorsque les participants et le consentement sont disponibles. Aucune condition générale de sélection.",
+      "Observations humaines consenties, critères fixés avant essai et mesures par participant/scénario."
+    ],
+    "classes_g4": [
+      "BLOCKS_VALIDATION"
+    ],
+    "conditional_requirements": {
+      "CONFIRMATORY_INTEGRATED_CIRCUIT": [
+        "EXP-09A",
+        "P11-ENGINE-03"
+      ],
+      "PILOT_EXISTING_SCENES": []
+    },
+    "definition_source": "P10 G4 EXP-09B",
+    "evidence": [
+      {
+        "bytes": 4795,
+        "commit": "fbc61186086e2ac2f96e385be7e7a15631e17f28",
+        "path": "audit/evidence/lh-run-P07-v2-reprise-codex-2026-12-20/playtest_protocol.md",
+        "sha256": "1e3f39069c57e25e06f39e1007075fb8c569046d2914de018d1984dd45ea23e4"
+      },
+      {
+        "bytes": 51720,
+        "commit": "fbc61186086e2ac2f96e385be7e7a15631e17f28",
+        "path": "audit/evidence/lh-run-P07-v2-reprise-codex-2026-12-20/analysis_P07-R_pass1.md",
+        "sha256": "838f632dd2267f032c5bb59f632ef0d83b8856c4143cc4a0cc05f3e9fe3d170b"
+      },
+      "Reçu du nouveau contraste borné"
+    ],
+    "execution": "NOT_EXECUTED_IN_P11",
+    "files": [
+      "audit/implementation/human_sessions/protocol.md",
+      "audit/implementation/human_sessions/anonymized_receipt.json"
+    ],
+    "git": "audit/lh-impl-P11-EXP-09B-v1",
+    "id": "EXP-09B",
+    "objective": "Qualifier la lisibilité exploratoire puis décider d’un contraste confirmatoire.",
+    "owner": "P07 et participants",
+    "parallel": "Branche isolée après ses prérequis, avec des preuves réutilisables par jonction.",
+    "requires": [],
+    "runtime_premises": "Observations humaines consenties, critères fixés avant essai et mesures par participant/scénario.",
+    "stage": "HUMAN_VALIDATION",
+    "uid_selection": "Ancrages G4 et contrats du profil",
+    "uids": [
+      "p02:c87108d8bfcccf39",
+      "p02:c8710dd8bfccd7b8",
+      "p02:c87112d8bfcce037",
+      "p02:c87114d8bfcce39d",
+      "p02:ede5e5ed5ccb6386"
+    ]
+  }
+]

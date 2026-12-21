@@ -1,0 +1,39 @@
+{
+  "producer": "P07",
+  "consumer": "P11",
+  "version": "v1",
+  "G5_parent": "218da050bf0c65ccf1afaca51d7c3493fe75d5c0",
+  "status": "KEEP_SELECTION_AND_DEFER_DOMAIN_ACTIVATION_VALIDATION",
+  "catalogue_delta": "NONE",
+  "openings": {
+    "EXP-09A": {
+      "activation": "DEFERRED",
+      "catalogue": "KEEP_LOISIR_CANDIDAT",
+      "owner": "P07 et intégration, en coordination avec P05-J/D",
+      "requires": [
+        "P11-ENGINE-01",
+        "P11-ENGINE-02"
+      ],
+      "evidence_scope": "Agenda P05-J/P07 et SocialWorld/P07 au périmètre de leurs témoins distincts."
+    },
+    "EXP-09B": {
+      "validation": "OPEN",
+      "catalogue": "KEEP_AUDIT_ONLY_INSTRUMENTS",
+      "owner": "P07 et participants",
+      "general_selection_gate": false,
+      "pilot_existing_scenes_dependencies": [],
+      "confirmatory_integrated_circuit_dependencies": [
+        "EXP-09A",
+        "P11-ENGINE-03"
+      ]
+    }
+  },
+  "consume": [
+    "../decision_register.jsonl",
+    "../preregistration.md",
+    "../gate_receipt.json",
+    "../sources/G5-taches-EXP-09.json",
+    "../input_lock.json",
+    "../manifest.json"
+  ]
+}

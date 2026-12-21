@@ -1,0 +1,567 @@
+{
+  "comparisons": [
+    {
+      "decisions": [
+        "P10/v1:G4-D01",
+        "P10/v1:G4-D05"
+      ],
+      "documentary_pair": null,
+      "items": [
+        {
+          "authority": "vue",
+          "label": "commun.inventaire_physique[bien,lieu]",
+          "selection": "DERIVED",
+          "source_identity": "35a:variables:commun.inventaire_physique[bien,lieu]",
+          "uid": "p02:e93b5540afe68eb5"
+        },
+        {
+          "authority": "canonique",
+          "label": "extension.registre_localisation_garde[objet]",
+          "selection": "INDISPENSABLE",
+          "source_identity": "arbitrage:new_schema_interfaces:extension.registre_localisation_garde[objet]",
+          "uid": "p02:fb958233a4dcb932"
+        }
+      ],
+      "ports": [
+        {
+          "definition": {
+            "consumer": [
+              "P08",
+              "P09"
+            ],
+            "discriminator": "Tester exclusion du transit et comparaison avant/après remise.",
+            "evidence": "authority_matrix.jsonl",
+            "lot": "F/H/D",
+            "missing": "OPEN_INSTANCE_OR_PROJECTION_POLICY",
+            "port": "commun.inventaire_physique[bien,lieu]",
+            "uid": "p02:e93b5540afe68eb5"
+          },
+          "evidence": {
+            "commit": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+            "data_row": 30,
+            "path": "audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/open_ports.jsonl"
+          },
+          "id": "P05J:30",
+          "instance_binding": "OPEN",
+          "production_commit": null,
+          "qualification": "DOCUMENTED_OPEN",
+          "role": "OWNER_OR_INPUT_OPEN"
+        },
+        {
+          "definition": {
+            "consumer": [
+              "P08",
+              "P09"
+            ],
+            "discriminator": "Tester interruption, reprise, remise et refus d’un transfert d’autorité incomplet.",
+            "evidence": "authority_matrix.jsonl",
+            "lot": "H/F",
+            "missing": "OPEN_INSTANCE_OR_PROJECTION_POLICY",
+            "port": "extension.registre_localisation_garde[objet]",
+            "uid": "p02:fb958233a4dcb932"
+          },
+          "evidence": {
+            "commit": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+            "data_row": 34,
+            "path": "audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/open_ports.jsonl"
+          },
+          "id": "P05J:34",
+          "instance_binding": "OPEN",
+          "production_commit": null,
+          "qualification": "DOCUMENTED_OPEN",
+          "role": "OWNER_OR_INPUT_OPEN"
+        },
+        {
+          "definition": {
+            "binding_status": "BOUNDED_INSTANCE_ADAPTER",
+            "fixture_owner": "H custody",
+            "implementation": "h.py:Transport.admit",
+            "inputs": "valid obligation and typed cargo",
+            "lot": "H",
+            "node": "H.dispatch",
+            "output": "in transit",
+            "schema_anchors": [
+              "extension.registre_localisation_garde[objet]",
+              "individu.itineraire_engage"
+            ],
+            "uid_anchors": [
+              "p02:fb958233a4dcb932",
+              "p02:1b9cf62c958846ab"
+            ]
+          },
+          "evidence": {
+            "commit": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+            "data_row": 3,
+            "path": "audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/bound_ports.json"
+          },
+          "id": "p05j:fixture:H.dispatch",
+          "instance_binding": "OPEN_PRODUCTION",
+          "production_commit": null,
+          "qualification": "FIXTURE_ONLY",
+          "role": "BOUND_REFERENCE_ADAPTER"
+        },
+        {
+          "definition": {
+            "binding_status": "BOUNDED_INSTANCE_ADAPTER",
+            "fixture_owner": "H custody",
+            "implementation": "h.py:Transport.advance",
+            "inputs": "prior trip plus current route",
+            "lot": "H",
+            "node": "H.advance",
+            "output": "progress/arrival",
+            "schema_anchors": [
+              "extension.registre_localisation_garde[objet]",
+              "individu.position"
+            ],
+            "uid_anchors": [
+              "p02:fb958233a4dcb932",
+              "p02:d51686138d7fae0e"
+            ]
+          },
+          "evidence": {
+            "commit": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+            "data_row": 4,
+            "path": "audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/bound_ports.json"
+          },
+          "id": "p05j:fixture:H.advance",
+          "instance_binding": "OPEN_PRODUCTION",
+          "production_commit": null,
+          "qualification": "FIXTURE_ONLY",
+          "role": "BOUND_REFERENCE_ADAPTER"
+        }
+      ]
+    },
+    {
+      "decisions": [
+        "P10/v1:G4-D02",
+        "P10/v1:G4-D05"
+      ],
+      "documentary_pair": null,
+      "items": [
+        {
+          "authority": "canonique",
+          "label": "extension.calendrier_operations",
+          "selection": "INDISPENSABLE",
+          "source_identity": "arbitrage:new_schema_interfaces:extension.calendrier_operations",
+          "uid": "p02:e7f1ff88abbdfe9c"
+        },
+        {
+          "authority": "canonique",
+          "label": "extension.activites_executees[personne]",
+          "selection": "INDISPENSABLE",
+          "source_identity": "arbitrage:new_schema_interfaces:extension.activites_executees[personne]",
+          "uid": "p02:37c2eff01b3b7698"
+        }
+      ],
+      "ports": [
+        {
+          "definition": {
+            "consumer": [
+              "P08",
+              "P09"
+            ],
+            "discriminator": "Tester opération concurrente, ressources compatibles et égalité de priorité.",
+            "evidence": "authority_matrix.jsonl",
+            "lot": "D/B",
+            "missing": "OPEN_INSTANCE_OR_PROJECTION_POLICY",
+            "port": "extension.calendrier_operations",
+            "uid": "p02:e7f1ff88abbdfe9c"
+          },
+          "evidence": {
+            "commit": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+            "data_row": 29,
+            "path": "audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/open_ports.jsonl"
+          },
+          "id": "P05J:29",
+          "instance_binding": "OPEN",
+          "production_commit": null,
+          "qualification": "DOCUMENTED_OPEN",
+          "role": "OWNER_OR_INPUT_OPEN"
+        },
+        {
+          "definition": {
+            "consumer": [
+              "P08",
+              "P09"
+            ],
+            "discriminator": "Tester exécution concurrente, annulation et copie du même retour.",
+            "evidence": "authority_matrix.jsonl",
+            "lot": "D/B/I/Xp",
+            "missing": "OPEN_INSTANCE_OR_PROJECTION_POLICY",
+            "port": "extension.activites_executees[personne]",
+            "uid": "p02:37c2eff01b3b7698"
+          },
+          "evidence": {
+            "commit": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+            "data_row": 9,
+            "path": "audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/open_ports.jsonl"
+          },
+          "id": "P05J:9",
+          "instance_binding": "OPEN",
+          "production_commit": null,
+          "qualification": "DOCUMENTED_OPEN",
+          "role": "OWNER_OR_INPUT_OPEN"
+        },
+        {
+          "definition": {
+            "binding_status": "BOUNDED_INSTANCE_ADAPTER",
+            "fixture_owner": "D journal",
+            "implementation": "d.py:reserve+xp.py:permission",
+            "inputs": "choice, time and consent",
+            "lot": "D",
+            "node": "D.activity",
+            "output": "activity occurrence",
+            "schema_anchors": [
+              "extension.activites_executees[personne]"
+            ],
+            "uid_anchors": [
+              "p02:37c2eff01b3b7698"
+            ]
+          },
+          "evidence": {
+            "commit": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+            "data_row": 17,
+            "path": "audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/bound_ports.json"
+          },
+          "id": "p05j:fixture:D.activity",
+          "instance_binding": "OPEN_PRODUCTION",
+          "production_commit": null,
+          "qualification": "FIXTURE_ONLY",
+          "role": "BOUND_REFERENCE_ADAPTER"
+        },
+        {
+          "definition": {
+            "binding_status": "BOUNDED_INSTANCE_ADAPTER",
+            "fixture_owner": "I practice",
+            "implementation": "i.py:eligible+i_complement.py:advance_hazard",
+            "inputs": "active reservation, actual participation",
+            "lot": "I",
+            "node": "I.practice",
+            "output": "completion receipt",
+            "schema_anchors": [
+              "extension.activites_executees[personne]"
+            ],
+            "uid_anchors": [
+              "p02:37c2eff01b3b7698"
+            ]
+          },
+          "evidence": {
+            "commit": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+            "data_row": 13,
+            "path": "audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/bound_ports.json"
+          },
+          "id": "p05j:fixture:I.practice",
+          "instance_binding": "OPEN_PRODUCTION",
+          "production_commit": null,
+          "qualification": "FIXTURE_ONLY",
+          "role": "BOUND_REFERENCE_ADAPTER"
+        }
+      ]
+    },
+    {
+      "decisions": [
+        "P10/v1:G4-D05"
+      ],
+      "documentary_pair": {
+        "basis": {
+          "authority_or_role_compatible": false,
+          "contract_fields": "Join from/to to item_contracts for source bearers, full domains, dimensions, authority, index, horizon, preconditions and candidate effects",
+          "lexical_retrieval_tokens": [
+            "inventaire"
+          ],
+          "same_dimension": false,
+          "same_layer": false,
+          "same_shape": true,
+          "source_mechanism_overlap": [
+            "M02",
+            "M03"
+          ]
+        },
+        "experiment": "At equal values of shared role, vary distinct bearer/index/horizon/guard; compare admissible outputs and interventions. If one mapping cannot preserve all consequences, retain both or declare projection/specialization.",
+        "from": "p02:cd27ad668a813e2c",
+        "relation": "contrast_not_alias",
+        "status": "A_DIFFERENT_DOMAIN_SCOPE_OR_AUTHORITY",
+        "to": "p02:e93b5540afe68eb5"
+      },
+      "items": [
+        {
+          "authority": "canonical_state_candidate",
+          "label": "inventaire{objet,quantité,état,localisation}",
+          "selection": "DEFERRED",
+          "source_identity": "35f:candidate:line74:1",
+          "uid": "p02:cd27ad668a813e2c"
+        },
+        {
+          "authority": "vue",
+          "label": "commun.inventaire_physique[bien,lieu]",
+          "selection": "DERIVED",
+          "source_identity": "35a:variables:commun.inventaire_physique[bien,lieu]",
+          "uid": "p02:e93b5540afe68eb5"
+        }
+      ],
+      "ports": [
+        {
+          "definition": {
+            "consumer": [
+              "P08",
+              "P09"
+            ],
+            "discriminator": "Tester exclusion du transit et comparaison avant/après remise.",
+            "evidence": "authority_matrix.jsonl",
+            "lot": "F/H/D",
+            "missing": "OPEN_INSTANCE_OR_PROJECTION_POLICY",
+            "port": "commun.inventaire_physique[bien,lieu]",
+            "uid": "p02:e93b5540afe68eb5"
+          },
+          "evidence": {
+            "commit": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+            "data_row": 30,
+            "path": "audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/open_ports.jsonl"
+          },
+          "id": "P05J:30",
+          "instance_binding": "OPEN",
+          "production_commit": null,
+          "qualification": "DOCUMENTED_OPEN",
+          "role": "OWNER_OR_INPUT_OPEN"
+        }
+      ]
+    }
+  ],
+  "dag_entry": {
+    "acceptance": [
+      "Pour chaque paire nécessitant une décision finale, comparer unités, propriétaire, domaine, temporalités et effets admissibles. Si ambiguïté, garder les UID et les variantes ou différer la disposition spécifique."
+    ],
+    "blockers": [
+      "Blocage ciblé des fusions et exclusions non étayées. P11 peut traiter le reste et garder les variantes.",
+      "Équivalence ou ablation au niveau de la paire avant fusion, dérivation ou rejet motivé."
+    ],
+    "classes_g4": [
+      "BLOCKS_SELECTION"
+    ],
+    "definition_source": "P10 G4 SEL-01",
+    "evidence": [
+      {
+        "bytes": 4491,
+        "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+        "path": "audit/P02/v2/gate_receipt.json",
+        "sha256": "506b3b76acdf4995e0722904b3fbe16ae013948cd1265181585841bef4488b96"
+      },
+      {
+        "bytes": 16556,
+        "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+        "path": "audit/P02/v2/selection_diff.json",
+        "sha256": "e2214c05a18fb53df2a2e7752521dec7a86699ed59eec668186d52672e8196ef"
+      },
+      {
+        "bytes": 570370,
+        "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+        "path": "audit/P02/v2/crosswalk.csv",
+        "sha256": "8e65969b3a7dfb5b5655c0ccfc50f57038f765b3ddda1b9ab165ec821504134f"
+      },
+      "Reçu du nouveau contraste borné"
+    ],
+    "execution": "NOT_EXECUTED_IN_P11",
+    "files": [
+      "audit/implementation/selection_evidence/contracts.json",
+      "audit/implementation/selection_evidence/acceptance_receipt.json",
+      "audit/implementation/selection_evidence/test_discriminators.py"
+    ],
+    "git": "audit/lh-impl-P11-SEL-01-v1",
+    "id": "SEL-01",
+    "objective": "Décider fusion/alias, dérivation, spécialisation ou maintien distinct.",
+    "owner": "P11/P02 et lot propriétaire",
+    "parallel": "Branche isolée après ses prérequis, avec des preuves réutilisables par jonction.",
+    "requires": [],
+    "runtime_premises": "Équivalence ou ablation au niveau de la paire avant fusion, dérivation ou rejet motivé.",
+    "stage": "SELECT",
+    "uid_selection": "Par paire ou arc avec décision nécessaire",
+    "uids": []
+  },
+  "downstream_reference": {
+    "acceptance": "PARTIAL_ACCEPTED_REFERENCE_PROFILE",
+    "head": "03e1f9fe9c87514b40c72d53ed116f46448f1dc1",
+    "path": "audit/implementation/shared_agenda",
+    "scope": "Contrat parallèle SharedAgenda pour le relais. Les contrastes SEL-01 s’exécutent sur WorldCircuits.",
+    "sha256_entries": 19,
+    "task": "EXP-09A"
+  },
+  "engine_receipts": {
+    "P11-ENGINE-00": {
+      "head": "247f159925ceb5580f72d96f09c116f49b7ad8a7",
+      "payload": "57e9fa3d0abf7067e42357efa1aae7baf589d8d4",
+      "receipt": "audit/implementation/P11-ENGINE-00/publication-verification.json",
+      "sha256_entries": 13,
+      "upstream_tests_passed": 146
+    },
+    "P11-ENGINE-01": {
+      "head": "6e7de2d4e9dc362142926db4a9a338eafb815977",
+      "payload": "edb2bc59ecd53e7fdb9642699e89e36d824185f3",
+      "receipt": "audit/implementation/P11-ENGINE-01/publication-verification.json",
+      "sha256_entries": 20,
+      "upstream_tests_passed": 159
+    },
+    "P11-ENGINE-02": {
+      "head": "56495500d10a96e55eb1a3aec86676d25e330a04",
+      "payload": "e2cf7e93aa136444fcc18cf364b2e124a7c9d260",
+      "receipt": "audit/implementation/P11-ENGINE-02/publication-verification.json",
+      "sha256_entries": 15,
+      "upstream_tests_passed": 171
+    },
+    "P11-ENGINE-03": {
+      "head": "8d4b28b21b475d1ff185bed5c3c0f7cfbc184a4a",
+      "payload": "541106e517494702061de5de1a0e1d63f6b5e701",
+      "receipt": "audit/implementation/P11-ENGINE-03/publication-verification.json",
+      "sha256_entries": 11,
+      "upstream_tests_passed": 181
+    }
+  },
+  "g5": {
+    "path": "audit/evidence/lh-run-P11-v1-2026-12-21",
+    "publication": "d001dfc5dcea3b9fc9e65d136f21263cba75c64e",
+    "publication_path": "audit/orchestrator-receipts/P11-v1-2026-12-21",
+    "sealed": "218da050bf0c65ccf1afaca51d7c3493fe75d5c0"
+  },
+  "g5_catalogue_uids": 3632,
+  "g5_files": [
+    {
+      "bytes": 222310,
+      "path": "input_lock.json",
+      "provenance": "P11",
+      "sha256": "d09fdbad14de812af94a9511afa86ce5d4b9088f928e4f77cac616c8e817cec6",
+      "status": "collected"
+    },
+    {
+      "bytes": 48504,
+      "path": "implementation_dag.json",
+      "provenance": "P11",
+      "sha256": "7713d10ca11319fdfd8c8d2ee41adf2a4eca37b87260e71df4b484c87161b5be",
+      "status": "collected"
+    },
+    {
+      "bytes": 19911838,
+      "path": "catalogue_selected.version.jsonl",
+      "provenance": "P11",
+      "sha256": "3c51078b351a6d2e3c5bbfd92f70417c0e6146f186816ec07122c6a9bead1003",
+      "status": "collected"
+    },
+    {
+      "bytes": 2212043,
+      "path": "ports.jsonl",
+      "provenance": "P11",
+      "sha256": "2db296bf6c8732a42d216ef55d64fc9a10cefa0a3b220091183dbdb5f575f26a",
+      "status": "collected"
+    },
+    {
+      "bytes": 3393347,
+      "path": "decisions.jsonl",
+      "provenance": "P11",
+      "sha256": "a6fd80783ee734b94d1ea1980a069f2387563f6f0d47e6d4d211298093645781",
+      "status": "collected"
+    },
+    {
+      "bytes": 528415,
+      "path": "protected_individual_baseline.jsonl",
+      "provenance": "P11",
+      "sha256": "c11aede7837a274859221aabdbaf33efac6366d6a7967a9e86b2675a49bf693d",
+      "status": "collected"
+    },
+    {
+      "bytes": 1814848,
+      "path": "alias_candidates.jsonl",
+      "provenance": "P11",
+      "sha256": "0452b50821157ae683030a1cc01be0a6693ac710fb57fedc276513da49251b4d",
+      "status": "collected"
+    },
+    {
+      "bytes": 0,
+      "path": "aliases.jsonl",
+      "provenance": "P11",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "collected"
+    },
+    {
+      "bytes": 0,
+      "path": "rejections.jsonl",
+      "provenance": "P11",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "collected"
+    },
+    {
+      "bytes": 3677186,
+      "path": "functions_selected.jsonl",
+      "provenance": "P11",
+      "sha256": "409f3e148df5dc4d527adee1e0e7d62f722260823fa99c690b0be5ca2a7b1576",
+      "status": "collected"
+    }
+  ],
+  "locked_upstream": [
+    {
+      "bytes": 1755478,
+      "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "path": "audit/P02/v2/semantic_review_pairs.jsonl",
+      "sha256": "8f01f68804efdc8b5219c68b4fc413104c1eb9aa7683762ffdfd6a1308c82679"
+    },
+    {
+      "bytes": 1338370,
+      "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "path": "audit/P02/v2/item_contracts/commun.jsonl",
+      "sha256": "45ef0d302e478099bb3b5d3b0574919647a01ecfa08cf9a7edbc55742c3b1b0d"
+    },
+    {
+      "bytes": 1283907,
+      "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "path": "audit/P02/v2/item_contracts/individu.jsonl",
+      "sha256": "bfb9dc1a655299a1f822e223643f41eef7fd5554aebdac0979e797f5cf22d59a"
+    },
+    {
+      "bytes": 14753,
+      "commit": "61d00c0d6e946a4047dae414fa35951419aeda2a",
+      "path": "audit/evidence/lh-run-P10-v1-2026-12-21/decision_records/openings.json",
+      "sha256": "8006ec7fc0af515a52921126d7e03412d769b82956571956b86419ca45307f67"
+    },
+    {
+      "bytes": 9047,
+      "commit": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+      "path": "audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/bound_ports.json",
+      "sha256": "63bcd89d8b958242af3f77f99687683b08b3dfd8e5452718199ea4dd7c71d668"
+    },
+    {
+      "bytes": 932238,
+      "commit": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+      "path": "audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/open_ports.jsonl",
+      "sha256": "482cd7684c2d4924b0a6ddd8fe40d4c169854aeb9cac990e6808eb2a6a844449"
+    },
+    {
+      "bytes": 127733,
+      "commit": "edfc153789c692d519543bba7b70b190cb751e46",
+      "path": "audit/evidence/lh-run-P09-v1-2026-12-20/evidence/raw/market.json",
+      "sha256": "0a6f1c74f30e5ffb678da290d0d3cae059bd761fb683d93464d80ce9da5b2a96"
+    },
+    {
+      "bytes": 7982,
+      "commit": "edfc153789c692d519543bba7b70b190cb751e46",
+      "path": "audit/evidence/lh-run-P09-v1-2026-12-20/evidence/raw/learning.json",
+      "sha256": "5d864b6b2d08242bceb3be844a2cc45998a20df99d5c4fdfde1693a345f4b619"
+    }
+  ],
+  "manifest_sha256": "11c97d8841918d05147db1127db391986a5709f6e95ed330f85b0ac1c61f1f23",
+  "protected_uids": 158,
+  "source_receipts": {
+    "P05-J": {
+      "head": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+      "payload": "75a0973679ec9789924a6cc7ff92864a76557953",
+      "receipt": "audit/orchestrator-receipts/P05-J-integration-v1-verification-2026-12-19/independent_verification.json"
+    },
+    "P09": {
+      "head": "edfc153789c692d519543bba7b70b190cb751e46",
+      "payload": "04bc958e258288a6f9a1879a60ea958f6bdf7bf5",
+      "receipt": "audit/orchestrator-receipts/P09-v1-2026-12-20/verification_receipt.json"
+    },
+    "P10": {
+      "head": "a16c7b633a36636413e32075dd2dc3dc336402ed",
+      "payload": "61d00c0d6e946a4047dae414fa35951419aeda2a",
+      "receipt": "audit/orchestrator-receipts/P10-v1-2026-12-21/verification_receipt.json"
+    }
+  },
+  "task": "SEL-01"
+}

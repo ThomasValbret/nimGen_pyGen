@@ -1,0 +1,49 @@
+{
+  "schema": "LH.P11.SEL-01.acceptance.v1",
+  "task": "SEL-01",
+  "branch": "audit/lh-impl-P11-SEL-01-v1",
+  "integration_base": "8d4b28b21b475d1ff185bed5c3c0f7cfbc184a4a",
+  "status": "ACCEPTED_BOUNDED_CONTRASTS_WITH_DEFERRED_PAIR",
+  "g5": "218da050bf0c65ccf1afaca51d7c3493fe75d5c0",
+  "g5_publication": "d001dfc5dcea3b9fc9e65d136f21263cba75c64e",
+  "counts": {
+    "pairs_reviewed": 3,
+    "pairs_with_executed_contrasts": 2,
+    "pairs_deferred": 1,
+    "aliases_admitted": 0,
+    "derivations_admitted": 0,
+    "exclusions_admitted": 0,
+    "protected_records_verified": 158,
+    "discriminator_tests_passed": 2,
+    "upstream_regression_tests_passed": 181
+  },
+  "results": [
+    {
+      "uids": ["p02:e93b5540afe68eb5", "p02:fb958233a4dcb932"],
+      "disposition": "KEEP_DISTINCT_IN_REFERENCE_PROFILE",
+      "positive": "Avec route ouverte, l’arrivée H à t4 autorise le règlement F de 6 X et la remise de 2 food. Avec interruption, l’arrivée H à t5 permet le même règlement à t5. Les bilans finaux F sont identiques.",
+      "negative": "Le livre F est identique dans les deux bras avant règlement à t4. Le règlement à t4 est refusé dans le bras retardé avec arrival_unconfirmed, sans écriture. Après règlement dans le bras arrivé, H reste identique alors que F change."
+    },
+    {
+      "uids": ["p02:e7f1ff88abbdfe9c", "p02:37c2eff01b3b7698"],
+      "disposition": "KEEP_DISTINCT_IN_REFERENCE_PROFILE",
+      "positive": "À agenda D égal, le constat d’exécution à t7 produit un reçu unique lié à l’inscription versionnée et porte le score du banc de 1/2 à 2/3. Le rejeu exact restitue le même reçu.",
+      "negative": "Sans constat, practice_unavailable laisse le journal et le score intacts. Une nouvelle occurrence avec la même inscription déjà consommée échoue avec already_consumed."
+    },
+    {
+      "uids": ["p02:cd27ad668a813e2c", "p02:e93b5540afe68eb5"],
+      "disposition": "DEFER_ALIAS_DERIVATION_OR_EXCLUSION_KEEP_UIDS",
+      "blocker": "35f:74 ne fournit pas de producteur d’instance qualifié avec clés personne/objet/état/lieu, unités, intervalle et intervention commune au port F/H/D. Détails et condition de reprise dans contracts.json."
+    }
+  ],
+  "evidence": {
+    "contracts": "contracts.json",
+    "sources": "inputs-verified.json",
+    "raw": "witnesses.jsonl",
+    "test_log": "test-results.log",
+    "g5_verification": "g5-verify.json",
+    "manifest": "manifest.sha256",
+    "handoff": "handoff.md"
+  },
+  "scope": "Arbitrage ciblé des paires publiées, dans les bancs fret sans perte et seconde pratique. La qualification de D3, de R2, des échelles empiriques et de la jouabilité humaine reste hors de ces preuves."
+}

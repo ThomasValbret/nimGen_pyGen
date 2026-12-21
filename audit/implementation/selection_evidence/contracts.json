@@ -1,0 +1,92 @@
+{
+  "schema": "LH.P11.SEL-01.contracts.v1",
+  "task": "SEL-01",
+  "branch": "audit/lh-impl-P11-SEL-01-v1",
+  "integration_base": "8d4b28b21b475d1ff185bed5c3c0f7cfbc184a4a",
+  "g5": {
+    "sealed": "218da050bf0c65ccf1afaca51d7c3493fe75d5c0",
+    "publication": "d001dfc5dcea3b9fc9e65d136f21263cba75c64e",
+    "path": "audit/evidence/lh-run-P11-v1-2026-12-21",
+    "publication_path": "audit/orchestrator-receipts/P11-v1-2026-12-21"
+  },
+  "engine_heads": {
+    "P11-ENGINE-00": "247f159925ceb5580f72d96f09c116f49b7ad8a7",
+    "P11-ENGINE-01": "6e7de2d4e9dc362142926db4a9a338eafb815977",
+    "P11-ENGINE-02": "56495500d10a96e55eb1a3aec86676d25e330a04",
+    "P11-ENGINE-03": "8d4b28b21b475d1ff185bed5c3c0f7cfbc184a4a"
+  },
+  "downstream_reference": {
+    "task": "EXP-09A",
+    "head": "03e1f9fe9c87514b40c72d53ed116f46448f1dc1",
+    "path": "audit/implementation/shared_agenda",
+    "scope": "Contrat parallèle SharedAgenda pour le relais. Les contrastes SEL-01 s’exécutent sur WorldCircuits."
+  },
+  "pairs": [
+    {
+      "uids": ["p02:e93b5540afe68eb5", "p02:fb958233a4dcb932"],
+      "port_ids": ["P05J:30", "P05J:34", "p05j:fixture:H.dispatch", "p05j:fixture:H.advance"],
+      "decision_ids": ["P10/v1:G4-D01", "P10/v1:G4-D05"],
+      "arbitration": "La jonction F/H doit décider si le livre F suffit pour valider la remise du lot ou si le registre et le reçu H restent nécessaires. Le livre F représente ici le sous-domaine du stock comptabilisé par ce circuit.",
+      "criteria": {
+        "semantics": ["Quantité de bien comptabilisée par détenteur lié à un site dans le banc F.",
+                      "Position et garde d’un lot identifié dans H, avec preuve de remise."],
+        "units": ["Quantité non négative dans l’unité du bien, ici food.",
+                  "Même unité food pour la quantité référencée. L’identité et le lieu de garde sont des champs distincts. L’énergie H reste en joules."],
+        "authority": ["F tient le livre et engage le règlement.",
+                      "H avance le trajet et atteste l’arrivée. F lit l’autorité et la version H avant de régler."],
+        "domain": ["Stocks et obligations indexés par acteur, bien et commande dans un marché épinglé.",
+                   "Lots, trajets, sites et garde indexés par identité d’objet. Contraste limité au fret sans perte du banc."],
+        "time": ["Le livre conserve son état et sa version jusqu’au règlement F.",
+                 "H enregistre la progression et l’arrivée à leurs ticks propres. L’arrivée peut précéder le règlement au même tick."],
+        "effects": ["Même livre F à t4 dans les deux bras. Après règlement, le stock acheteur augmente de 2 food et 6 X sont réglés.",
+                    "Une fermeture à t3 décale l’arrivée à t5. À t4 le règlement est refusé pour le bras retardé. Le règlement du bras arrivé laisse H identique."]
+      },
+      "witness": "test_inventory_and_custody_diverge_at_arrival_and_settlement",
+      "disposition": "KEEP_DISTINCT_IN_REFERENCE_PROFILE"
+    },
+    {
+      "uids": ["p02:e7f1ff88abbdfe9c", "p02:37c2eff01b3b7698"],
+      "port_ids": ["P05J:29", "P05J:9", "p05j:fixture:D.activity", "p05j:fixture:I.practice"],
+      "decision_ids": ["P10/v1:G4-D02", "P10/v1:G4-D05"],
+      "arbitration": "La jonction D/I/B doit décider si l’inscription peut fournir à elle seule le fait de pratique au port d’apprentissage. Elle teste la partie réservation et inscription du calendrier.",
+      "criteria": {
+        "semantics": ["Réservation d’une capacité et inscription versionnée.",
+                      "Occurrence de pratique exécutée, attestée par l’hôte et reliée à l’inscription."],
+        "units": ["Une place sur l’intervalle déclaré du banc.",
+                  "Une occurrence identifiée à un tick. L’effet sur la compétence est un score rationnel sans dimension propre au banc."],
+        "authority": ["D engage l’inscription. G fournit le droit vérifié.",
+                      "L’hôte de confiance fournit le constat d’exécution. B valide l’inscription D, la présence E et l’autorisation G avant commit."],
+        "domain": ["Capacité, créneau et titulaire dans le calendrier D.",
+                   "Titulaire présent, instrument, droit, version de compétence et inscription non consommée du profil à deux pratiques."],
+        "time": ["Le créneau de la seconde pratique est [6, 9), inscrit à t6.",
+                 "Le constat et l’admission sont à t7. Le rejeu à t8 restitue le même reçu de t7."],
+        "effects": ["Même état et version D, même bilan en places à t7 dans les deux bras.",
+                    "Avec constat, une occurrence et score 2/3. Sans constat, refus et score 1/2. Le rejeu est neutre et une nouvelle occurrence pour la même inscription est refusée."]
+      },
+      "witness": "test_same_calendar_and_tick_allow_different_activity_histories",
+      "disposition": "KEEP_DISTINCT_IN_REFERENCE_PROFILE"
+    },
+    {
+      "uids": ["p02:cd27ad668a813e2c", "p02:e93b5540afe68eb5"],
+      "port_ids": ["P05J:30"],
+      "decision_ids": ["P10/v1:G4-D05"],
+      "arbitration": "Paire explicitement comparée dans G2 et reprise par G5. Elle concerne le rapprochement possible de l’inventaire individuel 35f:74 et de l’inventaire physique par bien et lieu.",
+      "criteria": {
+        "semantics": ["Inventaire individuel avec objet, quantité, état et localisation.",
+                      "Vue quantitative de stock physique par bien et lieu."],
+        "units": ["Unités par objet ou bien et conversions à expliciter pour l’instance 35f.",
+                  "Quantité non négative dans l’unité du bien."],
+        "authority": ["Porteur candidat individuel. Source d’écriture d’instance absente.",
+                      "Vue dérivée de producteurs propriétaires. Le cas F du banc porte son livre."],
+        "domain": ["Personne, contexte, objet et état issus d’une ligne source commune à plusieurs champs.",
+                   "Bien et lieu. L’instance de projection F/H/D de production est ouverte."],
+        "time": ["Index et intervalle de validité par objet à établir.",
+                 "Version du livre et dates de remise et règlement distinctes dans le banc F/H."],
+        "effects": ["Effets d’une intervention admissible sur le stock d’un individu à qualifier.",
+                    "Bilans et refus dans le banc F/H, observés sur la première paire."]
+      },
+      "blocker": "Il manque le producteur propriétaire qualifié de 35f:74, son contrat d’instance (liaison personne/objet/état/lieu, unités et intervalle) et une intervention reçue commune aux deux ports. Les fournir puis comparer acquisition, transfert et consommation à départ commun, en gardant les droits et la garde observables. Le banc F/H ne fournit pas le bras individuel.",
+      "disposition": "DEFER_ALIAS_DERIVATION_OR_EXCLUSION_KEEP_UIDS"
+    }
+  ]
+}

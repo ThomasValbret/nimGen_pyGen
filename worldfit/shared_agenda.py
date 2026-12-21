@@ -179,6 +179,12 @@ class _ScheduledWorld(SocialWorld):
 def _advance(state, row, command, tick):
     binding, world = _context(state, row, command, tick, _ScheduledWorld)
     reads, authorities = _access(state, binding, command, row["instance_uid"], tick)
+    updated, fact = _run_hour(state, binding, world, command, tick)
+    return updated, fact, (ports._read(row, CALENDAR), *reads), authorities
+
+
+def _run_hour(state, binding, world, command, tick, inputs=()):
+    """Apply one authorized hour with the same bookings and SocialWorld inputs."""
     hour = world.tick
     world.agenda_events = []
     bookings = binding["bookings"]
@@ -187,12 +193,11 @@ def _advance(state, row, command, tick):
     for booking in world.hourly_bookings:
         _consent(state, binding, booking["offer"], booking, tick, tick,
                  command["permission"]["expected_version"])
-    world.step()
+    world.step(inputs)
     finished = {b["occurrence"]: b | {"status": "completed"} for b in world.hourly_bookings
                 if b["end"] == world.tick}
     fact = {"hour": hour, "next_hour": world.tick, "activities": world.agenda_events}
-    return (binding | {"snapshot": world.snapshot(), "bookings": bookings | finished},
-            fact, (ports._read(row, CALENDAR), *reads), authorities)
+    return binding | {"snapshot": world.snapshot(), "bookings": bookings | finished}, fact
 
 
 def _validate_offer(uid, offer, binding, world):

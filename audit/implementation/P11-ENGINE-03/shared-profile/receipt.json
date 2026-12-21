@@ -1,0 +1,80 @@
+{
+  "schema": "LH.P11.implementation_acceptance.v1",
+  "task": "P11-ENGINE-03",
+  "status": "ACCEPTED_SHARED_REFERENCE_PROFILE",
+  "production_activation": "OPEN",
+  "branch": "audit/lh-impl-P11-ENGINE-03-v1",
+  "profile": "LH.P11-ENGINE-03.shared-household-reference.v1",
+  "g5": "218da050bf0c65ccf1afaca51d7c3493fe75d5c0",
+  "g5_receipt": "d001dfc5dcea3b9fc9e65d136f21263cba75c64e",
+  "integration_base": "3d42b2e28ef7f8407ee1efc8f8e954974c481dda",
+  "predecessors": {
+    "P11-ENGINE-02": "56495500d10a96e55eb1a3aec86676d25e330a04",
+    "EXP-09A": "03e1f9fe9c87514b40c72d53ed116f46448f1dc1"
+  },
+  "supersedes_for_the_shared_profile": "8d4b28b21b475d1ff185bed5c3c0f7cfbc184a4a",
+  "uids": [
+    "p02:82ebeee0068e4859",
+    "p02:b6974476840d81a4",
+    "p02:a0d471cce587ed78",
+    "p02:ede5e5ed5ccb6386",
+    "p02:e7f1ff88abbdfe9c",
+    "p02:37c2eff01b3b7698"
+  ],
+  "protected_records": 158,
+  "locked_g5_inputs_verified": 774,
+  "tests_passed": 193,
+  "new_tests": 5,
+  "acceptance": {
+    "neutralite": {
+      "status": "PASS_REFERENCE",
+      "witness": "test_shared_options_follow_free_cancellation_without_writes",
+      "result": "Même tête pendant les vues et lectures d'admissibilité. Aucun tirage ou pas de temps lors de la lecture. Après annulation gratuite, la garde est la seule option admissible de la liste comparée."
+    },
+    "droits_et_audience": {
+      "status": "PASS_REFERENCE",
+      "witnesses": ["test_shared_view_requires_rights_on_actor_and_offers", "test_household_act_and_booked_film_commit_in_one_hour"],
+      "result": "Le titulaire et chaque offre ont leurs droits. L'engagement est visible par son destinataire. L'exécution du film est reçue par les participants présents, avec occurrence et date. L'acquittement est daté et idempotent."
+    },
+    "effets": {
+      "status": "PASS_REFERENCE",
+      "witnesses": ["test_household_act_and_booked_film_commit_in_one_hour", "test_new_work_cannot_displace_a_confirmed_booking"],
+      "result": "Le même engagement D inscrit le film exécuté et le soutien mis en attente. Le reçu est rejouable après réouverture. Le déplacement incompatible et le travail qui chevauche une réservation sont refusés avec état intact."
+    },
+    "politiques_appariees": {
+      "status": "PASS_REFERENCE",
+      "witness": "test_shared_policies_start_from_the_same_prefix",
+      "actor": "person-0000",
+      "prefix_hour": 19,
+      "end_hour": 21,
+      "support_payer_tokens_delta": -20,
+      "support_recipient_tokens_delta": 20,
+      "care_activity_hours_delta": 1,
+      "care_deficit_hours": {"wait": 0, "support": 0, "care": 0, "renounce": 0},
+      "renounce_cost_tokens": 0,
+      "renounce_social_state_equals_wait": true,
+      "renounce_has_reservation_and_cancellation_in_journal": true,
+      "conservation_residuals": {"debt": 0, "energy_kj": 0, "medicine_doses": 0, "money_tokens": 0, "water_ml": 0}
+    }
+  },
+  "new_negative_results": [
+    "cancellation_terms_unbound",
+    "execution_context_unavailable",
+    "foreign_options",
+    "permission_denied",
+    "person_conflict",
+    "work_conflict"
+  ],
+  "open": [
+    "Liaisons des propriétaires d'instance E, F, logement et soins",
+    "Consentement et réception situés en production",
+    "Départage de demandes contemporaines",
+    "Annulation payante et reprise métier après perte de contexte",
+    "Délégation étendue et prise institutionnelle",
+    "D3, R2, calibration empirique, jouabilité humaine"
+  ],
+  "consumers": ["EXP-09B", "IMP-02", "V1"],
+  "human_participants": 0,
+  "evidence": ["inputs-verified.json", "test-results.log", "witnesses.jsonl", "manifest.sha256"],
+  "handoff": "handoff.md"
+}

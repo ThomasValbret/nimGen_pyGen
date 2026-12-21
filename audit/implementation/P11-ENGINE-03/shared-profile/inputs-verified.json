@@ -1,0 +1,191 @@
+{
+  "EXP_09A": {
+    "acceptance": {
+      "D3": "OPEN",
+      "R2": "OPEN",
+      "acceptance": {
+        "annulation": {
+          "result": "Le retrait mandaté du film gratuit libère la place et garde un coût net nul. Annulation payante et substitution hors mandat refusées.",
+          "status": "PASS_FREE_OFFER_PAID_UNBOUND"
+        },
+        "concurrence": {
+          "result": "Même personne au même créneau. Film exécuté dans le profil ordinaire, refusé face au travail tardif ou à la garde déjà engagée.",
+          "status": "PASS_COMMITTED_WORK_AND_CARE"
+        },
+        "coût": {
+          "result": "Six jetons débités et crédités exactement une fois. Le budget insuffisant et la coupure avant commit laissent l’état identique.",
+          "status": "PASS_REFERENCE"
+        },
+        "option_suivante": {
+          "result": "Après annulation, la garde est la seule option admissible de la liste comparée. L’appel est déjà engagé. Deux options admissibles ne déclenchent pas de choix.",
+          "status": "PASS_UNIQUE_FEASIBLE_OPTION"
+        },
+        "réception": {
+          "result": "Avis daté à l’acteur, acquittement unique, événement SocialWorld causal pour les participants présents, consentement révoqué refusé.",
+          "status": "PASS_REFERENCE"
+        },
+        "réservation_unique": {
+          "result": "Rejeu exact après reprise, un passage de version sous concurrence de deux écrivains et refus d’un accès D parallèle.",
+          "status": "PASS_REFERENCE"
+        }
+      },
+      "branch": "audit/lh-impl-P11-EXP-09A-v1",
+      "consumers": [
+        "P11-ENGINE-03",
+        "EXP-09B",
+        "IMP-02"
+      ],
+      "empirical_calibration": "NOT_RUN",
+      "exp09a_tests_passed": 7,
+      "g5": "218da050bf0c65ccf1afaca51d7c3493fe75d5c0",
+      "g5_receipt": "d001dfc5dcea3b9fc9e65d136f21263cba75c64e",
+      "human_participants": 0,
+      "integration_base": "56495500d10a96e55eb1a3aec86676d25e330a04",
+      "locked_inputs_verified": 774,
+      "open": [
+        "production-instance",
+        "concurrent-business-choice",
+        "paid-cancellation-and-recovery",
+        "situated-consent-and-reception"
+      ],
+      "other_lots_run": [],
+      "production_activation": "BLOCKED",
+      "profile": "LH.P11-EXP-09A.shared-agenda-reference.v1",
+      "protected_records": 158,
+      "reference_execution": "PASSED",
+      "results": {
+        "manifest": "manifest.sha256",
+        "negative_results": {
+          "cancellation_terms_unbound": 1,
+          "consent_unavailable": 2,
+          "cost_unavailable": 1,
+          "occurrence_conflict": 1,
+          "permission_denied": 1,
+          "permission_missing": 1,
+          "person_conflict": 2,
+          "reservation_unavailable": 1,
+          "stale_permission": 1,
+          "stale_version_in_race": 1,
+          "use_shared_agenda": 1,
+          "work_conflict": 1
+        },
+        "raw": "witnesses.jsonl",
+        "raw_sha256": "ab36490309d9ce92cb022c48817afa6e93f86c71ffa40119efc9297dcf6c4432",
+        "reproduction": "handoff.md",
+        "test_log": "test-results.log",
+        "witness_counts": {
+          "committed": 14,
+          "options": 1,
+          "race": 1,
+          "received": 1,
+          "refused": 13,
+          "replayed": 1,
+          "rolled_back": 1
+        }
+      },
+      "schema": "LH.P11.implementation_acceptance.v1",
+      "status": "PARTIAL_ACCEPTED_REFERENCE_PROFILE",
+      "task": "EXP-09A",
+      "tests_passed": 178,
+      "uids": [
+        "p02:37c2eff01b3b7698",
+        "p02:82ebeee0068e4859",
+        "p02:e7f1ff88abbdfe9c",
+        "p02:ede5e5ed5ccb6386"
+      ]
+    },
+    "branch": "audit/lh-impl-P11-EXP-09A-v1",
+    "head": "03e1f9fe9c87514b40c72d53ed116f46448f1dc1",
+    "manifests": {
+      "manifest.sha256": {
+        "entries": 13,
+        "sha256": "9dc6077311d9074a465def6ccc5c2b120613f213d515c15345128ff0f504efe1"
+      },
+      "publication-manifest.sha256": {
+        "entries": 6,
+        "sha256": "63ded86bff27713e7f30ab9f58d68a2587bb35c3f1410ae3ce58637e95b4c819"
+      }
+    },
+    "payload": "022012ab03fe6880af4cb3a17d672bda7b7a3279",
+    "receipt_sha256": "e29650ed79127a25b4e2b4a89a8e7364bac8a00dd8fd4ae48ee215bd181f7165"
+  },
+  "g5": {
+    "input_files_sha256": {
+      "catalogue_selected.version.jsonl": "3c51078b351a6d2e3c5bbfd92f70417c0e6146f186816ec07122c6a9bead1003",
+      "decisions.jsonl": "a6fd80783ee734b94d1ea1980a069f2387563f6f0d47e6d4d211298093645781",
+      "implementation_dag.json": "7713d10ca11319fdfd8c8d2ee41adf2a4eca37b87260e71df4b484c87161b5be",
+      "input_lock.json": "d09fdbad14de812af94a9511afa86ce5d4b9088f928e4f77cac616c8e817cec6",
+      "instruments.json": "dcd6c3e501a6aa3c078bdd08f02b9ebb80e958db5480a2d77ccaa2dd6c019760",
+      "manifest.json": "11c97d8841918d05147db1127db391986a5709f6e95ed330f85b0ac1c61f1f23",
+      "ports.jsonl": "2db296bf6c8732a42d216ef55d64fc9a10cefa0a3b220091183dbdb5f575f26a"
+    },
+    "input_lock_entries_verified": 774,
+    "locked_p07_actions": [
+      "0dc70931f74758664d29ddd1b7a507c589bfb422",
+      "audit/evidence/lh-run-P07-v2-consolidation-2026-12-20/"
+    ],
+    "manifest_entries": 79,
+    "payload": "218da050bf0c65ccf1afaca51d7c3493fe75d5c0",
+    "receipt": "d001dfc5dcea3b9fc9e65d136f21263cba75c64e"
+  },
+  "historical_input_verifications": "BYTE_IDENTICAL",
+  "integration_base": "56495500d10a96e55eb1a3aec86676d25e330a04",
+  "merge": "3d42b2e28ef7f8407ee1efc8f8e954974c481dda",
+  "prior_ENGINE_03": {
+    "branch": "audit/lh-impl-P11-ENGINE-03-v1",
+    "head": "8d4b28b21b475d1ff185bed5c3c0f7cfbc184a4a",
+    "manifests": {
+      "manifest.sha256": {
+        "entries": 11,
+        "sha256": "dce2d2b9692651df5df7ac1023aaa532aff065c9c48e63d49abed13cd6688f3c"
+      },
+      "publication-manifest.sha256": {
+        "entries": 4,
+        "sha256": "b4a504b69696545e91ece3a201c0d1ac09105fe9a5325a8c161505e2ed7e0f26"
+      }
+    },
+    "payload": "541106e517494702061de5de1a0e1d63f6b5e701"
+  },
+  "protected_records": 158,
+  "task": {
+    "acceptance": [
+      "Une lecture passive laisse journal et tirages identiques.",
+      "Les droits et l'audience bornent les avis. Les actes actifs passent par la même frontière.",
+      "Comparer soutien, attente, garde et renoncement à départ commun."
+    ],
+    "blockers": [
+      "Délégation étendue et prise institutionnelle à qualifier.",
+      "EXP-09B requiert des sessions consenties."
+    ],
+    "definition_source": "P11.v1 architecture",
+    "evidence": [
+      "P07 v2 et P07-R",
+      "I1 à I10",
+      "Journal et observables avant et après intervention"
+    ],
+    "execution": "NOT_EXECUTED_IN_P11",
+    "files": [
+      "worldfit/world_views.py",
+      "worldfit/world_actions.py",
+      "tests/test_world_views_actions.py"
+    ],
+    "git": "audit/lh-impl-P11-ENGINE-03-v1",
+    "id": "P11-ENGINE-03",
+    "objective": "Donner une prise incarnée sur le foyer et la disponibilité des services dans le même monde.",
+    "owner": "P07 et intégration",
+    "parallel": "Développer les projections et adaptateurs d'actes en consommant le même contrat de commande.",
+    "requires": [
+      "P11-ENGINE-02",
+      "EXP-09A"
+    ],
+    "stage": "PROJECTIONS_AND_ACTIONS",
+    "uids": [
+      "p02:82ebeee0068e4859",
+      "p02:b6974476840d81a4",
+      "p02:a0d471cce587ed78",
+      "p02:ede5e5ed5ccb6386",
+      "p02:e7f1ff88abbdfe9c",
+      "p02:37c2eff01b3b7698"
+    ]
+  }
+}

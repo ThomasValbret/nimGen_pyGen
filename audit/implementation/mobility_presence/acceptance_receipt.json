@@ -1,0 +1,85 @@
+{
+  "schema": "LH.P11.implementation_receipt.v1",
+  "task": "EXP-04",
+  "branch": "audit/lh-impl-P11-EXP-04-v1",
+  "status": "PARTIAL_BOUNDED_REFERENCE_VERIFIED",
+  "activation": "BLOCKS_ACTIVATION",
+  "qualification": "LH.P11-ENGINE-01.owner-ports.v1, journal P08 SQLite mono-hôte",
+  "integration_base": {
+    "commit": "6e7de2d4e9dc362142926db4a9a338eafb815977",
+    "predecessor": "P11-ENGINE-01",
+    "transitive_predecessor": "P11-ENGINE-00",
+    "destination_at_start": "ABSENT",
+    "prior_EXP-04_preflight": "2755f8107b024a7d7ecf29c5834c2c87c5f6117c"
+  },
+  "deliverables": [
+    "audit/implementation/mobility_presence/contracts.json",
+    "audit/implementation/mobility_presence/acceptance_receipt.json",
+    "tests/test_g5_mobility_presence.py"
+  ],
+  "runtime_delta": "worldfit/mobility_presence.py",
+  "reference_acceptance": {
+    "reprise": {
+      "result": "PASS_REFERENCE",
+      "evidence": "resume_in_transit",
+      "observation": "Checkpoint P08 créé pendant le transit. La connexion rouverte poursuit H et E. États, versions, dates, reçus et journal identiques au bras continu."
+    },
+    "retard": {
+      "result": "PASS_REFERENCE",
+      "evidence": "delay_and_premature",
+      "observation": "L’échéance au départ reste 20 µs. La présence E reste vide à S au tick 20. H atteste à 30 µs et E inscrit au tick 31 avec effet au tick 30."
+    },
+    "arrivee_prematuree": {
+      "result": "PASS_REFERENCE",
+      "evidence": "delay_and_premature",
+      "observation": "Reçu absent et reçu de progression refusés. État, version et tête du journal identiques avant et après."
+    },
+    "doublon": {
+      "result": "PASS_REFERENCE",
+      "evidence": "rollback_retry_and_duplicate",
+      "observation": "Après panne avant le commit E et réouverture, H conserve le reçu. E ne l’applique qu’une fois. Rejeu identique sans mutation. Payload contradictoire ou réemploi sous une nouvelle occurrence refusé."
+    },
+    "absence_de_mandat": {
+      "result": "PASS_REFERENCE_H_DISPATCH_ONLY",
+      "evidence": "establishment_unavailable",
+      "observation": "Le départ H sans permission est refusé. Après une arrivée valide, le retrait du mandat de transport laisse la présence intacte. La commande d’établissement reste indisponible par contrat."
+    },
+    "bilans": {
+      "result": "PASS_REFERENCE_AND_HISTORICAL_READBACK",
+      "evidence": ["witnesses.jsonl", "inputs-verified.json"],
+      "observation": "Deux personnes dans le monde, exactement une dans la garde H et chacune dans une partition physique E. Résidus physiques et de résidence nuls. Le positif historique P09 montre r1 présent à S au tick 3, puis résident à S au tick 4 avec flux exacts."
+    }
+  },
+  "preregistered_target": {
+    "T0": "BLOCKED_P1_P2_P3_P4",
+    "N1_DELAY": "REFERENCE_ONLY",
+    "N2_PREMATURE": "REFERENCE_ONLY",
+    "N3_DUPLICATE": "REFERENCE_ONLY",
+    "N4_NO_MANDATE": "BLOCKED_P4_NO_SETTLEMENT_POLICY_OR_MANDATE",
+    "production_arms_executed": 0,
+    "missing_instance_premises": ["P1_H_ENGAGEMENT", "P2_OWNER_BINDING", "P3_LINKED_TRANSIT_RESUME_AND_ARRIVAL", "P4_SETTLEMENT_MANDATE"],
+    "details": "contracts.json"
+  },
+  "evidence": {
+    "raw_witnesses": "witnesses.jsonl",
+    "raw_witness_count": 4,
+    "tests": "contrast-tests.log",
+    "contrast_tests_passed": 4,
+    "full_tests": "full-tests.log",
+    "full_tests_passed": 163,
+    "initial_test_failure": "initial-test-failure.log",
+    "initial_test_failure_resolution": "Le capteur du journal lit le champ SQLite payload. Le test utilise l’émetteur registrar déjà déclaré pour la révocation.",
+    "inputs": "inputs-verified.json",
+    "sealed_G5": "g5-verify.json",
+    "manifest": "manifest.sha256",
+    "publication_verification": "publication-verification.json"
+  },
+  "handoff": "handoff.json",
+  "open": {
+    "D3": "OPEN",
+    "R2": "OPEN",
+    "empirical_calibration": "OUT_OF_SCOPE",
+    "human_participants": 0,
+    "human_playability": "OUT_OF_SCOPE"
+  }
+}

@@ -1,0 +1,81 @@
+test_arrival_survives_unsupported_settlement_without_mandate (test_g5_mobility_presence.MobilityPresenceTests.test_arrival_survives_unsupported_settlement_without_mandate) ... ERROR
+test_continuous_and_resumed_commit_sequences_match (test_g5_mobility_presence.MobilityPresenceTests.test_continuous_and_resumed_commit_sequences_match) ... ERROR
+test_delay_and_premature_arrival (test_g5_mobility_presence.MobilityPresenceTests.test_delay_and_premature_arrival) ... ERROR
+test_retry_after_h_commit_and_duplicate_e_delivery (test_g5_mobility_presence.MobilityPresenceTests.test_retry_after_h_commit_and_duplicate_e_delivery) ... ERROR
+
+======================================================================
+ERROR: test_arrival_survives_unsupported_settlement_without_mandate (test_g5_mobility_presence.MobilityPresenceTests.test_arrival_survives_unsupported_settlement_without_mandate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/exp04/worldfit/world_ports.py", line 419, in _apply
+    updated, fact, reads, dependencies = transition(state, row, command, tick)
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/exp04/worldfit/world_ports.py", line 224, in _revoke_mandate
+    new = registry.revoke(current, row["version"], data["mandate_uid"], command["actor_uid"],
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/exp04/worldfit/_p05j_g.py", line 35, in revoke
+    require(issuer==r['principal'],'no revocation authority'); require(tick(emit)<=tick(receipt),'backdated reception'); require(policy in ('emit','receipt'),'unknown effect rule'); require(r.get('revoked_at') is None,'already revoked')
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/exp04/worldfit/_p05j_g.py", line 6, in require
+    if not ok: raise ValueError(msg)
+               ^^^^^^^^^^^^^^^^^^^^^
+ValueError: no revocation authority
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/exp04/tests/test_g5_mobility_presence.py", line 223, in test_arrival_survives_unsupported_settlement_without_mandate
+    self.witness("establishment_unavailable", **self.execute(no_mandate=True))
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/exp04/tests/test_g5_mobility_presence.py", line 182, in execute
+    commit(command("G:revoke", "G", 0, "revoke_mandate",
+  File "/workspace/exp04/tests/test_g5_mobility_presence.py", line 73, in commit
+    resolution = world.resolve(world.propose(request, tick=tick))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/exp04/worldfit/world_ports.py", line 563, in resolve
+    owner, reads, dependencies, _, fact = _apply(state, command, proposal.at.tick)
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/exp04/worldfit/world_ports.py", line 423, in _apply
+    raise Refusal("owner_refused") from exc
+worldfit.world_boundary.Refusal: owner_refused
+
+======================================================================
+ERROR: test_continuous_and_resumed_commit_sequences_match (test_g5_mobility_presence.MobilityPresenceTests.test_continuous_and_resumed_commit_sequences_match)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/exp04/tests/test_g5_mobility_presence.py", line 209, in test_continuous_and_resumed_commit_sequences_match
+    continuous = self.execute()
+                 ^^^^^^^^^^^^^^
+  File "/workspace/exp04/tests/test_g5_mobility_presence.py", line 196, in execute
+    dict(row) | {"delta": json.loads(row["delta"]), "fact": json.loads(row["fact"])}
+                                     ~~~^^^^^^^^^
+IndexError: No item with that key
+
+======================================================================
+ERROR: test_delay_and_premature_arrival (test_g5_mobility_presence.MobilityPresenceTests.test_delay_and_premature_arrival)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/exp04/tests/test_g5_mobility_presence.py", line 217, in test_delay_and_premature_arrival
+    self.witness("delay_and_premature", **self.execute(cut=True, delay=True, refuse=True))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/exp04/tests/test_g5_mobility_presence.py", line 196, in execute
+    dict(row) | {"delta": json.loads(row["delta"]), "fact": json.loads(row["fact"])}
+                                     ~~~^^^^^^^^^
+IndexError: No item with that key
+
+======================================================================
+ERROR: test_retry_after_h_commit_and_duplicate_e_delivery (test_g5_mobility_presence.MobilityPresenceTests.test_retry_after_h_commit_and_duplicate_e_delivery)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/exp04/tests/test_g5_mobility_presence.py", line 220, in test_retry_after_h_commit_and_duplicate_e_delivery
+    self.witness("rollback_retry_and_duplicate", **self.execute(cut=True, rollback=True, duplicates=True))
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/exp04/tests/test_g5_mobility_presence.py", line 196, in execute
+    dict(row) | {"delta": json.loads(row["delta"]), "fact": json.loads(row["fact"])}
+                                     ~~~^^^^^^^^^
+IndexError: No item with that key
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.065s
+
+FAILED (errors=4)

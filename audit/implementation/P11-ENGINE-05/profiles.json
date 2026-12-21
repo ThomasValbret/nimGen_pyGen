@@ -1,0 +1,189 @@
+{
+  "arms": {
+    "ecological_shortage": {
+      "practice_completed": true,
+      "zero_growth_window": [
+        102,
+        108
+      ]
+    },
+    "practice_unavailable": {
+      "practice_completed": false,
+      "zero_growth_window": null
+    },
+    "reference": {
+      "practice_completed": true,
+      "zero_growth_window": null
+    }
+  },
+  "calendar": {
+    "event_time": "zero-based relative year; cutoff excludes events in the cutoff year",
+    "horizons": [
+      100,
+      200
+    ],
+    "origin_label": "2026-12-21",
+    "resolution": "one annual observation, retain all individual and source occurrences",
+    "year_days": 365
+  },
+  "ecology": {
+    "capacity": 2,
+    "growth": 1,
+    "influx": 0,
+    "initial": 2,
+    "requested_withdrawal": 1,
+    "rules": "P05-J H.ecology. The one-unit request is a fixture forcing, independent of production costs.",
+    "unit": "fixture:resource-unit"
+  },
+  "g5_uids": {
+    "collective_membership": "p02:979224b8110e7840",
+    "interconnected_grid": "p02:ce81412eb2c2e7b8",
+    "skill": "p02:4480fbe28c4f44fd",
+    "workshop": "p02:e550a13e26388f36"
+  },
+  "local_service": {
+    "competence_threshold": "2/3",
+    "demand": "at least one present resident in the bounded site",
+    "deployment_right": {
+      "action": "deploy",
+      "actor": "operator",
+      "site": "N",
+      "target": "workshop"
+    },
+    "filiation_is_not_membership": true,
+    "practice_right": {
+      "action": "practice",
+      "actor": "campus",
+      "site": "N",
+      "target": "successor"
+    },
+    "project": "workshop",
+    "site": "N",
+    "skill_uid": "p02:4480fbe28c4f44fd"
+  },
+  "owner_boundaries": {
+    "grid": "G5 optional UID retained and indexed; authority and network linkage open.",
+    "local_inputs": "Scripted attestations and physical forcing for this closed fixture; no causal demographic rates.",
+    "members": "G5 membership UID preserved; E vital/residence/population projection only; admission and quorum remain with owners.",
+    "succession": "Carry ENGINE-04 institution, instrument and addressed commitment from its committed witness; no new adjudication."
+  },
+  "paired_observations": [
+    "candidates and corroborations / 16 portfolios per scenario",
+    "first event right-censored at each horizon",
+    "terminal exposure / funded project-years",
+    "capacity, service, adoption and actual withdrawal / site-years",
+    "interruption and recovery / observed episodes",
+    "annual resource and research budget balance, person and residence ledger",
+    "exact annual prefix and pending gestation and enrollment at the 100-year cutoff"
+  ],
+  "profile": "LH.P11-ENGINE-05.civilization-reference.v1",
+  "qualification": "DATED_SYNTHETIC_REFERENCE_ONLY",
+  "research": {
+    "effect": "inherited EXP-05 reference path only; no G5 arc activation",
+    "event_exposure": "P06 terminal funded research intervals and years with prior workshop service",
+    "monitored_projects": [
+      "workshop",
+      "terminal"
+    ],
+    "pairing": "All 16 P06 seeds in each scenario; same P06 observations in all three arms; local deployment does not feed back into research.",
+    "scenarios": [
+      "reference",
+      "stagnation"
+    ],
+    "terminal_rate_factor": "5/4"
+  },
+  "schema": "LH.P11.ENGINE-05.profiles.v1",
+  "source_profiles": {
+    "population_ecology": "P05-J reference E/H",
+    "research": "P06.V2.fixture.complement.1",
+    "resolution": "EXP-07 retain detail",
+    "service_continuity": "P11-ENGINE-04 institutional-services-reference",
+    "training": "P10/v1:G4-D02"
+  },
+  "training": {
+    "completion_id": "I:successor:practice",
+    "enrollment": {
+      "end": 102,
+      "holder": "successor",
+      "id": "D:successor:seat",
+      "issued_year": 99,
+      "skill_version": 1,
+      "start": 101
+    },
+    "initial_attestations": {
+      "operator": {
+        "end": 130,
+        "score": "2/3",
+        "start": 0,
+        "version": 0
+      },
+      "successor": {
+        "end": 130,
+        "score": "1/2",
+        "start": 0,
+        "version": 1
+      }
+    }
+  },
+  "vital_events": [
+    {
+      "id": "E:entry:operator",
+      "kind": "entry",
+      "residence": "N",
+      "uid": "operator",
+      "year": 0
+    },
+    {
+      "id": "E:entry:successor",
+      "kind": "entry",
+      "residence": "N",
+      "uid": "successor",
+      "year": 0
+    },
+    {
+      "id": "E:entry:parent",
+      "kind": "entry",
+      "residence": "N",
+      "uid": "parent",
+      "year": 0
+    },
+    {
+      "id": "E:entry:other-parent",
+      "kind": "entry",
+      "residence": "S",
+      "uid": "other-parent",
+      "year": 0
+    },
+    {
+      "consent": true,
+      "due_year": 100,
+      "eligible": true,
+      "id": "E:conception",
+      "kind": "conception",
+      "other_parent": "other-parent",
+      "uid": "parent",
+      "year": 99
+    },
+    {
+      "gestation_id": "E:conception",
+      "id": "E:birth",
+      "kind": "birth",
+      "other_parent": "other-parent",
+      "parent": "parent",
+      "uid": "child",
+      "year": 100
+    },
+    {
+      "id": "E:death",
+      "kind": "death",
+      "uid": "operator",
+      "year": 100
+    },
+    {
+      "id": "E:exit",
+      "kind": "exit",
+      "uid": "other-parent",
+      "year": 160
+    }
+  ]
+}

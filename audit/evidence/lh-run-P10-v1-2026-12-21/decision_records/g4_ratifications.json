@@ -1,0 +1,262 @@
+[
+  {
+    "local_id": "G4-D01",
+    "alias": "P09-v1-D01",
+    "requirement": "E4 E6 E8 E10 E11 / Q6 Q8 Q9 Q12",
+    "subject": "Reprise F/H avec obligation pendante",
+    "scope": "Commande P09 épinglée, SQLite mono-hôte, snapshot période 1 et delta métier période 16; priorité explicite du bras P05-J.",
+    "decision": "Admettre les deux stratégies éprouvées pour ce flux. Conserver clés, versions, propriétaires, epochs, unités, préfixe, échéance et occurrence. Garder la référence snapshot et contrôler la reconstruction du delta.",
+    "alternatives": [
+      "Snapshot complet admis comme oracle.",
+      "Delta métier admis sous contrôle de reconstruction et de tête.",
+      "Omission d’ancre, transfert partiel, occurrence conflictuelle et choix de gagnant par stockage écartés."
+    ],
+    "criteria": "Égalité exacte à la coupure et en fin de flux, préfixe complet, refus atomique des mutations ciblées.",
+    "result": "Les deux stratégies reprennent settle:o1 à 4 000 000 µs, epochs F/H = 1 et état final exact.",
+    "limits": "Commande préconstruite, coupure locale, aucun choix général de backend. Panne hôte et reprise distribuée ouvertes.",
+    "revision": "Divergence sous les mêmes entrées ou extension versionnée de la frontière de panne, de transfert ou de rétention.",
+    "reversibility": "Faible en conservant oracle, Store et journaux. Tout changement de format impose une migration testée.",
+    "simulation": "Préserve la continuité des bilans et engagements entre représentants.",
+    "game": "La conséquence d’un achat en transit survit à la reprise.",
+    "parents": [
+      "P01-A03",
+      "P03R-D05",
+      "P05-J-D04",
+      "P05-J-D08",
+      "P06-D06",
+      "P08-V2-D01"
+    ],
+    "uids": [
+      "p02:0e51afcfd1890036",
+      "p02:1cec65d9d4198051",
+      "p02:fb958233a4dcb932"
+    ],
+    "ports": [
+      "F.reserve",
+      "H.dispatch",
+      "H.advance",
+      "F.delivery",
+      "checkpoint"
+    ],
+    "proof": [
+      [
+        "p09",
+        "handoffs/P10.json"
+      ],
+      [
+        "p09",
+        "evidence/raw/market.json"
+      ],
+      [
+        "p09",
+        "invariant_receipts.json"
+      ],
+      [
+        "p09",
+        "counterexamples.jsonl"
+      ]
+    ]
+  },
+  {
+    "local_id": "G4-D02",
+    "alias": "P09-v1-D02",
+    "requirement": "E1 E5 E8 E9 E10 / Q2 Q5 Q13",
+    "subject": "Nouvelle inscription et pratique unique",
+    "scope": "Ports D, I/B et P06 dans le circuit épinglé, comme application de P06-D05.",
+    "decision": "Pour une deuxième pratique, exiger une inscription versionnée et effective et un reçu unique d’activité. Préserver la distinction option, inscription, pratique, compétence et service.",
+    "alternatives": [
+      "Nouvelle inscription effective et occurrence unique admises.",
+      "Vue d’éligibilité seule, version périmée, révocation ou doublon écartés comme admission effective."
+    ],
+    "criteria": "Refus des quatre témoins négatifs, aucune répétition d’effet. Admission effective et franchissement du seuil du banc.",
+    "result": "Score rationnel 1/2 → 2/3 dans le bras valide, service admis au seuil 2/3 de la fixture.",
+    "limits": "Seuil, module de progression et fournisseurs d’instance propres au banc. Aucune calibration empirique.",
+    "revision": "Pratique accordée sans inscription effective, effet absent à paramètres fixes, ou autre contrat propriétaire démontrant les mêmes garanties.",
+    "reversibility": "Faible pour l’adaptateur si les versions, occurrences et mesures historiques restent lisibles.",
+    "simulation": "Sépare le droit, le temps et la compétence, maintient un causal parent observable.",
+    "game": "Une place ou une option affichée ne consomme pas le temps de pratique et le progrès reste explicable.",
+    "parents": [
+      "P05-J-D03",
+      "P05-J-D06",
+      "P06-D05"
+    ],
+    "uids": [
+      "p02:4480fbe28c4f44fd",
+      "p02:37c2eff01b3b7698"
+    ],
+    "ports": [
+      "D.activity",
+      "I.capacity",
+      "I.practice",
+      "B.learning",
+      "enrolled_place"
+    ],
+    "proof": [
+      [
+        "p09",
+        "handoffs/P10.json"
+      ],
+      [
+        "p09",
+        "evidence/raw/learning.json"
+      ],
+      [
+        "p09",
+        "invariant_receipts.json"
+      ],
+      [
+        "p06",
+        "decision_register.jsonl"
+      ]
+    ]
+  },
+  {
+    "local_id": "G4-D03",
+    "alias": "P09-v1-D03",
+    "requirement": "E1 E4 E10 / Q1 Q4 Q7 Q10",
+    "subject": "Horloge hybride exacte dans le contraste P03",
+    "scope": "Deux jours, 16 sujets, graines 17, 42, 99. Profil Python, comparaison fine/hybride et contraste combiné à deux travailleurs.",
+    "decision": "Admettre l’hybride comme candidat de référence dans le circuit exercé, garder le pas fin comme oracle, écarter batch15 de la classe exacte observée.",
+    "alternatives": [
+      "Pas fin conservé pour audit.",
+      "Hybride admis dans le contraste.",
+      "Pas fixe de 15 minutes écarté pour ce domaine exact, variante admissible ailleurs sous budget et preuve."
+    ],
+    "criteria": "Égalité des dates, de l’état et de la trace sur les entrées épinglées.",
+    "result": "3 comparaisons fine/hybride exactes, 3 permutations combinées exactes et 3 divergences batch15 observées.",
+    "limits": "Coût de production, autres familles, effets isolés du parallélisme et D3 général ouverts.",
+    "revision": "Écart de date, état ou trace, nouvelle garde ou changement de profil numérique.",
+    "reversibility": "Faible avec oracle et traces conservés. Une nouvelle famille exige un différentiel propre.",
+    "simulation": "Préserve les échéances et effets du circuit à temps causal déclaré.",
+    "game": "Les conséquences gardent leur calendrier entre les profils admis.",
+    "parents": [
+      "P01-A07",
+      "P01-A17",
+      "P03R-D01",
+      "P03R-D03"
+    ],
+    "uids": [
+      "p02:c8710fd8bfccdb1e"
+    ],
+    "ports": [
+      "horloge P03",
+      "gardes",
+      "trace"
+    ],
+    "proof": [
+      [
+        "p09",
+        "handoffs/P10.json"
+      ],
+      [
+        "p09",
+        "evidence/raw/scheduler.json"
+      ],
+      [
+        "p09",
+        "counterexamples.jsonl"
+      ]
+    ]
+  },
+  {
+    "local_id": "G4-D04",
+    "alias": "G4-CAND-VAC",
+    "requirement": "E3 E4 E8 E9 E10 / Q4 Q5 Q9",
+    "subject": "Vacance simultanée sans politique métier d’instance",
+    "scope": "Contrat de garde pour la vacance disputée de P07 v2. Le test autorise aussi l’admission du candidat unique à préconditions valides.",
+    "decision": "Écarter l’identifiant de transport et la course de stockage comme arbitres métier. Admettre le refus atomique de candidatures concurrentes tant que l’instance ne dispose pas de politique déclarée.",
+    "alternatives": [
+      "Refus atomique provisoire admis.",
+      "Priorité métier, décision conjointe ou report conservés comme possibilités, avec règle d’égalité explicite.",
+      "Ordre d’arrivée technique, ordre d’écriture et identifiant cosmétique écartés."
+    ],
+    "criteria": "Même état avant/après, aucune avance d’horloge pour les deux ordres disputés, candidature unique admissible.",
+    "result": "Deux refus symétriques et une admission unique, sur contre-exemple historique avec gagnant variable.",
+    "limits": "UID d’action de production, règle d’égalité et progression après refus ouverts; D2 général reste partiel.",
+    "revision": "Politique d’instance explicite et EXP-01 montrant invariance, exclusion et progression prévue.",
+    "reversibility": "Faible par ajout versionné de politique. Le remplacement de la règle dans une partie en cours requiert le traitement des candidatures pendantes.",
+    "simulation": "Préserve une seule attribution et l’indépendance vis-à-vis du transport.",
+    "game": "Rend le refus explicable et laisse au propriétaire la forme du concours.",
+    "parents": [
+      "P01-D01",
+      "P01-A07",
+      "P01-A08",
+      "P09-v1-A01"
+    ],
+    "uids": [
+      "p02:61036a79ac3ab647"
+    ],
+    "ports": [
+      "social.job_join",
+      "admission",
+      "commit d’emploi"
+    ],
+    "proof": [
+      [
+        "p09",
+        "evidence/p07-v2-addendum/p07_recent_receipt.json"
+      ],
+      [
+        "p09",
+        "counterexamples.jsonl"
+      ],
+      [
+        "p07v2",
+        "results/contention.json"
+      ],
+      [
+        "p08_receipts",
+        "independent-comparison.json"
+      ]
+    ]
+  },
+  {
+    "local_id": "G4-D05",
+    "alias": "G4-CAND-COUV",
+    "requirement": "E2 E6 E9 E10 E11 / Q2 Q5 Q8 Q11 Q14",
+    "subject": "Inventaire, sélection, exécution et témoin joueur",
+    "scope": "Index G4 et relais P11; qualification par UID, port, instance, profil et observable.",
+    "decision": "Séparer provenance/inventaire, disposition du catalogue, qualification d’exécution, validation scientifique et témoin joueur. Toute revendication d’exécution exige un témoin direct du producteur, de l’autorité, du port et de l’observable. Toute revendication jouable exige un contraste incarné admissible.",
+    "alternatives": [
+      "Qualification orthogonale adoptée.",
+      "Propagation de couverture par couche, proximité, score ou nombre de contrôles écartée.",
+      "Maintien sélectionnable ou différé avec blocage enregistré lorsqu’une preuve d’instance manque."
+    ],
+    "criteria": "Pas de perte d’UID, traçabilité explicite, preuve dans le domaine, autorisation et témoin exigés pour une revendication positive.",
+    "result": "3 632 UID dont 158 protégés et 19 ancrages de fixture. G2 v2 reste le parent.",
+    "limits": "Décision d’indexation et de validation; aucun changement d’identité, de valeur ou de disposition P11.",
+    "revision": "Une preuve directe ou une décision de source justifie une mise à jour versionnée de l’axe concerné.",
+    "reversibility": "Faible avec colonnes orthogonales et historique. Toute fusion requiert une preuve d’équivalence et une table de passage.",
+    "simulation": "Empêche d’installer une autorité, une loi ou une conservation sur preuve documentaire seule.",
+    "game": "Évite de déduire une affordance jouable d’une proximité de schéma ou d’une métrique de harnais.",
+    "parents": [
+      "P01-A02",
+      "P01-A11",
+      "P01-A14",
+      "P05-J-D06"
+    ],
+    "uids": [],
+    "ports": [
+      "index G2/port/instance",
+      "validation_matrix"
+    ],
+    "proof": [
+      [
+        "p09",
+        "coverage_by_item.csv"
+      ],
+      [
+        "p09",
+        "coverage_by_layer.csv"
+      ],
+      [
+        "g2",
+        "gate_receipt.json"
+      ],
+      [
+        "g1r",
+        "decision_register.jsonl"
+      ]
+    ]
+  }
+]

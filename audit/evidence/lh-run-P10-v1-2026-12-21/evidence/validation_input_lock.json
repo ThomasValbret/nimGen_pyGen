@@ -1,0 +1,26 @@
+{
+  "recipe": {
+    "job": "P10",
+    "commit": "d84663942beb533c12c1e796cd87876e4c6408b8",
+    "directory": "audit/p10-validation",
+    "script": "verify_g4.py",
+    "args": [
+      "--package",
+      "/workspace/Lost_Humanity_P10_G4_v1",
+      "--repo",
+      "/workspace/scratch/p10-production/orchestrator",
+      "--receipt",
+      "/workspace/scratch/p10-production/validation.json"
+    ],
+    "timeout": 120,
+    "inputs": {}
+  },
+  "approval": "4da418ebb311ab6b1c57977c39dd9b327c9b8e25bf618d3af840b5cd5fa85b3f",
+  "files": [
+    {
+      "path": "work/verify_g4.py",
+      "bytes": 11228,
+      "sha256": "d7f3c6bf35ccfdfd2019f7b748856a517501d898351fdae6e46e5dd5d3f0f6f1"
+    }
+  ]
+}

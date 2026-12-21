@@ -1,0 +1,473 @@
+{
+  "consumers": [
+    "IMP-02"
+  ],
+  "dag": {
+    "acceptance": [
+      "Un départ, une reprise en transit, une arrivée attestée et un établissement. Comparer retard, arrivée prématurée, doublon et mandat absent. Identités et bilans exacts."
+    ],
+    "blockers": [
+      "Garder résidence, présence et transport séparés.",
+      "Engagement H réel, propriétaire, dates et interface E de reprise liée."
+    ],
+    "classes_g4": [
+      "BLOCKS_ACTIVATION"
+    ],
+    "definition_source": "P10 G4 EXP-04",
+    "evidence": [
+      {
+        "bytes": 5630,
+        "commit": "edfc153789c692d519543bba7b70b190cb751e46",
+        "path": "audit/evidence/lh-run-P09-v1-2026-12-20/evidence/raw/population.json",
+        "sha256": "51fa31900f0d95602f2b3a9cf8455b14c605f5df8c7ed7dc8fb9e26f63a9c689"
+      },
+      {
+        "bytes": 1827,
+        "commit": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+        "path": "audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/handoffs/P09.json",
+        "sha256": "dc757209957cd5eaf62651e39fc48503f06ceb451fc90d23025efbbeec41a835"
+      },
+      "Reçu du nouveau contraste borné"
+    ],
+    "execution": "NOT_EXECUTED_IN_P11",
+    "files": [
+      "audit/implementation/mobility_presence/contracts.json",
+      "audit/implementation/mobility_presence/acceptance_receipt.json",
+      "tests/test_g5_mobility_presence.py"
+    ],
+    "git": "audit/lh-impl-P11-EXP-04-v1",
+    "id": "EXP-04",
+    "objective": "Activer le raccord H/E dans le périmètre démontré.",
+    "owner": "P05-E/H et G",
+    "parallel": "Branche isolée après ses prérequis, avec des preuves réutilisables par jonction.",
+    "requires": [
+      "P11-ENGINE-01"
+    ],
+    "runtime_premises": "Engagement H réel, propriétaire, dates et interface E de reprise liée.",
+    "stage": "ACTIVATION",
+    "uid_selection": "Ancrages G4 et contrats du profil",
+    "uids": [
+      "p02:1b9cf62c958846ab",
+      "p02:515ebedd4362d532",
+      "p02:979224b8110e7840",
+      "p02:d51686138d7fae0e",
+      "p02:fb958233a4dcb932"
+    ]
+  },
+  "g5": {
+    "files": [
+      {
+        "bytes": 48504,
+        "commit": "218da050bf0c65ccf1afaca51d7c3493fe75d5c0",
+        "path": "audit/evidence/lh-run-P11-v1-2026-12-21/implementation_dag.json",
+        "sha256": "7713d10ca11319fdfd8c8d2ee41adf2a4eca37b87260e71df4b484c87161b5be"
+      },
+      {
+        "bytes": 222310,
+        "commit": "218da050bf0c65ccf1afaca51d7c3493fe75d5c0",
+        "path": "audit/evidence/lh-run-P11-v1-2026-12-21/input_lock.json",
+        "sha256": "d09fdbad14de812af94a9511afa86ce5d4b9088f928e4f77cac616c8e817cec6"
+      },
+      {
+        "bytes": 19911838,
+        "commit": "218da050bf0c65ccf1afaca51d7c3493fe75d5c0",
+        "path": "audit/evidence/lh-run-P11-v1-2026-12-21/catalogue_selected.version.jsonl",
+        "sha256": "3c51078b351a6d2e3c5bbfd92f70417c0e6146f186816ec07122c6a9bead1003"
+      },
+      {
+        "bytes": 2212043,
+        "commit": "218da050bf0c65ccf1afaca51d7c3493fe75d5c0",
+        "path": "audit/evidence/lh-run-P11-v1-2026-12-21/ports.jsonl",
+        "sha256": "2db296bf6c8732a42d216ef55d64fc9a10cefa0a3b220091183dbdb5f575f26a"
+      },
+      {
+        "bytes": 3393347,
+        "commit": "218da050bf0c65ccf1afaca51d7c3493fe75d5c0",
+        "path": "audit/evidence/lh-run-P11-v1-2026-12-21/decisions.jsonl",
+        "sha256": "a6fd80783ee734b94d1ea1980a069f2387563f6f0d47e6d4d211298093645781"
+      },
+      {
+        "bytes": 28094,
+        "commit": "218da050bf0c65ccf1afaca51d7c3493fe75d5c0",
+        "path": "audit/evidence/lh-run-P11-v1-2026-12-21/authority_contracts.jsonl",
+        "sha256": "4427fc8d15f4659bc5f3286fb013ed6f2c0223b40fb6f9df5148000427b43701"
+      },
+      {
+        "bytes": 528415,
+        "commit": "218da050bf0c65ccf1afaca51d7c3493fe75d5c0",
+        "path": "audit/evidence/lh-run-P11-v1-2026-12-21/protected_individual_baseline.jsonl",
+        "sha256": "c11aede7837a274859221aabdbaf33efac6366d6a7967a9e86b2675a49bf693d"
+      },
+      {
+        "bytes": 17022,
+        "commit": "218da050bf0c65ccf1afaca51d7c3493fe75d5c0",
+        "path": "audit/evidence/lh-run-P11-v1-2026-12-21/manifest.json",
+        "sha256": "11c97d8841918d05147db1127db391986a5709f6e95ed330f85b0ac1c61f1f23"
+      }
+    ],
+    "path": "audit/evidence/lh-run-P11-v1-2026-12-21",
+    "publication": "d001dfc5dcea3b9fc9e65d136f21263cba75c64e",
+    "receipt": {
+      "bytes": 13064,
+      "commit": "d001dfc5dcea3b9fc9e65d136f21263cba75c64e",
+      "path": "audit/orchestrator-receipts/P11-v1-2026-12-21/publication_receipt.json",
+      "sha256": "579d82ec52bcd715f64961ed1dc6d89817d71299e68cfad8b7e8b4a610ccc7a9"
+    },
+    "seal": "218da050bf0c65ccf1afaca51d7c3493fe75d5c0"
+  },
+  "historical_publications": {
+    "P05-E": {
+      "bytes": 24140,
+      "commit": "ef2068da6c62b42dce85780c84b568290cdcd2a5",
+      "path": "audit/P05/P05-E/v1/publication_receipt.json",
+      "sha256": "6616e8b1d956bea023ed481bf3e86adef8dc43f9169dfed4fcdc7c10a889879c"
+    },
+    "P05-EH-EXP-04": {
+      "bytes": 3066,
+      "commit": "2755f8107b024a7d7ecf29c5834c2c87c5f6117c",
+      "path": "audit/orchestrator-receipts/P05-EH-EXP-04-v1-2026-12-21/publication_receipt.json",
+      "sha256": "3d2d8215e053fbce94484a2bc84b663319370c9f32b83037e1ca423c5b5359c9"
+    },
+    "P05-G": {
+      "bytes": 14693,
+      "commit": "36b2bfec57aa605a7702c86ec8839e8310f3ce8f",
+      "path": "audit/evidence/lh-run-P05-G-v1-2026-12-18-recovery-receipts/publication_receipt.json",
+      "sha256": "1c3a98e06a99b435b71a8b6abfbdffdcd4d731f544584b83a674cfcf1ad3e3dd"
+    },
+    "P05-H": {
+      "bytes": 17781,
+      "commit": "2ef54743c3007be6eef161a76249355986c44964",
+      "path": "audit/orchestrator-receipts/p05-h-v1/publication_receipt.json",
+      "sha256": "546955945a0d006b87e27328c1c7f147dd59742282f146c59c1a7ed6cae0e121"
+    }
+  },
+  "instance_boundaries": [
+    {
+      "id": "P1_H_ENGAGEMENT",
+      "missing": "Engagement de migration H sur les sites cibles avec identités, itinéraire, garde, date de départ, échéance, quantum et version.",
+      "reference": "dispatch H sur la fixture ENGINE-01"
+    },
+    {
+      "id": "P2_OWNER_BINDING",
+      "missing": "Commettant logique d’instance et arbitrage M04/M21 versionné pour position, itinéraire et garde.",
+      "reference": "Clés H/E/G et intervalles déclarés dans ENGINE-01"
+    },
+    {
+      "id": "P3_LINKED_TRANSIT_RESUME_AND_ARRIVAL",
+      "missing": "Recette de coupure/reprise cible et interface E exercée avec le reçu d’un engagement H de la même instance.",
+      "reference": "Coupure stricte en transit et reçu H consommé par E dans le journal local P08"
+    },
+    {
+      "id": "P4_SETTLEMENT_MANDATE",
+      "missing": "Règle d’établissement sourcée pour la juridiction cible, autorité, mandat, version, période et conditions d’appartenance distinctes.",
+      "reference": "Bilan de résidence historique P09 sur les états E déjà établis"
+    }
+  ],
+  "integration_base": "6e7de2d4e9dc362142926db4a9a338eafb815977",
+  "predecessors": {
+    "P11-ENGINE-00": {
+      "branch": "audit/lh-impl-P11-ENGINE-00-v1",
+      "head": "247f159925ceb5580f72d96f09c116f49b7ad8a7",
+      "publication": {
+        "bytes": 1303,
+        "commit": "247f159925ceb5580f72d96f09c116f49b7ad8a7",
+        "path": "audit/implementation/P11-ENGINE-00/publication-verification.json",
+        "sha256": "ae805850808a1adf3db07274ebfb7910f873a0cc626d416b4c322700bdbac81b"
+      },
+      "receipt": {
+        "bytes": 5297,
+        "commit": "247f159925ceb5580f72d96f09c116f49b7ad8a7",
+        "path": "audit/implementation/P11-ENGINE-00/receipt.json",
+        "sha256": "4bb527025e707fde95ca58c500ba80f6d36e008db9f8e915018a2ebf7e6ffe72"
+      }
+    },
+    "P11-ENGINE-01": {
+      "branch": "audit/lh-impl-P11-ENGINE-01-v1",
+      "head": "6e7de2d4e9dc362142926db4a9a338eafb815977",
+      "publication": {
+        "bytes": 1439,
+        "commit": "6e7de2d4e9dc362142926db4a9a338eafb815977",
+        "path": "audit/implementation/P11-ENGINE-01/publication-verification.json",
+        "sha256": "c944b35ae99d525dd0f183fd693132ca5b04c8861683316508ab92e6d8c33fe1"
+      },
+      "receipt": {
+        "bytes": 4525,
+        "commit": "6e7de2d4e9dc362142926db4a9a338eafb815977",
+        "path": "audit/implementation/P11-ENGINE-01/receipt.json",
+        "sha256": "81e326326339f86ab63f127cdb52b4718772defc37724503cde3be31d4de13e8"
+      }
+    }
+  },
+  "production_activation": "BLOCKS_ACTIVATION",
+  "protected_count": 158,
+  "qualification": "BOUNDED_REFERENCE_ONLY",
+  "reference_profile": {
+    "accounts": "Lire worldfit.mobility_presence.mobility_balance(world, clé E) dans un seul état commis E. Garde H et énergie restent dans balance(H).",
+    "arrival_effective_ticks": {
+      "delay": 30,
+      "normal": 20
+    },
+    "arrival_estimate_tick": 20,
+    "boundaries": "H engage et atteste physiquement. E consomme le reçu H daté et projette la présence. La résidence est un registre E distinct. L’appartenance et l’établissement applicables à l’instance restent à lier.",
+    "profile": "LH.P11-ENGINE-01.owner-ports.v1",
+    "quantum_us": 10,
+    "receipt_recording_ticks": {
+      "delay": 31,
+      "normal": 21
+    },
+    "time_profile": "P03R.time.int64-us.v1"
+  },
+  "reference_sources": {
+    "ENGINE-00_store": {
+      "bytes": 11790,
+      "commit": "247f159925ceb5580f72d96f09c116f49b7ad8a7",
+      "path": "worldfit/_p08_store.py",
+      "sha256": "882e806c20d87348216e867ce4b7f534595d5b32307bcac4cdad554ff2bac0ff"
+    },
+    "ENGINE-01_E": {
+      "bytes": 8403,
+      "commit": "6e7de2d4e9dc362142926db4a9a338eafb815977",
+      "path": "worldfit/_p05j_e.py",
+      "sha256": "7d207bcce91d706dde2ae7b51b042920e28487576dec880638eb003ddbd32e30"
+    },
+    "ENGINE-01_G": {
+      "bytes": 6396,
+      "commit": "6e7de2d4e9dc362142926db4a9a338eafb815977",
+      "path": "worldfit/_p05j_g.py",
+      "sha256": "805f7e7d70fdae12dbd8d22ae09ea6153065abdfb0c790fbe50fd70d1f0c1883"
+    },
+    "ENGINE-01_H": {
+      "bytes": 8171,
+      "commit": "6e7de2d4e9dc362142926db4a9a338eafb815977",
+      "path": "worldfit/_p05j_h.py",
+      "sha256": "7cbdd176049cd29be0a88f6ebcd141d87fdd799c89d4376decd69aefb77beabb"
+    },
+    "ENGINE-01_ports": {
+      "bytes": 27060,
+      "commit": "6e7de2d4e9dc362142926db4a9a338eafb815977",
+      "path": "worldfit/world_ports.py",
+      "sha256": "d112871c5b715227f8007a2fd1de467c28f2043b5526aad6e95f4ba877a95624"
+    },
+    "E_function_register": {
+      "bytes": 47010,
+      "commit": "ef2068da6c62b42dce85780c84b568290cdcd2a5",
+      "path": "audit/P05/P05-E/v1/function_registry.jsonl",
+      "sha256": "8ea0363d57c34951c75f7e007e0cfe6696092727308bba47162dd4fe7a68459d"
+    },
+    "E_model": {
+      "bytes": 2529,
+      "commit": "ef2068da6c62b42dce85780c84b568290cdcd2a5",
+      "path": "audit/P05/P05-E/v1/models/synthetic_models.json",
+      "sha256": "3754f787a0156d4ce0dba8c2b3d326250134a9b5438a08e0815c2908865151af"
+    },
+    "E_reference": {
+      "bytes": 8403,
+      "commit": "ef2068da6c62b42dce85780c84b568290cdcd2a5",
+      "path": "audit/P05/P05-E/v1/src/reference.py",
+      "sha256": "7d207bcce91d706dde2ae7b51b042920e28487576dec880638eb003ddbd32e30"
+    },
+    "G4_experiment": {
+      "bytes": 19869,
+      "commit": "61d00c0d6e946a4047dae414fa35951419aeda2a",
+      "path": "audit/evidence/lh-run-P10-v1-2026-12-21/unresolved_experiments.csv",
+      "sha256": "3d5cca59586bcd0d3ec33f7f22beecf4aafc7b9040b5062cc7ac863a99e35355"
+    },
+    "G4_ratification_packet": {
+      "bytes": 5781,
+      "commit": "61d00c0d6e946a4047dae414fa35951419aeda2a",
+      "path": "audit/evidence/lh-run-P10-v1-2026-12-21/ratification_packet.md",
+      "sha256": "0d29dbcde46220baa7b89dc2e7f8c606cd4016e5029f80b390a96afeef7bf6d0"
+    },
+    "G_dependencies": {
+      "bytes": 2251,
+      "commit": "36b2bfec57aa605a7702c86ec8839e8310f3ce8f",
+      "path": "audit/evidence/lh-run-P05-G-v1-2026-12-18-recovery/audit/P05/P05-G/v1/dependencies_and_handoffs.json",
+      "sha256": "c117ebe62298b8d6ad896e5788364b3bbd2f1a4000ed5254a229f2d081b4840e"
+    },
+    "H_decisions": {
+      "bytes": 4217,
+      "commit": "2ef54743c3007be6eef161a76249355986c44964",
+      "path": "audit/evidence/lh-run-P05-H-v1-2026-12-18-production/decision_register.jsonl",
+      "sha256": "899da2a1f292a8bf4b1f711cfbc111357c4626620881f175659b3226a2049c45"
+    },
+    "H_domain": {
+      "bytes": 8171,
+      "commit": "2ef54743c3007be6eef161a76249355986c44964",
+      "path": "audit/evidence/lh-run-P05-H-v1-2026-12-18-production/scripts/domain.py",
+      "sha256": "7cbdd176049cd29be0a88f6ebcd141d87fdd799c89d4376decd69aefb77beabb"
+    },
+    "H_model": {
+      "bytes": 2207,
+      "commit": "2ef54743c3007be6eef161a76249355986c44964",
+      "path": "audit/evidence/lh-run-P05-H-v1-2026-12-18-production/models/export_v1.json",
+      "sha256": "82ea10d12205af16642951ae2ace41ea724ae094406ba7cf87dbf660c9286066"
+    },
+    "H_trace": {
+      "bytes": 10972,
+      "commit": "2ef54743c3007be6eef161a76249355986c44964",
+      "path": "audit/evidence/lh-run-P05-H-v1-2026-12-18-production/results/transport_trace.json",
+      "sha256": "8e272abdf241be37b582fcdffc3e3110309d367eb45469a4433275793d5e9b2f"
+    },
+    "preflight_contrast": {
+      "bytes": 4462,
+      "commit": "2755f8107b024a7d7ecf29c5834c2c87c5f6117c",
+      "path": "audit/evidence/lh-run-P05-EH-EXP-04-v1-2026-12-21/preregistration.json",
+      "sha256": "8e39407e98404caf93fc392b4bf8658a610f0910664cc66c307fd1d283a81a96"
+    },
+    "preflight_gate": {
+      "bytes": 1083,
+      "commit": "2755f8107b024a7d7ecf29c5834c2c87c5f6117c",
+      "path": "audit/evidence/lh-run-P05-EH-EXP-04-v1-2026-12-21/gate_receipt.json",
+      "sha256": "eba2b1b2ee271d0b012a2b59767cb28770c67417e0a2cf68ea64992ef801cb49"
+    },
+    "preflight_lock": {
+      "bytes": 13635,
+      "commit": "2755f8107b024a7d7ecf29c5834c2c87c5f6117c",
+      "path": "audit/evidence/lh-run-P05-EH-EXP-04-v1-2026-12-21/input_lock.json",
+      "sha256": "f60c36d7fa3be7d83a4c318d1672557bb4f298c587c4c02c1507f8b84ad83ef7"
+    },
+    "preflight_verification": {
+      "bytes": 683,
+      "commit": "2755f8107b024a7d7ecf29c5834c2c87c5f6117c",
+      "path": "audit/orchestrator-receipts/P05-EH-EXP-04-v1-2026-12-21/verification_receipt.json",
+      "sha256": "112b9cffcf8c59bb0be405b51759441ec67ccf69774aa9056ff2b4eb0979666e"
+    }
+  },
+  "schema": "LH.P11.EXP-04.mobility_presence.contracts.v1",
+  "scoped_decisions": [
+    {
+      "disposition": "HISTORICAL_REFERENCE",
+      "g5_application": "PRESERVE_SOURCE",
+      "local_id": "P05-E-D02",
+      "record_id": "src:audit/P05/P05-E/v1/decision_register.jsonl@fffa5ecb9d0b9a2d59f76cc90801b7e9ee861a32:2",
+      "scope": "interface obligation only; authority instance and legal conventions OPEN"
+    },
+    {
+      "disposition": "HISTORICAL_REFERENCE",
+      "g5_application": "PRESERVE_SOURCE",
+      "local_id": "P05-E-A02",
+      "record_id": "src:audit/P05/P05-E/v1/decision_register.jsonl@fffa5ecb9d0b9a2d59f76cc90801b7e9ee861a32:6",
+      "scope": "OPEN; no production parameters"
+    },
+    {
+      "disposition": "HISTORICAL_REFERENCE",
+      "g5_application": "PRESERVE_SOURCE",
+      "local_id": "P05-H-D08",
+      "record_id": "src:audit/evidence/lh-run-P05-H-v1-2026-12-18-production/decision_register.jsonl@a166ae584bdad3a304bf0e88fe0c292837c39d9e:8",
+      "scope": "frontières contractuelles D/E/F et exposition"
+    },
+    {
+      "disposition": "RATIFIED_SCOPED",
+      "g5_application": "APPLY_INHERITED_SCOPE",
+      "local_id": "G4-D01",
+      "record_id": "P10/v1:G4-D01",
+      "scope": "Commande P09 épinglée, SQLite mono-hôte, snapshot période 1 et delta métier période 16; priorité explicite du bras P05-J."
+    },
+    {
+      "disposition": "RATIFIED_SCOPED",
+      "g5_application": "APPLY_INHERITED_SCOPE",
+      "local_id": "G4-D05",
+      "record_id": "P10/v1:G4-D05",
+      "scope": "Index G4 et relais P11; qualification par UID, port, instance, profil et observable."
+    }
+  ],
+  "uid_contracts": [
+    {
+      "bounded_ports": [
+        "H.dispatch"
+      ],
+      "g5_ports": [
+        "P05J:1056",
+        "P05J:299",
+        "P05J:3",
+        "p02:11648d65f8af8590:reads:4",
+        "p02:d42b867a55d69083:reads:1",
+        "p02:d42b867a55d69083:writes:2",
+        "p02:d4320d7a55dbe196:reads:4",
+        "p02:d4320d7a55dbe196:writes:3"
+      ],
+      "label": "individu.itineraire_engage",
+      "production_owner": null,
+      "protected": true,
+      "scope": "Engagement H dans le banc, identité de trajet, échéance initiale et progression.",
+      "selection": "R_PROFILE_V1",
+      "uid": "p02:1b9cf62c958846ab"
+    },
+    {
+      "bounded_ports": [],
+      "g5_ports": [
+        "P05J:1148",
+        "P05J:240",
+        "p02:d42b867a55d69083:projections:3"
+      ],
+      "label": "commun.residents[territoire]",
+      "production_owner": null,
+      "protected": false,
+      "scope": "Vue de résidence candidate. Le bilan lit les événements E déjà engagés.",
+      "selection": "A_INSTRUCTED_V1",
+      "uid": "p02:515ebedd4362d532"
+    },
+    {
+      "bounded_ports": [
+        "E.present"
+      ],
+      "g5_ports": [
+        "P05J:1229",
+        "P05J:18",
+        "P05J:322",
+        "p02:d42b867a55d69083:reads:5",
+        "p02:d42b867a55d69083:writes:4",
+        "p02:d4358e7a55def2a0:reads:1",
+        "p02:d4358e7a55def2a0:writes:1"
+      ],
+      "label": "commun.membres[collectif]",
+      "production_owner": null,
+      "protected": false,
+      "scope": "Identité canonique d’appartenance institutionnelle. Autorité et acte propres restent ouverts.",
+      "selection": "R_PROFILE_V1",
+      "uid": "p02:979224b8110e7840"
+    },
+    {
+      "bounded_ports": [
+        "H.advance",
+        "E.present"
+      ],
+      "g5_ports": [
+        "P05J:1342",
+        "P05J:27",
+        "P05J:560",
+        "p02:d42b867a55d69083:reads:2",
+        "p02:d42b867a55d69083:writes:1",
+        "p02:d4320d7a55dbe196:writes:2"
+      ],
+      "label": "individu.position",
+      "production_owner": null,
+      "protected": true,
+      "scope": "Projection E du départ et de l’arrivée à partir des reçus H datés.",
+      "selection": "R_PROFILE_V1",
+      "uid": "p02:d51686138d7fae0e"
+    },
+    {
+      "bounded_ports": [
+        "H.dispatch",
+        "H.advance"
+      ],
+      "g5_ports": [
+        "P05J:1378",
+        "P05J:332",
+        "P05J:34",
+        "P05J:592",
+        "p02:d4320d7a55dbe196:writes:1",
+        "p02:d4320f7a55dbe4fc:writes:4",
+        "p02:d432127a55dbea15:writes:4",
+        "p02:d4359d7a55df0c1d:writes:3"
+      ],
+      "label": "extension.registre_localisation_garde[objet]",
+      "production_owner": null,
+      "protected": false,
+      "scope": "Garde H, réservations, transport et réception, dans l’unité déclarée.",
+      "selection": "R_PROFILE_V1",
+      "uid": "p02:fb958233a4dcb932"
+    }
+  ]
+}

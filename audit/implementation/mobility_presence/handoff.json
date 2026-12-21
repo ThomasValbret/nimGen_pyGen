@@ -1,0 +1,20 @@
+{
+  "schema": "LH.P11.EXP-04.handoff.v1",
+  "from": "EXP-04",
+  "to": ["IMP-02"],
+  "status": "REFERENCE_EVIDENCE_AVAILABLE_ACTIVATION_BLOCKED",
+  "branch": "audit/lh-impl-P11-EXP-04-v1",
+  "contracts": "audit/implementation/mobility_presence/contracts.json",
+  "acceptance": "audit/implementation/mobility_presence/acceptance_receipt.json",
+  "witnesses": "audit/implementation/mobility_presence/witnesses.jsonl",
+  "interface": {
+    "population": "worldfit.mobility_presence.mobility_balance(world, authority_key)",
+    "H": "WorldPorts.receipt(occurrence_uid), WorldPorts.balance(authority_key)",
+    "E": "WorldPorts.presence(authority_key, site), WorldPorts.receipt(occurrence_uid)",
+    "time": "H date l’effet physique. E peut enregistrer plus tard. Le bilan lit le dernier état E commis."
+  },
+  "reuse": "Comparer les identités en transit et présentes, ainsi que les flux de résidence, dans le profil réellement exercé. Reprendre les refus de réception prématurée et de redélivrance. Garder la preuve de résidence P09 dans son banc historique.",
+  "remaining_precedence": ["P11-ENGINE-02", "EXP-09A"],
+  "required_before_activation": ["P1_H_ENGAGEMENT", "P2_OWNER_BINDING", "P3_LINKED_TRANSIT_RESUME_AND_ARRIVAL", "P4_SETTLEMENT_MANDATE"],
+  "measurement_scope": "Aucun dénominateur, coût ou résultat de trajectoire multiport de l’instance cible ne découle de ce banc."
+}

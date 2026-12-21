@@ -1,0 +1,74 @@
+{
+  "status": "BLOCKED_PRECONDITIONS",
+  "verified": [
+    "Mandat et deux classes G4",
+    "Cinq UID et ports de contraste",
+    "Autorité logique selon G1R",
+    "Deux preuves exactes P10",
+    "Disposition G5 et prérequis P11-ENGINE-01"
+  ],
+  "missing": [
+    {
+      "id": "classe",
+      "state": "OPEN",
+      "required": "Classe effectivement requise, action, domaine et oracle propriétaire. L’exemple mandat et compétence de P10 ne choisit pas une instance.",
+      "evidence": [
+        "g4_mandate",
+        "p09_unresolved",
+        "p11_implementation_dag"
+      ]
+    },
+    {
+      "id": "profil_autorites",
+      "state": "OPEN",
+      "required": "Référence fine et profil compact exploitables, acteurs/ports, autorités et versions par clé/intervalle, politique de promotion/démotion et frontière de reprise.",
+      "evidence": [
+        "g1r_resolution",
+        "p04_ports",
+        "p04x_ports",
+        "p11_p04_profiles",
+        "p11_implementation_dag",
+        "p11_gate"
+      ]
+    },
+    {
+      "id": "observables",
+      "state": "OPEN",
+      "required": "Observables conjoints et interventionnels, mesures, fenêtres, et deux états du même domaine aux marges pertinentes égales.",
+      "evidence": [
+        "g4_unresolved_csv",
+        "p04_preregistration",
+        "p09_unresolved"
+      ]
+    },
+    {
+      "id": "marges",
+      "state": "OPEN",
+      "required": "Marges justifiées préenregistrées pour les observables approximés, ou preuve de commutation exacte pour cette classe.",
+      "evidence": [
+        "g4_unresolved_csv",
+        "p04_decision",
+        "p04_lumpability",
+        "p04x_decision",
+        "p09_unresolved"
+      ]
+    }
+  ],
+  "preference_review": {
+    "g4_numbered_preference_for_exp07": null,
+    "applicable_preference_or_rule": "Règle d’instance du mécanisme retenu si elle détermine l’action ou le service.",
+    "status": "Classe et règle non sourcées dans les pièces consultées.",
+    "sources": [
+      "g4_ratification_packet",
+      "g4_mandate",
+      "g4_unresolved_csv",
+      "p11_implementation_dag"
+    ],
+    "notion_context": [
+      "https://app.notion.com/p/43670f92670b81f4a216ea47dc3511c3",
+      "https://app.notion.com/p/43770f92670b8174bdd2dcab7e312020",
+      "https://app.notion.com/p/43770f92670b81639a8fcbcb2dd5533f"
+    ]
+  },
+  "scope": "Contrôle des sources épinglées et des branches GitHub observées."
+}

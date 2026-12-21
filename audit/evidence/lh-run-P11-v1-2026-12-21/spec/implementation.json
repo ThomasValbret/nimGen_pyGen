@@ -1,0 +1,94 @@
+{
+  "domains": [
+    {"layer": "individu", "mechanisms": "identité, temps, besoins, santé, compétence et action", "play": "incarnation, demande, déplacement, repos et soutien"},
+    {"layer": "foyer_equipage", "mechanisms": "membres, garde, budget, engagements et agenda", "play": "réservation et arbitrage sous mandat"},
+    {"layer": "village_ilot", "mechanisms": "accès local, voisinage, communs et loisirs", "play": "interagir, contribuer et réserver un service"},
+    {"layer": "ville", "mechanisms": "logement, emploi, école, soins, réseaux et transport", "play": "responsabilité d'établissement ou mandat de service"},
+    {"layer": "polity_colonie", "mechanisms": "mandats, financement, juridiction et notification", "play": "décision institutionnelle imputable"},
+    {"layer": "espece", "mechanisms": "population, diffusion, écologie et capacité distribuée", "play": "observations et actions d'acteurs identifiés"}
+  ],
+  "increments": [
+    {"id": "V0", "tasks": ["P11-ENGINE-00"], "observable": "Proposition, refus sans mutation, engagement horodaté, rejeu. Profil de référence."},
+    {"id": "V1", "tasks": ["P11-ENGINE-01", "P11-ENGINE-02", "P11-ENGINE-03", "EXP-09A"], "observable": "Individu et foyer arbitrent travail, logement, trajet, garde, besoins, soutien et loisirs à travers les services d’un îlot."},
+    {"id": "V2", "tasks": ["EXP-02", "EXP-03", "EXP-04", "IMP-02", "P11-ENGINE-04"], "observable": "Réseau et mobilité, procédure, succession et continuité de services. Prises d'établissement et institutionnelles sous mandat."},
+    {"id": "V3", "tasks": ["EXP-05", "EXP-07", "P11-ENGINE-05"], "observable": "Formation, capacité, découverte, adoption et perte. Trajectoires et bilans endogènes sur 100 et 200 ans."}
+  ],
+  "preferences": [
+    {"id": "PREF-01", "needed_when": "Vacance disputée activée et politique métier introuvable", "owner": "Propriétaire emploi, puis auteur si nécessaire"},
+    {"id": "PREF-02", "needed_when": "Choix d’une prise ou délégation au-delà du pilote individu et foyer", "owner": "Auteur et participants du pilote"},
+    {"id": "PREF-03", "needed_when": "Dimensionnement réel, objectifs de reprise et choix du backend", "owner": "Exploitant et auteur"}
+  ],
+  "g4_anchor_uids": {
+    "SEL-01": [],
+    "EXP-01": ["p02:ae008fee71b920e4", "p02:37c2eff01b3b7698"],
+    "EXP-09B": ["p02:c8710dd8bfccd7b8", "p02:c87114d8bfcce39d", "p02:c87112d8bfcce037", "p02:c87108d8bfcccf39"]
+  },
+  "tasks": [
+    {
+      "id": "P11-ENGINE-00", "stage": "CONTRACTS",
+      "uids": ["p02:0e51afcfd1890036", "p02:ae008fee71b920e4", "p02:88e84635d2192ff1", "p02:37c2eff01b3b7698", "p02:e7f1ff88abbdfe9c", "p02:82ebeee0068e4859"],
+      "objective": "Importer les contrats G1R/G5 utiles et poser la frontière commune proposer, résoudre, engager, notifier pour une réservation ordinaire.",
+      "requires": [], "owner": "Équipe moteur", "git": "audit/lh-impl-P11-ENGINE-00-v1",
+      "files": ["worldfit/world_boundary.py", "tests/test_world_boundary.py", "audit/implementation/P11-ENGINE-00/receipt.json"],
+      "acceptance": ["Rejeu d'une même occurrence identique puis conflit de payload refusé.", "Version, mandat, unité ou créneau périmés et panne avant commit sans mutation.", "Notification seulement après commit et lecture passive neutre.", "Unicité d'autorité par clé et intervalle, une seule réservation et bilan exact."],
+      "evidence": ["G1R contrats et vecteurs", "P05-J D01/D04/D08", "P08 référence Store et reprise", "G4-D01/D05", "Diff de journal et tests de non-régression"],
+      "blockers": ["La loi d'instance de production et le choix de backend restent ouverts."],
+      "parallel": "Préparer séparément les fixtures de refus et les correspondances G1R/G5. Lier une seule frontière de commit."
+    },
+    {
+      "id": "P11-ENGINE-01", "stage": "PRODUCERS",
+      "uids": ["p02:979224b8110e7840", "p02:0e51afcfd1890036", "p02:1cec65d9d4198051", "p02:fb958233a4dcb932", "p02:d51686138d7fae0e", "p02:1b9cf62c958846ab", "p02:ede5e5ed5ccb6386", "p02:ae008fee71b920e4", "p02:88e84635d2192ff1", "p02:e7f1ff88abbdfe9c"],
+      "objective": "Lier les états propriétaires des lots D/F/G/H/E au protocole commun.",
+      "requires": ["P11-ENGINE-00"], "owner": "D, F, G, H, E et intégration", "git": "audit/lh-impl-P11-ENGINE-01-v1",
+      "files": ["worldfit/world_ports.py", "tests/test_world_ports.py", "audit/implementation/P11-ENGINE-01/instance_contracts.json"],
+      "acceptance": ["Une autorité par clé, version et intervalle.", "Bilans séparés par unité. Une arrivée exige un reçu. Le résident et le présent peuvent diverger."],
+      "evidence": ["P05-J bound_ports et authority_matrix", "P04 R1 borné", "G3 market et population"],
+      "blockers": ["Droit d'instance, calendrier, loi et autorité établissement.", "EXP-01, EXP-02 et EXP-04 bloquent leurs activations."],
+      "parallel": "Agenda D, registre G, livre F et trajet H/E avancent sur interfaces typées distinctes."
+    },
+    {
+      "id": "P11-ENGINE-02", "stage": "TRANSITIONS",
+      "uids": ["p02:0e51afcfd1890036", "p02:fb958233a4dcb932", "p02:d51686138d7fae0e", "p02:e93b5540afe68eb5", "p02:37c2eff01b3b7698", "p02:4480fbe28c4f44fd"],
+      "objective": "Composer marché, transport et règlement puis inscription et pratique sur états communs.",
+      "requires": ["P11-ENGINE-01"], "owner": "Intégration et porteurs P05-J", "git": "audit/lh-impl-P11-ENGINE-02-v1",
+      "files": ["worldfit/world_circuits.py", "tests/test_world_circuits.py", "audit/implementation/P11-ENGINE-02/replay_receipt.json"],
+      "acceptance": ["Rejouer les contre-exemples de règlement et d'occurrence.", "La seconde pratique consomme une inscription versionnée. La révocation ferme l'admission."],
+      "evidence": ["G4-D01/D02/D03", "P09 market, learning et scheduler", "Témoins de frontière dans le même journal"],
+      "blockers": ["Les changements de loi et les profils de production demandent des preuves propres."],
+      "parallel": "Marché/transport et formation sont deux branches compatibles sur l'autorité commune."
+    },
+    {
+      "id": "P11-ENGINE-03", "stage": "PROJECTIONS_AND_ACTIONS",
+      "uids": ["p02:82ebeee0068e4859", "p02:b6974476840d81a4", "p02:a0d471cce587ed78", "p02:ede5e5ed5ccb6386", "p02:e7f1ff88abbdfe9c", "p02:37c2eff01b3b7698"],
+      "objective": "Donner une prise incarnée sur le foyer et la disponibilité des services dans le même monde.",
+      "requires": ["P11-ENGINE-02", "EXP-09A"], "owner": "P07 et intégration", "git": "audit/lh-impl-P11-ENGINE-03-v1",
+      "files": ["worldfit/world_views.py", "worldfit/world_actions.py", "tests/test_world_views_actions.py"],
+      "acceptance": ["Une lecture passive laisse journal et tirages identiques.", "Les droits et l'audience bornent les avis. Les actes actifs passent par la même frontière.", "Comparer soutien, attente, garde et renoncement à départ commun."],
+      "evidence": ["P07 v2 et P07-R", "I1 à I10", "Journal et observables avant et après intervention"],
+      "blockers": ["Délégation étendue et prise institutionnelle à qualifier.", "EXP-09B requiert des sessions consenties."],
+      "parallel": "Développer les projections et adaptateurs d'actes en consommant le même contrat de commande."
+    },
+    {
+      "id": "P11-ENGINE-04", "stage": "EXTENSION",
+      "uids": ["p02:979224b8110e7840", "p02:3f39616a4b90fca7", "p02:08a96af393fe8de0", "p02:a0d471cce587ed78", "p02:0e51afcfd1890036"],
+      "objective": "Relier logement, emploi, réseaux et procédure à la succession et à la continuité d'un service.",
+      "requires": ["IMP-02", "EXP-03"], "owner": "E/H/G et intégration", "git": "audit/lh-impl-P11-ENGINE-04-v1",
+      "files": ["audit/implementation/P11-ENGINE-04/junctions.json", "tests/test_world_services.py"],
+      "acceptance": ["Vérifier identité et dette pendant changement de porteur.", "Mesurer délai et effet de la perte de service sans rendre l'avis omniscient."],
+      "evidence": ["G3 contre-exemples civil et population", "P04 ancrages et résidus", "Observation des effets et du retour"],
+      "blockers": ["Règles de succession et reprise des obligations à choisir par instance."],
+      "parallel": "Logement et emploi, procédure et service peuvent avancer par jonction."
+    },
+    {
+      "id": "P11-ENGINE-05", "stage": "LONG_HORIZON",
+      "uids": ["p02:4480fbe28c4f44fd", "p02:ce81412eb2c2e7b8", "p02:e550a13e26388f36", "p02:979224b8110e7840"],
+      "objective": "Exercer l'émergence et la perte techniques, la démographie et la continuité à 100 et 200 ans.",
+      "requires": ["P11-ENGINE-04", "EXP-05"], "owner": "P06/E/I et intégration", "git": "audit/lh-impl-P11-ENGINE-05-v1",
+      "files": ["audit/implementation/P11-ENGINE-05/profiles.json", "audit/implementation/P11-ENGINE-05/campaign_receipt.json"],
+      "acceptance": ["Séparer preuves, savoir, capacité, usage et adoption.", "Comparer plusieurs trajectoires avec dénominateurs et événements rares distincts.", "Préserver le préfixe et les engagements à résolution et profil fixés."],
+      "evidence": ["P06 v2 complément et stagnation", "P03/G3 horizons", "Échantillon nouveau multiport daté"],
+      "blockers": ["Coefficients par domaine et coût d'exploitation.", "EXP-07 requis pour une classe de compaction qui influe sur l'intervention."],
+      "parallel": "Préparer modèles et observables avec des graines et profils communs avant la campagne."
+    }
+  ]
+}

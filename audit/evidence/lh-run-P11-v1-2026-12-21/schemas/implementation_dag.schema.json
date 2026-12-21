@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["schema", "version", "base", "increments", "tasks", "hard_precedence", "first_launch"],
+  "properties": {
+    "schema": {"const": "LH.P11.implementation_dag.v1"},
+    "tasks": {"type": "array", "minItems": 1, "items": {
+      "type": "object",
+      "required": ["id", "uids", "objective", "requires", "files", "acceptance", "evidence", "blockers", "parallel", "git", "execution"],
+      "properties": {
+        "id": {"type": "string"}, "uids": {"type": "array", "items": {"type": "string", "pattern": "^p02:[0-9a-f]{16}$"}, "uniqueItems": true},
+        "requires": {"type": "array"}, "files": {"type": "array", "minItems": 1}, "acceptance": {"type": "array", "minItems": 1},
+        "execution": {"const": "NOT_EXECUTED_IN_P11"}
+      }
+    }}
+  }
+}

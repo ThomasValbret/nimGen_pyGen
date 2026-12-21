@@ -1,0 +1,422 @@
+{
+  "additional_inputs": [
+    "input_lock.json",
+    "decision_register.jsonl",
+    "arbitration_register.csv",
+    "decision_records/g4_ratifications.json",
+    "validation_matrix.csv",
+    "unresolved_experiments.csv",
+    "ratification_packet.md",
+    "pareto_report.md",
+    "gate_receipt.json",
+    "manifest.json"
+  ],
+  "applicable": {
+    "P10/v1:G4-D01": {
+      "disposition": "RATIFIED_SCOPED",
+      "local_id": "G4-D01",
+      "scope": "Commande P09 épinglée, SQLite mono-hôte, snapshot période 1 et delta métier période 16; priorité explicite du bras P05-J."
+    },
+    "P10/v1:G4-D02": {
+      "disposition": "RATIFIED_SCOPED",
+      "local_id": "G4-D02",
+      "scope": "Ports D, I/B et P06 dans le circuit épinglé, comme application de P06-D05."
+    },
+    "P10/v1:G4-D03": {
+      "disposition": "RATIFIED_SCOPED",
+      "local_id": "G4-D03",
+      "scope": "Deux jours, 16 sujets, graines 17, 42, 99. Profil Python, comparaison fine/hybride et contraste combiné à deux travailleurs."
+    },
+    "P10/v1:G4-D04": {
+      "disposition": "RATIFIED_SCOPED",
+      "local_id": "G4-D04",
+      "scope": "Contrat de garde pour la vacance disputée de P07 v2. Le test autorise aussi l’admission du candidat unique à préconditions valides."
+    },
+    "P10/v1:G4-D05": {
+      "disposition": "RATIFIED_SCOPED",
+      "local_id": "G4-D05",
+      "scope": "Index G4 et relais P11; qualification par UID, port, instance, profil et observable."
+    },
+    "prose:0ebdec19490e712d6ba10abae07168f561ba487d:audit/evidence/lh-run-P08-v1-2026-12-18/decision_P08.md:12": {
+      "disposition": "APPLY_SCOPED",
+      "local_id": "P08-V1-D01",
+      "scope": "Profil SQLite local éprouvé. Préfixe complet, état et avis au commit, occurrence idempotente et refus des conflits."
+    },
+    "prose:0ebdec19490e712d6ba10abae07168f561ba487d:audit/evidence/lh-run-P08-v1-2026-12-18/decision_P08.md:18": {
+      "disposition": "APPLY_SCOPED",
+      "local_id": "P08-V1-D02",
+      "scope": "Compaction des checkpoints et rappel de pièce du banc. Préserver engagements et réception autorisée. Lecture passive neutre."
+    },
+    "prose:65ee4663a7357cd3e5dab042fee6814010727201:audit/evidence/lh-run-P07-v1-2026-12-18-production/decision_P07.md:10": {
+      "disposition": "APPLY_SCOPED",
+      "local_id": "P07-v1-observation",
+      "scope": "Profil fixe P07 v1. Lire et changer de point de vue préserve livre et état. La session ne confère pas d’autorité."
+    },
+    "prose:65ee4663a7357cd3e5dab042fee6814010727201:audit/evidence/lh-run-P07-v1-2026-12-18-production/decision_P07.md:11": {
+      "disposition": "APPLY_SCOPED",
+      "local_id": "P07-v1-reception",
+      "scope": "Profil P07 v1. Conserver la date, attribution et unicité de la réception. Refuser l’anticipation."
+    },
+    "prose:65ee4663a7357cd3e5dab042fee6814010727201:audit/evidence/lh-run-P07-v1-2026-12-18-production/decision_P07.md:9": {
+      "disposition": "APPLY_SCOPED",
+      "local_id": "P07-v1-admission",
+      "scope": "Profil P07 v1. L’acteur, le droit de l’acte et la connaissance accessible sont vérifiés. Refus sans mutation."
+    },
+    "prose:a22de0eb6690e049ff467db19ffaed181b50a38c:audit/P04/v2/decision_P04.md:10": {
+      "disposition": "APPLY_SCOPED",
+      "local_id": "P04-V2-D02",
+      "scope": "Retourner INFEASIBLE si les contraintes dures sont incompatibles. Toute réconciliation exige provenance et autorisation explicite."
+    },
+    "prose:a22de0eb6690e049ff467db19ffaed181b50a38c:audit/P04/v2/decision_P04.md:7": {
+      "disposition": "APPLY_SCOPED",
+      "local_id": "P04-V2-D01",
+      "scope": "Admettre une représentation compacte par intervention, observables joints, domaine et preuve ou budget préenregistré. R2 production ouvert."
+    },
+    "prose:eb6d22b5770553a0585dac032b0dd1ff97376705:audit/evidence/lh-run-P08-v2-verification-2026-12-19/decision_P08.md:5": {
+      "disposition": "APPLY_SCOPED",
+      "local_id": "P08-V2-D01",
+      "scope": "Quatre circuits de référence. Delta admissible si reconstruction exacte, tête attendue, autorité et obligations conservées."
+    },
+    "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:1": {
+      "disposition": "APPLY_NORMATIVE",
+      "local_id": "P01-A01",
+      "scope": "UID séparés, immuables, filiation, tombstones, création/extinction et transfert explicite des engagements; pas de clé naturelle ou empreinte de l'état courant."
+    },
+    "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:10": {
+      "disposition": "APPLY_NORMATIVE",
+      "local_id": "P01-A10",
+      "scope": "Invariant, loi versionnée (même fictionnelle), politique agent, état initial, paramètre ludique non causal et audit distincts. Lore possible non garanti, aucune date scriptée comme cause suffisante."
+    },
+    "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:11": {
+      "disposition": "APPLY_NORMATIVE",
+      "local_id": "P01-A11",
+      "scope": "Incarnation par défaut; action avec acteur, mandat, primitive, cible, capacité, information accessible, date et délai; délégation révocable limitée; auteur/fixture séparés; observation active causale."
+    },
+    "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:12": {
+      "disposition": "APPLY_NORMATIVE",
+      "local_id": "P01-A12",
+      "scope": "Manifeste versionne données, loi, protocole, résolution, ordre, numérique, RNG et sérialisation; correction, migration et changement de loi distingués. Extension indépendante préserve hors cône déclaré. Historique/branches conservés."
+    },
+    "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:13": {
+      "disposition": "APPLY_NORMATIVE",
+      "local_id": "P01-A13",
+      "scope": "Lecture passive sans effet sur futur à livre/politique fixés; R0 replay, R1 exact, R2 fort si commutation, faible seulement sous seuils joints ET interventionnels préenregistrés. Autorité/résidu transférés atomiquement."
+    },
+    "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:14": {
+      "disposition": "APPLY_NORMATIVE",
+      "local_id": "P01-A14",
+      "scope": "Événement endogène: émetteur/version, parents pertinents, date et cause traçable; import t0 frontière sourcée; échéance liée à engagement. Alias/références sans effet non comptés. Revendication jouable exige témoin incarné apparié; médiation exige contrôle."
+    },
+    "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:15": {
+      "disposition": "APPLY_NORMATIVE",
+      "local_id": "P01-A15",
+      "scope": "Exactitude selon dimension/quantum pour bilans; conversions, arrondi, résidu, overflow et ordre déclarés. Approximation continue séparée avec budget justifié."
+    },
+    "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:16": {
+      "disposition": "APPLY_NORMATIVE",
+      "local_id": "P01-A16",
+      "scope": "Promotion/démotion seulement sous politique déclarée et R1 exact; R2 mesuré par famille, jamais induite par consultation passive. Marges seules insuffisantes en général."
+    },
+    "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:17": {
+      "disposition": "APPLY_NORMATIVE",
+      "local_id": "P01-A17",
+      "scope": "Temps causal entier canonique avec origine/quantum versionnés; microstep et phase distincts, conflits explicites; horizon borné par garde/échéance/validité. Aucun moteur ni priorité unique."
+    },
+    "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:18": {
+      "disposition": "APPLY_NORMATIVE",
+      "local_id": "P01-A18",
+      "scope": "Prise abstraite exige identité, mandat, porteur de conséquences, portée et accès. Décisions significatives via alternatives incarnées admissibles, temps actif distinct."
+    },
+    "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:19": {
+      "disposition": "APPLY_NORMATIVE",
+      "local_id": "P01-A19",
+      "scope": "Émission UID sans réutilisation/alias; branche/migration explicite et journal/références lisibles. Compaction préserve engagements et rejeu requis."
+    },
+    "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:2": {
+      "disposition": "APPLY_NORMATIVE",
+      "local_id": "P01-A02",
+      "scope": "Objet/relation/processus/agrégat/vue typés selon rôle; une vue ne détient pas une seconde valeur canonique; couche et résolution distinctes."
+    },
+    "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:20": {
+      "disposition": "APPLY_NORMATIVE",
+      "local_id": "P01-A20",
+      "scope": "Minimum causal dur: cause effective traçable pour mécanisme ordinaire, héritage explicite pour échéance/copie/initialisation; deux facteurs seulement si distincts/effectifs et requis par famille. Monofactoriel justifié admissible. Aucune arité universelle artificielle."
+    },
+    "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:21": {
+      "disposition": "APPLY_NORMATIVE",
+      "local_id": "P01-D01",
+      "scope": "Principe UID immuable et renommage cosmétique sans changement de gagnant validé le 13/12; pas décision d'application moteur"
+    },
+    "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:22": {
+      "disposition": "APPLY_NORMATIVE",
+      "local_id": "P01-D02",
+      "scope": "60 canoniques, 93 vues, 3 paramètres, 2 instruments pour les 158 fiches arbitrées; aucune extrapolation aux autres couches"
+    },
+    "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:23": {
+      "disposition": "APPLY_NORMATIVE",
+      "local_id": "P03R-D01",
+      "scope": "int64 µs non négatif depuis origine physique explicite; entier décimal canonique à l'échange; séparer microstep et phase. Profil de référence réversible, pas loi de toute dynamique."
+    },
+    "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:24": {
+      "disposition": "APPLY_NORMATIVE",
+      "local_id": "P03R-D02",
+      "scope": "KEEP SHA256 v2 pour relecture historique; nouveau profil SHA256 typé séparé pour tests de frontière. Interdit de remplacer les bits historiques silencieusement."
+    },
+    "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:25": {
+      "disposition": "APPLY_NORMATIVE",
+      "local_id": "P03R-D03",
+      "scope": "Accepter DES, intégration/gardes, fixe/multirate, semi-Markov/hazard, bilan/solveur conjoint. Déclarer loi et limites; pas de moteur unique."
+    },
+    "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:26": {
+      "disposition": "APPLY_NORMATIVE",
+      "local_id": "P03R-D04",
+      "scope": "Qualifier versions et temps; préserver 335 lignes b2.4 et G2; résoudre vraie boucle sur snapshot, transfert partagé, domaine/résidu/convergence/sélection; refus sinon."
+    },
+    "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:27": {
+      "disposition": "APPLY_NORMATIVE",
+      "local_id": "P03R-D05",
+      "scope": "Checkpoint conserve état/journal, ancres, résidus, échéances, occurrences, hazard résiduel, âge actif et versions. Rollback avant commit, notification après. Lecture passive non causale."
+    },
+    "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:3": {
+      "disposition": "APPLY_NORMATIVE",
+      "local_id": "P01-A03",
+      "scope": "Une autorité logique de commit et une représentation comptée par clé et intervalle; propositions et appartenances multiples sous cardinalité déclarée; transfert atomique."
+    },
+    "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:4": {
+      "disposition": "APPLY_NORMATIVE",
+      "local_id": "P01-A04",
+      "scope": "Fait engagé daté, assertion/croyance, prévision et latent distincts; corrections datées ou branches, contraintes persistantes et accès/canal/réception versionnés."
+    },
+    "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:5": {
+      "disposition": "APPLY_NORMATIVE",
+      "local_id": "P01-A05",
+      "scope": "Séparer vérité, émetteur/provenance, propriétaire de commit, droits/mandat/capacité et audience; valeur absente reste absente."
+    },
+    "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:6": {
+      "disposition": "APPLY_NORMATIVE",
+      "local_id": "P01-A06",
+      "scope": "Bilans typés exacts dans les unités déclarées, contreparties/transit/résidus explicites; population, dette, droits, savoir, attachement et énergie ont contrats distincts; aucun epsilon global pour bilan exact."
+    },
+    "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:7": {
+      "disposition": "APPLY_NORMATIVE",
+      "local_id": "P01-A07",
+      "scope": "Ordre causal partiel; parent avant enfant, dates locales dérivées, conflits résolus par politique sémantique ou conjointement avant commit. SCC algébriques distinctes des rétroactions retardées."
+    },
+    "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:8": {
+      "disposition": "APPLY_NORMATIVE",
+      "local_id": "P01-A08",
+      "scope": "Mécanisme versionné; lectures/droits vérifiés, propositions puis commit atomique ou rejet sans mutation; échec d'une action admissible peut consommer via événement engagé. Notifications après commit."
+    },
+    "src:audit/P03_reconciliation/v1/decision_register.jsonl@83cbfaef13ee9bc4d76572475407f249090f5ba9:9": {
+      "disposition": "APPLY_NORMATIVE",
+      "local_id": "P01-A09",
+      "scope": "Adresse RNG logique typée, stable, occurrence et rôles, domaines/versions séparés; bits et distribution distincts. D1/D2/D3 séparés; pas de flux global consommé selon le parcours."
+    },
+    "src:audit/evidence/lh-run-P05-I-v1-complement-20261218/decision_register.jsonl@11e981c6413263664e5ec54acaa72c9b89de4f12:41": {
+      "disposition": "APPLY_SCOPED",
+      "local_id": "P05-I-C1-D01",
+      "scope": "conditional read/instance boundary, not a patent policy or empirical diffusion law"
+    },
+    "src:audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/decision_register.jsonl@a7d18c3e25a6fa68e516bd16b6c9fe6728822510:1": {
+      "disposition": "APPLY_SCOPED",
+      "local_id": "P05-J-D01",
+      "scope": "frontières contractuelles démontrées du profil P05-J v1"
+    },
+    "src:audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/decision_register.jsonl@a7d18c3e25a6fa68e516bd16b6c9fe6728822510:2": {
+      "disposition": "APPLY_SCOPED",
+      "local_id": "P05-J-D02",
+      "scope": "frontières contractuelles démontrées du profil P05-J v1"
+    },
+    "src:audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/decision_register.jsonl@a7d18c3e25a6fa68e516bd16b6c9fe6728822510:275": {
+      "disposition": "APPLY_SCOPED",
+      "local_id": "P05-J-D06",
+      "scope": "Graphe du profil P05-J.reference.v1"
+    },
+    "src:audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/decision_register.jsonl@a7d18c3e25a6fa68e516bd16b6c9fe6728822510:276": {
+      "disposition": "APPLY_SCOPED",
+      "local_id": "P05-J-D07",
+      "scope": "Qualification documentaire openESM 0054 v2.0.0 sans modèle humain"
+    },
+    "src:audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/decision_register.jsonl@a7d18c3e25a6fa68e516bd16b6c9fe6728822510:277": {
+      "disposition": "APPLY_SCOPED",
+      "local_id": "P05-J-D08",
+      "scope": "Reprise exacte dans le registre d'essai P05-J, avec empreinte source fournie"
+    },
+    "src:audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/decision_register.jsonl@a7d18c3e25a6fa68e516bd16b6c9fe6728822510:3": {
+      "disposition": "APPLY_SCOPED",
+      "local_id": "P05-J-D03",
+      "scope": "frontières contractuelles démontrées du profil P05-J v1"
+    },
+    "src:audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/decision_register.jsonl@a7d18c3e25a6fa68e516bd16b6c9fe6728822510:4": {
+      "disposition": "APPLY_SCOPED",
+      "local_id": "P05-J-D04",
+      "scope": "frontières contractuelles démontrées du profil P05-J v1"
+    },
+    "src:audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/decision_register.jsonl@a7d18c3e25a6fa68e516bd16b6c9fe6728822510:5": {
+      "disposition": "APPLY_SCOPED",
+      "local_id": "P05-J-D05",
+      "scope": "frontières contractuelles démontrées du profil P05-J v1"
+    },
+    "src:audit/evidence/lh-run-P06-v2-2026-12-19/decision_register.jsonl@7b9045585d419077604a205e0c49a7ba07c50417:1": {
+      "disposition": "APPLY_SCOPED",
+      "local_id": "P06-D01",
+      "scope": "contrat d’interface et profil de référence P06"
+    },
+    "src:audit/evidence/lh-run-P06-v2-2026-12-19/decision_register.jsonl@7b9045585d419077604a205e0c49a7ba07c50417:12": {
+      "disposition": "APPLY_SCOPED",
+      "local_id": "P06-D05",
+      "scope": "interface I/B du profil vérifié; preuve de contrat, instance ouverte"
+    },
+    "src:audit/evidence/lh-run-P06-v2-2026-12-19/decision_register.jsonl@7b9045585d419077604a205e0c49a7ba07c50417:13": {
+      "disposition": "APPLY_SCOPED",
+      "local_id": "P06-D06",
+      "scope": "checkpoints et règlements F/H du profil versionné, pas une preuve d’atomicité moteur"
+    },
+    "src:audit/evidence/lh-run-P06-v2-2026-12-19/decision_register.jsonl@7b9045585d419077604a205e0c49a7ba07c50417:2": {
+      "disposition": "APPLY_SCOPED",
+      "local_id": "P06-D02",
+      "scope": "contrat d’interface et profil de référence P06"
+    },
+    "src:audit/evidence/lh-run-P06-v2-2026-12-19/decision_register.jsonl@7b9045585d419077604a205e0c49a7ba07c50417:3": {
+      "disposition": "APPLY_SCOPED",
+      "local_id": "P06-D03",
+      "scope": "contrat d’interface et profil de référence P06"
+    },
+    "src:audit/evidence/lh-run-P06-v2-2026-12-19/decision_register.jsonl@7b9045585d419077604a205e0c49a7ba07c50417:4": {
+      "disposition": "APPLY_SCOPED",
+      "local_id": "P06-D04",
+      "scope": "contrat d’interface et profil de référence P06"
+    },
+    "src:audit/evidence/lh-run-P07-v2-reprise-codex-2026-12-20/decision_register.jsonl@e418fd0016852c63cf20ba1442ec9884a13cc2f4:1": {
+      "disposition": "APPLY_SCOPED",
+      "local_id": "P07-V2-D01",
+      "scope": "Prototype P07 local, un processus, même scénario et même profil, un fichier SQLite par partie."
+    }
+  },
+  "authorization": "Le lancement de P11 requiert son propre mandat.",
+  "conditional_candidates": [
+    "Moteurs par famille avec référence fine et hybride borné.",
+    "C8/C9 par mécanisme, C6/C7 sous neutralité, IPF limité aux domaines éprouvés.",
+    "Snapshot oracle, diff et delta métier sous contrôle exact.",
+    "Arcs technologie de G2/P06 et profils d’action/instruments P07.",
+    "META-01/META-02 en overlay proposé, propriétaire et sérialisation ouverts."
+  ],
+  "consumer": "P11",
+  "deferred_work": {
+    "EXP-01": [
+      "BLOCKS_ACTIVATION"
+    ],
+    "EXP-02": [
+      "BLOCKS_ACTIVATION",
+      "BLOCKS_VALIDATION"
+    ],
+    "EXP-03": [
+      "BLOCKS_ACTIVATION"
+    ],
+    "EXP-04": [
+      "BLOCKS_ACTIVATION"
+    ],
+    "EXP-05": [
+      "BLOCKS_SELECTION",
+      "BLOCKS_ACTIVATION"
+    ],
+    "EXP-06": [
+      "BLOCKS_VALIDATION",
+      "BLOCKS_ACTIVATION"
+    ],
+    "EXP-07": [
+      "BLOCKS_ACTIVATION",
+      "BLOCKS_VALIDATION"
+    ],
+    "EXP-08": [
+      "BLOCKS_VALIDATION",
+      "DEFERRED_IMPLEMENTATION"
+    ],
+    "EXP-09A": [
+      "BLOCKS_ACTIVATION",
+      "DEFERRED_IMPLEMENTATION"
+    ],
+    "EXP-09B": [
+      "BLOCKS_VALIDATION"
+    ],
+    "IMP-01": [
+      "BLOCKS_DEPLOYMENT",
+      "DEFERRED_IMPLEMENTATION"
+    ],
+    "IMP-02": [
+      "BLOCKS_VALIDATION",
+      "DEFERRED_IMPLEMENTATION"
+    ],
+    "META-01": [
+      "BLOCKS_ACTIVATION"
+    ],
+    "META-02": [
+      "BLOCKS_ACTIVATION"
+    ],
+    "SEL-01": [
+      "BLOCKS_SELECTION"
+    ]
+  },
+  "global_selection_block": false,
+  "operational": "READY_FOR_VERSIONED_SELECTION",
+  "parent_catalogue": {
+    "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+    "path": "audit/P02/v2"
+  },
+  "producer": "P10",
+  "required_selection_controls": [
+    "Préserver 158 fiches protégées, 693 schémas, 197 déclarations historiques, variantes et ARC via table de passage.",
+    "Attribuer une disposition motivée par UID. Garder les alternatives, rejets et références immuables.",
+    "Distinguer arêtes documentaires, producteurs effectifs, SCC causales et projections.",
+    "Appliquer les D à leur domaine. Reporter les ouvertures dans le registre des blocages et le DAG.",
+    "Établir la double justification simulation et jeu. Exiger un témoin incarné pour chaque revendication jouable."
+  ],
+  "schema": "LH.P10.G4.handoff.v1",
+  "scientific_G3": "PARTIAL",
+  "selection_blocks": [
+    {
+      "id": "EXP-05",
+      "scope": "Bloque seulement la promotion en dépendance dure de l’arc concerné. Garder les items et arcs documentaires candidats."
+    },
+    {
+      "id": "SEL-01",
+      "scope": "Blocage ciblé des fusions et exclusions non étayées. P11 peut traiter le reste et garder les variantes."
+    }
+  ],
+  "selection_started": false,
+  "verified_pins": {
+    "base": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29",
+    "g0": "d46ff75ef11766be5e0babdabb87a2754a0dd996",
+    "g1": "0588e041a21edd2d6e39085c030ea6800ec1dd18",
+    "g1r": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+    "g2": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+    "g2_recovery": "5a8e38a785671aabd915be4a15ca24a38d850f3c",
+    "orchestrator": "7eca9bb3508d4dae7f8d9f1c29e47ff810cb23ab",
+    "p03": "e0bfb5a1f76846752f42ff6610413cce8c8ea802",
+    "p03b": "87e3a63bc6352732a55c1578af81f3ab584b8615",
+    "p03b_historical": "080ee489282d1237e1f4dea136e9004da2dd7564",
+    "p04": "a22de0eb6690e049ff467db19ffaed181b50a38c",
+    "p04_original": "2e7a104349191e543ad5aaa5e89c81e4b0774319",
+    "p04x": "432b6629727075314d3c171910e23dd19ebcdd40",
+    "p05f": "12e94f4b0f5c1b61b9776127833e5fa8cf472388",
+    "p05i": "5d0958a2d0ef7cb47ed7c2a57ba9b8d85d5237ef",
+    "p05j": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+    "p05j_original": "45e3160ad9150a6cc13e38a496fcdda0c208414d",
+    "p05j_payload": "75a0973679ec9789924a6cc7ff92864a76557953",
+    "p05j_receipts": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+    "p06": "13af7527701d9631759e9b4001c3ad802fedf6ab",
+    "p06_payload": "d76c1fb2cc9e431637496065011283f70156378b",
+    "p06c": "81b95cdca2a53bf78a5e12c87621cfccbac3c9d5",
+    "p06c_payload": "94083850f9e1c47e11186e8f915dfa4d19b73e5a",
+    "p07": "fbc61186086e2ac2f96e385be7e7a15631e17f28",
+    "p07_qualification": "e5f50af606d9afde8b4d6b6c6d0f6533011f11c5",
+    "p07v1": "65ee4663a7357cd3e5dab042fee6814010727201",
+    "p07v2": "0dc70931f74758664d29ddd1b7a507c589bfb422",
+    "p08": "eb6d22b5770553a0585dac032b0dd1ff97376705",
+    "p08_receipts": "eb6d22b5770553a0585dac032b0dd1ff97376705",
+    "p08v1": "0ebdec19490e712d6ba10abae07168f561ba487d",
+    "p08v2": "f03a36b607c3efd380147104cb0ae470e6391ff9",
+    "p09": "edfc153789c692d519543bba7b70b190cb751e46",
+    "p09_receipts": "edfc153789c692d519543bba7b70b190cb751e46"
+  }
+}

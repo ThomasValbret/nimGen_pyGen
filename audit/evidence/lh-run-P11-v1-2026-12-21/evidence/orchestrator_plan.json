@@ -1,0 +1,120 @@
+{
+  "P11": [
+    {
+      "prompt": 1,
+      "action": "analysis_internal",
+      "producer": "Analyste",
+      "output": "analysis_pass1.md",
+      "status": "conditionnel",
+      "human": "Autoriser la passe",
+      "sources": {
+        "G2": {
+          "producer": "P02 v2",
+          "sha": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+          "status": "PARTIAL structurel, pas de sélection finale"
+        },
+        "G1R": {
+          "producer": "P03-R",
+          "sha": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+          "status": "ratifié dans son périmètre, pas certification générale"
+        },
+        "P04v2": {
+          "producer": "P04 v2",
+          "sha": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+          "status": "restauration vérifiée, PARTIAL"
+        },
+        "J": {
+          "producer": "P05-J",
+          "sha": null,
+          "status": "attendu"
+        },
+        "P06": {
+          "producer": "P06",
+          "sha": null,
+          "status": "attendu"
+        },
+        "P07": {
+          "producer": "P07",
+          "sha": null,
+          "status": "attendu"
+        },
+        "P08": {
+          "producer": "P08",
+          "sha": null,
+          "status": "attendu"
+        },
+        "G3": {
+          "producer": "P09",
+          "sha": null,
+          "status": "attendu"
+        },
+        "G4": {
+          "producer": "P10",
+          "sha": null,
+          "status": "attendu"
+        }
+      },
+      "scope": "",
+      "prerequisite": "vérifier les livraisons et conversations",
+      "location": ""
+    },
+    {
+      "prompt": 2,
+      "action": "production",
+      "producer": "Codex",
+      "output": "G5",
+      "status": "conditionnel",
+      "human": "Autoriser après analyse, importer si sans pont",
+      "sources": {
+        "G2": {
+          "producer": "P02 v2",
+          "sha": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+          "status": "PARTIAL structurel, pas de sélection finale"
+        },
+        "G1R": {
+          "producer": "P03-R",
+          "sha": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+          "status": "ratifié dans son périmètre, pas certification générale"
+        },
+        "P04v2": {
+          "producer": "P04 v2",
+          "sha": "9fb1c032d4410293086d6b88a503efb9ea2cad97",
+          "status": "restauration vérifiée, PARTIAL"
+        },
+        "J": {
+          "producer": "P05-J",
+          "sha": null,
+          "status": "attendu"
+        },
+        "P06": {
+          "producer": "P06",
+          "sha": null,
+          "status": "attendu"
+        },
+        "P07": {
+          "producer": "P07",
+          "sha": null,
+          "status": "attendu"
+        },
+        "P08": {
+          "producer": "P08",
+          "sha": null,
+          "status": "attendu"
+        },
+        "G3": {
+          "producer": "P09",
+          "sha": null,
+          "status": "attendu"
+        },
+        "G4": {
+          "producer": "P10",
+          "sha": null,
+          "status": "attendu"
+        }
+      },
+      "scope": "",
+      "prerequisite": "analysis_internal",
+      "location": ""
+    }
+  ]
+}

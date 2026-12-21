@@ -1,0 +1,1283 @@
+{
+  "base": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29",
+  "domains": [
+    {
+      "layer": "individu",
+      "mechanisms": "identité, temps, besoins, santé, compétence et action",
+      "play": "incarnation, demande, déplacement, repos et soutien"
+    },
+    {
+      "layer": "foyer_equipage",
+      "mechanisms": "membres, garde, budget, engagements et agenda",
+      "play": "réservation et arbitrage sous mandat"
+    },
+    {
+      "layer": "village_ilot",
+      "mechanisms": "accès local, voisinage, communs et loisirs",
+      "play": "interagir, contribuer et réserver un service"
+    },
+    {
+      "layer": "ville",
+      "mechanisms": "logement, emploi, école, soins, réseaux et transport",
+      "play": "responsabilité d'établissement ou mandat de service"
+    },
+    {
+      "layer": "polity_colonie",
+      "mechanisms": "mandats, financement, juridiction et notification",
+      "play": "décision institutionnelle imputable"
+    },
+    {
+      "layer": "espece",
+      "mechanisms": "population, diffusion, écologie et capacité distribuée",
+      "play": "observations et actions d'acteurs identifiés"
+    }
+  ],
+  "first_launch": "P11-ENGINE-00",
+  "graph_basis": {
+    "candidate_structural_components": [
+      3,
+      262
+    ],
+    "execution_coupling": "By mechanism and bound instances",
+    "projection_cycles_after_temporal_review": 0,
+    "source": "dependency_analysis.json"
+  },
+  "hard_precedence": [
+    {
+      "from": "P11-ENGINE-00",
+      "to": "P11-ENGINE-01"
+    },
+    {
+      "from": "P11-ENGINE-01",
+      "to": "P11-ENGINE-02"
+    },
+    {
+      "from": "P11-ENGINE-02",
+      "to": "P11-ENGINE-03"
+    },
+    {
+      "from": "EXP-09A",
+      "to": "P11-ENGINE-03"
+    },
+    {
+      "from": "IMP-02",
+      "to": "P11-ENGINE-04"
+    },
+    {
+      "from": "EXP-03",
+      "to": "P11-ENGINE-04"
+    },
+    {
+      "from": "P11-ENGINE-04",
+      "to": "P11-ENGINE-05"
+    },
+    {
+      "from": "EXP-05",
+      "to": "P11-ENGINE-05"
+    },
+    {
+      "from": "P11-ENGINE-01",
+      "to": "EXP-01"
+    },
+    {
+      "from": "P11-ENGINE-01",
+      "to": "EXP-02"
+    },
+    {
+      "from": "P11-ENGINE-02",
+      "to": "EXP-02"
+    },
+    {
+      "from": "P11-ENGINE-01",
+      "to": "EXP-03"
+    },
+    {
+      "from": "P11-ENGINE-02",
+      "to": "EXP-03"
+    },
+    {
+      "from": "META-01",
+      "to": "EXP-03"
+    },
+    {
+      "from": "META-02",
+      "to": "EXP-03"
+    },
+    {
+      "from": "P11-ENGINE-01",
+      "to": "EXP-04"
+    },
+    {
+      "from": "P11-ENGINE-00",
+      "to": "EXP-05"
+    },
+    {
+      "from": "P11-ENGINE-00",
+      "to": "EXP-06"
+    },
+    {
+      "from": "P11-ENGINE-01",
+      "to": "EXP-07"
+    },
+    {
+      "from": "P11-ENGINE-02",
+      "to": "EXP-08"
+    },
+    {
+      "from": "P11-ENGINE-01",
+      "to": "EXP-09A"
+    },
+    {
+      "from": "P11-ENGINE-02",
+      "to": "EXP-09A"
+    },
+    {
+      "from": "P11-ENGINE-01",
+      "to": "IMP-01"
+    },
+    {
+      "from": "P11-ENGINE-02",
+      "to": "IMP-01"
+    },
+    {
+      "from": "P11-ENGINE-02",
+      "to": "IMP-02"
+    },
+    {
+      "from": "EXP-04",
+      "to": "IMP-02"
+    },
+    {
+      "from": "EXP-09A",
+      "to": "IMP-02"
+    },
+    {
+      "from": "P11-ENGINE-00",
+      "to": "META-01"
+    },
+    {
+      "from": "P11-ENGINE-00",
+      "to": "META-02"
+    }
+  ],
+  "increments": [
+    {
+      "id": "V0",
+      "observable": "Proposition, refus sans mutation, engagement horodaté, rejeu. Profil de référence.",
+      "tasks": [
+        "P11-ENGINE-00"
+      ]
+    },
+    {
+      "id": "V1",
+      "observable": "Individu et foyer arbitrent travail, logement, trajet, garde, besoins, soutien et loisirs à travers les services d’un îlot.",
+      "tasks": [
+        "P11-ENGINE-01",
+        "P11-ENGINE-02",
+        "P11-ENGINE-03",
+        "EXP-09A"
+      ]
+    },
+    {
+      "id": "V2",
+      "observable": "Réseau et mobilité, procédure, succession et continuité de services. Prises d'établissement et institutionnelles sous mandat.",
+      "tasks": [
+        "EXP-02",
+        "EXP-03",
+        "EXP-04",
+        "IMP-02",
+        "P11-ENGINE-04"
+      ]
+    },
+    {
+      "id": "V3",
+      "observable": "Formation, capacité, découverte, adoption et perte. Trajectoires et bilans endogènes sur 100 et 200 ans.",
+      "tasks": [
+        "EXP-05",
+        "EXP-07",
+        "P11-ENGINE-05"
+      ]
+    }
+  ],
+  "preferences": [
+    {
+      "id": "PREF-01",
+      "needed_when": "Vacance disputée activée et politique métier introuvable",
+      "owner": "Propriétaire emploi, puis auteur si nécessaire"
+    },
+    {
+      "id": "PREF-02",
+      "needed_when": "Choix d’une prise ou délégation au-delà du pilote individu et foyer",
+      "owner": "Auteur et participants du pilote"
+    },
+    {
+      "id": "PREF-03",
+      "needed_when": "Dimensionnement réel, objectifs de reprise et choix du backend",
+      "owner": "Exploitant et auteur"
+    }
+  ],
+  "qualification": "Plan proposé pour construction après G5",
+  "schema": "LH.P11.implementation_dag.v1",
+  "tasks": [
+    {
+      "acceptance": [
+        "Rejeu d'une même occurrence identique puis conflit de payload refusé.",
+        "Version, mandat, unité ou créneau périmés et panne avant commit sans mutation.",
+        "Notification seulement après commit et lecture passive neutre.",
+        "Unicité d'autorité par clé et intervalle, une seule réservation et bilan exact."
+      ],
+      "blockers": [
+        "La loi d'instance de production et le choix de backend restent ouverts."
+      ],
+      "definition_source": "P11.v1 architecture",
+      "evidence": [
+        "G1R contrats et vecteurs",
+        "P05-J D01/D04/D08",
+        "P08 référence Store et reprise",
+        "G4-D01/D05",
+        "Diff de journal et tests de non-régression"
+      ],
+      "execution": "NOT_EXECUTED_IN_P11",
+      "files": [
+        "worldfit/world_boundary.py",
+        "tests/test_world_boundary.py",
+        "audit/implementation/P11-ENGINE-00/receipt.json"
+      ],
+      "git": "audit/lh-impl-P11-ENGINE-00-v1",
+      "id": "P11-ENGINE-00",
+      "objective": "Importer les contrats G1R/G5 utiles et poser la frontière commune proposer, résoudre, engager, notifier pour une réservation ordinaire.",
+      "owner": "Équipe moteur",
+      "parallel": "Préparer séparément les fixtures de refus et les correspondances G1R/G5. Lier une seule frontière de commit.",
+      "requires": [],
+      "stage": "CONTRACTS",
+      "uids": [
+        "p02:0e51afcfd1890036",
+        "p02:ae008fee71b920e4",
+        "p02:88e84635d2192ff1",
+        "p02:37c2eff01b3b7698",
+        "p02:e7f1ff88abbdfe9c",
+        "p02:82ebeee0068e4859"
+      ]
+    },
+    {
+      "acceptance": [
+        "Une autorité par clé, version et intervalle.",
+        "Bilans séparés par unité. Une arrivée exige un reçu. Le résident et le présent peuvent diverger."
+      ],
+      "blockers": [
+        "Droit d'instance, calendrier, loi et autorité établissement.",
+        "EXP-01, EXP-02 et EXP-04 bloquent leurs activations."
+      ],
+      "definition_source": "P11.v1 architecture",
+      "evidence": [
+        "P05-J bound_ports et authority_matrix",
+        "P04 R1 borné",
+        "G3 market et population"
+      ],
+      "execution": "NOT_EXECUTED_IN_P11",
+      "files": [
+        "worldfit/world_ports.py",
+        "tests/test_world_ports.py",
+        "audit/implementation/P11-ENGINE-01/instance_contracts.json"
+      ],
+      "git": "audit/lh-impl-P11-ENGINE-01-v1",
+      "id": "P11-ENGINE-01",
+      "objective": "Lier les états propriétaires des lots D/F/G/H/E au protocole commun.",
+      "owner": "D, F, G, H, E et intégration",
+      "parallel": "Agenda D, registre G, livre F et trajet H/E avancent sur interfaces typées distinctes.",
+      "requires": [
+        "P11-ENGINE-00"
+      ],
+      "stage": "PRODUCERS",
+      "uids": [
+        "p02:979224b8110e7840",
+        "p02:0e51afcfd1890036",
+        "p02:1cec65d9d4198051",
+        "p02:fb958233a4dcb932",
+        "p02:d51686138d7fae0e",
+        "p02:1b9cf62c958846ab",
+        "p02:ede5e5ed5ccb6386",
+        "p02:ae008fee71b920e4",
+        "p02:88e84635d2192ff1",
+        "p02:e7f1ff88abbdfe9c"
+      ]
+    },
+    {
+      "acceptance": [
+        "Rejouer les contre-exemples de règlement et d'occurrence.",
+        "La seconde pratique consomme une inscription versionnée. La révocation ferme l'admission."
+      ],
+      "blockers": [
+        "Les changements de loi et les profils de production demandent des preuves propres."
+      ],
+      "definition_source": "P11.v1 architecture",
+      "evidence": [
+        "G4-D01/D02/D03",
+        "P09 market, learning et scheduler",
+        "Témoins de frontière dans le même journal"
+      ],
+      "execution": "NOT_EXECUTED_IN_P11",
+      "files": [
+        "worldfit/world_circuits.py",
+        "tests/test_world_circuits.py",
+        "audit/implementation/P11-ENGINE-02/replay_receipt.json"
+      ],
+      "git": "audit/lh-impl-P11-ENGINE-02-v1",
+      "id": "P11-ENGINE-02",
+      "objective": "Composer marché, transport et règlement puis inscription et pratique sur états communs.",
+      "owner": "Intégration et porteurs P05-J",
+      "parallel": "Marché/transport et formation sont deux branches compatibles sur l'autorité commune.",
+      "requires": [
+        "P11-ENGINE-01"
+      ],
+      "stage": "TRANSITIONS",
+      "uids": [
+        "p02:0e51afcfd1890036",
+        "p02:fb958233a4dcb932",
+        "p02:d51686138d7fae0e",
+        "p02:e93b5540afe68eb5",
+        "p02:37c2eff01b3b7698",
+        "p02:4480fbe28c4f44fd"
+      ]
+    },
+    {
+      "acceptance": [
+        "Une lecture passive laisse journal et tirages identiques.",
+        "Les droits et l'audience bornent les avis. Les actes actifs passent par la même frontière.",
+        "Comparer soutien, attente, garde et renoncement à départ commun."
+      ],
+      "blockers": [
+        "Délégation étendue et prise institutionnelle à qualifier.",
+        "EXP-09B requiert des sessions consenties."
+      ],
+      "definition_source": "P11.v1 architecture",
+      "evidence": [
+        "P07 v2 et P07-R",
+        "I1 à I10",
+        "Journal et observables avant et après intervention"
+      ],
+      "execution": "NOT_EXECUTED_IN_P11",
+      "files": [
+        "worldfit/world_views.py",
+        "worldfit/world_actions.py",
+        "tests/test_world_views_actions.py"
+      ],
+      "git": "audit/lh-impl-P11-ENGINE-03-v1",
+      "id": "P11-ENGINE-03",
+      "objective": "Donner une prise incarnée sur le foyer et la disponibilité des services dans le même monde.",
+      "owner": "P07 et intégration",
+      "parallel": "Développer les projections et adaptateurs d'actes en consommant le même contrat de commande.",
+      "requires": [
+        "P11-ENGINE-02",
+        "EXP-09A"
+      ],
+      "stage": "PROJECTIONS_AND_ACTIONS",
+      "uids": [
+        "p02:82ebeee0068e4859",
+        "p02:b6974476840d81a4",
+        "p02:a0d471cce587ed78",
+        "p02:ede5e5ed5ccb6386",
+        "p02:e7f1ff88abbdfe9c",
+        "p02:37c2eff01b3b7698"
+      ]
+    },
+    {
+      "acceptance": [
+        "Vérifier identité et dette pendant changement de porteur.",
+        "Mesurer délai et effet de la perte de service sans rendre l'avis omniscient."
+      ],
+      "blockers": [
+        "Règles de succession et reprise des obligations à choisir par instance."
+      ],
+      "definition_source": "P11.v1 architecture",
+      "evidence": [
+        "G3 contre-exemples civil et population",
+        "P04 ancrages et résidus",
+        "Observation des effets et du retour"
+      ],
+      "execution": "NOT_EXECUTED_IN_P11",
+      "files": [
+        "audit/implementation/P11-ENGINE-04/junctions.json",
+        "tests/test_world_services.py"
+      ],
+      "git": "audit/lh-impl-P11-ENGINE-04-v1",
+      "id": "P11-ENGINE-04",
+      "objective": "Relier logement, emploi, réseaux et procédure à la succession et à la continuité d'un service.",
+      "owner": "E/H/G et intégration",
+      "parallel": "Logement et emploi, procédure et service peuvent avancer par jonction.",
+      "requires": [
+        "IMP-02",
+        "EXP-03"
+      ],
+      "stage": "EXTENSION",
+      "uids": [
+        "p02:979224b8110e7840",
+        "p02:3f39616a4b90fca7",
+        "p02:08a96af393fe8de0",
+        "p02:a0d471cce587ed78",
+        "p02:0e51afcfd1890036"
+      ]
+    },
+    {
+      "acceptance": [
+        "Séparer preuves, savoir, capacité, usage et adoption.",
+        "Comparer plusieurs trajectoires avec dénominateurs et événements rares distincts.",
+        "Préserver le préfixe et les engagements à résolution et profil fixés."
+      ],
+      "blockers": [
+        "Coefficients par domaine et coût d'exploitation.",
+        "EXP-07 requis pour une classe de compaction qui influe sur l'intervention."
+      ],
+      "definition_source": "P11.v1 architecture",
+      "evidence": [
+        "P06 v2 complément et stagnation",
+        "P03/G3 horizons",
+        "Échantillon nouveau multiport daté"
+      ],
+      "execution": "NOT_EXECUTED_IN_P11",
+      "files": [
+        "audit/implementation/P11-ENGINE-05/profiles.json",
+        "audit/implementation/P11-ENGINE-05/campaign_receipt.json"
+      ],
+      "git": "audit/lh-impl-P11-ENGINE-05-v1",
+      "id": "P11-ENGINE-05",
+      "objective": "Exercer l'émergence et la perte techniques, la démographie et la continuité à 100 et 200 ans.",
+      "owner": "P06/E/I et intégration",
+      "parallel": "Préparer modèles et observables avec des graines et profils communs avant la campagne.",
+      "requires": [
+        "P11-ENGINE-04",
+        "EXP-05"
+      ],
+      "stage": "LONG_HORIZON",
+      "uids": [
+        "p02:4480fbe28c4f44fd",
+        "p02:ce81412eb2c2e7b8",
+        "p02:e550a13e26388f36",
+        "p02:979224b8110e7840"
+      ]
+    },
+    {
+      "acceptance": [
+        "Candidat unique, priorités distinctes et égalité. Permuter arrivée et renommer transport séparément. Vérifier résultat métier, refus sans mutation, au plus une attribution et progression/reprise."
+      ],
+      "blockers": [
+        "Garder l’emploi et le garde-fou; dépend de PREF-01 après recherche de règle existante.",
+        "Politique métier et égalité sourcées, UID d’action d’instance. Ancrage emplois distinct de l’action."
+      ],
+      "classes_g4": [
+        "BLOCKS_ACTIVATION"
+      ],
+      "definition_source": "P10 G4 EXP-01",
+      "evidence": [
+        {
+          "bytes": 2509,
+          "commit": "fbc61186086e2ac2f96e385be7e7a15631e17f28",
+          "path": "audit/evidence/lh-run-P07-v2-reprise-codex-2026-12-20/handoffs/P09.json",
+          "sha256": "175135da6901731da72bf9a5ccf8119c524f0fafc9a7d432291bc7161deff2a1"
+        },
+        {
+          "bytes": 983,
+          "commit": "edfc153789c692d519543bba7b70b190cb751e46",
+          "path": "audit/evidence/lh-run-P09-v1-2026-12-20/evidence/p07-v2-addendum/p07_recent_receipt.json",
+          "sha256": "879e4e8ee42a69899f4a0de121fc306d8fcf752ca37f4b9a81115110676cd403"
+        },
+        "Reçu du nouveau contraste borné"
+      ],
+      "execution": "NOT_EXECUTED_IN_P11",
+      "files": [
+        "audit/implementation/employment/contracts.json",
+        "audit/implementation/employment/acceptance_receipt.json",
+        "tests/test_g5_employment.py"
+      ],
+      "git": "audit/lh-impl-P11-EXP-01-v1",
+      "id": "EXP-01",
+      "objective": "Admettre une règle D2 pour cette instance.",
+      "owner": "P07 + propriétaire de l’emploi",
+      "parallel": "Branche isolée après ses prérequis, avec des preuves réutilisables par jonction.",
+      "requires": [
+        "P11-ENGINE-01"
+      ],
+      "runtime_premises": "Politique métier et égalité sourcées, UID d’action d’instance. Ancrage emplois distinct de l’action.",
+      "stage": "ACTIVATION",
+      "uid_selection": "Ancrages G4 et contrats du profil",
+      "uids": [
+        "p02:37c2eff01b3b7698",
+        "p02:61036a79ac3ab647",
+        "p02:ae008fee71b920e4"
+      ]
+    },
+    {
+      "acceptance": [
+        "À accès, ressource et fenêtre fixes comparer effet utile, effet nul, annulation et nouvel épisode. Conserver demande indépendante, bilan et date."
+      ],
+      "blockers": [
+        "Garder besoin, soin, créneau et preuve comptable séparés.",
+        "Loi de réévaluation, autorité A et durée du créneau réellement liées."
+      ],
+      "classes_g4": [
+        "BLOCKS_ACTIVATION",
+        "BLOCKS_VALIDATION"
+      ],
+      "definition_source": "P10 G4 EXP-02",
+      "evidence": [
+        {
+          "bytes": 932238,
+          "commit": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+          "path": "audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/open_ports.jsonl",
+          "sha256": "482cd7684c2d4924b0a6ddd8fe40d4c169854aeb9cac990e6808eb2a6a844449"
+        },
+        {
+          "bytes": 18270,
+          "commit": "edfc153789c692d519543bba7b70b190cb751e46",
+          "path": "audit/evidence/lh-run-P09-v1-2026-12-20/evidence/raw/care.json",
+          "sha256": "fa71519eb347936f7cce9d72a2ffbfb42021509f788e49f45d942492e1254ea6"
+        },
+        "Reçu du nouveau contraste borné"
+      ],
+      "execution": "NOT_EXECUTED_IN_P11",
+      "files": [
+        "audit/implementation/care/contracts.json",
+        "audit/implementation/care/acceptance_receipt.json",
+        "tests/test_g5_care.py"
+      ],
+      "git": "audit/lh-impl-P11-EXP-02-v1",
+      "id": "EXP-02",
+      "objective": "Admettre la boucle propriétaire pour les cas démontrés.",
+      "owner": "P05-A/D, H/E si accès causal",
+      "parallel": "Branche isolée après ses prérequis, avec des preuves réutilisables par jonction.",
+      "requires": [
+        "P11-ENGINE-01",
+        "P11-ENGINE-02"
+      ],
+      "runtime_premises": "Loi de réévaluation, autorité A et durée du créneau réellement liées.",
+      "stage": "ACTIVATION",
+      "uid_selection": "Ancrages G4 et contrats du profil",
+      "uids": [
+        "p02:0f4a5fc1277326d9",
+        "p02:99158f290e8f7625",
+        "p02:ede5e5ed5ccb6386"
+      ]
+    },
+    {
+      "acceptance": [
+        "Comparer avis autorisé tardif, autre audience, copie et révocation entre réception et action. Un droit révoqué ne produit aucun effet. Préserver la décision initiale et l’occurrence unique autorisée."
+      ],
+      "blockers": [
+        "Garder les catégories de décision, effet, information et action.",
+        "Organiser mandat, consentement et autorité du second acte dans un état commun."
+      ],
+      "classes_g4": [
+        "BLOCKS_ACTIVATION"
+      ],
+      "definition_source": "P10 G4 EXP-03",
+      "evidence": [
+        {
+          "bytes": 932238,
+          "commit": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+          "path": "audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/open_ports.jsonl",
+          "sha256": "482cd7684c2d4924b0a6ddd8fe40d4c169854aeb9cac990e6808eb2a6a844449"
+        },
+        {
+          "bytes": 9151,
+          "commit": "edfc153789c692d519543bba7b70b190cb751e46",
+          "path": "audit/evidence/lh-run-P09-v1-2026-12-20/evidence/raw/civil.json",
+          "sha256": "2830f2b2cc3cd7781bdfdcaae1ccece5380ba78a096ad112248731261cd82f99"
+        },
+        "Reçu du nouveau contraste borné"
+      ],
+      "execution": "NOT_EXECUTED_IN_P11",
+      "files": [
+        "audit/implementation/civil_return/contracts.json",
+        "audit/implementation/civil_return/acceptance_receipt.json",
+        "tests/test_g5_civil_return.py"
+      ],
+      "git": "audit/lh-impl-P11-EXP-03-v1",
+      "id": "EXP-03",
+      "objective": "Lier le retour civil et l’acte de production dans la fenêtre testée.",
+      "owner": "P05-G/C, Xp/D et P07",
+      "parallel": "Branche isolée après ses prérequis, avec des preuves réutilisables par jonction.",
+      "requires": [
+        "P11-ENGINE-01",
+        "P11-ENGINE-02",
+        "META-01",
+        "META-02"
+      ],
+      "runtime_premises": "Organiser mandat, consentement et autorité du second acte dans un état commun.",
+      "stage": "ACTIVATION",
+      "uid_selection": "Ancrages G4 et contrats du profil",
+      "uids": [
+        "p02:37c2eff01b3b7698",
+        "p02:3f39616a4b90fca7",
+        "p02:88e84635d2192ff1",
+        "p02:ae008fee71b920e4",
+        "p02:b6974476840d81a4"
+      ]
+    },
+    {
+      "acceptance": [
+        "Un départ, une reprise en transit, une arrivée attestée et un établissement. Comparer retard, arrivée prématurée, doublon et mandat absent. Identités et bilans exacts."
+      ],
+      "blockers": [
+        "Garder résidence, présence et transport séparés.",
+        "Engagement H réel, propriétaire, dates et interface E de reprise liée."
+      ],
+      "classes_g4": [
+        "BLOCKS_ACTIVATION"
+      ],
+      "definition_source": "P10 G4 EXP-04",
+      "evidence": [
+        {
+          "bytes": 5630,
+          "commit": "edfc153789c692d519543bba7b70b190cb751e46",
+          "path": "audit/evidence/lh-run-P09-v1-2026-12-20/evidence/raw/population.json",
+          "sha256": "51fa31900f0d95602f2b3a9cf8455b14c605f5df8c7ed7dc8fb9e26f63a9c689"
+        },
+        {
+          "bytes": 1827,
+          "commit": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+          "path": "audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/handoffs/P09.json",
+          "sha256": "dc757209957cd5eaf62651e39fc48503f06ceb451fc90d23025efbbeec41a835"
+        },
+        "Reçu du nouveau contraste borné"
+      ],
+      "execution": "NOT_EXECUTED_IN_P11",
+      "files": [
+        "audit/implementation/mobility_presence/contracts.json",
+        "audit/implementation/mobility_presence/acceptance_receipt.json",
+        "tests/test_g5_mobility_presence.py"
+      ],
+      "git": "audit/lh-impl-P11-EXP-04-v1",
+      "id": "EXP-04",
+      "objective": "Activer le raccord H/E dans le périmètre démontré.",
+      "owner": "P05-E/H et G",
+      "parallel": "Branche isolée après ses prérequis, avec des preuves réutilisables par jonction.",
+      "requires": [
+        "P11-ENGINE-01"
+      ],
+      "runtime_premises": "Engagement H réel, propriétaire, dates et interface E de reprise liée.",
+      "stage": "ACTIVATION",
+      "uid_selection": "Ancrages G4 et contrats du profil",
+      "uids": [
+        "p02:1b9cf62c958846ab",
+        "p02:515ebedd4362d532",
+        "p02:979224b8110e7840",
+        "p02:d51686138d7fae0e",
+        "p02:fb958233a4dcb932"
+      ]
+    },
+    {
+      "acceptance": [
+        "Pour le port requis, comparer source disponible, absente, substitut valide, perte ou révocation. Mesurer admission, délai et service au même seuil fixé avant essai."
+      ],
+      "blockers": [
+        "Bloque seulement la promotion en dépendance dure de l’arc concerné. Garder les items et arcs documentaires candidats.",
+        "Nécessité ou substituabilité et autorité d’un port candidat. Les 32 ports documentaires restent ouverts individuellement."
+      ],
+      "classes_g4": [
+        "BLOCKS_SELECTION",
+        "BLOCKS_ACTIVATION"
+      ],
+      "conditional_requirements": {
+        "KEEP_UNPROVEN_ARC_DOCUMENTARY": [],
+        "RUN_OWNER_PORT_CONTRAST": [
+          "P11-ENGINE-01"
+        ]
+      },
+      "definition_source": "P10 G4 EXP-05",
+      "evidence": [
+        {
+          "bytes": 19319,
+          "commit": "13af7527701d9631759e9b4001c3ad802fedf6ab",
+          "path": "audit/evidence/lh-run-P06-v2-2026-12-19/open_ports.jsonl",
+          "sha256": "e219484ebb71b663ae674885c3e337765dd7dd48c96fed1ef50c982672380a12"
+        },
+        {
+          "bytes": 4344,
+          "commit": "81b95cdca2a53bf78a5e12c87621cfccbac3c9d5",
+          "path": "audit/evidence/lh-run-P06-v2-complement-2026-12-20/composition_report.md",
+          "sha256": "24ba5f80e5fe20df470b25e8a0440ee29e9263d5a3b281913daef0c8b7d687e6"
+        },
+        {
+          "bytes": 7982,
+          "commit": "edfc153789c692d519543bba7b70b190cb751e46",
+          "path": "audit/evidence/lh-run-P09-v1-2026-12-20/evidence/raw/learning.json",
+          "sha256": "5d864b6b2d08242bceb3be844a2cc45998a20df99d5c4fdfde1693a345f4b619"
+        },
+        "Reçu du nouveau contraste borné"
+      ],
+      "execution": "NOT_EXECUTED_IN_P11",
+      "files": [
+        "audit/implementation/capability_ports/contracts.json",
+        "audit/implementation/capability_ports/acceptance_receipt.json",
+        "audit/implementation/capability_ports/test_discriminators.py"
+      ],
+      "git": "audit/lh-impl-P11-EXP-05-v1",
+      "id": "EXP-05",
+      "objective": "Choisir rôle dur, accélérateur ou contexte pour un arc choisi, puis décider du binding.",
+      "owner": "P06 et P05-I/B/D/G/F/H",
+      "parallel": "Branche isolée après ses prérequis, avec des preuves réutilisables par jonction.",
+      "requires": [
+        "P11-ENGINE-00"
+      ],
+      "runtime_premises": "Nécessité ou substituabilité et autorité d’un port candidat. Les 32 ports documentaires restent ouverts individuellement.",
+      "stage": "SELECT_AND_ACTIVATE_ARC",
+      "uid_selection": "Par paire ou arc avec décision nécessaire",
+      "uids": [
+        "p02:07bfcd3e39a9b432",
+        "p02:1296b188d9b5e2a1",
+        "p02:37c2eff01b3b7698",
+        "p02:4480fbe28c4f44fd",
+        "p02:e550a13e26388f36"
+      ]
+    },
+    {
+      "acceptance": [
+        "Comparer retour adressé, tardif et copie à exposition fixe, sur unités/épisodes tenus à part, loi de mesure préenregistrée."
+      ],
+      "blockers": [
+        "Ne bloque pas l’inventaire ni une mesure ordinale déjà qualifiée.",
+        "Objet/dyade, domaine, horodatage, mesure indépendante et intervention, avec manquants explicites."
+      ],
+      "classes_g4": [
+        "BLOCKS_VALIDATION",
+        "BLOCKS_ACTIVATION"
+      ],
+      "definition_source": "P10 G4 EXP-06",
+      "evidence": [
+        {
+          "bytes": 932238,
+          "commit": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+          "path": "audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/open_ports.jsonl",
+          "sha256": "482cd7684c2d4924b0a6ddd8fe40d4c169854aeb9cac990e6808eb2a6a844449"
+        },
+        {
+          "bytes": 3028,
+          "commit": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+          "path": "audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/evidence/verification_2026-12-19/p05c_openesm_qualification.json",
+          "sha256": "5cd9c989e97447883b68d51f7f569bdf562d238d68a1ab5b5f46bb425b0de665"
+        },
+        "Reçu du nouveau contraste borné"
+      ],
+      "execution": "NOT_EXECUTED_IN_P11",
+      "files": [
+        "audit/implementation/relational_feedback/contracts.json",
+        "audit/implementation/relational_feedback/acceptance_receipt.json",
+        "tests/test_g5_relational_feedback.py"
+      ],
+      "git": "audit/lh-impl-P11-EXP-06-v1",
+      "id": "EXP-06",
+      "objective": "Admettre une loi adressée si identifiée ou conserver mesure ordinale et statut ouvert.",
+      "owner": "P05-C et P07",
+      "parallel": "Branche isolée après ses prérequis, avec des preuves réutilisables par jonction.",
+      "requires": [
+        "P11-ENGINE-00"
+      ],
+      "runtime_premises": "Objet/dyade, domaine, horodatage, mesure indépendante et intervention, avec manquants explicites.",
+      "stage": "VALIDATION_AND_ACTIVATION",
+      "uid_selection": "Ancrages G4 et contrats du profil",
+      "uids": [
+        "p02:62bda8e283b2d2d3",
+        "p02:a94ad1735174b7c8",
+        "p02:d6486ca45c6970d0",
+        "p02:f492ae99a1b9da89"
+      ]
+    },
+    {
+      "acceptance": [
+        "Détail et deux micro-états à marges égales sous une même action, avec promotion/démotion et coupure. Égalité stricte des invariants et tolérances justifiées des observables approximés."
+      ],
+      "blockers": [
+        "Sélectionner mécanisme et ancres; différer l’activation du compact pour cette intervention.",
+        "Domaine d’intervention, observables joints, marges préenregistrées et profil exploitable."
+      ],
+      "classes_g4": [
+        "BLOCKS_ACTIVATION",
+        "BLOCKS_VALIDATION"
+      ],
+      "definition_source": "P10 G4 EXP-07",
+      "evidence": [
+        {
+          "bytes": 2781,
+          "commit": "a22de0eb6690e049ff467db19ffaed181b50a38c",
+          "path": "audit/P04/v2/evidence/lumpability.json",
+          "sha256": "cd4774527b6e8addb3f97bc729fba557ed73d1916d8f42ad899b471dc842fd34"
+        },
+        {
+          "bytes": 3032,
+          "commit": "edfc153789c692d519543bba7b70b190cb751e46",
+          "path": "audit/evidence/lh-run-P09-v1-2026-12-20/unresolved.md",
+          "sha256": "d28246df55829fe2cf39f8aeccded3eeb0544bb575e5288841e147d8afeef21b"
+        },
+        "Reçu du nouveau contraste borné"
+      ],
+      "execution": "NOT_EXECUTED_IN_P11",
+      "files": [
+        "audit/implementation/resolution/contracts.json",
+        "audit/implementation/resolution/acceptance_receipt.json",
+        "tests/test_g5_resolution.py"
+      ],
+      "git": "audit/lh-impl-P11-EXP-07-v1",
+      "id": "EXP-07",
+      "objective": "Admettre R2 dans la classe ou garder la représentation détaillée.",
+      "owner": "P04/P04x et propriétaires de mécanisme",
+      "parallel": "Branche isolée après ses prérequis, avec des preuves réutilisables par jonction.",
+      "requires": [
+        "P11-ENGINE-01"
+      ],
+      "runtime_premises": "Domaine d’intervention, observables joints, marges préenregistrées et profil exploitable.",
+      "stage": "VALIDATION_AND_ACTIVATION",
+      "uid_selection": "Ancrages G4 et contrats du profil",
+      "uids": [
+        "p02:0e51afcfd1890036",
+        "p02:4480fbe28c4f44fd",
+        "p02:64f91b4de9186f2a",
+        "p02:ae008fee71b920e4",
+        "p02:fb958233a4dcb932"
+      ]
+    },
+    {
+      "acceptance": [
+        "Comparer référence et natif sur contention déclarée, échéance et attente d’information. Vérifier préfixe, état, tirages et vue. Isoler travailleurs, renommage et permutation."
+      ],
+      "blockers": [
+        "Garder référence et vecteurs existants. Portage ultérieur par incrément.",
+        "Même circuit causal admissible dans deux profils d’implémentation avec toutes les conversions et le journal."
+      ],
+      "classes_g4": [
+        "BLOCKS_VALIDATION",
+        "DEFERRED_IMPLEMENTATION"
+      ],
+      "definition_source": "P10 G4 EXP-08",
+      "evidence": [
+        {
+          "bytes": 1359,
+          "commit": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+          "path": "audit/P03_reconciliation/v1/handoff/P09-P11.json",
+          "sha256": "0567ecc34b909aefed70b5e4f5a0dca29630d8f3262a0c93f6ba991d44945c22"
+        },
+        {
+          "bytes": 2908,
+          "commit": "eb6d22b5770553a0585dac032b0dd1ff97376705",
+          "path": "audit/evidence/lh-run-P08-v2-verification-2026-12-19/gate_receipt.json",
+          "sha256": "70d2afbff006713d0912f748528ea5e0fcc30644be2dc12c1a768b9467566e88"
+        },
+        {
+          "bytes": 3032,
+          "commit": "edfc153789c692d519543bba7b70b190cb751e46",
+          "path": "audit/evidence/lh-run-P09-v1-2026-12-20/unresolved.md",
+          "sha256": "d28246df55829fe2cf39f8aeccded3eeb0544bb575e5288841e147d8afeef21b"
+        },
+        "Reçu du nouveau contraste borné"
+      ],
+      "execution": "NOT_EXECUTED_IN_P11",
+      "files": [
+        "audit/implementation/portable_reference/contracts.json",
+        "audit/implementation/portable_reference/acceptance_receipt.json",
+        "tests/test_g5_portable_reference.py",
+        "audit/implementation/portable_reference/native_scope.md"
+      ],
+      "git": "audit/lh-impl-P11-EXP-08-v1",
+      "id": "EXP-08",
+      "objective": "Qualifier un périmètre D3 intégré et sa frontière.",
+      "owner": "G1R/P03/P08 avec P07",
+      "parallel": "Branche isolée après ses prérequis, avec des preuves réutilisables par jonction.",
+      "requires": [
+        "P11-ENGINE-02"
+      ],
+      "runtime_premises": "Même circuit causal admissible dans deux profils d’implémentation avec toutes les conversions et le journal.",
+      "stage": "VALIDATION",
+      "uid_selection": "Ancrages G4 et contrats du profil",
+      "uids": [
+        "p02:0e51afcfd1890036",
+        "p02:82ebeee0068e4859",
+        "p02:c8710fd8bfccdb1e"
+      ]
+    },
+    {
+      "acceptance": [
+        "Même personne, activité ordinaire et concurrence travail/garde. Vérifier réservation unique, coût, annulation et option suivante."
+      ],
+      "blockers": [
+        "Garder les deux preuves séparées et le loisir candidat.",
+        "SocialWorld et agenda reliés à une seule autorité d’instance de réservation."
+      ],
+      "classes_g4": [
+        "BLOCKS_ACTIVATION",
+        "DEFERRED_IMPLEMENTATION"
+      ],
+      "definition_source": "P10 G4 EXP-09A",
+      "evidence": [
+        {
+          "bytes": 2509,
+          "commit": "fbc61186086e2ac2f96e385be7e7a15631e17f28",
+          "path": "audit/evidence/lh-run-P07-v2-reprise-codex-2026-12-20/handoffs/P09.json",
+          "sha256": "175135da6901731da72bf9a5ccf8119c524f0fafc9a7d432291bc7161deff2a1"
+        },
+        {
+          "bytes": 4035,
+          "commit": "fbc61186086e2ac2f96e385be7e7a15631e17f28",
+          "path": "audit/evidence/lh-run-P07-v2-reprise-codex-2026-12-20/decision_P07.md",
+          "sha256": "e9d94b732e816058aeb2e4400efb4a872c00103e3f7ca4f09dfd7ed6ff7f923c"
+        },
+        "Reçu du nouveau contraste borné"
+      ],
+      "execution": "NOT_EXECUTED_IN_P11",
+      "files": [
+        "audit/implementation/shared_agenda/contracts.json",
+        "audit/implementation/shared_agenda/acceptance_receipt.json",
+        "tests/test_g5_shared_agenda.py"
+      ],
+      "git": "audit/lh-impl-P11-EXP-09A-v1",
+      "id": "EXP-09A",
+      "objective": "Lier le loisir au monde effectivement joué.",
+      "owner": "P07 et intégration",
+      "parallel": "Branche isolée après ses prérequis, avec des preuves réutilisables par jonction.",
+      "requires": [
+        "P11-ENGINE-01",
+        "P11-ENGINE-02"
+      ],
+      "runtime_premises": "SocialWorld et agenda reliés à une seule autorité d’instance de réservation.",
+      "stage": "ACTIVATION",
+      "uid_selection": "Ancrages G4 et contrats du profil",
+      "uids": [
+        "p02:37c2eff01b3b7698",
+        "p02:82ebeee0068e4859",
+        "p02:e7f1ff88abbdfe9c",
+        "p02:ede5e5ed5ccb6386"
+      ]
+    },
+    {
+      "acceptance": [
+        "Sur scènes déjà jouables, contrebalancer ordre et comparer attribution, reprise, alternatives, attention et continuation. Séparer temps actif, exposition et aide."
+      ],
+      "blockers": [
+        "Pilote faisable sur scènes existantes lorsque les participants et le consentement sont disponibles. Aucune condition générale de sélection.",
+        "Observations humaines consenties, critères fixés avant essai et mesures par participant/scénario."
+      ],
+      "classes_g4": [
+        "BLOCKS_VALIDATION"
+      ],
+      "conditional_requirements": {
+        "CONFIRMATORY_INTEGRATED_CIRCUIT": [
+          "EXP-09A",
+          "P11-ENGINE-03"
+        ],
+        "PILOT_EXISTING_SCENES": []
+      },
+      "definition_source": "P10 G4 EXP-09B",
+      "evidence": [
+        {
+          "bytes": 4795,
+          "commit": "fbc61186086e2ac2f96e385be7e7a15631e17f28",
+          "path": "audit/evidence/lh-run-P07-v2-reprise-codex-2026-12-20/playtest_protocol.md",
+          "sha256": "1e3f39069c57e25e06f39e1007075fb8c569046d2914de018d1984dd45ea23e4"
+        },
+        {
+          "bytes": 51720,
+          "commit": "fbc61186086e2ac2f96e385be7e7a15631e17f28",
+          "path": "audit/evidence/lh-run-P07-v2-reprise-codex-2026-12-20/analysis_P07-R_pass1.md",
+          "sha256": "838f632dd2267f032c5bb59f632ef0d83b8856c4143cc4a0cc05f3e9fe3d170b"
+        },
+        "Reçu du nouveau contraste borné"
+      ],
+      "execution": "NOT_EXECUTED_IN_P11",
+      "files": [
+        "audit/implementation/human_sessions/protocol.md",
+        "audit/implementation/human_sessions/anonymized_receipt.json"
+      ],
+      "git": "audit/lh-impl-P11-EXP-09B-v1",
+      "id": "EXP-09B",
+      "objective": "Qualifier la lisibilité exploratoire puis décider d’un contraste confirmatoire.",
+      "owner": "P07 et participants",
+      "parallel": "Branche isolée après ses prérequis, avec des preuves réutilisables par jonction.",
+      "requires": [],
+      "runtime_premises": "Observations humaines consenties, critères fixés avant essai et mesures par participant/scénario.",
+      "stage": "HUMAN_VALIDATION",
+      "uid_selection": "Ancrages G4 et contrats du profil",
+      "uids": [
+        "p02:c87108d8bfcccf39",
+        "p02:c8710dd8bfccd7b8",
+        "p02:c87112d8bfcce037",
+        "p02:c87114d8bfcce39d",
+        "p02:ede5e5ed5ccb6386"
+      ]
+    },
+    {
+      "acceptance": [
+        "Coupures autour du commit et de l’acquittement, reprise froide incluant parent et audience, concurrence inter-hôtes si cible. Mesurer I/O, RSS et latence par étape à charge appariée."
+      ],
+      "blockers": [
+        "Garder snapshot en oracle et options de deltas; dépend de PREF-03 pour le déploiement.",
+        "Profil cible, panne d’hôte, stockage froid et multifôte si retenu."
+      ],
+      "classes_g4": [
+        "BLOCKS_DEPLOYMENT",
+        "DEFERRED_IMPLEMENTATION"
+      ],
+      "definition_source": "P10 G4 IMP-01",
+      "evidence": [
+        {
+          "bytes": 2908,
+          "commit": "eb6d22b5770553a0585dac032b0dd1ff97376705",
+          "path": "audit/evidence/lh-run-P08-v2-verification-2026-12-19/gate_receipt.json",
+          "sha256": "70d2afbff006713d0912f748528ea5e0fcc30644be2dc12c1a768b9467566e88"
+        },
+        {
+          "bytes": 5062,
+          "commit": "eb6d22b5770553a0585dac032b0dd1ff97376705",
+          "path": "audit/evidence/lh-run-P08-v2-verification-2026-12-19/decision_P08.md",
+          "sha256": "0d058e68190a521bc764c6b1e2b8766bef1ab64af65eebd69f4f465a3ffe5238"
+        },
+        "Reçu du nouveau contraste borné"
+      ],
+      "execution": "NOT_EXECUTED_IN_P11",
+      "files": [
+        "audit/implementation/storage_profiles/contracts.json",
+        "audit/implementation/storage_profiles/acceptance_receipt.json",
+        "tests/test_g5_storage_profiles.py"
+      ],
+      "git": "audit/lh-impl-P11-IMP-01-v1",
+      "id": "IMP-01",
+      "objective": "Choisir backend, cadence, objectifs de reprise et frontière durable déclarée.",
+      "owner": "P08 et intégration",
+      "parallel": "Branche isolée après ses prérequis, avec des preuves réutilisables par jonction.",
+      "requires": [
+        "P11-ENGINE-01",
+        "P11-ENGINE-02"
+      ],
+      "runtime_premises": "Profil cible, panne d’hôte, stockage froid et multifôte si retenu.",
+      "stage": "DEPLOYMENT",
+      "uid_selection": "Ancrages G4 et contrats du profil",
+      "uids": [
+        "p02:0e51afcfd1890036",
+        "p02:1cec65d9d4198051",
+        "p02:b6974476840d81a4"
+      ]
+    },
+    {
+      "acceptance": [
+        "Relier d’abord individu/foyer à emploi/logement/service, puis interruption de service ou succession. Comparer chaînes d’engagement et vue et mesurer charge réelle. Séparer trajectoires usuelles, censure et stress."
+      ],
+      "blockers": [
+        "Approche par incréments causaux. Aucune exigence de monde complet pour sélectionner.",
+        "Producteurs, autorités et dénominateurs par jonction. Monde multiport et échantillon de trajectoires comparable."
+      ],
+      "classes_g4": [
+        "BLOCKS_VALIDATION",
+        "DEFERRED_IMPLEMENTATION"
+      ],
+      "definition_source": "P10 G4 IMP-02",
+      "evidence": [
+        {
+          "bytes": 3032,
+          "commit": "edfc153789c692d519543bba7b70b190cb751e46",
+          "path": "audit/evidence/lh-run-P09-v1-2026-12-20/unresolved.md",
+          "sha256": "d28246df55829fe2cf39f8aeccded3eeb0544bb575e5288841e147d8afeef21b"
+        },
+        {
+          "bytes": 272,
+          "commit": "edfc153789c692d519543bba7b70b190cb751e46",
+          "path": "audit/evidence/lh-run-P09-v1-2026-12-20/coverage_by_layer.csv",
+          "sha256": "dbcd7734f46400aca789d92e3bf9bb3d89abd9b62042bfa0071f6e5f161743e8"
+        },
+        "Reçu du nouveau contraste borné"
+      ],
+      "execution": "NOT_EXECUTED_IN_P11",
+      "files": [
+        "audit/implementation/world_services/contracts.json",
+        "audit/implementation/world_services/acceptance_receipt.json",
+        "tests/test_g5_world_services.py"
+      ],
+      "git": "audit/lh-impl-P11-IMP-02-v1",
+      "id": "IMP-02",
+      "objective": "Choisir le prochain incrément, sa couverture et les limites de coût/fréquence estimables.",
+      "owner": "Intégration, P02/P04/P05-J, P03/P06/P08",
+      "parallel": "Branche isolée après ses prérequis, avec des preuves réutilisables par jonction.",
+      "requires": [
+        "P11-ENGINE-02",
+        "EXP-04",
+        "EXP-09A"
+      ],
+      "runtime_premises": "Producteurs, autorités et dénominateurs par jonction. Monde multiport et échantillon de trajectoires comparable.",
+      "stage": "INTEGRATION",
+      "uid_selection": "Ancrages G4 et contrats du profil",
+      "uids": [
+        "p02:123aac4728377ecb",
+        "p02:4b80566e6f270c5a",
+        "p02:61036a79ac3ab647",
+        "p02:a0d471cce587ed78",
+        "p02:b67d5379947ca4dd"
+      ]
+    },
+    {
+      "acceptance": [
+        "Vérifier format, lectures, écritures, ordre et roundtrip d’une séquence avec deux affaires. Vérifier absence de quantité physique dans ce contrat, sans réécrire le CSV source."
+      ],
+      "blockers": [
+        "Correction documentaire fondée sur le domaine source. Norme de sérialisation et autorité restent proposées.",
+        "Contrat produit des affaires ordonnées et preuve de roundtrip en instance."
+      ],
+      "classes_g4": [
+        "BLOCKS_ACTIVATION"
+      ],
+      "definition_source": "P10 G4 META-01",
+      "evidence": [
+        {
+          "bytes": 1338370,
+          "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+          "path": "audit/P02/v2/item_contracts/commun.jsonl",
+          "sha256": "45ef0d302e478099bb3b5d3b0574919647a01ecfa08cf9a7edbc55742c3b1b0d"
+        },
+        {
+          "bytes": 8922,
+          "commit": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+          "path": "audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/g2_delta_index.json",
+          "sha256": "a31969b4cfe0ff9fc69f11df452ae5be42e6ce5066da6a51d22f750d7f17b3c9"
+        },
+        "Reçu du nouveau contraste borné"
+      ],
+      "execution": "NOT_EXECUTED_IN_P11",
+      "files": [
+        "audit/implementation/civil_sequence/contracts.json",
+        "audit/implementation/civil_sequence/acceptance_receipt.json",
+        "tests/test_g5_civil_sequence.py"
+      ],
+      "git": "audit/lh-impl-P11-META-01-v1",
+      "id": "META-01",
+      "objective": "Accepter l’overlay de type séquence sans dimension physique et fixer le format du port si vérifié.",
+      "owner": "P02/P04 et P05-G",
+      "parallel": "Branche isolée après ses prérequis, avec des preuves réutilisables par jonction.",
+      "requires": [
+        "P11-ENGINE-00"
+      ],
+      "runtime_premises": "Contrat produit des affaires ordonnées et preuve de roundtrip en instance.",
+      "stage": "CONTRACTS",
+      "uid_selection": "Ancrages G4 et contrats du profil",
+      "uids": [
+        "p02:3f39616a4b90fca7"
+      ]
+    },
+    {
+      "acceptance": [
+        "Comparer relation datée admise dans la juridiction et refus hors juridiction ou après révocation. Vérifier unicité du commit et conservation du fait initial."
+      ],
+      "blockers": [
+        "Conserver le type relationnel et traiter l’étiquette de propriétaire historique comme proposition; aucune promotion de l’instance.",
+        "Autorité d’instance et frontière de juridiction exploitable."
+      ],
+      "classes_g4": [
+        "BLOCKS_ACTIVATION"
+      ],
+      "definition_source": "P10 G4 META-02",
+      "evidence": [
+        {
+          "bytes": 633747,
+          "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+          "path": "audit/P02/v2/item_contracts/village_ilot.jsonl",
+          "sha256": "bc6cb76bc0c71fb37f12424285e815eb9341ad1cd49f435f11682556dcfdd26c"
+        },
+        {
+          "bytes": 8922,
+          "commit": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+          "path": "audit/evidence/lh-run-P05-J-integration-v1-verification-2026-12-19/g2_delta_index.json",
+          "sha256": "a31969b4cfe0ff9fc69f11df452ae5be42e6ce5066da6a51d22f750d7f17b3c9"
+        },
+        "Reçu du nouveau contraste borné"
+      ],
+      "execution": "NOT_EXECUTED_IN_P11",
+      "files": [
+        "audit/implementation/civil_jurisdiction/contracts.json",
+        "audit/implementation/civil_jurisdiction/acceptance_receipt.json",
+        "tests/test_g5_civil_jurisdiction.py"
+      ],
+      "git": "audit/lh-impl-P11-META-02-v1",
+      "id": "META-02",
+      "objective": "Accepter le delta de propriétaire et l’activation dans la juridiction éprouvée.",
+      "owner": "P02/P04/P05-G et juridiction",
+      "parallel": "Branche isolée après ses prérequis, avec des preuves réutilisables par jonction.",
+      "requires": [
+        "P11-ENGINE-00"
+      ],
+      "runtime_premises": "Autorité d’instance et frontière de juridiction exploitable.",
+      "stage": "CONTRACTS",
+      "uid_selection": "Ancrages G4 et contrats du profil",
+      "uids": [
+        "p02:08a96af393fe8de0"
+      ]
+    },
+    {
+      "acceptance": [
+        "Pour chaque paire nécessitant une décision finale, comparer unités, propriétaire, domaine, temporalités et effets admissibles. Si ambiguïté, garder les UID et les variantes ou différer la disposition spécifique."
+      ],
+      "blockers": [
+        "Blocage ciblé des fusions et exclusions non étayées. P11 peut traiter le reste et garder les variantes.",
+        "Équivalence ou ablation au niveau de la paire avant fusion, dérivation ou rejet motivé."
+      ],
+      "classes_g4": [
+        "BLOCKS_SELECTION"
+      ],
+      "definition_source": "P10 G4 SEL-01",
+      "evidence": [
+        {
+          "bytes": 4491,
+          "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+          "path": "audit/P02/v2/gate_receipt.json",
+          "sha256": "506b3b76acdf4995e0722904b3fbe16ae013948cd1265181585841bef4488b96"
+        },
+        {
+          "bytes": 16556,
+          "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+          "path": "audit/P02/v2/selection_diff.json",
+          "sha256": "e2214c05a18fb53df2a2e7752521dec7a86699ed59eec668186d52672e8196ef"
+        },
+        {
+          "bytes": 570370,
+          "commit": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+          "path": "audit/P02/v2/crosswalk.csv",
+          "sha256": "8e65969b3a7dfb5b5655c0ccfc50f57038f765b3ddda1b9ab165ec821504134f"
+        },
+        "Reçu du nouveau contraste borné"
+      ],
+      "execution": "NOT_EXECUTED_IN_P11",
+      "files": [
+        "audit/implementation/selection_evidence/contracts.json",
+        "audit/implementation/selection_evidence/acceptance_receipt.json",
+        "audit/implementation/selection_evidence/test_discriminators.py"
+      ],
+      "git": "audit/lh-impl-P11-SEL-01-v1",
+      "id": "SEL-01",
+      "objective": "Décider fusion/alias, dérivation, spécialisation ou maintien distinct.",
+      "owner": "P11/P02 et lot propriétaire",
+      "parallel": "Branche isolée après ses prérequis, avec des preuves réutilisables par jonction.",
+      "requires": [],
+      "runtime_premises": "Équivalence ou ablation au niveau de la paire avant fusion, dérivation ou rejet motivé.",
+      "stage": "SELECT",
+      "uid_selection": "Par paire ou arc avec décision nécessaire",
+      "uids": []
+    }
+  ],
+  "topological_order_including_conditional": [
+    "P11-ENGINE-00",
+    "SEL-01",
+    "EXP-06",
+    "META-01",
+    "META-02",
+    "P11-ENGINE-01",
+    "EXP-01",
+    "EXP-04",
+    "EXP-05",
+    "EXP-07",
+    "P11-ENGINE-02",
+    "EXP-02",
+    "EXP-03",
+    "EXP-08",
+    "EXP-09A",
+    "IMP-01",
+    "IMP-02",
+    "P11-ENGINE-03",
+    "P11-ENGINE-04",
+    "EXP-09B",
+    "P11-ENGINE-05"
+  ],
+  "version": "v1"
+}

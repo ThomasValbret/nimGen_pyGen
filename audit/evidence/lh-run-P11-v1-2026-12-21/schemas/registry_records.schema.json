@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "mechanisms_selected.jsonl": {"type":"object","required":["uid","source_id","reads","writes","schedule","boundary_routes","selection","production_binding"],"properties":{"production_binding":{"const":"OPEN_INSTANCE"}}},
+    "functions_selected.jsonl": {"type":"object","required":["uid","canonical_uids","source_entry","source_locator","evidence_class","g5_disposition","production_binding"],"properties":{"production_binding":{"const":"OPEN"}}},
+    "technologies_selected.jsonl": {"type":"object","required":["uid","prerequisite_port_uids","canonical_source","g5_selection","runtime_production"],"properties":{"runtime_production":{"const":"OPEN_INSTANCE"}}},
+    "actions_selected.jsonl": {"type":"object","required":["uid","g2","canonical_source","g5_selection","runtime_production"],"properties":{"runtime_production":{"const":"OPEN_INSTANCE"}}},
+    "events_selected.jsonl": {"$ref":"#/$defs/actions_selected.jsonl"},
+    "objects_selected.jsonl": {"type":"object","required":["uid","qualification","definition","carrier_and_authority","source"],"properties":{"qualification":{"const":"SCHEMA_IDENTITY_OR_REFERENCE"}}},
+    "dependencies.jsonl": {"type":"object","required":["edge_id","from_uid","to_uid","phase_g5","type","locator","runtime_production"],"properties":{"runtime_production":{"const":"NOT_PROVEN"}}},
+    "ports.jsonl": {"type":"object","required":["id","role","definition","qualification","instance_binding","production_commit","evidence"],"properties":{"production_commit":{"type":"null"}}},
+    "parameters_selected.jsonl": {"type":"object","required":["uid","kind","source_record","references","selection","production_binding"],"properties":{"production_binding":{"const":"OPEN"}}},
+    "recipes_selected.jsonl": {"$ref":"#/$defs/parameters_selected.jsonl"},
+    "representations.jsonl": {"type":"object","required":["uid","source_id","profile","status","dimension"]},
+    "decisions.jsonl": {"type":"object","required":["record_id","local_id","status","scope","origin","g5_application"]},
+    "deltas.jsonl": {"type":"object","required":["uid","field","qualification","id","g2_mutation"],"properties":{"g2_mutation":{"const":false}}}
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LH P11 Catalogue G5 v1",
+  "type": "object",
+  "required": ["uid", "version", "source_identity", "kind", "type", "definition", "scope", "domain", "representation", "initialization", "parameters", "parents", "ports", "functions", "mechanisms", "sources", "decisions_applied_in_scope", "selection", "simulation", "game", "validation", "blockages"],
+  "properties": {
+    "uid": {"type": "string", "pattern": "^p02:[0-9a-f]{16}$"},
+    "version": {"const": "P11.v1"},
+    "source_identity": {"type": "string", "minLength": 1},
+    "type": {"type": "string", "minLength": 1},
+    "scope": {"type": "object", "required": ["layer", "carrier_candidate", "authority", "production_owner"], "properties": {"production_owner": {"type": "null"}}},
+    "domain": {"type": "object", "required": ["declared", "shape", "dimension_candidate", "unit_admission"]},
+    "ports": {"type": "object", "required": ["reads_candidate", "writes_proposed", "temporality", "binding"], "properties": {"binding": {"const": "OPEN_PRODUCTION_INSTANCE"}}},
+    "sources": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["commit", "path"], "properties": {"commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"}}}},
+    "selection": {"type": "object", "required": ["code", "status", "motivation", "alternatives"], "properties": {"code": {"enum": ["INDISPENSABLE", "DEPENDENCY", "OPTIONAL", "DERIVED", "CONTEXT", "ALIAS", "DEFERRED", "REJECTED"]}, "motivation": {"type": "string", "minLength": 1}}},
+    "validation": {"type": "object", "required": ["catalogue", "implementation", "execution", "scientific", "human", "tests"], "properties": {"implementation": {"const": "PRODUCTION_NOT_CERTIFIED"}, "tests": {"type": "array", "minItems": 1}}},
+    "simulation": {"type": "object", "required": ["contribution", "invariants"]},
+    "game": {"type": "object", "required": ["contribution", "scope", "human_significance"]}
+  }
+}

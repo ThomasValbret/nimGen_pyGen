@@ -1,0 +1,31 @@
+{
+  "recipe": {
+    "job": "P10",
+    "commit": "61d00c0d6e946a4047dae414fa35951419aeda2a",
+    "directory": "audit/evidence/lh-run-P10-v1-2026-12-21/scripts",
+    "script": "verify_g4.py",
+    "args": [
+      "--package",
+      "/workspace/scratch/p10-production/published/audit/evidence/lh-run-P10-v1-2026-12-21",
+      "--repo",
+      "/workspace/scratch/p10-production/independent.git",
+      "--receipt",
+      "/workspace/scratch/p10-production/independent_validation.json"
+    ],
+    "timeout": 120,
+    "inputs": {}
+  },
+  "approval": "7f0e73a365ac4e8f72774860f7b0d5134136f277ccd853281b6d64f757a7e0b7",
+  "files": [
+    {
+      "path": "work/build_register.py",
+      "bytes": 24626,
+      "sha256": "fe0f17ce55ab14d75c2f1503e3324d7009420f951fc1ea99107982046be449d2"
+    },
+    {
+      "path": "work/verify_g4.py",
+      "bytes": 11228,
+      "sha256": "d7f3c6bf35ccfdfd2019f7b748856a517501d898351fdae6e46e5dd5d3f0f6f1"
+    }
+  ]
+}

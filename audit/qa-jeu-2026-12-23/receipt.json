@@ -1,0 +1,93 @@
+{
+  "schema": "lost-humanity.qa-jeu.receipt.v1",
+  "date": "2026-12-23",
+  "timezone": "Europe/Paris",
+  "repository": "ThomasValbret/nimGen_pyGen",
+  "branch": "audit/qa-jeu-2026-12-23",
+  "report_commit": "ceded3192852088b0c5a7e13d0772e9e57f04000",
+  "report_path": "audit/qa-jeu-2026-12-23/rapport.md",
+  "source_commits": {
+    "main_executed": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29",
+    "product_static": "1ca9de4fce2f3517d44e7e5e545f4776da7e8e09",
+    "ENGINE03_static": "4fabe26bc29c7af2a2c9163d06a1fdada9440dc0",
+    "town_static_sections": "a6fd2a52bf7d727f0f4f1e5680a5f7d0d5b7b0fb",
+    "P07_documentary_reference": "fbc61186086e2ac2f96e385be7e7a15631e17f28"
+  },
+  "source_tree_before": "bddc84fcaa8809e6c60ca6a33408b52606d9ab38",
+  "source_tree_after": "bddc84fcaa8809e6c60ca6a33408b52606d9ab38",
+  "source_files_verified": 238,
+  "main_snapshot_complete": true,
+  "git_history_retrieved": false,
+  "reconstruction_source": {
+    "filename": "G2_v2_nimGen_pyGen_94fd654.zip",
+    "sha256": "89a923a97fb6a51ef62c071b4a46555bb935918a4ad85628f069825953941f91",
+    "verification": "All root entries and computed root tree match remote Git objects before experiments; all 238 file SHA-256 values rechecked after sessions."
+  },
+  "source_code_modified": false,
+  "branches_merged": false,
+  "historical_campaigns_rerun": false,
+  "human_playtest": false,
+  "new_browser_session": false,
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "executable": "/opt/pyvenv/bin/python",
+  "cwd": "/mnt/data/qa_jeu_2026-12-23/main_snapshot",
+  "sessions": [
+    {
+      "id": "S1_village",
+      "command": "/opt/pyvenv/bin/python -B -m worldfit simulate --seed qa-jeu-village-20261223 --steps 48 --actions @/mnt/data/qa_jeu_2026-12-23/sessions/S1_village/actions_requested.json --output /mnt/data/qa_jeu_2026-12-23/sessions/S1_village",
+      "returncode": 0,
+      "actions_requested": [
+        {"tick": 0, "kind": "assign", "actor": "person-0000", "activity": "care", "target": "person-0004"},
+        {"tick": 1, "kind": "promise", "actor": "person-0000", "target": "person-0004", "resource": "money", "amount": 12, "due": 8}
+      ],
+      "witnesses": [
+        {"event": "event-000000001", "tick": 0, "action": "learn", "target": null, "forced": true, "meaning": "Requested care not selected; forced indicates an attempted override, not successful execution of it."},
+        {"event": "event-000000353", "tick": 8, "type": "promise_dispatched"},
+        {"event": "event-000000400", "tick": 9, "type": "transfer_completed"},
+        {"event": "event-000000453", "tick": 10, "type": "promise_resolved"}
+      ]
+    },
+    {
+      "id": "S2_foyer",
+      "command": "/opt/pyvenv/bin/python -B -m worldfit chronicle --seed qa-jeu-foyer-a-20261223 --days 4 --actions @/mnt/data/qa_jeu_2026-12-23/sessions/S2_foyer/actions_requested.json --output /mnt/data/qa_jeu_2026-12-23/sessions/S2_foyer",
+      "returncode": 0,
+      "actions_requested": [
+        {"tick": 0, "kind": "social.support", "actor": "person-0001", "target": "person-0000", "amount": 12},
+        {"tick": 18, "kind": "social.ask", "actor": "person-0001", "target": "person-0000"},
+        {"tick": 66, "kind": "social.ask", "actor": "person-0001", "target": "person-0000"}
+      ]
+    },
+    {
+      "id": "S3_foyer",
+      "command": "/opt/pyvenv/bin/python -B -m worldfit chronicle --seed qa-jeu-foyer-b-20261223 --days 4 --actions @/mnt/data/qa_jeu_2026-12-23/sessions/S3_foyer/actions_requested.json --output /mnt/data/qa_jeu_2026-12-23/sessions/S3_foyer",
+      "returncode": 0,
+      "actions_requested": [
+        {"tick": 0, "kind": "social.support", "actor": "person-0001", "target": "person-0000", "amount": 12},
+        {"tick": 18, "kind": "social.ask", "actor": "person-0001", "target": "person-0000"},
+        {"tick": 66, "kind": "social.ask", "actor": "person-0001", "target": "person-0000"}
+      ]
+    }
+  ],
+  "seed_comparison": {
+    "full_records_equal": false,
+    "same_declared_signature_for_each_of_six_observers": true,
+    "signature": ["tick", "type", "actor", "target", "facts.text"],
+    "scope": "Only S2 and S3. Numerical visible facts can differ. This is not a statement about all seeds or all meanings of story."
+  },
+  "evidence_bundle": {
+    "filename": "Lost_Humanity_QA_jeu_2026-12-23_preuves.zip",
+    "bytes": 2054216,
+    "sha256": "5efbc413e17502cb1705ef89acd5459bf691f065e169df792bb1750eabe67cca",
+    "files": 51,
+    "delivery": "Downloadable attachment in the originating conversation; binary not committed to this audit branch.",
+    "contents": ["README_evidence.md", "reconstruction_receipt.json", "source_manifest.json", "sessions_receipt.json", "evidence_manifest.json", "sessions/", "analysis/"]
+  },
+  "limits": [
+    "No complete Git history; complete main source snapshot verified by root tree.",
+    "Only main executed. Product, ENGINE-03, town and P07 browser not executed.",
+    "Town read in selected sections; other P11 branches inventoried, not exhaustively audited.",
+    "No timed ten-minute human playtest, retention measurement or empirical causal validation.",
+    "Notion guide, 35l and accessible 35k content plus context discovery; not all 35-series pages reread."
+  ],
+  "publication_scope": "Report and receipt only. No production source changes or branch merges."
+}

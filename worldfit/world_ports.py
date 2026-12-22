@@ -400,11 +400,17 @@ def _initial_port(port):
     return asdict(port) | {"state": current, "version": version}
 
 
-def _apply(state, command, tick):
+@dataclass(frozen=True)
+class PortWrites:
+    """Atomic replacements returned by a transition with multiple owners."""
+    states: dict[str, dict]
+
+
+def _apply(state, command, tick, actions=_ACTIONS, payloads=_PAYLOADS):
     if tick < state["clock"]["tick"]:
         raise Refusal("clock_regression")
     action = command["action"]
-    kind, schema_uid, transition = _ACTIONS[action]
+    kind, schema_uid, transition = actions[action]
     key = command["authority_key"]
     row = _required_port(state, key, kind)
     owner = _owner(state["authorities"], key, Interval(tick, tick + 1), tick)
@@ -413,7 +419,7 @@ def _apply(state, command, tick):
     if row["version"] != command["expected_version"]:
         raise Refusal("stale_version")
     fields = set(command["payload"])
-    if fields != _PAYLOADS[action] and not (action == "advance" and not fields):
+    if fields != payloads[action] and not (action == "advance" and not fields):
         raise Refusal("invalid_payload")
     try:
         updated, fact, reads, dependencies = transition(state, row, command, tick)
@@ -441,6 +447,14 @@ class WorldPorts:
     for audience-scoped facts. Use a connection per writer.
     """
 
+    profile = PROFILE
+    actions = _ACTIONS
+    payloads = _PAYLOADS
+    initial_port = staticmethod(_initial_port)
+
+    def _transition(self, state, command, tick):
+        return _apply(state, command, tick, self.actions, self.payloads)
+
     def __init__(self, path: str | Path, *, expected_anchor: str | None = None):
         self._store = Store(path)
         try:
@@ -450,7 +464,7 @@ class WorldPorts:
             ).fetchone()[0]
             if expected_anchor is not None and expected_anchor != self.source_anchor:
                 raise ValueError("source anchor mismatch")
-            if self._store.restore().get("profile") != PROFILE:
+            if self._store.restore().get("profile") != self.profile:
                 raise ValueError("unsupported owner-ports profile")
         except BaseException:
             self.close()
@@ -474,7 +488,7 @@ class WorldPorts:
                 raise ValueError("duplicate owner key or port instance")
             if port.authority_key not in bindings:
                 raise ValueError("missing port authority")
-            indexed[port.authority_key] = _initial_port(port)
+            indexed[port.authority_key] = cls.initial_port(port)
             instances.add(port.instance_uid)
         identities = set()
         for row in indexed.values():
@@ -487,7 +501,7 @@ class WorldPorts:
                 for key in current["transport_keys"].values():
                     if _required_port({"ports": indexed}, key, "H")["unit_uid"] != PERSON:
                         raise ValueError("E requires a person transport port")
-        initial = {"profile": PROFILE, "time_profile": TIME_PROFILE, "world_uid": world_uid,
+        initial = {"profile": cls.profile, "time_profile": TIME_PROFILE, "world_uid": world_uid,
                    "authorities": bindings, "ports": indexed, "receipts": {},
                    "clock": {"tick": 0, "microstep": -1}}
         Store(path, create=True, initial=initial).close()
@@ -538,7 +552,7 @@ class WorldPorts:
         _tick(tick)
         _identifiers(command.occurrence_uid, command.authority_key, command.owner_uid, command.actor_uid)
         _integer(command.expected_version)
-        if command.action not in _ACTIONS:
+        if command.action not in self.actions:
             raise Refusal("unsupported_action")
         if not isinstance(command.payload, dict):
             raise Refusal("invalid_payload")
@@ -560,7 +574,7 @@ class WorldPorts:
         old = _previous(state, command)
         if old is not None:
             return Resolution(proposal, old.authority, old.reads, old.dependencies, old._fact, old.committed_at)
-        owner, reads, dependencies, _, fact = _apply(state, command, proposal.at.tick)
+        owner, reads, dependencies, _, fact = self._transition(state, command, proposal.at.tick)
         return Resolution(proposal, owner, reads, dependencies, canonical(fact), None)
 
     def engage(self, resolution: Resolution, *, tick: int,
@@ -576,7 +590,7 @@ class WorldPorts:
             return old
         if tick < proposal.at.tick:
             raise Refusal("clock_regression")
-        owner, reads, dependencies, updated, fact = _apply(before, command, tick)
+        owner, reads, dependencies, updated, fact = self._transition(before, command, tick)
         if (owner, reads, dependencies) != (resolution.authority, resolution.reads, resolution.dependencies):
             raise Refusal("stale_read")
         committed = _next_stamp(before, tick, "commit")
@@ -590,7 +604,14 @@ class WorldPorts:
                "committed_at": asdict(committed), "version": version, "fact": fact}
         after = deepcopy(before)
         after["clock"] = {"tick": tick, "microstep": committed.microstep}
-        after["ports"][key].update(state=updated, version=version)
+        writes = updated.states if isinstance(updated, PortWrites) else {key: updated}
+        if key not in writes or not writes.keys() <= {key, *(a.authority_key for a in dependencies)}:
+            raise ValueError("unbound write")
+        for target, value in writes.items():
+            port = after["ports"][target]
+            if not any(r.authority_key == target and r.version == port["version"] for r in reads):
+                raise ValueError("unversioned write")
+            port.update(state=value, version=port["version"] + 1)
         after["receipts"][occurrence] = {"command": command, "receipt": row}
         message = {"audience": {command["actor_uid"]: tick},
                    "public": {"schema_uid": OBSERVATIONS, "engagement_schema_uid": ENGAGEMENTS,
@@ -606,7 +627,7 @@ class WorldPorts:
             old = _previous(current, command)
             if old is not None:
                 return old
-            _apply(current, command, tick)
+            self._transition(current, command, tick)
             raise Refusal("snapshot_moved") from exc
         return _receipt(row)
 

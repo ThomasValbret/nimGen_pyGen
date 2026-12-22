@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Une journée ordinaire · Lost Humanity</title>
+<style>
+:root{color-scheme:light;--bg:#eeeadf;--paper:#fbf8ee;--ink:#252923;--muted:#565d53;--line:#c8caba;--green:#205850}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header,main{max-width:1080px;margin:auto;padding:0 clamp(16px,5vw,56px)}header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:24px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+header strong{font-family:Georgia,serif;font-size:1.2rem}nav{display:flex;gap:8px;flex-wrap:wrap}
+h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.12;margin:0}h1{font-size:clamp(2.5rem,7vw,4.4rem);margin:.35em 0 .2em}h2{font-size:1.6rem;margin-bottom:.65em}
+p{margin:.5em 0}.muted{color:var(--muted)}.columns{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
+section{padding:24px;background:var(--paper);border:1px solid var(--line);border-radius:8px}
+button,input{font:inherit}button{padding:.52rem .8rem;border:1px solid var(--green);border-radius:5px;color:var(--green);background:var(--paper);cursor:pointer}button[aria-pressed=true],button.primary{background:var(--green);color:white}button:focus-visible,input:focus-visible{outline:3px solid #a35422;outline-offset:3px}input{width:5.5ch;margin:0 6px}
+button:disabled,fieldset:disabled button{opacity:.55;cursor:default}
+fieldset{border:0;margin:0;padding:0;min-width:0}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:.6rem 0 1.15rem}
+dl{display:grid;grid-template-columns:repeat(4,1fr);margin:14px 0 18px;gap:10px}dl div{border-top:1px solid var(--line);padding-top:8px}dt{font-size:.84rem;color:var(--muted)}dd{margin:0;font-weight:650}ol{padding-left:1.5rem;margin:.5rem 0}li{margin-bottom:8px}#receipts{max-height:23rem;overflow:auto}
+#status{min-height:2rem;margin:.9rem 0;color:var(--green);font-weight:600}.plan{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;border-top:1px solid var(--line);padding:10px 0}.plan:first-child{border-top:0}
+footer{padding:20px 0}dialog{border:1px solid var(--line);border-radius:8px;max-width:38ch;color:var(--ink)}
+@media(max-width:680px){header{align-items:flex-start;flex-direction:column}.columns{grid-template-columns:1fr}dl{grid-template-columns:repeat(2,1fr)}section{padding:16px}}
+</style>
+<style>
+main{padding-bottom:32px}.columns{align-items:start}.columns section+section{margin-top:16px}
+.clock-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.clock-controls input{width:7ch}
+.plan>div{min-width:0}.note{font-size:.875rem;color:var(--muted)}
+#notices{max-height:24rem;overflow:auto}#status{min-height:1.55rem}
+</style>
+</head>
+<body>
+<header><strong>Lost Humanity</strong><span class="muted">Le foyer</span></header>
+<main>
+<h1>Une journée ordinaire</h1>
+<dl id="stats"></dl>
+<p id="status" role="status" aria-live="polite"></p>
+<div class="columns">
+<div>
+<section aria-labelledby="actions-title">
+<h2 id="actions-title">Que faites-vous ?</h2>
+<fieldset id="commands">
+<div class="actions" id="actions"></div>
+<div class="clock-controls">
+<label for="hours">Temps à laisser passer</label><input id="hours" type="number" min="1" max="24" value="4" required><span>h</span>
+<button id="advance" class="primary" type="button">Attendre</button>
+<button id="interrupt" type="button">Attendre jusqu’à un avis</button>
+</div>
+</fieldset>
+</section>
+<section aria-labelledby="agenda-title">
+<h2 id="agenda-title">Agenda du foyer</h2>
+<ul id="bookings"></ul>
+<div id="offers"></div>
+</section>
+</div>
+<section aria-labelledby="notices-title">
+<h2 id="notices-title">Avis reçus</h2>
+<p id="no-notice" class="muted">Aucun avis visible pour l’instant.</p>
+<ol id="notices"></ol>
+</section>
+</div>
+</main>
+<script>
+const token = '__PLAY_TOKEN__';
+const element = id => document.getElementById(id);
+const errors = {
+  person_conflict: 'Une personne est déjà engagée sur ce créneau.',
+  work_conflict: 'Ce créneau chevauche un horaire de travail.',
+  resource_conflict: 'La ressource est déjà réservée.',
+  execution_context_unavailable: 'Les personnes doivent être présentes et disponibles. Modifiez l’action ou annulez le créneau si ses conditions le permettent.',
+  stale_revision: 'La partie a avancé. Les options ont été actualisées.',
+  cancellation_terms_unbound: 'Ce créneau n’a pas de conditions d’annulation.',
+  cost_unavailable: 'Le compte ne couvre pas ce créneau.',
+  consent_unavailable: 'Un accord nécessaire n’est plus disponible.',
+  agenda_horizon: 'Fin de cette partie de trois jours.',
+  écriture_interrompue: 'Écriture interrompue. Réessayez la même commande.'
+};
+let state, busy = false;
+function text(tag, value) {
+  const node = document.createElement(tag);
+  node.textContent = value;
+  return node;
+}
+function button(label, fn, enabled = true) {
+  const node = text('button', label);
+  node.type = 'button';
+  node.disabled = !enabled || busy || state.ended;
+  node.onclick = fn;
+  return node;
+}
+function clock(hour) {
+  return `J${Math.floor(hour / 24) + 1} · ${hour % 24} h`;
+}
+function offerTime(offer) {
+  return `${clock(offer.start)} → ${clock(offer.end)}`;
+}
+function notice(event) {
+  const labels = {
+    social_intention: 'Intention enregistrée',
+    social_question_sent: 'Question envoyée',
+    social_observation: 'Horaire déclaré reçu',
+    social_departure: 'Départ',
+    social_arrival: 'Arrivée',
+    social_expected_return_missing: 'Retour attendu sans nouvelle',
+    social_care_missing: 'Besoin de garde non couvert',
+    social_agenda_activity: 'Activité du foyer effectuée',
+    social_meal: 'Repas'
+  };
+  return `${clock(event.tick)} · ${labels[event.type] ?? event.type}`;
+}
+function draw() {
+  const stats = [['Jour', Math.min(3, Math.floor(state.hour / 24) + 1)],
+                 ['Heure', `${state.hour % 24} h`], ['Lieu', state.position], ['Compte', `${state.balance} jetons`]];
+  element('stats').replaceChildren(...stats.map(([label, value]) => {
+    const node = text('div', '');
+    node.append(text('dt', label), text('dd', String(value)));
+    return node;
+  }));
+  element('commands').disabled = busy || state.ended;
+  element('actions').replaceChildren(...Object.entries(state.menu).map(([id, label]) =>
+    button(label, () => operate('act', id))));
+  element('no-notice').hidden = state.notices.length > 0;
+  element('notices').replaceChildren(...state.notices.slice(-18).reverse().map(event => text('li', notice(event))));
+  element('offers').replaceChildren(...state.offers.map(offer => {
+    const row = text('div', '');
+    row.className = 'plan';
+    const copy = text('div', '');
+    copy.append(text('strong', offer.label));
+    const details = text('div', `${offerTime(offer)} · ${offer.cost ? offer.cost + ' jetons' : 'Gratuit'}`);
+    details.className = 'note';
+    copy.append(details);
+    if (offer.reason) copy.append(text('p', errors[offer.reason] ?? 'Créneau indisponible.'));
+    const reserve = button('Réserver', () => operate('reserve', offer.id), offer.available);
+    reserve.setAttribute('aria-label', 'Réserver · ' + offer.label);
+    row.append(copy, reserve);
+    return row;
+  }));
+  const status = {reserved: 'Réservé', cancelled: 'Annulé', completed: 'Terminé'};
+  element('bookings').replaceChildren(...state.bookings.map(booking => {
+    const playing = booking.status === 'reserved' && booking.start < state.hour && state.hour < booking.end;
+    const label = playing ? 'En cours' : status[booking.status];
+    const row = text('li', `${booking.label} · ${label} · ${offerTime(booking)} `);
+    if (booking.can_cancel) row.append(button('Annuler', () => operate('cancel', booking.occurrence)));
+    return row;
+  }));
+}
+async function refresh() {
+  const reply = await fetch('/state', {cache: 'no-store'});
+  if (!reply.ok) throw new Error('Partie indisponible.');
+  state = await reply.json();
+  draw();
+}
+async function send(kind, value) {
+  const reply = await fetch('/step', {
+    method: 'POST', headers: {'Content-Type': 'application/json', 'X-Play-Token': token},
+    body: JSON.stringify({revision: state.revision, kind, value})
+  });
+  const result = await reply.json();
+  if (!reply.ok) throw new Error(errors[result.reason] ?? 'Cette commande est indisponible.');
+  state = result.state;
+  return result.interrupted;
+}
+async function operate(kind, value, stopOnNotice = false) {
+  if (!state || busy || state.ended) return;
+  busy = true;
+  draw();
+  const status = element('status');
+  status.textContent = 'Partie en cours…';
+  try {
+    let interrupted = false;
+    if (kind === 'advance') {
+      for (let hour = 0; hour < value && !state.ended; hour++) {
+        interrupted = await send(kind, null);
+        draw();
+        if (stopOnNotice && interrupted) break;
+      }
+    } else {
+      await send(kind, value);
+    }
+    const progress = kind === 'reserve' ? 'Créneau réservé.' : kind === 'cancel' ? 'Créneau annulé.' : 'Partie sauvegardée.';
+    status.textContent = state.ended ? 'Fin de la partie. Votre journal est sauvegardé.'
+      : (stopOnNotice && interrupted ? 'Un avis vous est parvenu.' : progress);
+  } catch (error) {
+    status.textContent = error.message;
+    // Keep the intended revision on a transmission failure, so an identical
+    // retry can recover a command which was committed before the response.
+    if (error.message === errors.stale_revision) await refresh().catch(() => {});
+  } finally {
+    busy = false;
+    draw();
+  }
+}
+function wait(stopOnNotice) {
+  const input = element('hours');
+  if (input.reportValidity()) operate('advance', input.valueAsNumber, stopOnNotice);
+}
+element('advance').onclick = () => wait(false);
+element('interrupt').onclick = () => wait(true);
+refresh().catch(error => { element('status').textContent = error.message; });
+</script>
+</body>
+</html>

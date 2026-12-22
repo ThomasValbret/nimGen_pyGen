@@ -1057,6 +1057,7 @@ class SocialWorld(GameWorld):
         due = [a for a in self.scheduled_inputs if a["tick"] == self.tick]
         if not actions:
             self._check_employment_contention(due)
+        self._before_social_hour()
         for p in self.persons.values():
             self._reset_flows(p)
         self.scheduled_inputs = [a for a in self.scheduled_inputs if a["tick"] != self.tick]
@@ -1088,6 +1089,9 @@ class SocialWorld(GameWorld):
         self.tick += 1
         self.assert_invariants()
         return self
+
+    def _before_social_hour(self):
+        """Extension phase after admission and before hourly mutations."""
 
     def _after_social_hour(self):
         """Extension phase; the historical six-person fixture is unchanged."""

@@ -19,7 +19,8 @@ from .town_rules import (CATALOG, LEISURE, PARAMETERS, TOPICS, assign_job, ascii
 
 
 class TownWorld(SocialWorld):
-    VERSION = "town-social-economy-prototype-1"
+    VERSION = "town-social-economy-prototype-2"
+    LEGACY_VERSION = "town-social-economy-prototype-1"
 
     def __init__(self, seed="town-a", population=166, parameters=None):
         root = generate(seed, population)
@@ -75,7 +76,7 @@ class TownWorld(SocialWorld):
             # Existing family relationships are t0 history; non-family starts
             # without a named desired person, invitation or secret.
             family = set(pr["children"] + pr["parents"] + ([pr["spouse"]] if pr.get("spouse") else []))
-            for other in family:
+            for other in sorted(family):
                 rel = p["relations"][other]
                 rel["familiarity"] = SCALE
                 rel["attachment"] = max(rel["attachment"], 650)
@@ -1213,9 +1214,20 @@ class TownWorld(SocialWorld):
                 return GameWorld.validate_input(self, action)
         return super().validate_input(action)
 
-    def step(self,actions=None):
+    @classmethod
+    def from_snapshot(cls, snapshot, *, migrate_legacy=False):
+        if snapshot.get("version") == cls.LEGACY_VERSION:
+            if not migrate_legacy:
+                raise ValueError("Town snapshot v1: reopen with migrate_legacy=True")
+            # Preserve the old contact lists and every running commitment.
+            snapshot = {**snapshot, "version": cls.VERSION}
+        return super().from_snapshot(snapshot)
+
+    def _before_social_hour(self):
         self._reindex()
-        self.town["busy_participants"]=[]
+        self.town["busy_participants"] = []
+
+    def step(self, actions=None):
         # The old core applies validated player inputs, arrivals, messages,
         # physiology and conservation in its established phase order.
         super().step(actions)

@@ -56,6 +56,35 @@ class TestTownWorld(unittest.TestCase):
         w.step();c.step()
         self.assertEqual(canonical_bytes(w.snapshot()),canonical_bytes(c.snapshot()))
 
+    def test_refused_input_preserves_busy_participants(self):
+        world = create_town("town-refusal", 18)
+        actor = next(iter(world.persons))
+        world.town["busy_participants"] = [actor]
+        before = canonical_bytes(world.snapshot())
+        batch = [{"kind": "move", "actor": actor, "destination": world.persons[actor]["home"]},
+                 {"kind": "invalid", "actor": actor}]
+        with self.assertRaises(ValueError):
+            world.step(batch)
+        self.assertEqual(canonical_bytes(world.snapshot()), before)
+
+    def test_old_snapshot_requires_explicit_migration_and_preserves_contacts(self):
+        world = create_town("town-legacy", 18)
+        world.run(3)
+        snapshot = world.snapshot()
+        contacts = snapshot["environment"]["town"]["contacts"]
+        for people in contacts.values():
+            people.reverse()
+        snapshot["version"] = TownWorld.LEGACY_VERSION
+        with self.assertRaisesRegex(ValueError, "migrate_legacy"):
+            TownWorld.from_snapshot(snapshot)
+        restored = TownWorld.from_snapshot(snapshot, migrate_legacy=True)
+        self.assertEqual(restored.snapshot(), snapshot | {"version": TownWorld.VERSION})
+        self.assertEqual(snapshot["version"], TownWorld.LEGACY_VERSION)
+        world_from_snapshot = TownWorld.from_snapshot(restored.snapshot())
+        world_from_snapshot.step()
+        restored.step()
+        self.assertEqual(restored.snapshot(), world_from_snapshot.snapshot())
+
     def test_debt_and_object_transfer(self):
         w=create_town("town-debt",166)
         uid=next(u for u,p in w.persons.items() if w.profile(u)["work"]["active"] and p["age_years"]>=18)

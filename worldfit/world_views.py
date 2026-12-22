@@ -18,6 +18,7 @@ _VISIBLE = {
     "social_arrival": ("place",),
     "social_expected_return_missing": ("hour",),
     "social_care_missing": ("care_deficit_hours",),
+    "social_agenda_activity": ("schema_uid", "reservation", "offer", "site", "kind", "care_schema_uid"),
 }
 
 
@@ -73,3 +74,13 @@ def household_projection(world: SocialWorld, actor: str) -> dict:
         "leisure": {"status": "candidate", "dependency": "EXP-09A"},
         "notices": notices,
     })
+
+
+def shared_agenda_projection(binding: dict, actor: str) -> dict:
+    """Project bookings addressed to the actor from the authorized owner snapshot."""
+    fields = ("occurrence", "offer", "kind", "site", "start", "end", "status", "cost")
+    return {
+        "profile": "shared_reference",
+        "bookings": [{field: booking[field] for field in fields} for booking in binding["bookings"].values()
+                     if booking["actor"] == actor],
+    }

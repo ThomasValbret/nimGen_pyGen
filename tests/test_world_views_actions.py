@@ -4,14 +4,18 @@ from dataclasses import asdict, replace
 import json
 import os
 from pathlib import Path
+from shutil import copyfile
 from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
+import test_g5_shared_agenda as exp09a
 from test_world_ports import fixture, slot
 from worldfit._p08_store import state_hash
+from worldfit.shared_agenda import CANCEL, PARTICIPATE, RESERVE, STEP
 from worldfit.social_life import SocialWorld
-from worldfit.world_actions import HOUR_US, HOUSEHOLD, VIEW, WAIT, WorldActions
+from worldfit.world_actions import EmbodiedWorld, HOUR_US, HOUSEHOLD, VIEW, WAIT, WorldActions
 from worldfit.world_boundary import Authority, Interval, Refusal
 from worldfit.world_ports import Command, Permission, Port
 
@@ -80,8 +84,8 @@ def step(world, hour, action=WAIT, **payload):
     return commit(world, command(hour, action, **payload), ORIGIN + hour * HOUR_US)
 
 
-def witness(case, status, **data):
-    if path := os.environ.get("P11_HOUSEHOLD_EVIDENCE"):
+def witness(case, status, *, evidence_env="P11_HOUSEHOLD_EVIDENCE", **data):
+    if path := os.environ.get(evidence_env):
         with Path(path).open("a", encoding="utf-8") as out:
             print(json.dumps({"case": case, "status": status, **data}, sort_keys=True), file=out)
 
@@ -331,6 +335,216 @@ class WorldViewsActions(unittest.TestCase):
         self.assertEqual(notice["details"], {"hours": 4, "cost": 4 * baseline["social_parameters"]["childcare_cost_per_hour"],
                                              "until": 21})
         self.assertIsNone(arms["care"].view(KEY, SPOUSE, permission(SPOUSE))["childcare"]["last_own_booking_notice"])
+
+
+def compose_embodied(path, *, future_booking=False):
+    """Use EXP-09A's fixture and add ENGINE-03's explicit session grants."""
+    def create(path, *, world_uid, ports, authorities):
+        def grant(actor, uid, allowed, *, consent=False):
+            scope = [[action, exp09a.JURISDICTION, target] for action, target in allowed]
+            registry["rule"]["scope"].extend(scope)
+            for target in sorted({s[2] for s in scope}):
+                right = {"id": target, "subject": actor, "jurisdiction": exp09a.JURISDICTION,
+                         "status": "recognized", "start": 0, "end": exp09a.END}
+                if right not in registry["rights"]:
+                    registry["rights"].append(right)
+            registry["mandates"][uid] = {"principal": actor if consent else "fixture-registrar", "agent": actor,
+                "scope": scope, "parent": None, "root_authorized": True, "start": 0, "end": exp09a.END,
+                "source": "fixture:ENGINE-03:" + uid}
+
+        registry = next(p.state for p in ports if p.authority_key == exp09a.REGISTRY)
+        for actor in (exp09a.ACTOR, exp09a.SPOUSE, exp09a.OTHER):
+            grant(actor, "view:" + actor, [(VIEW, actor)])
+        grant(exp09a.ACTOR, "household-acts", [(WAIT, "foyer"), ("social.support", exp09a.SPOUSE),
+              ("social.ask", exp09a.SPOUSE), ("move", "studio")])
+        if future_booking:
+            offers = next(p.state["offers"] for p in ports if p.authority_key == exp09a.KEY)
+            offers["atelier"] = offers["bar"] | {"actor": exp09a.OTHER, "participants": [exp09a.OTHER],
+                "consents": {exp09a.OTHER: "consent:atelier"}, "start": 12, "end": 13, "site": "flat_a",
+                "cost": 0, "payee": None, "source": "fixture:ENGINE-03:atelier"}
+            grant(exp09a.OTHER, "consent:atelier", [(PARTICIPATE, "atelier")], consent=True)
+            grant(exp09a.OTHER, "atelier-acts", [(RESERVE, "atelier"), ("social.job_join", "studio")])
+        return EmbodiedWorld.create(path, world_uid=world_uid, ports=ports, authorities=authorities)
+
+    with patch.object(exp09a, "SharedAgenda", SimpleNamespace(create=create)):
+        return exp09a.compose(path)
+
+
+class EmbodiedWorldTests(unittest.TestCase):
+    def setUp(self):
+        directory = TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.root = Path(directory.name)
+        self.path = self.root / "shared.sqlite"
+
+    def open(self, **options):
+        world = compose_embodied(self.path, **options)
+        self.addCleanup(world.close)
+        return world
+
+    def witness(self, status, **data):
+        witness(self._testMethodName, status, evidence_env="P11_EMBODIED_EVIDENCE", **data)
+
+    @staticmethod
+    def permission(uid, version=0):
+        return Permission(exp09a.REGISTRY, version, uid, exp09a.JURISDICTION)
+
+    def view(self, world, actor=exp09a.ACTOR, **options):
+        return world.view(exp09a.KEY, actor, self.permission("view:" + actor), **options)
+
+    def request(self, world, uid, action, *, actor=exp09a.ACTOR, grant=None, **payload):
+        if grant is None:
+            grant = "acts" if action in {RESERVE, CANCEL, STEP} else "household-acts"
+        return Command(uid, exp09a.KEY, exp09a.KEY, world.read(exp09a.KEY)["version"], action, actor,
+                       payload, self.permission(grant))
+
+    @staticmethod
+    def binding(world):
+        return world.read(exp09a.KEY)["state"]
+
+    def advance_to(self, world, stop):
+        for hour in range(self.binding(world)["snapshot"]["tick"], stop):
+            commit(world, self.request(world, f"step:{hour}", STEP), hour * HOUR_US)
+
+    def test_household_act_and_booked_film_commit_in_one_hour(self):
+        world = self.open()
+        booked = commit(world, self.request(world, "film", RESERVE, offer="film"), 0)
+        self.advance_to(world, 19)
+        self.assertEqual(self.view(world)["agenda"]["bookings"][0]["status"], "reserved")
+        self.assertEqual(self.view(world, exp09a.SPOUSE)["agenda"]["bookings"], [])
+        self.assertFalse(any(n["type"] == "social_agenda_activity" for n in self.view(world)["notices"]))
+        tick = 19 * HOUR_US
+        before = world.head()
+        move = self.request(world, "leave", "move", destination="studio")
+        with self.assertRaisesRegex(Refusal, "execution_context_unavailable"):
+            commit(world, move, tick)
+        self.assertEqual(world.head(), before)
+        self.assertIsNone(world.receipt("leave"))
+        request = self.request(world, "support", "social.support", target=exp09a.SPOUSE, amount=20)
+        effect = commit(world, request, tick)
+        self.assertEqual(effect.authority, booked.authority)
+        self.assertEqual(world.head()[0], before[0] + 1)
+        self.assertEqual(effect.fact["activities"][0]["reservation"], booked.occurrence_uid)
+        self.assertIn("social.support", effect.fact["input_id"])
+        self.assertEqual(self.binding(world)["bookings"]["film"]["status"], "completed")
+        self.assertEqual(len([p for p in self.binding(world)["snapshot"]["pending"] if p["kind"] == "transfer"]), 1)
+        seen = {actor: [n for n in self.view(world, actor)["notices"] if n["type"] == "social_agenda_activity"]
+                for actor in (exp09a.ACTOR, exp09a.SPOUSE, exp09a.OTHER)}
+        self.assertEqual(seen[exp09a.ACTOR], seen[exp09a.SPOUSE])
+        self.assertEqual(seen[exp09a.ACTOR][0]["details"]["reservation"], "film")
+        self.assertEqual(seen[exp09a.OTHER], [])
+        self.assertEqual(world.observe(exp09a.OTHER, tick=tick), [])
+        self.assertEqual(world.notify(effect, tick=tick - 1), "not-due")
+        self.assertEqual(world.notify(effect, tick=tick), "received")
+        self.assertEqual(world.notify(effect, tick=tick), "duplicate")
+        after = world.head()
+        with EmbodiedWorld(self.path, expected_anchor=world.source_anchor) as reopened:
+            self.assertEqual(commit(reopened, request, tick), effect)
+            self.assertEqual(reopened.head(), after)
+        self.witness("shared_effect", before=before, after=after, refused_move=asdict(move),
+                     booking=receipt_data(booked), receipt=receipt_data(effect), audiences=seen,
+                     exact_replay=True, delivery=["not-due", "received", "duplicate"])
+
+    def test_shared_options_follow_free_cancellation_without_writes(self):
+        world = self.open()
+        commit(world, self.request(world, "film", RESERVE, offer="film"), 0)
+        commit(world, self.request(world, "call", RESERVE, offer="appel"), 0)
+
+        def options():
+            return self.view(world, requests=[self.request(world, uid, RESERVE, offer=offer)
+                for uid, offer in (("guard", "garde"), ("call2", "appel"))])["agenda"]["options"]
+
+        initial = world.head()
+        self.assertEqual(options(), {"admissible": [], "refused": {"guard": "person_conflict",
+                                                                 "call2": "person_conflict"}, "next": None})
+        self.assertEqual(world.head(), initial)
+        cancel = commit(world, self.request(world, "withdraw", CANCEL, reservation="film"), 0)
+        after = world.head()
+        with patch.object(SocialWorld, "step", side_effect=AssertionError("options advanced the world")), \
+                patch.object(SocialWorld, "_hash_int", side_effect=AssertionError("options made a draw")):
+            result = options()
+            self.assertEqual(options(), result)
+        self.assertEqual(result, {"admissible": ["guard"], "refused": {"call2": "person_conflict"}, "next": "guard"})
+        self.assertEqual(cancel.fact["money"]["net_cost"], 0)
+        self.assertEqual(world.head(), after)
+        commit(world, self.request(world, "bar", RESERVE, offer="bar"), 0)
+        paid = world.head()
+        with self.assertRaisesRegex(Refusal, "cancellation_terms_unbound"):
+            commit(world, self.request(world, "withdraw-paid", CANCEL, reservation="bar"), 0)
+        self.assertEqual(world.head(), paid)
+        self.witness("shared_options", cancellation=receipt_data(cancel), options=result,
+                     passive_head=after, paid_head=paid, paid_refusal="cancellation_terms_unbound")
+
+    def test_shared_view_requires_rights_on_actor_and_offers(self):
+        world = self.open()
+        before = world.head()
+        with self.assertRaisesRegex(Refusal, "permission_denied"):
+            world.view(exp09a.KEY, exp09a.ACTOR, self.permission("view:" + exp09a.SPOUSE))
+        film = self.request(world, "film", RESERVE, offer="film")
+        with self.assertRaisesRegex(Refusal, "foreign_options"):
+            self.view(world, exp09a.SPOUSE, requests=[film])
+        options = self.view(world, requests=[replace(film, permission=self.permission("view:" + exp09a.ACTOR))])
+        self.assertEqual(options["agenda"]["options"], {"admissible": [], "refused": {"film": "permission_denied"},
+                                                        "next": None})
+        self.assertEqual(options["agenda"]["bookings"], [])
+        self.assertEqual(world.head(), before)
+        self.witness("shared_access", head=before, foreign_view="permission_denied",
+                     foreign_options="foreign_options", preview=options["agenda"])
+
+    def test_new_work_cannot_displace_a_confirmed_booking(self):
+        world = self.open(future_booking=True)
+        actor = exp09a.OTHER
+        request = self.request(world, "atelier", RESERVE, actor=actor, grant="atelier-acts", offer="atelier")
+        booked = commit(world, request, 0)
+        before = world.head()
+        join = self.request(world, "job", "social.job_join", actor=actor, grant="atelier-acts")
+        with self.assertRaisesRegex(Refusal, "work_conflict"):
+            commit(world, join, 0)
+        view = self.view(world, actor)
+        self.assertFalse(view["work"]["schedule"]["active"])
+        self.assertEqual(self.binding(world)["snapshot"]["environment"]["social_life"]["jobs"]["studio"]["vacancies"], 1)
+        self.assertEqual(view["agenda"]["bookings"][0]["status"], "reserved")
+        self.assertEqual(world.head(), before)
+        self.witness("refused", code="work_conflict", command=asdict(join), booking=receipt_data(booked),
+                     before=before, after=world.head(), view=view)
+
+    def test_shared_policies_start_from_the_same_prefix(self):
+        with compose_embodied(self.path) as base:
+            self.advance_to(base, 19)
+            prefix, anchor = base.head(), base.source_anchor
+        arms = {}
+        for policy in ("wait", "support", "care", "renounce"):
+            path = self.root / (policy + ".sqlite")
+            copyfile(self.path, path)
+            with EmbodiedWorld(path, expected_anchor=anchor) as world:
+                self.assertEqual(world.head(), prefix)
+                tick = 19 * HOUR_US
+                before = self.binding(world)["snapshot"]
+                journal = []
+                if policy == "care":
+                    journal.append(commit(world, self.request(world, "guard", RESERVE, offer="garde"), tick))
+                if policy == "renounce":
+                    journal.append(commit(world, self.request(world, "film", RESERVE, offer="film"), tick))
+                    journal.append(commit(world, self.request(world, "withdraw", CANCEL, reservation="film"), tick))
+                command = (self.request(world, "step:19", "social.support", target=exp09a.SPOUSE, amount=20)
+                           if policy == "support" else self.request(world, "step:19", WAIT))
+                journal.append(commit(world, command, tick))
+                journal.append(commit(world, self.request(world, "step:20", WAIT), 20 * HOUR_US))
+                snapshot = self.binding(world)["snapshot"]
+                ledger = SocialWorld.from_snapshot(snapshot).conservation_report()
+                self.assertTrue(ledger["ok"])
+                arms[policy] = snapshot
+                self.witness("shared_pair", policy=policy, prefix=prefix, anchor=anchor, final_head=world.head(),
+                             before=before["accounts"], after=snapshot["accounts"],
+                             activities=snapshot["persons"][exp09a.ACTOR]["activity"]["time_spent"],
+                             care_deficit=snapshot["environment"]["social_life"]["care_deficit"], ledger=ledger,
+                             bookings=self.binding(world)["bookings"], receipts=list(map(receipt_data, journal)))
+        self.assertEqual(arms["wait"], arms["renounce"])
+        self.assertEqual(arms["support"]["accounts"][exp09a.ACTOR], arms["wait"]["accounts"][exp09a.ACTOR] - 20)
+        self.assertEqual(arms["support"]["accounts"][exp09a.SPOUSE], arms["wait"]["accounts"][exp09a.SPOUSE] + 20)
+        care = arms["care"]["persons"][exp09a.ACTOR]["activity"]["time_spent"]
+        wait = arms["wait"]["persons"][exp09a.ACTOR]["activity"]["time_spent"]
+        self.assertEqual(care["care"], wait.get("care", 0) + 1)
 
 
 if __name__ == "__main__":

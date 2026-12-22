@@ -26,7 +26,10 @@ class Handler(BaseHTTPRequestHandler):
 
     def local_host(self):
         port = self.server.server_port
-        if self.headers.get("Host") in (f"127.0.0.1:{port}", f"localhost:{port}"):
+        allowed = {f"127.0.0.1:{port}", f"localhost:{port}"}
+        if port == 80:
+            allowed.update(("127.0.0.1", "localhost"))
+        if self.headers.get("Host") in allowed:
             return True
         self.send({"reason": "Adresse de jeu inconnue."}, 421)
         return False

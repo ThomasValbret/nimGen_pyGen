@@ -4,6 +4,8 @@ Prototype Python de monde procédural **worldfit 0.3.0**, transféré le 14 déc
 
 ## Démarrage
 
+Pour jouer et reprendre le profil foyer de Lost Humanity, lancer `python -m worldfit play --db foyer.sqlite` depuis la racine du dépôt. [Démarrage, reprise et parcours navigateur](docs/integration/produit-v1/lancement.md).
+
 Avec Python 3.11 ou ultérieur, depuis la racine du dépôt :
 
 ```bash

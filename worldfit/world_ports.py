@@ -455,7 +455,11 @@ class WorldPorts:
     def _transition(self, state, command, tick):
         return _apply(state, command, tick, self.actions, self.payloads)
 
-    def __init__(self, path: str | Path, *, expected_anchor: str | None = None):
+    def __init__(self, path: str | Path, *, expected_anchor: str | None = None,
+                 boundary_deltas: bool = False):
+        # Both delta producers use the same P08 envelope. The writer may switch
+        # producers after reopening without changing any persisted payload.
+        self._boundary_deltas = boundary_deltas
         self._store = Store(path)
         try:
             self._store.verify_archive()
@@ -472,7 +476,10 @@ class WorldPorts:
 
     @classmethod
     def create(cls, path: str | Path, *, world_uid: str, authorities: Iterable[Authority],
-               ports: Iterable[Port]) -> "WorldPorts":
+               ports: Iterable[Port], checkpoint_period: int = 16,
+               boundary_deltas: bool = False) -> "WorldPorts":
+        if type(checkpoint_period) is not int or checkpoint_period < 1:
+            raise ValueError("invalid checkpoint period")
         _identifiers(world_uid)
         bindings = {}
         for authority in sorted(authorities, key=lambda a: (a.authority_key, a.validity.start)):
@@ -504,8 +511,8 @@ class WorldPorts:
         initial = {"profile": cls.profile, "time_profile": TIME_PROFILE, "world_uid": world_uid,
                    "authorities": bindings, "ports": indexed, "receipts": {},
                    "clock": {"tick": 0, "microstep": -1}}
-        Store(path, create=True, initial=initial).close()
-        return cls(path)
+        Store(path, create=True, initial=initial, period=checkpoint_period).close()
+        return cls(path, boundary_deltas=boundary_deltas)
 
     def close(self):
         self._store.close()
@@ -618,8 +625,14 @@ class WorldPorts:
                               "occurrence_uid": occurrence, "action": command["action"],
                               "version": version, "committed_at": committed.wire()},
                    "notice": {"id": occurrence, "due": tick}}
+        operations = None
+        if self._boundary_deltas and self._store.period != 1:
+            operations = [["set", ["clock"], after["clock"]],
+                          ["set", ["receipts", occurrence], after["receipts"][occurrence]]]
+            operations.extend(["set", ["ports", target], after["ports"][target]]
+                              for target in sorted(writes))
         try:
-            self._store.append(occurrence, before, after, tick, message, hook)
+            self._store.append(occurrence, before, after, tick, message, hook, operations=operations)
         except ValueError as exc:
             if str(exc) not in {"conflicting occurrence", "stale state or commit date"}:
                 raise
@@ -631,12 +644,16 @@ class WorldPorts:
             raise Refusal("snapshot_moved") from exc
         return _receipt(row)
 
-    def notify(self, receipt: Receipt, *, tick: int) -> str:
+    def notify(self, receipt: Receipt, *, tick: int,
+               hook: Callable[[str], None] = _no_fault) -> str:
         _tick(tick)
         row = self._store.restore()["receipts"].get(receipt.occurrence_uid)
         if row is None or _receipt(row["receipt"]) != receipt:
             raise Refusal("uncommitted_receipt")
-        return self._store.deliver(receipt.occurrence_uid, tick)
+        outcome = self._store.deliver(receipt.occurrence_uid, tick, hook)
+        if outcome != "not-due":
+            hook("after_acknowledgement")
+        return outcome
 
     def observe(self, actor_uid: str, *, tick: int) -> list[dict]:
         _identifiers(actor_uid)

@@ -13,7 +13,7 @@ from worldfit.world_circuits import WorldCircuits
 from worldfit.world_ports import Port
 
 
-def setup_world(path, loss=0):
+def setup_world(path, loss=0, **storage):
     base, owners = fixture()
     registry = base[2].state
     registry["rule"]["scope"].extend([["dispatch", "J", "o1"], ["enroll", "J", "agenda"],
@@ -29,7 +29,8 @@ def setup_world(path, loss=0):
     )
     ports = tuple(replace(p, state=market.open_book(10, 2)) if p.kind == "F" else p for p in base)
     bindings = tuple(Authority(p.authority_key, p.kind, "fixture:P09", Interval(0, 100)) for p in extra)
-    return WorldCircuits.create(path, world_uid="P11", authorities=owners + bindings, ports=ports + extra)
+    return WorldCircuits.create(path, world_uid="P11", authorities=owners + bindings,
+                                ports=ports + extra, **storage)
 
 
 SHIP = command("shipment", "F", 1, "ship", {"order": "o1", "transport": "cargo",

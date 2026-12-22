@@ -335,7 +335,7 @@ class GameWorld:
                 raise ValueError("Unknown input kind: " + kind)
         return {**deepcopy(action), "kind": kind, "tick": tick, **({"actor": actor} if actor is not None else {})}
 
-    def schedule_inputs(self, actions):
+    def _prepare_inputs(self, actions):
         validated = [self.validate_input(a) for a in actions]
         existing = {a["id"] for a in self.scheduled_inputs} | set(self._applied_ids)
         new = []
@@ -348,6 +348,10 @@ class GameWorld:
                 raise ValueError("Duplicate input id: " + str(a["id"]))
             existing.add(a["id"])
             new.append(a)
+        return new, next_seq
+
+    def schedule_inputs(self, actions):
+        new, next_seq = self._prepare_inputs(actions)
         self._input_seq = next_seq
         self.scheduled_inputs.extend(new)
         self.scheduled_inputs.sort(key=lambda a: (a["tick"], a["id"]))

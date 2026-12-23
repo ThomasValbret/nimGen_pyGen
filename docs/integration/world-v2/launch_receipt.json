@@ -1,0 +1,94 @@
+{
+  "schema": "LH.world-v2.launch.v1",
+  "date": "2026-12-23",
+  "status": "FIRST_ADDITIVE_TOOLS_TESTED_NOT_FULL_INTEGRATION",
+  "base_product_sha": "1ca9de4fce2f3517d44e7e5e545f4776da7e8e09",
+  "proposed_branch": "integration/world-corpus-v2-2026-12-23",
+  "scope": {
+    "runtime_laws_changed": false,
+    "first_lot": [
+      "read_only_git_provenance_index",
+      "read_only_snapshot_observatory"
+    ],
+    "semantic_reconciliation": "STARTED_FROM_EXISTING_SOURCES_NOT_COMPLETE",
+    "six_layer_integration": "NOT_IMPLEMENTED_BY_THIS_LOT",
+    "gameplay": "NOT_EVALUATED"
+  },
+  "tests": {
+    "total": 30,
+    "git_fixture_tests": 11,
+    "observer_unit_tests": 16,
+    "historical_socialworld_tests": 3,
+    "passed": 30,
+    "observed_trajectory_hours": 6,
+    "product_full_suite": "NOT_RUN",
+    "browser": {
+      "chromium": "144.0.7559.96",
+      "transport": "set_content_owned_html",
+      "file_navigation": "NOT_VALIDATED_ENVIRONMENT_BLOCK",
+      "checks": [
+        {
+          "viewport": "desktop",
+          "large_integer": "EXACT_TEXT",
+          "search": "PASS",
+          "pointer": "PASS",
+          "lexical_references": "PASS",
+          "source_download": "BYTE_IDENTICAL",
+          "js_errors": [],
+          "external_requests": [],
+          "dialogs": []
+        },
+        {
+          "viewport": "mobile",
+          "large_integer": "EXACT_TEXT",
+          "search": "PASS",
+          "pointer": "PASS",
+          "lexical_references": "PASS",
+          "source_download": "BYTE_IDENTICAL",
+          "js_errors": [],
+          "external_requests": [],
+          "dialogs": []
+        }
+      ]
+    }
+  },
+  "execution_environment": {
+    "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "git": "git version 2.47.3"
+  },
+  "historical_input": {
+    "archive_name": "G2_v2_nimGen_pyGen_94fd654.zip",
+    "archive_sha256": "89a923a97fb6a51ef62c071b4a46555bb935918a4ad85628f069825953941f91",
+    "declared_ref": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+    "historical_social_life_blob": "6da1e2e6207a3628618c1cd3654e0fe4aea61574",
+    "snapshot_sha256": "a1e6b6cabf1e2855880d9c3ce233d1b605f794b4a5d94de0576c84b07bcdf3ac",
+    "persons": 6,
+    "nodes": 4975,
+    "scalar_values": 3791,
+    "snapshot_version": "individual-social-life-prototype-1"
+  },
+  "tested_files_sha256": {
+    "worldfit/observatory.py": "a026e6a1da7f5d540c1c1a373d773198eaa99b77a9647a28a0765f036cd82e58",
+    "tools/world_corpus_inventory.py": "a88c3526b1bcb517ab123202538f86191fd46caee7872f744ccc79e73cd0a2c0",
+    "tests/test_world_observatory.py": "6cd08d181080f84bdfef63d017a106d5226c12eb148e615c39c468587cf86666",
+    "tests/test_world_observatory_integration.py": "ce36868168c05e842f224b14818e084fe9bf0b9841ab9452dfa58d59e2ead185",
+    "tests/test_world_corpus_inventory.py": "b5d45831c5e7fbf03ea6a7ba5ed23a3e05d744b94c8f7e05ac9d146e7d8d4cfd",
+    "tests/browser_world_observatory.py": "1cd225c7b09698dc759809d3eadcf89694ff268144ef456b5ab9e39345de3859"
+  },
+  "tested_files_git_blob": {
+    "worldfit/observatory.py": "c759dc04c0be771de092a3dbb1fb7212985ae048",
+    "tools/world_corpus_inventory.py": "2208de8b95479723bbb0dfed1277fce585cce5df",
+    "tests/test_world_observatory.py": "d158e25bbbdfed91f4225d2b6396b4f1f31e951f",
+    "tests/test_world_observatory_integration.py": "25c4c9154390a8e3da08c8f4a167814384823607",
+    "tests/test_world_corpus_inventory.py": "bf3932b14c16229e53ef7c01f9e98f485793111e",
+    "tests/browser_world_observatory.py": "5b587c672844b79069b5473168a830cf3323063c"
+  },
+  "limitations": [
+    "No authenticated local clone of the current product; git network resolution failed.",
+    "Git inventory tested on real temporary repositories, not run across all project branches in this environment.",
+    "Full source and private Notion corpus coverage remains open.",
+    "Browser generated HTML rendered in memory; file navigation was blocked by managed browser policy.",
+    "No player projection, six-layer observer, new world dynamics or automatic background executor is claimed."
+  ]
+}

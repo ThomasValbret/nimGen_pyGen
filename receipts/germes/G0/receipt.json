@@ -1,0 +1,159 @@
+{
+  "G1_G6": "NOT_STARTED",
+  "base_branch": "lh-germes-integration",
+  "branch": "lh-germes-G0",
+  "code_commit": "41b501311c7208bc758ce8d23420280806cc3f42",
+  "code_files": {
+    "audit_monde.py": {
+      "bytes": 165,
+      "git_blob": "b48a6e65a3027da7a1d0286e1f4f602fc985316b",
+      "sha256": "0bdaab6e35bd4c5672b6167ed1beb7412ce0dfe7fe5c8b5a94f6dd52f74d1588"
+    },
+    "germfit/README.md": {
+      "bytes": 1375,
+      "git_blob": "0c6924b8a5063d9255bf623131a19d96786e278e",
+      "sha256": "5c3981e45959d44d34e6c59b593d49c8fbc68aeae9e71e4ea8cdf07d889b31ce"
+    },
+    "germfit/__init__.py": {
+      "bytes": 80,
+      "git_blob": "f6bff8d129b222527cf268c2cf1e2b497d897f4b",
+      "sha256": "9300b2b5463aac0824572ce3cc59af8ddd71152867d897a6c6b5eb3a7cf0263b"
+    },
+    "germfit/__main__.py": {
+      "bytes": 81,
+      "git_blob": "3e968ad4c7055750e3ec6115574f8f5f394efe3b",
+      "sha256": "abd4ad7c590ab190521abf8814432e2875a9d754e8a9d29d07172530eadb88d3"
+    },
+    "germfit/audit.py": {
+      "bytes": 10332,
+      "git_blob": "0d6dff67d19efb65232d3ee83a9fac931ba0875e",
+      "sha256": "ac5213981205a83fe8c279d7b74feb728cac5611b430cb523d3e9756407ea954"
+    },
+    "tests/test_germes_g0.py": {
+      "bytes": 8316,
+      "git_blob": "f790acbd2189a399d6cd0fd8c4b5b525d4eb7db3",
+      "sha256": "0cc6afa76999e7c97b6cc3c08daa6b8f474b0eab31afb2a5ce8e4a018650f603"
+    }
+  },
+  "code_tree": "a6795950b0f425ba3858acb8856262c48462c004",
+  "core_sources_unchanged": true,
+  "environment": {
+    "python": "3.13.5",
+    "python_3_11_runtime_executed": false,
+    "python_3_11_syntax_checked": true,
+    "site_packages_disabled": true
+  },
+  "evidence_container": {
+    "bytes": 7209,
+    "members": [
+      "admission.json",
+      "g0_tests.log",
+      "legacy_tests.log",
+      "legacy_verification.json"
+    ],
+    "path": "evidence.zip",
+    "restore_command": "python -m zipfile -e receipts/germes/G0/evidence.zip germes-G0-evidence",
+    "sha256": "ee29f9261222a59d1df08bb30686be237bed1086d4131a41c6c079619bf66a1d"
+  },
+  "evidence_files": {
+    "admission.json": {
+      "bytes": 5152,
+      "location": "evidence.zip!admission.json",
+      "sha256": "fcf53b53689a55321ead4dd7e447857e89121b20dc328aabb84845ea32589755"
+    },
+    "chronicle.jsonl": {
+      "bytes": 1143,
+      "location": "chronicle.jsonl",
+      "sha256": "dc4825bd63b86be1aa10b44599b21fc807ae59570a3055d73ffc51dda5474219"
+    },
+    "g0_tests.log": {
+      "bytes": 2487,
+      "location": "evidence.zip!g0_tests.log",
+      "sha256": "fa53121c0ad7900cc56d8ec609064f435b6c77d37575eace64cddc01607711a8"
+    },
+    "legacy_tests.log": {
+      "bytes": 14708,
+      "location": "evidence.zip!legacy_tests.log",
+      "sha256": "bccc8a8d92da23cb2c3a90e7703a82dcf94a0c5572060eee34fc9fad4a3e0c5a"
+    },
+    "legacy_verification.json": {
+      "bytes": 3321,
+      "location": "evidence.zip!legacy_verification.json",
+      "sha256": "dc1f8aeca7aeb8d49b43300b48839da54116c379c89b0ea091d968fefdc4a798"
+    }
+  },
+  "germes_demos": "NOT_DELIVERED",
+  "historical_135_test_suite": "NOT_RERUN_AS_A_FULL_SUITE",
+  "historical_campaign": {
+    "checks_passed_historical": 20,
+    "checks_total_historical": 20,
+    "execution": "REUSED_NOT_RERUN",
+    "source": "results/social/release/campaign/campaign.json",
+    "source_mismatches": [],
+    "source_sha256": "7f4254cc7aa8ea6caf0aa31e819326df9f0bf4ccc34b2a85bdd1babde27da46d",
+    "status": "KEEP"
+  },
+  "human_fun": "NOT_TESTED",
+  "instructions_version": "0.0.6",
+  "integration_bootstrap_commit": "fa4a057c0089f581cd1d315954aedb3e5e2c248c",
+  "legacy_game_tests": {
+    "errors": 0,
+    "failures": 0,
+    "full_historical_workshop_included": false,
+    "log": "legacy_tests.log",
+    "passed": 88,
+    "run": 88,
+    "skipped": 0
+  },
+  "limits": [
+    "No browser or town integration executed in this delivery.",
+    "New source tree and raw receipts are published; G0 is not a playable release.",
+    "No gameplay, human enjoyment or full-world certification inferred from tests."
+  ],
+  "local_remote_code_tree_equal": true,
+  "main_modified": false,
+  "new_smoke": {
+    "checks": {
+      "checkpoint_roundtrip": true,
+      "continuation_equal": true,
+      "read_is_passive": true,
+      "world_invariants": true
+    },
+    "final_state_sha256": "08f474dd50c9ab49df801296da98a22371e72341e7f13b7dbaaa2bce4059a3f8",
+    "fixture": "INHERITED_SOCIAL_HOUSEHOLD_WITHOUT_INITIAL_INPUTS",
+    "initial_state_sha256": "f233775f04da7edf9e6f564f00013104589d91661a23159df35a485c1e141519",
+    "scope": "SYNTHETIC_COMPATIBILITY_NOT_GERME_GAMEPLAY",
+    "seed": "germes-g0-admission",
+    "simulated_ticks": 1,
+    "status": "PASS"
+  },
+  "new_tests": {
+    "errors": 0,
+    "failures": 0,
+    "log": "g0_tests.log",
+    "passed": 20,
+    "run": 20,
+    "skipped": 0
+  },
+  "open_gates": [
+    "P07_ENGINE03_WORLD_BOUNDARY_INTEGRATION_NOT_EXECUTED",
+    "TOWN_166_BROWSER_SQLITE_INTEGRATION_NOT_EXECUTED",
+    "GERMES_CONTRACT_PROGRAM_ROBOTS_NOT_IMPLEMENTED",
+    "HUMAN_PLAYTEST_NOT_RUN"
+  ],
+  "plan": "https://app.notion.com/p/44070f92670b8163b401df1a775ce9c2",
+  "published_performance_measurements": "NOT_RERUN",
+  "qualification": "G0_PARTIAL",
+  "reference_commit": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29",
+  "reference_tree": "bddc84fcaa8809e6c60ca6a33408b52606d9ab38",
+  "register_33_modified": false,
+  "schema": "germes-G0-admission-publication-1",
+  "session_date": "2026-12-24",
+  "source_reconstruction": {
+    "archive": "G2_v2_nimGen_pyGen_94fd654.zip",
+    "archive_sha256": "89a923a97fb6a51ef62c071b4a46555bb935918a4ad85628f069825953941f91",
+    "complete_worktree_verified": true,
+    "git_history_reconstructed": false,
+    "legacy_files_checked": 238
+  }
+}

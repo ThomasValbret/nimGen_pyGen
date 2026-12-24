@@ -1,0 +1,748 @@
+{
+  "schema_version": 1,
+  "task": "INT-02",
+  "repository": "ThomasValbret/nimGen_pyGen",
+  "status": "READY_FOR_PRODUCT",
+  "consumed_plan": {
+    "branch": "audit/product-selection-v1",
+    "commit": "b4a6f7c77ef58ace11e41e6f17b5f186b6bc0a9d",
+    "path": "docs/integration/produit-v1/integration_plan.json",
+    "sha256": "0cf8e0915f5bb9de84e9639eb2e2171f759006e55bb894421c44ababc406804e"
+  },
+  "base_sha": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29",
+  "pinned_sources": {
+    "audit/lh-impl-P11-ENGINE-00-v1": "247f159925ceb5580f72d96f09c116f49b7ad8a7",
+    "audit/lh-impl-P11-ENGINE-01-v1": "6e7de2d4e9dc362142926db4a9a338eafb815977",
+    "audit/lh-impl-P11-ENGINE-02-v1": "56495500d10a96e55eb1a3aec86676d25e330a04",
+    "audit/lh-impl-P11-ENGINE-03-v1": "4fabe26bc29c7af2a2c9163d06a1fdada9440dc0",
+    "audit/lh-impl-P11-ENGINE-04-v1": "09dbebf3216edc0887b8977e2fe21d064315df49",
+    "audit/lh-impl-P11-ENGINE-05-v1": "d0dd0a5c00853dd88b7257f7288e6cdc6241a419",
+    "audit/lh-impl-P11-EXP-01-v1": "b23209d1699d70e33691209813e8b2e94b0268e5",
+    "audit/lh-impl-P11-EXP-02-v1": "3dce1a9264d1b8b8930aba0cec66e47ed682cfe6",
+    "audit/lh-impl-P11-EXP-03-v1": "d4e53f73bdda728e363bd8960d642da347c22e33",
+    "audit/lh-impl-P11-EXP-04-v1": "e6bed936b3421c3c6732e7c87e4ad95023c71d47",
+    "audit/lh-impl-P11-EXP-05-v1": "862d64c547b8cf0de33545d362e3a0c7a60c1a71",
+    "audit/lh-impl-P11-EXP-06-v1": "ddced7a42055224655dd494c1215618f2f1b5f83",
+    "audit/lh-impl-P11-EXP-07-v1": "3eb262cd118947e3305a91eb1f88a8396dddb62d",
+    "audit/lh-impl-P11-EXP-08-v1": "511e5639f1caf9f715363856b1fc06da7bc04b40",
+    "audit/lh-impl-P11-EXP-09A-v1": "03e1f9fe9c87514b40c72d53ed116f46448f1dc1",
+    "audit/lh-impl-P11-IMP-01-v1": "acf5a2650b10df81959686cf73ca3d0b0ff07104",
+    "audit/lh-impl-P11-IMP-02-v1": "79b38ee9c9e4484543bb5e8a6bd291afb6e6fadf",
+    "audit/lh-impl-P11-META-01-v1": "00c9fabb3fb8f773d9603af86c5ab45123f4faa3",
+    "audit/lh-impl-P11-META-02-v1": "df89772fefa153514335cd018df6933a45f020b6",
+    "audit/lh-impl-P11-SEL-01-v1": "ab546d823cad9442b7f0ae1dc48b1616a59d35b4",
+    "audit/lh-run-P05-J-integration-v1-2026-12-18": "45e3160ad9150a6cc13e38a496fcdda0c208414d",
+    "audit/lh-run-P05-J-integration-v1-verification-2026-12-19": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+    "audit/lh-run-P06-EXP-05-v1-2026-12-21": "fa588817f949f78b1bb0461a5248350ce5be6c07",
+    "audit/lh-run-P06-v1-2026-12-18-production": "67754e5ec315bcc160043956ded2169b82761628",
+    "audit/lh-run-P06-v2-2026-12-19": "13af7527701d9631759e9b4001c3ad802fedf6ab",
+    "audit/lh-run-P06-v2-complement-2026-12-20": "81b95cdca2a53bf78a5e12c87621cfccbac3c9d5",
+    "audit/lh-run-P07-EXP-01-v1-2026-12-21": "db7a3280da4c66b059a2ab37dd3884eab50bb31d",
+    "audit/lh-run-P07-EXP-09-v1-2026-12-21": "0cdfd8f7adc15a1d8b4b454d1fc0dd569bbc9b88",
+    "audit/lh-run-P07-v1-2026-12-18-preflight": "6a8c051cee12e54097439087290ceeec4b0db51d",
+    "audit/lh-run-P07-v1-2026-12-18-production": "65ee4663a7357cd3e5dab042fee6814010727201",
+    "audit/lh-run-P07-v1-2026-12-19-qualification": "e5f50af606d9afde8b4d6b6c6d0f6533011f11c5",
+    "audit/lh-run-P07-v2-consolidation-2026-12-20": "0dc70931f74758664d29ddd1b7a507c589bfb422",
+    "audit/lh-run-P07-v2-reprise-codex-2026-12-20": "fbc61186086e2ac2f96e385be7e7a15631e17f28",
+    "audit/lh-run-P08-v1-2026-12-18": "0ebdec19490e712d6ba10abae07168f561ba487d",
+    "audit/lh-run-P08-v2-2026-12-19": "f03a36b607c3efd380147104cb0ae470e6391ff9",
+    "audit/lh-run-P08-v2-verification-2026-12-19": "eb6d22b5770553a0585dac032b0dd1ff97376705",
+    "audit/lh-run-P11-v1-2026-12-21": "d001dfc5dcea3b9fc9e65d136f21263cba75c64e",
+    "audit/p02-2026-12-15": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+    "audit/p03-r-2026-12-15": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+    "main": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29",
+    "prototype/ville-procedurale-166": "a6fd2a52bf7d727f0f4f1e5680a5f7d0d5b7b0fb"
+  },
+  "candidate_branch": "integration/lost-humanity-int02",
+  "product_branch": "product/lost-humanity",
+  "expected_product_sha_before_promotion": null,
+  "validated_selected_tree": "e7599aa9e9979be8b39e1aafbfc3568b2b56a6d7",
+  "tested_code_commit": "76f1ba00786eab46367008c104914bfd4dd210cc",
+  "tested_code_tree": "27ae17930510449cc1bbb59a6e772f28d984f9a0",
+  "test_distribution": "Archive source neuve du commit testé, sans métadonnées Git ni PYTHONPATH",
+  "operations": [
+    {
+      "lot": "L0",
+      "source": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29",
+      "operation": "ALREADY_INCLUDED",
+      "paths": [
+        "worldfit/",
+        "data/",
+        "recipes/",
+        "artifacts/",
+        "results/",
+        "tests/",
+        "pyproject.toml"
+      ],
+      "commit": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29"
+    },
+    {
+      "lot": "L1",
+      "source": "c6778e03d633a8924319a2f84072b36ecf859644",
+      "operation": "CHERRY_PICK",
+      "paths": [
+        "worldfit/town_rules.py"
+      ],
+      "commit": "fc05e9ea4ee190a86c22b00f88cb8e9d87421709"
+    },
+    {
+      "lot": "L1",
+      "source": "cd623fa804f2332c387043b68e27e6d668b13e99",
+      "operation": "CHERRY_PICK",
+      "paths": [
+        "worldfit/town_life.py"
+      ],
+      "commit": "ab2ba574c2bfe23c1dfe9c625a483ac3075ceb9e"
+    },
+    {
+      "lot": "L1",
+      "source": "08fdae56773875c3e7435592bf67add27721a795",
+      "operation": "CHERRY_PICK",
+      "paths": [
+        "worldfit/town_rules.py"
+      ],
+      "commit": "8274487d74da09907a939f3c060a09f7618b6d9c"
+    },
+    {
+      "lot": "L1",
+      "source": "c4a54f4a215db0cb0a104ae6c0d05fd564606934",
+      "operation": "CHERRY_PICK",
+      "paths": [
+        "worldfit/town_life.py"
+      ],
+      "commit": "9bc6ecce1382a0898fd0eeb09a8d2dc7435c9a12"
+    },
+    {
+      "lot": "L1",
+      "source": "1f9d9da1d22118b33f86b8c110af2ccd91de8bf7",
+      "operation": "CHERRY_PICK",
+      "paths": [
+        "worldfit/cli.py"
+      ],
+      "commit": "88207703fbc8a73560adebdf197f10a423676a07"
+    },
+    {
+      "lot": "L1",
+      "source": "576e920a3b1db0a341a1612f58a81d26109325f4",
+      "operation": "CHERRY_PICK",
+      "paths": [
+        "tests/test_town_life.py"
+      ],
+      "commit": "1f8653b07303e92e61c31779b74cb70fd9d08d34"
+    },
+    {
+      "lot": "L1",
+      "source": "45fef6ef0a95fe5a51fdf267416949db8192821a",
+      "operation": "CHERRY_PICK",
+      "paths": [
+        "worldfit/town_life.py"
+      ],
+      "commit": "235edbd54b1383b7f98f5f1626c6f65b4f833b2e"
+    },
+    {
+      "lot": "L1",
+      "source": "f50640fe9a9c1b63337cf4d57c3a6a4cabd333bd",
+      "operation": "CHERRY_PICK",
+      "paths": [
+        "worldfit/town_life.py"
+      ],
+      "commit": "fb61f24fa92477d062f061e44c6f334d77b4bfca"
+    },
+    {
+      "lot": "L1",
+      "source": "556db897595b0a3a3fb6bc264881c3cce04975b3",
+      "operation": "CHERRY_PICK",
+      "paths": [
+        "docs/ville_procedurale_166.md"
+      ],
+      "commit": "ade1fdfa1a0de34533985ff980d0561e84813b96"
+    },
+    {
+      "lot": "L2",
+      "source": "a15dae4a4cb1728dab02306093e2a5e1055e9e83",
+      "operation": "CHERRY_PICK",
+      "paths": [
+        "worldfit/game_core.py"
+      ],
+      "commit": "f22e9dc2f5fc79433b4bde6af2cef7752179d09b"
+    },
+    {
+      "lot": "L2",
+      "source": "37f54e36f62cab252bdab70dc6412a61b0d87fd5",
+      "operation": "CHERRY_PICK",
+      "paths": [
+        "worldfit/game_links.py"
+      ],
+      "commit": "c0da0ad538e58d86106b47bc5bcbecb2a7eb5f6f"
+    },
+    {
+      "lot": "L2",
+      "source": "bfc1468fc7ad2a6a3abff4a6013a67619ded1c1f",
+      "operation": "CHERRY_PICK",
+      "paths": [
+        "worldfit/social_life.py"
+      ],
+      "commit": "c04266889044d2044e46e1420be9d5f10ea5e949"
+    },
+    {
+      "lot": "L2",
+      "source": "a6fd2a52bf7d727f0f4f1e5680a5f7d0d5b7b0fb",
+      "operation": "CHERRY_PICK",
+      "paths": [
+        "worldfit/town_life.py"
+      ],
+      "commit": "13aa0625d8c4fa8edd60b6720f433f51ea31ba21"
+    },
+    {
+      "lot": "L3",
+      "source": "57e9fa3d0abf7067e42357efa1aae7baf589d8d4",
+      "operation": "EXTRACT",
+      "paths": [
+        "tests/test_world_boundary.py",
+        "worldfit/_p08_store.py",
+        "worldfit/world_boundary.py"
+      ],
+      "patch": "L3-01-57e9fa3d0abf7067e42357efa1aae7baf589d8d4.patch",
+      "patch_sha256": "c8887130e2fb6b4cddfbd0083c0847362b638dae032d42ae8c5fdd6f946bd2ad",
+      "justification": "Réservations atomiques, versions, journal SQLite, présence, fret, règlement et pratique attestée. Périmètre exact INT-01.",
+      "commit": "74af720be5d374b185a0512dec166e6d7b9ae463"
+    },
+    {
+      "lot": "L3",
+      "source": "edb2bc59ecd53e7fdb9642699e89e36d824185f3",
+      "operation": "EXTRACT",
+      "paths": [
+        "tests/test_world_ports.py",
+        "worldfit/_p05j_d.py",
+        "worldfit/_p05j_e.py",
+        "worldfit/_p05j_g.py",
+        "worldfit/_p05j_h.py",
+        "worldfit/_p05j_market_fixture.py",
+        "worldfit/world_ports.py"
+      ],
+      "patch": "L3-02-edb2bc59ecd53e7fdb9642699e89e36d824185f3.patch",
+      "patch_sha256": "7b231b9cf047f4f61555e8405f1c408e5ff729bbca40ee803ede619ed3963a23",
+      "justification": "Réservations atomiques, versions, journal SQLite, présence, fret, règlement et pratique attestée. Périmètre exact INT-01.",
+      "commit": "6eb4fced492f27ea4bc76192757bc9a8921fd07c"
+    },
+    {
+      "lot": "L3",
+      "source": "e2cf7e93aa136444fcc18cf364b2e124a7c9d260",
+      "operation": "EXTRACT",
+      "paths": [
+        "tests/test_world_circuits.py",
+        "worldfit/world_circuits.py",
+        "worldfit/world_ports.py"
+      ],
+      "patch": "L3-03-e2cf7e93aa136444fcc18cf364b2e124a7c9d260.patch",
+      "patch_sha256": "b091772abf525fcf376e5b98b528098f812cf3c472d793c6bb1bd653bec2c941",
+      "justification": "Réservations atomiques, versions, journal SQLite, présence, fret, règlement et pratique attestée. Périmètre exact INT-01.",
+      "commit": "5d008f68e31af5a97e72127bc7566ed18716c454"
+    },
+    {
+      "lot": "L4",
+      "source": "022012ab03fe6880af4cb3a17d672bda7b7a3279",
+      "operation": "EXTRACT",
+      "paths": [
+        "tests/test_g5_shared_agenda.py",
+        "worldfit/shared_agenda.py",
+        "worldfit/social_life.py"
+      ],
+      "patch": "L4-01-022012ab03fe6880af4cb3a17d672bda7b7a3279.patch",
+      "patch_sha256": "36ddc2eb49d8e0b04baab2ab22cecd8c6643b46f3343c1719771a3253a30a938",
+      "justification": "Offres, consentements, agenda et actes directs sur un propriétaire D.social et un seul journal. Périmètre exact INT-01.",
+      "commit": "5cc3b0f564117bd0b9cd5ff317957527b30d6a52"
+    },
+    {
+      "lot": "L4",
+      "source": "541106e517494702061de5de1a0e1d63f6b5e701",
+      "operation": "EXTRACT",
+      "paths": [
+        "tests/test_world_views_actions.py",
+        "worldfit/world_actions.py",
+        "worldfit/world_views.py"
+      ],
+      "patch": "L4-02-541106e517494702061de5de1a0e1d63f6b5e701.patch",
+      "patch_sha256": "1ab257a0cd41f1aeb3a9ef87a50336141e710a3be6d4608e37a7c445b4acf7a6",
+      "justification": "Offres, consentements, agenda et actes directs sur un propriétaire D.social et un seul journal. Périmètre exact INT-01.",
+      "commit": "d28f83dab2fc93c159bb82d3c3f33623d0b1d4d7"
+    },
+    {
+      "lot": "L4",
+      "source": "04b733b97251726b5d9d349ad8c6178afc278577",
+      "operation": "EXTRACT",
+      "paths": [
+        "tests/test_world_views_actions.py",
+        "worldfit/shared_agenda.py",
+        "worldfit/world_actions.py",
+        "worldfit/world_views.py"
+      ],
+      "patch": "L4-03-04b733b97251726b5d9d349ad8c6178afc278577.patch",
+      "patch_sha256": "8854135f49384f8cadda7042172d364e81088c8c6f55909de106aa6d737d4fbf",
+      "justification": "Offres, consentements, agenda et actes directs sur un propriétaire D.social et un seul journal. Périmètre exact INT-01.",
+      "commit": "7abf5149368980bebd71f6f7c9f4e7754cb82585"
+    },
+    {
+      "lot": "L5",
+      "source": "3a8845311c0c69e365e92c36d8814ceedb34961d",
+      "operation": "EXTRACT",
+      "paths": [
+        "tests/test_g5_employment.py",
+        "worldfit/game_core.py",
+        "worldfit/social_life.py"
+      ],
+      "patch": "L5-01-3a8845311c0c69e365e92c36d8814ceedb34961d.patch",
+      "patch_sha256": "78e359c6db9e57a3f53c47269e658fca51c203fb2f339e276f800252290422cd",
+      "justification": "Refus atomique de l’emploi disputé sans politique et profils de reprise P08 testables. Périmètre exact INT-01.",
+      "commit": "16b31db217e0d79b1624a7259df652a40e878f56"
+    },
+    {
+      "lot": "L5",
+      "source": "9efd68dc64a8a73a7827ad55e28b8a2867857ed0",
+      "operation": "EXTRACT",
+      "paths": [
+        "tests/test_g5_storage_profiles.py",
+        "tests/test_world_circuits.py",
+        "worldfit/world_ports.py",
+        "audit/implementation/storage_profiles/campaign.py"
+      ],
+      "patch": "L5-02-9efd68dc64a8a73a7827ad55e28b8a2867857ed0.patch",
+      "patch_sha256": "7e067c22262836d1f14298a85eb908faf6d9dab69f3d53eb67ef7df903cd0f09",
+      "justification": "Refus atomique de l’emploi disputé sans politique et profils de reprise P08 testables. Périmètre exact INT-01.",
+      "commit": "98e5429b0d3d0877bafeb94a4a6084de242f7ca7"
+    },
+    {
+      "lot": "L6",
+      "source": "77194e70463f83af76131789e9cd3523cbcdaba3",
+      "operation": "EXTRACT",
+      "paths": [
+        "tests/test_g5_civil_sequence.py",
+        "worldfit/civil_sequence.py",
+        "audit/implementation/civil_sequence/contracts.json"
+      ],
+      "patch": "L6-01-77194e70463f83af76131789e9cd3523cbcdaba3.patch",
+      "patch_sha256": "eb4465373fd3c2b1c760aaaf6c54f3f1d1aba6bf1783678a843095ae648d8268",
+      "justification": "Codec civil, juridiction, avis causal, mobilité et continuité du logement/service sous décision attestée. Périmètre exact INT-01.",
+      "commit": "6099bbdcc1f62ddff984c4142ad946ac82b28080"
+    },
+    {
+      "lot": "L6",
+      "source": "a77c9cf37a2b4bff650e7ac74b6f8bfe2ec20819",
+      "operation": "EXTRACT",
+      "paths": [
+        "tests/test_g5_civil_jurisdiction.py",
+        "worldfit/_p05g_jurisdiction.py",
+        "worldfit/civil_jurisdiction.py"
+      ],
+      "patch": "L6-02-a77c9cf37a2b4bff650e7ac74b6f8bfe2ec20819.patch",
+      "patch_sha256": "d1d9504159d6931a9c85bb1b125fd1fff7275e1ba135f60fa5f475d55016a9ed",
+      "justification": "Codec civil, juridiction, avis causal, mobilité et continuité du logement/service sous décision attestée. Périmètre exact INT-01.",
+      "commit": "96783de547d8de4d29fbe17e2b862cf0c836090b"
+    },
+    {
+      "lot": "L6",
+      "source": "b347ba3eb09c17545db5eae656b6d56dd4bf0d23",
+      "operation": "EXTRACT",
+      "paths": [
+        "tests/test_g5_civil_return.py",
+        "worldfit/_p05j_civil_return.py",
+        "worldfit/civil_return.py",
+        "audit/implementation/civil_return/source-prefix.json"
+      ],
+      "patch": "L6-03-b347ba3eb09c17545db5eae656b6d56dd4bf0d23.patch",
+      "patch_sha256": "3f75bfd3c4f3b38626239c96ba21021f733fd2ee099d1aea5188e7ce5c979c8c",
+      "justification": "Codec civil, juridiction, avis causal, mobilité et continuité du logement/service sous décision attestée. Périmètre exact INT-01.",
+      "commit": "6b94421b36dc7de3b5eb1cafc38279c514debd0e"
+    },
+    {
+      "lot": "L6",
+      "source": "e97a16b63911ef94657cc96ca3e01ea878ad669d",
+      "operation": "EXTRACT",
+      "paths": [
+        "tests/test_g5_mobility_presence.py",
+        "worldfit/mobility_presence.py"
+      ],
+      "patch": "L6-04-e97a16b63911ef94657cc96ca3e01ea878ad669d.patch",
+      "patch_sha256": "690b5246d58f664e5ca4a02ffb43e5a1f9b51cb88f8c39de1ae37642226427c9",
+      "justification": "Codec civil, juridiction, avis causal, mobilité et continuité du logement/service sous décision attestée. Périmètre exact INT-01.",
+      "commit": "4270f9480ccd72daadcd4e0b4a5a3a42f359e32a"
+    },
+    {
+      "lot": "L6",
+      "source": "ad18b310455b37f2ab95d71038157dcdd9d2eea2",
+      "operation": "EXTRACT",
+      "paths": [
+        "tests/test_g5_world_services.py",
+        "worldfit/world_services.py"
+      ],
+      "patch": "L6-05-ad18b310455b37f2ab95d71038157dcdd9d2eea2.patch",
+      "patch_sha256": "6a40f948e8f9fa648fb8cd8395fa5ad8ce9c391099ac919042c7e73714d5a791",
+      "justification": "Codec civil, juridiction, avis causal, mobilité et continuité du logement/service sous décision attestée. Périmètre exact INT-01.",
+      "commit": "1f33d3dfbfb33cf0cc2c02fc54a17249b2f47fd1"
+    },
+    {
+      "lot": "L6",
+      "source": "710424a802b99353a3198cfdc98d14de869b6c3d",
+      "operation": "EXTRACT",
+      "paths": [
+        "tests/test_world_services.py",
+        "worldfit/institutional_services.py"
+      ],
+      "patch": "L6-06-710424a802b99353a3198cfdc98d14de869b6c3d.patch",
+      "patch_sha256": "06fd70e016de3eaf8d425d9578664127a36bba7b56d7f0adf70c5f8995e2114b",
+      "justification": "Codec civil, juridiction, avis causal, mobilité et continuité du logement/service sous décision attestée. Périmètre exact INT-01.",
+      "commit": "bfa58aee1fb9acd40c9fac5b1a1113cc1d0280af"
+    },
+    {
+      "lot": "L7",
+      "source": "0dc70931f74758664d29ddd1b7a507c589bfb422",
+      "operation": "EXTRACT",
+      "paths": [
+        "audit/evidence/lh-run-P07-v2-consolidation-2026-12-20/scripts/agenda.py",
+        "audit/evidence/lh-run-P07-v2-consolidation-2026-12-20/scripts/p07_delta.py",
+        "audit/evidence/lh-run-P07-v2-consolidation-2026-12-20/evidence/upstream/p05j_d.py"
+      ],
+      "patch": "L7-01-0dc70931f74758664d29ddd1b7a507c589bfb422.patch",
+      "patch_sha256": "4300cee92905f58079a159f45af0f467186e9ff51eec69e54072f576f6ce7d7e",
+      "justification": "Interface locale, menus, instrumentation à la demande, compatibilité de sauvegarde et vérification navigateur. Périmètre exact INT-01.",
+      "commit": "862d7880ae1d42bf40d9d4a47f8c6258aa270cff"
+    },
+    {
+      "lot": "L7",
+      "source": "f8477a12b9518357c5ae4ef288c96a924601e55a",
+      "operation": "EXTRACT",
+      "paths": [
+        "audit/evidence/lh-run-P07-v2-reprise-codex-2026-12-20/scripts/prototype.py",
+        "audit/evidence/lh-run-P07-v2-reprise-codex-2026-12-20/scripts/session.py",
+        "audit/evidence/lh-run-P07-v2-reprise-codex-2026-12-20/scripts/telemetry.py",
+        "audit/evidence/lh-run-P07-v2-reprise-codex-2026-12-20/scripts/instruments.py",
+        "audit/evidence/lh-run-P07-v2-reprise-codex-2026-12-20/scripts/verify.py",
+        "audit/evidence/lh-run-P07-v2-reprise-codex-2026-12-20/ui/prototype.html",
+        "audit/evidence/lh-run-P07-v2-reprise-codex-2026-12-20/evidence/preregistration.json"
+      ],
+      "patch": "L7-02-f8477a12b9518357c5ae4ef288c96a924601e55a.patch",
+      "patch_sha256": "73f756c1f2eaada7772818f58d40058e9e74839d9d4eacb93d768e4e7fe4dea4",
+      "justification": "Interface locale, menus, instrumentation à la demande, compatibilité de sauvegarde et vérification navigateur. Périmètre exact INT-01.",
+      "commit": "2b40a53ac5996b640d45fcab41305cc2176692d9"
+    }
+  ],
+  "extraction_archive": {
+    "path": "extractions.tar.gz",
+    "sha256": "0bab7aca70f731f11aa04453b19b897ee0a3d3c2a5b905ef6d70f4fdd00ff077"
+  },
+  "corrections": [
+    {
+      "id": "RAC-01",
+      "commit": "e9024c3c6077d3089d4f826f41131244fc649232",
+      "outcome": "Profil joueur v1, même D.social, interface locale, ancre, tête et audience vérifiées à la reprise."
+    },
+    {
+      "id": "RAC-02",
+      "commit": "927883546832fd1eaede6bac99f172fb1912a7d3",
+      "outcome": "Refus avant mutation urbaine, sérialisation des contacts stabilisée, migration ancienne explicite."
+    },
+    {
+      "id": "RAC-03",
+      "commit": "76f1ba00786eab46367008c104914bfd4dd210cc",
+      "outcome": "Distribution source documentée et validée sans réseau. Format wheel hors distribution."
+    }
+  ],
+  "toolchain": {
+    "python": "3.12.14",
+    "sqlite": "3.53.1",
+    "chromium": "156.0.8078.79",
+    "git": "2.56.1"
+  },
+  "lot_tests": [
+    {
+      "lot": "L0",
+      "command": "python -B -m unittest discover -s tests -v",
+      "exit_code": 0,
+      "seconds": 9.06,
+      "log": "L0-01.log",
+      "tested_commit": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29"
+    },
+    {
+      "lot": "L0",
+      "command": "python -B data/catalogue/verify_regeneration.py --registry data/catalogue/registre_individu_arbitre.json --report \"$OUT/catalogue.json\"",
+      "exit_code": 0,
+      "seconds": 0.25,
+      "log": "L0-02.log",
+      "tested_commit": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29"
+    },
+    {
+      "lot": "L0",
+      "command": "python -B -m worldfit chronicle --seed int01 --days 2 --output \"$OUT/chronicle\"",
+      "exit_code": 0,
+      "seconds": 0.25,
+      "log": "L0-03.log",
+      "tested_commit": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29"
+    },
+    {
+      "lot": "L2",
+      "command": "python -B -m unittest discover -s tests -v",
+      "exit_code": 0,
+      "seconds": 98.49,
+      "log": "L2-01.log",
+      "tested_commit": "13aa0625d8c4fa8edd60b6720f433f51ea31ba21"
+    },
+    {
+      "lot": "L2",
+      "command": "python -B -m unittest discover -s tests -p \"test_town_life.py\" -v",
+      "exit_code": 0,
+      "seconds": 90.59,
+      "log": "L2-02.log",
+      "tested_commit": "13aa0625d8c4fa8edd60b6720f433f51ea31ba21"
+    },
+    {
+      "lot": "L2",
+      "command": "python -B -m worldfit town --seed town-a --population 166 --days 2 --output \"$OUT/town-2d\"",
+      "exit_code": 0,
+      "seconds": 57.71,
+      "log": "L2-03.log",
+      "tested_commit": "13aa0625d8c4fa8edd60b6720f433f51ea31ba21"
+    },
+    {
+      "lot": "L3",
+      "command": "python -B -m unittest discover -s tests -p \"test_world_boundary.py\" -v",
+      "exit_code": 0,
+      "seconds": 0.74,
+      "log": "L3-01.log",
+      "tested_commit": "5d008f68e31af5a97e72127bc7566ed18716c454"
+    },
+    {
+      "lot": "L3",
+      "command": "python -B -m unittest discover -s tests -p \"test_world_ports.py\" -v",
+      "exit_code": 0,
+      "seconds": 0.46,
+      "log": "L3-02.log",
+      "tested_commit": "5d008f68e31af5a97e72127bc7566ed18716c454"
+    },
+    {
+      "lot": "L3",
+      "command": "python -B -m unittest discover -s tests -p \"test_world_circuits.py\" -v",
+      "exit_code": 0,
+      "seconds": 0.64,
+      "log": "L3-03.log",
+      "tested_commit": "5d008f68e31af5a97e72127bc7566ed18716c454"
+    },
+    {
+      "lot": "L4",
+      "command": "python -B -m unittest discover -s tests -p \"test_g5_shared_agenda.py\" -v",
+      "exit_code": 0,
+      "seconds": 24.55,
+      "log": "L4-01.log",
+      "tested_commit": "7abf5149368980bebd71f6f7c9f4e7754cb82585"
+    },
+    {
+      "lot": "L4",
+      "command": "python -B -m unittest discover -s tests -p \"test_world_views_actions.py\" -v",
+      "exit_code": 0,
+      "seconds": 37.84,
+      "log": "L4-02.log",
+      "tested_commit": "7abf5149368980bebd71f6f7c9f4e7754cb82585"
+    },
+    {
+      "lot": "L5",
+      "command": "python -B -m unittest discover -s tests -p \"test_g5_employment.py\" -v",
+      "exit_code": 0,
+      "seconds": 0.6,
+      "log": "L5-01.log",
+      "tested_commit": "98e5429b0d3d0877bafeb94a4a6084de242f7ca7"
+    },
+    {
+      "lot": "L5",
+      "command": "python -B -m unittest discover -s tests -p \"test_g5_storage_profiles.py\" -v",
+      "exit_code": 0,
+      "seconds": 15.0,
+      "log": "L5-02.log",
+      "tested_commit": "98e5429b0d3d0877bafeb94a4a6084de242f7ca7"
+    },
+    {
+      "lot": "L6",
+      "command": "python -B -m unittest discover -s tests -p \"test_g5_civil*.py\" -v",
+      "exit_code": 0,
+      "seconds": 0.63,
+      "log": "L6-01.log",
+      "tested_commit": "bfa58aee1fb9acd40c9fac5b1a1113cc1d0280af"
+    },
+    {
+      "lot": "L6",
+      "command": "python -B -m unittest discover -s tests -p \"test_g5_mobility_presence.py\" -v",
+      "exit_code": 0,
+      "seconds": 0.91,
+      "log": "L6-02.log",
+      "tested_commit": "bfa58aee1fb9acd40c9fac5b1a1113cc1d0280af"
+    },
+    {
+      "lot": "L6",
+      "command": "python -B -m unittest discover -s tests -p \"test_g5_world_services.py\" -v",
+      "exit_code": 0,
+      "seconds": 27.1,
+      "log": "L6-03.log",
+      "tested_commit": "bfa58aee1fb9acd40c9fac5b1a1113cc1d0280af"
+    },
+    {
+      "lot": "L6",
+      "command": "python -B -m unittest discover -s tests -p \"test_world_services.py\" -v",
+      "exit_code": 0,
+      "seconds": 40.98,
+      "log": "L6-04.log",
+      "tested_commit": "bfa58aee1fb9acd40c9fac5b1a1113cc1d0280af"
+    },
+    {
+      "lot": "L7",
+      "command": "mkdir \"$OUT/p08-module\"",
+      "exit_code": 0,
+      "seconds": 0.0,
+      "log": "L7-01.log",
+      "tested_commit": "2b40a53ac5996b640d45fcab41305cc2176692d9"
+    },
+    {
+      "lot": "L7",
+      "command": "cp worldfit/_p08_store.py \"$OUT/p08-module/store.py\"",
+      "exit_code": 0,
+      "seconds": 0.0,
+      "log": "L7-02.log",
+      "tested_commit": "2b40a53ac5996b640d45fcab41305cc2176692d9"
+    },
+    {
+      "lot": "L7",
+      "command": "test \"$(git hash-object \"$OUT/p08-module/store.py\")\" = e1434be024f0bb1c7b308ae30ab4bb631bbd54df",
+      "exit_code": 0,
+      "seconds": 0.0,
+      "log": "L7-03.log",
+      "tested_commit": "2b40a53ac5996b640d45fcab41305cc2176692d9"
+    },
+    {
+      "lot": "L7",
+      "command": "python -B audit/evidence/lh-run-P07-v2-reprise-codex-2026-12-20/scripts/verify.py --base \"$MAIN_WT\" --v2 audit/evidence/lh-run-P07-v2-consolidation-2026-12-20 --p08 \"$OUT/p08-module\" --out \"$OUT/p07-frozen\"",
+      "exit_code": 0,
+      "seconds": 5.87,
+      "log": "L7-04.log",
+      "tested_commit": "2b40a53ac5996b640d45fcab41305cc2176692d9"
+    },
+    {
+      "lot": "L7",
+      "command": "python -B audit/evidence/lh-run-P07-v2-reprise-codex-2026-12-20/scripts/verify.py --base . --v2 audit/evidence/lh-run-P07-v2-consolidation-2026-12-20 --p08 \"$OUT/p08-module\" --out \"$OUT/p07-current\"",
+      "exit_code": 0,
+      "seconds": 5.44,
+      "log": "L7-05.log",
+      "tested_commit": "2b40a53ac5996b640d45fcab41305cc2176692d9"
+    }
+  ],
+  "release_tests": {
+    "unittest": {
+      "command": "python -B -m unittest discover -s tests -v",
+      "passed": 255,
+      "seconds": 266.433
+    },
+    "browser": {
+      "status": "PASS",
+      "browser": "156.0.8078.79",
+      "desktop": [
+        1280,
+        900
+      ],
+      "mobile": [
+        390,
+        844
+      ],
+      "passive_reads_neutral": true,
+      "overlap_refused": true,
+      "conflicting_move_immutable": true,
+      "resumed_hour": 20,
+      "completion_hour": 21,
+      "executions": 2,
+      "elapsed_seconds": 22.15
+    },
+    "town": {
+      "tick": 48,
+      "population": 166,
+      "alive": 166,
+      "routes": 725,
+      "trade_counts": {
+        "buy": 21,
+        "window_shop": 20
+      },
+      "appointments": {
+        "completed": 8,
+        "missed": 5,
+        "accepted": 10
+      },
+      "conservation": {
+        "energy_kj": {
+          "initial": 282580200,
+          "current": 280948576,
+          "external": 0,
+          "sink": 1631624,
+          "residual": 0
+        },
+        "medicine_doses": {
+          "initial": 80,
+          "current": 80,
+          "external": 0,
+          "sink": 0,
+          "residual": 0
+        },
+        "money_tokens": {
+          "initial": 2523741,
+          "current": 2523741,
+          "external": 0,
+          "sink": 0,
+          "residual": 0
+        },
+        "water_ml": {
+          "initial": 126126800,
+          "current": 125349861,
+          "external": 0,
+          "sink": 776939,
+          "residual": 0
+        },
+        "debt": {
+          "residual": 0,
+          "open_principal": 0
+        },
+        "ok": true
+      },
+      "elapsed_seconds": 61.22,
+      "maximum_rss_kib": 1605144
+    },
+    "household_horizon": {
+      "status": "PASS",
+      "hours": 72,
+      "ended": true,
+      "restored": true,
+      "elapsed_seconds": 99.92,
+      "maximum_rss_kib": 30684,
+      "database_bytes": 7323648
+    },
+    "cross_process_town": {
+      "population": 18,
+      "hours": 24,
+      "pythonhashseed_values": [
+        1,
+        2
+      ],
+      "initial_sha256": "d62632ad2f1e17f2f5d577d6ae42822adca71dd2e57d46ba33c1323173398a5c",
+      "final_sha256": "85d63eeeb0b973b9edcbe4ec92018660e4c5d6f0e8f3f12fa901e7b3d6d99b9c"
+    },
+    "historical_uids": 158,
+    "catalogue_regenerated_files": 8,
+    "historical_chronicle_diff": "identical",
+    "test_log": "essais-int02.log"
+  },
+  "tested_launch_command": "python -m worldfit play --db parties/foyer.sqlite",
+  "tested_resume_command": "python -m worldfit play --db parties/foyer.sqlite --resume",
+  "human_playtest": {
+    "status": "NOT_EVALUATED",
+    "participants": 0
+  },
+  "open": [
+    "Jonctions foyer-ville et foyer-services institutionnels",
+    "Histoire annuelle dans une partie jouée",
+    "Performances urbaines au-delà du scénario testé",
+    "Paquet wheel autonome",
+    "Jouabilité humaine et qualification scientifique générale"
+  ]
+}

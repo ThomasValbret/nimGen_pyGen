@@ -45,6 +45,15 @@ def main(argv=None):
     chronicle.add_argument('--parameters',help='Paramètres sociaux de jeu JSON ou @fichier')
     chronicle.add_argument('--actions',default='[]',help='Interventions JSON ou @fichier')
     chronicle.add_argument('--output',default='results/social/manual')
+    town=sub.add_parser('town',help='Simuler une ville procédurale avec économie, objets, relations et déplacements')
+    town.add_argument('--seed',default='town-a');town.add_argument('--population',type=int,default=166)
+    town.add_argument('--days',type=int,default=30);town.add_argument('--output',default='results/town/manual')
+    town.add_argument('--actions',default='[]');town.add_argument('--parameters')
+    play = sub.add_parser('play', help='Jouer dans un foyer et reprendre une sauvegarde locale')
+    play.add_argument('--db', required=True, help='Fichier SQLite de la partie')
+    play.add_argument('--seed', default='foyer-a', help='Graine du foyer')
+    play.add_argument('--port', type=int, default=8765, help='Port local (0 pour un port libre)')
+    play.add_argument('--resume', action='store_true', help='Reprendre avec la graine enregistrée')
     args=p.parse_args(argv)
     if args.command=='run':
         from .pipeline import run
@@ -102,3 +111,15 @@ def main(argv=None):
             parameters=json_argument(args.parameters) if args.parameters else None)
         print(json.dumps(result,ensure_ascii=False,indent=2))
 
+
+    elif args.command=='town':
+        from .town_life import simulate_town
+        result=simulate_town(args.output,seed=args.seed,population=args.population,days=args.days,
+            actions=json_argument(args.actions),
+            parameters=json_argument(args.parameters) if args.parameters else None)
+        print(json.dumps(result,ensure_ascii=False,indent=2))
+    elif args.command == 'play':
+        from .play import launch
+        if not 0 <= args.port <= 65535:
+            p.error('--port doit être compris entre 0 et 65535')
+        launch(args.db, args.seed, args.port, args.resume)

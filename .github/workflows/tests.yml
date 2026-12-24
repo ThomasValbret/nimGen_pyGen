@@ -1,0 +1,48 @@
+name: Tests
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  suite:
+    name: Suite Python ${{ matrix.python }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Installer les dépendances
+        run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Lancer la suite complète
+        run: python -B -m unittest discover -s tests -v
+
+  parcours:
+    name: Parcours navigateur et ville
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Installer Playwright
+        run: python -m pip install playwright==1.66.1
+      - name: Jouer, fermer et reprendre une partie
+        run: python -B tests/browser_product.py --chromium "$(command -v google-chrome)" --out "$RUNNER_TEMP/navigateur"
+      - name: Simuler la ville de 166 habitants pendant 48 h
+        run: python -B -m worldfit town --seed town-a --population 166 --days 2 --output "$RUNNER_TEMP/ville"
+      - name: Afficher le bilan de la ville
+        run: cat "$RUNNER_TEMP/ville/summary.json"

@@ -1,0 +1,49 @@
+{
+  "profile": "LH.product.household.v1",
+  "actor": "person-0000",
+  "horizon_hours": 72,
+  "title": "Une journée ordinaire",
+  "places": {
+    "family_home": "Maison",
+    "studio": "Atelier",
+    "transit": "En route"
+  },
+  "actions": {
+    "work": {"label": "Aller à l’atelier", "action": "move", "payload": {"destination": "studio"}},
+    "home": {"label": "Rentrer à la maison", "action": "move", "payload": {"destination": "family_home"}},
+    "ask": {"label": "Demander l’heure de retour", "action": "social.ask", "payload": {"target": "person-0001"}},
+    "support": {"label": "Soutenir un proche · 12 jetons", "action": "social.support", "payload": {"target": "person-0001", "amount": 12}}
+  },
+  "resources": {"album": 2, "table": 3},
+  "offers": {
+    "album": {
+      "label": "Feuilleter un album",
+      "start": 19,
+      "end": 21,
+      "site": "family_home",
+      "resource": "album",
+      "cost": 0,
+      "payee": null,
+      "cancellation_source": "household-v1:album:annulation-gratuite",
+      "assents": {
+        "person-0000": "household-v1:accord-initial:album:person-0000",
+        "person-0001": "household-v1:accord-initial:album:person-0001"
+      }
+    },
+    "table": {
+      "label": "Jouer à la table",
+      "start": 19,
+      "end": 20,
+      "site": "family_home",
+      "resource": "table",
+      "cost": 0,
+      "payee": null,
+      "cancellation_source": "household-v1:table:annulation-gratuite",
+      "assents": {
+        "person-0000": "household-v1:accord-initial:table:person-0000",
+        "person-0001": "household-v1:accord-initial:table:person-0001",
+        "person-0004": "household-v1:accord-initial:table:person-0004"
+      }
+    }
+  }
+}

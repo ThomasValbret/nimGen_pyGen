@@ -1,0 +1,1356 @@
+{
+  "schema_version": 1,
+  "task": "INT-01",
+  "repository": "ThomasValbret/nimGen_pyGen",
+  "status": "READY_FOR_INTEGRATION",
+  "snapshot_at_utc": "2026-12-22T20:54:00Z",
+  "base_ref": "refs/heads/main",
+  "base_sha": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29",
+  "product_branch": "product/lost-humanity",
+  "expected_product_sha": null,
+  "documentation_branch": "audit/product-selection-v1",
+  "source_snapshot": "sources.csv",
+  "pinned_sources": {
+    "audit/lh-impl-P11-ENGINE-00-v1": "247f159925ceb5580f72d96f09c116f49b7ad8a7",
+    "audit/lh-impl-P11-ENGINE-01-v1": "6e7de2d4e9dc362142926db4a9a338eafb815977",
+    "audit/lh-impl-P11-ENGINE-02-v1": "56495500d10a96e55eb1a3aec86676d25e330a04",
+    "audit/lh-impl-P11-ENGINE-03-v1": "4fabe26bc29c7af2a2c9163d06a1fdada9440dc0",
+    "audit/lh-impl-P11-ENGINE-04-v1": "09dbebf3216edc0887b8977e2fe21d064315df49",
+    "audit/lh-impl-P11-ENGINE-05-v1": "d0dd0a5c00853dd88b7257f7288e6cdc6241a419",
+    "audit/lh-impl-P11-EXP-01-v1": "b23209d1699d70e33691209813e8b2e94b0268e5",
+    "audit/lh-impl-P11-EXP-02-v1": "3dce1a9264d1b8b8930aba0cec66e47ed682cfe6",
+    "audit/lh-impl-P11-EXP-03-v1": "d4e53f73bdda728e363bd8960d642da347c22e33",
+    "audit/lh-impl-P11-EXP-04-v1": "e6bed936b3421c3c6732e7c87e4ad95023c71d47",
+    "audit/lh-impl-P11-EXP-05-v1": "862d64c547b8cf0de33545d362e3a0c7a60c1a71",
+    "audit/lh-impl-P11-EXP-06-v1": "ddced7a42055224655dd494c1215618f2f1b5f83",
+    "audit/lh-impl-P11-EXP-07-v1": "3eb262cd118947e3305a91eb1f88a8396dddb62d",
+    "audit/lh-impl-P11-EXP-08-v1": "511e5639f1caf9f715363856b1fc06da7bc04b40",
+    "audit/lh-impl-P11-EXP-09A-v1": "03e1f9fe9c87514b40c72d53ed116f46448f1dc1",
+    "audit/lh-impl-P11-IMP-01-v1": "acf5a2650b10df81959686cf73ca3d0b0ff07104",
+    "audit/lh-impl-P11-IMP-02-v1": "79b38ee9c9e4484543bb5e8a6bd291afb6e6fadf",
+    "audit/lh-impl-P11-META-01-v1": "00c9fabb3fb8f773d9603af86c5ab45123f4faa3",
+    "audit/lh-impl-P11-META-02-v1": "df89772fefa153514335cd018df6933a45f020b6",
+    "audit/lh-impl-P11-SEL-01-v1": "ab546d823cad9442b7f0ae1dc48b1616a59d35b4",
+    "audit/lh-run-P05-J-integration-v1-2026-12-18": "45e3160ad9150a6cc13e38a496fcdda0c208414d",
+    "audit/lh-run-P05-J-integration-v1-verification-2026-12-19": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+    "audit/lh-run-P06-EXP-05-v1-2026-12-21": "fa588817f949f78b1bb0461a5248350ce5be6c07",
+    "audit/lh-run-P06-v1-2026-12-18-production": "67754e5ec315bcc160043956ded2169b82761628",
+    "audit/lh-run-P06-v2-2026-12-19": "13af7527701d9631759e9b4001c3ad802fedf6ab",
+    "audit/lh-run-P06-v2-complement-2026-12-20": "81b95cdca2a53bf78a5e12c87621cfccbac3c9d5",
+    "audit/lh-run-P07-EXP-01-v1-2026-12-21": "db7a3280da4c66b059a2ab37dd3884eab50bb31d",
+    "audit/lh-run-P07-EXP-09-v1-2026-12-21": "0cdfd8f7adc15a1d8b4b454d1fc0dd569bbc9b88",
+    "audit/lh-run-P07-v1-2026-12-18-preflight": "6a8c051cee12e54097439087290ceeec4b0db51d",
+    "audit/lh-run-P07-v1-2026-12-18-production": "65ee4663a7357cd3e5dab042fee6814010727201",
+    "audit/lh-run-P07-v1-2026-12-19-qualification": "e5f50af606d9afde8b4d6b6c6d0f6533011f11c5",
+    "audit/lh-run-P07-v2-consolidation-2026-12-20": "0dc70931f74758664d29ddd1b7a507c589bfb422",
+    "audit/lh-run-P07-v2-reprise-codex-2026-12-20": "fbc61186086e2ac2f96e385be7e7a15631e17f28",
+    "audit/lh-run-P08-v1-2026-12-18": "0ebdec19490e712d6ba10abae07168f561ba487d",
+    "audit/lh-run-P08-v2-2026-12-19": "f03a36b607c3efd380147104cb0ae470e6391ff9",
+    "audit/lh-run-P08-v2-verification-2026-12-19": "eb6d22b5770553a0585dac032b0dd1ff97376705",
+    "audit/lh-run-P11-v1-2026-12-21": "d001dfc5dcea3b9fc9e65d136f21263cba75c64e",
+    "audit/p02-2026-12-15": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+    "audit/p03-r-2026-12-15": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+    "main": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29",
+    "prototype/ville-procedurale-166": "a6fd2a52bf7d727f0f4f1e5680a5f7d0d5b7b0fb"
+  },
+  "source_preflight": [
+    "Vérifier le dépôt et un statut propre dans un worktree détaché créé depuis base_sha.",
+    "git ls-remote --heads origin refs/heads/product/lost-humanity",
+    "Une sortie non vide impose une pause et une comparaison avec la nouvelle tête. Avec une sortie vide et un code 0, préparer la branche produit au SHA fixé lors de l’intégration autorisée.",
+    "Vérifier git cat-file -e SHA^{commit} pour chaque source. Utiliser uniquement les SHA complets et consigner arbre et origine de chaque lot.",
+    "Définir OUT sur un dossier neuf hors du checkout de test, TMPDIR sur un sous-dossier neuf de OUT, MAIN_WT sur un checkout détaché de base_sha. Les commandes de suite supposent Python 3.11+, les dépendances de pyproject.toml installées et Chromium/Playwright pour P07."
+  ],
+  "operation_templates": {
+    "CHERRY_PICK": "git cherry-pick -x \"$SHA\"",
+    "EXTRACT": [
+      "set -o pipefail",
+      "git diff --binary --full-index \"$SHA^\" \"$SHA\" -- \"${PATHS[@]}\" | git apply --check --index",
+      "git diff --binary --full-index \"$SHA^\" \"$SHA\" -- \"${PATHS[@]}\" | git apply --index",
+      "Comparer git diff --cached --name-only avec paths, puis git commit -m \"INT-02: intégrer les chemins sélectionnés de $SHA\"."
+    ],
+    "extraction_scope": "Chaque EXTRACT prend tous les hunks des chemins littéraux donnés au parent immédiat du commit. Le blanc final du fichier session.py est conservé au blob historique."
+  },
+  "expected_selected_tree": "e7599aa9e9979be8b39e1aafbfc3568b2b56a6d7",
+  "ordered_batches": [
+    {
+      "id": "L0",
+      "title": "Base et héritage",
+      "depends_on": [],
+      "stage": "importable_now",
+      "operations": [
+        {
+          "operation": "ALREADY_INCLUDED",
+          "sha": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29",
+          "paths": [
+            "worldfit/",
+            "data/",
+            "recipes/",
+            "artifacts/",
+            "results/",
+            "tests/",
+            "pyproject.toml"
+          ]
+        }
+      ],
+      "capability": "Noyaux individuel et social, CLI, chroniques, catalogue et preuves historiques.",
+      "symbols": [
+        "GameWorld",
+        "SocialWorld",
+        "advance_links",
+        "canonical_bytes"
+      ],
+      "test_commands": [
+        "python -B -m unittest discover -s tests -v",
+        "python -B data/catalogue/verify_regeneration.py --registry data/catalogue/registre_individu_arbitre.json --report \"$OUT/catalogue.json\"",
+        "python -B -m worldfit chronicle --seed int01 --days 2 --output \"$OUT/chronicle\""
+      ],
+      "acceptance": "135 tests de référence, huit artefacts de compilation et 158 identifiants historiques uniques dans chaque registre attendu.",
+      "stop_if": "Une fiche, un UID, un artefact historique ou un test de référence change sans explication.",
+      "activation": "Entrées CLI historiques maintenues."
+    },
+    {
+      "id": "L1",
+      "title": "Génération urbaine, économie locale et CLI",
+      "depends_on": [
+        "L0"
+      ],
+      "stage": "importable_now",
+      "operations": [
+        {
+          "operation": "CHERRY_PICK",
+          "sha": "c6778e03d633a8924319a2f84072b36ecf859644",
+          "paths": [
+            "worldfit/town_rules.py"
+          ]
+        },
+        {
+          "operation": "CHERRY_PICK",
+          "sha": "cd623fa804f2332c387043b68e27e6d668b13e99",
+          "paths": [
+            "worldfit/town_life.py"
+          ]
+        },
+        {
+          "operation": "CHERRY_PICK",
+          "sha": "08fdae56773875c3e7435592bf67add27721a795",
+          "paths": [
+            "worldfit/town_rules.py"
+          ]
+        },
+        {
+          "operation": "CHERRY_PICK",
+          "sha": "c4a54f4a215db0cb0a104ae6c0d05fd564606934",
+          "paths": [
+            "worldfit/town_life.py"
+          ]
+        },
+        {
+          "operation": "CHERRY_PICK",
+          "sha": "1f9d9da1d22118b33f86b8c110af2ccd91de8bf7",
+          "paths": [
+            "worldfit/cli.py"
+          ]
+        },
+        {
+          "operation": "CHERRY_PICK",
+          "sha": "576e920a3b1db0a341a1612f58a81d26109325f4",
+          "paths": [
+            "tests/test_town_life.py"
+          ]
+        },
+        {
+          "operation": "CHERRY_PICK",
+          "sha": "45fef6ef0a95fe5a51fdf267416949db8192821a",
+          "paths": [
+            "worldfit/town_life.py"
+          ]
+        },
+        {
+          "operation": "CHERRY_PICK",
+          "sha": "f50640fe9a9c1b63337cf4d57c3a6a4cabd333bd",
+          "paths": [
+            "worldfit/town_life.py"
+          ]
+        },
+        {
+          "operation": "CHERRY_PICK",
+          "sha": "556db897595b0a3a3fb6bc264881c3cce04975b3",
+          "paths": [
+            "docs/ville_procedurale_166.md"
+          ]
+        }
+      ],
+      "capability": "Foyers, métiers, routes, marchés et actifs avec tests propres au mode.",
+      "symbols": [
+        "town_rules.generate",
+        "TownWorld",
+        "simulate_town"
+      ],
+      "test_commands": [],
+      "acceptance": "Contrôler l’arbre de ce préfixe et évaluer son comportement après L2.",
+      "stop_if": "Un patch diverge du chemin d’origine ou réintroduit le workflow historique.",
+      "activation": "Introduire le mode explicite town, expérience autonome."
+    },
+    {
+      "id": "L2",
+      "title": "Corrections urbaines et réemploi du noyau",
+      "depends_on": [
+        "L1"
+      ],
+      "stage": "importable_now",
+      "operations": [
+        {
+          "operation": "CHERRY_PICK",
+          "sha": "a15dae4a4cb1728dab02306093e2a5e1055e9e83",
+          "paths": [
+            "worldfit/game_core.py"
+          ]
+        },
+        {
+          "operation": "CHERRY_PICK",
+          "sha": "37f54e36f62cab252bdab70dc6412a61b0d87fd5",
+          "paths": [
+            "worldfit/game_links.py"
+          ]
+        },
+        {
+          "operation": "CHERRY_PICK",
+          "sha": "bfc1468fc7ad2a6a3abff4a6013a67619ded1c1f",
+          "paths": [
+            "worldfit/social_life.py"
+          ]
+        },
+        {
+          "operation": "CHERRY_PICK",
+          "sha": "a6fd2a52bf7d727f0f4f1e5680a5f7d0d5b7b0fb",
+          "paths": [
+            "worldfit/town_life.py"
+          ]
+        }
+      ],
+      "capability": "Arbitrage multicours inchangé pour GameWorld, audience située, phase d’extension, contrats et liens individuels urbains.",
+      "symbols": [
+        "weighted_course_score",
+        "advance_links",
+        "SocialWorld._after_social_hour",
+        "TownWorld.validate_input",
+        "TownWorld._after_social_hour"
+      ],
+      "test_commands": [
+        "python -B -m unittest discover -s tests -v",
+        "python -B -m unittest discover -s tests -p \"test_town_life.py\" -v",
+        "python -B -m worldfit town --seed town-a --population 166 --days 2 --output \"$OUT/town-2d\""
+      ],
+      "acceptance": "140 tests du témoin ville, génération de 166 personnes, 48 h et bilans clos. Égalité du livre, des traces, des positions et du résumé face à la source. Écart de sérialisation des contacts couvert par RAC-02 avant promotion.",
+      "stop_if": "Résidu matériel, double phase horaire, fuite d’observation ou altération de la trace de référence.",
+      "activation": "Aucune projection branchée sur l’interface du foyer."
+    },
+    {
+      "id": "L3",
+      "title": "Frontière, propriétaires D/E/F/G/H et circuits P11",
+      "depends_on": [
+        "L0",
+        "L2"
+      ],
+      "stage": "importable_now",
+      "operations": [
+        {
+          "operation": "EXTRACT",
+          "sha": "57e9fa3d0abf7067e42357efa1aae7baf589d8d4",
+          "paths": [
+            "tests/test_world_boundary.py",
+            "worldfit/_p08_store.py",
+            "worldfit/world_boundary.py"
+          ]
+        },
+        {
+          "operation": "EXTRACT",
+          "sha": "edb2bc59ecd53e7fdb9642699e89e36d824185f3",
+          "paths": [
+            "tests/test_world_ports.py",
+            "worldfit/_p05j_d.py",
+            "worldfit/_p05j_e.py",
+            "worldfit/_p05j_g.py",
+            "worldfit/_p05j_h.py",
+            "worldfit/_p05j_market_fixture.py",
+            "worldfit/world_ports.py"
+          ]
+        },
+        {
+          "operation": "EXTRACT",
+          "sha": "e2cf7e93aa136444fcc18cf364b2e124a7c9d260",
+          "paths": [
+            "tests/test_world_circuits.py",
+            "worldfit/world_circuits.py",
+            "worldfit/world_ports.py"
+          ]
+        }
+      ],
+      "capability": "Réservations atomiques, versions, journal SQLite, présence, fret, règlement et pratique attestée.",
+      "symbols": [
+        "WorldBoundary",
+        "WorldPorts",
+        "WorldCircuits",
+        "Store",
+        "Command",
+        "Permission"
+      ],
+      "test_commands": [
+        "python -B -m unittest discover -s tests -p \"test_world_boundary.py\" -v",
+        "python -B -m unittest discover -s tests -p \"test_world_ports.py\" -v",
+        "python -B -m unittest discover -s tests -p \"test_world_circuits.py\" -v"
+      ],
+      "acceptance": "Droits, versions, ordre causal, stock/argent, reçus, annulation et refus sans mutation.",
+      "stop_if": "Reçu sans engagement durable, stock dépensé deux fois ou contournement de G.",
+      "activation": "Circuits accessibles par leurs profils versionnés. Les fixtures de marché restent au banc."
+    },
+    {
+      "id": "L4",
+      "title": "Agenda partagé et foyer incarné",
+      "depends_on": [
+        "L3"
+      ],
+      "stage": "importable_now",
+      "operations": [
+        {
+          "operation": "EXTRACT",
+          "sha": "022012ab03fe6880af4cb3a17d672bda7b7a3279",
+          "paths": [
+            "tests/test_g5_shared_agenda.py",
+            "worldfit/shared_agenda.py",
+            "worldfit/social_life.py"
+          ]
+        },
+        {
+          "operation": "EXTRACT",
+          "sha": "541106e517494702061de5de1a0e1d63f6b5e701",
+          "paths": [
+            "tests/test_world_views_actions.py",
+            "worldfit/world_actions.py",
+            "worldfit/world_views.py"
+          ]
+        },
+        {
+          "operation": "EXTRACT",
+          "sha": "04b733b97251726b5d9d349ad8c6178afc278577",
+          "paths": [
+            "tests/test_world_views_actions.py",
+            "worldfit/shared_agenda.py",
+            "worldfit/world_actions.py",
+            "worldfit/world_views.py"
+          ]
+        }
+      ],
+      "capability": "Offres, consentements, agenda et actes directs sur un propriétaire D.social et un seul journal.",
+      "symbols": [
+        "SocialWorld.work_window",
+        "SharedAgenda",
+        "_run_hour",
+        "WorldActions",
+        "EmbodiedWorld",
+        "household_projection"
+      ],
+      "test_commands": [
+        "python -B -m unittest discover -s tests -p \"test_g5_shared_agenda.py\" -v",
+        "python -B -m unittest discover -s tests -p \"test_world_views_actions.py\" -v"
+      ],
+      "acceptance": "Réservation, exécution et avis situés. Support et film engagés à la même heure. Déplacement et nouvelle plage de travail incompatibles refusés sans effet. Préfixes et anciennes sauvegardes lisibles dans leur profil.",
+      "stop_if": "Agenda annexe, avance double, consentement expiré admis ou fuite de vue.",
+      "activation": "EmbodiedWorld sert au foyer visé. WorldActions ouvre et exécute son propre profil."
+    },
+    {
+      "id": "L5",
+      "title": "Emploi disputé et contrôles P08",
+      "depends_on": [
+        "L4"
+      ],
+      "stage": "importable_now",
+      "operations": [
+        {
+          "operation": "EXTRACT",
+          "sha": "3a8845311c0c69e365e92c36d8814ceedb34961d",
+          "paths": [
+            "tests/test_g5_employment.py",
+            "worldfit/game_core.py",
+            "worldfit/social_life.py"
+          ]
+        },
+        {
+          "operation": "EXTRACT",
+          "sha": "9efd68dc64a8a73a7827ad55e28b8a2867857ed0",
+          "paths": [
+            "tests/test_g5_storage_profiles.py",
+            "tests/test_world_circuits.py",
+            "worldfit/world_ports.py",
+            "audit/implementation/storage_profiles/campaign.py"
+          ]
+        }
+      ],
+      "capability": "Refus atomique de l’emploi disputé sans politique et profils de reprise P08 testables.",
+      "symbols": [
+        "EmploymentContention",
+        "GameWorld._prepare_inputs",
+        "SocialWorld._check_employment_contention",
+        "WorldPorts.create",
+        "WorldPorts.notify"
+      ],
+      "test_commands": [
+        "python -B -m unittest discover -s tests -p \"test_g5_employment.py\" -v",
+        "python -B -m unittest discover -s tests -p \"test_g5_storage_profiles.py\" -v"
+      ],
+      "acceptance": "Refus à échéance et demandes futures conservées. Coupures/retries Linux, préfixes, audience, compaction et delta incomplet contrôlés.",
+      "stop_if": "Départage implicite, perte d’une obligation ou d’un avis après coupure.",
+      "activation": "Conserver les diffs structurels et la cadence 16 par défaut. Les variantes IMP-01 restent explicites dans WorldPorts/WorldCircuits."
+    },
+    {
+      "id": "L6",
+      "title": "Services et continuité institutionnelle",
+      "depends_on": [
+        "L4",
+        "L5"
+      ],
+      "stage": "importable_now",
+      "operations": [
+        {
+          "operation": "EXTRACT",
+          "sha": "77194e70463f83af76131789e9cd3523cbcdaba3",
+          "paths": [
+            "tests/test_g5_civil_sequence.py",
+            "worldfit/civil_sequence.py",
+            "audit/implementation/civil_sequence/contracts.json"
+          ]
+        },
+        {
+          "operation": "EXTRACT",
+          "sha": "a77c9cf37a2b4bff650e7ac74b6f8bfe2ec20819",
+          "paths": [
+            "tests/test_g5_civil_jurisdiction.py",
+            "worldfit/_p05g_jurisdiction.py",
+            "worldfit/civil_jurisdiction.py"
+          ]
+        },
+        {
+          "operation": "EXTRACT",
+          "sha": "b347ba3eb09c17545db5eae656b6d56dd4bf0d23",
+          "paths": [
+            "tests/test_g5_civil_return.py",
+            "worldfit/_p05j_civil_return.py",
+            "worldfit/civil_return.py",
+            "audit/implementation/civil_return/source-prefix.json"
+          ]
+        },
+        {
+          "operation": "EXTRACT",
+          "sha": "e97a16b63911ef94657cc96ca3e01ea878ad669d",
+          "paths": [
+            "tests/test_g5_mobility_presence.py",
+            "worldfit/mobility_presence.py"
+          ]
+        },
+        {
+          "operation": "EXTRACT",
+          "sha": "ad18b310455b37f2ab95d71038157dcdd9d2eea2",
+          "paths": [
+            "tests/test_g5_world_services.py",
+            "worldfit/world_services.py"
+          ]
+        },
+        {
+          "operation": "EXTRACT",
+          "sha": "710424a802b99353a3198cfdc98d14de869b6c3d",
+          "paths": [
+            "tests/test_world_services.py",
+            "worldfit/institutional_services.py"
+          ]
+        }
+      ],
+      "capability": "Codec civil, juridiction, avis causal, mobilité et continuité du logement/service sous décision attestée.",
+      "symbols": [
+        "encode_cases",
+        "CivilJurisdiction",
+        "CivilReturn",
+        "mobility_balance",
+        "WorldServices",
+        "InstitutionalServices"
+      ],
+      "test_commands": [
+        "python -B -m unittest discover -s tests -p \"test_g5_civil*.py\" -v",
+        "python -B -m unittest discover -s tests -p \"test_g5_mobility_presence.py\" -v",
+        "python -B -m unittest discover -s tests -p \"test_g5_world_services.py\" -v",
+        "python -B -m unittest discover -s tests -p \"test_world_services.py\" -v"
+      ],
+      "acceptance": "Même identité juridique et obligations à travers interruption, succession et reprise. Aucun changement de propriétaire sans droit et fait attestés.",
+      "stop_if": "Autorité doublonnée avec EmbodiedWorld, droit implicite ou reprise sans cause enregistrée.",
+      "activation": "Profil institutionnel appelable à part. Les deux JSON repris sous audit servent aux tests."
+    },
+    {
+      "id": "L7",
+      "title": "Reprise P07 et témoin d’interface",
+      "depends_on": [
+        "L0",
+        "L4",
+        "L5"
+      ],
+      "stage": "importable_now",
+      "operations": [
+        {
+          "operation": "EXTRACT",
+          "sha": "0dc70931f74758664d29ddd1b7a507c589bfb422",
+          "paths": [
+            "audit/evidence/lh-run-P07-v2-consolidation-2026-12-20/scripts/agenda.py",
+            "audit/evidence/lh-run-P07-v2-consolidation-2026-12-20/scripts/p07_delta.py",
+            "audit/evidence/lh-run-P07-v2-consolidation-2026-12-20/evidence/upstream/p05j_d.py"
+          ]
+        },
+        {
+          "operation": "EXTRACT",
+          "sha": "f8477a12b9518357c5ae4ef288c96a924601e55a",
+          "paths": [
+            "audit/evidence/lh-run-P07-v2-reprise-codex-2026-12-20/scripts/prototype.py",
+            "audit/evidence/lh-run-P07-v2-reprise-codex-2026-12-20/scripts/session.py",
+            "audit/evidence/lh-run-P07-v2-reprise-codex-2026-12-20/scripts/telemetry.py",
+            "audit/evidence/lh-run-P07-v2-reprise-codex-2026-12-20/scripts/instruments.py",
+            "audit/evidence/lh-run-P07-v2-reprise-codex-2026-12-20/scripts/verify.py",
+            "audit/evidence/lh-run-P07-v2-reprise-codex-2026-12-20/ui/prototype.html",
+            "audit/evidence/lh-run-P07-v2-reprise-codex-2026-12-20/evidence/preregistration.json"
+          ]
+        }
+      ],
+      "capability": "Interface locale, menus, instrumentation à la demande, compatibilité de sauvegarde et vérification navigateur.",
+      "symbols": [
+        "prototype.serve",
+        "Handler",
+        "Session",
+        "Game",
+        "Agenda",
+        "Capture"
+      ],
+      "test_commands": [
+        "mkdir \"$OUT/p08-module\"",
+        "cp worldfit/_p08_store.py \"$OUT/p08-module/store.py\"",
+        "test \"$(git hash-object \"$OUT/p08-module/store.py\")\" = e1434be024f0bb1c7b308ae30ab4bb631bbd54df",
+        "python -B audit/evidence/lh-run-P07-v2-reprise-codex-2026-12-20/scripts/verify.py --base \"$MAIN_WT\" --v2 audit/evidence/lh-run-P07-v2-consolidation-2026-12-20 --p08 \"$OUT/p08-module\" --out \"$OUT/p07-frozen\"",
+        "python -B audit/evidence/lh-run-P07-v2-reprise-codex-2026-12-20/scripts/verify.py --base . --v2 audit/evidence/lh-run-P07-v2-consolidation-2026-12-20 --p08 \"$OUT/p08-module\" --out \"$OUT/p07-current\""
+      ],
+      "acceptance": "37 contrôles sur moteur épinglé puis sur candidat. Reprise avec la même base, la même graine et le même profil.",
+      "stop_if": "Une lecture, un refus ou une panne mutate le jeu, ou l’interface legacy est présentée comme déjà branchée sur EmbodiedWorld.",
+      "activation": "Mode de référence sur disque. Interface HTML réemployable pour le point d’entrée produit."
+    }
+  ],
+  "contributions": [
+    {
+      "branch": "main",
+      "head_sha": "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29",
+      "operation": "ALREADY_INCLUDED",
+      "commits": [
+        "9307df90f0258ccb39aae0e8c9f38f76b7b0dd29"
+      ],
+      "paths_or_symbols": "GameWorld, SocialWorld, game_links, CLI, données et archives",
+      "capability": "Individu, village historique et foyer social, chroniques.",
+      "dependencies": "JSON de data/game et data/catalogue, Python 3.11+, NumPy/SciPy pour la suite complète.",
+      "overlap": "Base commune aux 105 autres branches.",
+      "evidence": "135 tests et catalogue régénéré. 158 fiches et UID conservés.",
+      "risk_and_decision": "Garder les traces, les anciennes versions et les vues situées.",
+      "inspection": "code_et_preuve"
+    },
+    {
+      "branch": "prototype/ville-procedurale-166",
+      "head_sha": "a6fd2a52bf7d727f0f4f1e5680a5f7d0d5b7b0fb",
+      "operation": "CHERRY_PICK",
+      "commits": [
+        "c6778e03d633a8924319a2f84072b36ecf859644",
+        "cd623fa804f2332c387043b68e27e6d668b13e99",
+        "08fdae56773875c3e7435592bf67add27721a795",
+        "c4a54f4a215db0cb0a104ae6c0d05fd564606934",
+        "1f9d9da1d22118b33f86b8c110af2ccd91de8bf7",
+        "576e920a3b1db0a341a1612f58a81d26109325f4",
+        "45fef6ef0a95fe5a51fdf267416949db8192821a",
+        "f50640fe9a9c1b63337cf4d57c3a6a4cabd333bd",
+        "556db897595b0a3a3fb6bc264881c3cce04975b3",
+        "a15dae4a4cb1728dab02306093e2a5e1055e9e83",
+        "37f54e36f62cab252bdab70dc6412a61b0d87fd5",
+        "bfc1468fc7ad2a6a3abff4a6013a67619ded1c1f",
+        "a6fd2a52bf7d727f0f4f1e5680a5f7d0d5b7b0fb"
+      ],
+      "paths_or_symbols": "TownWorld, generate, weighted_course_score, advance_links, _after_social_hour, CLI et test_town_life",
+      "capability": "Ville, actifs, routes, travail et marchés sous bilans locaux.",
+      "dependencies": "Noyau main et quatre correctifs de fin de lignée.",
+      "overlap": "TownWorld surcharge les routines et les déplacements de SocialWorld. Diverge de P11 depuis main.",
+      "evidence": "140 tests source et 48 h à 166, comparées au candidat.",
+      "risk_and_decision": "Mode autonome explicite. Exiger neutralité des refus et contrat d’instance avant exposition au foyer.",
+      "inspection": "code_et_preuve"
+    },
+    {
+      "branch": "prototype/ville-procedurale-166",
+      "head_sha": "a6fd2a52bf7d727f0f4f1e5680a5f7d0d5b7b0fb",
+      "operation": "REFERENCE_ONLY",
+      "commits": [
+        "91ff9265671b22c59f24bece231ebb57a0c17954",
+        "2a087a070d31017ccbc8b648a7834c772d73d5b7"
+      ],
+      "paths_or_symbols": ".github/workflows/town-prototype.yml, docs/ville_generation_audit.json",
+      "capability": "Ancien déclencheur CI et contrôle statique sur trois graines.",
+      "dependencies": "Ancien contexte de branche.",
+      "overlap": "Les tests fonctionnels remplacent le besoin de reprendre le workflow.",
+      "evidence": "Documentation et REFs historiques lues.",
+      "risk_and_decision": "Le contrôle statique n’établit pas l’exécution dynamique.",
+      "inspection": "code_et_preuve"
+    },
+    {
+      "branch": "audit/lh-impl-P11-ENGINE-00-v1",
+      "head_sha": "247f159925ceb5580f72d96f09c116f49b7ad8a7",
+      "operation": "EXTRACT",
+      "commits": [
+        "57e9fa3d0abf7067e42357efa1aae7baf589d8d4"
+      ],
+      "paths_or_symbols": "WorldBoundary, Store et test_world_boundary.py",
+      "capability": "Proposition, résolution, engagement, réserves, reçus et audience.",
+      "dependencies": "Store P08 v2 et garanties de préfixe.",
+      "overlap": "Store identique octet pour octet à P08 v2.",
+      "evidence": "Tests de la frontière et suite E03 exécutés.",
+      "risk_and_decision": "Préserver ancre, droits, identité et contrôle du journal.",
+      "inspection": "code_et_preuve"
+    },
+    {
+      "branch": "audit/lh-impl-P11-ENGINE-01-v1",
+      "head_sha": "6e7de2d4e9dc362142926db4a9a338eafb815977",
+      "operation": "EXTRACT",
+      "commits": [
+        "edb2bc59ecd53e7fdb9642699e89e36d824185f3"
+      ],
+      "paths_or_symbols": "WorldPorts, _p05j_* et test_world_ports.py",
+      "capability": "Propriétaires D/E/F/G/H, droits et état versionné.",
+      "dependencies": "ENGINE-00, D/E/G/H et marché P05-J embarqués.",
+      "overlap": "Cinq blobs exacts P05-J vérification.",
+      "evidence": "Contrôles d’autorité, présence, stocks et refus.",
+      "risk_and_decision": "Stock F, titre G et présence E gardent des propriétaires distincts.",
+      "inspection": "code_et_preuve"
+    },
+    {
+      "branch": "audit/lh-impl-P11-ENGINE-02-v1",
+      "head_sha": "56495500d10a96e55eb1a3aec86676d25e330a04",
+      "operation": "EXTRACT",
+      "commits": [
+        "e2cf7e93aa136444fcc18cf364b2e124a7c9d260"
+      ],
+      "paths_or_symbols": "WorldCircuits, world_ports.py, test_world_circuits.py",
+      "capability": "Fret, règlement lié à l’arrivée, siège, pratique et score.",
+      "dependencies": "D/E/F/G/H, titres, transport et journal.",
+      "overlap": "Succède à world_ports ENGINE-01. EXP-05 fixe le blob d’avant.",
+      "evidence": "Tests matière, paiement, engagement caduc et reprise.",
+      "risk_and_decision": "Aucun reçu de port ne mutate par lui-même l’inventaire SocialWorld.",
+      "inspection": "code_et_preuve"
+    },
+    {
+      "branch": "audit/lh-impl-P11-EXP-09A-v1",
+      "head_sha": "03e1f9fe9c87514b40c72d53ed116f46448f1dc1",
+      "operation": "EXTRACT",
+      "commits": [
+        "022012ab03fe6880af4cb3a17d672bda7b7a3279"
+      ],
+      "paths_or_symbols": "SharedAgenda, SocialWorld.work_window et _routines, test_g5_shared_agenda.py",
+      "capability": "Agenda actif dans D.social, paiements et activités sous consentement.",
+      "dependencies": "ENGINE-02, agenda P05-J, offres et droits d’instance.",
+      "overlap": "Ancêtre d’ENGINE-03 et ENGINE-04/05, repris avant le delta partagé.",
+      "evidence": "Suite et témoins EXP-09A. Gagnant SQLite variable dans la course.",
+      "risk_and_decision": "Respecter fenêtres, coûts et audiences. L’agenda legacy P07 vit à part.",
+      "inspection": "code_et_preuve"
+    },
+    {
+      "branch": "audit/lh-impl-P11-ENGINE-03-v1",
+      "head_sha": "4fabe26bc29c7af2a2c9163d06a1fdada9440dc0",
+      "operation": "EXTRACT",
+      "commits": [
+        "541106e517494702061de5de1a0e1d63f6b5e701",
+        "04b733b97251726b5d9d349ad8c6178afc278577"
+      ],
+      "paths_or_symbols": "WorldActions, EmbodiedWorld, world_views.py, _run_hour et tests",
+      "capability": "Vues et actes directs, puis actes et agenda dans le même propriétaire.",
+      "dependencies": "WorldCircuits, SharedAgenda, G, D.social et données SocialWorld.",
+      "overlap": "04b733b remplace l’ouverture de la livraison initiale. Merge interne 3d42b2e rendu par l’ordre des patches.",
+      "evidence": "193 tests source et témoins legacy/partagé égaux octet pour octet.",
+      "risk_and_decision": "Conserver l’ancien point d’entrée pour ses sauvegardes.",
+      "inspection": "code_et_preuve"
+    },
+    {
+      "branch": "audit/lh-impl-P11-EXP-01-v1",
+      "head_sha": "b23209d1699d70e33691209813e8b2e94b0268e5",
+      "operation": "EXTRACT",
+      "commits": [
+        "3a8845311c0c69e365e92c36d8814ceedb34961d"
+      ],
+      "paths_or_symbols": "GameWorld._prepare_inputs, EmploymentContention, SocialWorld.step et test_g5_employment.py",
+      "capability": "Refus avant mutation à l’échéance d’une vacance disputée.",
+      "dependencies": "SocialWorld, inputs et politique du propriétaire emploi.",
+      "overlap": "Conserve le garde-fou de référence en présence de l’agenda partagé.",
+      "evidence": "Discriminants des arrivées inversées et demandes futures passés dans la suite.",
+      "risk_and_decision": "Aucune priorité par nom de transport. Les demandes pendantes restent durables.",
+      "inspection": "code_et_preuve"
+    },
+    {
+      "branch": "audit/lh-impl-P11-IMP-01-v1",
+      "head_sha": "acf5a2650b10df81959686cf73ca3d0b0ff07104",
+      "operation": "EXTRACT",
+      "commits": [
+        "9efd68dc64a8a73a7827ad55e28b8a2867857ed0"
+      ],
+      "paths_or_symbols": "world_ports.py, test_world_circuits.py, test_g5_storage_profiles.py, audit/implementation/storage_profiles/campaign.py",
+      "capability": "Trois encodages P08, coupures, reprise et compaction des circuits.",
+      "dependencies": "P08, ENGINE-02, fixture de circuits, Linux /proc et sous-processus.",
+      "overlap": "Même enveloppe, signatures de lignes propres aux encodages.",
+      "evidence": "Tests appariés, crash, audience et delta incomplet exécutés.",
+      "risk_and_decision": "Garder le diff et la cadence existants par défaut. Contrôler tête attendue et audience à la reprise.",
+      "inspection": "code_et_preuve"
+    },
+    {
+      "branch": "audit/lh-impl-P11-META-01-v1",
+      "head_sha": "00c9fabb3fb8f773d9603af86c5ab45123f4faa3",
+      "operation": "EXTRACT",
+      "commits": [
+        "77194e70463f83af76131789e9cd3523cbcdaba3"
+      ],
+      "paths_or_symbols": "civil_sequence.py, test_g5_civil_sequence.py, contrats JSON sous audit",
+      "capability": "Encodage ordonné des affaires et refus JSON.",
+      "dependencies": "Canonical P08, contrat JSON de test.",
+      "overlap": "Repris par EXP-03 et ENGINE-04.",
+      "evidence": "Test du codec et comparaison au contrat.",
+      "risk_and_decision": "Préserver séquence, UID et clés exactes.",
+      "inspection": "code_et_preuve"
+    },
+    {
+      "branch": "audit/lh-impl-P11-META-02-v1",
+      "head_sha": "df89772fefa153514335cd018df6933a45f020b6",
+      "operation": "EXTRACT",
+      "commits": [
+        "a77c9cf37a2b4bff650e7ac74b6f8bfe2ec20819"
+      ],
+      "paths_or_symbols": "CivilJurisdiction, _p05g_jurisdiction.py et tests",
+      "capability": "Compétences, juridiction, mandat et révocation.",
+      "dependencies": "Frontière, Store et port G.",
+      "overlap": "Présent dans le préfixe EXP-03/ENGINE-04.",
+      "evidence": "Tests de juridiction exécutés.",
+      "risk_and_decision": "L’autorité du profil reste locale.",
+      "inspection": "code_et_preuve"
+    },
+    {
+      "branch": "audit/lh-impl-P11-EXP-03-v1",
+      "head_sha": "d4e53f73bdda728e363bd8960d642da347c22e33",
+      "operation": "EXTRACT",
+      "commits": [
+        "b347ba3eb09c17545db5eae656b6d56dd4bf0d23"
+      ],
+      "paths_or_symbols": "CivilReturn, _p05j_civil_return.py, test_g5_civil_return.py, source-prefix.json",
+      "capability": "Retour civil reçu puis activité autorisée.",
+      "dependencies": "META-01/02, P08 et ports, préfixe fixture.",
+      "overlap": "Repris dans ENGINE-04 par la fusion 549ba25.",
+      "evidence": "Tests préfixe, ordre et refus.",
+      "risk_and_decision": "Préserver les UID et l’auteur de chaque droit.",
+      "inspection": "code_et_preuve"
+    },
+    {
+      "branch": "audit/lh-impl-P11-EXP-04-v1",
+      "head_sha": "e6bed936b3421c3c6732e7c87e4ad95023c71d47",
+      "operation": "EXTRACT",
+      "commits": [
+        "e97a16b63911ef94657cc96ca3e01ea878ad669d"
+      ],
+      "paths_or_symbols": "mobility_presence.py et test_g5_mobility_presence.py",
+      "capability": "Projection H/E des bilans de présence et reprise.",
+      "dependencies": "WorldPorts, fonctions E/H de P05-J.",
+      "overlap": "Déjà dans IMP-02 puis ENGINE-04.",
+      "evidence": "Tests de mobilité, présence et résidence à part.",
+      "risk_and_decision": "Carte TownWorld sans propriétaire E raccordé.",
+      "inspection": "code_et_preuve"
+    },
+    {
+      "branch": "audit/lh-impl-P11-IMP-02-v1",
+      "head_sha": "79b38ee9c9e4484543bb5e8a6bd291afb6e6fadf",
+      "operation": "EXTRACT",
+      "commits": [
+        "ad18b310455b37f2ab95d71038157dcdd9d2eea2"
+      ],
+      "paths_or_symbols": "WorldServices et test_g5_world_services.py",
+      "capability": "Logement, présence, travail, soins et réservations dans son profil.",
+      "dependencies": "EXP-04, SharedAgenda, P05-J H, droits et ressources explicites.",
+      "overlap": "Partage son journal entre services, composition distincte d’EmbodiedWorld.",
+      "evidence": "Tests de coupure, restauration, mobilités et vues.",
+      "risk_and_decision": "Inactif par défaut. Un seul propriétaire par jonction de l’instance jouable.",
+      "inspection": "code_et_preuve"
+    },
+    {
+      "branch": "audit/lh-impl-P11-ENGINE-04-v1",
+      "head_sha": "09dbebf3216edc0887b8977e2fe21d064315df49",
+      "operation": "EXTRACT",
+      "commits": [
+        "710424a802b99353a3198cfdc98d14de869b6c3d"
+      ],
+      "paths_or_symbols": "InstitutionalServices et test_world_services.py",
+      "capability": "Continuité après succession et reprise attestées.",
+      "dependencies": "IMP-02, EXP-03/META et P08.",
+      "overlap": "ENGINE-05 part de ce préfixe, sans les actes/vues ENGINE-03.",
+      "evidence": "Tests de concurrence, succession et reprise.",
+      "risk_and_decision": "Garder en profil séparé. Raccord d’instance requis pour les effets dans le foyer.",
+      "inspection": "code_et_preuve"
+    },
+    {
+      "branch": "audit/lh-impl-P11-ENGINE-05-v1",
+      "head_sha": "d0dd0a5c00853dd88b7257f7288e6cdc6241a419",
+      "operation": "DEFER",
+      "commits": [
+        "99cfb3bf44241f8bcd6aa746b95e952789f88ea6",
+        "2dd70a47c3209a4abbb38cd0b1bf07fc2de38a2b"
+      ],
+      "paths_or_symbols": "civilization.py, test_civilization.py, campaign.py, profiles.json, verify_inputs.py",
+      "capability": "Trajectoires annuelles de référence démographie, compétences et services/écologie.",
+      "dependencies": "P05-J E/H, WorldCircuits, vital_events, EXP-05/P06, profils et traces exactes ENGINE-04. Le test importe campaign.",
+      "overlap": "ENGINE-04 repris dans L6. Absence d’EmbodiedWorld sur la lignée.",
+      "evidence": "220 tests à la tête E05. Campagne 100/200 ans lue dans le reçu.",
+      "risk_and_decision": "Événements vitaux et trajectoires fournis. Raccord horaire-annuel absent.",
+      "inspection": "code_et_preuve"
+    },
+    {
+      "branch": "audit/lh-impl-P11-EXP-05-v1",
+      "head_sha": "862d64c547b8cf0de33545d362e3a0c7a60c1a71",
+      "operation": "REFERENCE_ONLY",
+      "commits": [
+        "54cec8c2083e6af565f33c2bed05c75bd8d70bff",
+        "68624dec4f3d091bf435596652cdd097749e8b29"
+      ],
+      "paths_or_symbols": "audit/implementation/capability_ports/discriminators.py et tests",
+      "capability": "Banc savoir, capacité, usage et absence de ressource.",
+      "dependencies": "P06 et blob world_ports d’ENGINE-01 épinglé.",
+      "overlap": "Même arbre runtime qu’ENGINE-01. Discriminant importé par ENGINE-05.",
+      "evidence": "Source et relais lus.",
+      "risk_and_decision": "Rejouer les hashes d’archive au SHA propre, hors runtime produit.",
+      "inspection": "code_et_preuve"
+    },
+    {
+      "branch": "audit/lh-impl-P11-EXP-02-v1",
+      "head_sha": "3dce1a9264d1b8b8930aba0cec66e47ed682cfe6",
+      "operation": "DEFER",
+      "commits": [
+        "7830115ec386291dd8bef8f408e0cd1a24df57a1"
+      ],
+      "paths_or_symbols": "world_care.py et test_g5_care.py",
+      "capability": "Proposition de créneau D à partir d’une demande de soin déclarée.",
+      "dependencies": "ENGINE-02 et ports D/G. Besoin propriétaire A/D et H/E si accès causal.",
+      "overlap": "Care agenda et soins historiques déjà présents dans leur domaine.",
+      "evidence": "Code, test et relais lus.",
+      "risk_and_decision": "Durée et demande de fixture. Produire la demande et son routage avant activation.",
+      "inspection": "code_et_preuve"
+    },
+    {
+      "branch": "audit/lh-impl-P11-EXP-06-v1",
+      "head_sha": "ddced7a42055224655dd494c1215618f2f1b5f83",
+      "operation": "REFERENCE_ONLY",
+      "commits": [
+        "a45c3c18ed00428111a0a0896625b3a67c4462d4"
+      ],
+      "paths_or_symbols": "relational_feedback.py, test_g5_relational_feedback.py",
+      "capability": "Projection passive d’avis ordinaux et séparation d’épisodes.",
+      "dependencies": "ENGINE-00, P05-C comme oracle, données synthétiques.",
+      "overlap": "Relations actives du foyer conservées.",
+      "evidence": "Relais et chemins lus.",
+      "risk_and_decision": "Le témoin n’est pas une loi psychologique de production.",
+      "inspection": "code_et_preuve"
+    },
+    {
+      "branch": "audit/lh-impl-P11-EXP-07-v1",
+      "head_sha": "3eb262cd118947e3305a91eb1f88a8396dddb62d",
+      "operation": "REFERENCE_ONLY",
+      "commits": [
+        "c4ba1a8f49532399947c11ccdbb020688dcdf45e"
+      ],
+      "paths_or_symbols": "test_g5_resolution.py et audit/implementation/resolution/",
+      "capability": "Contrastes de résolution et bilans sur ports E/G/H.",
+      "dependencies": "ENGINE-01, Store et fixtures de ports.",
+      "overlap": "Banc des mêmes ports repris en L3.",
+      "evidence": "Test et contrats référencés.",
+      "risk_and_decision": "Reste une preuve de résolution ciblée.",
+      "inspection": "code_et_preuve"
+    },
+    {
+      "branch": "audit/lh-impl-P11-EXP-08-v1",
+      "head_sha": "511e5639f1caf9f715363856b1fc06da7bc04b40",
+      "operation": "REFERENCE_ONLY",
+      "commits": [
+        "4d5c2d7d7e8308c83982b46676956ca75e579560"
+      ],
+      "paths_or_symbols": "test_g5_portable_reference.py et audit/implementation/portable_reference/contracts.json",
+      "capability": "Rejeu Python/Nim d’une frontière F/H.",
+      "dependencies": "ENGINE-02, JSON de contrat, compilateur via EXP08_NIM pour épreuve native.",
+      "overlap": "Couverture locale P08/IMP-01 retenue.",
+      "evidence": "Code et données repérés, natif non réexécuté.",
+      "risk_and_decision": "Garder la preuve d’interopérabilité à son SHA.",
+      "inspection": "code_et_preuve"
+    },
+    {
+      "branch": "audit/lh-impl-P11-SEL-01-v1",
+      "head_sha": "ab546d823cad9442b7f0ae1dc48b1616a59d35b4",
+      "operation": "REFERENCE_ONLY",
+      "commits": [
+        "ab546d823cad9442b7f0ae1dc48b1616a59d35b4"
+      ],
+      "paths_or_symbols": "audit/implementation/selection_evidence/",
+      "capability": "Contrastes fret/règlement et inscription/pratique.",
+      "dependencies": "P05-J, G2, P09, P10, ENGINE-03 initial et documents EXP-09A.",
+      "overlap": "Le complément partagé démontre depuis la jonction acte et agenda.",
+      "evidence": "Relais et discriminants lus.",
+      "risk_and_decision": "Ne pas reconstruire un propriétaire déjà intégré dans le profil partagé.",
+      "inspection": "code_et_preuve"
+    },
+    {
+      "branch": "audit/lh-run-P07-v2-consolidation-2026-12-20",
+      "head_sha": "0dc70931f74758664d29ddd1b7a507c589bfb422",
+      "operation": "EXTRACT",
+      "commits": [
+        "0dc70931f74758664d29ddd1b7a507c589bfb422"
+      ],
+      "paths_or_symbols": "scripts/agenda.py, p07_delta.py, evidence/upstream/p05j_d.py",
+      "capability": "Adaptateur et règles de référence de P07.",
+      "dependencies": "Base main et JSON social_household. Store fourni par le lanceur reprise.",
+      "overlap": "Le serveur web_ui.py cède la place à prototype.py de la reprise. Trois dépendances conservées.",
+      "evidence": "37 contrôles de la reprise exécutés avec ces blobs.",
+      "risk_and_decision": "Le deuxième agenda est propre à P07 legacy.",
+      "inspection": "code_et_preuve"
+    },
+    {
+      "branch": "audit/lh-run-P07-v2-reprise-codex-2026-12-20",
+      "head_sha": "fbc61186086e2ac2f96e385be7e7a15631e17f28",
+      "operation": "EXTRACT",
+      "commits": [
+        "f8477a12b9518357c5ae4ef288c96a924601e55a"
+      ],
+      "paths_or_symbols": "prototype.py, session.py, telemetry.py, instruments.py, verify.py, prototype.html, preregistration.json",
+      "capability": "Interface navigateur, commandes, sauvegarde et reprise legacy.",
+      "dependencies": "Consolidation, Store P08 v2, base et données. Chromium/Playwright pour verify.",
+      "overlap": "L’interface actuelle n’appelle pas EmbodiedWorld.",
+      "evidence": "37 contrôles exécutés sur source et candidat.",
+      "risk_and_decision": "Conserver reprise legacy, vue locale et télémétrie facultative.",
+      "inspection": "code_et_preuve"
+    },
+    {
+      "branch": "audit/lh-run-P08-v2-2026-12-19",
+      "head_sha": "f03a36b607c3efd380147104cb0ae470e6391ff9",
+      "operation": "ALREADY_INCLUDED",
+      "commits": [
+        "7dc8988f7d4a9c2351cd52c7734c1c22a1a53d81"
+      ],
+      "paths_or_symbols": "scripts/store.py de P08 v2 = worldfit/_p08_store.py, blob e1434be024f0bb1c7b308ae30ab4bb631bbd54df",
+      "capability": "SQLite WAL/FULL, écritures durables, contrôles et checkpoints.",
+      "dependencies": "Réutilisé par ENGINE-00 et P07 reprise. Générer son ancien nom de module dans OUT uniquement.",
+      "overlap": "P08 v1 a un autre blob. P08 vérification est parallèle.",
+      "evidence": "Identité Git et tests de reprise.",
+      "risk_and_decision": "Même implémentation de stockage, profils de sauvegarde différents.",
+      "inspection": "code_et_preuve"
+    },
+    {
+      "branch": "audit/lh-run-P08-v2-verification-2026-12-19",
+      "head_sha": "eb6d22b5770553a0585dac032b0dd1ff97376705",
+      "operation": "REFERENCE_ONLY",
+      "commits": [
+        "02b6e7658f5dc1d55cb95829623a24e0f441566c",
+        "eb6d22b5770553a0585dac032b0dd1ff97376705"
+      ],
+      "paths_or_symbols": "scripts/contention.py, run.py, verify.py.",
+      "capability": "Rejeu indépendant et contentions de référence.",
+      "dependencies": "P08 v2 f03a36b et moteurs épinglés.",
+      "overlap": "La branche de vérification ne remplace pas store.py utilisé par P07.",
+      "evidence": "README, lock et fichiers lus.",
+      "risk_and_decision": "Rejouer l’archive à son arbre pour ses propres garanties.",
+      "inspection": "code_et_preuve"
+    },
+    {
+      "branch": "audit/lh-run-P05-J-integration-v1-verification-2026-12-19",
+      "head_sha": "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d",
+      "operation": "ALREADY_INCLUDED",
+      "commits": [
+        "75a0973679ec9789924a6cc7ff92864a76557953",
+        "68cf4aef937da1a4d7f13e7b90efea4dc548ba6d"
+      ],
+      "paths_or_symbols": "data/reference/d.py, e.py, g.py, h.py, market_fixture.py et banc associé",
+      "capability": "Fonctions inter-lots et banc de composition.",
+      "dependencies": "Versions Python, ports et vecteurs immuables propres au banc complet.",
+      "overlap": "Cinq blobs identiques aux modules extraits via ENGINE-01.",
+      "evidence": "Identité des cinq blobs vérifiée.",
+      "risk_and_decision": "Préserver le reste à la source. Aucun deuxième propriétaire importé du banc.",
+      "inspection": "code_et_preuve"
+    },
+    {
+      "branch": "audit/lh-run-P05-J-integration-v1-2026-12-18",
+      "head_sha": "45e3160ad9150a6cc13e38a496fcdda0c208414d",
+      "operation": "REFERENCE_ONLY",
+      "commits": [
+        "45e3160ad9150a6cc13e38a496fcdda0c208414d"
+      ],
+      "paths_or_symbols": "data/reference/ et scripts/ de la production initiale",
+      "capability": "Provenance et réconciliation historique.",
+      "dependencies": "Rejeu indépendant du 19 pour les blobs sélectionnés.",
+      "overlap": "Vérification est la source attestée des portions reprises via ENGINE-01.",
+      "evidence": "Arbres et fichiers référencés.",
+      "risk_and_decision": "Conserver la provenance sans troisième exemplaire actif.",
+      "inspection": "code_et_preuve"
+    },
+    {
+      "branch": "audit/lh-run-P06-v2-complement-2026-12-20",
+      "head_sha": "81b95cdca2a53bf78a5e12c87621cfccbac3c9d5",
+      "operation": "REFERENCE_ONLY",
+      "commits": [
+        "94083850f9e1c47e11186e8f915dfa4d19b73e5a",
+        "81b95cdca2a53bf78a5e12c87621cfccbac3c9d5"
+      ],
+      "paths_or_symbols": "scripts/finance.py, campaign_variant.py et pilot/source/scripts/",
+      "capability": "Trajectoires techniques et financement de référence.",
+      "dependencies": "P06 v2 13af752 et traces/profils/ressources.",
+      "overlap": "P07 le cite dans son lock, son prototype ne l’importe pas. EXP-05 en dépend comme preuve.",
+      "evidence": "README, sources et inputs consultés.",
+      "risk_and_decision": "Une trajectoire fournie ne constitue pas un système autonome de ville.",
+      "inspection": "code_et_preuve"
+    },
+    {
+      "branch": "audit/lh-run-P11-v1-2026-12-21",
+      "head_sha": "d001dfc5dcea3b9fc9e65d136f21263cba75c64e",
+      "operation": "REFERENCE_ONLY",
+      "commits": [
+        "218da050bf0c65ccf1afaca51d7c3493fe75d5c0",
+        "d001dfc5dcea3b9fc9e65d136f21263cba75c64e"
+      ],
+      "paths_or_symbols": "input_lock.json, scripts/ G5 et implementation/",
+      "capability": "Compilation, registre G5 et provenance.",
+      "dependencies": "Catalogue G2 et locks P00–P11 aux versions référencées.",
+      "overlap": "Ancêtre des ENGINE. Aucun import depuis les modules runtime repris.",
+      "evidence": "Arbre, scripts et handoff consultés.",
+      "risk_and_decision": "Conserver les archives et UID. Aucune activation par simple inscription au registre.",
+      "inspection": "code_et_preuve"
+    },
+    {
+      "branch": "audit/lh-run-P07-v1-2026-12-19-qualification",
+      "head_sha": "e5f50af606d9afde8b4d6b6c6d0f6533011f11c5",
+      "operation": "REFERENCE_ONLY",
+      "commits": [
+        "e5f50af606d9afde8b4d6b6c6d0f6533011f11c5"
+      ],
+      "paths_or_symbols": "Voir les chemins de la branche dans sources.csv.",
+      "capability": "Préflight, qualification ou témoins d’un prédécesseur du prototype.",
+      "dependencies": "Entrées épinglées au lock source.",
+      "overlap": "La reprise et les trois dépendances de consolidation ferment le runtime.",
+      "evidence": "Diff et index de livraison consultés.",
+      "risk_and_decision": "Garder les preuves à la tête source.",
+      "inspection": "delta_et_docs"
+    },
+    {
+      "branch": "audit/lh-run-P07-v1-2026-12-18-production",
+      "head_sha": "65ee4663a7357cd3e5dab042fee6814010727201",
+      "operation": "REFERENCE_ONLY",
+      "commits": [
+        "65ee4663a7357cd3e5dab042fee6814010727201"
+      ],
+      "paths_or_symbols": "Voir les chemins de la branche dans sources.csv.",
+      "capability": "Préflight, qualification ou témoins d’un prédécesseur du prototype.",
+      "dependencies": "Entrées épinglées au lock source.",
+      "overlap": "La reprise et les trois dépendances de consolidation ferment le runtime.",
+      "evidence": "Diff et index de livraison consultés.",
+      "risk_and_decision": "Garder les preuves à la tête source.",
+      "inspection": "delta_et_docs"
+    },
+    {
+      "branch": "audit/lh-run-P07-v1-2026-12-18-preflight",
+      "head_sha": "6a8c051cee12e54097439087290ceeec4b0db51d",
+      "operation": "REFERENCE_ONLY",
+      "commits": [
+        "6a8c051cee12e54097439087290ceeec4b0db51d"
+      ],
+      "paths_or_symbols": "Voir les chemins de la branche dans sources.csv.",
+      "capability": "Préflight, qualification ou témoins d’un prédécesseur du prototype.",
+      "dependencies": "Entrées épinglées au lock source.",
+      "overlap": "La reprise et les trois dépendances de consolidation ferment le runtime.",
+      "evidence": "Diff et index de livraison consultés.",
+      "risk_and_decision": "Garder les preuves à la tête source.",
+      "inspection": "delta_et_docs"
+    },
+    {
+      "branch": "audit/lh-run-P07-EXP-01-v1-2026-12-21",
+      "head_sha": "db7a3280da4c66b059a2ab37dd3884eab50bb31d",
+      "operation": "REFERENCE_ONLY",
+      "commits": [
+        "db7a3280da4c66b059a2ab37dd3884eab50bb31d"
+      ],
+      "paths_or_symbols": "Voir les chemins de la branche dans sources.csv.",
+      "capability": "Préflight, qualification ou témoins d’un prédécesseur du prototype.",
+      "dependencies": "Entrées épinglées au lock source.",
+      "overlap": "La reprise et les trois dépendances de consolidation ferment le runtime.",
+      "evidence": "Diff et index de livraison consultés.",
+      "risk_and_decision": "Garder les preuves à la tête source.",
+      "inspection": "delta_et_docs"
+    },
+    {
+      "branch": "audit/lh-run-P07-EXP-09-v1-2026-12-21",
+      "head_sha": "0cdfd8f7adc15a1d8b4b454d1fc0dd569bbc9b88",
+      "operation": "REFERENCE_ONLY",
+      "commits": [
+        "0cdfd8f7adc15a1d8b4b454d1fc0dd569bbc9b88"
+      ],
+      "paths_or_symbols": "Voir les chemins de la branche dans sources.csv.",
+      "capability": "Préflight, qualification ou témoins d’un prédécesseur du prototype.",
+      "dependencies": "Entrées épinglées au lock source.",
+      "overlap": "La reprise et les trois dépendances de consolidation ferment le runtime.",
+      "evidence": "Diff et index de livraison consultés.",
+      "risk_and_decision": "Garder les preuves à la tête source.",
+      "inspection": "delta_et_docs"
+    },
+    {
+      "branch": "audit/lh-run-P08-v1-2026-12-18",
+      "head_sha": "0ebdec19490e712d6ba10abae07168f561ba487d",
+      "operation": "REFERENCE_ONLY",
+      "commits": [
+        "0ebdec19490e712d6ba10abae07168f561ba487d"
+      ],
+      "paths_or_symbols": "Voir les chemins de la branche dans sources.csv.",
+      "capability": "Première enveloppe de sauvegarde et banc de stockage.",
+      "dependencies": "Entrées épinglées au lock source.",
+      "overlap": "store.py a un autre blob. La reprise charge la version P08 v2.",
+      "evidence": "Diff et index de livraison consultés.",
+      "risk_and_decision": "Garder les preuves à la tête source.",
+      "inspection": "delta_et_docs"
+    },
+    {
+      "branch": "audit/lh-run-P06-v2-2026-12-19",
+      "head_sha": "13af7527701d9631759e9b4001c3ad802fedf6ab",
+      "operation": "REFERENCE_ONLY",
+      "commits": [
+        "13af7527701d9631759e9b4001c3ad802fedf6ab"
+      ],
+      "paths_or_symbols": "Voir les chemins de la branche dans sources.csv.",
+      "capability": "Campagnes de connaissance/technique, code expérimental et profils de référence.",
+      "dependencies": "Entrées épinglées au lock source.",
+      "overlap": "P06 v2 complément et EXP-05 conservent les entrées de rejeu datées.",
+      "evidence": "Diff et index de livraison consultés.",
+      "risk_and_decision": "Garder les preuves à la tête source.",
+      "inspection": "delta_et_docs"
+    },
+    {
+      "branch": "audit/lh-run-P06-v1-2026-12-18-production",
+      "head_sha": "67754e5ec315bcc160043956ded2169b82761628",
+      "operation": "REFERENCE_ONLY",
+      "commits": [
+        "67754e5ec315bcc160043956ded2169b82761628"
+      ],
+      "paths_or_symbols": "Voir les chemins de la branche dans sources.csv.",
+      "capability": "Campagnes de connaissance/technique, code expérimental et profils de référence.",
+      "dependencies": "Entrées épinglées au lock source.",
+      "overlap": "P06 v2 complément et EXP-05 conservent les entrées de rejeu datées.",
+      "evidence": "Diff et index de livraison consultés.",
+      "risk_and_decision": "Garder les preuves à la tête source.",
+      "inspection": "delta_et_docs"
+    },
+    {
+      "branch": "audit/lh-run-P06-EXP-05-v1-2026-12-21",
+      "head_sha": "fa588817f949f78b1bb0461a5248350ce5be6c07",
+      "operation": "REFERENCE_ONLY",
+      "commits": [
+        "fa588817f949f78b1bb0461a5248350ce5be6c07"
+      ],
+      "paths_or_symbols": "Voir les chemins de la branche dans sources.csv.",
+      "capability": "Campagnes de connaissance/technique, code expérimental et profils de référence.",
+      "dependencies": "Entrées épinglées au lock source.",
+      "overlap": "P06 v2 complément et EXP-05 conservent les entrées de rejeu datées.",
+      "evidence": "Diff et index de livraison consultés.",
+      "risk_and_decision": "Garder les preuves à la tête source.",
+      "inspection": "delta_et_docs"
+    },
+    {
+      "branch": "audit/p02-2026-12-15",
+      "head_sha": "94fd654febe73f0c54c094fbd17e37aec80f8662",
+      "operation": "REFERENCE_ONLY",
+      "commits": [
+        "94fd654febe73f0c54c094fbd17e37aec80f8662"
+      ],
+      "paths_or_symbols": "Voir les chemins de la branche dans sources.csv.",
+      "capability": "Registre, crosswalk, contrats et preuve documentaire.",
+      "dependencies": "Entrées épinglées au lock source.",
+      "overlap": "Catalogue de main conservé. Les handoffs P11 référencent le registre.",
+      "evidence": "Diff et index de livraison consultés.",
+      "risk_and_decision": "Garder les preuves à la tête source.",
+      "inspection": "delta_et_docs"
+    },
+    {
+      "branch": "audit/p03-r-2026-12-15",
+      "head_sha": "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa",
+      "operation": "REFERENCE_ONLY",
+      "commits": [
+        "6cffe91b1e6be3c90b781eb8dfc9b99eb4f2f8fa"
+      ],
+      "paths_or_symbols": "Voir les chemins de la branche dans sources.csv.",
+      "capability": "Registre, crosswalk, contrats et preuve documentaire.",
+      "dependencies": "Entrées épinglées au lock source.",
+      "overlap": "Catalogue de main conservé. Les handoffs P11 référencent le registre.",
+      "evidence": "Diff et index de livraison consultés.",
+      "risk_and_decision": "Garder les preuves à la tête source.",
+      "inspection": "delta_et_docs"
+    }
+  ],
+  "minimal_authorizable_corrections": [
+    {
+      "id": "RAC-01",
+      "title": "Entrée de jeu locale pour le foyer partagé",
+      "depends_on": [
+        "L4",
+        "L5",
+        "L7"
+      ],
+      "stage": "bounded_remediation",
+      "target_paths": [
+        "worldfit/cli.py",
+        "worldfit/world_actions.py",
+        "nouvel adaptateur HTTP/session produit",
+        "ressources de profil et HTML"
+      ],
+      "reuse": [
+        "EmbodiedWorld.view et options",
+        "WorldPorts.propose/resolve/engage",
+        "P07 Handler, menus et HTML"
+      ],
+      "changes": [
+        "Créer un point d’entrée local de type python -m worldfit play et un profil versionné, assemblant l’état SocialWorld, D.social, G, les ressources et les offres d’une instance déclarée.",
+        "Placer un EmbodiedWorld derrière la session produit. Garder la session legacy accessible pour ses sauvegardes. Adapter les menus et avis au titulaire, permissions, versions et commandes stables. Le bouton legacy accept_fixture reste limité à la fixture.",
+        "Brancher attente et interruption sur les pas agenda.step et les événements reçus. Réservations et annulations suivent leur contrat. Les actes directs autorisés avancent l’heure via _run_hour. Refus et vues gardent la tête inchangée.",
+        "Fixer unités, graine, UID, origine et horizon du profil livré. Affecter à l’instance un identifiant persistant et stabiliser commandes et retries. Orienter chaque ancien profil vers son point d’entrée.",
+        "Finir les contrôles de reprise avec ancre, tête attendue et vérification d’audience. Les jeux de paramètres de fixture restent limités à leurs références."
+      ],
+      "expected_test_paths": [
+        "tests/test_product_play.py",
+        "tests/test_product_resume.py"
+      ],
+      "test_commands": [
+        "python -B -m unittest discover -s tests -p \"test_product_*.py\" -v"
+      ],
+      "acceptance": [
+        "Navigateur local, un journal, une horloge et une instance D.social.",
+        "Réserver une activité consentie, avancer, agir/suspendre dans le foyer et lire les avis reçus par le titulaire.",
+        "Relancer au milieu d’un engagement et retrouver identité, droits, obligations, comptes, reçus et ordonnancement. Rejouer sans doublon avec profil, graine et entrées identiques.",
+        "Couvrir les coupures avant/après commit, révision périmée, droits/capacités, lecture neutre, comptes et vue située."
+      ],
+      "stop_if": "Deuxième agenda, deuxième propriétaire, consentement fabriqué ou obligation perdue."
+    },
+    {
+      "id": "RAC-02",
+      "title": "Neutralité des refus et reproductibilité de la ville",
+      "depends_on": [
+        "L2",
+        "L5"
+      ],
+      "stage": "bounded_remediation",
+      "target_paths": [
+        "worldfit/town_life.py",
+        "tests/test_town_life.py"
+      ],
+      "reuse": [
+        "GameWorld._prepare_inputs",
+        "SocialWorld._check_employment_contention",
+        "TownWorld.from_snapshot"
+      ],
+      "changes": [
+        "Préparer et vérifier les commandes dues avant le nettoyage de busy_participants et toute autre mutation d’heure. Garder l’ordre des phases sur acceptation.",
+        "Dans TownWorld.__init__, parcourir sorted(family) avant de construire contacts. Versionner le profil de génération si les octets changent. Préserver les listes déjà persistées et la lecture du profil historique."
+      ],
+      "test_commands": [
+        "python -B -m unittest discover -s tests -p \"test_town_life.py\" -v",
+        "python -B -m worldfit town --seed town-a --population 166 --days 2 --output \"$OUT/town-2d\"",
+        "PYTHONHASHSEED=1 python -B -m worldfit town --seed town-a --population 18 --days 1 --output \"$OUT/town-h1\"",
+        "PYTHONHASHSEED=2 python -B -m worldfit town --seed town-a --population 18 --days 1 --output \"$OUT/town-h2\"",
+        "diff -qr \"$OUT/town-h1\" \"$OUT/town-h2\""
+      ],
+      "acceptance": [
+        "Même état, livre, compteurs et occupations après refus.",
+        "Snapshots initiaux et finaux, livres et traces identiques entre processus avec PYTHONHASHSEED différents.",
+        "Après reprise, mêmes UID, emplois, itinéraires et bilans de référence."
+      ],
+      "stop_if": "Mutation avant validation, différence de hash à entrées égales ou résultat accepté altéré sans décision explicite."
+    },
+    {
+      "id": "RAC-03",
+      "title": "Distribution avec ressources de jeu",
+      "depends_on": [
+        "L0",
+        "L7",
+        "RAC-01"
+      ],
+      "stage": "bounded_remediation",
+      "target_paths": [
+        "pyproject.toml",
+        "worldfit/game_core.py",
+        "worldfit/game_links.py",
+        "worldfit/social_life.py",
+        "ressources du profil et de l’interface"
+      ],
+      "reuse": [
+        "Modes source Python standard",
+        "data/game/",
+        "data/catalogue/individual_compilation.json"
+      ],
+      "changes": [
+        "Livrer et tester une archive ou un checkout complet en premier. Épingler le code, les JSON effectivement lus et les ressources d’interface.",
+        "Si distribution par wheel, inclure profil, HTML et JSON runtime et utiliser un accès aux ressources compatible avec une installation hors dépôt, avec une seule source des données."
+      ],
+      "test_commands": [
+        "python -B -m worldfit --help",
+        "python -B -m worldfit play --help",
+        "python -m pip wheel --no-deps --wheel-dir \"$OUT/wheels\" .",
+        "python -m pip install --no-deps --target \"$OUT/installed\" \"$OUT\"/wheels/*.whl"
+      ],
+      "acceptance": [
+        "Depuis un dossier hors dépôt, l’entrée documentée du format livré avance et reprend une partie. Pour la wheel, tester worldfit chronicle, links et play depuis OUT/installed.",
+        "Provenance du profil et empreinte des ressources vérifiables. Entrées historiques conservées dans le format source."
+      ],
+      "stop_if": "Dépendance à un chemin de clone, à un export d’un autre chat ou à un téléchargement silencieux. Le blocage wheel ne concerne que le format wheel."
+    }
+  ],
+  "later_development": [
+    {
+      "id": "F1",
+      "title": "Ville et foyer sur la même partie",
+      "stage": "later_development",
+      "sources": [
+        "prototype/ville-procedurale-166",
+        "audit/lh-impl-P11-ENGINE-03-v1",
+        "audit/lh-impl-P11-ENGINE-04-v1"
+      ],
+      "gates": [
+        "Profil de monde aux UID de personnes/sites/biens stables. Relier la preuve de trajet à une réservation. Ne pas translater les IDs du foyer sur d’autres personnes.",
+        "Une autorité pour emploi, logement, coût, stock et monnaie. Affecter chaque transition au propriétaire désigné et conserver unité, instant et preuve de conversion.",
+        "Faire converger les phases de disponibilité de SharedAgenda avec TownWorld._routines, _resolve_meetings, transport et bilans. Contrôler refus et reprise en transit et lors d’un engagement.",
+        "Tester une même identité jouable sur deux lieux puis un service, avec deux personnes disputant une ressource. Valider un seul journal et un seul pas d’heure."
+      ]
+    },
+    {
+      "id": "F2",
+      "title": "Horloges collectives et histoire longue",
+      "stage": "later_development",
+      "sources": [
+        "audit/lh-impl-P11-ENGINE-05-v1",
+        "audit/lh-impl-P11-EXP-05-v1",
+        "audit/lh-run-P06-v2-complement-2026-12-20"
+      ],
+      "gates": [
+        "Lier événements/moyens du monde joué à des états annuels versionnés et conserver causes, identités et engagements aux changements d’échelle.",
+        "Produire la demande A/D, les connaissances, titres et activités sous les autorités du monde. Conserver les fixtures comme contrôles.",
+        "Le plan V1 laisse le genre ouvert. Les garanties du profil livré déterminent les portes de recette, les axes scientifiques universels restent au programme."
+      ]
+    }
+  ],
+  "final_test_commands": [
+    "python -B -m unittest discover -s tests -v",
+    "git diff --exit-code 9307df90f0258ccb39aae0e8c9f38f76b7b0dd29 HEAD -- data recipes artifacts results",
+    "python -B -m worldfit links --output \"$OUT/individual-links.json\"",
+    "python -B data/catalogue/verify_regeneration.py --registry data/catalogue/registre_individu_arbitre.json --report \"$OUT/final-catalogue.json\"",
+    "python -B -m worldfit chronicle --seed int01 --days 2 --output \"$OUT/final-chronicle\"",
+    "diff -qr \"$OUT/chronicle\" \"$OUT/final-chronicle\""
+  ],
+  "final_acceptance": [
+    "Vérifier chaque chemin sélectionné, le DAG, les UID, les fixtures et les archives porteuses de garanties.",
+    "Comparer têtes d’état métier, reçus, livres et faits avec les témoins du même profil. Les suffixes et encodages SQLite peuvent avoir des hashes de lignes distincts. Comparer l’enveloppe selon son contrat.",
+    "Conserver les tirages par graine, UID et occurrence, les générateurs d’UID historiques et l’ordre des phases. Ajouter un profil versionné pour tout changement de contrat.",
+    "Avant d’annoncer un foyer jouable, réussir RAC-01 et la vérification hors dépôt du format livré. Avant de promouvoir le mode ville, réussir RAC-02 et le contrôle de performance retenu.",
+    "Rapporter le périmètre des preuves historiques et d’exécution intégrée. Mutation inattendue, autorité concurrente ou dérive d’identités arrête le lot."
+  ]
+}

@@ -1,0 +1,127 @@
+L0 | python -B -m unittest discover -s tests -v | sortie 0 | 9.06 s
+Ran 135 tests in 8.401s
+OK
+
+L0 | python -B data/catalogue/verify_regeneration.py --registry data/catalogue/registre_individu_arbitre.json --report "$OUT/catalogue.json" | sortie 0 | 0.25 s
+{"status": "PASS", "artifact_count": 8}
+
+L0 | python -B -m worldfit chronicle --seed int01 --days 2 --output "$OUT/chronicle" | sortie 0 | 0.25 s
+
+L2 | python -B -m unittest discover -s tests -v | sortie 0 | 98.49 s
+Ran 140 tests in 97.918s
+OK
+
+L2 | python -B -m unittest discover -s tests -p "test_town_life.py" -v | sortie 0 | 90.59 s
+Ran 5 tests in 90.450s
+OK
+
+L2 | python -B -m worldfit town --seed town-a --population 166 --days 2 --output "$OUT/town-2d" | sortie 0 | 57.71 s
+
+L3 | python -B -m unittest discover -s tests -p "test_world_boundary.py" -v | sortie 0 | 0.74 s
+Ran 11 tests in 0.633s
+OK
+
+L3 | python -B -m unittest discover -s tests -p "test_world_ports.py" -v | sortie 0 | 0.46 s
+Ran 13 tests in 0.346s
+OK
+
+L3 | python -B -m unittest discover -s tests -p "test_world_circuits.py" -v | sortie 0 | 0.64 s
+Ran 12 tests in 0.502s
+OK
+
+L4 | python -B -m unittest discover -s tests -p "test_g5_shared_agenda.py" -v | sortie 0 | 24.55 s
+Ran 7 tests in 24.380s
+OK
+
+L4 | python -B -m unittest discover -s tests -p "test_world_views_actions.py" -v | sortie 0 | 37.84 s
+Ran 15 tests in 37.618s
+OK
+
+L5 | python -B -m unittest discover -s tests -p "test_g5_employment.py" -v | sortie 0 | 0.6 s
+Ran 8 tests in 0.461s
+OK
+
+L5 | python -B -m unittest discover -s tests -p "test_g5_storage_profiles.py" -v | sortie 0 | 15.0 s
+Ran 5 tests in 14.812s
+OK
+
+L6 | python -B -m unittest discover -s tests -p "test_g5_civil*.py" -v | sortie 0 | 0.63 s
+Ran 19 tests in 0.493s
+OK
+
+L6 | python -B -m unittest discover -s tests -p "test_g5_mobility_presence.py" -v | sortie 0 | 0.91 s
+Ran 4 tests in 0.802s
+OK
+
+L6 | python -B -m unittest discover -s tests -p "test_g5_world_services.py" -v | sortie 0 | 27.1 s
+Ran 9 tests in 26.906s
+OK
+
+L6 | python -B -m unittest discover -s tests -p "test_world_services.py" -v | sortie 0 | 40.98 s
+Ran 5 tests in 40.782s
+OK
+
+L7 | mkdir "$OUT/p08-module" | sortie 0 | 0.0 s
+
+L7 | cp worldfit/_p08_store.py "$OUT/p08-module/store.py" | sortie 0 | 0.0 s
+
+L7 | test "$(git hash-object "$OUT/p08-module/store.py")" = e1434be024f0bb1c7b308ae30ab4bb631bbd54df | sortie 0 | 0.0 s
+
+L7 | python -B audit/evidence/lh-run-P07-v2-reprise-codex-2026-12-20/scripts/verify.py --base "$MAIN_WT" --v2 audit/evidence/lh-run-P07-v2-consolidation-2026-12-20 --p08 "$OUT/p08-module" --out "$OUT/p07-frozen" | sortie 0 | 5.87 s
+37/37 contrôles techniques
+
+L7 | python -B audit/evidence/lh-run-P07-v2-reprise-codex-2026-12-20/scripts/verify.py --base . --v2 audit/evidence/lh-run-P07-v2-consolidation-2026-12-20 --p08 "$OUT/p08-module" --out "$OUT/p07-current" | sortie 0 | 5.44 s
+37/37 contrôles techniques
+
+RAC-01 | python -B -m unittest discover -s tests -p test_product_*.py -v
+test_before_and_after_commit_recovery (test_product_play.HouseholdPlayTests.test_before_and_after_commit_recovery) ... ok
+test_household_support_and_agenda_share_identity_clock_and_balance (test_product_play.HouseholdPlayTests.test_household_support_and_agenda_share_identity_clock_and_balance) ... ok
+test_replay_and_resume_retain_pending_booking_and_receipts (test_product_play.HouseholdPlayTests.test_replay_and_resume_retain_pending_booking_and_receipts) ... ok
+test_resume_rejects_lost_acknowledged_prefix_and_missing_audience (test_product_play.HouseholdPlayTests.test_resume_rejects_lost_acknowledged_prefix_and_missing_audience) ... ok
+test_same_file_rejects_implicit_replacement_and_foreign_seed (test_product_play.HouseholdPlayTests.test_same_file_rejects_implicit_replacement_and_foreign_seed) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 3.672s
+
+OK
+
+RAC-02 | python -B -m unittest discover -s tests -p test_town_life.py -v
+test_population_and_generation (test_town_life.TestTownRules.test_population_and_generation) ... ok
+test_roads_and_affordances (test_town_life.TestTownRules.test_roads_and_affordances) ... ok
+test_debt_and_object_transfer (test_town_life.TestTownWorld.test_debt_and_object_transfer) ... ok
+test_empty_book_and_replay (test_town_life.TestTownWorld.test_empty_book_and_replay) ... ok
+test_old_snapshot_requires_explicit_migration_and_preserves_contacts (test_town_life.TestTownWorld.test_old_snapshot_requires_explicit_migration_and_preserves_contacts) ... ok
+test_refused_input_preserves_busy_participants (test_town_life.TestTownWorld.test_refused_input_preserves_busy_participants) ... ok
+test_routes_from_actual_location (test_town_life.TestTownWorld.test_routes_from_actual_location) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 88.797s
+
+OK
+
+Archive source | python -B -m unittest discover -s tests -v
+----------------------------------------------------------------------
+Ran 255 tests in 266.433s
+
+OK
+
+Arc navigateur | test de l’interface via Chromium
+{"status": "PASS", "browser": "156.0.8078.79", "desktop": [1280, 900], "mobile": [390, 844], "passive_reads_neutral": true, "overlap_refused": true, "conflicting_move_immutable": true, "resumed_hour": 20, "completion_hour": 21, "executions": 2, "elapsed_seconds": 22.15}
+
+Archive source | worldfit town --seed town-a --population 166 --days 2
+{"tick": 48, "population": 166, "alive": 166, "routes": 725, "trade_counts": {"buy": 21, "window_shop": 20}, "appointments": {"completed": 8, "missed": 5, "accepted": 10}, "conservation": {"energy_kj": {"initial": 282580200, "current": 280948576, "external": 0, "sink": 1631624, "residual": 0}, "medicine_doses": {"initial": 80, "current": 80, "external": 0, "sink": 0, "residual": 0}, "money_tokens": {"initial": 2523741, "current": 2523741, "external": 0, "sink": 0, "residual": 0}, "water_ml": {"initial": 126126800, "current": 125349861, "external": 0, "sink": 776939, "residual": 0}, "debt": {"residual": 0, "open_principal": 0}, "ok": true}, "elapsed_seconds": 61.22, "maximum_rss_kib": 1605144}
+
+Archive source | 72 pas puis reprise sur disque
+{"status": "PASS", "hours": 72, "ended": true, "restored": true, "elapsed_seconds": 99.92, "maximum_rss_kib": 30684, "database_bytes": 7323648}
+
+Port par défaut | lancement et reprise
+python -m worldfit play --db /workspace/int02/results/default-port.sqlite http://127.0.0.1:8765 OK
+python -m worldfit play --db /workspace/int02/results/default-port.sqlite --resume http://127.0.0.1:8765 OK
+
+Ville 18 habitants | PYTHONHASHSEED=1 et PYTHONHASHSEED=2, parcours de 24 h
+SHA-256 initial.json d62632ad2f1e17f2f5d577d6ae42822adca71dd2e57d46ba33c1323173398a5c
+SHA-256 final.json 85d63eeeb0b973b9edcbe4ec92018660e4c5d6f0e8f3f12fa901e7b3d6d99b9c
+
+Commande chronicle | archive du candidat comparée à L0, fichiers identiques
+Commande links | mêmes 158 UID que les deux registres congelés
+{"status": "PASS", "artifact_count": 8}

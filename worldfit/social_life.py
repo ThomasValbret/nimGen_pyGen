@@ -27,6 +27,10 @@ SOCIAL_ACTIONS = {
 }
 
 
+class EmploymentContention(ValueError):
+    """The due applications exceed capacity without an instance policy."""
+
+
 class SocialWorld(GameWorld):
     VERSION = "individual-social-life-prototype-1"
 
@@ -165,6 +169,14 @@ class SocialWorld(GameWorld):
         work = self.profile(uid)["work"]
         return work["active"] and self.tick // 24 % 7 in work["weekdays"]
 
+    def work_window(self, uid, day):
+        """Return the declared work and outbound travel window in local hours."""
+        work = self.profile(uid)["work"]
+        if work["active"] and day % 7 in work["weekdays"]:
+            start = max(0, work["start"] - self.social_parameters["travel_hours"])
+            return (day * 24 + start, day * 24 + work["end"])
+        return None
+
     def _known_workday(self, observer, subject):
         work = self.social["known_routines"][observer][subject]
         return work["active"] and self.tick // 24 % 7 in work["weekdays"]
@@ -213,6 +225,30 @@ class SocialWorld(GameWorld):
                 if k not in self.social_parameters["defaults"] or type(v) is not int or not 0 <= v <= SCALE:
                     raise ValueError("Unknown value or value outside 0..1000")
         return {**deepcopy(action), "kind": kind, "tick": tick}
+
+    def _prepare_inputs(self, actions):
+        new, next_seq = super()._prepare_inputs(actions)
+        due = [action for batch in (self.scheduled_inputs, new) for action in batch
+               if action["tick"] == self.tick]
+        self._check_employment_contention(due)
+        return new, next_seq
+
+    def _check_employment_contention(self, due):
+        # G4-D04: refuse before applying any inputs when the P07 capacity
+        # guard would otherwise leave the choice to transport order.
+        applicants = [action["actor"] for action in due if action["kind"] == "social.job_join"]
+        if len(applicants) < 2:
+            return
+        workplaces = {uid: {self.profile(uid)["work"]["place"]} for uid in applicants}
+        for action in due:
+            if (action["kind"] == "social.change_schedule" and action["actor"] in workplaces
+                    and "place" in action):
+                # Check all destinations the applicant could use within this tick.
+                workplaces[action["actor"]].add(action["place"])
+        demand = Counter(place for uid in applicants for place in workplaces[uid])
+        for place, count in demand.items():
+            if count > 1 and count > self.social["jobs"].get(place, {}).get("vacancies", 0):
+                raise EmploymentContention("contention de poste sans politique ratifiée")
 
     def _apply_input(self, a):
         if a["kind"] == "move":
@@ -930,7 +966,8 @@ class SocialWorld(GameWorld):
                     p["activity"]["current"] = "socialize"
                 continue
             work = pr["work"]
-            if self._is_workday(uid) and work["start"] - self.social_parameters["travel_hours"] <= hour < work["end"]:
+            window = self.work_window(uid, self.tick // 24)
+            if window is not None and window[0] <= self.tick < window[1]:
                 if p["body"]["integrity"] < self.social_parameters["illness_incapacitation"]:
                     p["activity"]["current"] = "rest"
                     continue
@@ -1017,9 +1054,12 @@ class SocialWorld(GameWorld):
     def step(self, actions=None):
         if actions:
             self.schedule_inputs(actions)
+        due = [a for a in self.scheduled_inputs if a["tick"] == self.tick]
+        if not actions:
+            self._check_employment_contention(due)
+        self._before_social_hour()
         for p in self.persons.values():
             self._reset_flows(p)
-        due = [a for a in self.scheduled_inputs if a["tick"] == self.tick]
         self.scheduled_inputs = [a for a in self.scheduled_inputs if a["tick"] != self.tick]
         for a in sorted(due, key=lambda x: x["id"]):
             self.book.append(deepcopy(a))
@@ -1045,9 +1085,17 @@ class SocialWorld(GameWorld):
         self._household_observation()
         self._children()
         self._repair_commitments()
+        self._after_social_hour()
         self.tick += 1
         self.assert_invariants()
         return self
+
+    def _before_social_hour(self):
+        """Extension phase after admission and before hourly mutations."""
+
+    def _after_social_hour(self):
+        """Extension phase; the historical six-person fixture is unchanged."""
+        return None
 
     def snapshot(self):
         state = super().snapshot()
